@@ -28,6 +28,8 @@ SYNOPSIS
         [--web-sso-additional-scopes=[WEB_SSO_ADDITIONAL_SCOPES,...]]
         [--web-sso-assertion-claims-behavior=WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR]
         [--web-sso-response-type=WEB_SSO_RESPONSE_TYPE]
+        [--attribute-sync-interval=ATTRIBUTE_SYNC_INTERVAL
+          | --clear-attribute-sync-interval]
         [--clear-client-secret | --client-secret-value=CLIENT_SECRET_VALUE]
         [--clear-extended-attributes-config
           | --extended-attributes-client-id=EXTENDED_ATTRIBUTES_CLIENT_ID
@@ -290,6 +292,19 @@ FLAGS
 
      At most one of these can be specified:
 
+       --attribute-sync-interval=ATTRIBUTE_SYNC_INTERVAL
+          An interval that determines how often user attributes are synced from
+          the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s).
+          This configuration is used only when the Google Cloud session length
+          policy is configured. When Google Cloud session length policy is
+          configured and --attribute-sync-interval is not configured,
+          attributes are synced after a default interval of 30 minutes (1800s).
+
+       --clear-attribute-sync-interval
+          Clear the attribute sync interval.
+
+     At most one of these can be specified:
+
        --clear-client-secret
           Clear the OIDC client secret.
 
@@ -468,6 +483,8 @@ SYNOPSIS
         [--web-sso-additional-scopes=[WEB_SSO_ADDITIONAL_SCOPES,...]]
         [--web-sso-assertion-claims-behavior=WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR]
         [--web-sso-response-type=WEB_SSO_RESPONSE_TYPE]
+        [--attribute-sync-interval=ATTRIBUTE_SYNC_INTERVAL
+          | --clear-attribute-sync-interval]
         [--clear-client-secret | --client-secret-value=CLIENT_SECRET_VALUE]
         [--clear-extended-attributes-config
           | --extended-attributes-client-id=EXTENDED_ATTRIBUTES_CLIENT_ID
@@ -496,6 +513,8 @@ SYNOPSIS
         [--web-sso-additional-scopes=[WEB_SSO_ADDITIONAL_SCOPES,...]]
         [--web-sso-assertion-claims-behavior=WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR]
         [--web-sso-response-type=WEB_SSO_RESPONSE_TYPE]
+        [--attribute-sync-interval=ATTRIBUTE_SYNC_INTERVAL
+          | --clear-attribute-sync-interval]
         [--clear-client-secret | --client-secret-value=CLIENT_SECRET_VALUE]
         [--clear-extended-attributes-config
           | --extended-attributes-client-id=EXTENDED_ATTRIBUTES_CLIENT_ID
@@ -527,6 +546,8 @@ SYNOPSIS
 | `gcloud iam workforce-pools providers update-oidc` | `--web-sso-additional-scopes=[WEB_SSO_ADDITIONAL_SCOPES,...]` | FLAGS | Additional scopes to request for the OIDC authentication on top of scopes requested by default. |
 | `gcloud iam workforce-pools providers update-oidc` | `--web-sso-assertion-claims-behavior=WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR` | FLAGS | The behavior for how OIDC Claims are included in the assertion object used for attribute mapping and attribute condition. |
 | `gcloud iam workforce-pools providers update-oidc` | `--web-sso-response-type=WEB_SSO_RESPONSE_TYPE` | FLAGS | Response Type to request for in the OIDC Authorization Request for web sign-in. |
+| `gcloud iam workforce-pools providers update-oidc` | `--attribute-sync-interval=ATTRIBUTE_SYNC_INTERVAL` | FLAGS | An interval that determines how often user attributes are synced from the IdP. |
+| `gcloud iam workforce-pools providers update-oidc` | `--clear-attribute-sync-interval` | FLAGS | Clear the attribute sync interval. |
 | `gcloud iam workforce-pools providers update-oidc` | `--clear-client-secret` | FLAGS | Clear the OIDC client secret. |
 | `gcloud iam workforce-pools providers update-oidc` | `--client-secret-value=CLIENT_SECRET_VALUE` | FLAGS | The OIDC client secret. |
 | `gcloud iam workforce-pools providers update-oidc` | `--clear-extended-attributes-config` | FLAGS | Clear the extended attributes configuration. |
@@ -546,11 +567,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-oidc` examples in `gcloud help` name resources with fixed IDs, so a copied command could act on a same-named resource; workforce pools are organization-level resources (their resource names, `locations/LOCATION/workforcePools/WORKFORCE_POOL_ID/...`, have no project), so the examples here have no `--project`. Replace the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`), fixed names (such as `my-policy`; a name that the example creates is left as it is) or generic names (`client-id`) are written as placeholders (`CLIENT_ID`, `PROVIDER_ID`), also in their descriptions.
 - Corrected from the official docs: the example wraps the `--web-sso-assertion-claims-behavior` value inside its double quotes (`"merge-user-info-over-id-tok\` and, indented on the next line, `en-claims"`). Inside double quotes a shell removes the backslash and the line break but keeps the indentation in the value, so gcloud 593.0.0 gets `merge-user-info-over-id-tok        en-claims` and rejects it ("Invalid choice"; `WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR must be one of: assertion-claims-behavior-unspecified, merge-user-info-over-id-token-claims, only-id-token-claims`); this page writes the value as `merge-user-info-over-id-token-claims` on one line (Adapted).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/providers/update-oidc (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

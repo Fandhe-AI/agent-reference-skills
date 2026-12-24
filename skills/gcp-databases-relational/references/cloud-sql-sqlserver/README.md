@@ -7,6 +7,8 @@
 | Known issues | Connection, import/export, logs and monitoring issues | [known-issues.md](./known-issues.md) |
 | Users and roles | `sqlserver` user, CustomerDbRootRole, GRANT rules, linked server permissions and limitations | [users.md](./users.md) |
 | Managed AD overview | Managed Microsoft AD prerequisites, topologies, limits | [ad.md](./ad.md) |
+| Customer-managed AD (CMAD) | CMAD prerequisites, caller permission `secretmanager.secrets.get`, limitations | [cmad.md](./cmad.md) |
+| Distributed transactions (MSDTC) | Enable / disable MSDTC, supported configurations, firewall rules, known issue | [about-msdtc.md](./about-msdtc.md) |
 | Configure Managed AD | Windows Authentication setup, Auth Proxy, troubleshooting | [configure-ad.md](./configure-ad.md) |
 | TDE | Transparent data encryption certificates and limits | [about-tde.md](./about-tde.md) |
 | High availability | Regional HA, failover, standalone recovery | [high-availability.md](./high-availability.md) |

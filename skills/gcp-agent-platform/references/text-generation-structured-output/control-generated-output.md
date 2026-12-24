@@ -279,6 +279,56 @@ curl -q --fail-with-body -X POST \
      "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/interactions" )
 ```
 
+### Classification and scoring without generated text: Decisions API (Preview)
+
+For routing, gating, and rubric scoring, `gemini-decision-2` answers 1 to 1,000 typed questions about one shared input and returns calibrated probabilities with zero output tokens. Needs `google-genai` 3.2.0 or later. Snippet taken from https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions/developer-guide:
+
+```python
+from google import genai
+
+client = genai.Client(
+    enterprise=True,
+    project="PROJECT_ID",
+    location="global",
+    http_options={
+        "headers": {
+            "X-Goog-User-Project": "PROJECT_ID",
+        },
+    },
+)
+response = client.decisions.create(
+    model="gemini-decision-2",
+    input="Order 8821: Left earcup audio cuts out. Send a replacement.",
+    questions={
+        "is_hardware_defect": {
+            "type": "noul",
+            "instructions": (
+                "Does the message report a physical hardware defect?"
+            ),
+        },
+        "routing_queue": {
+            "type": "choice",
+            "instructions": "Select the support queue for this request.",
+            "criteria": {
+                "billing_inquiry": "Charges, invoices, or payment disputes",
+                "human_escalation": "Complaints requiring a specialist",
+                "replacement_shipment": "Defective hardware for replacement",
+            },
+        },
+        "churn_risk": {
+            "type": "score",
+            "instructions": "Rate customer churn risk if unresolved.",
+            "criteria": [
+                "No frustration",
+                "Mild dissatisfaction",
+                "Threatens to cancel",
+            ],
+        },
+    },
+)
+print(response.model_dump_json(indent=2))
+```
+
 ## Options / Props
 
 ### Schema field constraints
@@ -296,8 +346,8 @@ curl -q --fail-with-body -X POST \
 - Adapted from the official docs: the official example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines both as arrays (`GenerateContentRequest.contents`, `Content.parts`).
 - GenerateContent REST placeholders: `GENERATE_RESPONSE_METHOD` is `streamGenerateContent` (streamed as it's generated, to reduce perceived latency) or `generateContent` (returned after it's fully generated); `LOCATION` is the region to process the request (endpoint location; check processing per model); `PROJECT_ID` is your project ID; `MODEL_ID` is the model ID of the multimodal model to use; `role` is `user` here; `TEXT` is the text instructions in the prompt; `RESPONSE_MIME_TYPE` is the format type of the generated candidate text (see `responseMimeType` in the `generateContent` reference); `RESPONSE_SCHEMA` is the schema the model follows (use `description` to describe the schema's purpose and its properties).
 - Supported schema fields (an unsupported field is ignored and the request is still handled): `anyOf`, `enum`, `format`, `items`, `maximum`, `maxItems`, `minimum`, `minItems`, `nullable`, `properties`, `description`, `propertyOrdering`, `required`; the constraints are in Options / Props. The source list does not name `type`, but the page's own schemas set `type` (`ARRAY`, `OBJECT`, `STRING`) and the Discovery `Schema` has `type` ("Optional. Data type of the schema field.", aiplatform v1).
-- Supported Gemini models: Gemini Robotics ER 2 (preview), Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.
-- Supported open models: DeepSeek-V4.1-Flash, Gemma 4 26B A4B IT, GLM 5.2, Llama 4 Maverick, Llama 4 Scout, OpenAI gpt-oss 120B; for open models follow the separate guide (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/capabilities/structured-output).
+- Supported Gemini models (list retrieved 2026-12-24): Gemini Robotics ER 2 Streaming (preview), Gemini Robotics ER 2 (preview), Gemini 4 Neon for cyber, Gemini 4 Neon, Gemini 4 Hydrogen, Gemini Helium for cyber, Gemini Helium, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.
+- Supported open models: DeepSeek-V4.1-Flash, DeepSeek-V4.1-Flash-1017, Gemma 4 26B A4B IT, GLM 5.2, Llama 4 Maverick, Llama 4 Scout, OpenAI gpt-oss 120B; for open models follow the separate guide (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/capabilities/structured-output).
 - Caution (source): `response_mime_type` set to `application/json` without a `response_schema` acts only as a strong hint and does not ensure 100% valid JSON. To ensure valid JSON, include both `response_schema` and `response_mime_type: "application/json"`; if a schema cannot be predefined, use a client-side JSON validator with a retry mechanism.
 - Using structured output on tuned Gemini models can decrease model quality.
 - The response schema size counts toward the input token limit. Only certain output formats are supported, such as `application/json` or `text/x.enum`.
@@ -316,6 +366,9 @@ curl -q --fail-with-body -X POST \
 - Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there, uses the locations page's hosts for exactly `us` and `eu` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and otherwise stops unless the value is exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands.
 - Adapted from the official docs: both source commands read `-d @request.json`; the examples use `generate-content-request.json` and `interactions-request.json`, so one API's body is not sent to the other.
 - Adapted from the official docs: the source's REST `responseSchema` uses lowercase types (`array`, `object`, `string`); its Python samples and the Discovery `Schema.type` enum (`aiplatform.v1`) are uppercase, which the REST example here sends.
+- Decisions API question types: `noul` (yes or no; returns the probability of yes), `choice` (2 to 255 options), and `score` (2 to 255 ordered levels). `gemini-decision-2` works only on the `decisions` endpoint (`v1` and `v1beta1`; `global`, `us`, `eu`), and only input tokens are billed.
+- Decisions API data handling (Preview): no data residency commitment on any endpoint. Customer prompts aren't logged, but tokens derived from image and audio inputs are cached in memory for up to 24 hours, and `disableCache` doesn't turn this off. On the `eu` and `global` endpoints, processed copies of image, audio, video and PDF inputs from before December 16, 2026 can also be cached on disk for up to 28 days. For zero data retention, don't use it with multimodal inputs. Callers need `aiplatform.endpoints.predict`, plus `storage.objects.get` for `gs://` inputs. With user credentials and the `X-Goog-User-Project` header, they also need `serviceusage.services.use`; omit the header with a service account unless you intentionally bill quota to a different project.
+- Source: https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions and https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions/developer-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; Decisions API)
 
 ## Related
 

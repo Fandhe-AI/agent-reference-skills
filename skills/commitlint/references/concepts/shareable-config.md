@@ -109,7 +109,12 @@ export default {
 | パターン | 解決先 |
 |---------|--------|
 | `'example'` | `commitlint-config-example` |
-| `'@scope/example'` | `@scope/commitlint-config-example` |
+| `'@scope/example'` | `@scope/example`（そのまま） |
 | `'@scope'` | `@scope/commitlint-config` |
 | `'@scope/config-conventional'` | `@scope/config-conventional`（そのまま） |
 | `'./local'` | `./local.js`（ローカルファイル） |
+
+## Notes
+
+- Source: https://commitlint.js.org/concepts/shareable-config (docs of v21.3.0, retrieved 2026-12-24)
+- A scoped name that contains `/` is resolved as written; the `commitlint-config` suffix is added only to a bare scope (`getId` in `@commitlint/resolve-extends/src/index.ts` at tag v21.3.0).

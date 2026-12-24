@@ -22,8 +22,14 @@ npx create-next-app@latest --ts --eslint --tailwind --no-src-dir --no-app --impo
 
 ## inngest-cli のインストール（Bash インストーラ）
 
+> **警告**: インストーラースクリプトはリモートのシェルスクリプトを実行する。内容を確認できる環境・使い捨て環境で実行する。
+
+Adapted (not in the official docs): 公式は `install.sh` の出力をそのまま `sh` へパイプする 1 行コマンド。内容確認のためダウンロードと実行に分割
+
 ```sh
-curl -sSfL https://cli.inngest.com/install.sh | sh
+curl -sSfL -o install.sh https://cli.inngest.com/install.sh
+# install.sh の内容を確認してから実行する
+sh install.sh
 ```
 
 ## inngest-cli のインストール（Homebrew）
@@ -43,5 +49,7 @@ brew trust --cask inngest/tap/inngest
 ```sh
 npm install -g inngest-cli
 ```
+
+npm 版の `inngest-cli` は 1.58.1 から Node 22 以上が必要（[v1.58.1 リリースノート](https://github.com/inngest/inngest/releases/tag/v1.58.1)）。
 
 Cloud 操作用コマンド（`inngest login` / `inngest api` 等）は [cli.md](./cli.md) を参照。

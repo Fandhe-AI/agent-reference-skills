@@ -8,6 +8,27 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `backup:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `backup` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html (lines 37-52 of its Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+  {
+    "Statement": [
+      {
+        "Sid": "BackupVaultCopyPermissions",
+        "Effect": "Allow",
+        "Action": "backup:CopyFromBackupVault",
+        "Resource": "*"
+      },
+      {
+        "Sid": "BackupVaultPermissions",
+        "Effect": "Allow",
+        "Action": "backup:CopyIntoBackupVault",
+        "Resource": "arn:aws:backup:*:*:backup-vault:*"
+      }
+    ]
+  }
+```
+
 ## Options / Props
 
 ### Actions
@@ -22,6 +43,7 @@ Use `backup:<Action>` in the `Action` element of an IAM policy. The tables below
 | `backup:CreateBackupVault` | Grants permission to create a new backup vault | Write | backupVault\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `backup:CreateFramework` | Grants permission to create a new framework | Write | framework\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `backup:CreateLegalHold` | Grants permission to create a new legal hold | Write | legalHold\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `backup:CreateLocalBackupVault` | Grants permission to create a new local backup vault for a backup appliance | Write | backupVault\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `backup:CreateLogicallyAirGappedBackupVault` | Grants permission to create a new logically air-gapped backup vault, a logical container where backups are stored | Write | backupVault\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `backup:MaxRetentionDays`, `backup:MinRetentionDays` |
 | `backup:CreateReportPlan` | Grants permission to create a new report plan | Write | reportPlan\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `backup:FrameworkArns` |
 | `backup:CreateRestoreAccessBackupVault` | Grants permission to create a restore access backup vault | Write | backupVault\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -289,9 +311,11 @@ Use `backup:<Action>` in the `Action` element of an IAM policy. The tables below
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the only examples found in the AWS documentation (https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-reference-policy-checks.html) illustrate policies that are flagged as problematic (the page says: "Using unsupported tag condition keys in the `Condition` element of a policy with `"Effect": "Deny"` can be overly permissive, because the condition is ignored for that service."), so none is shown.
-- Not published: the Service Authorization Reference JSON lists 1 actions for this prefix that the documentation page does not list. They are not on this page: the JSON states no license, so it is used only for a local cross-check (counts only).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html): it allows `backup:CopyFromBackupVault` on `*` and `backup:CopyIntoBackupVault` on `arn:aws:backup:*:*:backup-vault:*` (backup vaults in any Region and account). Narrow the `Resource` of `backup:CopyIntoBackupVault` to the destination vaults you use. `backup:CopyFromBackupVault` takes the `recoveryPoint` resource type (see the actions table), so narrow its `Resource` to the source recovery points, not to the destination vaults. The example has no `Version` element in the source page. The page states that a cross-account copy also needs the permission in the access policy of the destination vault.
+- Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 115 entries for this prefix (the rows of "API operations and the actions they authorize"). For 1 further operation of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

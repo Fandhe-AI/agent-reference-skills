@@ -2,8 +2,8 @@
 
 | Name | Description | Path |
 |---|---|---|
-| `DecryptData` | Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) ... | [operations-1.md](operations-1.md#decryptdata) |
-| `EncryptData` | Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT or EMV) ... | [operations-1.md](operations-1.md#encryptdata) |
+| `DecryptData` | Decrypts ciphertext data to plaintext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK ... | [operations-1.md](operations-1.md#decryptdata) |
+| `EncryptData` | Encrypts plaintext data to ciphertext using a symmetric (TDES, AES), asymmetric (RSA), or derived (DUKPT, EMV, or DK ... | [operations-1.md](operations-1.md#encryptdata) |
 | `GenerateAs2805KekValidation` | Generates a `KekValidationRequest` or a `KekValidationResponse` for node-to-node initialization between payment ... | [operations-1.md](operations-1.md#generateas2805kekvalidation) |
 | `GenerateAuthRequestCryptogram` | Generates an Authorization Request Cryptogram (ARQC) for an EMV chip payment card authorization. | [operations-1.md](operations-1.md#generateauthrequestcryptogram) |
 | `GenerateCardValidationData` | Generates card-related validation data using algorithms such as Card Verification Values (CVV/CVV2), Dynamic Card ... | [operations-1.md](operations-1.md#generatecardvalidationdata) |
@@ -16,5 +16,5 @@
 | `VerifyAuthRequestCryptogram` | Verifies Authorization Request Cryptogram (ARQC) for a EMV chip payment card authorization. | [operations-1.md](operations-1.md#verifyauthrequestcryptogram) |
 | `VerifyCardValidationData` | Verifies card-related validation data using algorithms such as Card Verification Values (CVV/CVV2), Dynamic Card ... | [operations-1.md](operations-1.md#verifycardvalidationdata) |
 | `VerifyMac` | Verifies a Message Authentication Code (MAC). | [operations-1.md](operations-1.md#verifymac) |
-| `VerifyPinData` | Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. | [operations-1.md](operations-1.md#verifypindata) |
+| `VerifyPinData` | Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV, IBM3624, and stored PIN block ... | [operations-1.md](operations-1.md#verifypindata) |
 | Data types | Structures, unions, enums and errors referenced by the operations of `payment-cryptography-data`. | [shapes-1.md](shapes-1.md) |

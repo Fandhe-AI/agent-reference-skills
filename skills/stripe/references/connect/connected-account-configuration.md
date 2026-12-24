@@ -7,7 +7,7 @@ Configure funds flows, loss liability, Dashboard access, and KYC responsibility 
 ```bash
 curl -X POST https://api.stripe.com/v2/core/accounts \
   -H "Authorization: Bearer <<YOUR_SECRET_KEY>>" \
-  -H "Stripe-Version: 2026-11-18.preview" \
+  -H "Stripe-Version: 2026-12-16.preview" \
   --json '{
     "dashboard": "express",
     "configuration": { "merchant": { "capabilities": { "card_payments": { "requested": true } } } },

@@ -35,6 +35,7 @@ Import: `import { dynamicTool } from "ai"`. Returns a `Tool<unknown, unknown>` w
 | --- | --- | --- |
 | description | `string \| ((options: { context: Context; experimental_sandbox?: Experimental_SandboxSession }) => string)` | Optional. Purpose of the tool; string or function. |
 | deferLoading | boolean | Optional. Keep out of model context until `toolSearch` discovers it. Defaults to false. |
+| replay | `'never' \| 'safe'` | Optional. Whether a durable executor may run the tool again after an execution was interrupted without recording its outcome. `'never'` (default) runs it at most once per tool call; `'safe'` allows running it again (read-only or idempotent tools). Only relevant for durable executors such as a HarnessAgent with a World. |
 | title | string | Optional. Deprecated. Use `providerMetadata`. |
 | needsApproval | boolean \| function | Optional. Deprecated; use `toolApproval`. |
 | inputSchema | `FlexibleSchema<unknown>` | A schema is still required for validation; use `z.unknown()` / `z.any()` for fully dynamic inputs. |
@@ -63,6 +64,8 @@ onStepEnd: ({ toolCalls, toolResults }) => {
   }
 },
 ```
+
+- Source: https://ai-sdk.dev/docs/reference/ai-sdk-core/dynamic-tool (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

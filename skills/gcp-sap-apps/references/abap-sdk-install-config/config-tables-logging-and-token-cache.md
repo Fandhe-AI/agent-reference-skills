@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # SDK configuration tables, application logging, token caching, Role Finder and advanced settings
 
-Configuration reference for the on-premises or any cloud edition (v1.15): the tables `/GOOG/CLIENT_KEY`, `/GOOG/SERVIC_MAP` and `/GOOG/LOG_CONFIG`, application logging, token caching, the Role Finder utility and the system-level parameters in `/GOOG/SDK_PARAM`. All screens open from `/GOOG/SDK_IMG` (or `SPRO` > **SAP Reference IMG**) > **ABAP SDK for Google Cloud**. BTP logging is covered in `install-btp.md`.
+Configuration reference for the on-premises or any cloud edition (v1.16): the tables `/GOOG/CLIENT_KEY`, `/GOOG/SERVIC_MAP` and `/GOOG/LOG_CONFIG`, application logging, token caching, the Role Finder utility and the system-level parameters in `/GOOG/SDK_PARAM`. All screens open from `/GOOG/SDK_IMG` (or `SPRO` > **SAP Reference IMG**) > **ABAP SDK for Google Cloud**. BTP logging is covered in `install-btp.md`.
 
 ## Signature / Usage
 
@@ -74,7 +74,7 @@ The service mapping table `/GOOG/SERVIC_MAP` is described in `config-endpoints-a
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/iam/list-grantable-roles (gcloud 593.0.0 help); it lists all IAM roles grantable on a project; it does not replace the SDK's Role Finder (an ABAP utility that works per API). The source shows only the SAP GUI path. The source also shows console click-paths and screenshots (omitted).
 - Clearing the shared memory cache removes every cached token on the application server; later calls retrieve new tokens.
 - In the BTP edition logging is configured with the **Google SDK: Application Log Configuration** app and the object `/GOOG/LOG_OBJECT` / subobject `/GOOG/LOG_SUBOBJECT` (see `install-btp.md`).

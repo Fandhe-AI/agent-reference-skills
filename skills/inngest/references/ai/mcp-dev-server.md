@@ -88,6 +88,7 @@ For API-key auth in Cursor, replace `auth` with `"headers": { "Authorization": "
 | `query_insights` | Run an Insights SQL query. |
 | `query_insights_prompt` | Turn a natural-language prompt into an Insights SQL query. |
 | `sync_app` | Sync an app from its Inngest endpoint URL. |
+| `update_webhook` | Update an incoming webhook's name, transform, or both. |
 
 **Dev Server-only tools**
 

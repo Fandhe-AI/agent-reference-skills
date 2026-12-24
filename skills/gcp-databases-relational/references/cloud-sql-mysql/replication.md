@@ -97,3 +97,4 @@ Replace `INSTANCE_NAME` with your instance name and `IP_ADDRESS_RANGE_1`, `IP_AD
 - [users.md](./users.md)
 - [iam-authentication.md](./iam-authentication.md)
 - [import-export.md](./import-export.md)
+- [about-blue-green-deployments.md](./about-blue-green-deployments.md)

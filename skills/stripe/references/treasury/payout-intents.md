@@ -83,6 +83,8 @@ Events (thin, API v2): `v2.money_management.payout_intent.requires_action`, `.po
 - Source: https://docs.stripe.com/global-payouts/send-money (retrieved 2026-11-14)
 - Source: https://docs.stripe.com/changelog/endive/2026-10-28/outbound-flows-api-support (retrieved 2026-11-14)
 - Source: https://docs.stripe.com/changelog/endive/2026-10-28/outbound-flows-api-updates (retrieved 2026-11-14)
+- SEPA Instant (`2026-12-16.endive`, non-breaking): the SEPA Instant network can be requested on `OutboundPayment` and `PayoutIntent` for eligible EU recipients configured to receive it; `PayoutIntent` fee estimates can include its network fees. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/global-payouts-sepa-instant-network-support, retrieved 2026-12-24)
+- Transaction limit failure reason (`2026-12-16.endive`, non-breaking): `next_action.handle_failure.failure_reason` can be `transaction_limit_exceeded` (previously an unknown failure), and the optional `failure_message` explains why the payout failed and how to resolve it. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/adds-a-specific-failure-reason-for-transaction-limit-errors-on-payout-intents, retrieved 2026-12-24)
 
 ## Related
 

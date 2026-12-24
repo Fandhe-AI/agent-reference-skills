@@ -15,7 +15,7 @@ Adapted (not in the official docs): adds `--image-version` and `--service-accoun
 ```bash
 gcloud composer environments create example-environment \
   --location us-central1 \
-  --image-version composer-3-airflow-2.11.1-build.25 \
+  --image-version composer-3-airflow-3.3.1-build.16 \
   --service-account "example-account@example-project.iam.gserviceaccount.com" \
   --enable-private-environment \
   --web-server-allow-all \
@@ -95,9 +95,12 @@ For all other services used by DAGs: add the service to restricted services and 
 - Third-party identities (workforce identity federation) are not supported in ingress and egress rules for Airflow UI operations; `ANY_IDENTITY` allows all identities, including third-party ones.
 - Existing environments can only be added to a perimeter if they use Private IP and public PyPI installation is disabled.
 - PyPI packages: by default only private repositories reachable from the VPC's internal IP space are supported; public PyPI is not accessible in a perimeter. Recommended: a private PyPI repository with vetted packages. Public repositories via an Artifact Registry remote repository (with access to upstream sources) can be an exfiltration vector; understand the risks first.
-- Corrected from the official docs: the source's create command is `gcloud composer environments create example-environment --location us-central1 --enable-private-environment --web-server-allow-all --enable-private-builds-only`, without `--image-version` and `--service-account`. The Managed Airflow (Gen 3) environment creation page says "You must specify an image version for Managed Airflow (Gen 3). By default, Cloud Composer API uses the default image for Managed Airflow (Gen 2)." and "You can't change the service account of your environment later." (https://docs.cloud.google.com/composer/docs/composer-3/create-environments, retrieved 2026-11-28). The command here adds `--image-version composer-3-airflow-2.11.1-build.25` and `--service-account "example-account@example-project.iam.gserviceaccount.com"`, the values of that page's filled-in examples.
+- Corrected from the official docs: the source's create command is `gcloud composer environments create example-environment --location us-central1 --enable-private-environment --web-server-allow-all --enable-private-builds-only`, without `--image-version` and `--service-account`. The Managed Airflow (Gen 3) environment creation page says "You must specify an image version for Managed Airflow (Gen 3). By default, Cloud Composer API uses the default image for Managed Airflow (Gen 2)." and "You can't change the service account of your environment later." (https://docs.cloud.google.com/composer/docs/composer-3/create-environments, retrieved 2026-12-24). The command here adds `--image-version composer-3-airflow-3.3.1-build.16` and `--service-account "example-account@example-project.iam.gserviceaccount.com"`, the values of that page's filled-in examples.
 - Corrected from the official docs: the source example is one command, `gcloud composer environments update example-environment --location us-central1 --enable-private-environment --enable-private-builds-only`. The gcloud 593.0.0 help for `gcloud composer environments update` lists the flags under "The update type. Exactly one of these must be specified:", with `--enable-private-environment` as one choice and `--enable-private-builds-only` in a separate "Or at most one of these can be specified:" group, and the parser rejects the combined command. The two steps of the source (enable Private IP, then disallow public package installation) are run as two commands.
 - Environment creation and update change networking and builds; try them in a disposable project first.
+- Isolated source builds: starting from `composer-3-airflow-3.3.1-build.8`, `composer-3-airflow-3.2.2-build.12` and `composer-3-airflow-2.11.1-build.25`, `pip` builds `.tar.gz` source packages in an isolated environment. If a private repository is the only package index, see [install-python-dependencies.md](../airflow-dags/install-python-dependencies.md).
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/configure-vpc-sc (retrieved 2026-12-24): isolated source builds.
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-12-24): image version of the create command.
 
 ## Related
 

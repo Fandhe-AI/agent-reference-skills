@@ -8,54 +8,85 @@ Harness adapters connect `HarnessAgent` to a specific agent runtime. They are th
 
 ## Signature / Usage
 
+An adapter instance is passed as `harness`:
+
 ```ts
 import { HarnessAgent } from '@ai-sdk/harness/agent';
 import { claudeCode } from '@ai-sdk/harness-claude-code';
+import {
+  createVercelNetworkSandboxSession,
+  resumeVercelNetworkSandboxSession,
+} from '@ai-sdk/sandbox-vercel';
+import { createWorld } from '@workflow/world-local';
 
-const agent = new HarnessAgent({ harness: claudeCode });
+async function getSandboxSession({ sandboxId }: { sandboxId: string }) {
+  try {
+    return await resumeVercelNetworkSandboxSession({ sandboxId });
+  } catch {
+    return createVercelNetworkSandboxSession({ sandboxId });
+  }
+}
+
+export const agent = new HarnessAgent({
+  id: 'coding-assistant',
+  harness: claudeCode,
+  world: createWorld(),
+  getSandboxSession,
+});
 ```
-
-Adapters included in the AI SDK:
-
-| Adapter | Package |
-| --- | --- |
-| Claude Code | `@ai-sdk/harness-claude-code` |
-| Cline | `@ai-sdk/harness-cline` |
-| Codex | `@ai-sdk/harness-codex` |
-| Cursor | `@ai-sdk/harness-cursor` |
-| Deep Agents | `@ai-sdk/harness-deepagents` |
-| fx | `@ai-sdk/harness-fx` |
-| GitHub Copilot | `@ai-sdk/harness-github-copilot` |
-| Grok Build | `@ai-sdk/harness-grok-build` |
-| OpenCode | `@ai-sdk/harness-opencode` |
-| Pi | `@ai-sdk/harness-pi` |
-
-Coming soon: Amp (`@ai-sdk/harness-amp`), Goose (`@ai-sdk/harness-goose`), Mastra (`@ai-sdk/harness-mastra`).
 
 ## Options / Props
 
-Adapter capabilities:
+### HarnessV2 adapters
 
-| Adapter | Runtime location | Custom tools | Custom skills | Structured output | Built-in tool approval | Built-in tool filtering | Image input | History access |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Claude Code | Sandbox bridge | Yes | Yes | Yes | Yes | Yes | Yes | No |
-| Cline | Host process | Yes | Yes | Yes | Yes | Yes | Yes | No |
-| Codex | Sandbox bridge | Yes | Yes | Yes | No | No | Yes | No |
-| Cursor | Sandbox via ACP | Yes | Yes | No | No | No | Yes | No |
-| Deep Agents | Sandbox bridge | Yes | Yes | Yes | Yes | Yes (via auto-rejection) | Yes | No |
-| fx | Host process | Yes | Yes | Yes | Yes | Yes | Yes | No |
-| GitHub Copilot | Sandbox via ACP | Yes | Yes | No | No | No | Yes | No |
-| Grok Build | Sandbox via ACP | Yes | Yes | Yes | No | No | Yes | No |
-| OpenCode | Sandbox bridge | Yes | Yes | Yes | Yes | Yes | Yes | No |
-| Pi | Host process | Yes | Yes | No | Yes | Yes | Yes | No |
+Native durability, steering, granular session controls, and unified approval policies.
+
+| Adapter | Package |
+| --- | --- |
+| AI SDK | `@ai-sdk/harness-ai-sdk` |
+| Claude Code | `@ai-sdk/harness-claude-code` |
+| Codex | `@ai-sdk/harness-codex` |
+| fx | `@ai-sdk/harness-fx` |
+| OpenCode | `@ai-sdk/harness-opencode` |
+| Pi | `@ai-sdk/harness-pi` |
+
+### HarnessV1 adapters
+
+Still on the legacy specification; the official page says they will be migrated to V2 soon.
+
+| Adapter | Package |
+| --- | --- |
+| Cline | `@ai-sdk/harness-cline` |
+| Cursor | `@ai-sdk/harness-cursor` |
+| Deep Agents | `@ai-sdk/harness-deepagents` |
+| GitHub Copilot | `@ai-sdk/harness-github-copilot` |
+| Grok Build | `@ai-sdk/harness-grok-build` |
+
+Coming soon: Amp (`@ai-sdk/harness-amp`), Goose (`@ai-sdk/harness-goose`), Mastra (`@ai-sdk/harness-mastra`).
+
+### Capabilities
+
+| Adapter | Runtime location | Durable execution | Steering | Structured output | Image input |
+| --- | --- | --- | --- | --- | --- |
+| AI SDK | Host process, or browser | Yes | Yes | Yes | Yes |
+| Claude Code | Sandbox CLI | Yes | Yes | Yes | Yes |
+| Codex | Sandbox CLI | Yes | Yes | Yes | Yes |
+| fx | Host process, or browser | Yes | Yes | Yes | Yes |
+| OpenCode | Host process | Yes | Yes | No | Yes |
+| Pi | Host process | Yes | Yes | No | Yes |
+| Cline | Host process | No | No | Yes | Yes |
+| Cursor | Sandbox via ACP | No | No | No | Yes |
+| Deep Agents | Sandbox bridge | No | No | Yes | Yes |
+| GitHub Copilot | Sandbox via ACP | No | No | No | Yes |
+| Grok Build | Sandbox via ACP | No | No | No | Yes |
 
 ## Notes
 
 - Stability: harness packages are experimental.
-- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-adapters (ai@7.0.173). Changes since ai@7.0.142: new "Image input" column (Yes for all adapters); fx is now listed as a host-process runtime with structured output and built-in tool filtering.
-- The capability table above renders check / cross marks from the official page as Yes / No.
-- The Codex row's "Built-in tool filtering: No" follows the official table; the Codex adapter page itself describes activeTools / inactiveTools filtering for bash, webSearch, apply_patch and view_image (see [codex-harness.md](./codex-harness.md)).
-- Only Claude Code and Codex have dedicated pages in this skill (`claude-code-harness.md`, `codex-harness.md`); other adapter pages on ai-sdk.dev are not captured here.
+- The capability table renders the check / cross marks of the official page as Yes / No.
+- Dedicated pages in this skill: [AI SDK](./ai-sdk-harness.md), [Claude Code](./claude-code-harness.md), [Codex](./codex-harness.md). The other adapter pages on ai-sdk.dev are not captured here.
+- The `HarnessV1` adapters are used with the V1 API; see [Migrating from V1 to V2](./harness-migration-v1-to-v2.md).
+- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-adapters (ai@7.1.19, retrieved 2026-12-24)
 - Distance: adapters drive Claude Code / Codex / similar runtimes through the AI SDK; for those products' own docs see anthropic-claude-code*, anthropic-agent-sdk and openai-codex.
 - Distance: the Grok Build harness adapter (`@ai-sdk/harness-grok-build`) is the AI SDK side; Grok Build itself (the `grok` CLI, configuration, ACP) is covered by the xai-grok-build skill.
 
@@ -63,5 +94,6 @@ Adapter capabilities:
 
 - [HarnessAgent](./harness-agent.md)
 - [Harness providers](./harness-providers.md)
+- [AI SDK harness](./ai-sdk-harness.md)
 - [Claude Code harness](./claude-code-harness.md)
 - [Codex harness](./codex-harness.md)

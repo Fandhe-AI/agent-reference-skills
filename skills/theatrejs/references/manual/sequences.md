@@ -30,7 +30,7 @@ onChange(sheet.sequence.pointer.playing, (isPlaying) => {
 })
 ```
 
-## API
+## Options / Props
 
 ### `sequence.play(opts?)`
 
@@ -39,8 +39,8 @@ onChange(sheet.sequence.pointer.playing, (isPlaying) => {
 | `rate` | `number` | Playback speed multiplier (default `1`) |
 | `range` | `[number, number]` | Start and end positions in seconds |
 | `iterationCount` | `number` | Repeat count; use `Infinity` for looping |
-| `direction` | `'normal' \| 'reverse' \| 'alternateReverse'` | Playback direction |
-| `rafDriver` | `RafDriver` | Custom animation frame driver (v0.6.0+) |
+| `direction` | `'normal' \| 'reverse' \| 'alternate' \| 'alternateReverse'` | Playback direction |
+| `rafDriver` | `IRafDriver` | Custom animation frame driver (v0.6.0+) |
 
 Returns `Promise<boolean>` — resolves `true` on natural completion, `false` if interrupted.
 
@@ -61,6 +61,7 @@ Provides reactive access to sequence state. Useful sub-paths:
 | `sequence.pointer.position` | `number` | Current position |
 | `sequence.pointer.playing` | `boolean` | Whether sequence is playing |
 | `sequence.pointer.length` | `number` | Total sequence duration |
+| `sequence.pointer.subUnitsPerUnit` | `number` | Sub-unit grid resolution (v0.7.2+) |
 
 Use with `onChange()` or `val()` from `@theatre/core`.
 
@@ -70,6 +71,7 @@ Use with `onChange()` or `val()` from `@theatre/core`.
 - Aggregate keyframes on compound props move all child keyframes together
 - `sequence.play()` returns a Promise; chain `.then()` to trigger actions after animation completes
 - Use `rafDriver` option to synchronize with other libraries (e.g., `@react-three/fiber`)
+- Source: https://www.theatrejs.com/docs/latest/manual/sequences (fetched 2026-12-24), https://www.theatrejs.com/docs/latest/api/core and https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts
 
 ## Related
 

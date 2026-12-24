@@ -52,7 +52,7 @@ npm create cloudflare@latest -- --template <SOURCE>
 npm create cloudflare@latest -- my-react-app --framework=react
 ```
 
-Values shown in the framework guides: `react`, `react-router`, `next`, `astro`, `vue`, `svelte` (SvelteKit guide), `nuxt`, `angular`, `gatsby`, `qwik`, `analog`, `docusaurus`, `waku`, `tanstack-start`. Replace the project name and value accordingly.
+Values shown in the framework guides: `react-router`, `next`, `astro`, `vue`, `svelte` (SvelteKit guide), `nuxt`, `gatsby`, `qwik`, `analog`, `docusaurus`, `waku`, `tanstack-start`. The `react` value used above is still shown on the static assets page (https://developers.cloudflare.com/workers/static-assets/), but the individual React and Angular guides moved to `cf init`, so no `angular` value is shown (see Notes). Replace the project name and value accordingly.
 
 ## Create a framework project (variants with extra flags)
 
@@ -77,5 +77,6 @@ Hono API + React SPA with the Cloudflare Vite plugin.
 ## Notes
 
 - The Waku guide writes the command as `npm create cloudflare@latest my-waku-app -- --framework=waku` (project name before `--`), unlike the other guides.
+- The individual React and Angular guides now use Vite / Angular CLI plus `cf init .` instead of C3 (checked at cloudflare-docs production 548ef49a0, fetched 2026-12-24); see `references/framework-guides/react-vite.md` and `overview.md`.
 - The Hono guide has no Hono-specific flag; it uses the shared `vite-react-template` template.
 - Run the first `wrangler dev` / `wrangler deploy` steps after creation per the cloudflare-wrangler skill.

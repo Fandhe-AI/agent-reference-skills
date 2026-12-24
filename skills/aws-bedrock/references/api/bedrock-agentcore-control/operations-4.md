@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json
 ---
 
 # Amazon Bedrock AgentCore Control operations (bedrock-agentcore-control) (part 4/4)
@@ -53,7 +53,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `PUT /runtimes/{agentRuntimeId}/` (success 202)
 - CLI: `aws bedrock-agentcore-control update-agent-runtime`
 - boto3: `update_agent_runtime` (client `bedrock-agentcore-control`)
-- IAM actions: `bedrock-agentcore:PassCapacityProvider`, `bedrock-agentcore:UpdateAgentRuntime`, `iam:PassRole`
+- IAM actions: `bedrock-agentcore:PassCapacityProvider`, `bedrock-agentcore:UpdateAgentRuntime`, `iam:PassRole`, `iam:PassWorkloadIdentityTemplate`
 - Idempotent
 
 Request (`UpdateAgentRuntimeRequest`):
@@ -79,6 +79,7 @@ Request (`UpdateAgentRuntimeRequest`):
 | `resourceConfigurations` | list<[ResourceConfiguration](shapes-3.md#resourceconfiguration)> | body | no | length ..1 | The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration. |
 | `clientToken` | string | body | no | length 33..256; pattern `^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$` | A unique, case-sensitive identifier to ensure idempotency of the request. |
 | `cpuConfigurations` | list<[CpuConfiguration](shapes-1.md#cpuconfiguration)> | body | no | length ..1 | The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2. |
+| `workloadIdentityTemplateArn` | string | body | no | length 1..1011; pattern `^arn:aws(-[^:]+)?:iam::([0-9]{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the `iam:PassWorkloadIdentityTemplate` permission to pass it. |
 
 Response (`UpdateAgentRuntimeResponse`):
 
@@ -87,6 +88,7 @@ Response (`UpdateAgentRuntimeResponse`):
 | `agentRuntimeArn` | string | body | pattern `^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10}$` | The Amazon Resource Name (ARN) of the updated AgentCore Runtime. |
 | `agentRuntimeId` | string | body | pattern `^[a-zA-Z][a-zA-Z0-9_]{0,99}-[a-zA-Z0-9]{10}$` | The unique identifier of the updated AgentCore Runtime. |
 | `workloadIdentityDetails` | [WorkloadIdentityDetails](shapes-5.md#workloadidentitydetails) | body |  | The workload identity details for the updated AgentCore Runtime. |
+| `workloadIdentityTemplateArn` | string | body | length 1..1011; pattern `^arn:aws(-[^:]+)?:iam::([0-9]{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses. |
 | `agentRuntimeVersion` | string | body | length 1..5; pattern `^([1-9][0-9]{0,4})$` | The version of the updated AgentCore Runtime. |
 | `createdAt` | timestamp | body |  | The timestamp when the AgentCore Runtime was created. |
 | `lastUpdatedAt` | timestamp | body |  | The timestamp when the AgentCore Runtime was last updated. |
@@ -352,7 +354,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `PUT /gateways/{gatewayIdentifier}/` (success 202)
 - CLI: `aws bedrock-agentcore-control update-gateway`
 - boto3: `update_gateway` (client `bedrock-agentcore-control`)
-- IAM actions: `bedrock-agentcore:CreateGateway`, `bedrock-agentcore:UpdateGateway`, `iam:PassRole`
+- IAM actions: `bedrock-agentcore:CreateGateway`, `bedrock-agentcore:UpdateGateway`, `iam:PassRole`, `iam:PassWorkloadIdentityTemplate`
 - Idempotent
 
 Request (`UpdateGatewayRequest`):
@@ -374,6 +376,7 @@ Request (`UpdateGatewayRequest`):
 | `exceptionLevel` | [ExceptionLevel](shapes-1.md#exceptionlevel) | body | no |  | The level of detail in error messages returned when invoking the gateway.<br>- If the value is `DEBUG`, granular exception messages are returned to help a user debug the gateway.<br>- If the value is omitted, a generic error message is returned to the end user. |
 | `wafConfiguration` | [WafConfiguration](shapes-5.md#wafconfiguration) | body | no |  | The updated Amazon Web Services WAF configuration for the gateway. |
 | `domainOverride` | [DomainOverride](shapes-1.md#domainoverride) | body | no |  | The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain. |
+| `workloadIdentityTemplateArn` | string | body | no | length 1..1011; pattern `^arn:aws(-[^:]+)?:iam::([0-9]{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$` | The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity. |
 
 Response (`UpdateGatewayResponse`):
 
@@ -402,6 +405,7 @@ Response (`UpdateGatewayResponse`):
 | `webAclArn` | string | body | length 1..2048; pattern `^arn:[a-z0-9\-]+:wafv2:[a-z0-9\-]+:[0-9]{12}:regional/webacl/.+$` | The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway. |
 | `wafConfiguration` | [WafConfiguration](shapes-5.md#wafconfiguration) | body |  | The Amazon Web Services WAF configuration for the gateway. |
 | `domainOverride` | [DomainOverride](shapes-1.md#domainoverride) | body |  | The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. |
+| `workloadIdentityTemplateArn` | string | body | length 1..1011; pattern `^arn:aws(-[^:]+)?:iam::([0-9]{12}\|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$` | The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-4.md#servicequotaexceededexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
 
@@ -492,7 +496,7 @@ Request (`UpdateGatewayTargetRequest`):
 | `name` | string | body | no | pattern `^([0-9a-zA-Z][-]?){1,100}$`; sensitive | The updated name for the gateway target. |
 | `description` | string | body | no | length 1..200; sensitive | The updated description for the gateway target. |
 | `targetConfiguration` | [TargetConfiguration](shapes-4.md#targetconfiguration) | body | yes |  |  |
-| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-2.md#credentialproviderconfiguration)> | body | no | length 1..1 | The updated credential provider configurations for the gateway target. |
+| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-5.md#credentialproviderconfiguration)> | body | no | length 1..1 | The updated credential provider configurations for the gateway target. |
 | `metadataConfiguration` | [MetadataConfiguration](shapes-2.md#metadataconfiguration) | body | no |  | Configuration for HTTP header and query parameter propagation to the gateway target. |
 | `privateEndpoint` | [PrivateEndpoint](shapes-4.md#privateendpoint) | body | no |  | The private endpoint configuration for the gateway target. Use this to connect the gateway to private resources in your VPC. |
 | `certificateConfigurations` | list<[CertificateConfiguration](shapes-4.md#certificateconfiguration)> | body | no | length 1..1 | The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update. |
@@ -510,7 +514,7 @@ Response (`UpdateGatewayTargetResponse`):
 | `name` | string | body | pattern `^([0-9a-zA-Z][-]?){1,100}$`; sensitive | The updated name of the gateway target. |
 | `description` | string | body | length 1..200; sensitive | The updated description of the gateway target. |
 | `targetConfiguration` | [TargetConfiguration](shapes-4.md#targetconfiguration) | body |  |  |
-| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-2.md#credentialproviderconfiguration)> | body | length 1..1 | The updated credential provider configurations for the gateway target. |
+| `credentialProviderConfigurations` | list<[CredentialProviderConfiguration](shapes-5.md#credentialproviderconfiguration)> | body | length 1..1 | The updated credential provider configurations for the gateway target. |
 | `lastSynchronizedAt` | timestamp | body |  | The date and time at which the targets were last synchronized. |
 | `metadataConfiguration` | [MetadataConfiguration](shapes-2.md#metadataconfiguration) | body |  | The metadata configuration that was applied to the gateway target. |
 | `privateEndpoint` | [PrivateEndpoint](shapes-4.md#privateendpoint) | body |  | The private endpoint configuration for the gateway target. |
@@ -527,7 +531,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `PATCH /harnesses/{harnessId}` (success 200)
 - CLI: `aws bedrock-agentcore-control update-harness`
 - boto3: `update_harness` (client `bedrock-agentcore-control`)
-- IAM actions: `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:GetMemory`, `bedrock-agentcore:UpdateAgentRuntime`, `bedrock-agentcore:UpdateHarness`, `bedrock-agentcore:UpdateMemory`, `iam:PassRole`
+- IAM actions: `bedrock-agentcore:CreateAgentRuntime`, `bedrock-agentcore:CreateAgentRuntimeEndpoint`, `bedrock-agentcore:GetAgentRuntime`, `bedrock-agentcore:GetMemory`, `bedrock-agentcore:UpdateAgentRuntime`, `bedrock-agentcore:UpdateHarness`, `bedrock-agentcore:UpdateMemory`, `iam:PassRole`
 - Idempotent
 
 Request (`UpdateHarnessRequest`):
@@ -821,7 +825,7 @@ Response (`UpdatePolicyResponse`):
 | `policyEngineId` | string | body | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The identifier of the policy engine managing the updated policy. |
 | `createdAt` | timestamp | body |  | The original creation timestamp of the policy. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy was last updated. |
-| `policyArn` | string | body | length 96..203; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of the updated policy. |
+| `policyArn` | string | body | length 95..202; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of the updated policy. |
 | `status` | [PolicyStatus](shapes-3.md#policystatus) | body |  | The current status of the updated policy. |
 | `enforcementMode` | [EnforcementMode](shapes-1.md#enforcementmode) | body | model default `"ACTIVE"` | The current enforcement mode of the updated policy. |
 | `definition` | [PolicyDefinition](shapes-3.md#policydefinition) | body |  | The updated Cedar or Dogwood policy statement. |
@@ -845,6 +849,7 @@ Request (`UpdatePolicyEngineRequest`):
 |---|---|---|---|---|---|
 | `policyEngineId` | string | uri | yes | length 12..59; pattern `^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$` | The unique identifier of the policy engine to be updated. |
 | `description` | [UpdatedDescription](shapes-4.md#updateddescription) | body | no |  | The new description for the policy engine. |
+| `policyInformationProviderConfiguration` | map<string, [UpdatedPolicyInformationProviderConfiguration](shapes-5.md#updatedpolicyinformationproviderconfiguration)> | body | no | length 1..7 | Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:<br>- To register the provider or change its configuration, set the `providerConfiguration` field of the entry.<br>- To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.<br>Valid provider IDs are `CheckPoint`, `Netskope`, `PromptSecurity`, `Rubrik`, and `Zscaler`. You can't include the built-in `BedrockGuardrails` provider in this map. |
 
 Response (`UpdatePolicyEngineResponse`):
 
@@ -854,19 +859,21 @@ Response (`UpdatePolicyEngineResponse`):
 | `name` | string | body | length 1..48; pattern `^[A-Za-z][A-Za-z0-9_]*$` | The name of the updated policy engine. |
 | `createdAt` | timestamp | body |  | The original creation timestamp of the policy engine. |
 | `updatedAt` | timestamp | body |  | The timestamp when the policy engine was last updated. |
-| `policyEngineArn` | string | body | length 76..136; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of the updated policy engine. |
+| `policyEngineArn` | string | body | length 75..135; pattern `^arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}$` | The ARN of the updated policy engine. |
 | `status` | [PolicyEngineStatus](shapes-3.md#policyenginestatus) | body |  | The current status of the updated policy engine. |
 | `encryptionKeyArn` | string | body | length 1..2048; pattern `^arn:aws(\|-cn\|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$` | The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data. |
 | `description` | string | body | length 1..4096; sensitive | The updated description of the policy engine. |
 | `statusReasons` | list<string> | body |  | Additional information about the update status. |
+| `policyInformationProviderConfiguration` | map<string, [PolicyInformationProviderConfiguration](shapes-5.md#policyinformationproviderconfiguration)> | body | length 0..7 | The guardrail providers registered on the policy engine after the update, keyed by provider ID, including the built-in `BedrockGuardrails` provider. |
 
-Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-2.md#internalserverexception), [`ResourceNotFoundException`](shapes-3.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-4.md#servicequotaexceededexception), [`ThrottlingException`](shapes-4.md#throttlingexception), [`ValidationException`](shapes-5.md#validationexception)
 
 ### `UpdateRegistry`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Updates an existing registry. This operation uses PATCH semantics, so you only need to specify the fields you want to change.
 - HTTP: `PATCH /registries/{registryId}` (success 202)
-- CLI: `aws bedrock-agentcore-control update-registry`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_registry` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:UpdateRegistry`
 
@@ -900,9 +907,10 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `UpdateRegistryRecord`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Updates an existing registry record. This operation uses PATCH semantics, so you only need to specify the fields you want to change. The update is processed asynchronously and returns HTTP 202 Accepted.
 - HTTP: `PATCH /registries/{registryId}/records/{recordId}` (success 202)
-- CLI: `aws bedrock-agentcore-control update-registry-record`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_registry_record` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:UpdateRegistryRecord`, `iam:PassRole`
 
@@ -944,9 +952,10 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ### `UpdateRegistryRecordStatus`
 
+- Deprecated: Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
 - Updates the status of a registry record. Use this operation to approve, reject, or deprecate a registry record.
 - HTTP: `PATCH /registries/{registryId}/records/{recordId}/status` (success 202)
-- CLI: `aws bedrock-agentcore-control update-registry-record-status`
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `update_registry_record_status` (client `bedrock-agentcore-control`)
 - IAM actions: `bedrock-agentcore:UpdateRegistryRecordStatus`
 
@@ -1002,12 +1011,15 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore-control/service/2023-06-05/bedrock-agentcore-control-2023-06-05.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Deprecated: the operation `UpdateRegistry` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Deprecated: the operation `UpdateRegistryRecord` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
+- Deprecated: the operation `UpdateRegistryRecordStatus` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.", since "2026-10-30").
 - Mentions deprecation: output members of the operation `UpdateRegistryRecord`: the model description of `status` says "The current status of the updated registry record. Possible values include CREATING, DRAFT, APPROVED, PENDING_APPROVAL, REJECTED, DEPRECATED, UPDATING, CREATE_FAILED, and UPDATE_FAILED." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/bedrock-agentcore-control/2023-06-05/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 1 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/bedrock-agentcore-control/2023-06-05/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

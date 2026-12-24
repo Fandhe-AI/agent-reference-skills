@@ -15,7 +15,7 @@ Message types referenced by the methods listed under `references/rest/cloudnumbe
 
 ### `Attribute`
 
-- A key-value pair representing a custom attribute associated with a resource.
+- A key-value pair representing a custom attribute associated with a resource. Attributes are resource metadata used to organize and search for resources. Do not include sensitive information, such as personally identifiable information or credentials, in attribute `key` or `value`.
 - Version: v1alpha
 
 ### `CancelOperationRequest`
@@ -264,7 +264,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `attributes` | `array<Attribute>` | Optional. The attributes of the CustomRange. |
-| `description` | string | Optional. The description of the CustomRange. |
+| `description` | string | Optional. The description of the CustomRange. Do not include sensitive information, such as personally identifiable information or credentials, in the `description` field. |
 | `ipv4CidrRange` | string | Optional. The IPv4 CIDR range of the CustomRange. |
 | `ipv6CidrRange` | string | Optional. The IPv6 CIDR range of the CustomRange. |
 | `labels` | `map<string, string>` | Optional. User-defined labels. |
@@ -348,7 +348,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `customRanges` | `array<CustomRange>` | The list of CustomRanges. |
 | `nextPageToken` | string | A token to retrieve the next page of results, or empty if there are no more results in the list. |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `ListDiscoveredRangesResponse` fields
 
@@ -356,7 +356,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `discoveredRanges` | `array<DiscoveredRange>` | The list of DiscoveredRanges. |
 | `nextPageToken` | string | A token to retrieve the next page of results, or empty if there are no more results in the list. |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `ListIpamAdminScopesResponse` fields
 
@@ -364,7 +364,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `ipamAdminScopes` | `array<IpamAdminScope>` | The list of IpamAdminScopes. |
 | `nextPageToken` | string | A token to retrieve the next page of results, or empty if there are no more results in the list. |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `ListLocationsResponse` fields
 
@@ -387,7 +387,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `nextPageToken` | string | A token to retrieve the next page of results, or empty if there are no more results in the list. |
 | `orgNumberRegistries` | `array<OrgNumberRegistry>` | The list of OrgNumberRegistries. |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `ListRealmsResponse` fields
 
@@ -395,7 +395,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
 | `realms` | `array<Realm>` | The list of Realms. |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `ListRegistryBooksResponse` fields
 
@@ -403,7 +403,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
 | `registryBooks` | `array<RegistryBook>` | The list of RegistryBook |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `Location` fields
 
@@ -525,7 +525,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
 | `ranges` | `array<Range>` | Deprecated: Use results field instead. The list of Ranges matching the search query. |
 | `results` | `array<SearchIpResourcesResult>` | The list of results matching the search query. |
-| `unreachable` | `array<string>` | Locations that could not be reached. |
+| `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `SearchIpResourcesResult` fields
 
@@ -558,7 +558,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1alpha of `cloudnumberregistry` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/cloudnumberregistry.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1alpha (revision 20260826) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/cloudnumberregistry.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1alpha of `cloudnumberregistry` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/cloudnumberregistry.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1alpha (revision 20261109) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/cloudnumberregistry.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Deprecated: `SearchIpResourcesResponse.ranges` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use results field instead."

@@ -129,3 +129,4 @@ SET FOREIGN_KEY_CHECKS=1;
 - [known-issues.md](./known-issues.md)
 - [features.md](./features.md)
 - [replication.md](./replication.md)
+- [migrate-xtrabackup-physical-file.md](./migrate-xtrabackup-physical-file.md)

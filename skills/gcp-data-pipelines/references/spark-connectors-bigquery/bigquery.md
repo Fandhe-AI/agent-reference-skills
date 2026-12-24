@@ -38,6 +38,11 @@ word_count.write.format('bigquery') \
 - The source also links the Spark example, a Java MapReduce example, the Hive BigQuery connector page and a Console walkthrough.
 - Source: https://docs.cloud.google.com/managed-spark/docs/concepts/connectors/bigquery (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
+### Query pushdown in newer cluster images
+
+- Cluster images `2.2.93` and `2.3.42` ship Spark BigQuery connector `0.34.2` and `0.42.5`. Both remove full query pushdown (`enablePushdownSession` has no effect); column projection and predicate pushdown remain supported.
+- Source: https://docs.cloud.google.com/managed-spark/docs/release-notes (retrieved 2026-12-24; December 16, 2026 entry)
+
 ## Related
 
 - [spark-bigquery-connector.md](./spark-bigquery-connector.md)

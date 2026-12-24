@@ -277,6 +277,9 @@ Arbitrary variants are format strings representing a selector in square brackets
 
 - `data-*` / `aria-*` variants are how Tailwind targets Ark UI part state (`data-[state=open]:`); component APIs live in the ark-ui skill.
 - Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/hover-focus-and-other-states.mdx` (fetched 2026-10-16). The long per-variant demos and the pseudo-class reference examples are condensed to the quick reference table above.
+- Since v4.3.4 the generated CSS for `group-*` is `:is(<group selector> &)` and for `peer-*` is `:is(<peer selector> ~ &)`; the quick reference table above still shows the forms from the docs (CHANGELOG 4.3.4; `packages/tailwindcss/src/variants.ts` at tag `v4.3.5`).
+- Source: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.5/CHANGELOG.md (fetched 2026-12-24)
+- Source: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.5/packages/tailwindcss/src/variants.ts (fetched 2026-12-24)
 
 ## Related
 

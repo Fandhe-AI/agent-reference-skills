@@ -32,7 +32,8 @@ vercel upgrade --no-bypass-min-release-age
 
 ## Notes
 
-- Detects the package manager used to install the CLI and runs the matching upgrade command
+- The standalone CLI downloads the latest release directly. A global package is updated with npm, pnpm, Yarn, or Bun, and Homebrew with `brew upgrade vercel`; `vercel upgrade` keeps the current installation method. To switch from a package manager, install the standalone CLI (see overview.md)
+- Automatic updates run only after a successful interactive command; the CLI skips them in CI, in agent and non-interactive sessions, and after a nonzero exit
 - Package-manager upgrades update the `vercel` package (Node.js or native execution), not the legacy `@vercel/vc-native` wrapper; if you installed `@vercel/vc-native` directly, migrate to `vercel` first (see overview.md)
 - If `vercel upgrade` can't detect a supported global package-manager installation it exits with an error; update with the package manager that installed it. Use `--dry-run` to inspect the command
 - Release notes (vercel@65.4.0): `vercel` runs the one package each platform maps to: the native binary on macOS and Linux x64/arm64, and `@vercel/cli-support` on Windows and every other platform. The native binary became the default (for that release `VERCEL_CLI_USE_NATIVE_BINARY=0` or a persisted `useNativeBinary: false` still opted out). `nativeBinaryAutoOptIn` and `vercel upgrade --enable-binary` / `--disable-binary` are removed.
@@ -42,9 +43,11 @@ vercel upgrade --no-bypass-min-release-age
 
 - If npm/pnpm minimum release age blocks the newest release, `vercel upgrade` does not install it and offers two options: keep the check (`vercel upgrade latest`) or skip it (`--bypass-min-release-age`).
 - Earlier docs listed `--enable-auto`, `--disable-auto`, and `--format json`; the current official page documents `--autoupdate`, `--no-autoupdate`, and `--json`. `--enable-binary` / `--disable-binary` are not on the current page and were removed in vercel@65.4.0.
-- Source: https://vercel.com/docs/cli/upgrade (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@69.5.0): the standalone CLI checks for a new version in the background every 30 minutes while you use it and shows a reminder at most once a day. Automatic installation now requires explicit opt-in with `vercel upgrade --autoupdate`. Agents can read the cached status with `vercel version --json`.
+- Source: https://vercel.com/docs/cli/upgrade (fetched 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 
 - [overview.md](./overview.md)
+- [version.md](./version.md)

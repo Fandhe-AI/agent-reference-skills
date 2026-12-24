@@ -25,9 +25,9 @@ vercel drains update drn_example --encryption AES256 --no-kms-key
 vercel drains update drn_example --url s3://my-bucket/vercel-logs/v2 --compression gzip
 vercel drains pause drn_example
 vercel drains resume drn_example
-vercel drains pause drn_example --yes --json
+vercel drains pause drn_example --confirm-name drn_example --json
 vercel drains delete drn_example
-vercel drains delete drn_example --yes --json
+vercel drains delete drn_example --confirm-name drn_example --json
 ```
 
 ## Options / Props
@@ -77,7 +77,7 @@ Any data type can be sent to an HTTP endpoint or an Amazon S3 bucket. Scope opti
 | `--object-acl` | No | S3 drains only. Canned ACL: `private`, `bucket-owner-read`, or `bucket-owner-full-control`; defaults to no ACL |
 | `--json` | No | Return the created drain and an `outcome` of `created` |
 
-`update` accepts the create options except `--type`, plus `--no-kms-key` (remove the KMS key; S3 then encrypts with the AWS managed `aws/s3` key; cannot combine with `--kms-key-arn`), `--no-object-acl` (remove the object ACL; cannot combine with `--object-acl`), and `--all` / `-a` (send data from all projects again; cannot combine with `--project`). `pause` / `delete` accept `--yes` / `-y`.
+`update` accepts the create options except `--type`, plus `--no-kms-key` (remove the KMS key; S3 then encrypts with the AWS managed `aws/s3` key; cannot combine with `--kms-key-arn`), `--no-object-acl` (remove the object ACL; cannot combine with `--object-acl`), and `--all` / `-a` (send data from all projects again; cannot combine with `--project`). `pause` / `delete` take `--confirm-name <drain-id>` to confirm without a prompt (`--yes` is deprecated).
 
 ## Notes
 
@@ -87,16 +87,18 @@ Any data type can be sent to an HTTP endpoint or an Amazon S3 bucket. Scope opti
 - Audit log drains require the Enterprise plan and cover the whole team; Connect drains send Vercel Connect events (token requests, authorizations, revocations, trigger deliveries)
 - `list` / `update`: pass a drain ID from `list` wherever a command takes `<drain>`; `vercel drains` without a subcommand lists drains. Listing doesn't require a linked project; `--scope` selects another team. `pagination.next` is `null` when there are no more results
 - `inspect` text output shows only the endpoint host unless `--show-full-url` is passed. JSON output includes the full endpoint URL, which can contain credentials; signing secrets are omitted and delivery header values are redacted in JSON
-- `update`: omitted settings stay unchanged; the encoding stays unless `--encoding` is passed; when given, `--header`, `--project`, `--source`, `--environment` replace their lists rather than adding to them
-- `pause` stops delivery without deleting the drain; data generated while paused is not sent and cannot be recovered by resuming. `pause` asks for confirmation (`--yes` to confirm in scripts or with `--json`); `resume` needs none. Pausing a paused drain or resuming a running one returns `outcome: "unchanged"` with `--json`
-- `delete` is permanent; the official page says to pass `--yes` to confirm in scripts or with JSON output
+- `update`: omitted settings stay unchanged; the encoding stays unless `--encoding` is passed; when given, `--header`, `--project`, `--source`, `--environment` replace their lists rather than adding to them. If you change an HTTP drain's `--url` to a different origin, the new endpoint receives the stored headers, which can contain credentials. Review the destination before you pass `-y, --yes` to approve that change without a prompt
+- `pause` stops delivery without deleting the drain; data generated while paused is not sent and cannot be recovered by resuming. `pause` asks for confirmation; pass the drain ID to `--confirm-name` to approve without a prompt. `resume` does not require confirmation. Pausing an already paused drain or resuming an already running drain makes no change and returns `outcome: "unchanged"` with `--json`
+- `delete` is permanent; repeat the drain ID with `--confirm-name` to confirm without a prompt
 - Release notes (vercel@67.0.0): `delete` now takes an approval that names the drain, `--confirm-name <ID>`, in place of `--yes`. Before it asks, it shows the drain, its team, and the endpoint that stops receiving data. Agents can no longer delete a drain with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2), with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes and JSON, and `--yes` still works for them with a deprecation warning until the next major
 - Release notes (vercel@68.0.0): `create` / `update` can deliver to Amazon S3 (`--url s3://bucket/prefix` with `--region` and `--role-arn`; `--compression`, `--encryption`, `--kms-key-arn`, `--object-acl` as needed). New S3 drains are gzipped by default, except audit log drains. `update` removes the KMS key or the object ACL with `--no-kms-key` or `--no-object-acl`. `create --type audit-logs` creates audit log drains and `--type connect` creates Connect drains. Each `vercel drains` subcommand links its own docs section in `--help` and when it rejects its input
-- Output: with `--json`, `inspect` returns a `drain` object and mutating commands add an `outcome` (`created`, `updated`, `paused`, `resumed`, `deleted`). Without `--json`, mutating commands write the drain ID to stdout when piped; status messages go to stderr. In JSON or non-interactive mode errors go to stderr as JSON with a `reason` (for example `confirmation_required` for `pause` / `delete` without `--yes`) and a nonzero exit code
+- Output: with `--json`, `inspect` returns a `drain` object and mutating commands add an `outcome` (`created`, `updated`, `paused`, `resumed`, `deleted`). Without `--json`, mutating commands write the drain ID to stdout when piped; status messages go to stderr. In JSON or non-interactive mode errors go to stderr as JSON with a `reason` (for example `confirmation_required` for `pause` / `delete` without `--confirm-name` when the command can't prompt) and a nonzero exit code
 - If a create request fails with an unknown outcome, run `vercel drains list` before retrying
 - Global options accepted: `--cwd`, `--debug`, `--global-config`, `--help`, `--local-config`, `--no-color`, `--non-interactive`, `--scope`, `--token`, `--version`
-- Source: https://vercel.com/docs/cli/drains (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@69.0.0): `vercel drains pause` takes `--confirm-name <ID>` in place of `--yes`; agents without it get `confirmation_required` (exit `2`), and `--yes` still works for people and scripts with a deprecation warning until the next major.
+- Release notes (vercel@69.8.0): `vercel drains list` shows a drain as Failing when 80% or more of its deliveries failed, and as Errored when its status is errored.
+- Source: https://vercel.com/docs/cli/drains (fetched 2026-12-10; `pause`, `delete`, and error output sections re-checked 2026-12-24, `--url` change re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

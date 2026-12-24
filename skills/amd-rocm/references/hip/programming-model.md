@@ -5,12 +5,13 @@ The HIP programming model maps data-parallel C/C++ algorithms onto massively par
 ## Signature / Usage
 
 ```cpp
-__global__ void AddKernel(float* a, const float* b) {
-    int global_idx = threadIdx.x + blockIdx.x * blockDim.x;
-    a[global_idx] += b[global_idx];
+__global__ void AddKernel(float* a, const float* b)
+{
+  int global_idx = threadIdx.x + blockIdx.x * blockDim.x;
+
+  a[global_idx] += b[global_idx];
 }
 
-// launch: <<<grid, block, sharedMemBytes, stream>>>
 AddKernel<<<number_of_blocks, threads_per_block>>>(a, b);
 ```
 
@@ -23,7 +24,7 @@ AddKernel<<<number_of_blocks, threads_per_block>>>(a, b);
 | Block (work-group) | group of warps | Shares Local Data Share (LDS), synchronizes via barriers; up to 1024 threads typical max |
 | Grid | all blocks | Top-level launch unit; blocks scheduled non-deterministically across compute units, no direct inter-block sync |
 | Registers | per-thread | Fastest memory tier |
-| Shared memory (LDS) | per-block | Fast on-chip, ~96KB typical per CU |
+| Shared memory (LDS) | per-block | Fast on-chip; 64 KiB on CDNA, CDNA 2, and CDNA 3, and 160 KiB on CDNA 4 |
 | Global memory (HBM) | device-wide | Large capacity, high latency; coalesced access merges transactions |
 | Constant/texture memory | device-wide, read-only | Cached, optimized for spatial locality |
 
@@ -31,8 +32,10 @@ AddKernel<<<number_of_blocks, threads_per_block>>>(a, b);
 
 - This is the AMD HIP API (`hip*` prefix), not the CUDA runtime API (`cuda*` prefix). HIP and CUDA are source-portable but not source-identical; see `porting-cuda-to-hip.md` and `hipify.md`. CUDA equivalents are covered by the separate `nvidia-cuda` skill.
 - Typical host workflow: initialize runtime and select GPU, `hipMalloc` device memory, `hipMemcpy` data, launch kernel, synchronize, copy results back, `hipFree`.
-- Execution is asynchronous by default; kernels/copies/allocations enqueue onto streams (FIFO queues), and events track cross-stream completion.
+- Kernel launches and the `*Async` copy and allocation functions enqueue onto streams (FIFO queues); `hipMalloc`, `hipMemcpy`, and `hipFree` are synchronous calls. Events track cross-stream completion.
 - Branch divergence within a warp causes lane masking (some lanes idle while others execute); uniform control flow within a warp is preferred for performance.
+- Source: https://rocm.docs.amd.com/projects/HIP/en/docs-10.2.0/understand/programming_model.html
+- Source: https://rocm.docs.amd.com/en/docs-10.2.0/reference/gpu-specs.html
 
 ## Related
 

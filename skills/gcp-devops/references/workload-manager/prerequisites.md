@@ -45,11 +45,14 @@ projects/PRIVATEPOOL_PROJECT_ID/locations/REGION/workerPools/PRIVATEPOOL_ID
 
 | Role | Deployment task |
 |------|-----------------|
-| Workload Manager Deployment Admin (Beta) | Create, modify, deploy, and view deployments. |
+| Workload Manager Deployment Admin (Beta) | Create, modify, deploy, and delete deployments. |
 | Workload Manager Deployment Viewer (Beta) | View deployments. |
+
+To create, update, actuate or delete a deployment, you also need the `iam.serviceAccounts.actAs` permission (included in the Service Account User role, `roles/iam.serviceAccountUser`) on each service account attached to the deployment.
 
 ## Notes
 
+- The `iam.serviceAccounts.actAs` requirement comes from the HTML page retrieved 2026-12-24; its `.md.txt` copy did not yet include it, and still listed "view" instead of "delete" for the Deployment Admin role.
 - When you create a deployment, Workload Manager prompts you to grant the required roles to the service agent if they are not already granted; if you can't grant them, ask an administrator to do so before creating the deployment.
 - The user-managed service account is attached to the deployment and used to call other APIs and services to create the resources the deployment requires. You can attach an existing service account or create one when configuring the deployment; Workload Manager prompts you to grant missing roles.
 - Enabling the Workload Manager API is a one-time task per project; after an administrator enables it, other users can access Workload Manager. Apply the principle of least privilege when granting roles.
@@ -60,7 +63,7 @@ projects/PRIVATEPOOL_PROJECT_ID/locations/REGION/workerPools/PRIVATEPOOL_ID
 - Quotas: supported applications often consume a large portion of resources, so you might hit quota issues. View quota values and usage, and request a higher quota if needed.
 - Private pools are covered by this skill's Cloud Build pages; VPC Service Controls by `gcp-security`; IAM service agents by `gcp-foundation`.
 - Snippet taken from https://docs.cloud.google.com/workload-manager/docs/deploy/sap/deploy-sap
-- Source: https://docs.cloud.google.com/workload-manager/docs/deploy/prerequisites (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/workload-manager/docs/deploy/prerequisites (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

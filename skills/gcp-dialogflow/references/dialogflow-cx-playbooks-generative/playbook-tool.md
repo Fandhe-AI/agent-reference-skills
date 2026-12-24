@@ -48,12 +48,14 @@ Adapted (not in the official docs): `inputParameters` / `outputParameters` (arra
 
 ### Connector tools
 
+- Connector tool OpenAPI schemas are restricted strictly to in-document local references (release notes, December 14, 2026).
 - Connector tools perform actions through connections configured in Integration Connectors. Each connector tool is configured with a single connection and one or more actions; you can create multiple tools for one connection to group different actions. Examples help agents call connector tools and use their responses.
 - Supported connector types: AlloyDB for PostgreSQL, Asana, Azure AD (Entra ID), BigQuery, Box, Cloud Search, Cloud Spanner, Cloud SQL - MySQL, Cloud SQL - PostgreSQL, Cloud SQL - SQL Server, Cloud Storage, Cloud Translation, Confluence, Couchbase, DocuSign, Dropbox, Dynamics 365, Elasticsearch, Email, Enterprise License Manager, Firestore, FreshBooks, FTP, GitHub, Gmail, Google Analytics, Google Calendar, Google Classroom, Google Cloud Natural Language, Google Contacts, Google Docs, Google Forms, Google Sheets, Google Slides, Greenplum, Instagram, Jira Cloud, Jira Service Management, Kintone, Magento, Mailchimp, MariaDB, Meta Ads, Microsoft Teams, Monday, MongoDB (version 2), Neo4j, OneDrive, Oracle DB (version 2), PayPal, PostgreSQL, Salesforce, Salesforce Marketing Cloud, SAP HANA, SAP SuccessFactors, ServiceNow, SharePoint, Shopify (version 1), Slack, Stripe, Trello, WordPress, Workday, Zendesk.
 - Create a connection from **Tools** > **Create** (select the **Connector** tool type and connector type, then **Create Connection**), or directly in Integration Connectors. Connections must be in the same location as the agent; connector tools can't be used in multi-region agents because Integration Connectors doesn't support multi-region connections.
 - Actions: entity CRUD operations (**Create**, **List**, **Update**, **Delete**, **Get**; Get fetches only a single record from an entity that has a primary key, and List with a `filterClause` is often more practical) and connector-specific actions (many connectors support `ExecuteCustomQuery`, a SQL query against the data source where entities are referenced as tables). Additional actions differ by connector type.
 - Selecting specific input / output fields for a CRUD action simplifies the action for the agent; specifying output fields reduces the tool response size to mitigate token limits.
 - Authentication: if the connection allows authentication override, configure the tool to pass through credentials from specified session parameters; the tool passes them to the data source when calling actions.
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 14, 2026; retrieved 2026-12-24)
 
 ## Related
 

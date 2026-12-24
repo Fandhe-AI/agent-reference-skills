@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm/service/2015-12-08/acm-2015-12-08.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm/service/2015-12-08/acm-2015-12-08.json
 ---
 
 # AWS Certificate Manager operations (acm) (part 1/2)
@@ -43,7 +43,7 @@ Request (`CreateAcmeDomainValidationRequest`):
 |---|---|---|---|---|
 | `IdempotencyToken` | string | no |  | A unique, case-sensitive identifier to ensure idempotency of the request. |
 | `AcmeEndpointArn` | string | yes | length 1..200; pattern `^arn:aws[a-z-]*:acm:[a-z0-9-]+:[0-9]{12}:acme-endpoint/[a-zA-Z0-9-]+$` | The Amazon Resource Name (ARN) of the ACME endpoint. |
-| `DomainName` | string | yes | length 1..253; pattern `^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)*[a-z0-9]([a-z0-9-]*[a-z0-9])?$` | The domain name to validate. |
+| `DomainName` | string | yes | length 1..253; pattern `^((?!-)[a-z0-9-]{0,62}[a-z0-9]\.)+(?!-)[a-z0-9-]{1,62}[a-z0-9]$` | The domain name to validate. |
 | `PrevalidationOptions` | [PrevalidationOptions](shapes-1.md#prevalidationoptions) | yes |  | The prevalidation options for the domain. |
 | `Tags` | list<[Tag](shapes-2.md#tag)> | no | length 1..50 | One or more tags to associate with the domain validation. |
 
@@ -191,7 +191,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.DeleteMemberCertificate`
 - CLI: `aws acm delete-member-certificate`
 - boto3: `delete_member_certificate` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:DeleteMemberCertificate`
 
 Request (`DeleteMemberCertificateInput`):
 
@@ -205,7 +205,7 @@ Response (`DeleteMemberCertificateOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `DeleteMemberCertificate`, lines 5076-5083 of the model file, verbatim): Delete a certificate in a member account
+Example from the model (`smithy.api#examples` of `DeleteMemberCertificate`, lines 5037-5044 of the model file, verbatim): Delete a certificate in a member account
 
 ```json
           {
@@ -218,7 +218,7 @@ Example from the model (`smithy.api#examples` of `DeleteMemberCertificate`, line
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DeleteMemberCertificate`, lines 5084-5096 of the model file, verbatim): Delete a certificate that is still in use
+Example from the model (`smithy.api#examples` of `DeleteMemberCertificate`, lines 5045-5057 of the model file, verbatim): Delete a certificate that is still in use
 
 ```json
           {
@@ -242,7 +242,7 @@ Example from the model (`smithy.api#examples` of `DeleteMemberCertificate`, line
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.DeleteMemberCertificateAuthority`
 - CLI: `aws acm delete-member-certificate-authority`
 - boto3: `delete_member_certificate_authority` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:DeleteMemberCertificateAuthority`
 
 Request (`DeleteMemberCertificateAuthorityInput`):
 
@@ -257,7 +257,7 @@ Response (`DeleteMemberCertificateAuthorityOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `DeleteMemberCertificateAuthority`, lines 5136-5144 of the model file, verbatim): Delete a certificate authority in a member account
+Example from the model (`smithy.api#examples` of `DeleteMemberCertificateAuthority`, lines 5097-5105 of the model file, verbatim): Delete a certificate authority in a member account
 
 ```json
           {
@@ -271,7 +271,7 @@ Example from the model (`smithy.api#examples` of `DeleteMemberCertificateAuthori
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DeleteMemberCertificateAuthority`, lines 5145-5157 of the model file, verbatim): Delete a certificate authority that is still active
+Example from the model (`smithy.api#examples` of `DeleteMemberCertificateAuthority`, lines 5106-5118 of the model file, verbatim): Delete a certificate authority that is still active
 
 ```json
           {
@@ -500,7 +500,7 @@ Errors: [`InvalidArnException`](shapes-1.md#invalidarnexception), [`RequestInPro
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.GetInventoryConfiguration`
 - CLI: `aws acm get-inventory-configuration`
 - boto3: `get_inventory_configuration` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:GetInventoryConfiguration`
 - Read-only
 
 Request (`GetInventoryConfigurationInput`):
@@ -515,7 +515,7 @@ Response (`GetInventoryConfigurationOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception)
 
-Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7100-7140 of the model file, verbatim): Get the inventory configuration
+Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7061-7101 of the model file, verbatim): Get the inventory configuration
 
 ```json
           {
@@ -561,7 +561,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7141-7175 of the model file, verbatim): Get the configuration while the ACM plan is scheduled to end
+Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7102-7136 of the model file, verbatim): Get the configuration while the ACM plan is scheduled to end
 
 ```json
           {
@@ -601,7 +601,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7176-7207 of the model file, verbatim): Get the configuration while a new ACM plan is being applied
+Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7137-7168 of the model file, verbatim): Get the configuration while a new ACM plan is being applied
 
 ```json
           {
@@ -638,7 +638,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, li
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7208-7218 of the model file, verbatim): Get the configuration before inventory is set up
+Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, lines 7169-7179 of the model file, verbatim): Get the configuration before inventory is set up
 
 ```json
           {
@@ -660,7 +660,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryConfiguration`, li
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.GetInventoryInsights`
 - CLI: `aws acm get-inventory-insights`
 - boto3: `get_inventory_insights` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:GetInventoryInsights`
 - Read-only
 
 Request (`GetInventoryInsightsInput`):
@@ -679,7 +679,7 @@ Response (`GetInventoryInsightsOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7275-7366 of the model file, verbatim): Summarize certificate expiry, issuance type, and usage across the organization
+Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7236-7327 of the model file, verbatim): Summarize certificate expiry, issuance type, and usage across the organization
 
 ```json
           {
@@ -776,7 +776,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7367-7414 of the model file, verbatim): Count certificates by their highest open finding severity
+Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7328-7375 of the model file, verbatim): Count certificates by their highest open finding severity
 
 ```json
           {
@@ -829,7 +829,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7415-7544 of the model file, verbatim): Count certificates by highest open finding severity for each certificate type
+Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7376-7505 of the model file, verbatim): Count certificates by highest open finding severity for each certificate type
 
 ```json
           {
@@ -964,7 +964,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7545-7572 of the model file, verbatim): Read insights before the first EXPIRY_WINDOW computation
+Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7506-7533 of the model file, verbatim): Read insights before the first EXPIRY_WINDOW computation
 
 ```json
           {
@@ -997,7 +997,7 @@ Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7
           },
 ```
 
-Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7573-7592 of the model file, verbatim): Request the same aggregate twice
+Example from the model (`smithy.api#examples` of `GetInventoryInsights`, lines 7534-7553 of the model file, verbatim): Request the same aggregate twice
 
 ```json
           {
@@ -1219,7 +1219,7 @@ Errors: [`InvalidArgsException`](shapes-1.md#invalidargsexception), [`Validation
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.ListInventoryFindings`
 - CLI: `aws acm list-inventory-findings`
 - boto3: `list_inventory_findings` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:ListInventoryFindings`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `Findings`
 - Read-only
 
@@ -1244,7 +1244,7 @@ Response (`ListInventoryFindingsOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10352-10400 of the model file, verbatim): List the findings of a certificate
+Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10313-10361 of the model file, verbatim): List the findings of a certificate
 
 ```json
           {
@@ -1298,7 +1298,7 @@ Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10401-10413 of the model file, verbatim): List the findings of a healthy certificate
+Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10362-10374 of the model file, verbatim): List the findings of a healthy certificate
 
 ```json
           {
@@ -1316,7 +1316,7 @@ Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10414-10426 of the model file, verbatim): List the findings of a certificate the inventory has not observed
+Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10375-10387 of the model file, verbatim): List the findings of a certificate the inventory has not observed
 
 ```json
           {
@@ -1334,7 +1334,7 @@ Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10427-10441 of the model file, verbatim): Continue with a token from another severity
+Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 10388-10402 of the model file, verbatim): Continue with a token from another severity
 
 ```json
           {
@@ -1360,7 +1360,7 @@ Example from the model (`smithy.api#examples` of `ListInventoryFindings`, lines 
 - HTTP: `POST /` with `X-Amz-Target: CertificateManager.ListInventoryRelatedResources`
 - CLI: `aws acm list-inventory-related-resources`
 - boto3: `list_inventory_related_resources` (client `acm`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `acm:ListInventoryRelatedResources`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`, items `RelatedResources`
 - Read-only
 
@@ -1383,7 +1383,7 @@ Response (`ListInventoryRelatedResourcesOutput`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-2.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `ListInventoryRelatedResources`, lines 10568-10605 of the model file, verbatim): List the resources a certificate maps to
+Example from the model (`smithy.api#examples` of `ListInventoryRelatedResources`, lines 10529-10566 of the model file, verbatim): List the resources a certificate maps to
 
 ```json
           {
@@ -1426,7 +1426,7 @@ Example from the model (`smithy.api#examples` of `ListInventoryRelatedResources`
           },
 ```
 
-Example from the model (`smithy.api#examples` of `ListInventoryRelatedResources`, lines 10606-10619 of the model file, verbatim): Continue with a token from another certificate
+Example from the model (`smithy.api#examples` of `ListInventoryRelatedResources`, lines 10567-10580 of the model file, verbatim): Continue with a token from another certificate
 
 ```json
           {
@@ -1447,12 +1447,12 @@ Example from the model (`smithy.api#examples` of `ListInventoryRelatedResources`
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/acm/service/2015-12-08/acm-2015-12-08.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `CreateAcmeDomainValidation`: `acm:CreateAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_CreateAcmeDomainValidation.html) | `CreateAcmeEndpoint`: `acm:CreateAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_CreateAcmeEndpoint.html) | `CreateAcmeExternalAccountBinding`: `acm:CreateAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_CreateAcmeExternalAccountBinding.html) | `DeleteAcmeDomainValidation`: `acm:DeleteAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteAcmeDomainValidation.html) | `DeleteAcmeEndpoint`: `acm:DeleteAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteAcmeEndpoint.html) | `DeleteAcmeExternalAccountBinding`: `acm:DeleteAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteAcmeExternalAccountBinding.html) | `DescribeAcmeAccount`: `acm:DescribeAcmeAccount` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeAccount.html) | `DescribeAcmeDomainValidation`: `acm:DescribeAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeDomainValidation.html) | `DescribeAcmeEndpoint`: `acm:DescribeAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeEndpoint.html) | `DescribeAcmeExternalAccountBinding`: `acm:DescribeAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeExternalAccountBinding.html) | `GetAcmeExternalAccountBindingCredentials`: `acm:GetAcmeExternalAccountBindingCredentials` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_GetAcmeExternalAccountBindingCredentials.html) | `ListAcmeAccounts`: `acm:ListAcmeAccounts` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeAccounts.html) | `ListAcmeDomainValidations`: `acm:ListAcmeDomainValidations` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeDomainValidations.html) | `ListAcmeEndpoints`: `acm:ListAcmeEndpoints` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeEndpoints.html) | `ListAcmeExternalAccountBindings`: `acm:ListAcmeExternalAccountBindings` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeExternalAccountBindings.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/acm/2015-12-08/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/acm/service/2015-12-08/acm-2015-12-08.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_acm.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `CreateAcmeDomainValidation`: `acm:CreateAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_CreateAcmeDomainValidation.html) | `CreateAcmeEndpoint`: `acm:CreateAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_CreateAcmeEndpoint.html) | `CreateAcmeExternalAccountBinding`: `acm:CreateAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_CreateAcmeExternalAccountBinding.html) | `DeleteAcmeDomainValidation`: `acm:DeleteAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteAcmeDomainValidation.html) | `DeleteAcmeEndpoint`: `acm:DeleteAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteAcmeEndpoint.html) | `DeleteAcmeExternalAccountBinding`: `acm:DeleteAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteAcmeExternalAccountBinding.html) | `DeleteMemberCertificate`: `acm:DeleteMemberCertificate` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteMemberCertificate.html) | `DeleteMemberCertificateAuthority`: `acm:DeleteMemberCertificateAuthority` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DeleteMemberCertificateAuthority.html) | `DescribeAcmeAccount`: `acm:DescribeAcmeAccount` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeAccount.html) | `DescribeAcmeDomainValidation`: `acm:DescribeAcmeDomainValidation` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeDomainValidation.html) | `DescribeAcmeEndpoint`: `acm:DescribeAcmeEndpoint` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeEndpoint.html) | `DescribeAcmeExternalAccountBinding`: `acm:DescribeAcmeExternalAccountBinding` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_DescribeAcmeExternalAccountBinding.html) | `GetAcmeExternalAccountBindingCredentials`: `acm:GetAcmeExternalAccountBindingCredentials` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_GetAcmeExternalAccountBindingCredentials.html) | `GetInventoryConfiguration`: `acm:GetInventoryConfiguration` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_GetInventoryConfiguration.html) | `GetInventoryInsights`: `acm:GetInventoryInsights` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_GetInventoryInsights.html) | `ListAcmeAccounts`: `acm:ListAcmeAccounts` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeAccounts.html) | `ListAcmeDomainValidations`: `acm:ListAcmeDomainValidations` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeDomainValidations.html) | `ListAcmeEndpoints`: `acm:ListAcmeEndpoints` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeEndpoints.html) | `ListAcmeExternalAccountBindings`: `acm:ListAcmeExternalAccountBindings` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListAcmeExternalAccountBindings.html) | `ListInventoryFindings`: `acm:ListInventoryFindings` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryFindings.html) | `ListInventoryRelatedResources`: `acm:ListInventoryRelatedResources` (linked to https://docs.aws.amazon.com/acm/latest/APIReference/API_ListInventoryRelatedResources.html).
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/acm/2015-12-08/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/acm/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/acm/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

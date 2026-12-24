@@ -885,7 +885,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `request` | GoogleCloudDialogflowV2beta1InitializeEncryptionSpecRequest | — |
+| `request` | GoogleCloudDialogflowV2beta1InitializeEncryptionSpecRequest | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1InitializeEncryptionSpecRequest` fields
 
@@ -928,7 +928,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | — |
 | `endInteraction` | boolean | — |
 | `events` | `array<string>` | — |
-| `followupIntentInfo` | `array<GoogleCloudDialogflowV2beta1IntentFollowupIntentInfo>` | — |
+| `followupIntentInfo` | `array<GoogleCloudDialogflowV2beta1IntentFollowupIntentInfo>` | Output only. |
 | `inputContextNames` | `array<string>` | — |
 | `isFallback` | boolean | — |
 | `liveAgentHandoff` | boolean | — |
@@ -941,7 +941,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `parentFollowupIntentName` | string | — |
 | `priority` | integer (int32) | — |
 | `resetContexts` | boolean | — |
-| `rootFollowupIntentName` | string | — |
+| `rootFollowupIntentName` | string | Output only. |
 | `trainingPhrases` | `array<GoogleCloudDialogflowV2beta1IntentTrainingPhrase>` | — |
 | `webhookState` | string enum | — Values: `WEBHOOK_STATE_UNSPECIFIED`, `WEBHOOK_STATE_ENABLED`, `WEBHOOK_STATE_ENABLED_FOR_SLOT_FILLING`. |
 
@@ -1313,7 +1313,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `name` | string | — |
+| `name` | string | Output only. |
 | `parts` | `array<GoogleCloudDialogflowV2beta1IntentTrainingPhrasePart>` | — |
 | `timesAddedCount` | integer (int32) | — |
 | `type` | string enum | — Values: `TYPE_UNSPECIFIED`, `EXAMPLE`, `TEMPLATE` (deprecated, see Notes). |
@@ -1356,8 +1356,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `answerRecord` | string | — |
-| `suggestedQuery` | GoogleCloudDialogflowV2beta1KnowledgeAssistAnswerSuggestedQuery | — |
+| `answerRecord` | string | Output only. |
+| `suggestedQuery` | GoogleCloudDialogflowV2beta1KnowledgeAssistAnswerSuggestedQuery | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1KnowledgeAssistAnswerKnowledgeAnswer` fields
 
@@ -1473,7 +1473,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `doneTime` | string (google-datetime) | — |
 | `exportOperationMetadata` | GoogleCloudDialogflowV2beta1ExportOperationMetadata | — |
 | `knowledgeBase` | string | — |
-| `state` | string enum | — Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`. |
+| `state` | string enum | Output only. Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`. |
 
 ### `GoogleCloudDialogflowV2beta1ListAnswerRecordsResponse` fields
 
@@ -1626,15 +1626,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `content` | string | — |
-| `createTime` | string (google-datetime) | — |
+| `createTime` | string (google-datetime) | Output only. |
 | `languageCode` | string | — |
-| `messageAnnotation` | GoogleCloudDialogflowV2beta1MessageAnnotation | — |
+| `messageAnnotation` | GoogleCloudDialogflowV2beta1MessageAnnotation | Output only. |
 | `name` | string | — |
-| `participant` | string | — |
-| `participantRole` | string enum | — Values: `ROLE_UNSPECIFIED`, `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`. |
+| `participant` | string | Output only. |
+| `participantRole` | string enum | Output only. Values: `ROLE_UNSPECIFIED`, `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`. |
 | `responseMessages` | `array<GoogleCloudDialogflowV2beta1ResponseMessage>` | — |
 | `sendTime` | string (google-datetime) | — |
-| `sentimentAnalysis` | GoogleCloudDialogflowV2beta1SentimentAnalysisResult | — |
+| `sentimentAnalysis` | GoogleCloudDialogflowV2beta1SentimentAnalysisResult | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1MessageAnnotation` fields
 
@@ -1706,10 +1706,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `allowedSipTrunks` | GoogleCloudDialogflowV2beta1PhoneNumberAllowedSipTrunks | — |
 | `conversationProfile` | string | — |
-| `lifecycleState` | string enum | — Values: `LIFECYCLE_STATE_UNSPECIFIED`, `ACTIVE`, `DELETE_REQUESTED`. |
+| `lifecycleState` | string enum | Output only. Values: `LIFECYCLE_STATE_UNSPECIFIED`, `ACTIVE`, `DELETE_REQUESTED`. |
 | `name` | string | — |
-| `phoneNumber` | string | — |
-| `purgeTime` | string (google-datetime) | — |
+| `phoneNumber` | string | Output only. |
+| `purgeTime` | string (google-datetime) | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1PhoneNumberAllowedSipTrunks` fields
 
@@ -1722,9 +1722,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `initTime` | string (google-datetime) | — |
-| `optionsLatency` | string (google-duration) | — |
-| `probeStatus` | string enum | — Values: `PROBE_STATUS_UNSPECIFIED`, `PROBE_STATUS_SUCCESS`, `PROBE_STATUS_FAILED`. |
+| `initTime` | string (google-datetime) | Output only. |
+| `optionsLatency` | string (google-duration) | Output only. |
+| `probeStatus` | string enum | Output only. Values: `PROBE_STATUS_UNSPECIFIED`, `PROBE_STATUS_SUCCESS`, `PROBE_STATUS_FAILED`. |
 
 ### `GoogleCloudDialogflowV2beta1QueryInput` fields
 
@@ -1971,9 +1971,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `endIndex` | integer (int32) | — |
-| `startIndex` | integer (int32) | — |
-| `text` | string | — |
+| `endIndex` | integer (int32) | Output only. |
+| `startIndex` | integer (int32) | Output only. |
+| `text` | string | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1Sentiment` fields
 
@@ -1993,7 +1993,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `queryTextSentiment` | GoogleCloudDialogflowV2beta1Sentiment | — |
-| `status` | GoogleRpcStatus | — |
+| `status` | GoogleRpcStatus | Output only. |
 
 ### `GoogleCloudDialogflowV2beta1ServiceLatency` fields
 
@@ -2021,6 +2021,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v3, v2, v3beta1, v2beta1 of `dialogflow` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dialogflow.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v3 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3.json, v2 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2.json, v3beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3beta1.json, v2beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- `Output only.` marks a field that has `readOnly: true` in the pinned Discovery documents linked on the `Generated from` line (they give no description for these fields). The Discovery API defines `readOnly` (`JsonSchema.readOnly` in discovery.v1.json, same commit, https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/discovery.v1.json) as: "The value is read-only, generated by the service. The value cannot be modified by the client. If the value is included in a POST, PUT, or PATCH request, it is ignored by the service." This is the general definition; how the Dialogflow API handles such a field in a request was not tested.
 - Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; search this category's pages for that exact type name (README.md lists only the first and last type of each page), if it is not there, search the `schemas` of the pinned Discovery document that the referencing type came from (its `Version` line and the `Generated from` line) for the full `$ref` name, and do not assume that a type of another version applies to the method.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.

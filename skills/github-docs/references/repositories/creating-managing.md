@@ -68,6 +68,21 @@ curl -X POST \
   }'
 ```
 
+### SHA-256 リポジトリ（public preview）
+
+作成時にハッシュアルゴリズムを SHA-1（既定）か SHA-256 から選べる（Web UI、REST API の `hash_algorithm`、`gh repo create --hash-algorithm sha256`（gh 2.107.0 以降））。
+
+```shell
+# Create a repository that uses SHA-256 object IDs
+gh repo create my-project --private --hash-algorithm sha256
+```
+
+- 作成後は変更できない。既存の SHA-1 リポジトリはその場で変換できない
+- ハッシュアルゴリズムが異なるリポジトリ間では push / fetch できない。clone と fork は元のリポジトリと同じアルゴリズムになる
+- Git 2.30 以降が必要。空の SHA-256 リポジトリの clone は Git 2.41 以降
+- object ID は 64 桁の 16 進（SHA-1 は 40 桁）。`push` Webhook の all-zero ID を含め、ID を読むツールは両方の長さに対応させる
+- 既存の Git リポジトリを取り込む場合は `git rev-parse --show-object-format` で確認し、同じアルゴリズムを選ぶ
+
 ### URL パラメータによるフォーム事前入力
 
 `https://github.com/new` に URL パラメータを付与して、リポジトリ作成フォームを事前入力できます:
@@ -166,6 +181,11 @@ gh repo fork OWNER/REPO --clone
 curl -H "Authorization: Bearer TOKEN" \
   "https://api.github.com/repos/OWNER/REPO/activity?time_period=month&activity_type=push_force_pushes"
 ```
+
+## Notes
+
+- Source: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories#about-sha-256-repositories （2026-12-24 取得）
+- Source: https://github.blog/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/ （2026-12-24 取得）
 
 ## 参考リンク
 

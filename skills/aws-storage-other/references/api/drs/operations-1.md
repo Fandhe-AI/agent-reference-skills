@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/drs/service/2020-02-26/drs-2020-02-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/drs/service/2020-02-26/drs-2020-02-26.json
 ---
 
 # Elastic Disaster Recovery Service operations (drs) (part 1/2)
@@ -723,6 +723,7 @@ Response (`SourceServer`):
 | `reversedDirectionSourceServerArn` | string | body | length 20..2048; pattern `^arn:(?:[0-9a-zA-Z_-]+:){3}([0-9]{12,}):source-server/(s-[0-9a-zA-Z]{17})$` | For EC2-originated Source Servers which have been failed over and then failed back, this value will mean the ARN of the Source Server on the opposite replication direction. |
 | `sourceNetworkID` | string | body | length 20..20; pattern `^sn-[0-9a-zA-Z]{17}$` | ID of the Source Network which is protecting this Source Server's network. |
 | `agentVersion` | string | body | pattern `^[0-9]{1,5}.[0-9]{1,5}.[0-9]{1,5}(.[0-9]{4}.[0-9]{3}.[0-9]{4})?$` | The version of the DRS agent installed on the source server |
+| `multiAzEnabledType` | string | body |  | Specifies whether Multi-AZ is enabled for the source server. |
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`UninitializedAccountException`](shapes-1.md#uninitializedaccountexception)
 
@@ -1242,7 +1243,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - Deprecated: WARNING: RetryDataReplication is deprecated
 - WARNING: RetryDataReplication is deprecated. Causes the data replication initiation sequence to begin immediately upon next Handshake for the specified Source Server ID, regardless of when the previous initiation started. This command will work only if the Source Server is stalled or is in a DISCONNECTED or STOPPED state.
 - HTTP: `POST /RetryDataReplication` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `retry_data_replication` (client `drs`)
 - IAM actions: `drs:RetryDataReplication`
 
@@ -1270,6 +1271,7 @@ Response (`SourceServer`):
 | `reversedDirectionSourceServerArn` | string | body | length 20..2048; pattern `^arn:(?:[0-9a-zA-Z_-]+:){3}([0-9]{12,}):source-server/(s-[0-9a-zA-Z]{17})$` | For EC2-originated Source Servers which have been failed over and then failed back, this value will mean the ARN of the Source Server on the opposite replication direction. |
 | `sourceNetworkID` | string | body | length 20..20; pattern `^sn-[0-9a-zA-Z]{17}$` | ID of the Source Network which is protecting this Source Server's network. |
 | `agentVersion` | string | body | pattern `^[0-9]{1,5}.[0-9]{1,5}.[0-9]{1,5}(.[0-9]{4}.[0-9]{3}.[0-9]{4})?$` | The version of the DRS agent installed on the source server |
+| `multiAzEnabledType` | string | body |  | Specifies whether Multi-AZ is enabled for the source server. |
 
 Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`UninitializedAccountException`](shapes-1.md#uninitializedaccountexception), [`ValidationException`](shapes-1.md#validationexception)
 
@@ -1458,33 +1460,15 @@ Response (`StartSourceNetworkReplicationResponse`):
 
 Errors: [`ConflictException`](shapes-1.md#conflictexception), [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`UninitializedAccountException`](shapes-1.md#uninitializedaccountexception)
 
-### `StopFailback`
-
-- Stops the failback process for a specified Recovery Instance. This changes the Failback State of the Recovery Instance back to FAILBACK_NOT_STARTED.
-- HTTP: `POST /StopFailback` (success 200)
-- CLI: `aws drs stop-failback`
-- boto3: `stop_failback` (client `drs`)
-- IAM actions: `drs:StopFailback`
-
-Request (`StopFailbackRequest`):
-
-| Name | Type | In | Required | Constraints | Description |
-|---|---|---|---|---|---|
-| `recoveryInstanceID` | string | body | yes | length 10..19; pattern `^i-[0-9a-fA-F]{8,}$` | The ID of the Recovery Instance we want to stop failback for. |
-
-Response: none
-
-Errors: [`InternalServerException`](shapes-1.md#internalserverexception), [`ResourceNotFoundException`](shapes-1.md#resourcenotfoundexception), [`ThrottlingException`](shapes-1.md#throttlingexception), [`UninitializedAccountException`](shapes-1.md#uninitializedaccountexception)
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/drs/service/2020-02-26/drs-2020-02-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/drs/service/2020-02-26/drs-2020-02-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `RetryDataReplication` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "WARNING: RetryDataReplication is deprecated").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `RetryRecoveryPlanExecutionStep`: `drs:RetryRecoveryPlanExecutionStep` (linked to https://docs.aws.amazon.com/drs/latest/APIReference/API_RetryRecoveryPlanExecutionStep.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/drs/2020-02-26/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/drs/2020-02-26/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/drs/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/drs/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

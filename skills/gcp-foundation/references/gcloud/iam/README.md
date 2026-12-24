@@ -33,6 +33,12 @@
 | gcloud iam workforce-pools delete | 3 commands (alpha, beta, ga); iam workforce-pools delete … | [iam-workforce-pools-delete.md](./iam-workforce-pools-delete.md) |
 | gcloud iam workforce-pools describe | 3 commands (alpha, beta, ga); iam workforce-pools describe … | [iam-workforce-pools-describe.md](./iam-workforce-pools-describe.md) |
 | gcloud iam workforce-pools get-iam-policy | iam workforce-pools get-iam-policy | [iam-workforce-pools-get-iam-policy.md](./iam-workforce-pools-get-iam-policy.md) |
+| gcloud iam workforce-pools installed-apps create | 2 commands (alpha, ga); iam workforce-pools installed-apps create … | [iam-workforce-pools-installed-apps-create.md](./iam-workforce-pools-installed-apps-create.md) |
+| gcloud iam workforce-pools installed-apps delete | 2 commands (alpha, ga); iam workforce-pools installed-apps delete … | [iam-workforce-pools-installed-apps-delete.md](./iam-workforce-pools-installed-apps-delete.md) |
+| gcloud iam workforce-pools installed-apps describe | 2 commands (alpha, ga); iam workforce-pools installed-apps describe … | [iam-workforce-pools-installed-apps-describe.md](./iam-workforce-pools-installed-apps-describe.md) |
+| gcloud iam workforce-pools installed-apps list | 2 commands (alpha, ga); iam workforce-pools installed-apps list … | [iam-workforce-pools-installed-apps-list.md](./iam-workforce-pools-installed-apps-list.md) |
+| gcloud iam workforce-pools installed-apps undelete | 2 commands (alpha, ga); iam workforce-pools installed-apps undelete … | [iam-workforce-pools-installed-apps-undelete.md](./iam-workforce-pools-installed-apps-undelete.md) |
+| gcloud iam workforce-pools installed-apps update | 2 commands (alpha, ga); iam workforce-pools installed-apps update … | [iam-workforce-pools-installed-apps-update.md](./iam-workforce-pools-installed-apps-update.md) |
 | gcloud iam workforce-pools list | 3 commands (alpha, beta, ga); iam workforce-pools list … | [iam-workforce-pools-list.md](./iam-workforce-pools-list.md) |
 | gcloud iam workforce-pools operations describe | 3 commands (alpha, beta, ga); iam workforce-pools operations describe … | [iam-workforce-pools-operations-describe.md](./iam-workforce-pools-operations-describe.md) |
 | gcloud iam workforce-pools providers create-oidc | 3 commands (alpha, beta, ga); iam workforce-pools providers create-oidc … | [iam-workforce-pools-providers-create-oidc.md](./iam-workforce-pools-providers-create-oidc.md) |

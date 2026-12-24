@@ -110,12 +110,13 @@ Custom metadata extraction (`extractMetadata({ parsedBody })`, `createStreamExtr
 
 ## Notes
 
+- OpenAI-compatible provider pages added by ai@7.1.19 (all used through `@ai-sdk/openai-compatible`; detail pages not recorded here): Architect Inference (https://ai-sdk.dev/providers/openai-compatible-providers/architect-inference, base URL `https://router.inference.ai.exchange/v1`), EmpirioLabs AI (https://ai-sdk.dev/providers/openai-compatible-providers/empiriolabs, `https://api.empiriolabs.ai/v1`), Oathbreaker (https://ai-sdk.dev/providers/openai-compatible-providers/oathbreaker, `https://oathbreaker.ai/v1`), OpenLux (https://ai-sdk.dev/providers/openai-compatible-providers/openlux, `https://api.openlux.ai/v1`), ModAPI (https://ai-sdk.dev/providers/openai-compatible-providers/modapi, `https://modapi.ai/v1`). For Meta, the official page now recommends the `@ai-sdk/meta` provider for the Responses API and Muse Image.
 - Video inputs use the non-standard `video_url` content part, "an OpenAI-compatible provider extension, not an official OpenAI Chat Completions content type"; support depends on provider and model. Prefer hosted URLs with `supportedUrls` (for example `'video/*': [/^https:\/\/cdn\.example\.com\//]`).
 - The provider does not upload files itself; upload through the destination provider's Files API before referencing the file ID.
 - Only enable `supportsMultiPartToolContent` when the provider accepts content arrays for `tool` role messages; the default stringifies multi-part tool results.
 - Image responses with URLs are downloaded automatically so `image.base64` and `image.uint8Array` stay available; base64 takes precedence when both are present.
 - Model ID auto-completion: `createOpenAICompatible<ChatIds, CompletionIds, EmbeddingIds, ImageIds>(...)` with ids typed as `'...' | (string & {})`.
-- Package version at the pinned tag: `@ai-sdk/openai-compatible` 3.0.92.
+- Package version at the pinned tag: `@ai-sdk/openai-compatible` 3.0.112.
 - When passing a `guarded-fetch` transport as `fetch` for untrusted image URLs, a `baseURL` on a private or local network (e.g. `http://localhost:11434/v1` for a self-hosted server) is rejected as well, since the transport checks every request it sends. Add that origin to its `trustedOrigins` option (see Secure URL Fetching in the official docs).
 - Refusals: some OpenAI-compatible providers, including OpenAI itself, can return a `refusal` instead of content when the model declines a request. The refusal explanation is surfaced as text in both `generateText` and `streamText`. When a non-empty refusal is received and the provider reports a `stop` finish reason, the finish reason is `content-filter`. When a response contains both content and a refusal, the content text is emitted first, followed by the refusal text.
 
@@ -130,7 +131,7 @@ if (finishReason === 'content-filter') {
 }
 ```
 
-- Source: https://ai-sdk.dev/providers/openai-compatible-providers (ai@7.0.173)
+- Source: https://ai-sdk.dev/providers/openai-compatible-providers (ai@7.1.19, retrieved 2026-12-24)
 
 ## Related
 

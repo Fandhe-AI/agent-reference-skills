@@ -113,17 +113,17 @@ tensorboard = aiplatform.Tensorboard.create(
   - `Execution`: Group: ML Metadata; Description: A step in an ML workflow (data processing, training, evaluation); consumes and produces artifacts
   - `Experiment`: Group: Experiments; Description: Analyze experiment runs and pipeline runs with different configurations (input artifacts, hyperparameters)
   - `ExperimentRun`: Group: Experiments; Description: A run of an experiment
-  - `Tensorboard`: Group: TensorBoard; Description: Managed resource that stores Vertex AI TensorBoard experiments; create it before experiments can be visualized; several per project allowed
+  - `Tensorboard`: Group: TensorBoard; Description: Managed resource that stores TensorBoard in Gemini experiments; create it before experiments can be visualized; several per project allowed
   - `TensorboardExperiment`: Group: TensorBoard; Description: Group of `TensorboardRun` objects
   - `TensorboardRun`: Group: TensorBoard; Description: A training job run in a Tensorboard with a set of hyperparameters, a model definition, a dataset and more
   - `TensorboardTimeSeries`: Group: TensorBoard; Description: A series produced in training runs
 - Irreversible: the ExperimentRun sample ends with `run.delete()`, which deletes the experiment run; try it in a disposable project first.
 - The sample names `PREPROCESSED_DATASET_NAME` / `PREPROCESSED_DATASET_URI` for a `system.Model` artifact; kept verbatim from the source.
 - The source also lists tutorial notebooks for Experiments and TensorBoard on GitHub.
-- The source uses the names "Vertex AI Experiments" and "Vertex AI TensorBoard"; the current name of the former is Experiments on Gemini Enterprise Agent Platform. TensorBoard and ML Metadata keep their names.
+- Names: the current source page writes "Experiments in Gemini", "TensorBoard in Gemini" and "Gemini platform ML Metadata". Other pages still use older names such as "Vertex AI Experiments" and "Vertex AI TensorBoard" for the same products.
 - The snippets are fragments as in the source: they assume `from google.cloud import aiplatform` (the import shown on the SDK introduction page, https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/use-python-sdk) and names such as `dataset` defined elsewhere.
 - Replace the uppercase placeholders with your values (string values need quotes in Python).
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/tracking-classes (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/tracking-classes (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -25,16 +25,16 @@ source: https://www.typescriptlang.org/docs/handbook/modules/reference.html#the-
 | Mode | Summary |
 |------|---------|
 | `node16`, `nodenext` | Node.js v12+; `import` and `require` use different algorithms; must pair with `module` `node16` / `node18` / `node20` / `nodenext` |
-| `bundler` | Models common bundler behavior; node_modules lookups, directory modules, extensionless paths, plus `"exports"` / `"imports"`; must pair with `module` `esnext` or `preserve` (6.0 also allows `commonjs`); implies `allowSyntheticDefaultImports` |
-| `node10` | Formerly `node` (renamed in 5.0, `node` kept as alias); pre-v12 CommonJS algorithm; "should no longer be used" |
-| `classic` | "Do not use `classic`." |
+| `bundler` | Models common bundler behavior; node_modules lookups, directory modules, extensionless paths, plus `"exports"` / `"imports"`; works with `module` `esnext`, `preserve`, `commonjs`, or `es2015`+ (see Notes); implies `allowSyntheticDefaultImports` |
+| `node10` | Formerly `node` (renamed in 5.0, `node` kept as alias); pre-v12 CommonJS algorithm; TypeScript 6.0 and below only |
+| `classic` | "Do not use `classic`."; TypeScript 6.0 and below only |
 
 Supported features (in order of precedence):
 
 | Feature | node16 / nodenext `import` | node16 / nodenext `require` | bundler | node10 |
 |---------|----|----|----|----|
 | `paths` | yes | yes | yes | yes |
-| `baseUrl` | yes | yes | yes | yes |
+| `baseUrl` (6.0 and below) | yes | yes | yes | yes |
 | `node_modules` package lookups | yes | yes | yes | yes |
 | package.json `"exports"` | yes (`types`, `node`, `import`) | yes (`types`, `node`, `require`) | yes (`types`, `import`/`require` by syntax) | no |
 | package.json `"imports"` / self-name | yes (`types`, `node`, `import`) | yes (`types`, `node`, `require`) | yes | no |
@@ -142,7 +142,9 @@ import pkg2 = require("pkg"); // Resolved with "require" condition
 ### `node10` and `classic`
 
 - Deprecated (6.0) / Removed (7.0): `moduleResolution node` / `node10` is deprecated in 6.0 (migrate to `nodenext` or `bundler`) and no longer supported in 7.0.
-- Deprecated (6.0) / Removed (7.0): `moduleResolution classic` is removed in 6.0 per the release notes and no longer supported in 7.0; use `bundler` or `nodenext`.
+- Deprecated (6.0) / Removed (7.0): `moduleResolution classic` (the TSConfig Reference and Theory pages say deprecated in 6.0 and removed in 7.0; the 6.0 release notes say removed in 6.0); use `bundler` or `nodenext`.
+- The official pages differ on what `bundler` pairs with: this page says `--module esnext` or `--module preserve`, while the Theory page also lists `commonjs` and `es2015`+. The 7.1.2 compiler accepts `preserve`, `commonjs`, and `es2015` or later (https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/compiler/program.go).
+- Source: https://www.typescriptlang.org/docs/handbook/modules/reference.html (retrieved 2026-12-24, TypeScript-Website `0f42ac7`)
 
 ## Related
 

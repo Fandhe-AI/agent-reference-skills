@@ -13,12 +13,12 @@ Predefined roles of `servicehealth` (role ID, description, included permissions)
 #### Servicehealth Admin (`roles/servicehealth.admin`)
 
 - Admin role for servicehealth
-- Permissions (13): `resourcemanager.projects.get`, `resourcemanager.projects.list`, `servicehealth.artifacts.get`, `servicehealth.artifacts.list`, `servicehealth.events.get`, `servicehealth.events.list`, `servicehealth.locations.get`, `servicehealth.locations.list`, `servicehealth.organizationEvents.get`, `servicehealth.organizationEvents.list`, `servicehealth.organizationImpacts.get`, `servicehealth.organizationImpacts.list`, `servicehealth.statuses.get`
+- Permissions (15): `resourcemanager.projects.get`, `resourcemanager.projects.list`, `servicehealth.artifacts.get`, `servicehealth.artifacts.list`, `servicehealth.events.get`, `servicehealth.events.list`, `servicehealth.impacts.get`, `servicehealth.impacts.list`, `servicehealth.locations.get`, `servicehealth.locations.list`, `servicehealth.organizationEvents.get`, `servicehealth.organizationEvents.list`, `servicehealth.organizationImpacts.get`, `servicehealth.organizationImpacts.list`, `servicehealth.statuses.get`
 
 #### Personalized Service Health Viewer (`roles/servicehealth.viewer`)
 
 - Readonly access to Personalized Service Health resources.
-- Permissions (13): `resourcemanager.projects.get`, `resourcemanager.projects.list`, `servicehealth.artifacts.get`, `servicehealth.artifacts.list`, `servicehealth.events.get`, `servicehealth.events.list`, `servicehealth.locations.get`, `servicehealth.locations.list`, `servicehealth.organizationEvents.get`, `servicehealth.organizationEvents.list`, `servicehealth.organizationImpacts.get`, `servicehealth.organizationImpacts.list`, `servicehealth.statuses.get`
+- Permissions (15): `resourcemanager.projects.get`, `resourcemanager.projects.list`, `servicehealth.artifacts.get`, `servicehealth.artifacts.list`, `servicehealth.events.get`, `servicehealth.events.list`, `servicehealth.impacts.get`, `servicehealth.impacts.list`, `servicehealth.locations.get`, `servicehealth.locations.list`, `servicehealth.organizationEvents.get`, `servicehealth.organizationEvents.list`, `servicehealth.organizationImpacts.get`, `servicehealth.organizationImpacts.list`, `servicehealth.statuses.get`
 
 ### Example: inspect a role
 
@@ -40,6 +40,8 @@ This page gives no grant command: choose the least-privileged role that covers t
 | `servicehealth.artifacts.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `servicehealth.events.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.supportUser` |
 | `servicehealth.events.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
+| `servicehealth.impacts.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.supportUser` |
+| `servicehealth.impacts.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `servicehealth.locations.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.supportUser` |
 | `servicehealth.locations.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `servicehealth.organizationEvents.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/servicehealth.admin`, `roles/servicehealth.viewer`, `roles/apphub.appManagementViewer`, `roles/cloudhub.operator`, `roles/iam.supportUser` |
@@ -50,7 +52,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 
 ## Notes
 
-- Roles and permissions of the `servicehealth` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `servicehealth` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/servicehealth (CC BY 4.0; https://developers.google.com/site-policies)
 

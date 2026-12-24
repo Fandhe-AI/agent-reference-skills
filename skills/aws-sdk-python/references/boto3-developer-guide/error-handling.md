@@ -264,7 +264,7 @@ except botocore.exceptions.ClientError as err:
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/error-handling.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/error-handling.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/error-handling.rst, tag 1.45.7; retrieved 2026-12-24)
 - Adapted from the official docs: `LimitExceedException` corrected to `LimitExceededException`, and `create_bucket(BucketName=...)` corrected to `create_bucket(Bucket=...)`; the original spellings would not catch the exception or would fail parameter validation.
 
 ## Related

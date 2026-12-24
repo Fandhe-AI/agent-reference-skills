@@ -51,13 +51,13 @@ yarn add --dev husky
 ## Husky のインストール（pnpm）
 
 ```sh
-pnpm add -D husky
+pnpm add --save-dev husky
 ```
 
 ## Husky のインストール（bun）
 
 ```sh
-bun add -d husky
+bun add --dev husky
 ```
 
 ## Travis CI 用パッケージのインストール

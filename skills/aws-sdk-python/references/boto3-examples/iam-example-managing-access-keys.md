@@ -180,7 +180,7 @@ iam.delete_access_key(
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-access-keys.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/iam-example-managing-access-keys.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/iam-example-managing-access-keys.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/iam-example-managing-access-keys.rst, tag 1.45.7; retrieved 2026-12-24)
 - `delete_access_key` in the example deletes the access key; run it only against a key you intend to remove.
 - Adapted from the official docs: the `create_access_key` example prints only `AccessKeyId` and `Status` instead of the whole `AccessKey` structure, because the structure contains `SecretAccessKey`, which would be written to standard output and logs. The secret access key is returned only in this response; store it in a secrets manager rather than printing it.
 

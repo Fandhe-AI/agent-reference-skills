@@ -30,7 +30,7 @@ A Ruby file must define one of:
 
 | Form | Description |
 |------|-------------|
-| `Handler` proc | Matches the `do |request, response|` signature |
+| `Handler` proc | Matches the `do \|request, response\|` signature |
 | `Handler` class | Inherits from `WEBrick::HTTPServlet::AbstractServlet` |
 
 ## Ruby version

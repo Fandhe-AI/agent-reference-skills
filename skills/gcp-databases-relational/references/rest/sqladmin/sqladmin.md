@@ -129,7 +129,7 @@ Base URL: `https://sqladmin.googleapis.com`. Methods are listed by `id`; the `Ve
 - Creates a blue-green deployment under a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/sqlservice.admin`
 - Request: [`BlueGreenDeployment` (v1)](../../rest-schemas/sqladmin/sqladmin-1.md#bluegreendeployment), [`BlueGreenDeployment` (v1beta4)](../../rest-schemas/sqladmin/sqladmin-1.md#bluegreendeployment-v1beta4); Response: `Operation`
-- Request body fields that not every version has (Discovery documents): `pairedNodes`, `targetConfig` (v1beta4 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `targetConfig` (v1beta4 only). Send only the fields of the version you call. Output-only response field that not every version has (Discovery documents): `pairedNodes` (v1beta4 only; defined as `Output only` in the v1beta4 schema, so do not send it in a request body).
 
 ### `sql.blueGreenDeployments.delete`
 

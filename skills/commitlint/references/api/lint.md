@@ -12,6 +12,8 @@ npm install --save @commitlint/lint
 
 ## Types
 
+Adapted (not in the official docs): `parser` / `Parser` are added from `@commitlint/types`.
+
 ```typescript
 type RuleLevel = 0 | 1 | 2;
 
@@ -89,10 +91,12 @@ console.log(report);
 
 ### Rule check (invalid)
 
+Adapted (not in the official docs): the result shows `valid: true` as the implementation returns it, and the message is filled in.
+
 ```javascript
 const report = await lint("foo: bar", { "type-enum": [1, "always", ["bar"]] });
 console.log(report);
-// => { valid: true, errors: [], warnings: [{ level: 1, valid: false, name: 'type-enum', message: '...' }] }
+// => { valid: true, errors: [], warnings: [{ level: 1, valid: false, name: 'type-enum', message: 'type must be one of [bar]' }] }
 ```
 
 ### Custom parser options
@@ -171,5 +175,6 @@ console.log(JSON.stringify(report.valid));
 
 - The `parser` option was added in v21.1.0 (`feat(lint): allow for custom commit parser function`, #4829). It is not in docs/api/lint.md at v21.3.0 either; sources are `@commitlint/types/src/lint.ts` and `parse.ts` at the same tag
 - `Commit` / `ParserOptions` are types from `conventional-commits-parser`
-- Source: https://commitlint.js.org/api/lint (docs of v21.3.0, retrieved 2026-12-10)
+- Source: https://commitlint.js.org/api/lint (docs of v21.3.0, retrieved 2026-12-24)
 - Source inconsistency: the docs `Options` block types `plugins` with an inline `RuleImplementation`; `@commitlint/types/src/lint.ts` at v21.3.0 declares `LintOptions.plugins?: PluginRecords` (`Record<string, { rules: Record<string, Rule | AsyncRule | SyncRule> }>`) and also `helpUrl?: string`. `RuleImplementation` is a docs-only alias (the package types are `Rule` / `SyncRule` / `AsyncRule`); `RuleOutcome` and `RuleCondition` are defined in this page's type block.
+- Source inconsistency: `docs/api/lint.md` shows `valid: false` for a report that has only warnings, but `@commitlint/lint/src/lint.ts` computes `valid` as `errors.length === 0`, so it is `true`.

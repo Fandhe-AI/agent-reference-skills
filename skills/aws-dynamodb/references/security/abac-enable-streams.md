@@ -27,7 +27,7 @@ To view examples of using attribute-based conditions with tags, and the before a
 
 ### IAM permissions required to enable Streams ABAC
 
-You need the `dynamodb:UpdateAbacStatus` permission to enable Streams ABAC for your account in the current Region. To confirm whether Streams ABAC is enabled for your account, you must also have the `dynamodb:GetAbacStatus` permission. With this permission, you can view the Streams ABAC status for an account in any Region. You need these permissions in addition to the permission needed for accessing the DynamoDB console.
+You need the `dynamodb:UpdateAbacStatus` permission to enable Streams ABAC for your account in the current Region. To confirm whether Streams ABAC is enabled for your account, you must also have the `dynamodb:GetAbacStatus` permission. With this permission, you can view the Streams ABAC status for your account in the current Region. You need these permissions in addition to the permission needed for accessing the DynamoDB console.
 
 The following IAM policy grants the permission to enable Streams ABAC and view its status for an account in the current Region.
 
@@ -70,7 +70,7 @@ The following IAM policy grants the permission to enable Streams ABAC and view i
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-enable-streams.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-enable-streams.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-enable-streams.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/abac-enable-streams.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 
 ## Related
 

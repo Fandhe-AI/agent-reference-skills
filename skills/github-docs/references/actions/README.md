@@ -12,7 +12,7 @@
 | GitHub Actions -- イベントとトリガー | ワークフローをトリガーする全イベントのリファレンス。 | [events-triggers.md](./events-triggers.md) |
 | GitHub Actions -- 式と関数 | ワークフローで使用できる式、演算子、組み込み関数のリファレンス。 | [expressions.md](./expressions.md) |
 | GitHub Actions -- 制限 (limits) | GitHub Actions のシステム制限・ストレージ・ジョブ同時実行数・レート制限のリファレンス。 | [limits.md](./limits.md) |
-| GitHub Actions -- ワークフロー依存 lockfile (gh actions-lock) | ワークフローが依存する全アクションを検証済みコミットに固定する lockfile（`.github/workflows/actions.lock`）のリファレンス。 | [lockfiles.md](./lockfiles.md) |
+| GitHub Actions -- ワークフロー依存 lockfile (gh actions-lock) | ワークフローが依存するアクションを固定コミットで実行する lockfile（`.github/workflows/actions.lock`、GA）のリファレンス。 | [lockfiles.md](./lockfiles.md) |
 | GitHub Actions -- OpenID Connect (OIDC) | OIDC により、長期クレデンシャルを GitHub secret に保存せず、クラウドプロバイダーから短命のアクセストークンを直接取得するためのリファレンス。 | [oidc.md](./oidc.md) |
 | GitHub Actions -- GITHUB_TOKEN パーミッション | GITHUB_TOKEN の自動認証とパーミッションスコープのリファレンス。 | [permissions.md](./permissions.md) |
 | GitHub Actions -- 再利用可能ワークフロー | ワークフローの再利用（workflow_call）のリファレンス。 | [reusable-workflows.md](./reusable-workflows.md) |

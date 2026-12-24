@@ -26,10 +26,10 @@ vercel firewall rules add "Block bots" \
   --condition '{"type":"user_agent","op":"sub","value":"crawler"}' \
   --action deny --yes
 vercel firewall rules update "My Rule" --action challenge --duration 5m --yes
-vercel firewall ip-blocks block 1.2.3.4 --yes
+vercel firewall ip-blocks block 1.2.3.4 --confirm-name 1.2.3.4
 vercel firewall attack-mode enable --duration 24h --yes
 vercel firewall diff
-vercel firewall publish --confirm-name my-app
+vercel firewall publish --confirm-name my-app --effects-digest "$EFFECTS_DIGEST"
 ```
 
 ## Options / Props
@@ -96,8 +96,9 @@ vercel firewall publish --confirm-name my-app
 | `rules list --expand` | Show full condition and action details for each rule |
 | `rules list --team-level` | List custom rules alone (no managed bot rules) |
 | `rules inspect <name-or-id>` | Show a custom rule or managed bot rule (e.g. `bot-protection`); `--json` available on `list` / `inspect` |
-| `rules enable` / `disable` / `remove <name-or-id>` | Staged changes; `-y, --yes` skips confirmation |
-| `rules move <name-or-id>` | Pass exactly one of `--position <NUMBER>` (1-based), `--first`, `--last`; `-y, --yes` |
+| `rules enable` / `disable <name-or-id>` | Staged changes; `-y, --yes` is deprecated and only skips the offer to publish the draft |
+| `rules remove <name-or-id>` | Staged changes; `--confirm-name <value>` confirms the rule ID after you review the change |
+| `rules move <name-or-id>` | Pass exactly one of `--position <NUMBER>` (1-based), `--first`, `--last`; `--confirm-name <value>` confirms the rule ID |
 
 ### managed-rulesets list / enable / disable / update
 
@@ -115,7 +116,8 @@ vercel firewall publish --confirm-name my-app
 |------|-------------|
 | `--domain <DOMAIN>` | Scope to a domain (default all domains; `add` accepts wildcard like `"*.example.com"`; `remove` scopes the removal) |
 | `--notes <TEXT>` | (`add`) Note on the rule |
-| `-y, --yes` | Skip confirmation |
+| `-y, --yes` | (`add`) Skip confirmation |
+| `--confirm-name <value>` | (`remove`) Confirm the IP address or CIDR range after you review the change |
 
 ### ip-blocks block / unblock
 
@@ -123,7 +125,7 @@ vercel firewall publish --confirm-name my-app
 |------|-------------|
 | `--hostname <HOST>` | Scope block (default: all hosts) or narrow unblock to a hostname; `unblock` accepts `<id-or-ip>` |
 | `--notes` | Note attached to the IP block rule |
-| `-y, --yes` | Skip confirmation |
+| `--confirm-name <value>` | Confirm the IP address or CIDR range after you review the change (`unblock`: even if you selected the block by ID) |
 
 ### list / diff / publish / discard
 
@@ -131,8 +133,10 @@ vercel firewall publish --confirm-name my-app
 |------|-------------|
 | `ip-blocks list`, `system-bypass list` | List entries; `--json` |
 | `diff` | Review staged changes (added, removed, modified, enabled, disabled, with field-level detail); `--json` |
-| `publish --confirm-name <name>` | Publish without the prompt (e.g. in scripts) by passing the project name; if it does not match the project, nothing is published |
-| `discard -y, --yes` | Discard all staged drafts and revert to production configuration |
+| `publish --confirm-name <name>` | Publish without the prompt (e.g. in scripts) by passing the project name (the team slug with `--team-level`); if it does not match the project, nothing is published |
+| `publish --effects-digest <digest>` | Agents must pass the digest from the approved draft; if the draft changes, review it again |
+| `discard --confirm-name <name>` | Discard all staged drafts and revert to production configuration; approval names the project (or the team with `--team-level`) |
+| `discard --effects-digest <digest>` | Agents must pass the digest from the approved draft; if the draft changes, review it again |
 
 ### attack-mode enable
 
@@ -149,7 +153,8 @@ vercel firewall publish --confirm-name my-app
 - Traffic dimensions: `ip`, `ja4`, `asn`, `user-agent`, `path`, `rule`, `host`, `bot`, `country`, `action`. `traffic inspect` returns a not-found error when the value has no traffic in the window; use `unknown-bot <category>` for unknown bot traffic
 - `bot-management` lists the managed rules Bot Protection (`bot-protection`: off/log/challenge), AI Bots (`ai-bots`: allow/log/challenge/deny) and BotID (`bot-id`: basic/deep-analysis; deep analysis not on Hobby), project-only, plus the top unknown bot categories over the last 24 hours (team-scoped; needs a Priority project, otherwise only the managed rules print). Change Bot Protection and AI Bots with `managed-rulesets update <ruleset-id> --action ...` and BotID with `rules update bot-id --action ...` (staged, then publish); `rules add|remove|enable|disable|move` refuse these slugs. `rules update` on a managed bot rule accepts `--action` only. `--json` returns `{ managed, unknownBotTraffic }`; `traffic inspect` also accepts the WAF id that traffic reports, such as `managed_bot_protection`. `rules list --team-level` lists custom rules alone
 - `system-mitigations pause` pauses automatic DDoS protection for 24 hours (you remain responsible for usage fees from traffic that would have been blocked); `resume` re-enables. `system-bypass` entries take effect immediately; use a custom rule with a bypass action to allow traffic your own custom rules block
-- `vercel firewall diff` reviews staged changes; `vercel firewall discard --yes` cancels them; in a terminal `publish` lists the staged changes and asks to confirm
+- `vercel firewall diff` reviews staged changes; `vercel firewall discard` cancels them; in a terminal `publish` lists the staged changes and asks to confirm
+- For `publish` and `discard`, run the command without approval options first to get the digest. Before using `--confirm-name`, an agent must show the proposed changes and get a person's approval
 - Managed rulesets (WAF rulesets that Vercel maintains) are staged as drafts and need `publish`. `enable` shows the ruleset and asks to confirm (OWASP starts with its default rule groups); `disable` resets changed rule groups to defaults (the prompt lists them); `update` with `--group` needs the ruleset on (except AI Bots, which a category change turns on), prompts for group and action in a terminal when omitted, and warns when publishing would start blocking or challenging. If OWASP isn't on the team's plan, add it from the project's Firewall page in the dashboard first; on Pro it requires a Priority project (otherwise `enable`, `update`, and `publish` fail with `OWASP Core Ruleset requires a Priority project for <project>`)
 - Renamed vs the previous fetch: `rules edit` is now `rules update`, `rules reorder` is now `rules move`, `rules add --json` is now `--data`, `--disabled` / `--enabled` are now `--no-enable` / `--enable`, `--filter` is now `--query`, `--top` is now `--limit`; the old names are not confirmed in the current official docs
 - `--ai` and interactive modes need a TTY; in scripts and CI use `--condition` or `--data`. `--condition` sets are ANDed; `--or` starts a new OR group. `header` / `cookie` / `query` conditions need a `key`; `"neg": true` negates a condition; omit `value` for `ex` / `nex`. `rules update --description ""` clears the description
@@ -158,11 +163,14 @@ vercel firewall publish --confirm-name my-app
 - Operator values: `eq`, `neq`, `sub`, `pre`, `suf`, `re`, `ex`, `nex`, `inc`, `ninc`, `gt`, `gte`, `lt`, `lte`
 - Actions: `deny` (403), `challenge`, `log`, `bypass` (skips remaining custom rules, not system-level mitigations), `rate_limit`, `redirect`; `--duration` on a `deny` e.g. `30m` blocks the client for that time after the first match
 - Attack mode lets known legitimate bots through without a challenge
-- Release notes (vercel@68.0.0): `rules remove`, `rules move`, `ip-blocks block`, and `ip-blocks unblock` now take an approval that names what they act on, `--confirm-name <NAME>` (the rule ID, or the IP address or CIDR range), in place of `--yes`. Agents can no longer stage these changes with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2), with what would be staged in `data.effects` and the command to run once the user approves. People and scripts keep today's prompt, exit codes and JSON, and `--yes` still works for them with a deprecation warning until the next major. The official page still documents `-y, --yes` for these commands
+- Release notes (vercel@68.0.0): `rules remove`, `rules move`, `ip-blocks block`, and `ip-blocks unblock` now take an approval that names what they act on, `--confirm-name <NAME>` (the rule ID, or the IP address or CIDR range), in place of `--yes`. Agents can no longer stage these changes with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2), with what would be staged in `data.effects` and the command to run once the user approves. People and scripts keep today's prompt, exit codes and JSON, and `--yes` still works for them with a deprecation warning until the next major.
 - Release notes (vercel@68.7.0): `--yes` on `rules enable` and `rules disable` is deprecated; it only skips the offer to publish. It still works with a warning until the next major. When a rule name matches several rules, the commands suggested to agents no longer add `--yes`
 - Release notes (vercel@67.0.0): `rules` supports response conditions on rate limit rules via `--rate-limit-response-condition` (a `response_code` or `response_header` condition counts only matching responses)
-- Source: https://vercel.com/docs/cli/firewall (fetched 2026-12-10)
-- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Release notes (vercel@69.1.0): `firewall discard` and `firewall system-bypass remove` take `--confirm-name` in place of `--yes` (`discard`: the project, or team with `--team-level`; `system-bypass remove`: the IP address or CIDR). Agents without it get `confirmation_required` (exit `2`) and also pass `--effects-digest` for `discard`; `--yes` still works for people and scripts with a deprecation warning.
+- Release notes (vercel@69.6.0): `firewall rules add` / `edit` / `enable` and `publish` say how to clear a rate limit rule the plan cannot carry (`plan_upgrade_required` in non-interactive mode).
+- Release notes (vercel@69.7.0): bot-management queries use `vercel.cdn_request.*` instead of `vercel.request.*`.
+- Source: https://vercel.com/docs/cli/firewall (fetched 2026-12-10; `rules`, `system-bypass`, `publish`, `discard`, and `ip-blocks` sections re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
 

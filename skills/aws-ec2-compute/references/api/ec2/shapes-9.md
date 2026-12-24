@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 9/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L129928-L129938 (shape `ReservedCapacityAllocationStrategy`, lines 129928-129938 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L131269-L131279 (shape `ReservedCapacityAllocationStrategy`, lines 131269-131279 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#ReservedCapacityAllocationStrategy": {
@@ -1468,7 +1468,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Source inconsistency: the model documentation of `IpamPrefixListResolverRuleRequest.RuleType` says "Valid values include `include` for selecting CIDRs that match the conditions, and `exclude` for excluding CIDRs that match the conditions."; the Amazon EC2 API Reference (IpamPrefixListResolverRuleRequest, `RuleType`) (https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_IpamPrefixListResolverRuleRequest.html, retrieved 2026-12-13) states "Valid Values: `static-cidr | ipam-resource-cidr | ipam-pool-cidr`"; the member targets the enum `IpamPrefixListResolverRuleType` of the same model, whose only values are `static-cidr`, `ipam-resource-cidr` and `ipam-pool-cidr` (no `include` or `exclude`); the API Reference page repeats the model text above its Valid Values line. The table keeps the model text.
 
 ## Related

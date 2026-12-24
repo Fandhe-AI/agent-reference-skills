@@ -66,7 +66,7 @@ export default {
 - Lifecycle: use `return` or `await` for service-binding calls needed to answer a request; otherwise work in the called Worker can stop when the caller finishes. For a short task that should continue after the response, pass the whole task to `ctx.waitUntil()`.
 - Local development: run one `wrangler dev` per Worker (`npx wrangler@latest dev`); bindings show as `connected` / `not connected`. Multiple Workers in one command via multiple `-c` flags (first = primary at `http://localhost:8787`): `wrangler dev -c wrangler.json -c ../other-worker/wrangler.json`. This is experimental and subject to change.
 - Deployment: Workers are deployed separately. On first deploy, deploy Worker B before Worker A, otherwise deploying A fails. For changes: deploy compatible B changes first (for example add a new method), then A, then remove unused code.
-- Smart Placement can be combined with service bindings to split a Worker into two services (https://developers.cloudflare.com/workers/configuration/placement/#multiple-workers).
+- Placement (Smart Placement and Placement Hints) can be combined with service bindings to split an application into an edge Worker and a placed back-end Worker (https://developers.cloudflare.com/workers/configuration/placement/#multiple-workers). It applies only to `fetch()` calls targeting the bound Worker's default entrypoint: RPC methods and named entrypoints always run in the same location as the calling Worker. Remote placement hops do not forward `ctx.props` (the target receives `{}`); pass caller metadata in request headers or the body.
 - Subrequest limit: each request made via a service binding counts toward the per-invocation subrequest limit (50 on Free, 10,000 on Paid by default; see the Workers limits page).
 - Worker invocation limit (separate from the subrequest limit): a single incoming request can trigger at most 32 Worker invocations in total, counting the top-level Worker and every Worker reached through service bindings along the call chain. Calls beyond that throw an exception. This is a cap on how many Workers one request may fan into, not a second subrequest counter for the calling Worker.
 - Service binding calls do not count toward simultaneous open connection limits.
@@ -88,7 +88,7 @@ export default {
 | A job that must finish even if the client disconnects | Send the job to Queues or start a Workflow (cloudflare-stateful skill). Wait for the message to be accepted or the workflow instance to be created before telling the client the job was accepted. |
 
 - `waitUntil()` gives work more time. It does not guarantee completion or send a response to a disconnected client. For jobs that can retry, make it safe to run the same operation more than once; Queues can deliver the same message more than once.
-- Source: https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/ (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/bindings/service-bindings/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

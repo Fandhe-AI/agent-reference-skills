@@ -112,18 +112,13 @@ When you create a user pool, you can set up *username attributes* if you want yo
 
 | Your requirement | Alias attributes | Username attributes | 
 | --- |--- |--- |
-| Users have multiple sign-in attributes | Yes¹ | No² | 
+| Users have multiple sign-in attributes | Yes (username, email address, phone number, and preferred username) | No (users can sign in with an email address or phone number) | 
 | Users must verify email address or phone number before they can sign in with it | Yes | No | 
-| Sign up users with duplicate email addresses or phone numbers and prevent UsernameExistsException errors³ | Yes | No | 
-| Can assign the same email address or phone number attribute value to more than one user | Yes⁴ | No | 
+| Sign up users with duplicate email addresses or phone numbers and prevent UsernameExistsException errors (conditions apply) | Yes | No | 
+| Can assign the same email address or phone number attribute value to more than one user | Yes (only the last user who has verified the attribute can sign in with it) | No | 
 
-¹ Available sign-in attributes are username, email address, phone number, and preferred username.
-
-² Can sign in with email address or phone number.
-
-³ Your user pool doesn't generate `UsernameExistsException` errors when users register with potentially duplicate email addresses or phone numbers, but no username. This behavior is independent of **Prevent username existence errors**, which applies to sign-in, but not sign-up, operations.
-
-⁴ Only the last user who has verified the attribute can sign in with it.
+**Preventing UsernameExistsException errors**  
+Your user pool doesn't generate `UsernameExistsException` errors when users register with potentially duplicate email addresses or phone numbers, but no username. This behavior is independent of **Prevent username existence errors**, which applies to sign-in, but not sign-up, operations.
 
 ##### Option 1: Multiple sign-in attributes (alias attributes)
 
@@ -289,7 +284,7 @@ You can add up to 50 custom attributes to your user pool. You can specify a mini
 You can't remove or change a custom attribute after you add it to your user pool. You can't delete or rename the attribute. You also can't change its data type, mutability, or length constraints. Plan your custom attribute schema before you add attributes to a production user pool.
 
 **Each custom attribute has the following characteristics:**
-- You can define it as a string, number, boolean, or `DateTime` object. Amazon Cognito writes custom attribute values to the ID token only as strings.
+- You can define it as a string, number, boolean, or `DateTime` object. Amazon Cognito writes custom attribute values to the ID token only as strings. For more information about the value formats that `DateTime` attributes accept and return, see [DateTime custom attributes](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#user-pool-settings-custom-attributes-datetime).
 
 > [!NOTE]
 > **Note**  
@@ -359,6 +354,24 @@ The following table shows examples of accepted and rejected custom attribute nam
 
 SCIM attribute names are also case insensitive. As a best practice, don't add custom attributes whose names differ only in case, such as `custom:TenantId` and `custom:tenantid`. These names conflict in a SCIM integration even though Amazon Cognito treats them as separate attributes.
 
+#### DateTime custom attributes
+
+When you set the value of a custom attribute with an `AttributeDataType` of `DateTime`, use one of the following formats:
+- `yyyy-MM-dd`, for example `2024-01-15`.
+- `yyyy-MM-dd HH:mm:ss` with a 24-hour time, followed by `UTC` or an offset from UTC in the format `+hhmm` or `-hhmm`. For example, `2024-01-15 12:00:00 +0800`.
+
+Other formats aren't supported. Amazon Cognito returns an `InvalidParameterException` for many of them, and might not interpret others as you expect. For example, don't use time zone abbreviations such as `PST`, or an offset after `UTC` such as `UTC+8`.
+
+Amazon Cognito converts each `DateTime` value to UTC and returns it as `yyyy-MM-dd HH:mm:ss UTC`. A value that you set as a date returns with a time of `00:00:00 UTC`. The following table shows examples.
+
+| Value that you set | Value that Amazon Cognito returns | 
+| --- | --- | 
+| 2024-01-15 | 2024-01-15 00:00:00 UTC | 
+| 2024-01-15 12:00:00 UTC | 2024-01-15 12:00:00 UTC | 
+| 2024-01-15 12:00:00 \+0800 | 2024-01-15 04:00:00 UTC | 
+
+Amazon Cognito doesn't keep the original time zone. If your app needs it, store it in a separate `String` custom attribute.
+
 ### Attribute permissions and scopes
 
 For each app client, you can set read and write permissions for each user attribute. This way, you can control the access that any app has to read and modify each attribute that you store for your users. For example, you might have a custom attribute that indicates whether a user is a paying customer or not. Your apps might be able to see this attribute but not change it directly. Instead, you would update this attribute using an administrative tool or a background process. You can set permissions for user attributes from the Amazon Cognito console, the Amazon Cognito API, or the AWS CLI. By default, any new custom attributes aren't available until you set read and write permissions for them. By default, when you create a new app client, you grant your app read and write permissions for all standard and custom attributes. To limit your app to only the amount of information that it requires, assign specific permissions to attributes in your app client configuration.
@@ -422,7 +435,7 @@ You can change attribute permissions and scopes after you have created your user
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; the **Topics** link lists at the start of pages and sections are omitted; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Callout labels in "Standard attributes" were restored from the rendered page (the Markdown twin dropped them).
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html (retrieved 2026-12-11) states "Developer attributes are a legacy feature that Amazon Cognito replaced with app client read-write permissions."

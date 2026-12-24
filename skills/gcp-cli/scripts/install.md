@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sdk/docs/install-sdk
 
 # Install, Initialize and Verify
 
-Copy-paste commands for installing the Google Cloud CLI (gcloud CLI 593.0.0 docs), running `gcloud init`, verifying the installation, configuring a proxy, and uninstalling.
+Copy-paste commands for installing the Google Cloud CLI (gcloud CLI 596.0.1 docs), running `gcloud init`, verifying the installation, configuring a proxy, and uninstalling.
 
 ## Signature / Usage
 
@@ -314,15 +314,16 @@ find ~/Library/Caches/ -type d -name "google-cloud-sdk" -prune -exec rm -r {} +
 - The install page labels the `cloud-sdk-el9-*` repository "RHEL 7, 8, or 9-compatible"; the repository name targets EL9, and RHEL 7 has no `dnf` (the page says to use `yum` if you have not moved to `dnf`). On RHEL 7 or 8, confirm the packages resolve before relying on this repository.
 - Adapted from the official docs: the official macOS cache cleanup `find ~/Library/Caches/ -type d -name "google-cloud-sdk" | xargs -I {} rm -r "{}"` is replaced with `find ... -prune -exec rm -r {} +`, which does not depend on how `xargs` splits paths.
 - Adapted from the official docs: the archive downloads use `curl -fLO` instead of `curl -O`, the installer script is fetched with `curl -fsSL https://sdk.cloud.google.com -o install.sh` instead of `curl https://sdk.cloud.google.com > install.sh` (both fail on HTTP errors), and the snap commands are run with `sudo` (the snap page prints them without it).
+- The gcloud CLI requires Python 3.11 or later (Python 3.10 is deprecated), and support for 32-bit platforms (the `linux-x86`, `darwin-x86`, and `windows-x86` archives) is scheduled to end by the end of January 2027 (release 596.0.0): https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24)
 - `gcloud init --no-browser` is for a machine without a browser when you can run the gcloud CLI on another machine that has one (see `gcloud init --help`). `gcloud info --anonymize` minimizes personal information when sharing output.
 - Installs from an OS package (apt, dnf, snap) are uninstalled with the OS package manager; on Windows run `uninstaller.exe` in the gcloud CLI directory.
 - The `find ... -prune -exec rm -r {} +` line deletes every directory it matches; run it without `-exec rm -r {} +` first to preview the matches.
 - Credentials and ADC design (service account keys, Workload Identity Federation, impersonation) belong to the `gcp-foundation` skill. Language-specific client libraries belong to the `gcp-client-libraries` skill.
 - `gcloud init` modifies your active configuration; see config.md for named configurations.
 - Package and archive names, checksums, and supported OS versions are in the install page; this file keeps one representative command per method.
-- Source: https://docs.cloud.google.com/sdk/docs/install-sdk (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/sdk/docs/install-sdk (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/sdk/docs/downloads-interactive (retrieved 2026-11-14)
-- Source: https://docs.cloud.google.com/sdk/docs/downloads-snap (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/sdk/docs/downloads-snap (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/sdk/docs/proxy-settings (retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/docs/uninstall-cloud-sdk (retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/docs/usage-statistics (retrieved 2026-11-14)

@@ -1,58 +1,68 @@
 ---
-source: https://docs.cloud.google.com/sdk/docs/authorizing
+source: https://docs.cloud.google.com/sdk/docs/authenticate
 ---
 
-# Authorize the gcloud CLI: manage accounts and credential files
+# Authenticate for the gcloud CLI: manage principals and credentials
 
-Listing, switching and revoking accounts, session length, locating credential files, and the `gcloud auth application-default` command group. Part 4 of 4 of the official Authorize page.
+Listing, switching, and revoking principals, session length, stored credential files, and the ADC login command (part 4 of 4 of the official Authenticate page).
 
 ## Signature / Usage
 
-### List accounts
-
-To list the accounts whose credentials are stored on the local system:
+### List principals
 
 ```
 gcloud auth list
 ```
 
-The gcloud CLI lists the accounts and shows which account is active:
-
-```sh
-Credentialed accounts:
- - user-1@gmail.com (active)
- - user-2@gmail.com
+```
+Credentialed Accounts
+ACTIVE  ACCOUNT
+        alex@altostrat.com
+*       bola@altostrat.com
+        principal://iam.googleapis.com/locations/global/workforcePools/POOL_ID/subject/cruz@cymbalgroup.com
 ```
 
-### Switch the active account
+Overrides for the active principal are not included in this list: the environment variables `CLOUDSDK_AUTH_ACCESS_TOKEN`, `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE`, and `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT`, and the properties `auth/access_token_file`, `auth/credential_file_override`, and `auth/impersonate_service_account`.
 
-```
-gcloud config set account ACCOUNT
-```
+Adapted (not in the official docs): the official page prints each variable with `echo "$ENVIRONMENT_VARIABLE"`; this loop reports only whether each is set, so an access token is not printed.
 
-where `[ACCOUNT]` is the full email address of the account. You can also switch accounts by creating a separate configuration that specifies the different account and switching between configurations:
-
-```
-gcloud config configurations activate CONFIGURATION
+```bash
+for v in CLOUDSDK_AUTH_ACCESS_TOKEN CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT; do
+  [ -n "$(printenv "$v")" ] && echo "$v is set"
+done
 ```
 
-To switch the account on a per-invocation basis, override the active account using the `--account` flag.
-
-### Set authorized session length
-
-As an administrator, you can control how long different users can access the gcloud CLI without having to re-authenticate. For example, you can force users with elevated privileges to re-authenticate more frequently than regular users. See "Set session length for Google Cloud services" (https://support.google.com/a/answer/9368756).
-
-### Revoke credentials for an account
-
-You can revoke credentials when you want to disallow access by the gcloud CLI by a particular account. You don't need to revoke credentials to switch between accounts.
-
-> **Warning:** revoking removes the stored credential for that account from this machine; you need to authorize the account again to use it.
+To check the properties:
 
 ```
-gcloud auth revoke ACCOUNT
+gcloud config list
 ```
 
-To revoke all access for the gcloud CLI for **all** machines, remove the gcloud CLI from the list of apps that have access to your account (https://security.google.com/settings/security/permissions).
+### Switch the active principal
+
+The principal must have stored credentials.
+
+```
+gcloud config set account PRINCIPAL_IDENTIFIER
+```
+
+You can also create a separate configuration with a different principal and activate it, use `--account` for a single command, or use an override (flag, environment variable, or property).
+
+### Set session length
+
+Administrators can control how long users can access the gcloud CLI without re-authenticating; see "Set session length for Google Cloud services".
+
+### Revoke credentials for a principal
+
+Revoking invalidates the credentials on Google's authorization servers and removes the principal from the active configuration.
+
+> **Warning:** you need to authorize the principal again to use it. For service accounts and external accounts, `gcloud auth revoke` only removes the credential from the local machine: their tokens are not revocable on the server, and the service account key is not deleted (delete it with `gcloud iam service-accounts keys delete`).
+
+```
+gcloud auth revoke PRINCIPAL_IDENTIFIER
+```
+
+To revoke access for the gcloud CLI on all devices associated with your Google Account, delete all connections with the Google Cloud SDK under **Third-party apps & services** in your Google Account settings.
 
 ### Find your credential files
 
@@ -60,43 +70,36 @@ To revoke all access for the gcloud CLI for **all** machines, remove the gcloud 
 gcloud info
 ```
 
-The gcloud CLI prints information about your installation. Credential files are stored in the user configuration directory:
-
 ```
 User Config Directory: [/home/USERNAME/.config/gcloud]
 ```
 
-### Set up Application Default Credentials
+On Linux and macOS the configuration directory is typically `/home/USERNAME/.config/gcloud`; on Windows it is `%APPDATA%\gcloud`.
 
-The gcloud CLI supports managing Application Default Credentials (ADC) with the `gcloud auth application-default` command group. To make user credentials available to ADC:
+### Application Default Credentials (ADC)
+
+`gcloud auth application-default login` acquires user credentials for ADC, used by client libraries. It has no effect on the accounts set up by `gcloud auth login`. Credentials previously generated by this command are overwritten.
 
 ```
 gcloud auth application-default login
 ```
 
-These credentials are not used by the gcloud CLI. For more ways to set up ADC, see Set up Application Default Credentials (https://docs.cloud.google.com/docs/authentication/provide-credentials-adc).
-
-Note: you might have configurations in your environment to make different credentials available to ADC. If the `gcloud auth application-default` command group results in unexpected credentials, unset these configurations and try again with the following commands:
-
-```
-unset GOOGLE_APPLICATION_CREDENTIALS
-gcloud config unset auth/impersonate_service_account
-gcloud auth application-default login
-```
+Do not set `GOOGLE_APPLICATION_CREDENTIALS` if you want to use the credentials generated by this command.
 
 ## Options / Props
 
 | Name | Type | Description |
 | --- | --- | --- |
-| `account` | property (`core`) | Active account, set with `gcloud config set account ACCOUNT` |
-| `--account` | global flag | Overrides the active account per invocation |
-| `GOOGLE_APPLICATION_CREDENTIALS` | environment variable | ADC credential location; unset when ADC gives unexpected credentials |
+| `account` | property (`core`) | Active principal, set with `gcloud config set account` |
+| `--account` | global flag | Principal for a single command |
 
 ## Notes
 
-- Scope: ADC concepts (search order, credential types) belong to the `gcp-foundation` skill; this page covers only the `gcloud auth application-default` commands and the gcloud CLI credential storage location. Credentials made available to ADC are not used by the gcloud CLI itself.
-- The user config directory is typically `~/.config/gcloud` (see configurations.md; override with `CLOUDSDK_CONFIG`).
-- Source: https://docs.cloud.google.com/sdk/docs/authorizing (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the page prints each override variable with `echo`; the loop reports only whether each one is set, so an access token is not printed.
+- The ADC section is not part of the current Authenticate page; it follows the `gcloud auth application-default login` help (see [auth-application-default.md](../commands/auth/auth-application-default.md)). ADC concepts belong to the `gcp-foundation` skill.
+- Source: https://docs.cloud.google.com/sdk/docs/authenticate (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default (gcloud 596.0.1 help, retrieved 2026-12-23)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/auth/revoke (gcloud 593.0.0 help, retrieved 2026-11-14)
 
 ## Related
 

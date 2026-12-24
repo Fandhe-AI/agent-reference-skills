@@ -23,10 +23,10 @@ The top-level `typeAcquisition` object controls automatic download of type decla
 
 | Option | Default | Allowed | Description |
 | --- | --- | --- | --- |
-| `enable` | — | — | Disable the type acquisition for JavaScript projects. |
+| `enable` | `false` | — | Disable the type acquisition for JavaScript projects. |
 | `include` | — | — | Specify which types should be used from DefinitelyTyped. |
 | `exclude` | — | — | Disable the type acquisition for certain modules in JavaScript projects. |
-| `disableFilenameBasedTypeAcquisition` | — | — | Disables inference for type acquisition by looking at filenames in a project. |
+| `disableFilenameBasedTypeAcquisition` | `false` | — | Disables inference for type acquisition by looking at filenames in a project. |
 
 ## Notes
 
@@ -36,7 +36,8 @@ The top-level `typeAcquisition` object controls automatic download of type decla
 - `include`: for JavaScript projects where TypeScript needs additional guidance about global dependencies, or when built-in inference is disabled via `disableFilenameBasedTypeAcquisition`; lists which DefinitelyTyped types to use.
 - `exclude`: disables type acquisition for a certain module; useful when testing infrastructure pulls in libraries not needed by the main application.
 - `disableFilenameBasedTypeAcquisition`: type acquisition can infer types from filenames, so a `jquery.js` file in the project would automatically download jQuery types from DefinitelyTyped; this option turns that inference off.
-- Changed (7.0): the Go-based compiler README states the compiler API is not ready; behavior of automatic type acquisition (an editor/language-service feature) under 7.0 is not documented in the sources used here and is unverified.
+- `typeAcquisition` is still declared in the 7.1.2 compiler (https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/internal/tsoptions/declarations_generated.go); the behavior of automatic type acquisition in the 7.x language service is not documented in the sources used here and is unverified.
+- Source: https://www.typescriptlang.org/tsconfig/ (retrieved 2026-12-24; TypeScript 7.1, TypeScript-Website `0f42ac7`)
 
 ## Related
 

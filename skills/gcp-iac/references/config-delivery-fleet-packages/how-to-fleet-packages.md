@@ -164,7 +164,25 @@ gcloud container fleet memberships update MEMBERSHIP_NAME \
     --update-labels=KEY=VALUE
 ```
 
-Then add `target.fleet.selector.matchLabels` with `KEY: "VALUE"` to the spec (a complete example is under "Deployment to a subset of clusters" in [concepts-fleet-packages.md](./concepts-fleet-packages.md)) and create or update the fleet package with the commands above.
+Then add the label selector to the spec and create or update the fleet package with the commands above (a `country: "us"` example is under "Deployment to a subset of clusters" in [concepts-fleet-packages.md](./concepts-fleet-packages.md)):
+
+```yaml
+resourceBundleSelector:
+  cloudBuildRepository:
+    name: projects/PROJECT_ID/locations/us-central1/connections/CONNECTION_NAME/repositories/REPOSITORY_NAME
+    tag: TAG
+    serviceAccount: projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com
+    path: CONFIG_FILE_PATH
+target:
+  fleet:
+    project: projects/PROJECT_ID
+    selector:
+      matchLabels:
+        KEY: "VALUE"
+rolloutStrategy:
+  rolling:
+    maxConcurrent: MAX_CLUSTERS
+```
 
 ### Deploy variant resources to clusters
 
@@ -187,6 +205,57 @@ rolloutStrategy:
 variantSelector:
   variantNameTemplate: VARIANT_NAME_TEMPLATE
 ```
+
+### Configure the explicit namespace strategy
+
+By default Config Sync uses the implicit namespace strategy: if a manifest references a namespace in `metadata.namespace` without a matching `Namespace` manifest in the same Git repository, Config Sync creates the namespace and takes ownership of it. If another fleet package, `RootSync` object or controller later manages that namespace, a resource ownership conflict or a `KNV2006` error can be reported.
+
+The `configdelivery-namespace-strategy: explicit` label on the `FleetPackage` configures its `RootSync` objects with `spec.override.namespaceStrategy: explicit`, so only namespaces with a `Namespace` manifest in the repository are created.
+
+Caution: before enabling it, every namespace referenced by namespace-scoped resources must already exist on the target clusters or have a `Namespace` manifest in the repository; otherwise syncing fails for resources in the missing namespaces.
+
+Add the label to `fleetpackage-spec.yaml`. For an existing file, add only the `labels` block so other fields are not overwritten:
+
+```yaml
+labels:
+  configdelivery-namespace-strategy: explicit
+resourceBundleSelector:
+  cloudBuildRepository:
+    name: projects/PROJECT_ID/locations/us-central1/connections/CONNECTION_NAME/repositories/REPOSITORY_NAME
+    tag: TAG
+    serviceAccount: projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com
+    path: CONFIG_FILE_PATH
+    variantsPattern: "*"
+target:
+  fleet:
+    project: projects/PROJECT_ID
+rolloutStrategy:
+  rolling:
+    maxConcurrent: MAX_CLUSTERS
+variantSelector:
+  variantNameTemplate: "VARIANT_NAME"
+```
+
+Create or update the fleet package with the commands above. Then verify (optional), because any typo in the label value silently falls back to implicit. Check that the rollout completed:
+
+```bash
+gcloud container fleet packages rollouts list --fleet-package FLEET_PACKAGE_NAME
+```
+
+On a target cluster, check that the fleet package's `RootSync` object has `spec.override.namespaceStrategy: explicit`:
+
+```bash
+kubectl get rootsync -n config-management-system -o yaml
+```
+
+Enabling or disabling the explicit strategy starts a rollout that re-applies the `RootSync` objects on the target clusters.
+
+### Revert to the implicit namespace strategy
+
+Update `fleetpackage-spec.yaml` in one of these ways and run `gcloud container fleet packages update`:
+
+- Set `configdelivery-namespace-strategy: implicit` under `labels` (works whether or not there are other labels).
+- To remove the label completely: if there are other labels, delete the `configdelivery-namespace-strategy` line; if it is the only label, set `labels: {}`. Omitting `labels` or leaving `labels:` empty preserves the existing labels and does not start a rollout.
 
 ### Delete a fleet package
 
@@ -236,11 +305,12 @@ gcloud container fleet packages delete FLEET_PACKAGE_NAME --force
 - Destructive: `gcloud container fleet packages delete ... --force` also deletes the Kubernetes resources deployed on your clusters and the rollout history. Try it on a disposable project first.
 - The three role bindings are project-level grants to a dedicated service account.
 - Ensure `variantsPattern` yields unique variant names; a collision such as `app1/deploy.yaml` and `app2/deploy.yaml` (both `deploy`) might fail the rollout.
-- Dropped block: the source's label-selector spec places `KEY: "VALUE"` at column 0 after `matchLabels:`, so it is not valid YAML as printed; the concepts page's `country: "us"` example shows the same selector.
-- Corrected from the official docs: the variants spec repeats `target:` / `fleet:` / `project: projects/PROJECT_ID` after `rolloutStrategy` (a duplicate key), then has ` variantSelector:` indented by one space and `variantNameTemplate: VARIANT_NAME_TEMPLATE` at column 0; the duplicate block is removed and `variantNameTemplate` is nested under a top-level `variantSelector`.
+- The label-selector spec is copied from the HTML page; its Markdown twin (`.md.txt`) prints `KEY: "VALUE"` at column 0, which is not valid YAML.
+- The explicit and implicit namespace strategy sections were taken from the HTML page; the Markdown twin did not contain them (retrieved 2026-12-24).
+- Corrected from the official docs: the variants spec repeats `target:` / `fleet:` / `project: projects/PROJECT_ID` after `rolloutStrategy` (a duplicate key), then has ` variantSelector:` indented by one space; the duplicate block is removed and `variantNameTemplate` is nested under a top-level `variantSelector`.
 - The source also shows the Google Cloud console for installing Config Sync; the troubleshooting section only links to Cloud Build troubleshooting.
 - The gcloud command group is generated in `gcp-gke`; this page covers the concepts and workflow. The `FleetPackage` field reference is at https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/reference/rest.
-- Source: https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/fleet-packages (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/config-sync/docs/how-to/fleet-packages (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

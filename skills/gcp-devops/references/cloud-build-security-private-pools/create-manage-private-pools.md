@@ -130,7 +130,7 @@ curl -X DELETE -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 | `PEERED_NETWORK` | `projects/NETWORK_PROJECT_ID/global/networks/NETWORK_NAME`; if not specified Cloud Build uses the service provider network |
 | `PRIVATEPOOL_DISK_SIZE_GB` | Greater than or equal to 100 and less than or equal to 4000; default 100. `--worker-disk-size` is overridden by `--disk-size` in `gcloud builds submit` |
 | `PRIVATEPOOL_MACHINE_TYPE` | Default `e2-standard-2` when left blank (this page); supported types in private-pool-config-file-schema.md. `--worker-machine-type` is overridden by `--machine-type` in `gcloud builds submit` |
-| `--no-public-egress` | Pool is created without an external IP address; set it when creating the pool inside a VPC Service Controls perimeter |
+| `--no-public-egress` | Pool is created without external IP addresses and cannot reach the public internet. Cloud NAT in your VPC network does not apply to workers; to reach the internet, export a custom route to a NAT or proxy VM that you own. Set it when creating the pool inside a VPC Service Controls perimeter |
 | `CHANNEL_OR_VERSION` | Release channel or version (https://docs.cloud.google.com/build/docs/release-channels); on update the default is `stable` if not specified |
 | Console release channels | `regular` (default), `stable`, `rapid`, or a specific release version |
 | Console IP range | CIDR `STARTING_IP_ADDRESS/SUBNET_PREFIX_SIZE`; prefix length must not exceed `/29`; default `/24`; IP range can be specified only if a Network is specified |
@@ -139,7 +139,7 @@ curl -X DELETE -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/build/docs/private-pools/create-manage-private-pools (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/private-pools/create-manage-private-pools (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Before you begin: choose or create a project, enable the Cloud Build API (needs `serviceusage.services.enable`, for example through Owner or Service Usage Admin), install gcloud (`gcloud components update`). Optional: to reach private resources in your VPC network, set up a peering connection between your VPC network and the VPC network where private pools reside (https://docs.cloud.google.com/build/docs/private-pools/set-up-private-pool-environment#setup-private-connection).
 - Create the config file (YAML or JSON) described in private-pool-config-file-schema.md; for the API the file is named `workerpool.json`.
 - Machine types and disk: the source says machine types vary by region (see the schema page). The VPC Service Controls page says disk size up to 1000 for the config file placeholder; this page and the schema page say 4000. See using-vpc-service-controls.md.

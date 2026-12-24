@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
 ---
 
 # Amazon Bedrock AgentCore data types (bedrock-agentcore) (part 2/4)
@@ -8,14 +8,14 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json#L18382-L18388 (shape `PayPalTokenRequestInput`, lines 18382-18388 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json#L18401-L18407 (shape `PayPalTokenRequestInput`, lines 18401-18407 of the model file, verbatim):
 
 ```json
     "com.amazonaws.bedrockagentcore#PayPalTokenRequestInput": {
       "type": "structure",
       "members": {},
       "traits": {
-        "smithy.api#documentation": "PayPal token request. Takes no parameters. The service mints a short-lived OAuth2 bearer from\nthe credential provider's PayPal client ID and client secret."
+        "smithy.api#documentation": "<p>PayPal token request parameters. This structure has no members. Set it to request a short-lived PayPal OAuth 2.0 access token, which the service creates from the client ID and client secret that the payment credential provider stores.</p>"
       }
     },
 ```
@@ -130,16 +130,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Capture
 
 - Kind: structure
-- A capture of previously-authorized funds against a payment intent. Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+- A capture of funds for a payment intent. `CapturePaymentIntent` creates a capture, and so does `AuthorizePaymentIntent` for the `INSTANT` capture strategy.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `captureId` | string | yes | length 23..23; pattern `^capture-[0-9a-zA-Z-]{15}$` | The AgentCore identifier for this capture. |
+| `captureId` | string | yes | length 23..23; pattern `^capture-[0-9a-zA-Z-]{15}$` | The ID of the capture. |
 | `captureAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | yes |  | The amount captured. |
-| `status` | [CaptureStatus](shapes-1.md#capturestatus) | yes |  | The status of this capture. |
-| `partnerCaptureReference` | string | no | length 1..512 | The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id). |
-| `createdAt` | timestamp | yes |  | The timestamp when this capture was created. |
-| `updatedAt` | timestamp | yes |  | The timestamp when this capture was last updated. |
+| `status` | [CaptureStatus](shapes-1.md#capturestatus) | yes |  | The status of the capture. Valid values:<br>- `CAPTURE_PENDING` - The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status `PENDING` or an Amazon Pay capture with the status `Pending`. A pending capture isn't counted in the payment intent's `capturedAmount` until it settles.<br>- `CAPTURED` - The funds were captured.<br>- `FAILED` - The capture failed. |
+| `partnerCaptureReference` | string | no | length 1..512 | The payment provider's reference for the capture, such as the Stripe PaymentIntent or charge ID, or the PayPal or Amazon Pay capture ID. |
+| `createdAt` | timestamp | yes |  | The time when the capture was created. |
+| `updatedAt` | timestamp | yes |  | The time when the capture was last updated. |
 
 ### CoinbaseCdpTokenRequestInput
 
@@ -308,7 +308,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `awsIam` | unit | no |  | SigV4-sign requests using the agent's execution role. |
 | `none` | unit | no |  | No authentication. |
-| `oauth` | [OAuthCredentialProvider](shapes-2.md#oauthcredentialprovider) | no |  | OAuth 2.0 authentication via AgentCore Identity.<br>The `AUTHORIZATION_CODE` grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when `defaultReturnUrl` is specified. |
+| `oauth` | [OAuthCredentialProvider](shapes-2.md#oauthcredentialprovider) | no |  | OAuth 2.0 authentication via AgentCore Identity.<br>The `AUTHORIZATION_CODE` grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when `defaultReturnUrl` is specified.<br>Scope discovery (`enableScopeDiscovery`) is not supported for outbound authentication from a harness to an AgentCore Gateway. |
 
 ### HarnessMessage
 
@@ -911,12 +911,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### Merchant
 
 - Kind: structure
-- A merchant (payee) that receives the payment. Copied into the Payment Mandate `payee` from trusted server state when the buyer confirms; the agent does not supply it at authorization.
+- The merchant (payee) that receives a payment.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `name` | string | yes | length 1..256 | The merchant name. The widget shows it to the buyer on the Trusted Surface. |
-| `website` | string | no | length 1..2048 | The optional website URL. The widget shows it so the buyer can confirm the payee. |
+| `name` | string | yes | length 1..256 | The name of the merchant. The buyer approval widget shows it to the buyer. |
+| `website` | string | no | length 1..2048 | The website URL of the merchant. The buyer approval widget shows it so that the buyer can confirm who they are paying. |
 
 ### MessageMetadata
 
@@ -1081,6 +1081,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `customParameters` | map<string, string> | no | length 1..10 | Additional custom parameters to include in the OAuth 2.0 token request. |
 | `grantType` | [OAuthGrantType](shapes-2.md#oauthgranttype) | no | model default `"CLIENT_CREDENTIALS"` | The OAuth 2.0 grant type to use for authentication. |
 | `defaultReturnUrl` | string | no | length 1..2048; pattern `^\w+:(\/?\/?)[^\s]+$` | The default return URL for the OAuth 2.0 authorization flow. |
+| `enableScopeDiscovery` | boolean | no |  | Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway. |
 
 ### OAuthGrantType
 
@@ -1147,21 +1148,21 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### PayPalTokenRequestInput
 
 - Kind: structure
-- PayPal token request. Takes no parameters. The service mints a short-lived OAuth2 bearer from the credential provider's PayPal client ID and client secret.
+- PayPal token request parameters. This structure has no members. Set it to request a short-lived PayPal OAuth 2.0 access token, which the service creates from the client ID and client secret that the payment credential provider stores.
 
 (no members)
 
 ### PayPalTokenResponseOutput
 
 - Kind: structure
-- PayPal token response carrying the short-lived OAuth2 bearer and the environment it is valid in.
+- PayPal token response, containing a short-lived OAuth 2.0 access token and the PayPal environment that the token is valid in.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `bearerToken` | string | yes | length 1..8192; sensitive | Bearer credential for the Authorization header. A short-lived OAuth2 access token minted from the merchant's clientId/clientSecret. The caller applies it as `Authorization: Bearer <bearerToken>`. |
-| `tokenExpiry` | long | no |  | Unix timestamp (seconds) when the bearer token expires. |
-| `scope` | string | no | length ..2048 | Space-delimited OAuth2 scopes granted to the token, when PayPal returns them. |
-| `environment` | [PayPalEnvironmentType](shapes-2.md#paypalenvironmenttype) | no |  | The provider's PayPal environment. The bearer is valid only against this environment's API: https://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com for SANDBOX. |
+| `bearerToken` | string | yes | length 1..8192; sensitive | A short-lived PayPal OAuth 2.0 access token, created from the client ID and client secret that the payment credential provider stores. Send it in the `Authorization` header of PayPal API requests as a bearer token. |
+| `tokenExpiry` | long | no |  | The time when the access token expires, as a Unix timestamp in seconds. |
+| `scope` | string | no | length ..2048 | The OAuth 2.0 scopes granted to the access token, separated by spaces. Returned when PayPal provides them. |
+| `environment` | [PayPalEnvironmentType](shapes-2.md#paypalenvironmenttype) | no |  | The PayPal environment that the access token is valid in. Use the token only with that environment's API. Valid values:<br>- `LIVE` - The PayPal live environment (`https://api-m.paypal.com`).<br>- `SANDBOX` - The PayPal sandbox environment (`https://api-m.sandbox.paypal.com`). |
 
 ### PaymentHttpMethodType
 
@@ -1253,40 +1254,40 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### PaymentIntent
 
 - Kind: structure
-- Represents a payment intent
+- A payment intent, which represents a buyer's intention to pay a merchant.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `paymentIntentId` | string | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The unique identifier for this payment intent. |
+| `paymentIntentId` | string | yes | length 30..30; pattern `^payment-intent-[0-9a-zA-Z-]{15}$` | The ID of the payment intent. |
 | `paymentManagerArn` | string | yes | length 66..2048; pattern `^arn:(aws\|aws-[a-z0-9-]+):bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:payment-manager/[a-z0-9]([a-z0-9-]{0,47}[a-z0-9])?-[a-z0-9]{10}$` | The ARN of the payment manager that owns this payment intent. |
-| `version` | integer | yes | range 1.. | The immutable version represented by this response. |
-| `buyerApprovalStatus` | [BuyerApprovalStatus](shapes-1.md#buyerapprovalstatus) | yes |  | Buyer Approval state for the current PaymentIntent version. |
-| `paymentConnectorId` | string | yes | length 12..211; pattern `^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$` | The single connector selected when this payment intent was created. |
+| `version` | integer | yes | range 1.. | The version of the payment intent that this response represents. Buyer approval applies to a specific version. |
+| `buyerApprovalStatus` | [BuyerApprovalStatus](shapes-1.md#buyerapprovalstatus) | yes |  | The buyer approval status of the current version of the payment intent. Valid values:<br>- `BUYER_APPROVAL_REQUIRED` - The buyer hasn't started approving the current version of the payment intent.<br>- `BUYER_APPROVAL_IN_PROGRESS` - The buyer opened the buyer approval URL and hasn't decided yet.<br>- `BUYER_APPROVAL_CONFIRMED` - The buyer approved the current version of the payment intent.<br>- `BUYER_APPROVAL_REJECTED` - The buyer declined the current version of the payment intent.<br>- `BUYER_APPROVAL_EXPIRED` - The buyer approval expired before the buyer decided. |
+| `paymentConnectorId` | string | yes | length 12..211; pattern `^([0-9a-z_][-]?){1,100}-[0-9a-z]{10}$` | The ID of the payment connector that you specified when you created the payment intent. |
 | `checkoutDetails` | [PaymentIntentCheckoutDetails](shapes-2.md#paymentintentcheckoutdetails) | yes |  | The checkout details for this payment intent. |
-| `status` | [PaymentIntentStatus](shapes-2.md#paymentintentstatus) | yes |  | The current status of this payment intent. |
-| `captureStrategy` | [CaptureStrategy](shapes-1.md#capturestrategy) | no |  | The capture timing strategy for this intent (INSTANT \| FUTURE). Set at CreatePaymentIntent. |
-| `authorizedAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | no |  | The amount held at Authorize (for FUTURE); normally equal to checkoutDetails.totalAmount. |
-| `capturedAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | no |  | The cumulative amount captured across all captures (aggregate roll-up). |
-| `partnerIntentReference` | string | no | length 1..512 | The PSP session reference created by InitiatePaymentIntent. |
-| `partnerAuthorizationReference` | string | no | length 1..512 | The provider authorization reference produced at Authorize (Stripe pi\_, PayPal authorization_id, Amazon Pay chargeId). Consumed by CapturePaymentIntent and CancelPaymentIntent. |
-| `captures` | list<[Capture](shapes-2.md#capture)> | no | length ..100 | The captures created against this intent (populated on Get). Empty until first capture. |
-| `createdAt` | timestamp | yes |  | The timestamp when this payment intent was created. |
-| `updatedAt` | timestamp | yes |  | The timestamp when this payment intent was last updated. |
+| `status` | [PaymentIntentStatus](shapes-2.md#paymentintentstatus) | yes |  | The status of the payment intent. Valid values:<br>- `CREATED` - The payment intent was created.<br>- `INITIATED` - The payment intent was initiated with the payment provider.<br>- `AUTHORIZED` - The funds are authorized (held) but not yet captured. Applies to the `FUTURE` capture strategy.<br>- `PARTIALLY_CAPTURED` - Part of the authorized funds was captured, and more captures can follow. For the `SETUP` capture strategy, part of the total amount was charged off-session, and more charges can follow until the total amount is reached.<br>- `CAPTURED` - The funds were captured.<br>- `FAILED` - The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred.<br>- `CANCELLED` - The payment intent was cancelled before authorization, or its authorization was voided.<br>- `SAVE_PENDING` - For the `SETUP` capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment method.<br>- `SAVED` - For the `SETUP` capture strategy, a payment method was saved and can be charged off-session.<br>- `SAVE_FAILED` - For the `SETUP` capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal.<br>- `REAUTH_REQUIRED` - For the `SETUP` capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A later charge that requires authentication fails without changing a `PARTIALLY_CAPTURED` payment intent.<br>- `PAYMENT_DECLINED` - For the `SETUP` capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal. A later declined charge fails without changing a `PARTIALLY_CAPTURED` payment intent. |
+| `captureStrategy` | [CaptureStrategy](shapes-1.md#capturestrategy) | no |  | When the funds are captured. You set it when you create the payment intent. Valid values:<br>- `INSTANT` - Captures the funds when the payment intent is authorized.<br>- `FUTURE` - Holds the funds when the payment intent is authorized, so that you can capture them later with `CapturePaymentIntent`.<br>- `SETUP` - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later `CapturePaymentIntent` calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the `UPTO` amount mode. Supported for Stripe payment connectors only. |
+| `authorizedAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | no |  | The amount held at authorization, for the `FUTURE` capture strategy. It is normally equal to `checkoutDetails.totalAmount`. |
+| `capturedAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | no |  | The total amount captured across all captures. |
+| `partnerIntentReference` | string | no | length 1..512 | The payment provider's reference for the payment session that `InitiatePaymentIntent` created. |
+| `partnerAuthorizationReference` | string | no | length 1..512 | The payment provider's authorization reference, such as the Stripe PaymentIntent ID, the PayPal authorization ID, or the Amazon Pay charge ID. It is used to capture or cancel the payment intent. |
+| `captures` | list<[Capture](shapes-2.md#capture)> | no | length ..100 | The captures of this payment intent, returned by `GetPaymentIntent`. The list is empty until the first capture. |
+| `createdAt` | timestamp | yes |  | The time when the payment intent was created. |
+| `updatedAt` | timestamp | yes |  | The time when the payment intent was last updated. |
 
 ### PaymentIntentAmount
 
 - Kind: structure
-- Money amount with currency for payment intents, captures, and the mandates and buyer approvals that bind to them. Separate from `Amount`, which payment sessions use, so the currencies supported for traditional commerce can grow without widening session budgets.
+- A monetary amount and its currency, for a payment intent or a capture.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `value` | string | yes | length 1..40; pattern `^-?(0\|[1-9][0-9]{0,17})(\.[0-9]{1,18})?$` | The numeric value of the amount. |
-| `currency` | [PaymentIntentCurrency](shapes-2.md#paymentintentcurrency) | yes |  | The currency code for this amount. |
+| `currency` | [PaymentIntentCurrency](shapes-2.md#paymentintentcurrency) | yes |  | The currency of the amount. Valid values:<br>- `USD` - US dollar.<br>- `EUR` - Euro. |
 
 ### PaymentIntentAmountBreakdown
 
 - Kind: structure
-- The non-item parts of a payment intent's total. Each amount is optional, must be zero or more, and must be in the same currency as `totalAmount`.
+- The parts of a payment intent's total that aren't line items. Each amount is optional, must be zero or more, and must be in the same currency as `totalAmount`.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -1297,57 +1298,57 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### PaymentIntentCheckoutDetails
 
 - Kind: structure
-- Checkout details for a payment intent
+- The checkout details for a payment intent.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `lineItems` | list<[PaymentLineItem](shapes-2.md#paymentlineitem)> | no | length ..100 | The line items included in this payment intent. When present, the service requires the sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and `amountBreakdown.tax`, minus `amountBreakdown.discount`, to equal `totalAmount`, or, for a SETUP intent whose `totalAmount` is an UPTO ceiling, not to exceed it. |
-| `totalAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | yes |  | The total amount for this payment intent. |
-| `amountBreakdown` | [PaymentIntentAmountBreakdown](shapes-2.md#paymentintentamountbreakdown) | no |  | The shipping, tax and discount that make up `totalAmount` alongside the line items. Optional; absent means none of them apply. |
-| `amountMode` | [AmountMode](shapes-1.md#amountmode) | no |  | How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats totalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it, and the service rejects any charge that would take the total above it. Optional; absent means EXACT, so existing callers are unaffected. |
-| `returnUrl` | string | no | length 1..2048 | The URL to redirect to after payment selection. |
-| `referenceId` | string | no | length 1..127 | The merchant's reference identifier. The service sends it to the payment provider. Optional. |
-| `merchant` | [Merchant](shapes-2.md#merchant) | yes |  | The merchant (payee) that receives this payment. The service copies it into the Payment Mandate `payee` when the buyer confirms, so the payee is trusted server state — the agent does not supply it at authorization. |
+| `lineItems` | list<[PaymentLineItem](shapes-2.md#paymentlineitem)> | no | length ..100 | The line items in this payment intent. When you provide line items, the sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and `amountBreakdown.tax`, minus `amountBreakdown.discount`, must equal `totalAmount`. For a payment intent that uses the `UPTO` amount mode, where `totalAmount` is a maximum, the sum must not exceed it. |
+| `totalAmount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | yes |  | The total amount of this payment intent. |
+| `amountBreakdown` | [PaymentIntentAmountBreakdown](shapes-2.md#paymentintentamountbreakdown) | no |  | The shipping, tax, and discount that make up `totalAmount` together with the line items. If you omit it, none of them apply. |
+| `amountMode` | [AmountMode](shapes-1.md#amountmode) | no |  | How the service interprets `totalAmount`. If you omit it, the default is `EXACT`. Valid values:<br>- `EXACT` - Charges exactly the total amount. This is the default, for a purchase that the buyer completes now.<br>- `UPTO` - Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the `SETUP` capture strategy. |
+| `returnUrl` | string | no | length 1..2048 | The URL to redirect the buyer to after they select a payment method. |
+| `referenceId` | string | no | length 1..127 | Your reference for this payment intent, such as an order number. The service sends it to the payment provider. |
+| `merchant` | [Merchant](shapes-2.md#merchant) | yes |  | The merchant (payee) that receives this payment. The service records the merchant when the buyer approves the payment intent, so the agent doesn't provide it at authorization. |
 
 ### PaymentIntentCurrency
 
 - Kind: enum
-- Currency codes supported for payment intents. The charge currency must be one the merchant's payment partner account accepts.
+- The currencies that payment intents support. The currency must be one that the merchant's payment provider account accepts.
 
 | Value | Description |
 |---|---|
-| `USD` |  |
-| `EUR` |  |
+| `USD` | US dollar. |
+| `EUR` | Euro. |
 
 ### PaymentIntentStatus
 
 - Kind: enum
-- The status of a payment intent
+- The status of a payment intent.
 
 | Value | Description |
 |---|---|
-| `CREATED` | Payment intent has been created. |
-| `INITIATED` | Payment intent has been initiated with a partner. |
-| `AUTHORIZED` | Funds have been authorized (held) but not yet captured (FUTURE capture strategy). |
-| `PARTIALLY_CAPTURED` | Part of the authorized funds has been captured; further captures may follow. For SETUP (save-and-reuse), part of the UPTO ceiling has been charged off-session; further charges may follow until the ceiling is reached. |
-| `CAPTURED` | Funds have been captured. |
-| `FAILED` | The payment failed (decline, authorization expiry, or terminal error). |
-| `CANCELLED` | Payment intent has been cancelled (abandoned before authorization, or authorization voided). |
-| `SAVE_PENDING` | SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was created at InitiatePaymentIntent and is waiting for the buyer to save a payment method. |
-| `SAVED` | SETUP (save-and-reuse): a payment method was saved and can be charged off-session later. |
-| `SAVE_FAILED` | SETUP (save-and-reuse): the buyer abandoned or failed the hosted save. Terminal. |
-| `REAUTH_REQUIRED` | SETUP (save-and-reuse): the first off-session charge needs the buyer to authenticate again. Terminal. A later charge that needs authentication fails without changing a PARTIALLY_CAPTURED intent. |
-| `PAYMENT_DECLINED` | SETUP (save-and-reuse): the first off-session charge against the saved method was declined. Terminal. A later declined charge fails without changing a PARTIALLY_CAPTURED intent. |
+| `CREATED` | The payment intent was created. |
+| `INITIATED` | The payment intent was initiated with the payment provider. |
+| `AUTHORIZED` | The funds are authorized (held) but not yet captured. Applies to the `FUTURE` capture strategy. |
+| `PARTIALLY_CAPTURED` | Part of the authorized funds was captured, and more captures can follow. For the `SETUP` capture strategy, part of the total amount was charged off-session, and more charges can follow until the total amount is reached. |
+| `CAPTURED` | The funds were captured. |
+| `FAILED` | The payment failed, for example because it was declined, the authorization expired, or a terminal error occurred. |
+| `CANCELLED` | The payment intent was cancelled before authorization, or its authorization was voided. |
+| `SAVE_PENDING` | For the `SETUP` capture strategy, the Stripe-hosted setup Checkout Session was created and is waiting for the buyer to save a payment method. |
+| `SAVED` | For the `SETUP` capture strategy, a payment method was saved and can be charged off-session. |
+| `SAVE_FAILED` | For the `SETUP` capture strategy, the buyer abandoned or failed to save a payment method. This status is terminal. |
+| `REAUTH_REQUIRED` | For the `SETUP` capture strategy, the first off-session charge requires the buyer to authenticate again. This status is terminal. A later charge that requires authentication fails without changing a `PARTIALLY_CAPTURED` payment intent. |
+| `PAYMENT_DECLINED` | For the `SETUP` capture strategy, the first off-session charge against the saved payment method was declined. This status is terminal. A later declined charge fails without changing a `PARTIALLY_CAPTURED` payment intent. |
 
 ### PaymentLineItem
 
 - Kind: structure
-- A line item in a payment intent
+- A line item in a payment intent.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `sku` | string | yes | length 1..256 | The SKU identifier for this line item. |
-| `quantity` | integer | yes | range 1.. | The quantity of this line item. Defaults to 1 if not specified. |
+| `sku` | string | yes | length 1..256 | The SKU of this line item. |
+| `quantity` | integer | yes | range 1.. | The quantity of this line item. Must be at least 1. |
 | `amount` | [PaymentIntentAmount](shapes-2.md#paymentintentamount) | yes |  | The unit price of one item. The line total is `amount` × `quantity`. |
 
 ### PaymentOutput
@@ -1455,7 +1456,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

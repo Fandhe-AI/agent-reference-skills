@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/entry-groups
 
 ## Signature / Usage
 
-GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS, plus EXAMPLES for commands that have no GA version, shown under one track only (the beta command when it exists, otherwise the alpha command; use `gcloud alpha|beta <command> --help` for the rest).
 
 ### gcloud dataplex entry-groups add-iam-policy-binding
 
@@ -850,6 +850,61 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+### gcloud alpha dataplex entry-groups batch-change-metadata
+
+Adapted (not in the official docs): in this help text, the `batch-change-metadata` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENTRY_GROUP_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud alpha dataplex entry-groups batch-change-metadata - apply a batch of
+        metadata changes to a Dataplex entry group
+
+SYNOPSIS
+    gcloud alpha dataplex entry-groups batch-change-metadata
+        (ENTRY_GROUP : --location=LOCATION) --changes=YAML_OR_JSON_FILE
+        [--async] [--description=DESCRIPTION] [GCLOUD_WIDE_FLAG ...]
+
+EXAMPLES
+    To apply the changes in changes.yaml to the entry group ENTRY_GROUP_ID in
+    location us-central1, run:
+
+        $ gcloud alpha dataplex entry-groups batch-change-metadata \
+            ENTRY_GROUP_ID --location=us-central1 --changes=changes.yaml \
+            --project=PROJECT_ID
+
+    To include a description with the batch change, run:
+
+        $ gcloud alpha dataplex entry-groups batch-change-metadata \
+            ENTRY_GROUP_ID --location=us-central1 --changes=changes.yaml \
+            --description="Nightly metadata sync" \
+            --project=PROJECT_ID
+
+    To start applying the changes without waiting for the operation to finish,
+    run:
+
+        $ gcloud alpha dataplex entry-groups batch-change-metadata \
+            ENTRY_GROUP_ID --location=us-central1 --changes=changes.yaml --async \
+            --project=PROJECT_ID
+
+    For example, the following changes.yaml creates an entry, sets an aspect on
+    another entry, and deletes an entry link, as shown below:
+
+        - createEntryRequest:
+            entryId: my-entry
+            entry:
+              entryType: projects/my-project/locations/global/entryTypes/my-type
+        - updateEntryRequest:
+            updateMask: aspects
+            entry:
+              name: projects/my-project/locations/us-central1/entryGroups/my-group/entries/other-entry
+              aspects:
+                my-project.global.my-aspect-type:
+                  data:
+                    owner: data-team
+        - deleteEntryLinkRequest:
+            name: projects/my-project/locations/us-central1/entryGroups/my-group/entryLinks/my-link
+```
+
 ### gcloud alpha dataplex entry-groups create
 
 ```text
@@ -859,7 +914,7 @@ NAME
 SYNOPSIS
     gcloud alpha dataplex entry-groups create
         (ENTRY_GROUP : --location=LOCATION) [--description=DESCRIPTION]
-        [--display-name=DISPLAY_NAME] [--labels=[KEY=VALUE,...]]
+        [--display-name=DISPLAY_NAME] [--labels=[KEY=VALUE,...]] [--type=TYPE]
         [--async | --validate-only] [GCLOUD_WIDE_FLAG ...]
 ```
 
@@ -999,16 +1054,23 @@ SYNOPSIS
 | `gcloud dataplex entry-groups update` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
 | `gcloud dataplex entry-groups update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud dataplex entry-groups update` | `--validate-only` | FLAGS | Validate the update action, but don't actually perform it. |
+| `gcloud alpha dataplex entry-groups batch-change-metadata` | `ENTRY_GROUP` | POSITIONAL ARGUMENTS | ID of the entry group or fully qualified identifier for the entry group. |
+| `gcloud alpha dataplex entry-groups batch-change-metadata` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location of the Dataplex resource. |
+| `gcloud alpha dataplex entry-groups batch-change-metadata` | `--changes=YAML_OR_JSON_FILE` | REQUIRED FLAGS | Path to a YAML or JSON file that contains the list of changes to apply, or - to read the list from standard input. |
+| `gcloud alpha dataplex entry-groups batch-change-metadata` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud alpha dataplex entry-groups batch-change-metadata` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Text description of the batch change. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `batch-change-metadata` / `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ENTRY_GROUP_ID`), also in their descriptions.
+- The `changes.yaml` example in the `batch-change-metadata` help text is verbatim, so the replacements described above do not apply to it: `my-project`, `my-group`, `my-entry`, `other-entry`, `my-type`, `my-aspect-type` and `my-link` are example names, not placeholders. Its `updateEntryRequest` and `deleteEntryLinkRequest` act on existing resources; replace every project, resource name and value with your own and check the targets before you run the command.
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `foo@gmail.com`, `testuser@gmail.com`, addresses on real email domains rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `foo@gmail.com`, `PRINCIPAL_EMAIL` for `testuser@gmail.com` (replace it with the principal you have approval to change).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dataplex/entry-groups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

@@ -11,5 +11,5 @@
 | Variables | Static and dynamic variables, variable data, built-in context variables | [variable.md](./variable.md) |
 | Callbacks | Python callback types, sandbox limits, custom payloads | [callback.md](./callback.md) |
 | Handoff Rules | Deterministic transfer rules between parent and child agents | [handoff.md](./handoff.md) |
-| Guardrails and Supervisor Agents | Prompt guard, blocklist, safety, rules, supervisor agents | [guardrail.md](./guardrail.md) |
+| Guardrails and Supervisor Agents | Prompt guard, blocklist, safety categories, natural and code rules, supervisor agents | [guardrail.md](./guardrail.md) |
 | Flow-Based Agents | Reusing Dialogflow CX flows from CX Agent Studio | [flow.md](./flow.md) |

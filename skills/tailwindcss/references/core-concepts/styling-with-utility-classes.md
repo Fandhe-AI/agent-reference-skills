@@ -208,6 +208,9 @@ export function BrandedButton({ buttonColor, buttonColorHover, textColor, childr
 ```
 
 - Transcribed from `tailwindlabs/tailwindcss.com@7f92c22` `src/docs/styling-with-utility-classes.mdx` (fetched 2026-10-16).
+- Since v4.3.4 empty `var()` fallbacks in generated utilities include a space (`var(--tw-blur, )`); the `filter: var(--tw-blur,) ...` examples earlier on this page are as shown in the docs (CHANGELOG 4.3.4).
+- Since v4.3.4 no CSS is generated for a utility with a modifier that would otherwise be silently ignored, such as `rounded-sm/[5]`, `shadow-sm/foo`, or `stroke-2/50` (CHANGELOG 4.3.4).
+- Source: https://github.com/tailwindlabs/tailwindcss/blob/v4.3.5/CHANGELOG.md (fetched 2026-12-24)
 
 ## Related
 

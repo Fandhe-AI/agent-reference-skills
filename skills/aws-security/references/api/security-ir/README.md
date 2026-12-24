@@ -11,15 +11,15 @@
 | `GetCase` | Returns the attributes of a case. | [operations-1.md](operations-1.md#getcase) |
 | `GetCaseAttachmentDownloadUrl` | Returns a Pre-Signed URL for downloading attachments from a case. | [operations-1.md](operations-1.md#getcaseattachmentdownloadurl) |
 | `GetCaseAttachmentUploadUrl` | Uploads an attachment to a case. | [operations-1.md](operations-1.md#getcaseattachmentuploadurl) |
-| `GetFindingMetrics` | Returns finding-lifecycle metrics for a membership over a date range. | [operations-1.md](operations-1.md#getfindingmetrics) |
+| `GetFindingMetrics` | Returns finding-lifecycle metrics for a membership over a specified date range. | [operations-1.md](operations-1.md#getfindingmetrics) |
 | `GetMembership` | Returns the attributes of a membership. | [operations-1.md](operations-1.md#getmembership) |
 | `ListCaseEdits` | Views the case history for edits made to a designated case. | [operations-1.md](operations-1.md#listcaseedits) |
 | `ListCases` | Lists all cases the requester has access to. | [operations-1.md](operations-1.md#listcases) |
 | `ListComments` | Returns comments for a designated case. | [operations-1.md](operations-1.md#listcomments) |
-| `ListInvestigations` | Investigation performed by an agent for a security incident... | [operations-1.md](operations-1.md#listinvestigations) |
+| `ListInvestigations` | Lists all investigations associated with cases that the requester has access to. | [operations-1.md](operations-1.md#listinvestigations) |
 | `ListMemberships` | Returns the memberships that the calling principal can access. | [operations-1.md](operations-1.md#listmemberships) |
 | `ListTagsForResource` | Returns currently configured tags on a resource. | [operations-1.md](operations-1.md#listtagsforresource) |
-| `SendFeedback` | Send feedback based on response investigation action | [operations-1.md](operations-1.md#sendfeedback) |
+| `SendFeedback` | Submits feedback about an investigation action or result. | [operations-1.md](operations-1.md#sendfeedback) |
 | `TagResource` | Adds a tag(s) to a designated resource. | [operations-1.md](operations-1.md#tagresource) |
 | `UntagResource` | Removes a tag(s) from a designate resource. | [operations-1.md](operations-1.md#untagresource) |
 | `UpdateCase` | Updates an existing case. | [operations-1.md](operations-1.md#updatecase) |

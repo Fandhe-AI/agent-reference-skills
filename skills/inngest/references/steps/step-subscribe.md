@@ -4,13 +4,13 @@ Receive a stream of events inside a running function, and read them when you're 
 
 ## Signature / Usage
 
-Inbox middleware is required (`inngest/experimental`); this setup snippet is from the inngest@4.27.0 release notes (https://github.com/inngest/inngest-js/releases/tag/inngest%404.27.0), not from the docs pages below.
+`step.subscribe()` exists once the client has `inboxMiddleware()`, from `inngest/experimental`. `createAgents()` adds it for you.
 
 ```ts
 import { Inngest } from "inngest";
 import { inboxMiddleware } from "inngest/experimental";
 
-const inngest = new Inngest({
+export const inngest = new Inngest({
   id: "my-app",
   middleware: [inboxMiddleware()],
 });
@@ -30,7 +30,7 @@ It's useful when:
 
 #### Watch a pull request
 
-Adapted (not in the official docs): the client is created with `middleware: [inboxMiddleware()]`, which `step.subscribe` needs in inngest@4.27.0 (see Notes).
+Adapted (not in the official docs): the client is created with `middleware: [inboxMiddleware()]`, which `step.subscribe` needs (see Signature / Usage).
 
 This function merges a pull request once it is approved and its checks pass.
 
@@ -131,7 +131,7 @@ export const commentDigest = inngest.createFunction(
 
 - **Nothing is missed** (line 22): Comments that arrive during the sleep are kept for the next batch.
 
-`nextBatch()` reads one batch, and `drain()` takes every unread message without waiting.
+`take()` reads one batch, and `take({ timeout: 0 })` takes every unread message without waiting.
 
 #### More inboxes
 
@@ -165,7 +165,7 @@ const first = await inbox.next({ timeout: "1h" });
 const unread = await inbox.close();
 ```
 
-After `close()`, reads return `undefined` and `drain()` returns `[]`.
+After `close()`, reads return `undefined`.
 
 #### API
 
@@ -264,7 +264,7 @@ A message is the event as it was sent, with `name`, `data`, `id`, `ts` and `v`. 
 
 With several sources, narrow a message with `message.is(type)`, which takes one event type or an array. [`eventType.is(message)`](https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/triggers#narrowing-with-is) works too.
 
-Import the types with `import type { Inbox, InboxMessage } from "inngest/experimental"` (the official page says `"inngest"`; see Notes). `InboxMessage<typeof inbox>` is the type of an inbox's messages, for code that handles them outside the loop:
+Import the types with `import type { Inbox, InboxMessage } from "inngest/experimental"`. `InboxMessage<typeof inbox>` is the type of an inbox's messages, for code that handles them outside the loop:
 
 ```ts
 const kindOf = (message: InboxMessage<typeof activity>) => {
@@ -276,27 +276,23 @@ const kindOf = (message: InboxMessage<typeof activity>) => {
 
 Returns the next unread message, waiting for one if none is unread.
 
-- `timeout` (number | string | Date): How long to wait: milliseconds, a duration such as "30m", or a Date. Returns null if no message arrives in time.
+- `timeout` (number | string | Date): How long to wait: milliseconds, a duration such as "30m", or a Date. Returns null if no message arrives in time. 0 never waits: it returns the next unread message, or null.
 
 Returns `undefined` once the inbox is closed, even for a read that was already waiting. Two reads return messages in order. A read that loses a race keeps its place for the next message.
 
-##### `nextBatch(options?)`
+##### `take(options?)`
 
 Returns an array of every unread message, waiting for at least one. Each batch read is one step.
 
 - `max` (number): Takes at most this many messages, oldest first. The rest stays unread.
 
-- `timeout` (number | string | Date): Returns null if no message arrives in time.
+- `timeout` (number | string | Date): Returns null if no message arrives in time. 0 never waits: it returns what is unread now, or null.
 
 Returns `undefined` once the inbox is closed.
 
-##### `drain(options?)`
-
-Returns every unread message without waiting, or `[]`. Takes `max`, like `nextBatch()`. Each `drain()` is one step.
-
 ##### `batches(options?)`
 
-Reads batch after batch with `for await`, using `nextBatch()`. Takes `max` and `timeout`. The loop ends when the inbox closes or a wait times out.
+Reads batch after batch with `for await`, using `take()`. Takes `max` and `timeout`. The loop ends when the inbox closes or a wait times out.
 
 ```ts
 for await (const batch of inbox.batches({ max: 20 })) {
@@ -318,7 +314,7 @@ for await (const message of inbox) {
 
 Stops the inbox's sources and returns an array of the messages it hadn't read. `close()` is one step.
 
-After `close()`, `next()` and `nextBatch()` return `undefined`, loops end, and `drain()` returns `[]`. The executor takes the cut-off when it handles the close, so a message saved before then is returned if you hadn't read it, and a message that arrives after is dropped.
+After `close()`, `next()` and `take()` return `undefined` and loops end. The executor takes the cut-off when it handles the close, so a message saved before then is returned if you hadn't read it, and a message that arrives after is dropped.
 
 ##### `closed`
 
@@ -327,10 +323,10 @@ After `close()`, `next()` and `nextBatch()` return `undefined`, loops end, and `
 ## Notes
 
 - Experimental in the TypeScript SDK (4.27.0+); Python and Go do not support it. On an executor that does not support inboxes (an older Dev Server or Cloud), `step.subscribe` fails at once with an error naming what to upgrade.
-- Source inconsistency: the official pages show `step.subscribe(...)` without any setup. In inngest@4.27.0 it exists only when the client has `middleware: [inboxMiddleware()]` (`inboxMiddleware` is exported from `inngest/experimental`; the 4.27.0 release notes and `components/inbox/middleware.d.ts` of the npm package confirm this).
-- Source inconsistency: the reference page says to `import type { Inbox, InboxMessage } from "inngest"`. In inngest@4.27.0 the root `index.d.ts` does not export them; `experimental.d.ts` exports `Inbox`, `InboxMessage`, `InboxMessageOf`, `InboxSources`, `ReadOptions`, `BatchOptions`, so use `import type { Inbox, InboxMessage } from "inngest/experimental"`.
+- inngest@4.28.0 merged `nextBatch()` and `drain()` into `take()` (`take({ timeout: 0 })` returns `null` when nothing is unread). In 4.27.x the batch reads were named `nextBatch()` and `drain()`. Source: https://github.com/inngest/inngest-js/releases/tag/inngest%404.28.0 (retrieved 2026-12-24)
+- corrected from the official docs: two sentences of the guide page still name `nextBatch()` and `drain()`; they are rewritten here with `take()`, based on the 4.28.0 release notes and `components/inbox/Inbox.d.ts` of npm `inngest` 4.28.1, which has no `nextBatch()` or `drain()`.
 - `event.is(types)` and `eventType().is(value)`, used above to narrow messages, are described in [Multiple Triggers and Wildcards](../events/multiple-triggers.md) and [TypeScript Event Types](../events/typescript-event-types.md).
-- Source: https://www.inngest.com/docs-markdown/durable-execution/primitives/step-subscribe and https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/step-subscribe (retrieved 2026-12-10)
+- Source: https://www.inngest.com/docs-markdown/durable-execution/primitives/step-subscribe and https://www.inngest.com/docs-markdown/reference/typescript/v4/functions/step-subscribe (retrieved 2026-12-24)
 
 ## Related
 

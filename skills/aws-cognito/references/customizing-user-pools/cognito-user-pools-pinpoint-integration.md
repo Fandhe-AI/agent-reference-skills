@@ -7,7 +7,9 @@ source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-p
 ## Signature / Usage
 
 > [!NOTE]
-> **End of support notice:** On October 30, 2026, AWS will end support for Amazon Pinpoint. After October 30, 2026, you will no longer be able to access the Amazon Pinpoint console or Amazon Pinpoint resources (endpoints, segments, campaigns, journeys, and analytics). For more information, see [Amazon Pinpoint end of support](https://docs.aws.amazon.com/console/pinpoint/migration-guide). **Note:** APIs related to SMS, voice, mobile push, OTP, and phone number validate are not impacted by this change and are supported by AWS End User Messaging.
+> **End of support notice:** AWS ended support for Amazon Pinpoint on October 30, 2026. You can no longer access the Amazon Pinpoint console or Amazon Pinpoint resources (endpoints, segments, campaigns, journeys, and analytics). For more information, see [Amazon Pinpoint end of support](https://docs.aws.amazon.com/console/pinpoint/migration-guide). **Note:** APIs related to SMS, voice, mobile push, OTP, and phone number validate are not impacted by this change and are supported by AWS End User Messaging.
+>
+> Amazon Cognito no longer sends analytics events or user attribute data to Amazon Pinpoint, and the analytics configuration of your app clients has no effect. Amazon Cognito will remove the **Analytics** settings for app clients from the Amazon Cognito console and the `AnalyticsConfiguration` parameter from the Amazon Cognito API. Remove `AnalyticsConfiguration` from your app client requests, AWS CloudFormation templates, and other automation. For more information, see [What's new in Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-whats-new.html#whats-new-2026-12-14-pinpoint-analytics).
 
 Amazon Cognito user pools are integrated with Amazon Pinpoint to provide analytics for Amazon Cognito user pools and to enrich the user data for Amazon Pinpoint campaigns. Amazon Pinpoint provides analytics and targeted campaigns to drive user engagement in mobile apps using push notifications. With Amazon Pinpoint analytics support in Amazon Cognito user pools, you can track user pool sign-ups, sign-ins, failed authentications, daily active users (DAUs), and monthly active users (MAUs) in the Amazon Pinpoint console. You can drill into the data for different date ranges or attributes, such as device platform, device locale, and app version.
 
@@ -134,10 +136,10 @@ To pass metadata about your user's session to your Amazon Pinpoint campaign, inc
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-updating.html (retrieved 2026-12-11): the page has no code of its own; the command is the one that page uses to generate the input JSON for `update-user-pool-client`, the operation this page names for updating the analytics settings of an existing app client.
-- Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html (retrieved 2026-12-11) states "On October 30, 2026, AWS will end support for Amazon Pinpoint."
+- Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html (retrieved 2026-12-24) states "AWS ended support for Amazon Pinpoint on October 30, 2026."
 - Source inconsistency: the source names the same console option "**Share user attribute data with Amazon Pinpoint**" in the introduction and "**Share user data with Amazon Pinpoint**" in the console procedure; the text is kept as in the source.
 - Distinction: the service-linked role and IAM roles mentioned on this page are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
 

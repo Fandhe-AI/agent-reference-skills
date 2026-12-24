@@ -1,8 +1,8 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json
 ---
 
-# AWS SecurityHub operations (securityhub) (part 2/4)
+# AWS SecurityHub operations (securityhub) (part 2/5)
 
 ## Signature / Usage
 
@@ -32,7 +32,7 @@ Response (`DeleteActionTargetResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteActionTarget`, lines 25910-25919 of the model file, verbatim): To delete a custom action target
+Example from the model (`smithy.api#examples` of `DeleteActionTarget`, lines 26625-26634 of the model file, verbatim): To delete a custom action target
 
 ```json
           {
@@ -107,7 +107,7 @@ Response (`DeleteConfigurationPolicyResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteConfigurationPolicy`, lines 26114-26120 of the model file, verbatim): To delete a configuration policy
+Example from the model (`smithy.api#examples` of `DeleteConfigurationPolicy`, lines 26829-26835 of the model file, verbatim): To delete a configuration policy
 
 ```json
           {
@@ -141,7 +141,7 @@ Response (`DeleteConnectorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `DeleteConnector`, lines 26186-26195 of the model file, verbatim): To delete a CSPM connector
+Example from the model (`smithy.api#examples` of `DeleteConnector`, lines 26901-26910 of the model file, verbatim): To delete a CSPM connector
 
 ```json
           {
@@ -198,7 +198,7 @@ Response (`DeleteFindingAggregatorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteFindingAggregator`, lines 26332-26338 of the model file, verbatim): To delete a finding aggregator
+Example from the model (`smithy.api#examples` of `DeleteFindingAggregator`, lines 27047-27053 of the model file, verbatim): To delete a finding aggregator
 
 ```json
           {
@@ -232,7 +232,7 @@ Response (`DeleteInsightResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteInsight`, lines 26398-26407 of the model file, verbatim): To delete a custom insight
+Example from the model (`smithy.api#examples` of `DeleteInsight`, lines 27113-27122 of the model file, verbatim): To delete a custom insight
 
 ```json
           {
@@ -269,7 +269,7 @@ Response (`DeleteInvitationsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteInvitations`, lines 26476-26487 of the model file, verbatim): To delete a custom insight
+Example from the model (`smithy.api#examples` of `DeleteInvitations`, lines 27191-27202 of the model file, verbatim): To delete a custom insight
 
 ```json
           {
@@ -308,7 +308,7 @@ Response (`DeleteMembersResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DeleteMembers`, lines 26554-26566 of the model file, verbatim): To delete a member account
+Example from the model (`smithy.api#examples` of `DeleteMembers`, lines 27269-27281 of the model file, verbatim): To delete a member account
 
 ```json
           {
@@ -352,7 +352,7 @@ Response (`DescribeActionTargetsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeActionTargets`, lines 26630-26647 of the model file, verbatim): To return custom action targets
+Example from the model (`smithy.api#examples` of `DescribeActionTargets`, lines 27732-27749 of the model file, verbatim): To return custom action targets
 
 ```json
           {
@@ -400,7 +400,7 @@ Response (`DescribeHubResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DescribeHub`, lines 26738-26750 of the model file, verbatim): To return details about Hub resource
+Example from the model (`smithy.api#examples` of `DescribeHub`, lines 27840-27852 of the model file, verbatim): To return details about Hub resource
 
 ```json
           {
@@ -441,7 +441,7 @@ Response (`DescribeOrganizationConfigurationResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `DescribeOrganizationConfiguration`, lines 26831-26843 of the model file, verbatim): To get information about organization configuration
+Example from the model (`smithy.api#examples` of `DescribeOrganizationConfiguration`, lines 27933-27945 of the model file, verbatim): To get information about organization configuration
 
 ```json
           {
@@ -529,6 +529,7 @@ Response (`DescribeSecurityHubV2Response`):
 | `HubV2Arn` | string | body | pattern `\S` | The ARN of the service resource. |
 | `SubscribedAt` | string | body |  | The date and time when the service was enabled in the account. |
 | `Features` | map<string, [FeatureDetail](shapes-5.md#featuredetail)> | body |  | A map of opt-in features and their current status and metadata for the account in the current Region. |
+| `SecurityHubPlan` | [SecurityHubPlan](shapes-9.md#securityhubplan) | body |  | The Security Hub plan for the account in the current Amazon Web Services Region. Valid values are the following:<br>- `SECURITYHUB` - The standard Security Hub plan.<br>- `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB` plan.<br>After a call to `UpdateSecurityHubV2`, this value can take a short time to show the new plan. |
 
 Errors: [`InternalServerException`](shapes-6.md#internalserverexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
@@ -558,7 +559,7 @@ Response (`DescribeStandardsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception)
 
-Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 27181-27204 of the model file, verbatim): To get available Azure security standards
+Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 28289-28312 of the model file, verbatim): To get available Azure security standards
 
 ```json
           {
@@ -587,7 +588,7 @@ Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 2718
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 27205-27228 of the model file, verbatim): To get available GCP security standards
+Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 28313-28336 of the model file, verbatim): To get available GCP security standards
 
 ```json
           {
@@ -616,7 +617,7 @@ Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 2720
           },
 ```
 
-Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 27229-27302 of the model file, verbatim): To get available Security Hub standards
+Example from the model (`smithy.api#examples` of `DescribeStandards`, lines 28337-28410 of the model file, verbatim): To get available Security Hub standards
 
 ```json
           {
@@ -741,7 +742,7 @@ Response (`DisableImportFindingsForProductResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DisableImportFindingsForProduct`, lines 27495-27501 of the model file, verbatim): To end a Security Hub integration
+Example from the model (`smithy.api#examples` of `DisableImportFindingsForProduct`, lines 28603-28609 of the model file, verbatim): To end a Security Hub integration
 
 ```json
           {
@@ -774,7 +775,7 @@ Response (`DisableOrganizationAdminAccountResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `DisableOrganizationAdminAccount`, lines 27561-27567 of the model file, verbatim): To remove a Security Hub administrator account
+Example from the model (`smithy.api#examples` of `DisableOrganizationAdminAccount`, lines 28669-28675 of the model file, verbatim): To remove a Security Hub administrator account
 
 ```json
           {
@@ -804,7 +805,7 @@ Response (`DisableSecurityHubResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DisableSecurityHub`, lines 27633-27636 of the model file, verbatim): To deactivate Security Hub
+Example from the model (`smithy.api#examples` of `DisableSecurityHub`, lines 28741-28744 of the model file, verbatim): To deactivate Security Hub
 
 ```json
           {
@@ -869,7 +870,7 @@ Response (`DisassociateFromAdministratorAccountResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DisassociateFromAdministratorAccount`, lines 27795-27798 of the model file, verbatim): To disassociate requesting account from administrator account
+Example from the model (`smithy.api#examples` of `DisassociateFromAdministratorAccount`, lines 28903-28906 of the model file, verbatim): To disassociate requesting account from administrator account
 
 ```json
           {
@@ -883,7 +884,7 @@ Example from the model (`smithy.api#examples` of `DisassociateFromAdministratorA
 - Deprecated: This API has been deprecated, use DisassociateFromAdministratorAccount API instead.
 - This method is deprecated. Instead, use `DisassociateFromAdministratorAccount`.<br>The Security Hub CSPM console continues to use `DisassociateFromMasterAccount`. It will eventually change to use `DisassociateFromAdministratorAccount`. Any IAM policies that specifically control access to this function must continue to use `DisassociateFromMasterAccount`. You should also add `DisassociateFromAdministratorAccount` to your policies to ensure that the correct permissions are in place after the console begins to use `DisassociateFromAdministratorAccount`.<br>Disassociates the current Security Hub CSPM member account from the associated administrator account.<br>This operation is only used by accounts that are not part of an organization. For organization accounts, only the administrator account can disassociate a member account.
 - HTTP: `POST /master/disassociate` (success 200)
-- CLI: not listed in the AWS CLI v2 command reference (2.42.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
 - boto3: `disassociate_from_master_account` (client `securityhub`)
 - IAM actions: `securityhub:DisassociateFromMasterAccount`
 
@@ -917,7 +918,7 @@ Response (`DisassociateMembersResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `DisassociateMembers`, lines 27903-27912 of the model file, verbatim): To disassociate member accounts from administrator account
+Example from the model (`smithy.api#examples` of `DisassociateMembers`, lines 29011-29020 of the model file, verbatim): To disassociate member accounts from administrator account
 
 ```json
           {
@@ -954,7 +955,7 @@ Response (`EnableImportFindingsForProductResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception)
 
-Example from the model (`smithy.api#examples` of `EnableImportFindingsForProduct`, lines 28044-28053 of the model file, verbatim): To activate an integration
+Example from the model (`smithy.api#examples` of `EnableImportFindingsForProduct`, lines 29152-29161 of the model file, verbatim): To activate an integration
 
 ```json
           {
@@ -993,7 +994,7 @@ Response (`EnableOrganizationAdminAccountResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `EnableOrganizationAdminAccount`, lines 28120-28126 of the model file, verbatim): To designate a Security Hub administrator
+Example from the model (`smithy.api#examples` of `EnableOrganizationAdminAccount`, lines 29228-29234 of the model file, verbatim): To designate a Security Hub administrator
 
 ```json
           {
@@ -1027,7 +1028,7 @@ Response (`EnableSecurityHubResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceConflictException`](shapes-7.md#resourceconflictexception)
 
-Example from the model (`smithy.api#examples` of `EnableSecurityHub`, lines 28205-28214 of the model file, verbatim): To activate Security Hub
+Example from the model (`smithy.api#examples` of `EnableSecurityHub`, lines 29313-29322 of the model file, verbatim): To activate Security Hub
 
 ```json
           {
@@ -1075,6 +1076,7 @@ Request (`EnableSecurityHubV2Request`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `Tags` | map<string, string> | body | no | length 1..50 | The tags to add to the hub V2 resource when you enable Security Hub. |
+| `SecurityHubPlan` | [SecurityHubPlan](shapes-9.md#securityhubplan) | body | no |  | The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:<br>- `SECURITYHUB` - The standard Security Hub plan.<br>- `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB` plan.<br>If you omit this parameter, the default is `SECURITYHUB_ESSENTIALS`.<br>If Security Hub is already enabled with a different plan, the request fails with a `ConflictException`. To change the plan of an enabled account, use `UpdateSecurityHubV2`. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it. |
 
 Response (`EnableSecurityHubV2Response`):
 
@@ -1082,11 +1084,11 @@ Response (`EnableSecurityHubV2Response`):
 |---|---|---|---|---|
 | `HubV2Arn` | string | body | pattern `\S` | The ARN of the V2 resource that was created. |
 
-Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
 ### `GenerateRecommendedPolicyV2`
 
-- Begins the recommended policy generation to remediate a Security Hub finding. `GenerateRecommendedPolicyV2` only supports findings for unused permissions.
+- Begins the recommended policy generation to remediate a Security Hub finding. `GenerateRecommendedPolicyV2` only supports findings for unused permissions.<br>If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an `AccessDeniedException`.
 - HTTP: `POST /recommendedPolicyV2/{MetadataUid}` (success 200)
 - CLI: `aws securityhub generate-recommended-policy-v2`
 - boto3: `generate_recommended_policy_v2` (client `securityhub`)
@@ -1208,7 +1210,7 @@ Response (`GetConfigurationPolicyResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetConfigurationPolicy`, lines 30863-30904 of the model file, verbatim): To get details about a configuration policy
+Example from the model (`smithy.api#examples` of `GetConfigurationPolicy`, lines 32010-32051 of the model file, verbatim): To get details about a configuration policy
 
 ```json
           {
@@ -1283,7 +1285,7 @@ Response (`GetConfigurationPolicyAssociationResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception)
 
-Example from the model (`smithy.api#examples` of `GetConfigurationPolicyAssociation`, lines 30944-30961 of the model file, verbatim): To get details about a configuration association
+Example from the model (`smithy.api#examples` of `GetConfigurationPolicyAssociation`, lines 32091-32108 of the model file, verbatim): To get details about a configuration association
 
 ```json
           {
@@ -1337,7 +1339,7 @@ Response (`GetConnectorResponse`):
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-5.md#conflictexception), [`InternalServerException`](shapes-6.md#internalserverexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`ResourceNotFoundException`](shapes-7.md#resourcenotfoundexception), [`ThrottlingException`](shapes-8.md#throttlingexception), [`ValidationException`](shapes-8.md#validationexception)
 
-Example from the model (`smithy.api#examples` of `GetConnector`, lines 31136-31167 of the model file, verbatim): To get details of a CSPM connector
+Example from the model (`smithy.api#examples` of `GetConnector`, lines 32283-32314 of the model file, verbatim): To get details of a CSPM connector
 
 ```json
           {
@@ -1433,7 +1435,7 @@ Response (`GetEnabledStandardsResponse`):
 
 Errors: [`InternalException`](shapes-6.md#internalexception), [`InvalidAccessException`](shapes-6.md#invalidaccessexception), [`InvalidInputException`](shapes-6.md#invalidinputexception), [`LimitExceededException`](shapes-6.md#limitexceededexception)
 
-Example from the model (`smithy.api#examples` of `GetEnabledStandards`, lines 31436-31455 of the model file, verbatim): To return a list of enabled standards
+Example from the model (`smithy.api#examples` of `GetEnabledStandards`, lines 32583-32602 of the model file, verbatim): To return a list of enabled standards
 
 ```json
           {
@@ -1460,13 +1462,13 @@ Example from the model (`smithy.api#examples` of `GetEnabledStandards`, lines 31
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/securityhub/service/2018-10-26/securityhub-2018-10-26.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `DisassociateFromMasterAccount` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This API has been deprecated, use DisassociateFromAdministratorAccount API instead.").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/securityhub/2018-10-26/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/securityhub/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -8,6 +8,9 @@ source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPut
 
 Bulk put items offers two performance tiers at different price points. Accelerated provides a higher throughput target than Standard, which allows an operation to complete faster. You specify the tier when you start the operation by setting the [PerformanceTier](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_StartBulkPutItems.html#DDB-StartBulkPutItems-request-PerformanceTier) parameter to `STANDARD` or `ACCELERATED`. If you do not specify a tier, the operation defaults to `STANDARD`.
 
+> [!NOTE]
+> Bulk put items operations write as fast as your [table scale](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/warm-throughput.html) will accommodate, so for either performance tier, your table may need to scale further to reach optimal performance. If an operation needs more throughput to reach optimal performance, DynamoDB scales the table while it runs. As a result, the first few operations can take longer than subsequent ones. We recommend that you run multiple operations to establish a performance baseline for your given workload, which is shaped by your item size, key distribution, and indexes.
+
 ### Standard performance tier
 
 **Standard** is the default and the right choice for most bulk put items operations. It is an option designed to optimize costs, suited to operations where completion time is flexible. Common use cases include background population of existing tables and periodic data enrichment. The Standard performance tier is available in all commercial AWS Regions and in the AWS GovCloud (US) Regions.
@@ -32,13 +35,6 @@ These estimates assume the following conditions:
 - No global secondary indexes (GSIs) or local secondary indexes (LSIs)
 - Input split across multiple similarly sized S3 objects
 
-### Factors that affect throughput
-
-Actual throughput at either performance tier is affected by table scale, item size, key distribution, the number of global and local secondary indexes that writes propagate to, and available system capacity.
-
-> [!NOTE]
-> Initial bulk put items operations may outpace table scaling. As DynamoDB scales the table, successive operations may be required to reach optimal throughput.
-
 Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Requesting.html
 
 ```
@@ -60,7 +56,7 @@ aws dynamodb start-bulk-put-items \
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Tiers.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Tiers.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Tiers.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Tiers.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Snippet taken from https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/BulkPutItems.Requesting.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because it is an AWS CLI StartBulkPutItems call, the operation this page's topic belongs to.
 
 ## Related

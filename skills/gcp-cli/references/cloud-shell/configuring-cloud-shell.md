@@ -63,6 +63,44 @@ The `authuser` parameter lets you specify a user account to use with Cloud Shell
 
 Cloud Shell uses `tmux`, which improves persistence across browser tab sessions: if you refresh the Google Cloud console in a tab or connect to your Cloud Shell from a different machine, the session state is not lost. Cloud Shell supports the default `tmux` key bindings; for example, pressing **Ctrl+b** and then **%** splits the current session window into left and right panes.
 
+### Startup failures
+
+Syntax errors or explicit exit commands in your configured files can cause Cloud Shell to terminate at startup. When a session closes before the initial prompt, the error dialog offers a restart in Safe mode (see [how-cloud-shell-works.md](./how-cloud-shell-works.md)). Once logged in as root in Safe mode:
+
+1. Move your `.bashrc` to a temporary backup, replace it with the default one, and restore its ownership.
+
+   If `.bashrc.bak` already exists, the commands below change nothing and print a message: rename that backup to an unused name, then run them again. If there is no `.bashrc`, the default one is still restored.
+
+   Adapted (not in the official docs): the official `mv -n`, `cp`, and `chown` commands are wrapped in checks, so the current `.bashrc` is not overwritten unless it was backed up first.
+
+   ```sh
+   if [ -e "/home/${SUDO_USER:?}/.bashrc.bak" ]; then
+     echo ".bashrc.bak already exists; rename it and run this again"
+   elif [ ! -e "/home/${SUDO_USER:?}/.bashrc" ] || mv -n "/home/${SUDO_USER:?}/.bashrc" "/home/${SUDO_USER:?}/.bashrc.bak"; then
+     cp /etc/skel/.bashrc "/home/${SUDO_USER:?}/.bashrc" &&
+       chown "$SUDO_USER:$SUDO_USER" "/home/${SUDO_USER:?}/.bashrc"
+   fi
+   ```
+
+2. Move your other personal dotfiles, if they exist, to temporary backups.
+
+   A file whose `.bak` already exists is not moved, so it can still break startup. The commands below print a message for it: rename that backup to an unused name, then run them again before you go to step 3.
+
+   Adapted (not in the official docs): the three official `mv` commands are written as a loop that skips missing files and does not overwrite an existing backup.
+
+   ```sh
+   for f in .bash_profile .tmux.conf .customize_environment; do
+     [ -e "/home/${SUDO_USER:?}/$f" ] || continue
+     if [ -e "/home/${SUDO_USER:?}/$f.bak" ]; then
+       echo "$f was not moved: $f.bak already exists"
+     else
+       mv "/home/${SUDO_USER:?}/$f" "/home/${SUDO_USER:?}/$f.bak"
+     fi
+   done
+   ```
+
+3. Click **More**, click **Default Mode**, and then click **Restart**. If Cloud Shell starts normally, one of the dotfiles is likely the cause and should be investigated.
+
 ### Usage statistics
 
 Cloud Shell collects anonymized usage statistics on commands run inside the terminal, only on commands that come pre-installed. These metrics can't be tied back to your account and don't include personally identifiable information such as arguments. To change preferences, select **Terminal Usage Statistics** in the **Settings** menu; a change takes effect on the next session (close your tab and open another).
@@ -79,7 +117,8 @@ gcloud config set disable_usage_reporting true
 - The `authuser` example URL in the fetched source is truncated (it shows only a stray backtick and `shell.cloud.google.com`), so no example URL is reproduced here.
 - If you want a specific package included with Cloud Shell by default, the page asks you to submit your suggestion as feedback.
 - Distance line: gcloud properties and named configurations in general are in the `config-auth` category of this skill.
-- Source: https://docs.cloud.google.com/shell/docs/configuring-cloud-shell (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the startup-failure commands do not touch a dotfile whose `.bak` backup already exists (they print a message instead), and restore the default `.bashrc` even if the file is missing. They also stop with an error if `SUDO_USER` is not set (it names your account while you are signed in as root in Safe mode). The official commands use `mv -n` for `.bashrc` and plain `mv` for the other dotfiles.
+- Source: https://docs.cloud.google.com/shell/docs/configuring-cloud-shell (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -45,12 +45,12 @@ gws calendar events list --params '{"calendarId": "primary"}'
 Some services ship hand-crafted helper commands prefixed with `+` for common workflows:
 
 ```bash
-gws gmail +send --to user@example.com --subject "Hello"
-gws sheets +append --spreadsheet-id <id> --range "Sheet1!A1"
+gws gmail +send --to alice@example.com --subject "Hello" --body "Hi there"
+gws sheets +append --spreadsheet SPREADSHEET_ID --values "Alice,95"
 gws calendar +agenda
 gws drive +upload ./report.pdf --name "Q1 Report"
-gws docs +write
-gws chat +send
+gws docs +write --document DOC_ID --text 'Hello, world!'
+gws chat +send --space spaces/AAAAxxxx --text 'Hello team!'
 ```
 
 Helper commands are distinct from Discovery-generated commands and are prefixed with `+` to indicate their hand-crafted nature.
@@ -69,17 +69,20 @@ gws schema drive.files.list
 |------|-------------|
 | `--params '<json>'` | Pass query parameters as a JSON string |
 | `--json '<json>'` | Pass request body as a JSON string |
-| `--dry-run` | Preview the HTTP request without executing it |
+| `--dry-run` | Preview the HTTP request without executing it (some helpers ignore it or print something else; see [global-flags.md](../flags/global-flags.md)) |
 | `--page-all` | Auto-paginate and output all results as NDJSON |
 | `--page-limit <N>` | Maximum pages to fetch (default: 10) |
 | `--page-delay <MS>` | Delay between page requests (default: 100 ms) |
-| `--sanitize` | Apply Model Armor sanitization to the response |
-| `--timezone <tz>` | Override the timezone for time-aware helpers |
+| `--sanitize <TEMPLATE>` | Sanitize the response through the given Model Armor template |
+| `--timezone <tz>` | Override the timezone for `calendar +agenda` (the only command that accepts it in v0.22.5) |
 
 ## Notes
 
 - Commands are generated dynamically from the Discovery Document — new Google API endpoints are automatically available without CLI updates.
 - This project is not an officially supported Google product. Breaking changes are expected before v1.0.
+- Source (`+send` / `+append` examples): https://github.com/googleworkspace/cli/blob/v0.22.5/README.md#helper-commands
+- Source (`+write` example): https://github.com/googleworkspace/cli/blob/v0.22.5/skills/gws-docs-write/SKILL.md
+- Source (`chat +send` example): https://github.com/googleworkspace/cli/blob/v0.22.5/skills/gws-chat-send/SKILL.md
 
 ## Related
 

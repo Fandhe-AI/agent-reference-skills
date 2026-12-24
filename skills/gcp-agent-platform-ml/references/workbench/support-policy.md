@@ -39,7 +39,9 @@ gcloud workbench instances create example-instance \
 - Moving to a new image family can change the OS, Python version, frameworks, and file paths; review the Image release notes and test before you upgrade across families.
 - Contact: for technical support, contact Google Cloud Support. To request a new image feature or an added or upgraded package, file a request through Google Cloud Support and include the image family and the specific capability you need.
 - The image name in the gcloud help example is only an example from the help; current image names are listed on https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/release-notes-image.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/support-policy (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- The Python 3.10 (legacy) image families reached end of support on December 15, 2026. The image name in the example above (`...-debian-11-py310`) is a Debian 11 / Python 3.10 image, so use it only as an illustration of the syntax.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/support-policy (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/workbench/instances/create (gcloud 593.0.0 help)
 
 ## Related

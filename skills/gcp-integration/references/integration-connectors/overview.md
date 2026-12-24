@@ -94,12 +94,14 @@ curl -X GET \
 - Integration Connectors are managed connections used from Application Integration; they are not Workflows connectors or Kafka Connect connectors (see `gcp-messaging-workflows`).
 - After an `HTTP 429` you can re-run the integration with any of the retry strategies; see Error handling strategies in Application Integration (https://docs.cloud.google.com/application-integration/docs/error-handling-strategy).
 - Custom connector connections default to a minimum of 2 and a maximum of 50 nodes, customizable only for Pay-as-you-go customers (see the Create a custom connector page).
+- The Cloud Tasks connector is generally available (GA) as of December 3, 2026; it manages the execution, dispatch and delivery of tasks in Cloud Tasks from integrations. Setup: https://docs.cloud.google.com/integration-connectors/docs/connectors/cloudtasks/configure. Cloud Tasks itself is covered by `gcp-run`.
 - Snippet taken from https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-private. The output fence is `text` because it contains `.....` elisions.
-- Source: https://docs.cloud.google.com/integration-connectors/docs/overview (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/connector-glossary (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/rate-limiting (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-private (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/integration-connectors/docs/create-custom-connector (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/connector-glossary (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/release-notes (December 3, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/rate-limiting (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/network-connectivity-private (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/integration-connectors/docs/create-custom-connector (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

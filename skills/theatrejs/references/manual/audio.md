@@ -38,13 +38,14 @@ sheet.sequence.attachAudio({ source: '/music.mp3' }).then(({ gainNode, audioCont
 | `audioContext` | `AudioContext` | Optional existing Web Audio context |
 | `destinationNode` | `AudioNode` | Optional output node (defaults to `audioContext.destination`) |
 
-Returns `Promise` resolving to `{ audioContext, gainNode, ... }`.
+Returns `Promise` resolving to `{ decodedBuffer, audioContext, destinationNode, gainNode }`.
 
 ## Notes
 
-- Browsers block audio autoplay until a user gesture occurs; Theatre.js waits for the gesture automatically when using a URL source
+- Browsers block audio autoplay until a user gesture occurs; when `audioContext` is not passed and the context Theatre.js creates is suspended, it waits for a gesture to resume it
 - Best practice: show a "Play" button and call `sequence.play()` on click to ensure audio starts properly
 - `gainNode` in the resolved object is Theatre.js's internal volume node — disconnect and replace it to insert custom processing
+- Source: https://www.theatrejs.com/docs/latest/manual/audio (fetched 2026-12-24), https://unpkg.com/@theatre/core@0.7.2/dist/index.d.ts and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/sequences/TheatreSequence.ts
 
 ## Related
 

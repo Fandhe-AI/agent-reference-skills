@@ -49,7 +49,7 @@ skills/aws-security/
 | 証明書・ACME endpoint・証明書 inventory（`RequestCertificate`・`ExportCertificate`） | api (acm) | [acm](references/api/acm/README.md) |
 | CloudHSM のクラスター・HSM・バックアップ（`CreateCluster`・`InitializeCluster`） | api (cloudhsm-v2) | [cloudhsm-v2](references/api/cloudhsm-v2/README.md) |
 | CloudHSM Classic の HAPG・HSM（`CreateHapg`） | api (cloudhsm) | [cloudhsm](references/api/cloudhsm/README.md) |
-| environment・collector・integration・code scan・finding・issue・resource policy | api (continuum) | [continuum](references/api/continuum/README.md) |
+| AWS Continuum の environment・collector・integration・code scan・pentest・target domain・supply chain policy・package decision・finding・issue・resource policy | api (continuum) | [continuum](references/api/continuum/README.md) |
 | behavior graph・member・investigation | api (detective) | [detective](references/api/detective/README.md) |
 | Microsoft AD・AD Connector（`CreateMicrosoftAD`・`ConnectDirectory`・`ShareDirectory`） | api (directory-service) | [directory-service](references/api/directory-service/README.md) |
 | user・group・group member（`CreateUser`・`AddGroupMember`・`SearchUsers`） | api (directory-service-data) | [directory-service-data](references/api/directory-service-data/README.md) |
@@ -87,18 +87,18 @@ skills/aws-security/
 
 出典（各ページの `source:` に pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は各ページの `source:` に記載
-- operation ページの `IAM actions` 行と IAM アクションページ（`references/iam-actions/`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent`・`shield`・`signer`・`signer-data`・`verifiedpermissions`・`waf`・`waf-regional`・`wafv2` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`。版は各ページの `source:` に記載
+- operation ページの `IAM actions` 行と IAM アクションページ（`references/iam-actions/`）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `acm-pca`・`acm`・`cloudhsmv2`・`continuum`・`detective`・`ds`・`ds-data`・`fms`・`guardduty`・`inspector`・`inspector-scan`・`inspector2`・`kms`・`macie2`・`network-security-manager`・`payment-cryptography`・`payment-cryptography-data`・`pca-connector-ad`・`pca-connector-scep`・`secretsmanager`・`securityhub`・`securitylake`・`security-ir`・`securityagent`・`shield`・`signer`・`signer-data`・`verifiedpermissions`・`waf`・`waf-regional`・`wafv2` ページに載るコマンドのみ（`cloudhsm` Classic は載らない）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - `docs.aws.amazon.com` の本文由来の内容（`references/iam-actions/` と `IAM actions` 行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコードは MIT-0（`iam-actions/` の `acm`・`cloudhsm`・`detective`・`fms`・`guardduty`・`inspector2`・`kms`・`network-security-manager`・`payment-cryptography`・`secretsmanager`・`securityhub`・`securitylake`・`signer`・`wafv2` のポリシー例。各サービスのユーザーガイドと IAM User Guide の Markdown twin、取得 2026-12-01。`detective`・`guardduty`・`securityhub`・`signer` は取得 2026-12-17）。`references/api/` の fence は Smithy モデル由来で Apache-2.0
+- AWS ドキュメントのコードは MIT-0（`iam-actions/` のうち `inspector` 以外の全ページのポリシー例。各サービスのガイドと IAM User Guide、`waf`・`waf-regional` は AWS WAF Classic の API Reference（`PutPermissionPolicy`）の Markdown twin。取得日は 2026-12-01・2026-12-17・2026-12-24 のいずれかで、各ページの Notes の `Source:` 行に記載。`waf`・`waf-regional` はリソースベースのポリシー。`inspector` は例を載せず、`## Notes` に理由を記載）。`references/api/` の fence は Smithy モデル由来で Apache-2.0
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、ポリシー例のプレースホルダーの波括弧除去、トピック単位のページへの再構成、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
+改変内容: 抜粋、ポリシー例のプレースホルダーの波括弧除去（対象のページには Adapted 行を記載）、トピック単位のページへの再構成、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

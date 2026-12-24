@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json
 ---
 
 # Amazon Relational Database Service data types (rds) (part 3/4)
@@ -8,21 +8,21 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `rds`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json#L35803-L35816 (shape `Timezone`, lines 35803-35816 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json#L11290-L11303 (shape `DBClusterGroupMember`, lines 11290-11303 of the model file, verbatim):
 
 ```json
-    "com.amazonaws.rds#Timezone": {
+    "com.amazonaws.rds#DBClusterGroupMember": {
       "type": "structure",
       "members": {
-        "TimezoneName": {
+        "DBClusterArn": {
           "target": "com.amazonaws.rds#String",
           "traits": {
-            "smithy.api#documentation": "<p>The name of the time zone.</p>"
+            "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) for the DB cluster.</p>"
           }
         }
       },
       "traits": {
-        "smithy.api#documentation": "<p>A time zone associated with a <code>DBInstance</code> or a <code>DBSnapshot</code>. This data type is an element in the response to the <code>DescribeDBInstances</code>, the <code>DescribeDBSnapshots</code>, and the <code>DescribeDBEngineVersions</code> actions.</p>"
+        "smithy.api#documentation": "<p>Contains the details of a DB cluster that is a member of a DB cluster group.</p>"
       }
     },
 ```
@@ -491,7 +491,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SupportedCACertificateIdentifiers` | list<string> | no |  | A list of the supported CA certificate identifiers.<br>For more information, see [Using SSL/TLS to encrypt a connection to a DB instance](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) in the Amazon RDS User Guide and [Using SSL/TLS to encrypt a connection to a DB cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.SSL.html) in the Amazon Aurora User Guide. |
 | `SupportsLocalWriteForwarding` | boolean | no |  | Indicates whether the DB engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.<br>Valid for: Aurora DB clusters only |
 | `SupportsIntegrations` | boolean | no |  | Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift. |
+| `SupportsDataGroups` | boolean | no |  | Specifies whether the DB engine version supports data groups. |
 | `ServerlessV2FeaturesSupport` | [ServerlessV2FeaturesSupport](shapes-2.md#serverlessv2featuressupport) | no |  | Specifies any Aurora Serverless v2 properties or limits that differ between Aurora engine versions. You can test the values of this attribute when deciding which Aurora version to use in a new or upgraded DB cluster. You can also retrieve the version of an existing DB cluster and check whether that version supports certain Aurora Serverless v2 features before you attempt to use those features. |
+| `SupportsDBClusterGroup` | boolean | no |  | Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group. |
 
 ### DBInstance
 
@@ -1351,6 +1353,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `SupportsLimitlessDatabase` | boolean | no |  | Indicates whether the DB engine version supports Aurora Limitless Database. |
 | `SupportsLocalWriteForwarding` | boolean | no |  | Indicates whether the target engine version supports forwarding write operations from reader DB instances to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.<br>Valid for: Aurora DB clusters only |
 | `SupportsIntegrations` | boolean | no |  | Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift. |
+| `SupportsDataGroups` | boolean | no |  | Specifies whether the target engine version supports data groups. |
 
 ### UserAuthConfig
 
@@ -1460,9 +1463,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/rds/service/2014-10-31/rds-2014-10-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Mentions deprecation: members of the data type `DBEngineVersion`: the model description of `Status` says "The status of the DB engine version, either available or deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Interim update: the sections `BranchAlreadyExistsFault`, `BranchNotFoundFault`, `BranchQuotaExceededFault`, `BranchScalingConfiguration`, `BranchStatus`, `DBCluster`, `DBClusterAutomatedBackup`, `DBClusterGroupAlreadyExistsFault`, `DBClusterGroupAutomatedBackupNotFoundFault`, `DBClusterGroupAutomatedBackupStatus`, `DBClusterGroupEngine`, `DBClusterGroupMember`, `DBClusterGroupMemberQuotaExceededFault`, `DBClusterGroupNotFoundFault`, `DBClusterGroupPendingModifiedValues`, `DBClusterGroupQuotaExceededFault`, `DBClusterGroupSnapshotAlreadyExistsFault`, `DBClusterGroupSnapshotNotFoundFault`, `DBClusterGroupSnapshotQuotaExceededFault`, `DBClusterGroupSnapshotStatus`, `DBClusterGroupSnapshotType`, `DBClusterGroupStatus`, `DBClusterSnapshot`, `DBClusterSnapshotDataGroupNotFoundFault`, `DBInstance`, `DBInstanceAutomatedBackup`, `DBSnapshot`, `DataGroupEndpointAlreadyExistsFault`, `DataGroupEndpointNameRequiredFault`, `DataGroupEndpointQuotaExceededFault`, `DataGroupNameInUseFault`, `DataGroupNotFoundFault`, `DataGroupQuotaExceededFault`, `DataGroupRestoreConfiguration`, `DataGroupRestoreWindowNotFoundFault`, `DataGroupStatus`, `GlobalCluster`, `InsufficientCapacityFault`, `Integration`, `IntegrationStatistics`, `InvalidBranchSourceFault`, `InvalidBranchStateFault`, `InvalidDBClusterGroupAutomatedBackupStateFault`, `InvalidDBClusterGroupSnapshotStateFault`, `StorageEncryptionType` on this page are generated from api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, the Service Authorization Reference retrieved 2026-12-23, botocore 1.45.7 and AWS CLI 2.44.7; the rest of this page is as described by the Source lines above.
 
 ## Related
 

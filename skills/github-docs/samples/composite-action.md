@@ -11,7 +11,7 @@ inputs:
   node-version:
     description: 'Node.js version'
     required: false
-    default: '20'
+    default: '24'
   working-directory:
     description: 'Working directory'
     required: false
@@ -72,7 +72,7 @@ jobs:
       - id: build
         uses: ./.github/actions/setup-and-build
         with:
-          node-version: '20'
+          node-version: '24'
 
       - name: Show built version
         shell: bash

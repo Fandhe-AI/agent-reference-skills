@@ -18,6 +18,7 @@
 | Hot-link protection | Block other sites from embedding your images by checking the `Referer` header. | [hot-link-protection.md](./hot-link-protection.md) |
 | Multiple Cron Triggers | Run different work for each of several cron schedules by switching on `controller.cron`. | [multiple-cron-triggers.md](./multiple-cron-triggers.md) |
 | Post JSON | Send a POST request with a JSON body to an external server. | [post-json.md](./post-json.md) |
+| Post-quantum TLS notice | Show browsers a dismissible notice when their connection did not use post-quantum TLS, based on `request.cf.tlsClientKeyExchangeGroup`. | [post-quantum-tls-notice.md](./post-quantum-tls-notice.md) |
 | Redirect | Redirect requests from one domain to another while keeping the path and query string. | [redirect.md](./redirect.md) |
 | Respond with another site | Answer GET requests with another site's response, rejecting other methods with 405. | [respond-with-another-site.md](./respond-with-another-site.md) |
 | Return JSON | Return JSON directly from a Worker, e.g. for APIs and middleware. | [return-json.md](./return-json.md) |

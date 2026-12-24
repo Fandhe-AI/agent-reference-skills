@@ -29,7 +29,7 @@
 | gcloud compute config-ssh | 3 commands (alpha, beta, ga); compute config-ssh … | [compute-config-ssh.md](./compute-config-ssh.md) |
 | gcloud compute connect-to-serial-port | 3 commands (alpha, beta, ga); compute connect-to-serial-port … | [compute-connect-to-serial-port.md](./compute-connect-to-serial-port.md) |
 | gcloud compute copy-files | 3 commands (alpha, beta, ga); compute copy-files … | [compute-copy-files.md](./compute-copy-files.md) |
-| gcloud compute diagnose | 7 commands (alpha, beta, ga); compute diagnose export-logs … | [compute-diagnose.md](./compute-diagnose.md) |
+| gcloud compute diagnose | 9 commands (alpha, beta, ga); compute diagnose export-logs … | [compute-diagnose.md](./compute-diagnose.md) |
 | gcloud compute disk-settings | 4 commands (alpha, beta); beta compute disk-settings describe … | [compute-disk-settings.md](./compute-disk-settings.md) |
 | gcloud compute disk-types | 6 commands (alpha, beta, ga); compute disk-types describe … | [compute-disk-types.md](./compute-disk-types.md) |
 | gcloud compute disks add-iam-policy-binding | 3 commands (alpha, beta, ga); compute disks add-iam-policy-binding … | [compute-disks-add-iam-policy-binding.md](./compute-disks-add-iam-policy-binding.md) |
@@ -289,6 +289,7 @@
 | gcloud compute interconnects groups list | 3 commands (alpha, beta, ga); compute interconnects groups list … | [compute-interconnects-groups-list.md](./compute-interconnects-groups-list.md) |
 | gcloud compute interconnects groups remove-members | 3 commands (alpha, beta, ga); compute interconnects groups remove-members … | [compute-interconnects-groups-remove-members.md](./compute-interconnects-groups-remove-members.md) |
 | gcloud compute interconnects groups set-iam-policy | 3 commands (alpha, beta, ga); compute interconnects groups set-iam-policy … | [compute-interconnects-groups-set-iam-policy.md](./compute-interconnects-groups-set-iam-policy.md) |
+| gcloud compute interconnects groups test-iam-permissions | 3 commands (alpha, beta, ga); compute interconnects groups test-iam-permissions … | [compute-interconnects-groups-test-iam-permissions.md](./compute-interconnects-groups-test-iam-permissions.md) |
 | gcloud compute interconnects groups update | 3 commands (alpha, beta, ga); compute interconnects groups update … | [compute-interconnects-groups-update.md](./compute-interconnects-groups-update.md) |
 | gcloud compute interconnects list | 3 commands (alpha, beta, ga); compute interconnects list … | [compute-interconnects-list.md](./compute-interconnects-list.md) |
 | gcloud compute interconnects locations describe | 3 commands (alpha, beta, ga); compute interconnects locations describe … | [compute-interconnects-locations-describe.md](./compute-interconnects-locations-describe.md) |

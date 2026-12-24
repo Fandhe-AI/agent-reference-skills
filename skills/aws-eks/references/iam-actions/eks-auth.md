@@ -8,6 +8,23 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `eks-auth:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `eks-auth` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html (lines 34-45 of its Markdown twin https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+  {
+      "Version":"2012-10-17",
+      "Statement": [
+          {
+              "Effect": "Allow",
+              "Action": [
+                  "eks-auth:AssumeRoleForPodIdentity"
+              ],
+              "Resource": "*"
+          }
+      ]
+  }
+```
+
 ## Options / Props
 
 ### Actions
@@ -36,8 +53,8 @@ Use `eks-auth:<Action>` in the `Action` element of an IAM policy. The tables bel
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks-auth.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `eks-auth:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks-auth.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/eks/latest/userguide/pod-id-agent-setup.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

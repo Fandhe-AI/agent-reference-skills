@@ -10,6 +10,8 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.
 
 When you set up EventBridge Scheduler with Lambda, EventBridge Scheduler invokes your Lambda Event Function asynchronously. You can create a schedule from the Lambda console (using the Add trigger flow), the EventBridge Scheduler console, the AWS CLI, or CloudFormation. This page explains how to use EventBridge Scheduler to invoke a Lambda Event Function on a schedule.
 
+If you are replacing cron jobs that run on a server, note that a crontab entry is not a valid EventBridge Scheduler cron expression: it has five fields rather than six, and it numbers the days of the week differently. For the conversion, and for how to keep a record of each run, handle a missed or failed run, and roll an entry back, see [Migrate cron jobs to EventBridge Scheduler and Lambda](https://docs.aws.amazon.com/scheduler/latest/UserGuide/migrate-from-cron.html) in the *EventBridge Scheduler User Guide*.
+
 ### Set up the execution role
 
 When you create a new schedule, EventBridge Scheduler must have permission to invoke its target API operation on your behalf. You grant these permissions to EventBridge Scheduler using an *execution role*. The permission policy you attach to your schedule's execution role defines the required permissions. These permissions depend on the target API you want EventBridge Scheduler to invoke.
@@ -76,7 +78,7 @@ Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-a
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/with-eventbridge-scheduler.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.html (retrieved 2026-12-02): the source page has no code; the excerpt (contiguous lines of the AWS SAM template) defines an EventBridge Scheduler schedule (`ScheduleV2`) that invokes the function, which this page describes.
 
 ## Related

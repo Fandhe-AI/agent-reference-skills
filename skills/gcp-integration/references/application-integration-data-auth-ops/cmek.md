@@ -54,8 +54,8 @@ In the Console, **Regions** > **Actions** > **Edit encryption** > expand **Advan
 - With Google-owned and Google-managed keys, your tenant projects consume Cloud KMS cryptographic request quotas (https://docs.cloud.google.com/kms/quotas).
 - The CMEK key grant is to the Application Integration default service account, as the source states. Cloud KMS keys and CMEK administration are covered by `gcp-security`.
 - Snippet taken from https://docs.cloud.google.com/application-integration/docs/access-control
-- Source: https://docs.cloud.google.com/application-integration/docs/access-control (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/application-integration/docs/cmek (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/access-control (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/cmek (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

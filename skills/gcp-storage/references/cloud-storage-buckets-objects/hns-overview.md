@@ -24,6 +24,7 @@ To create such a bucket, follow https://docs.cloud.google.com/storage/docs/creat
 |---|---|
 | Higher initial QPS | Up to 8 times higher initial QPS for reading and writing objects than buckets without hierarchical namespace |
 | Folders | Real containers for objects and child folders; operations include create, list, delete and atomic rename |
+| Delete folder | `folders.delete` for an empty folder; `folders.deleteRecursive` (since November 20, 2026) deletes a non-empty folder and all its contents in one long-running operation |
 | Rename folder | Atomically renames a folder path and its sub-folders without deleting any objects |
 | List folders | Lists all folders in the bucket or under a specific folder |
 
@@ -41,7 +42,7 @@ To create such a bucket, follow https://docs.cloud.google.com/storage/docs/creat
 
 | Area | Behavior |
 |---|---|
-| Upload / Rewrite / Compose | Automatically create missing parent folders (with permission); folders must be deleted explicitly with `DeleteFolder` |
+| Upload / Rewrite / Compose | Automatically create missing parent folders (with permission); folders must be deleted explicitly with `DeleteFolder` (empty) or `folders.deleteRecursive` (non-empty) |
 | ListObjects with `delimiter` | Each child folder is a `prefix`; empty folders excluded unless `includeFoldersAsPrefixes` is set |
 | Listing buckets | All hierarchical namespace buckets can be listed regardless of storage layout |
 | Deleting buckets | Allowed only if empty (no objects or managed folders; empty folders are allowed) |
@@ -64,7 +65,7 @@ All object APIs and widely used features (except the limitations above); Storage
 - Source inconsistency: this page says a managed folder name is at most 512 bytes (UTF-8); the managed folders page and the quotas page say 1024 bytes. Both are kept verbatim.
 - Source: https://docs.cloud.google.com/storage/docs/hns-overview (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/storage/docs/objects (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/storage/docs/release-notes (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/storage/docs/release-notes (retrieved 2026-11-15, November 20, 2026 entry 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/mv (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

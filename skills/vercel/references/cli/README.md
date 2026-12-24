@@ -73,7 +73,7 @@
 | vercel pull | Sync environment variables and project settings to a local cache under `.vercel/` for use by `vercel build` and `vercel dev`. | [pull.md](./pull.md) |
 | vercel redeploy | Rebuild and redeploy an existing deployment. | [redeploy.md](./redeploy.md) |
 | vercel redirects | Manage project-level redirects that apply to all deployments and environments without requiring a new deployment. | [redirects.md](./redirects.md) |
-| vercel remove | Remove deployments by URL/ID or remove all deployments for a project. Alias: `vercel rm`. | [remove.md](./remove.md) |
+| vercel remove | Remove deployments by URL/ID, or remove a Vercel Project and all of its deployments (unless `--safe`). Alias: `vercel rm`. | [remove.md](./remove.md) |
 | vercel rollback | Roll back production deployments to a previous deployment. | [rollback.md](./rollback.md) |
 | vercel rolling-release | Manage rolling releases to gradually roll out new deployments to a fraction of users. Alias: `vercel rr`. | [rolling-release.md](./rolling-release.md) |
 | vercel routes | Manage project-level routing rules (rewrites, redirects, header transforms) that apply to all deployments. Changes are staged until published. | [routes.md](./routes.md) |
@@ -95,5 +95,6 @@
 | vercel upgrade | Upgrade the Vercel CLI to the latest version and manage automatic updates. | [upgrade.md](./upgrade.md) |
 | vercel billing usage | View billing usage and costs for the current billing period or a custom date range. | [usage.md](./usage.md) |
 | vercel vcr | Entry point for managing Vercel Container Registry (VCR) from the CLI: list, inspect, create, and delete repositories, browse tags, and manage images. | [vcr.md](./vcr.md) |
+| vercel version | See the active CLI version, list and switch releases, manage automatic updates, and set the bare-`vercel` deploy preference. | [version.md](./version.md) |
 | vercel webhooks | Manage webhooks for your Vercel account: list, inspect, create, and remove. Beta command. | [webhooks.md](./webhooks.md) |
 | vercel whoami | Display the username of the currently logged-in Vercel user. | [whoami.md](./whoami.md) |

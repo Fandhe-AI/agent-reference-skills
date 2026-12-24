@@ -131,6 +131,13 @@
 | `gh pr edit [NUMBER]` | PR のタイトル・本文・ラベル等を編集 |
 | `gh pr comment [NUMBER]` | PR にコメントを追加 |
 
+`gh pr review` は `--attach` で画像・動画を添付できる（v2.107.0 以降）:
+
+```shell
+# Request changes with an attached screenshot
+gh pr review 123 --request-changes --attach './login.png#The login error state'
+```
+
 #### よく使うフラグ
 
 ```bash
@@ -174,6 +181,7 @@ gh pr merge --delete-branch
 | `gh issue develop [NUMBER]` | Issue に対するブランチを作成 |
 | `gh issue lock [NUMBER]` | Issue をロック |
 | `gh issue unlock [NUMBER]` | Issue のロック解除 |
+| `gh issue artifact` | Issue artifacts の `list` / `view` / `create` / `edit` / `download` / `delete`（v2.103.0 以降。機能は 2026-12-10 に GA で、GitHub.com の Free / Team / Enterprise Cloud が対象。GHES とデータレジデンシー付き GHEC は未対応。CLI のコマンドは preview で、予告なく変わりうる） |
 
 #### よく使うフラグ
 
@@ -205,6 +213,20 @@ gh issue list --assignee @me --state open
 | `gh repo unarchive [REPO]` | リポジトリのアーカイブ解除 |
 | `gh repo sync` | フォークを上流と同期 |
 | `gh repo set-default [REPO]` | デフォルトリポジトリを設定 |
+
+- `gh repo create --hash-algorithm sha256` で SHA-256 リポジトリを作成する（public preview、v2.107.0 以降）
+- `gh repo delete` は、private / internal リポジトリの削除で private fork も削除される場合に追加の確認を求める（`--yes` でも必要）。非対話では `--accept-cascading-deletion-of-private-forks` を明示する（v2.104.0 以降）
+
+### gh event（イベント待受け、preview）
+
+`gh event listen` は pull request のイベントをポーリングせずに待つ（v2.105.0 以降）。既定では最初のイベントで終了し、`--count` / `--follow` で継続する。`--timeout 30m` のように待ち時間を区切ると、時間切れでは終了コード `8` になる。出力は CloudEvent の JSON。下の例の `com.github.pull_request.comment.created.v1` は v2.108.0 以降。
+
+利用条件: ウェイトリストで有効化されたアカウントのみ。それ以外は `403 Forbidden`（"Event subscriptions are not enabled for this account"）。GitHub.com のみで、GHE.com は対象外。
+
+```shell
+# Wait for the next pull request comment
+gh event listen --resource https://github.com/OWNER/REPO/pull/NUMBER --event com.github.pull_request.comment.created.v1
+```
 
 ### gh run（ワークフローラン）
 
@@ -296,6 +318,15 @@ gh search issues "is:open label:bug" --repo OWNER/REPO
 # コード検索
 gh search code "function main" --language go
 ```
+
+## Notes
+
+- `gh auth login` の期限付きトークンの既定化と `gh auth logout` の失効は [quickstart.md](./quickstart.md) を参照
+- Source: https://github.com/cli/cli/releases （v2.104.0〜v2.108.0 のリリースノート、2026-12-24 取得）
+- Source: https://github.com/cli/cli/releases/tag/v2.103.0 （`gh issue artifact`、2026-12-24 取得）
+- Source: https://github.blog/changelog/2026-12-10-issue-artifacts-ga/ , https://cli.github.com/manual/gh_issue_artifact （2026-12-24 取得）
+- Source: https://docs.github.com/en/integrations/how-tos/using-github-event-streams （2026-12-24 取得）
+- Source: https://docs.github.com/en/github-cli/github-cli/authenticating-with-github-cli （2026-12-24 取得）
 
 ## 公式ドキュメント
 

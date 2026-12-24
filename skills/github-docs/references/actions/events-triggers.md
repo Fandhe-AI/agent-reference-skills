@@ -189,9 +189,30 @@ Issue またはプルリクエストのコメントイベント。
 
 Issue のイベント。
 
-- **アクティビティタイプ**: `opened`, `edited`, `deleted`, `transferred`, `pinned`, `unpinned`, `closed`, `reopened`, `assigned`, `unassigned`, `labeled`, `unlabeled`, `locked`, `unlocked`, `milestoned`, `demilestoned`, `typed`, `untyped`
+- **アクティビティタイプ**: `opened`, `edited`, `deleted`, `transferred`, `pinned`, `unpinned`, `closed`, `reopened`, `assigned`, `unassigned`, `labeled`, `unlabeled`, `locked`, `unlocked`, `milestoned`, `demilestoned`, `typed`, `untyped`, `field_added`, `field_removed`, `status_changed`（issue status は public preview）
 - **GITHUB_SHA**: デフォルトブランチの最新コミット
 - **GITHUB_REF**: デフォルトブランチ
+- `status_changed` は Issue の status が変わるたびに実行される（作成・close・reopen・assign・リンクした PR の変化による変更を含む）。変更後は `github.event.status`、変更前は `github.event.changes.status.from`（無ければ `null`）
+- `types` を指定しない `on: issues` のワークフローも `status_changed` で実行される（自動の status 変更を含む）。Issue の作成・close・reopen、および assign で status が変わる場合は、`opened` / `closed` / `reopened` / `assigned` に加えて `status_changed` も送られるため、1 回余分に実行される。想定外の実行を避けるには、必要なアクティビティタイプを `types` に列挙する
+
+```yaml
+on:
+  issues:
+    types: [status_changed]
+
+jobs:
+  work-started:
+    if: >-
+      ${{ github.event.status.category == 'started' &&
+      (github.event.changes.status.from == null ||
+      github.event.changes.status.from.category != 'started') }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Work started on issue #$NUMBER"
+        env:
+          NUMBER: ${{ github.event.issue.number }}
+```
 
 ### label
 
@@ -286,11 +307,12 @@ PR イベント（ベースブランチのコンテキストで実行）。
 - **フィルタ**: `branches`, `branches-ignore`, `paths`, `paths-ignore`
 - セキュリティ注意: デフォルトブランチのコンテキストで実行されるため、信頼できないコードの実行に注意
 
-#### Notes (default block, 2026-12-02)
+#### Notes (default block)
 
-- Starting December 2, 2026, GitHub Actions blocks `pull_request_target` events by default in all public repositories, unless an applicable Actions event policy explicitly allows them. Enforcement was previously scheduled for November 2, 2026. Private and internal repositories are not affected; the change applies to GitHub Free, Team and Enterprise Cloud, not Enterprise Server
-- Until then the default rule runs in evaluate mode (workflows run with warnings). Two brownouts temporarily enforce it (blocked runs fail with an error annotation): November 9, 2026 and November 16, 2026, 16:00-18:00 UTC
-- To prepare: use Insights to see which runs the rule would block, then either keep the block or explicitly allow `pull_request_target` in an applicable Actions event policy (workflow file targeting can limit this to specific workflows)
+- By default, GitHub blocks the `pull_request_target` event in public repositories. The default policy does not apply to private or internal repositories and does not replace an applicable event policy that you have already configured
+- Only allow `pull_request_target` when it is necessary. Workflows triggered by this event should not check out, build, or run code from an untrusted pull request with access to repository secrets or a privileged `GITHUB_TOKEN`
+- History: enforcement began on December 2, 2026 (previously scheduled for November 2, 2026), after an evaluate period with two brownouts
+- Source: https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target (fetched 2026-12-24)
 - Source: https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2 (fetched 2026-11-14)
 
 ### push
@@ -440,7 +462,7 @@ on:
         default: false
 ```
 
-- 入力タイプ: `string`, `boolean`, `choice`, `environment`
+- 入力タイプ: `string`, `boolean`, `choice`, `number`, `environment`（詳細は [workflow-syntax.md](./workflow-syntax.md)）
 - 最大 25 個のトップレベルプロパティ
 - 65,535 文字のペイロード制限
 

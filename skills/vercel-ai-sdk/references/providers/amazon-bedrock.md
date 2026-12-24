@@ -140,12 +140,13 @@ console.log(result.text); // text response
 ```
 
 - Model capability tables in the 7.0.173 official page: the language-model table now also lists `anthropic.claude-v2`, `anthropic.claude-v2:1` and `anthropic.claude-instant-v1` without feature support, and the Bedrock Anthropic table adds `us.anthropic.claude-fable-5-2` (Image Input, Object Generation, Tool Usage, Computer Use and Reasoning supported; also listed under the reasoning-capable models). Other `us.` Bedrock IDs are unchanged apart from ordering.
-- Source: https://ai-sdk.dev/providers/ai-sdk-providers/amazon-bedrock (ai@7.1.4, retrieved 2026-12-10)
+- At ai@7.1.19 the Bedrock Anthropic table adds `us.anthropic.claude-sonnet-5-6` (Image Input, Object Generation, Tool Usage, Computer Use and Reasoning supported).
+- Source: https://ai-sdk.dev/providers/ai-sdk-providers/amazon-bedrock (ai@7.1.19, retrieved 2026-12-24)
 - Prompt caching on Bedrock is described as a preview release; cache points have model-specific token minimums and limits.
 - Citations: the AI SDK does not return citation data in results yet.
 - File inputs are supported in combination with specific models (for example `anthropic.claude-3-haiku-20240307-v1:0`).
 - Migration (2.x): the provider was rewritten to remove the `@aws-sdk/client-bedrock-runtime` dependency; the `bedrockOptions` setting was removed, use `region`, `accessKeyId`, `secretAccessKey`, `sessionToken` directly.
-- Model IDs and capability tables are copied as written in the source (not exhaustive; any provider model ID string is accepted). Package version at the pinned tag: `@ai-sdk/amazon-bedrock` 5.0.159.
+- Model IDs and capability tables are copied as written in the source (not exhaustive; any provider model ID string is accepted). Package version at the pinned tag: `@ai-sdk/amazon-bedrock` 5.0.172.
 - This is the AI SDK provider package; the raw Claude API is covered by anthropic-api-core and anthropic-api-tools-mcp, and the raw OpenAI APIs by openai-api-core. No dedicated AWS Bedrock API skill exists in this repository.
 
 ## Related

@@ -85,13 +85,62 @@ const agent = new WorkflowAgent({
 });
 ```
 
+Step function that creates the model inside the model step (the third form of `model`, besides a model ID string and a provider instance). Each model call runs in a durable step, so a model instance has to be serializable by the workflow runtime; models returned by `wrapLanguageModel()` are not, and `WorkflowAgent` throws before the model call. Create them in a `'use step'` function:
+
+```ts
+import { openai } from '@ai-sdk/openai';
+import { wrapLanguageModel } from 'ai';
+import { WorkflowAgent } from '@ai-sdk/workflow';
+import { loggingMiddleware } from './logging-middleware';
+
+async function createModel() {
+  'use step';
+  return wrapLanguageModel({
+    model: openai('gpt-6-astra'),
+    middleware: loggingMiddleware,
+  });
+}
+
+export async function agentWorkflow(prompt: string) {
+  'use workflow';
+  const agent = new WorkflowAgent({ model: createModel });
+  return agent.generate({ prompt });
+}
+```
+
+The function runs in every model step. Workflow callbacks such as `prepareStep` and `onStepStart` receive the function as `model`, and step results report the provider and model id of the model that it created.
+
+Custom data parts: write `data-*` chunks to the same workflow stream with `getWritable()` from any step. `createModelCallToUIChunkTransform()` forwards them unchanged, so they reach `useChat` live and are replayed when `WorkflowChatTransport` reconnects:
+
+```ts
+import type { UIMessageChunk } from 'ai';
+import { getWritable } from 'workflow';
+
+async function reportProgress(percent: number) {
+  'use step';
+
+  const writer = getWritable<UIMessageChunk>().getWriter();
+  try {
+    await writer.write({
+      type: 'data-progress',
+      id: 'progress',
+      data: { percent },
+    });
+  } finally {
+    writer.releaseLock();
+  }
+}
+```
+
+Data parts are not part of the model loop, so they do not appear in `result.steps` or `result.messages`. To keep them in stored chat history, persist them from the workflow or persist the assembled `UIMessage` on the client. Set `transient: true` on data parts that should not be added to `message.parts`.
+
 ## Options / Props
 
 Key integration points described by the guide:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| model | string \| provider instance | AI Gateway model ID string (e.g. `'anthropic/claude-sonnet-5.5'`) or a provider instance (e.g. `openai('gpt-6-astra')`) |
+| model | string \| provider instance \| step function | AI Gateway model ID string (e.g. `'anthropic/claude-sonnet-5.5'`), a provider instance (e.g. `openai('gpt-6-astra')`), or a `'use step'` function that returns the model |
 | writable | `getWritable<ModelCallStreamPart>()` | `stream()` writes raw `ModelCallStreamPart` chunks to it; convert at the response boundary with `createModelCallToUIChunkTransform()` |
 | needsApproval | boolean \| (input) => Promise<boolean> | Tool-level human approval; the workflow suspends until approved or denied |
 | toolApproval | per-tool map or function | Agent-level approval configuration; takes precedence over `needsApproval`. `'approved'` runs in the same step, `'denied'` sends the model an `execution-denied` tool result, `'user-approval'` suspends the workflow |
@@ -102,7 +151,7 @@ Key integration points described by the guide:
 | experimental_sandbox | sandbox session | Live runtime handle available to tools and `prepareStep`; not durable context |
 | prepareCall | callback | Called once before the loop starts |
 | prepareStep | callback | Called before each step (LLM call); also accepted per call in `generate()` and `stream()` (`prepareCall` is a constructor option only) |
-| toolCallConcurrency | number | Positive integer limiting concurrent local tool calls per step; `1` = sequential; default unlimited |
+| toolCallConcurrency | number | Positive integer limiting concurrent local tool calls per step; `1` = sequential; default unlimited for new calls, at most 16 at a time for approved calls resumed from history |
 | includeMessagesInToolExecution | boolean | Whether tools receive the conversation as `messages` in their `execute` options. Default `true`; `false` passes an empty array. Also accepted by `generate()` / `stream()`, where it overrides the constructor value |
 
 Lifecycle callbacks (constructor or `stream()`; both fire, constructor first): `onStart`, `onStepStart`, `onToolExecutionStart`, `onToolExecutionEnd`, `onStepEnd`, `onEnd`.
@@ -120,7 +169,8 @@ Lifecycle callbacks (constructor or `stream()`; both fire, constructor first): `
 - Loop control: `stream()` applies no default step limit (unlike `ToolLoopAgent`); a model that repeatedly calls tools can make unlimited model calls. `generate()` stops after 20 steps by default, like `ToolLoopAgent`, and logs the same warning when it reaches that limit. Use `isStepCount(n)`; for `stream()`, `isLoopFinished()` is equivalent to omitting `stopWhen`, and it also removes the 20-step default of `generate()`.
 - `prepareStep`: a `model`, `toolChoice`, `activeTools`, or generation setting returned from `prepareStep` applies to the current step only, as in `ToolLoopAgent`. Returned `messages`, `instructions`, `runtimeContext`, and `toolsContext` values stay in effect for later steps.
 - `timeout` accepts a number of milliseconds (same as `totalMs`) or an object `{ totalMs, stepMs, firstChunkMs, chunkMs }`. `stepMs` limits the whole model call (dispatch, SDK retries, reading the response) without tool execution; `firstChunkMs` and `chunkMs` apply to `stream()` only and count only generated output (files, tool calls, non-empty text, reasoning or tool-input deltas). When a limit is reached the model call is aborted with a `TimeoutError` and the run ends like an aborted run: `stream()` resolves with the steps that finished, `generate()` rejects, and both call `onAbort`. Each value must be a finite number of at most 2147483647; other invalid values are rejected with an `InvalidArgumentError` before the first model call. A negative `timeout` or `totalMs` is a deadline that has already passed.
-- Source: https://ai-sdk.dev/docs/agents/workflow-agent (ai@7.1.4, retrieved 2026-12-10)
+- Approval continuations: a continuation can contain at most 1,000 tool approval responses in its final tool message (approved, denied, duplicate and provider-executed all count). `generate()` and `stream()` reject larger batches with `InvalidArgumentError` before evaluating approvals, executing tools or calling the model, also when `toolCallConcurrency` is set. If you abort during replay, queued tools do not run; after in-flight calls settle, `onAbort` runs once, `generate()` rejects with the abort reason and `stream()` returns the conversation with cancellation results for skipped calls.
+- Source: https://ai-sdk.dev/docs/agents/workflow-agent (ai@7.1.19, retrieved 2026-12-24)
 - Structured output: `Output.object({ schema })` (imported from `@ai-sdk/workflow`) populates `result.output`.
 - `runtimeContext` / `toolsContext` replace the previous `experimental_context` option and must be serializable (no functions, class instances, symbols, `WeakMap`, `WeakSet`, database clients, or SDK clients). Recreate non-serializable resources inside step functions.
 - `experimental_sandbox` is not durable; if a tool runs as a separate step, pass serializable sandbox identifiers and reattach inside that step.
@@ -134,6 +184,8 @@ Lifecycle callbacks (constructor or `stream()`; both fire, constructor first): `
 ### Conversation Messages in Tool Steps
 
 Every tool receives the conversation as `messages` in the second argument of its `execute` function. When `execute` is a workflow step, its arguments are stored as the step input, so the whole conversation is stored again for every tool call. With long conversations or large attachments, this is most of what a run stores.
+
+Tools and callbacks share a shallow-frozen `messages` array for each step or replay batch. In-place operations such as `messages.reverse()` throw a `TypeError` (inside `execute`, the agent reports a tool error); use `[...messages].reverse()` and treat the message objects as read-only.
 
 If your tools do not read `messages`, set `includeMessagesInToolExecution` to `false`. Tools then receive an empty `messages` array:
 
