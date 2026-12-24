@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | App Hub part 1 | 4 roles, permission index: 18 rows | [apphub-1.md](./apphub-1.md) |
-| App Hub part 2 | permission index: 23 rows | [apphub-2.md](./apphub-2.md) |
+| App Hub part 2 | permission index: 27 rows | [apphub-2.md](./apphub-2.md) |
 | App Hub Endpoint | 1 role, permission index: 1 row | [apphubendpoint.md](./apphubendpoint.md) |
 | App Optimize API | 2 roles, permission index: 11 rows | [appoptimize.md](./appoptimize.md) |
 | Artifact Registry part 1 | 12 roles, permission index: 54 rows | [artifactregistry-1.md](./artifactregistry-1.md) |
