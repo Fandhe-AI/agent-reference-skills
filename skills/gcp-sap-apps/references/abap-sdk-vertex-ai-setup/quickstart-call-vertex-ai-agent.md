@@ -2,9 +2,9 @@
 source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-call-vertex-ai-agent
 ---
 
-# Quickstart: call an Agent Platform AI agent from ABAP (on-premises or any cloud edition v1.15)
+# Quickstart: call an Agent Platform AI agent from ABAP (on-premises or any cloud edition v1.16)
 
-This quickstart shows how to call an AI agent, built with the Agent Development Kit (ADK) and deployed to a managed agent runtime, from an ABAP program by using the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.15). It does not cover creating or deploying the agent. You deploy the agent first, note its `REASONING_ENGINE_ID`, and then run an ABAP report that calls the `streamQuery` method of the reasoning engine through `/GOOG/CL_AIPLATFORM_V1`.
+This quickstart shows how to call an AI agent, built with the Agent Development Kit (ADK) and deployed to a managed agent runtime, from an ABAP program by using the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.16). It does not cover creating or deploying the agent. You deploy the agent first, note its `REASONING_ENGINE_ID`, and then run an ABAP report that calls the `streamQuery` method of the reasoning engine through `/GOOG/CL_AIPLATFORM_V1`.
 
 ## Signature / Usage
 
@@ -136,8 +136,8 @@ Example response: OK. The weather in New York is sunny with a temperature of 25 
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-call-vertex-ai-agent (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: on-premises or any cloud edition v1.15. The twin's edition switcher also lists the SAP BTP edition v1.1 page at https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-call-vertex-ai-agent (not collected).
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-call-vertex-ai-agent (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16. Not available in the SAP BTP edition (the SAP BTP URL in the edition switcher redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Names: the page text says "Agent Runtime" and "Agent Platform", while the section heading and the ADK links say "Vertex AI Agent Engine" / "Agent Engine"; both are copied as the twin writes them. The program title in the source is `Call Agent Platform AI Agent`.
 - The ABAP block was dedented by the 6-space indent of its fence in the twin; the 2-space indent inside the block is the twin's own. The fenced ABAP is copied whole; the example output line is the twin's own text (the sample answer reports `25 degrees Celsius (41 degrees Fahrenheit)` as written).
 - Adapted from the official docs: the source reads `lt_result_event_tab[ 3 ]`, the third line of the streamed response, as the final agent event without explaining the choice; the number of events depends on the agent (tool calls add events), so the program above takes the last event that carries text instead, and ends with a message instead of an uncaught `CX_SY_ITAB_LINE_NOT_FOUND` when there is none.

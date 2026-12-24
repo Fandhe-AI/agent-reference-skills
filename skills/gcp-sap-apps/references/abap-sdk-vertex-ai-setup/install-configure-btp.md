@@ -79,9 +79,9 @@ If you do not provide a value for an optional parameter, the SDK uses the defaul
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/services/enable (gcloud 593.0.0 help, first EXAMPLES block; the install twin has no code). Adapted: the placeholder `my-consumed-service` is replaced with `aiplatform.googleapis.com`, the service name in the twin's API library link.
-- Edition: SAP BTP edition v1.1. The on-premises or any cloud edition v1.15 (IMG / SPRO configuration, Gemma, Claude, Cloud Run) is in install-configure-on-premises-or-any-cloud.md.
+- Edition: SAP BTP edition v1.1. The on-premises or any cloud edition v1.16 (IMG / SPRO configuration, Gemma, Claude, Cloud Run) is in install-configure-on-premises-or-any-cloud.md.
 - Edition difference: in this edition **Publisher ID of the LLM** is marked "Optional"; in the on-premises edition it is not marked optional.
 - Source inconsistency: step 3 of the Vector Search procedure says to enter a value in the **Model Key** field in the **Create** dialog, while the fields table lists **Search Key**.
 - Source inconsistency: the Fiori app names say "Vertex AI SDK" while the page text says "Agent Platform SDK for ABAP"; app names are copied as written.

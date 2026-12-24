@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery Toolkit for SAP: installation and configuration
 
-How to install and configure the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.15 of ABAP SDK for Google Cloud): enable the BigQuery API, set up authentication, create a BigQuery dataset, and configure the BigQuery Data Transfer module with a mass transfer configuration (what to replicate, field mapping, performance settings).
+How to install and configure the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.16 of ABAP SDK for Google Cloud): enable the BigQuery API, set up authentication, create a BigQuery dataset, and configure the BigQuery Data Transfer module with a mass transfer configuration (what to replicate, field mapping, performance settings).
 
 ## Signature / Usage
 
@@ -74,9 +74,9 @@ To replicate some empty fields with their initial values while still using recor
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-configuration (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-configuration (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-operations (the configuration twin has no code).
-- Edition: on-premises or any cloud edition v1.15 only; SAP BTP edition v1.1 page https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-configuration.
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Source inconsistency: the operations page (`bq-toolkit-for-sap-operations`) says an `X` in the **Send Uncompressed Flag** CSV column enables record compression; this page and the overview say selecting **Send Uncompressed Flag** sends the field uncompressed. Both are kept as written.
 - Source inconsistency: the page says "version 1.9" installs the toolkit by default and "version 1.8 or earlier" must be updated, while the BigQuery AI and ML SDK page says "version 1.9 or earlier" must be updated for that SDK.
 - The source names the roles by display name (**BigQuery Data Editor**, **BigQuery Job User**) only; BigQuery IAM roles are covered by the gcp-bigquery skill.

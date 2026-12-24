@@ -2,9 +2,9 @@
 source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap
 ---
 
-# Install and configure the Agent Platform SDK for ABAP (on-premises or any cloud edition v1.15)
+# Install and configure the Agent Platform SDK for ABAP (on-premises or any cloud edition v1.16)
 
-The Agent Platform SDK for ABAP is installed on an SAP host system that can run on Compute Engine, other cloud virtual machines, SAP RISE with S/4HANA Cloud Private Edition, or an on-premises instance. This page covers the on-premises or any cloud edition v1.15; the SAP BTP edition v1.1 has its own page. After installation you enable the Agent Platform API, deploy models in Model Garden when needed, set up authentication and IAM roles, and fill two configuration tables: `/GOOG/AI_CONFIG` (model generation parameters) and `/GOOG/SEARCHCONF` (Vector Search parameters).
+The Agent Platform SDK for ABAP is installed on an SAP host system that can run on Compute Engine, other cloud virtual machines, SAP RISE with S/4HANA Cloud Private Edition, or an on-premises instance. This page covers the on-premises or any cloud edition v1.16; the SAP BTP edition v1.1 has its own page. After installation you enable the Agent Platform API, deploy models in Model Garden when needed, set up authentication and IAM roles, and fill two configuration tables: `/GOOG/AI_CONFIG` (model generation parameters) and `/GOOG/SEARCHCONF` (Vector Search parameters).
 
 ## Signature / Usage
 
@@ -98,9 +98,9 @@ If you do not provide a value for an optional parameter, the SDK uses the defaul
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/services/enable (gcloud 593.0.0 help, first EXAMPLES block; the install twin has no code). Adapted: the placeholder `my-consumed-service` is replaced with `aiplatform.googleapis.com`, and for Gemma on Cloud Run `generativelanguage.googleapis.com` and `run.googleapis.com` (the service names in the twin's API library links; the multi-service form is the `SERVICE [SERVICE ...]` synopsis).
-- Edition: on-premises or any cloud edition v1.15. Gemma, Claude, Cloud Run deployment and the SPRO / `/GOOG/SDK_IMG` configuration are on this page; the SAP BTP edition v1.1 uses SAP Fiori apps and lists only Gemini models (see install-configure-btp.md).
+- Edition: on-premises or any cloud edition v1.16. Gemma, Claude, Cloud Run deployment and the SPRO / `/GOOG/SDK_IMG` configuration are on this page; the SAP BTP edition v1.1 uses SAP Fiori apps and lists only Gemini models (see install-configure-btp.md).
 - Source inconsistency: the authentication row for "Gemma (Accessed through Gemini API)" says "For information about setting up authentication to invoke Cloud Run" but links to the API keys page; it is kept as meaning API key setup.
 - The Model Garden steps, API enabling and Console navigation are written as short steps; the source's Console screens are not reproduced.
 - IAM roles `roles/aiplatform.*` belong to the gcp-agent-platform skill and `roles/run.invoker` to the gcp-run skill. `roles/aiplatform.featurestoreAdmin` grants administration of Feature Store resources; the source requires it for Feature Store use, so grant it only to the dedicated service account of the client key.

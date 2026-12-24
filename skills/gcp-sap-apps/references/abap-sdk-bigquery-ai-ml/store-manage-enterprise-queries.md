@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Store and manage enterprise queries (BigQuery AI and ML SDK for ABAP)
 
-The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.15) lets you use BigQuery as a centralized query repository to store, maintain, and retrieve queries that you run from your ABAP applications. A centralized query repository provides a single source of truth for validated and optimized queries, and the other modules of the SDK use it to retrieve and run saved queries.
+The BigQuery AI and ML SDK for ABAP (on-premises or any cloud edition v1.16) lets you use BigQuery as a centralized query repository to store, maintain, and retrieve queries that you run from your ABAP applications. A centralized query repository provides a single source of truth for validated and optimized queries, and the other modules of the SDK use it to retrieve and run saved queries.
 
 ## Signature / Usage
 
@@ -190,8 +190,8 @@ ENDTRY.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/store-manage-enterprise-queries (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: on-premises or any cloud edition v1.15 only; the SAP BTP edition v1.1 page is https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-ai-ml-sdk/store-manage-enterprise-queries.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/store-manage-enterprise-queries (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Omitted blocks: the source also shows array based parameters (`parameter_type = 'ARRAY'`, `array_type`, `array_values`), struct based parameters (`parameter_type = 'STRUCT'`, `ty_struct_values`) and a `GET_QUERY_PARAMETERS` example; they follow the same `SET_QUERY_PARAMETERS` pattern. For array parameters the placeholders are `ARRAY_TYPE` and `ARRAY_VALUE`; for struct parameters `STRUCT_FIELD_NAME`, `STRUCT_FIELD_TYPE` and `STRUCT_FIELD_VALUE`.
 - Corrected from the official docs: the source's value based parameter sample writes `DATA lt_query_parameters    TYPE /goog/cl_bq_query=>ty_t_query_parameters,` followed by a second `DATA` statement, and declares `lt_query_parameters` but passes `it_query_parameters = lt_query_patameters`; neither compiles, so this page ends the statement with a period and passes `lt_query_parameters`. The source's other samples (omitted here) repeat the same misspelling. The source samples are templates (`<Prepare lt_query_parameters>` also appears in the source).
 - The SQL samples contain `<...>` placeholders and are templates, not runnable SQL.

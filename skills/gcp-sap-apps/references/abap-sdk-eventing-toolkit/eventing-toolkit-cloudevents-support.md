@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Send and receive SAP events as CloudEvents
 
-Send and receive SAP events as CloudEvents (structured or binary encoding) for integration with third-party systems. This feature is supported with the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.15), independent of the Business Eventing Toolkit for SAP.
+Send and receive SAP events as CloudEvents (structured or binary encoding) for integration with third-party systems. This feature is supported with the on-premises or any cloud edition of ABAP SDK for Google Cloud (v1.16), independent of the Business Eventing Toolkit for SAP.
 
 ## Signature / Usage
 
@@ -117,7 +117,7 @@ The CloudEvent attributes are in the headers and the data is the raw payload. St
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-cloudevents-support (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-cloudevents-support (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: the text says the extension attribute is called `MATNR`, but both send samples pass `name = 'matnr'`. The samples are kept as written; the irregular indentation is the source's own.
 - Suspected source error, kept verbatim: the structured-decoding sample declares `data TYPE ty_name` but never defines `ty_name`; the send samples end with `lo_client->API_METHOD ...` and `CALL METHOD lo_client->API_METHOD ...` as placeholders.
 - The class of the API you call and the SDK class reference are not collected here; for the on-premises or any cloud edition see https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/reference/overview. Authentication setup: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication (category `abap-sdk-authentication` of this skill).

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery AI and ML SDK for ABAP: overview, installation and configuration
 
-The BigQuery AI and ML SDK for ABAP streamlines the integration of AI and ML capabilities on BigQuery from ABAP applications and ABAP based AI Agents. It is built on top of the ABAP SDK for Google Cloud and is available only with the on-premises or any cloud edition of ABAP SDK for Google Cloud (this page covers on-premises or any cloud edition v1.15; the SAP BTP edition v1.1 has its own pages).
+The BigQuery AI and ML SDK for ABAP streamlines the integration of AI and ML capabilities on BigQuery from ABAP applications and ABAP based AI Agents. It is built on top of the ABAP SDK for Google Cloud and is available only with the on-premises or any cloud edition of ABAP SDK for Google Cloud (this page covers on-premises or any cloud edition v1.16; the SDK is not available in the SAP BTP edition).
 
 ## Signature / Usage
 
@@ -72,10 +72,10 @@ The SDK uses the same authentication method that you set up for accessing Google
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/install-configure-bq-ai-ml-sdk-abap (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/install-configure-bq-ai-ml-sdk-abap (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-ai-ml-sdk/get-gemini-insights (the overview and installation twins have no code).
-- Edition: the SDK is available only with the on-premises or any cloud edition of ABAP SDK for Google Cloud. The SAP BTP edition v1.1 pages are at https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-ai-ml-sdk/overview.
+- Edition: the SDK is available only with the on-premises or any cloud edition of ABAP SDK for Google Cloud. The corresponding SAP BTP edition URLs redirect to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available.
 - Installation, authentication and the ABAP SDK itself: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config and https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication (other categories of this skill).
 - Pricing: BigQuery compute pricing https://cloud.google.com/bigquery/pricing#analysis_pricing_models, storage https://cloud.google.com/bigquery/pricing#storage, BigQuery ML https://cloud.google.com/bigquery/pricing#bqml.
 - Supported regions: BigQuery ML models locations https://docs.cloud.google.com/bigquery/docs/locations#bqml-loc.

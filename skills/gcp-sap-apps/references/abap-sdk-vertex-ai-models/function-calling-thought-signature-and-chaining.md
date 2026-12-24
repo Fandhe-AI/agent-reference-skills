@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # SAP function calling: thought signatures and automatic function chaining
 
-Two on-premises or any cloud edition v1.15 features of SAP function calling: handling the `thoughtSignature` value that newer Gemini models require, and automatic function chaining (several SAP function modules invoked in one request). The SAP BTP edition v1.1 twin does not document either.
+Two on-premises or any cloud edition v1.16 features of SAP function calling: handling the `thoughtSignature` value that newer Gemini models require, and automatic function chaining (several SAP function modules invoked in one request). The SAP BTP edition v1.1 twin does not document either.
 
 ## Signature / Usage
 
@@ -158,7 +158,7 @@ DATA(ls_response) = lo_response->get_all_function_calls( ).
 ## Notes
 
 - Adapted from the official docs: the automatic function chaining sample checks that `ls_response-candidates` is not empty before reading `candidates[ 1 ]`, and calls `close( )` only when `lo_model_key` is bound.
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-function-calling (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-function-calling (on-premises or any cloud edition v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Gemini 3.1 and Gemini 3.0 model names are copied exactly as the twin writes them; the thought signature reference is https://ai.google.dev/gemini-api/docs/thought-signatures. The model key `gemini-flash-2` in the chaining sample is the twin's example key and is not a model ID.
 - Omitted blocks: the Claude chaining sample (same code with `/goog/cl_model_claude( iv_model_key = 'claude' )`), and the Claude and Gemma end-to-end samples on the twin's "Code sample" section (the Gemma one uses `iv_api_key = mv_api_key`, an API key variable that the twin does not define; keep API keys out of ABAP source and in the client key configuration).
 - Suspected source errors left verbatim: the chaining sample uses `gt_parameters` before filling it and gives `Z_GET_CURRENT_AIR_QUALITY` the same description as `Z_GET_WEATHER_INFORMATION`; `lv_function_response` and `lv_model_response` are not declared. Corrected from the official docs: the string literal in `gv_system_instruction` spans two lines in the source; it is split into two literals joined with `&&` (a space is kept after `You can`), keeping the text as written.
