@@ -165,6 +165,7 @@ Adapted (not in the official docs): a job properties file uses keys without file
 | dataproc.yarn.orphaned-app-termination.enable | `true` or `false` | Default `true`. Set `false` to stop terminating "orphaned" YARN apps (driver exited). Set `false` when using `spark.submit.deployMode=cluster` with `spark.yarn.submit.waitAppCompletion=false`, and for Hive jobs. |
 | diagnostic.capture.enabled | `true` or `false` | Collect cluster checkpoint diagnostic data (default: `true`). |
 | diagnostic.capture.access | `GOOGLE_DATAPROC_DIAGNOSE` | Share checkpoint diagnostic data in Cloud Storage with support (default: not set). |
+| docker.additional.registries | comma-separated registry or repository prefixes | Additional trusted Docker registry or repository prefixes added to YARN's `docker.trusted.registries` with Docker on YARN, on image versions with the Docker on YARN hardening update (see Notes). |
 | efm.spark.shuffle | `primary-worker` | Spark shuffle data written to primary workers (Enhanced Flexibility Mode). |
 | job.history.to-gcs.enabled | `true` or `false` | Persist MapReduce and Spark history files to the temp bucket (default: `true` for images 1.5+). Locations overridable via `mapreduce.jobhistory.done-dir`, `mapreduce.jobhistory.intermediate-done-dir`, `spark.eventLog.dir`, `spark.history.fs.logDirectory`. |
 | jobs.file-backed-output.enable | `true` or `false` | Pipe job output to files in `/var/log/google-dataproc-job`; must be `true` for job driver logging in Cloud Logging (default: `true`). |
@@ -222,7 +223,7 @@ Adapted (not in the official docs): a job properties file uses keys without file
 ### Docker on YARN defaults in newer cluster images
 
 - On cluster images `2.2.93`, `2.3.42`, `3.0.8` and `4.0.3` with `yarn.docker.enable=true`, `yarn` is excluded from the `docker` group, containers run as `yarn_docker_user` with restricted capabilities and `no-new-privileges`, networking is limited to `host,none` (`bridge` is disallowed), `/` is excluded from `docker.allowed.rw-mounts`, and `docker.trusted.registries` is scoped to the cluster project.
-- Jobs that pull images from other Google Cloud projects or third-party registries must set `dataproc:docker.additional.registries` at cluster creation. `library`, `library/*` and uppercase Docker Hub namespace or path segments are rejected in `docker.additional.registries` and `yarn.docker.image`, and `@sha256:` digests are rejected in `yarn.docker.image`.
+- Jobs that pull images from other Google Cloud projects or third-party registries must set `dataproc:docker.additional.registries` at cluster creation. No Docker credential helpers are configured for entries added with it, so images in those registries must be publicly readable or authenticated separately. Because its values contain commas, specify an alternate delimiter such as `^#^` in `--properties`. `library`, `library/*` and uppercase Docker Hub namespace or path segments are rejected in `docker.additional.registries` and `yarn.docker.image`, and `@sha256:` digests are rejected in `yarn.docker.image`.
 - Source: https://docs.cloud.google.com/managed-spark/docs/release-notes (retrieved 2026-12-24; December 16, 2026 entry)
 
 ## Related

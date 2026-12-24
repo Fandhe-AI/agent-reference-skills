@@ -134,7 +134,7 @@ From the image version list (retrieved 2026-12-24). Debian image names are shown
 
 These are cluster image versions, not serverless runtime versions (both use numbers such as `2.2.93`).
 
-- Cluster image `4.0` is generally available since November 19, 2026, with Spark 4.2.0, Java 25 (Java 21 is included for backward compatibility) and Python 3.13. Apache Hudi isn't supported, and BigQuery Metastore, BigLake Metastore and Dataproc Metastore with Hive 4.2 aren't supported. The image list notes that Lightning Engine on `4.0` is preview.
+- Cluster image `4.0` is generally available since November 19, 2026, with Spark 4.2.0, Java 25 (Java 21 is included for backward compatibility) and Python 3.13. Apache Hudi isn't supported, and BigQuery Metastore, BigLake Metastore and Dataproc Metastore with Hive 4.2 aren't supported (direct Hive queries using these metastores are not supported). The image list notes that Lightning Engine on `4.0` is preview.
 - New subminor cluster images: `3.0.7` and `4.0.2` (announced December 10, 2026); `2.2.93`, `2.3.42`, `3.0.8` and `4.0.3` (December 16, 2026).
 - Cluster images `2.2.93`, `2.3.42`, `3.0.8` and `4.0.3` aren't default: the default image aliases still resolve to `2.2.90`, `2.3.39`, `3.0.7` and `4.0.2`. Specify the exact subminor image version (for example `2.3.42-debian12`) to use them.
 - Cluster images `2.2.91`, `2.2.92`, `2.3.40` and `2.3.41` were rolled back (announced December 13, 2026).

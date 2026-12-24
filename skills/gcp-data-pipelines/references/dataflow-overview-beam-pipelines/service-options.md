@@ -90,7 +90,7 @@ Adapted (not in the official docs): the source showed `additionalExperiments : [
 - Adapted from the official docs: the gcloud example `gcloud dataflow jobs run JOB_NAME --additional-experiments=SERVICE_OPTION` lacked the required `--gcs-location` flag (per gcloud 593.0.0 help) and `--region`.
 - Corrected from the official docs: the REST fragment `{ additionalExperiments : ["SERVICE_OPTION"] ... }` is not valid JSON (unquoted key, `...`).
 - Costly or disruptive options (`enable_confidential_compute`, GPU / TPU `worker_accelerator`, `min_num_workers`, `max_dataflow_custom_metrics_override`) affect cost; try them in a disposable project first.
-- Deprecated GPUs: "NVIDIA T4 and P4 GPUs are deprecated on Dataflow and will reach End of Life on August 1, 2027." (https://docs.cloud.google.com/dataflow/docs/deprecations, retrieved 2026-11-28; relevant to `worker_accelerator`).
+- Deprecated GPUs: "NVIDIA T4 and P4 GPUs are deprecated on Dataflow and will reach End of Life on August 1, 2027." (https://docs.cloud.google.com/dataflow/docs/gpu/gpu-support, retrieved 2026-12-24; relevant to `worker_accelerator`).
 - `enable_preflight_validation` is no longer listed in the source (retrieved 2026-12-24).
 - Prices are not copied; see the Dataflow pricing page.
 - The source shows the same syntax for Python and Go (`--dataflow_service_options=SERVICE_OPTION`).

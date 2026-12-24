@@ -32,11 +32,12 @@ hyperdisk-balanced disk type cannot be used by MACHINE_TYPE machine type
 
 ### Auto VM Selection
 
-Auto VM Selection chooses worker machine types from a pool of compatible and available types. It is enabled when you set `min_ram` or `cpu_count` resource hints for pipeline steps that don't require accelerators; don't set a worker machine type. To restrict the machine families and set their priority, use the `auto_vm_selection_machine_families` service option:
+Auto VM Selection chooses worker machine types from a pool of compatible and available types. It is enabled when you set `min_ram` or `cpu_count` resource hints for pipeline steps that don't require accelerators; don't set a worker machine type. To restrict the machine families and set their priority, use the `auto_vm_selection_machine_families` service option (setting it without enabling Auto VM Selection causes job creation to fail):
 
 - Supported families: 4th generation `c4`, `c4d`, `n4`, `n4d`; 2nd generation `e2`, `n2`, `n2d`, `t2d`.
 - `;` separates priority ranks and `|` separates equally preferred families (`FAMILY_A|FAMILY_B|FAMILY_C;FAMILY_D`). Don't use a comma: the SDKs and gcloud split the value at commas, so only the first family is received. Quote the value on a command line.
 - The list is closed: default candidates and the automatic 2nd generation fallback don't apply.
+- Auto VM Selection is turned off with Dataflow Prime, the `min_cpu_platform` option, Confidential VM, accelerators, or jobs that don't use Dataflow Shuffle or Streaming Engine. It is also turned off with Hyperdisk Balanced disks or custom provisioned performance, and jobs started with those disk settings fail.
 - Streaming Engine jobs also need `--experiments=enable_streaming_rightfitting` with Horizontal Autoscaling enabled, and can list families from only one generation.
 
 Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-selection (Java):
@@ -105,7 +106,7 @@ Snippet taken from https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-se
 
 ## Related
 
-- Auto VM Selection: https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-selection (unsupported configurations include Dataflow Prime, `min_cpu_platform`, Hyperdisk Balanced disks or provisioned performance, Confidential VM, accelerators, and jobs that don't use Dataflow Shuffle or Streaming Engine)
+- Auto VM Selection: https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-selection
 - [enable-dataflow-prime.md](./enable-dataflow-prime.md)
 - [flexrs.md](./flexrs.md)
 - Pipeline options: https://docs.cloud.google.com/dataflow/docs/reference/pipeline-options#worker-level_options
