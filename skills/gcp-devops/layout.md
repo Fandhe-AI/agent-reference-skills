@@ -10,7 +10,7 @@ skills/gcp-devops/
   task-map.md                     # タスク → カテゴリ マッピングの詳細表（SKILL.md から分離）
   layout.md                       # このディレクトリツリー（SKILL.md から分離）
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-11-30 / 2026-12-01）/ 596.0.1（取得 2026-12-23）（device-run は 2026-11-30）
+    gcloud/                       # 機械生成: gcloud 593.0.0（取得 2026-11-14 / 2026-11-30 / 2026-12-01）/ 596.0.1（取得 2026-12-23）（device-run は sessions 以外が 2026-11-30 のまま）
       README.md
       artifacts/                  # Artifact Registry: repositories・packages・docker・files・tags・versions・attachments・sbom・vulnerabilities 等
         README.md
