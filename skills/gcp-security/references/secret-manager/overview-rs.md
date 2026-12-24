@@ -45,6 +45,7 @@ gcloud secrets create my-secret --data-file=/tmp/secret \
 
 ## Related
 
+- [backup-and-restore.md](./backup-and-restore.md)
 - [overview.md](./overview.md)
 - [global-regionalized-service-comparison.md](./global-regionalized-service-comparison.md)
 - [locations.md](./locations.md)
