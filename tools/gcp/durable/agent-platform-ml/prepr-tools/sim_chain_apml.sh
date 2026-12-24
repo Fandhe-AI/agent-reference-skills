@@ -30,8 +30,7 @@ for ((i=$1;i<=$2;i++)); do
   nf=$(git diff --name-only origin/main...origin/$br | wc -l | tr -d ' ')
   # 秘密情報パターン（追加行のみ、件数だけ、fail-closed）
   rc=0; dt=$(git diff --diff-filter=ACMR origin/main...origin/$br) || rc=$?; [ $rc = 0 ] || { echo "STOP: diff $i"; exit 1; }
-  rc=0; ad=$(printf '%s\n' "$dt" | grep -E '^\+') || rc=$?; [ $rc -le 1 ] || { echo "STOP: grep1 $i rc=$rc"; exit 1; }
-  rc=0; ad=$(printf '%s\n' "$ad" | grep -vE '^\+\+\+') || rc=$?; [ $rc -le 1 ] || { echo "STOP: grep2 $i rc=$rc"; exit 1; }
+  ad=$(printf '%s\n' "$dt" | python3 -I "$B/secret_gate.py" --added-lines) || { echo "STOP: added lines $i"; exit 1; }
   rc=0; sec=$(printf '%s\n' "$ad" | grep -ciE "$PAT") || rc=$?; [ $rc -le 1 ] || { echo "STOP: grep3 $i rc=$rc"; exit 1; }
   # ブランチ head の状態を別ディレクトリへ書き出して検査する（作業ツリーは main のまま）
   W=$P/head-$i; mkdir -p "$W"; git archive origin/$br skills/$SK | tar -x -C "$W"

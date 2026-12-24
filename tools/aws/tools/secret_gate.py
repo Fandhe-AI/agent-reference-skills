@@ -217,13 +217,21 @@ def main():
             n += 1
         print(f'files scanned {n}')
     else:
-        f, ln = None, 0
+        f, ln, old, new = None, 0, 0, 0                # old / new: lines left in the hunk (same reader as the GCP edition)
+        sys.stdin.reconfigure(newline='\n')            # a lone CR inside a line is not a line end
         for l in sys.stdin:
-            if l.startswith('+++ '):
-                f = l[6:].strip(); continue
-            m = re.match(r'@@ -\S+ \+(\d+)', l)
-            if m:
-                ln = int(m.group(1)); continue
+            if l.startswith('@@@') and old <= 0 and new <= 0:
+                print('secret_gate error: combined diff is not supported')
+                raise SystemExit(2)
+            if l.startswith('\\'):                     # "\ No newline at end of file"
+                continue
+            if old <= 0 and new <= 0:                  # headers only outside a hunk: an added line "++ ..." looks like one
+                if l.startswith('+++ '):
+                    f = l[6:].strip(); continue
+                m = re.match(r'@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', l)
+                if m:
+                    old, ln, new = int(m.group(1) or 1), int(m.group(2)), int(m.group(3) or 1); continue
+            old -= not l.startswith('+'); new -= not l.startswith('-')
             if l.startswith('+'):
                 for rule, ok in scan_line(l[1:]):
                     hits[rule] = hits.get(rule, 0) + 1

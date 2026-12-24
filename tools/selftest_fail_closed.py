@@ -1,4 +1,4 @@
-"""秘密情報の検査とレビュー指摘の確認が、異常終了を「検出なし」「指摘なし」として通さないことの自己テスト。
+"""秘密情報の検査とレビュー指摘の確認が、異常終了を「検出なし」「指摘なし」として通さないことと、`++` で始まる追加行を見出しと取り違えずに検査することの自己テスト。
 tools/ のスクリプトを一時ディレクトリに写し、git / gh / sleep と周辺のスクリプトを偽物に替えて動かす（ネットワーク・本物の git・gh は使わない）。
 使い方: python3 -I selftest_fail_closed.py [--tools <tools ディレクトリ>]（直す前の tools を渡すと、失敗することを確かめられる）
 """
@@ -81,6 +81,64 @@ def thread_cases(tmp):
             check(f'{script} {name}: {"マージする" if want else "マージせずに止まる"}', merged == want and ('STOP' in out) != want)
 
 
+def plus_diff(line, before=''):
+    """`+line` を 1 行足す差分。before は同じ hunk で先に足す行"""
+    lines = [*([before] if before else []), line]
+    return f'--- a/a.md\n+++ b/a.md\n@@ -1 +1,{len(lines)} @@\n-old\n' + ''.join(f'+{x}\n' for x in lines)
+
+
+FAKE2 = {
+    'gh': '#!/bin/bash\ncase "$*" in "pr list"*) echo 0;; "pr create"*|"pr edit"*) touch "$FAKE/created";; esac\n',
+    'git': '''#!/bin/bash
+case "$*" in
+  "remote -v"|status*|*--shortstat*|*--name-*) ;;
+  "rev-parse --abbrev-ref HEAD") echo main;;
+  ls-remote*) [ "$FAKE_REMOTE" = 0 ] || echo x;;
+  diff*) cat "$FAKE/diff";;
+esac
+''', 'pgrep': '#!/bin/bash\nexit 1\n', 'npx': '#!/bin/bash\n', 'sleep': '#!/bin/bash\n'}
+
+
+def scan(t, script, args, diff):
+    """差分から追加行を抜き出すスクリプト 1 本を偽の環境で動かし、(PR を作ったか、git push の手前まで進んだか, 出力) を返す"""
+    ss, repo, fake = (os.path.join(t, x) for x in ('ss', 'repo', 'fake')); b = os.path.join(ss, 'bin')
+    os.makedirs(b); shutil.copy(os.path.join(GCP, 'bin-2026-12-01/secret_gate.py'), b); shutil.copy(os.path.join(GCP, 'bin-scratch/secret_shapes.py'), b)
+    for n, s in FAKE2.items(): write(os.path.join(fake, 'bin', n), s, True)
+    for n in ('bin/refresh_pr.sh', 'bin/check_expect.sh', 'apml/prepr/refresh_pr_apml.sh', 'aiapis/prepr/refresh_pr_aiapis.sh'): write(os.path.join(ss, n), '')
+    for n in ('mkbody_hand.py', 'mkbody_gen.py'): write(os.path.join(b, n), 'import sys\nopen(sys.argv[-1], "w").close()\n')
+    write(os.path.join(repo, '_/tools/gcp/make_pr.py'), ''); write(os.path.join(repo, '_/tools/gcp/out/plan-all-s.json'), '[1]')
+    for d in ('aiapis/final', 'reflect', 'rv', 'po'): os.makedirs(os.path.join(ss, d), exist_ok=True)
+    write(os.path.join(fake, 'diff'), diff); body = os.path.join(t, 'body.md'); write(body, ''); write(os.path.join(ss, 'reflect-bodies/b.md'), ''); write(os.path.join(ss, 'final-g1.txt'), '')
+    src = open(os.path.join(GCP, script), encoding='utf-8').read().replace('<SCRATCH>', ss).replace('<REPO_ROOT>', repo)
+    for l in src.split('\n'):  # mkfinal の作業場所と一覧は、スクリプトに書かれたパスのとおりに作る
+        if l.startswith('cd "$SS/'): os.makedirs(os.path.join(ss, l[8:-1]), exist_ok=True)
+        if l.startswith('list="$SS/'): write(os.path.join(ss, l[10:-1].replace('$k', '1')), 'a.md\n')
+    write(os.path.join(t, 'run.sh'), src)
+    r = run(['bash', os.path.join(t, 'run.sh'), *(body if a == 'BODY' else a for a in args)], env={'PATH': os.path.join(fake, 'bin') + ':' + os.environ['PATH'], 'HOME': t, 'FAKE': fake,
+            'FAKE_REMOTE': str(int('resume' in script)), 'CH': repo, 'PO': os.path.join(ss, 'po'), 'FULL': repo, 'SKILL': 's', 'NHAND': '1', 'LEASE': 'x'})
+    return os.path.exists(os.path.join(fake, 'created')), r.stdout + r.stderr
+
+
+def plus_cases(tmp):
+    plus = '++ ' + HIT
+    for n in ('gcp/durable/bin-2026-12-01', 'aws/tools', 'azure/tools'):
+        for name, diff, want in (('検出なし', plus_diff('++ x'), 0), ('`++` で始まる追加行', plus_diff(plus), 1), ('単独の CR を含む行の後の `++` の行', plus_diff(plus, 'a\rb\rc'), 1),
+                                ('`--` で始まる削除行の後', plus_diff(plus).replace('-old', '--- old'), 1)):
+            r = subprocess.run([*PY, os.path.join(TOOLS, n, 'secret_gate.py')], input=diff.encode(), capture_output=True, timeout=60)
+            check(f'{n}/secret_gate.py {name}: 終了コード {want}', r.returncode == want and (b'REVIEW' in r.stdout) == bool(want))
+    open_ = ['s', '1', 'x']
+    for i, (script, args) in enumerate([*((f'bin-scratch/{n}.sh', open_) for n in ('open_gen_pr', 'open_gen_pr_resume', 'open_hand_pr', 'open_hand_pr.noexpect', 'open_hand_pr_resume')),
+                                        *((f'agent-platform-ml/prepr-tools/{n}.sh', open_) for n in ('open_gen_pr_dry', 'open_hand_pr.noexpect', 'open_hand_pr_dry')),
+                                        ('bin-scratch/mkfinal.sh', ['1', 't', 'BODY']), ('bin-2026-12-01/mkfinal-aa.sh', ['1', 't', 'BODY']),
+                                        ('bin-scratch/pushreflect.sh', ['b', 't']), ('bin-scratch/repushreflect.sh', ['b', 't']),
+                                        ('agent-platform-ml/prepr-tools/sim_chain_apml.sh', ['1', '1']), ('ai-apis/prepr-tools/sim_chain_aiapis.sh', ['1', '1'])]):
+        for j, (name, line, hit) in enumerate((('検出なし', '++ x', False), ('`++` で始まる追加行', plus, True))):
+            made, out = scan(os.path.join(tmp, f'plus{i}-{j}'), script, args, plus_diff(line))
+            if 'sim_chain' in script: ok = f'secret={int(hit)} ' in out  # 空実行は止めずに件数を出す
+            else: ok = (made or 'DRY: would run' in out) != hit and ('STOP' in out) == hit
+            check(f'{script} {name}: {"見つける" if hit else "進む"}', ok)
+
+
 def count_cases(tmp):
     ok, hit, empty = (os.path.join(tmp, 'count', x) for x in ('ok', 'hit', 'empty'))
     part = os.path.join(tmp, 'count/part'); write(os.path.join(ok, 'a.md'), 'x\n'); write(os.path.join(part, 'a.md'), 'x\n'); os.makedirs(os.path.join(part, 'closed')); os.chmod(os.path.join(part, 'closed'), 0); write(os.path.join(hit, 'a.md'), HIT + '\n'); os.makedirs(empty)
@@ -137,7 +195,7 @@ def azure_cases(tmp):
 
 
 with tempfile.TemporaryDirectory(prefix='fail-closed-') as tmp:
-    for f in (gate_cases, thread_cases, count_cases, aws_cases, azure_cases): f(tmp)
+    for f in (plus_cases, gate_cases, thread_cases, count_cases, aws_cases, azure_cases): f(tmp)
 bad = [n for n, ok in results if not ok]
 for n, ok in results: print('ok  ' if ok else 'FAIL', n)
 print(f'{len(results) - len(bad)}/{len(results)} 件成功')

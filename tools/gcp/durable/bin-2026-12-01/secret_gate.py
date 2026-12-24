@@ -3,7 +3,9 @@
 placeholder shape is case-sensitive ($, <, {{, ALL_CAPS, YOUR, REPLACE).
 Known key formats (GitHub, Google, AWS, Slack, PEM, JWT, sk-, credentials in a URL) are checked on every added line, whatever
 the key name and even if the value looks like a placeholder. A self-test with samples built at run time comes first in every
-run: if a format is not detected, or a harmless line is, exit 2. --selftest runs only the self-test."""
+run: if a format is not detected, or a harmless line is, exit 2. --selftest runs only the self-test.
+--added-lines prints the text of the added lines instead of checking them, for the scripts that run their own pattern on them
+(the only mode that prints page text; pipe it, do not log it)."""
 import random, re, string, sys
 FMT = {
     'github': r'\bgh[pousr]_[A-Za-z0-9]{36,}|\bgithub_pat_[A-Za-z0-9_]{60,}|(?<![A-Za-z0-9])ghs_[0-9]+_eyJ[0-9A-Za-z_-]{10,}',
@@ -41,16 +43,11 @@ def selftest():
     return sorted({k for k, v in samples if k not in formats(f'x {v} y') or k not in formats(f'キー{v}。')} | {'harmless' for v in harmless if formats(v)})
 
 
-try:
-    failed = selftest()
-    if failed:
-        print('secret_gate selftest failed', *failed); sys.exit(2)
-    if '--selftest' in sys.argv:
-        print('selftest ok'); sys.exit(0)
-    key = re.compile(r'(password|passwd|secret|client_secret|api_?key|(?<![a-z_])[a-z_]*token|aws_secret_access_key|private_?key)\s*[:=]\s*(\S{8,})', re.I)
-    ph = re.compile(r'''^["'`]?(\$|<|\{\{|[A-Z][A-Z0-9_]{3,}(["'`\s,;)\]]|$)|YOUR|REPLACE)''')
-    f = None; ln = 0; hits = 0; bad = []; keys = []; old = new = 0  # old / new: lines left in the hunk
-    for l in sys.stdin:
+
+def added(stream):
+    """(file, line number, text) of every added line of a unified diff. The line counts of the hunk header tell headers from content."""
+    f = None; ln = old = new = 0  # old / new: lines left in the hunk
+    for l in stream:
         if l.startswith('@@@') and old <= 0 and new <= 0: print('secret_gate error: combined diff is not supported'); sys.exit(2)
         if l.startswith('\\'): continue  # "\ No newline at end of file"
         if old <= 0 and new <= 0:  # headers are read only outside a hunk: an added line that starts with "++ " looks like one
@@ -58,14 +55,28 @@ try:
             m = re.match(r'@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@', l)
             if m: old, ln, new = int(m.group(1) or 1), int(m.group(2)), int(m.group(3) or 1); continue
         old -= not l.startswith('+'); new -= not l.startswith('-')
-        if l.startswith('+'):
-            keys += [(f'{f}:{ln}', k) for k in formats(l[1:])]
-            for k in key.finditer(l[1:]):
-                hits += 1
-                if not ph.match(k.group(2)): bad.append(f'{f}:{ln}')
-            ln += 1
-        elif not l.startswith('-'):
-            ln += 1
+        if l.startswith('+'): yield f, ln, l[1:]
+        if not l.startswith('-'): ln += 1
+
+
+try:
+    failed = selftest()
+    if failed:
+        print('secret_gate selftest failed', *failed); sys.exit(2)
+    if '--selftest' in sys.argv:
+        print('selftest ok'); sys.exit(0)
+    sys.stdin.reconfigure(newline='\n')  # a lone CR inside a line is not a line end: it would break the line counts
+    if '--added-lines' in sys.argv:
+        for _, _, t in added(sys.stdin): sys.stdout.write(t if t.endswith('\n') else t + '\n')
+        sys.stdout.flush(); sys.exit(0)
+    key = re.compile(r'(password|passwd|secret|client_secret|api_?key|(?<![a-z_])[a-z_]*token|aws_secret_access_key|private_?key)\s*[:=]\s*(\S{8,})', re.I)
+    ph = re.compile(r'''^["'`]?(\$|<|\{\{|[A-Z][A-Z0-9_]{3,}(["'`\s,;)\]]|$)|YOUR|REPLACE)''')
+    hits = 0; bad = []; keys = []
+    for f, ln, t in added(sys.stdin):
+        keys += [(f'{f}:{ln}', k) for k in formats(t)]
+        for k in key.finditer(t):
+            hits += 1
+            if not ph.match(k.group(2)): bad.append(f'{f}:{ln}')
     print(f'secret-pattern hits {hits} non-placeholder {len(bad)}')
     print(f'key-format hits {len(keys)}')
     for b in sorted(set(bad)): print('  REVIEW', b)

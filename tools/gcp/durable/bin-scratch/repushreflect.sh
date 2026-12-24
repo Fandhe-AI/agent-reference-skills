@@ -8,8 +8,7 @@ git fetch -q origin main
 git switch -q "$br"
 git rebase -q origin/main
 d="$(git diff origin/main...HEAD)" || { echo "git diff failed"; exit 1; }
-rc=0; a="$(printf '%s\n' "$d" | grep -E '^\+($|[^+]|\+$|\+[^+])')" || rc=$?
-[ "$rc" -le 1 ] || { echo "grep failed $rc"; exit 1; }
+a="$(printf '%s\n' "$d" | python3 -I "$SS/bin/secret_gate.py" --added-lines)" || { echo "added lines failed"; exit 1; }
 rc=0; h="$(printf '%s\n' "$a" | grep -ciE '(password|passwd|secret|client_secret|api_?key|[a-z_]*token|aws_secret_access_key|private_?key)[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}')" || rc=$?
 [ "$rc" -le 1 ] || { echo "grep failed $rc"; exit 1; }
 echo "secret-pattern hits $h"; [ "$h" = 0 ] || [ "${ALLOW_SECRET_REVIEWED:-}" = "$br" ] || { echo "STOP: secret hits"; exit 1; }
