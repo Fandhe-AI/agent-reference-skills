@@ -68,7 +68,7 @@ Each VM holds 1, 4 or 8 chips; 4-chip and smaller slices share the same NUMA nod
 |---|---|---|---|
 | 1-chip VM | 44 | 176 | 1 |
 | 4-chip VM | 180 | 720 | 1 |
-| 8-chip VM | 360 | 1440 | 2 |
+| 8-chip VM | 180 | 1440 | 2 |
 
 ## Notes
 
@@ -78,7 +78,7 @@ Each VM holds 1, 4 or 8 chips; 4-chip and smaller slices share the same NUMA nod
 - Not recommended: a full-host VM (`v6e-8` with one VM) for dual networks due to performance impacts.
 - Distance line: Compute Engine / Cloud TPU VMs; GPUs and TPUs on GKE nodes are in `gcp-gke`; CUDA programming is in `nvidia-cuda`.
 - The source has no code block; the snippet above is borrowed.
-- Source: https://docs.cloud.google.com/tpu/docs/v6e (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/tpu/docs/v6e (retrieved 2026-11-17, VM types table 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/compute/docs/tpus/create-tpu-vm-instance (retrieved 2026-11-17).
 
 ## Related

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Quick prototyping with Gemini (Agent Platform SDK for ABAP)
 
-Prototype Gemini calls from ABAP through the Generative Language API (Gemini API) with an API key generated in Google AI Studio, without setting up Agent Platform infrastructure or deploying models. This page covers both editions: on-premises or any cloud edition v1.15 and SAP BTP edition v1.1. You generate the API key once, store it behind a client key, and then run a sample (BTP: an ABAP class run in Eclipse; on-premises: the AI Studio demo program).
+Prototype Gemini calls from ABAP through the Generative Language API (Gemini API) with an API key generated in Google AI Studio, without setting up Agent Platform infrastructure or deploying models. This page covers both editions: on-premises or any cloud edition v1.16 and SAP BTP edition v1.1. You generate the API key once, store it behind a client key, and then run a sample (BTP: an ABAP class run in Eclipse; on-premises: the AI Studio demo program).
 
 ## Signature / Usage
 
@@ -48,7 +48,7 @@ ENDCLASS.
 2. Activate the class; in its properties open the **API State** tab and release the API with the contract state `C1`.
 3. In the SAP Fiori launchpad of the BTP ABAP system, open the **Google SDK: Main Configuration** app, click **Create**, enter the values below, and save. Note the client key.
 
-### On-premises or any cloud edition v1.15: SAP SSF or custom class
+### On-premises or any cloud edition v1.16: SAP SSF or custom class
 
 - Store the key in SAP SSF and configure a client key with the SSF authentication class: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-api-keys#ssf-store-api-key and https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-api-keys#ssf-configure-client-key.
 - Or create a `Z` class (for example `Z_TEST_GEMINI_API`, saved as a Local Object or in a Transport Request) in transaction `SE24` implementing the interface `/GOOG/IF_AUTH`, activate it, and put this code in the method `/GOOG/IF_AUTH~GET_ACCESS_TOKEN`. Replace `API_KEY` with the key from Google AI Studio.
@@ -63,7 +63,7 @@ GET TIME STAMP FIELD ev_logtime.
 
 ### Run the sample
 
-On-premises or any cloud edition v1.15: in `/GOOG/SDK_IMG` go to **ABAP SDK for Google Cloud > Demos**, open **Agent Platform SDK: Demo: Prototyping with Generative Language API**, enter the **Client key**, the **Model ID** (such as `gemini-2.5-flash`), optional generation parameters (**Max output tokens**, **Response Mime type**, **Temperature**, **TopK**, **TopP**), **Enter system instructions** and **Enter prompt**, then run the program; the **Response from LLM** area shows the output.
+On-premises or any cloud edition v1.16: in `/GOOG/SDK_IMG` go to **ABAP SDK for Google Cloud > Demos**, open **Agent Platform SDK: Demo: Prototyping with Generative Language API**, enter the **Client key**, the **Model ID** (such as `gemini-2.5-flash`), optional generation parameters (**Max output tokens**, **Response Mime type**, **Temperature**, **TopK**, **TopP**), **Enter system instructions** and **Enter prompt**, then run the program; the **Response from LLM** area shows the output.
 
 SAP BTP edition v1.1: in Eclipse create the class `ZCL_INVOKE_LLM` (description `Sample class for testing Gemini API`), replace the editor code with the following, activate the class and run it.
 
@@ -195,7 +195,7 @@ You can then build prototype SAP applications with the classes `/GOOG/CL_GENERAT
 | Authentication Type | Select `Z` |
 | Authentication Class | Select the `ZCL_TEST_GEMINI_API` class you created |
 
-### Client key fields: on-premises or any cloud edition v1.15 (Configure Client Key; custom class option only)
+### Client key fields: on-premises or any cloud edition v1.16 (Configure Client Key; custom class option only)
 
 | Field | Value |
 | --- | --- |
@@ -212,9 +212,9 @@ You can then build prototype SAP applications with the classes `/GOOG/CL_GENERAT
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/quick-prototyping-with-gemini (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/quick-prototyping-with-gemini (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: the custom authentication class code, Secret Manager option, Eclipse class and `ZCL_INVOKE_LLM` sample are SAP BTP edition v1.1 only. The SAP SSF option, `SE24` class, client key IMG step and the AI Studio demo program are on-premises or any cloud edition v1.15 only.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/quick-prototyping-with-gemini (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/quick-prototyping-with-gemini (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: the custom authentication class code, Secret Manager option, Eclipse class and `ZCL_INVOKE_LLM` sample are SAP BTP edition v1.1 only. The SAP SSF option, `SE24` class, client key IMG step and the AI Studio demo program are on-premises or any cloud edition v1.16 only.
 - Credentials: both custom-class samples put the API key inline in ABAP code (`API_KEY` is a placeholder). The source warns: "Remember to use your API keys securely. Don't share them or embed them in code the public can view" (https://ai.google.dev/gemini-api/docs/api-key#security). The source's stored alternatives are SAP SSF (on-premises) and Secret Manager (SAP BTP); Secret Manager itself is covered by the gcp-security skill.
 - Source inconsistency (suspected, left verbatim): in the BTP authentication class the constant is declared as `apik_sm` but the method uses `CONV #( apikey_sm )`.
 - Adapted from the official docs: the BTP sample returns when creating `/goog/cl_generativelang_v1beta` raises `/goog/cx_sdk`, instead of calling `generate_content_models` on the unbound `lo_llm_invoker`.

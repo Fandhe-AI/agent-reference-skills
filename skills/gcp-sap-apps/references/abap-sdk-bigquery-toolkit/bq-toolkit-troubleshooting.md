@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Troubleshooting the BigQuery Toolkit for SAP
 
-Common error messages of the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.15) with their causes and resolutions, for SAP administrators and developers. For ABAP SDK for Google Cloud issues in general see the troubleshooting guide of the on-premises or any cloud edition.
+Common error messages of the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.16) with their causes and resolutions, for SAP administrators and developers. For ABAP SDK for Google Cloud issues in general see the troubleshooting guide of the on-premises or any cloud edition.
 
 ## Signature / Usage
 
@@ -52,12 +52,14 @@ Then, for the mass transfer ID that failed in transaction `LTRC` (or the mass tr
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-troubleshooting (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Edition: on-premises or any cloud edition v1.15 only; SAP BTP edition v1.1 page https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-troubleshooting.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-troubleshooting (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - The source writes the 403 permission as `bigquery.tables.created`; kept verbatim. The source writes the rate limits link as https://docs.cloud.google.com/bigquery/quotas and points to https://docs.cloud.google.com/bigquery/docs/troubleshoot-quotas for troubleshooting quota and limit errors.
 - Deleting a target table or reloading records (schema mismatch, failed chunks) changes data in BigQuery; run these steps in a non-production system first.
 - The `/n/GOOG/BQTR_SETTINGS` block in the source is an indented code block (list item); the indentation was removed. The source also shows Google Cloud console steps (Service accounts, Cloud DNS); they are condensed in the procedures above.
 - The RFC destinations are created in the ABAP SDK for Google Cloud installation: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#create_rfc_destinations (other category of this skill). Cloud DNS and Private Service Connect are covered by the gcp-networking skill; service account IAM by the gcp-foundation skill.
+- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 - General ABAP SDK troubleshooting: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/troubleshooting. Community: https://discuss.google.dev/tags/c/google-cloud/14/abap-sdk. For help collect all available diagnostic information (https://docs.cloud.google.com/sap/docs/abap-sdk/latest/getting-support-diag-info) and contact Cloud Customer Care (https://docs.cloud.google.com/sap/docs/getting-support).
 
 ## Related

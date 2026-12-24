@@ -31,7 +31,7 @@ gcloud cluster-director clusters update my-cluster \
 | Primary use | Multi-user clusters: managed job queue, priority-based placement, dynamic scaling of idle nodes | Custom scheduler (Ray, HTCondor) or distributed workloads (JAX, MaxText, MPI) launched via SSH |
 | Control plane | Managed Slurm controller node plus one or more login nodes | No Slurm controller or login nodes; SSH to MIG instances |
 | Node organization | Partitions and nodesets with `staticNodeCount` and `maxDynamicNodeCount`; one machine type per nodeset | Zonal MIGs with `targetSize`; one machine type per MIG |
-| Machine series | GPU: A4X Max, A4X, A4, A3 Ultra, A3 Mega; TPU: TPU7x, TPU v6e, TPU v5p; CPU: C4A (login nodes only), N2 | Same GPU and TPU; CPU: N2 |
+| Machine series | GPU: A4X Max, A4X, A4, A3 Ultra, A3 Mega, G4; TPU: TPU7x, TPU v6e, TPU v5p; CPU: C4A (login nodes only), H4D, N2 | Same GPU and TPU; CPU: H4D, N2 |
 | Scaling | Between `staticNodeCount` and `maxDynamicNodeCount` based on pending jobs; dynamic nodes deleted after five minutes `idle` | Maintains `targetSize` per MIG, or queues a MIG resize request |
 | Shared storage | Requires Filestore or Managed Lustre mounted at `/home` across all nodesets and login nodes | Optional; any mix of Filestore, Managed Lustre, Cloud Storage per MIG; mount updates within 30 seconds without restarting instances |
 | Block storage | Standalone boot disks and Hyperdisk storage pools for boot disks | Standalone boot disks and read-write additional disks per instance |
@@ -68,7 +68,8 @@ gcloud cluster-director clusters update my-cluster \
 - Source inconsistency: the gcloud 593.0.0 `clusters create` examples (and compute.md, networking.md, storage.md) use `--location=us-central1`, while the `clusters list`, `describe`, `update` and `delete` examples use `--location=us-central1-a` ("To list all clusters in particular location us-central1-a"). The help gives the cluster resource format `projects/{project}/locations/{locations}/clusters/{cluster}`, so pass the location the cluster was created in.
 - Source (`--location` in the cluster examples): `gcloud cluster-director clusters create --help`, `gcloud cluster-director clusters list --help`, `gcloud cluster-director clusters describe --help`, `gcloud cluster-director clusters update --help`, `gcloud cluster-director clusters delete --help` (gcloud 593.0.0, retrieved 2026-11-14)
 - Source (compared pages): https://docs.cloud.google.com/cluster-director/docs/compute (compute.md), https://docs.cloud.google.com/cluster-director/docs/networking (networking.md), https://docs.cloud.google.com/cluster-director/docs/storage (storage.md) (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/cluster-director/docs/orchestration (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: this page lists only C4A, H4D and N2 as CPU machine series, while the supported CPU machines page (https://docs.cloud.google.com/cluster-director/docs/cpu-machines, retrieved 2026-12-24) also lists C4, E2, N2D, N4 and N4D.
+- Source: https://docs.cloud.google.com/cluster-director/docs/orchestration (retrieved 2026-11-17, machine series 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/cluster-director/docs/slurm-orchestration (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

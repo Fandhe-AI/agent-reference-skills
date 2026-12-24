@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Quickstart: validate addresses
 
-Create an ABAP program (on-premises or any cloud edition v1.15) or an ABAP class (SAP BTP edition v1.1) that validates an address by using the Address Validation API, through the client stub `/GOOG/CL_ADDRVALDN_V1`.
+Create an ABAP program (on-premises or any cloud edition v1.16) or an ABAP class (SAP BTP edition v1.1) that validates an address by using the Address Validation API, through the client stub `/GOOG/CL_ADDRVALDN_V1`.
 
 ## Signature / Usage
 
@@ -120,7 +120,7 @@ Save and activate, then select the class and click **Run > Run As > ABAP Applica
 
 ## Options / Props
 
-| Item | On-premises or any cloud edition v1.15 | SAP BTP edition v1.1 |
+| Item | On-premises or any cloud edition v1.16 | SAP BTP edition v1.1 |
 | --- | --- | --- |
 | Artifact | Executable program in `SE38` | ABAP class implementing `if_oo_adt_classrun` |
 | Client key placeholder | `DEMO_ADDR_VAL` | `DEMO_ADDR_VAL` |
@@ -129,8 +129,8 @@ Save and activate, then select the class and click **Run > Run As > ABAP Applica
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-address-validation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-address-validation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-address-validation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-address-validation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Both code blocks omit the Apache 2.0 license-header comment that the source shows before `REPORT` / `CLASS`; the remaining lines are copied with the common indentation removed. The source also shows the SAP GUI and ADT click-paths (omitted here beyond the summary above).
 - Source inconsistency: the SAP BTP edition source tells you to create the ABAP class `ZGOOG_CL_QS_ADDRESS_VALIDATION`, but its code defines the class `zcl_qs_validate_address`.
 - Further quickstarts: https://github.com/GoogleCloudPlatform/google-cloud-abap/tree/main/abap-sdk/ZGOOG_SDK_QUICKSTART ; code samples https://docs.cloud.google.com/sap/docs/abap-sdk/samples/all-samples . Authentication setup is covered by the category `abap-sdk-authentication`, installation by `abap-sdk-install-config` in this skill.

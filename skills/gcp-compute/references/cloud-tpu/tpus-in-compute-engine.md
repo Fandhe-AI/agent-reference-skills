@@ -40,20 +40,20 @@ gcloud compute resource-policies create workload-policy WORKLOAD_POLICY_NAME \
 
 | Limitation | Detail |
 |------------|--------|
-| TPU versions | Compute Engine supports v5p, v6e, and TPU7x. |
+| TPU versions | Compute Engine supports v5e, v5p, v6e, and TPU7x. |
 | Multislice | Groups of interconnected multi-host slices aren't available; use GKE ("Deploy TPU Multislices in GKE"). |
 | Collections | Collection scheduling isn't available; use GKE. |
 
 ## Notes
 
 - Migrate from the Cloud TPU API: the Cloud TPU API (including its Google Cloud CLI and Cloud Client Libraries) is no longer under active development and receives bug fixes and security updates only. New hardware generations, starting with TPU7x (Ironwood), are supported only through Compute Engine or GKE. No shutdown date is stated in the source.
-- Choose Compute Engine for direct VM-level control or custom OS images; choose GKE for containerized workloads, automated scaling and large-scale orchestration.
+- Choose Compute Engine for direct VM-level control or custom OS images; choose GKE for containerized workloads, automated scaling and large-scale orchestration; choose Batch for a fully managed service that runs containerized or script-based workloads.
 - Resources created with the Cloud TPU API (`Node` or `QueuedResource`) are incompatible with Compute Engine and GKE: rewrite scripts to use the Compute Engine or GKE APIs, delete the resources created with the Cloud TPU API and recreate them. Deleting is destructive; try the migration on disposable resources first.
 - Distance line: Cloud TPU VMs on Compute Engine; GPUs and TPUs on GKE nodes are in `gcp-gke`.
 - The source has no code block; the snippet above is borrowed.
 - Source inconsistency: this page says "The Cloud TPU API is no longer under active development" and "will receive bug fixes and security updates only", while intro-to-tpu.md says "The Cloud TPU API is deprecated."
 - Source (Introduction to Cloud TPU, cited above as `intro-to-tpu.md`): https://docs.cloud.google.com/tpu/docs/intro-to-tpu (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/tpu/docs/tpus-in-compute-engine (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/tpu/docs/tpus-in-compute-engine (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/compute/docs/tpus/create-tpu-mig-multi-host-slice (retrieved 2026-11-17).
 
 ## Related

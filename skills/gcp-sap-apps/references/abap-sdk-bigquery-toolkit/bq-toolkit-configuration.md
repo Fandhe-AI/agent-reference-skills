@@ -4,13 +4,13 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery Toolkit for SAP: installation and configuration
 
-How to install and configure the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.15 of ABAP SDK for Google Cloud): enable the BigQuery API, set up authentication, create a BigQuery dataset, and configure the BigQuery Data Transfer module with a mass transfer configuration (what to replicate, field mapping, performance settings).
+How to install and configure the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.16 of ABAP SDK for Google Cloud): enable the BigQuery API, set up authentication, create a BigQuery dataset, and configure the BigQuery Data Transfer module with a mass transfer configuration (what to replicate, field mapping, performance settings).
 
 ## Signature / Usage
 
 ### Install, enable the API, authenticate
 
-- When you install version 1.9 of the on-premises or any cloud edition of ABAP SDK for Google Cloud, the BigQuery Toolkit for SAP is installed by default. If you are already using version 1.8 or earlier, update your SDK to the latest version to get the toolkit.
+- When you install version 1.9 of the on-premises or any cloud edition of ABAP SDK for Google Cloud, the BigQuery Toolkit for SAP is installed by default. If you are already using version 1.8 or earlier, update your SDK to the latest version to get the toolkit. Before you update to version 1.16 or later, remove any `cl_http_utility=>escape_url` calls on SDK path or query parameters (the SDK now encodes them, and double encoding causes HTTP 400 or 404 errors). If you use RFC destinations, also grant `S_RFC_ADM` with `ACTVT = 03` on each configured RFC destination to the dialog and background users who call Google Cloud APIs.
 - Enable the BigQuery API in your Google Cloud project.
 - The toolkit uses the same authentication method you set up for the SDK. The service account configured in the ABAP SDK for Google Cloud client key configuration must have the roles **BigQuery Data Editor** and **BigQuery Job User**. Make a note of the client key; you use it when configuring the BigQuery Data Transfer module.
 - Create a BigQuery dataset (the **Dataset ID** must be a unique name; your user account needs the proper BigQuery IAM permissions, https://docs.cloud.google.com/bigquery/docs/datasets#required_permissions).
@@ -74,9 +74,10 @@ To replicate some empty fields with their initial values while still using recor
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-configuration (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-configuration (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (update cautions, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-operations (the configuration twin has no code).
-- Edition: on-premises or any cloud edition v1.15 only; SAP BTP edition v1.1 page https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-configuration.
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Source inconsistency: the operations page (`bq-toolkit-for-sap-operations`) says an `X` in the **Send Uncompressed Flag** CSV column enables record compression; this page and the overview say selecting **Send Uncompressed Flag** sends the field uncompressed. Both are kept as written.
 - Source inconsistency: the page says "version 1.9" installs the toolkit by default and "version 1.8 or earlier" must be updated, while the BigQuery AI and ML SDK page says "version 1.9 or earlier" must be updated for that SDK.
 - The source names the roles by display name (**BigQuery Data Editor**, **BigQuery Job User**) only; BigQuery IAM roles are covered by the gcp-bigquery skill.

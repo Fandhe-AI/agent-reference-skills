@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Business Eventing Toolkit: listeners for IDoc events
 
-Configure a listener that publishes IDoc events (inbound and outbound) to Google Cloud through the Business Eventing Toolkit for SAP (on-premises or any cloud edition v1.15), and integrate the IDoc event forwarding into your SAP IDoc processing. The listener is mapped to an Event Key from the target services configuration.
+Configure a listener that publishes IDoc events (inbound and outbound) to Google Cloud through the Business Eventing Toolkit for SAP (on-premises or any cloud edition v1.16), and integrate the IDoc event forwarding into your SAP IDoc processing. The listener is mapped to an Event Key from the target services configuration.
 
 ## Signature / Usage
 
@@ -166,7 +166,7 @@ For outbound IDoc events, configure SAP IDoc processing to call a custom functio
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-configuration (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/eventing-toolkit-for-sap-configuration (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The two payload examples contain `//` comments and an elision, so they are kept in `text` fences exactly as the source writes them; they are not valid JSON. The `sdata` and `id` values are the source's sample values.
 - The ABAP snippet for existing enhancement exits is copied with its indentation removed; `IDOC_CONTROL` and `IDOC_DATA` are placeholders, not ABAP identifiers.
 - The BAdI and exit implementations run inside your IDoc processing in the SAP system; test them in a non-production system first.

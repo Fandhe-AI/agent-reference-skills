@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Feature Store: instantiate and sync an online store (Agent Platform SDK for ABAP)
 
-The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.15; SAP BTP edition v1.1) uses Agent Platform Feature Store, a managed, cloud-native service for ML feature data kept in a BigQuery table or view for online serving. This page covers the prerequisites, the class `/GOOG/CL_FEATURE_STORE`, and syncing the feature views of an online store with the BigQuery data source. Serving features and nearest-neighbor search are on the next page.
+The Agent Platform SDK for ABAP (on-premises or any cloud edition v1.16; SAP BTP edition v1.1) uses Agent Platform Feature Store, a managed, cloud-native service for ML feature data kept in a BigQuery table or view for online serving. This page covers the prerequisites, the class `/GOOG/CL_FEATURE_STORE`, and syncing the feature views of an online store with the BigQuery data source. Serving features and nearest-neighbor search are on the next page.
 
 Typical Feature Store workflow in the source: prepare your SAP data source in BigQuery, register data sources by creating feature groups and features, set up online store and feature view resources, then serve the latest feature values or run a similarity search.
 
@@ -90,7 +90,7 @@ DATA(ls_bgjob_details) = lo_client->sync_feature_data_to_fs_bgjob(
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-feature-store (on-premises or any cloud edition v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-feature-store (SAP BTP edition v1.1); retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-feature-store (on-premises or any cloud edition v1.16) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/use-feature-store (SAP BTP edition v1.1); retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0.
 - Edition differences: the SAP BTP twin has no `SYNC_FEATURE_DATA_TO_FS_BGJOB` section; on-premises uses RFC destinations and the service mapping table, SAP BTP uses communication systems, arrangements and the client key's communication map.
 - The source writes the SSL Certificate option as `DFAULT SSL Client (Standard)`; kept verbatim.
 - Regional endpoints: https://docs.cloud.google.com/vertex-ai/docs/reference/rest#service-endpoint. For SAP BTP errors the source points to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/troubleshooting.
@@ -98,7 +98,7 @@ DATA(ls_bgjob_details) = lo_client->sync_feature_data_to_fs_bgjob(
 - Install, authentication and parameter setup are in the category abap-sdk-vertex-ai-setup (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap).
 - These steps change SAP configuration and start syncs against a production Feature Store; try them in a non-production system and project first.
 - Class reference not collected: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/reference/overview (BTP: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/reference/overview).
-- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination. Only this point was added from the newer source; the rest of the page is as of its own retrieval date.
+- On-premises or any cloud edition 1.16 and later: dialog and background users who call Google Cloud APIs need authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured RFC destination.
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (RFC destination authorization, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
