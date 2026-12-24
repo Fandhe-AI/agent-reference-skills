@@ -49,6 +49,8 @@ WHERE JSON_VALUE(full_request, '$.labels.bigquery_job_id_prefix') = 'bquxjob_123
 
 | Model |
 |---|
+| `gemini-helium` |
+| `gemini-4-neon` |
 | `gemini-4-hydrogen` |
 | `gemini-4-carbon` |
 | `gemini-4-argon` |
@@ -88,6 +90,9 @@ WHERE JSON_VALUE(full_request, '$.labels.bigquery_job_id_prefix') = 'bquxjob_123
 - Error handling: row-level errors such as `RESOURCE_EXHAUSTED` return `NULL` for that row. `AI.IF`, `AI.CLASSIFY`, and `AI.SCORE` support `max_error_ratio` (default `1.0`; lower it, for example `0.2`, so the query fails instead of succeeding with partial failures). Error ratio = failed rows / total rows processed by the model. A `LIMIT` is applied after the model processes a batch, so the visible `NULL` share can exceed `max_error_ratio`. Partial failures return a warning; see **Gen AI function errors** in **Job information**.
 - These functions call Vertex AI (Agent Platform) models from BigQuery; the Gemini Developer API and the `google-genai` SDK are in `google-gemini-api`.
 - Source: https://docs.cloud.google.com/bigquery/docs/generative-ai-overview (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- `gemini-helium` and `gemini-4-neon` were added to the supported model list; the release notes of December 18, 2026 announce `gemini-helium` as generally available.
+- Source: https://docs.cloud.google.com/bigquery/docs/generative-ai-overview (retrieved 2026-12-24; supported model list only)
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 

@@ -68,9 +68,13 @@ FROM
 - The AI functions call Gemini, partner, and open models on Gemini Enterprise Agent Platform (Vertex AI), Cloud AI APIs, or built-in models. The Gemini Developer API and the `google-genai` SDK are in `google-gemini-api`, not here.
 - Skills named `bigquery-basics` / `bigquery-ai-ml` are BigQuery agent skills packages, not the Agent Skills of this repository or Claude Code.
 - Source: https://docs.cloud.google.com/bigquery/docs/ai-introduction (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- TabFM 1.1 (Preview) is the default model of `AI.PREDICT` and `AI.EVALUATE`: regression, and classification of up to 10 classes; up to 128 feature columns and 80,000 sampled training rows; configurable ensembling (default 4, range 1 to 32).
+- Source: https://docs.cloud.google.com/bigquery/docs/tabfm-model (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 
 - [generative-ai-overview.md](./generative-ai-overview.md)
 - [vector-search-intro.md](./vector-search-intro.md)
 - [generate-text.md](./generate-text.md)
+- [ai-predict.md](../bigqueryml-sql/ai-predict.md)
