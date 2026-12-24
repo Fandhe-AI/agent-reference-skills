@@ -29,7 +29,7 @@ If you pass neither `--gen2` nor `--no-gen2`, the command uses the `functions/ge
 | `--source` | Location of the function source code |
 | `--entry-point` | Function name or fully-qualified class name in your source |
 
-A new function needs one of the triggers below. If you do not specify a trigger when you update an existing function, it keeps its current trigger.
+A new function needs one of the triggers below (the reference also lists `--trigger-event` with `--trigger-resource`). If you do not specify a trigger when you update an existing function, it keeps its current trigger.
 
 | Trigger flags | Trigger |
 | --- | --- |
@@ -45,7 +45,7 @@ A new function needs one of the triggers below. If you do not specify a trigger 
 - Functions created with the v2 API can be managed by both the Cloud Run Admin API and the Cloud Functions v2 API; functions created with `gcloud run` or the Cloud Run Admin API cannot be managed with `gcloud functions` or the v2 API.
 - Configuration limits, trigger and retry differences between the two APIs: see the comparison guide in the `cloud-run-functions` category.
 - Terraform examples: https://docs.cloud.google.com/functions/docs/tutorials/terraform and https://docs.cloud.google.com/functions/docs/tutorials/terraform-pubsub.
-- The former source of this page, https://docs.cloud.google.com/functions/docs/deploy, now redirects to the comparison guide; statements that no current official page repeats (deployment duration, `gcloud config set functions/gen2 true`) were removed.
+- The former source of this page, https://docs.cloud.google.com/functions/docs/deploy, now redirects to the comparison guide; statements not found on the pages listed below (deployment duration, `gcloud config set functions/gen2 true`, identical behavior of the two URLs) were removed.
 - Source: https://docs.cloud.google.com/run/docs/functions/comparison#v2-deploy (command and placeholders) (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/functions/deploy (`--gen2` and trigger flags) (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/functions/docs/managing (which API can manage a function) (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
