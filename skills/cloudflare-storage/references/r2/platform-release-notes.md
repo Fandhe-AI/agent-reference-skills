@@ -27,7 +27,6 @@ Changes and updates to Cloudflare R2 (most recent entries shown; see the officia
 
 - 2025-09-23: the dashboard disables the delete action on objects with a bucket lock rule applied (previously they momentarily vanished from the table).
 - 2025-09-22: refreshed R2 dashboard design.
-- Note: the 2024-11-20 entry states the default maximum buckets per account is 1 million, while the Limits page lists a default of 100,000.
 
 ## Related
 

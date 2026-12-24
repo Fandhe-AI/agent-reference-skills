@@ -34,7 +34,7 @@ skills/aws-bedrock/
       README.md
       agent-discovery/            # README.md + operations-1.md + shapes-1.md
       agent-registry/             # 同上
-      agent-registry-control/     # 同上
+      agent-registry-control/     # README.md + operations-1.md + shapes-1.md・shapes-2.md
       bedrock/                    # README.md + operations-1.md〜operations-3.md + shapes-1.md〜shapes-3.md
       bedrock-agent/              # README.md + operations-1.md・operations-2.md + shapes-1.md〜shapes-3.md
       bedrock-agent-runtime/      # README.md + operations-1.md + shapes-1.md〜shapes-3.md
@@ -99,16 +99,16 @@ skills/aws-bedrock/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`agent-discovery` 2022-07-26・`agent-registry` 2025-12-01・`agent-registry-control` 2025-12-01・`bedrock` 2023-04-20・`bedrock-agent` 2023-06-05・`bedrock-agent-runtime` 2023-07-26・`bedrock-agentcore` 2024-02-28・`bedrock-agentcore-control` 2023-06-05・`bedrock-data-automation` 2023-07-26・`bedrock-data-automation-runtime` 2024-06-13・`bedrock-runtime` 2023-09-30・`nova-act` 2025-08-22）
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_agent-discovery.html`・`list_agent-registry.html`・`list_aws-external-anthropic.html`・`list_bedrock.html`・`list_bedrock-agentcore.html`・`list_bedrock-mantle.html`・`list_bedrock-websearch.html`・`list_nova-act.html`。`references/iam-actions/` も同じ）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/<model>/service/<version>/<model>-<version>.json`（`agent-discovery` 2022-07-26・`agent-registry` 2025-12-01・`agent-registry-control` 2025-12-01・`bedrock` 2023-04-20・`bedrock-agent` 2023-06-05・`bedrock-agent-runtime` 2023-07-26・`bedrock-agentcore` 2024-02-28・`bedrock-agentcore-control` 2023-06-05・`bedrock-data-automation` 2023-07-26・`bedrock-data-automation-runtime` 2024-06-13・`bedrock-runtime` 2023-09-30・`nova-act` 2025-08-22）
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_agent-discovery.html`・`list_agent-registry.html`・`list_aws-external-anthropic.html`・`list_bedrock.html`・`list_bedrock-agentcore.html`・`list_bedrock-mantle.html`・`list_bedrock-websearch.html`・`list_nova-act.html`。`references/iam-actions/` も同じ）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
 - 手書きガイド: 未収録
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の各モデル名のページ（上記 12 モデル）に載るコマンドのみ
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `<model>/<version>/service-2.json`（版は上記と同じ）から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデル名のページ（上記 12 モデル）に載るコマンドのみ
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行と `references/iam-actions/`）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0。`references/iam-actions/` の `bedrock-websearch.md`（Amazon Bedrock User Guide）と `aws-external-anthropic.md`（Claude Platform on AWS User Guide）のポリシー例が該当し、他の 8 ページの Notes には No policy example と記載。全モデルの shapes ページには Smithy モデル抜粋の fence があり（`Snippet taken from`）、Apache-2.0 の対象
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0。`references/iam-actions/` の `bedrock-websearch.md`（Amazon Bedrock User Guide）と `aws-external-anthropic.md`（Claude Platform on AWS User Guide）のほか、`agent-discovery.md` 以外の全ページのポリシー例が該当する（転記元と取得日は各ページの Notes の `Source:` 行）。`agent-discovery.md` は公式の例が見つからず、`## Notes` に理由を記載。全モデルの shapes ページには Smithy モデル抜粋の fence があり（`Snippet taken from`）、Apache-2.0 の対象
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

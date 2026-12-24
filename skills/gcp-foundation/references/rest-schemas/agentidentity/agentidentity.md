@@ -24,7 +24,7 @@ Message types referenced by the methods listed under `references/rest/agentident
 
 ### `ApiKeyParams`
 
-- Configuration for API key authentication.
+- Provides configuration for API key authentication.
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `AuditConfig`
@@ -99,22 +99,22 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 ### `ClientAssertionJwtAuth`
 
-- Configuration for client ID and client assertion JWT authentication.
+- Provides configuration for client ID and client assertion JWT authentication.
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `ClientSecretAuth`
 
-- Configuration for client ID and client secret authentication.
+- Provides configuration for client ID and client secret authentication.
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `ConnectorReferenceAuthProvider`
 
-- Configuration parameters for the Connector Reference auth provider.
+- Provides configuration parameters for the Connector Reference auth provider.
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `CrossAppAccessAuthProvider`
 
-- Configuration parameters for the Cross-App Access auth provider.
+- Provides configuration parameters for the Cross-App Access auth provider.
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `CustomIssuer`
@@ -151,7 +151,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 ### `GeminiEnterpriseAuthProviderParams`
 
-- Configuration for Gemini Enterprise authentication.
+- Provides configuration for Gemini Enterprise authentication.
 - Version: v1 (same fields in v1beta, v1alpha)
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
@@ -268,6 +268,11 @@ version: 3
 - Response message for `ResolveAuthorization`.
 - Version: v1 (same fields in v1beta, v1alpha)
 
+### `ResourcePolicyMember`
+
+- Output-only policy member strings of a Google Cloud resource's built-in identity.
+- Version: v1 (same fields in v1beta, v1alpha)
+
 ### `RevokeAuthorizationRequest`
 
 - Request message for `RevokeAuthorization`.
@@ -296,12 +301,12 @@ version: 3
 
 ### `ThreeLeggedOAuth`
 
-- Configuration for 3-legged OAuth (3LO) authentication.
+- Provides configuration for 3-legged OAuth (3LO) authentication.
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `TwoLeggedOAuth`
 
-- Configuration for 2-legged OAuth (2LO) authentication.
+- Provides configuration for 2-legged OAuth (2LO) authentication.
 - Version: v1 (same fields in v1beta, v1alpha)
 
 ### `UndeleteAuthProviderRequest`
@@ -378,6 +383,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `apiKey` | string | Optional. Input only. The API key for this auth provider. |
+| `apiKeySecretVersion` | string | Optional. Secret Manager secret version for the API key. This field is mutually exclusive with `api_key`. If both are provided, the request will fail. |
 
 ### `AuditConfig` fields
 
@@ -406,6 +412,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `expireTime` | string (google-datetime) | Output only. The time when the auth provider will expire. |
 | `labels` | `map<string, string>` | Optional. Labels as key-value pairs. |
 | `name` | string | Identifier. The full resource name of the auth provider. Format: projects/{project}/locations/{location}/authProviders/{auth_provider} |
+| `policyMember` | ResourcePolicyMember | Output only. The IAM principal identifiers for this auth provider's resource identity, used to represent this resource in IAM policies. |
 | `state` | string enum | Output only. The state of the auth provider. Values: `STATE_UNSPECIFIED`, `ENABLED`, `DISABLED`. |
 | `updateTime` | string (google-datetime) | Output only. The update timestamp. |
 | `workloadIds` | `array<string>` | Optional. Input only. Identifiers for the agents that will use this auth provider, starting with `principal://`. For example: `principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/{PROJECT_ID}/locations/{LOCATIONS}/reasoningEngines/{ID}` |
@@ -458,7 +465,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `authorizationDetails` | `array<map<string, any>>` | Optional. Rich Authorization Requests (RFC 9396) detailing targeted OAuth resources/scopes, formatted as a JSON array of JSON objects. |
-| `connector` | string | Required. The name of the referenced connector. |
+| `connector` | string | Required. The name of the referenced connector. For Gemini Enterprise, this is either a Data Connector name (`projects/{project}/locations/{location}/collections/{collection}/dataConnector`) or an Authorization name (`projects/{project}/locations/{location}/authorizations/{authorization}`). |
 
 ### `CrossAppAccessAuthProvider` fields
 
@@ -585,6 +592,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `authorization` | string | The resource name of the resolved authorization. Format: projects/{project}/locations/{location}/authProviders/{auth_provider}/authorizations/{authorization} |
 
+### `ResourcePolicyMember` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `iamPolicyNamePrincipal` | string | Output only. IAM policy binding member referring to a Google Cloud resource by user-assigned name (https://google.aip.dev/122). If a resource is deleted and recreated with the same name, the binding will be applicable to the new resource. Example: `principal://parametermanager.googleapis.com/projects/12345/name/locations/us-central1-a/parameters/my-parameter` |
+| `iamPolicyUidPrincipal` | string | Output only. IAM policy binding member referring to a Google Cloud resource by system-assigned unique identifier (https://google.aip.dev/148#uid). If a resource is deleted and recreated with the same name, the binding will not be applicable to the new resource Example: `principal://parametermanager.googleapis.com/projects/12345/uid/locations/us-central1-a/parameters/a918fed5` |
+
 ### `RevokeAuthorizationRequest` fields
 
 | Field | Type | Description |
@@ -617,6 +631,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `authorizationUrl` | string | Optional. The authorization endpoint to send users to for consenting to delegate to the agent. For example, "https://auth.atlassian.com/authorize". |
 | `clientId` | string | Optional. The client ID of the OAuth client. |
 | `clientSecret` | string | Optional. Input only. The client secret of the OAuth client. |
+| `clientSecretSecretVersion` | string | Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail. |
 | `defaultContinueUri` | string | Optional. The default continue URI for the 3LO flow, used when no continue URI is provided in the RetrieveCredentials request. |
 | `enablePkce` | boolean | Optional. Enables Proof Key for Code Exchange (PKCE) for the OAuth flow to prevent authorization code interception attacks. |
 | `redirectUrl` | string | Output only. The redirect URL this auth provider uses for the OAuth exchange. This is deterministic based on the name of the auth provider. |
@@ -628,6 +643,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `clientId` | string | Optional. The client ID of the OAuth client. |
 | `clientSecret` | string | Optional. Input only. The client secret of the OAuth client. |
+| `clientSecretSecretVersion` | string | Optional. Secret Manager secret version for the client secret. This field is mutually exclusive with `client_secret`. If both are provided, the request will fail. |
 | `tokenUrl` | string | Optional. The token endpoint of the OAuth client. |
 
 ### `UndeleteAuthProviderRequest` fields
@@ -638,7 +654,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta, v1alpha of `agentidentity` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/agentidentity.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261022) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentidentity.v1.json, v1beta (revision 20261001) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentidentity.v1beta.json, v1alpha (revision 20261001) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/agentidentity.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta, v1alpha of `agentidentity` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/agentidentity.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261203) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/agentidentity.v1.json, v1beta (revision 20261203) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/agentidentity.v1beta.json, v1alpha (revision 20261203) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/agentidentity.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).

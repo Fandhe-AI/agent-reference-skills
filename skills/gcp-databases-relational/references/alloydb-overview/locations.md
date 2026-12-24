@@ -75,7 +75,7 @@ Low CO2 marks regions flagged as low carbon in the source.
 - Place data close to its users and services to reduce latency, for example a cluster in `us-central1` (Iowa) if you write often from a Cloud Storage bucket in that region.
 - Machine series availability differs per region; see the machine type page.
 - Source inconsistency: the machine type page lists `us-east7` as an N2 region, which this page does not list.
-- The borrowed `gcloud alloydb clusters create` snippet puts the password on the command line: gcloud 593.0.0 has no prompt option (`--password` is required), so use a throwaway initial password and change it afterwards, or prefer IAM database authentication (see the cluster creation page's Notes). `POSTGRES_VERSION` takes the gcloud enum `POSTGRES_14`–`POSTGRES_18`.
+- The borrowed `gcloud alloydb clusters create` snippet puts the password on the command line: gcloud 593.0.0 has no prompt option (`--password` is required), so use a throwaway initial password and change it afterwards, or prefer IAM database authentication (see the cluster creation page's Notes). `POSTGRES_VERSION` takes the gcloud enum `POSTGRES_14`–`POSTGRES_18` on the GA track; `POSTGRES_19` needs `gcloud beta alloydb` during Preview (see `db-version-policies.md`).
 - Source: https://docs.cloud.google.com/alloydb/docs/locations (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/alloydb/docs/cluster-create (borrowed snippet; retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 

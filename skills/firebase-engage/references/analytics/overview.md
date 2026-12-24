@@ -35,7 +35,7 @@ logEvent(analytics, 'notification_received');
 | Cloud Messaging, In-App Messaging | No targeting, campaign metrics, audiences, or analytics labels |
 | Remote Config | No targeted configurations or personalization |
 | A/B Testing | Not usable |
-| Crashlytics (mobile) | No breadcrumb logs; see the note below |
+| Crashlytics (mobile) | No breadcrumb logs or velocity alerts, and no crash-free users on older SDK versions; see the note below |
 | BigQuery, Google Ads, AdMob | Analytics export and integrations stop |
 
 | Limit | Value |
@@ -51,7 +51,7 @@ logEvent(analytics, 'notification_received');
 - Data cannot be moved between Firebase projects. Export both to BigQuery to combine them, or link the existing property to the new project.
 - To target users who have *not* done something, create an audience of those who have, and exclude it.
 - The reports in the console and in Google Analytics are identical. Raw events are available through the [BigQuery export](https://support.google.com/firebase/answer/6318765).
-- The official FAQ also lists crash-free users and velocity alerts as lost for Crashlytics. The Crashlytics guides say that current SDKs do not need Analytics for them; see [Crash-free metrics](../crashlytics/crash-free-metrics.md).
+- The official FAQ also lists crash-free users and velocity alerts as lost for Crashlytics. The Crashlytics guides say that current SDKs no longer use Analytics data to calculate crash-free users; they do not say the same for velocity alerts. See [Crash-free metrics](../crashlytics/crash-free-metrics.md).
 - Source: https://firebase.google.com/docs/analytics (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://firebase.google.com/docs/analytics/get-started (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - Source: https://firebase.google.com/docs/analytics/reports (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

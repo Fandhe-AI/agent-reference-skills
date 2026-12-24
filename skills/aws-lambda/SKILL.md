@@ -18,7 +18,7 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
   - ガイド第 7〜8 部（途中まで）: `invoking-event-functions`（同期・非同期呼び出し・event source mapping・フィルタリング・関数の状態・再帰ループ検出・関数 URL）、`event-function-scaling`（同時実行・reserved / provisioned concurrency・スケーリング・監視）
   - ガイド第 9 部: `monitoring-and-debugging`（CloudWatch メトリクス・ログ・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ）
   - ガイド第 10 部（API Gateway のチュートリアルを除く）: `integrating-other-services`（Kafka / Amazon MSK の event source mapping・クラスター / ネットワーク設定・権限・認証・クロスアカウント・パラメータ・チュートリアル・poller のスケーリング・Queue mode・フィルタリング・スキーマレジストリ・低レイテンシ・リトライ設定・on-failure destination・ESM logging・トラブルシューティング、API Gateway（function URL との比較を含む）・Infrastructure Composer・CloudFormation、Amazon DocumentDB（チュートリアルを含む）、DynamoDB Streams（ESM 作成・partial batch response・on-failure・tumbling window・パラメータ・フィルタリング・チュートリアル）、Kinesis Data Streams（ESM・partial batch response・on-failure・stateful 処理・パラメータ・フィルタリング・チュートリアル）、Amazon MQ、RDS（DynamoDB との選択を含む）、S3（トリガーのチュートリアル・サムネイル作成のチュートリアル・S3 Batch Operations を含む）、SQS（ESM 作成・パラメータ・スケーリング・エラー処理 / partial batch response・フィルタリング・チュートリアル・クロスアカウント、Step Functions を `with-sqs.md` に統合）、SNS（チュートリアルを含む）、Secrets Manager、EC2・ALB・EventBridge Scheduler・IoT・Kubernetes）
-  - ガイド第 11 部: `durable-functions`（概要・基本概念・コンソール / CLI / IaC での作成・設定・Step Functions との比較・例・権限・暗号化・SDK・対応ランタイム・呼び出し / ESM・リトライ・冪等性・実行の停止・一時停止 / 再開・削除・テスト・監視（メトリクス / EventBridge / X-Ray）・ベストプラクティス）
+  - ガイド第 11 部: `durable-functions`（概要・基本概念・コンソール / CLI / IaC での作成・設定・Step Functions との比較・例・権限・暗号化・SDK・対応ランタイム・呼び出し / ESM・リトライ・冪等性・実行の停止・一括停止 job・一時停止 / 再開・削除・テスト・監視（メトリクス / EventBridge / X-Ray）・ベストプラクティス）
   - ガイド第 12 部: `snapstart`（概要・有効化と管理・一意性 / CSPRNG・runtime hooks（Python・コンテナイメージ）・監視・セキュリティ（KMS）・ベストプラクティス・トラブルシューティング）
   - ガイド第 13 部: `tenant-isolation`（概要・有効化・tenant ID 付き呼び出し（CLI・API・API Gateway・SDK）・コード内での tenant ID・監視・トラブルシューティング）
   - ガイド第 14 部: `managed-instances`（概要・capacity provider・タグ伝播・スケーリング・セキュリティ・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・Trusted Advisor・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ（ログレベル・イベント・使い方）・CloudWatch Logs / Firehose / S3 へのログ配信・クォータ・ベストプラクティス・トラブルシューティング・GPU（入門・スケーリング・メトリクス・ベースイメージ・起動時間・推論・メディア・ベストプラクティス・トラブルシューティング））
@@ -59,7 +59,7 @@ skills/aws-lambda/
     event-function-scaling/       # 手書きガイド: 同時実行・スケーリング（README + 4）
     monitoring-and-debugging/     # 手書きガイド: メトリクス・ログ・CloudTrail・X-Ray・Insights・デバッグ（README + 18）
     integrating-other-services/   # 手書きガイド: Kafka / MSK・API Gateway・DocumentDB・DynamoDB / Kinesis Streams・MQ・RDS・S3・SQS・SNS・Secrets Manager 等（README + 72）
-    durable-functions/            # 手書きガイド: durable functions の概要・作成・設定・権限・暗号化・SDK・呼び出し・リトライ・一時停止・監視（README + 22）
+    durable-functions/            # 手書きガイド: durable functions の概要・作成・設定・権限・暗号化・SDK・呼び出し・リトライ・一時停止・監視（README + 24）
     snapstart/                    # 手書きガイド: SnapStart の有効化・一意性・runtime hooks・監視・ベストプラクティス（README + 8）
     tenant-isolation/             # 手書きガイド: tenant isolation の有効化・呼び出し・コード内の tenant ID・監視（README + 6）
     managed-instances/            # 手書きガイド: Lambda Managed Instances（capacity provider・スケーリング・ログ・クォータ・トラブルシューティング・GPU 等）（README + 36）
@@ -104,7 +104,7 @@ skills/aws-lambda/
 | 同時実行・reserved / provisioned concurrency・スケーリング動作・同時実行のモニタリング | event-function-scaling | [references/event-function-scaling/README.md](references/event-function-scaling/README.md) |
 | CloudWatch メトリクス・ログ（形式・ログレベル・ロググループ・Logs Insights）・Firehose / S3 へのログ配信・CloudTrail・X-Ray・関数の状態イベント・Lambda Insights・Application Signals・VS Code リモートデバッグ | monitoring-and-debugging | [references/monitoring-and-debugging/README.md](references/monitoring-and-debugging/README.md) |
 | 他サービスからの呼び出し・トリガー、API Gateway・DocumentDB・DynamoDB Streams・Kinesis・Amazon MQ・RDS・S3（Batch Operations・サムネイルのチュートリアル）・SQS・SNS・Step Functions（`with-sqs.md` に統合）・Secrets Manager・EventBridge Scheduler・ALB、MSK / self-managed Kafka の event source mapping（クラスター / ネットワーク・権限・認証・provisioned mode・Queue mode・フィルタリング・スキーマレジストリ・リトライ・on-failure・ログ） | integrating-other-services | [references/integrating-other-services/README.md](references/integrating-other-services/README.md) |
-| durable functions: 概要・基本概念・作成（コンソール / CLI / IaC）・設定（実行タイムアウト・保持期間）・Step Functions との比較・例・権限（IAM）・暗号化（KMS）・Durable execution SDK・対応ランタイム・呼び出し / ESM・リトライ・冪等性・実行の停止・一時停止 / 再開・削除・テスト・監視（メトリクス / EventBridge / X-Ray）・ベストプラクティス | durable-functions | [references/durable-functions/README.md](references/durable-functions/README.md) |
+| durable functions: 概要・基本概念・作成（コンソール / CLI / IaC）・設定（実行タイムアウト・保持期間）・Step Functions との比較・例・権限（IAM）・暗号化（KMS）・Durable execution SDK・対応ランタイム・呼び出し / ESM・リトライ・冪等性・実行の停止・一括停止 job・一時停止 / 再開・削除・テスト・監視（メトリクス / EventBridge / X-Ray）・ベストプラクティス | durable-functions | [references/durable-functions/README.md](references/durable-functions/README.md) |
 | SnapStart: 有効化（コンソール / CLI / API）・関数の状態・snapshot の削除・一意性と CSPRNG・runtime hooks（Python・コンテナイメージ）・監視（Restore Duration・X-Ray・Telemetry API）・KMS 暗号化・ベストプラクティス・トラブルシューティング | snapstart | [references/snapstart/README.md](references/snapstart/README.md) |
 | tenant isolation: 有効化（作成時のみ）・`--tenant-id` 付き呼び出し（CLI・API・API Gateway・SDK）・コード内の tenant ID（context）・ログ / 監視・トラブルシューティング | tenant-isolation | [references/tenant-isolation/README.md](references/tenant-isolation/README.md) |
 | Lambda Managed Instances: capacity provider・タグ伝播・スケーリング・operator role・実行環境・SOCI・`$LATEST.PUBLISHED`・デプロイ・ランタイム（Node.js / Python / Rust）・ネットワーク・メトリクス・システムログ・ログ配信（CloudWatch Logs / Firehose / S3）・クォータ・ベストプラクティス・トラブルシューティング・GPU 関数 | managed-instances | [references/managed-instances/README.md](references/managed-instances/README.md) |
@@ -134,7 +134,7 @@ skills/aws-lambda/
 
 - API operation・データ型・`lambda` の API: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。各モデルは `models/<model>/service/<version>/<model>-<version>.json`
 - IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
-- 手書きガイド: AWS Lambda Developer Guide (`https://docs.aws.amazon.com/lambda/latest/dg/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-23、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS Lambda Developer Guide (`https://docs.aws.amazon.com/lambda/latest/dg/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-23 以降、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド（`lambda-edge`）: Amazon CloudFront Developer Guide (`https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/`) の Lambda@Edge 章の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `lambda` / `lambda-web` / `lambda-core` / `lambda-microvms` ページに載るコマンドのみ
@@ -142,7 +142,7 @@ skills/aws-lambda/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/`、`references/api/` ページの「IAM actions」行、手書きガイドのカテゴリ）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（手書きガイドのカテゴリに収録）
+- AWS ドキュメントのコード（ポリシー例、ガイドのコード例）は MIT-0（手書きガイドのカテゴリと、`references/iam-actions/lambda.md` のポリシー例に収録。このポリシー例は Lambda Developer Guide の `lambda-managed-instances-security` から転記、取得 2026-12-24）
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 

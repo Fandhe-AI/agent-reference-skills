@@ -257,6 +257,16 @@ new appconfig.HostedConfiguration(this, 'MyHostedConfiguration', {
 });
 ```
 
+A Lambda validator lets AWS AppConfig call the function only for the configuration profiles that use it. If you
+use the function another way, for example with a `CfnConfigurationProfile`, add a permission to the function
+yourself, limited to your account and the ARN of that configuration profile.
+
+Each configuration profile adds a statement to the function's resource policy, which has a size limit. If many
+profiles share one validator function, add one permission yourself, limited to your account and the application
+(`application/<id>/*`), and pass the validator as
+`{ type: appconfig.ValidatorType.LAMBDA, content: fn.functionArn }`, which adds none. Make the configuration depend
+on your permission so that its deployments wait for it.
+
 You can attach a deployment strategy (as described in the previous section) to your configuration to specify how you want your
 configuration to roll out.
 
@@ -615,6 +625,24 @@ See: https://docs.aws.amazon.com/appconfig/latest/userguide/working-with-appconf
 
 Use an AWS Lambda as the event destination for an extension.
 
+By default, AWS AppConfig calls the function with the action's execution role. With `invokeWithoutExecutionRole`,
+each extension association instead adds a permission that lets AWS AppConfig call the function only for that
+association. Configurations in the same stack as the application or environment that uses the extension wait for
+the permission.
+
+Keep the execution role when:
+
+- the extension is imported without its `actions`, or many associations share the function, whose resource policy
+  has a size limit;
+- the configuration is in a nested stack below the application or environment, or in another stack than an
+  imported application: it can be created before the permission exists;
+- the function refers to the version of a hosted configuration that uses the extension, directly or through its
+  application, or is in another top-level or sibling nested stack that refers back to the stack of the application
+  or environment: the app then has a dependency cycle.
+
+For an association created outside of this library, add a permission to the function yourself, limited to your
+account and the ARN of that association.
+
 ```ts
 declare const fn: lambda.Function;
 
@@ -715,7 +743,7 @@ application.onDeploymentComplete(lambdaDestination);
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_appconfig-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_appconfig-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Mechanical change: heading levels are shifted under the template sections; consecutive blank lines outside code blocks are collapsed to one (MD012); the list markers `*` are changed to `-` (MD004); the wording is unchanged.
 - L1 constructs: the Cfn* classes of this module are generated one-to-one from CloudFormation resource types: CfnApplication ↔ AWS::AppConfig::Application, CfnConfigurationProfile ↔ AWS::AppConfig::ConfigurationProfile, CfnDeployment ↔ AWS::AppConfig::Deployment, CfnDeploymentStrategy ↔ AWS::AppConfig::DeploymentStrategy, CfnEnvironment ↔ AWS::AppConfig::Environment, CfnExperimentDefinition ↔ AWS::AppConfig::ExperimentDefinition, CfnExperimentRun ↔ AWS::AppConfig::ExperimentRun, CfnExtension ↔ AWS::AppConfig::Extension, CfnExtensionAssociation ↔ AWS::AppConfig::ExtensionAssociation, CfnHostedConfigurationVersion ↔ AWS::AppConfig::HostedConfigurationVersion
 - Adapted (not in the official docs): in the two `ConfigurationType.FEATURE_FLAGS` examples with `fromInlineText`, the plain text `'This is my configuration content.'` was replaced by a feature flag JSON document (`version`, `flags`, `values`), because a feature flags configuration must be valid feature flag JSON.

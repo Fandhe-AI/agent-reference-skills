@@ -191,4 +191,4 @@ pub fn run() {
 - All plugin commands are blocked by default; the `core:window:*` permissions in the capability file are required for the buttons to work.
 - `data-tauri-drag-region` only applies to the element it is set on, not its children, so buttons and inputs keep working.
 - On macOS a custom titlebar loses system features such as moving or aligning the window; the transparent titlebar approach keeps native functions.
-- The official snippet nests `windows` under a `tauri` key (Tauri 1 shape); the v2 config schema rejects it, so it is rewritten to `app.windows` here.
+- The official `tauri.conf.json` snippet is a fragment without the outer braces; they are added here so that it is valid JSON.

@@ -453,6 +453,135 @@ const testAction = new codepipeline_actions.CodeBuildAction({
 });
 ```
 
+##### Overriding the CodeBuild service role
+
+Pass `serviceRoleOverride` to override the CodeBuild project's default service role for
+builds triggered by this action — useful when a project is shared across pipelines and you
+want to grant each one custom permissions without making the shared service role overly
+permissive. CDK grants `iam:PassRole` on it, limited to CodeBuild, to the role the action runs
+as: the action's `role` if you set one, the role CDK creates for the action, or the pipeline
+role when `usePipelineRoleForActions` is set. The identity that deploys the pipeline, for CDK
+the CloudFormation execution role, must also have `iam:PassRole` on the override role.
+
+The role must be in the same account as the project, and its trust policy must allow
+`codebuild.amazonaws.com` to assume it. If the project is in a different account or region
+than the pipeline, create the role in the project's stack with
+`roleName: PhysicalName.GENERATE_IF_NEEDED`. If the pipeline is in the same account and region
+as the role but in a different stack, for example a central roles stack, import the role into
+the pipeline's stack with `Role.fromRoleArn()`. Passing a role from another stack in the same
+environment directly fails with a cyclic reference, because the pipeline stack reads the role's
+ARN while the artifact bucket grant writes the pipeline's bucket into the role's policy.
+
+CDK grants the override role access to the pipeline artifact bucket the action uses and its
+KMS key: read, or read/write if the action has outputs. For a cross-region action this is the
+replication bucket in the action's region. A role imported with `mutable: false` gets no
+statement in its own policy: CDK then grants it through the bucket's resource policy only if
+the role is in another account or was imported with `addGrantsToResources: true`, so otherwise
+grant it the bucket yourself. CDK grants nothing else to the override role, and
+the action stops granting the project's role access to the artifact bucket and to the action's
+source connections, CodeCommit repositories and environment variable secrets, so a shared
+project's role does not collect those permissions for builds it never runs. Other actions that
+use the same project without an override still grant them to the project's role as before.
+Grant the override role everything else the build needs, for example:
+
+- encrypt/decrypt on the project's own `encryptionKey`, if it has one;
+- CloudWatch Logs for `/aws/codebuild/<project name>`, or the project's `logging` destinations;
+- test report groups, if the buildspec publishes reports;
+- `UseConnection` for CodeConnections sources with `codeBuildCloneOutput: true`, and
+  `codecommit:GitPull` for CodeCommit sources with `codeBuildCloneOutput: true`;
+- `PARAMETER_STORE` and `SECRETS_MANAGER` environment variables, and the KMS keys that encrypt
+  them;
+- anything else the project's configuration relies on, such as VPC access, a custom ECR build
+  image or its registry credentials, Session Manager, or statements added with
+  `project.addToRolePolicy()`.
+
+CodeBuild encrypts build outputs with the project's encryption key. If the project has no
+`encryptionKey` of its own and the artifact bucket uses a customer-managed KMS key in the
+project's account and region, CDK still sets that key on the project (for a project defined in
+CDK) and grants the project's role encrypt/decrypt on it.
+
+For example, to scope a shared project's builds to one repository:
+
+```ts
+declare const pipeline: codepipeline.Pipeline;
+declare const project: codebuild.PipelineProject; // shared with other pipelines
+declare const sourceOutput: codepipeline.Artifact;
+const connectionArn = 'arn:aws:codeconnections:us-east-1:123456789012:connection/12345678-abcd-12ab-34cdef5678gh';
+
+// Only builds of this project, in its account, can assume the role
+const buildRole = new iam.Role(this, 'BuildRole', {
+  assumedBy: new iam.ServicePrincipal('codebuild.amazonaws.com', {
+    conditions: {
+      StringEquals: {
+        'aws:SourceAccount': project.env.account,
+        'aws:SourceArn': project.projectArn,
+      },
+    },
+  }),
+});
+// CDK grants the artifact bucket. If the project has its own encryptionKey,
+// also call key.grantEncryptDecrypt(buildRole).
+
+const account = project.env.account;
+const region = project.env.region;
+
+// Write the build logs
+const logGroupArn = Stack.of(project).formatArn({
+  service: 'logs',
+  account,
+  region,
+  resource: 'log-group',
+  arnFormat: ArnFormat.COLON_RESOURCE_NAME,
+  resourceName: `/aws/codebuild/${project.projectName}`,
+});
+buildRole.addToPolicy(new iam.PolicyStatement({
+  actions: ['logs:CreateLogGroup', 'logs:CreateLogStream', 'logs:PutLogEvents'],
+  resources: [logGroupArn, `${logGroupArn}:*`],
+}));
+
+// Publish test and coverage reports
+buildRole.addToPolicy(new iam.PolicyStatement({
+  actions: [
+    'codebuild:CreateReportGroup',
+    'codebuild:CreateReport',
+    'codebuild:UpdateReport',
+    'codebuild:BatchPutTestCases',
+    'codebuild:BatchPutCodeCoverages',
+  ],
+  resources: [Stack.of(project).formatArn({
+    service: 'codebuild',
+    account,
+    region,
+    resource: 'report-group',
+    resourceName: `${project.projectName}-*`,
+  })],
+}));
+
+// Clone only the repository this pipeline builds (needed when the source action sets
+// codeBuildCloneOutput: true). Use your connection ARN's service prefix for both the
+// action and the condition key: `codeconnections` here, `codestar-connections` for older
+// connections.
+buildRole.addToPolicy(new iam.PolicyStatement({
+  actions: ['codeconnections:UseConnection'],
+  resources: [connectionArn],
+  conditions: { StringEquals: { 'codeconnections:FullRepositoryId': 'my-org/my-repo' } },
+}));
+
+pipeline.addStage({
+  stageName: 'Build',
+  actions: [new codepipeline_actions.CodeBuildAction({
+    actionName: 'CodeBuild',
+    project,
+    input: sourceOutput,
+    serviceRoleOverride: buildRole,
+  })],
+});
+```
+
+For more on scoping a build role to one repository, see
+[Add CodeBuild GitClone permissions for connections](https://docs.aws.amazon.com/codepipeline/latest/userguide/troubleshooting.html#codebuild-role-connections)
+in the CodePipeline User Guide.
+
 ##### Multiple inputs and outputs
 
 When you want to have multiple inputs and/or outputs for a Project used in a
@@ -1103,9 +1232,9 @@ for the permissions needed.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_codepipeline_actions-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_codepipeline_actions-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-24)
 - Part 1 of 2 of https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_codepipeline_actions-readme.html
-- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 1 holds the source lines 1-1095 (from the start to the end of the "Deploying ECS applications to existing services" subsection); the later part holds the rest.
+- Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged. Part 1 holds the source lines 1-1224 (from the start to the end of the "Deploying ECS applications to existing services" subsection); the later part holds the rest.
 - Caution: the CloudFormation deploy examples set `adminPermissions: true`, which gives the deploy role administrator permissions; narrow it (for example, with `deploymentRole` or explicit statements) for real use.
 - Caution: `CloudFormationDeleteStackAction` deletes the named stack and its resources when the pipeline runs that stage.
 - Distance: CodePipeline actions connect AWS services (CodeCommit, CodeBuild, CloudFormation, CodeDeploy, ECS, S3, Lambda) into a pipeline; CI / CD workflows on GitHub correspond to the github-docs skill and container image builds to the docker skill. Lambda deployments correspond to Cloudflare Workers, Vercel and Cloud Run (cloudflare-workers, vercel and gcp-run skills), and S3 source / deploy to object storage on Cloudflare, Google Cloud and Supabase (cloudflare-storage, gcp-storage and supabase skills). CDK is the AWS tool that synthesizes CloudFormation templates; Google Cloud IaC (Terraform / Infrastructure Manager) is the gcp-iac skill and CloudFormation template syntax is the aws-cloudformation skill.

@@ -8,6 +8,8 @@ Files that are not part of the frontend (`frontendDist`) or are too big to inlin
 
 ## Signature / Usage
 
+Resources are not the same as the assets of your frontend. The frontend assets are the files that `frontendDist` points to: Tauri embeds them in the app binary at build time and serves them to the web view, and they can be read from Rust with [`AppHandle::asset_resolver()`](https://docs.rs/tauri/latest/tauri/struct.AppHandle.html#method.asset_resolver). Resources are the separate files listed in `bundle > resources`, which are bundled with the app and read from the file system at runtime as described below.
+
 Add the `resources` property to the `bundle` object in `tauri.conf.json`. List form:
 
 ```json
@@ -361,6 +363,7 @@ With the `opener` plugin:
 - Upstream Rust command examples use `?` in functions without a `Result` return type, pass `String` by value to `serde_json::from_str`, and return `&Value` where `String` is declared; corrected here (`Result<_, String>` with `map_err`, `from_str(&json)`, `as_str()`).
 - Upstream comment gives the `_up_` output as `textfile.txt`; corrected to `jsonfile.json` (the file name is preserved).
 - The Android `FsExt` variants (`app.fs()` / `handle.fs()`) return a `Result`; upstream assigns it directly, here it is unwrapped with `?` / `map_err` in the commented-out alternatives.
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/develop/resources.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the resources vs. frontend assets note only
 
 ## Related
 

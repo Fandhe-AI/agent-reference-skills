@@ -60,10 +60,11 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
 |------|------|-------------|
 | `apps` | `boolean` | Whether Cloudflare Apps should be enabled for this request. Defaults to `true`. |
 | `cacheEverything` | `boolean` | Treats all content as static and caches all file types beyond the Cloudflare default cached content. Respects cache headers from the origin web server. This is equivalent to setting the Page Rule **Cache Level** (to **Cache Everything**). Defaults to `false`. This option applies to `GET` and `HEAD` request methods only. |
-| `cacheKey` | `string` | A request's cache key is what determines if two requests are the same for caching purposes. If a request has the same cache key as some previous request, then Cloudflare can serve the same cached response for both. |
-| `cacheTags` | Array\<string> | Appends additional **Cache-Tag** headers to the response from the origin server. This allows for purges of cached content based on tags provided by the Worker, without modifications to the origin server. This is performed using the **Purge by Tag** feature. |
+| `cacheKey` | `string` | A request's cache key is what determines if two requests are the same for caching purposes. If a request has the same cache key as some previous request, then Cloudflare can serve the same cached response for both. On outgoing `fetch()` subrequests, custom `cacheKey` overrides require an Enterprise plan; on Workers Cache subrequests through `ctx.exports`, `cf.cacheKey` is available on all plans. |
+| `cacheTags` | Array\<string> | Adds cache tags to the response that `fetch()` caches. Cloudflare combines the origin tags with the Worker tags, ignores tag changes from Cache Response Rules, and ignores `cacheTags` when you fetch a hostname on another Cloudflare zone. The default limit for Worker tags is 1,024 bytes in total (each comma counts as one byte); tags are processed in order and a tag that does not fit is skipped (two 512-byte tags need 1,025 bytes, so only the first fits). |
 | `cacheTtl` | `number` | Forces Cloudflare to cache the response for this request, regardless of what headers are seen on the response. This is equivalent to setting two Page Rules: **Edge Cache TTL** and **Cache Level** (to **Cache Everything**). The value must be zero or a positive number. A value of `0` indicates that the cache asset expires immediately. This option applies to `GET` and `HEAD` request methods only. |
 | `cacheTtlByStatus` | `{ [key: string]: number }` | A version of `cacheTtl` which chooses a TTL based on the response's status code. If the response to this request has a status code that matches, Cloudflare will cache for the instructed time and override cache instructives sent by the origin. For example: `{ "200-299": 86400, "404": 1, "500-599": 0 }`. The value can be any integer, including zero and negative integers. A value of `0` indicates that the cache asset expires immediately. Any negative value instructs Cloudflare not to cache at all. This option applies to `GET` and `HEAD` request methods only. |
+| `originRangeRequests` | `string` | Turns Origin Range Requests `on` or `off` for a single `fetch()` request; takes precedence over a Cache Rule. On Enterprise plans such requests have a default cacheable size limit of 200 GB. Ignored when you fetch a hostname on another Cloudflare zone. |
 | `vary` | `RequestInitCfPropertiesVary` | Controls how Cloudflare caches origin responses with a `Vary` header for a single `fetch()` request. If both `cf.vary` and Cache Rules Vary apply, `cf.vary` takes precedence for this subrequest. |
 | `image` | Object \| null | Enables Image Resizing for this request. The possible values are described in "Transform images via Workers" documentation. |
 | `polish` | `string` | Sets Polish mode. The possible values are `lossy`, `lossless` or `off`. |
@@ -196,6 +197,7 @@ In addition to the standard `Request` properties, `request.cf` on an inbound `Re
 | `tlsClientExtensionsSha1` | string | The SHA-1 hash (Base64-encoded) of the TLS client extensions sent during the handshake, encoded in big-endian format. For example, `"OWFiM2I5ZDc0YWI0YWYzZmFkMGU0ZjhlYjhiYmVkMjgxNTU5YTU2Mg=="`. |
 | `tlsClientExtensionsSha1Le` | string | The SHA-1 hash (Base64-encoded) of the TLS client extensions sent during the handshake, encoded in little-endian format. For example, `"7zIpdDU5pvFPPBI2/PCzqbaXnRA="`. |
 | `tlsClientHelloLength` | string | The length of the client hello message sent in a TLS handshake. For example, `"508"`. Specifically, the length of the bytestring of the client hello. |
+| `tlsClientKeyExchangeGroup` | string \| undefined | The TLS key exchange group negotiated between the client and Cloudflare, for example `"X25519MLKEM768"` (hybrid post-quantum) or `"X25519"` / `"P-256"` (classical). `"UNK"` means TLS was used but no group was reported (which does not prove it was classical); `"NONE"` means no named group was used (for example TLS 1.2 with RSA key exchange). Not present if client TLS metadata is unavailable. Describes the connection to Cloudflare, not to your origin; the Worker runs after the handshake, so it cannot upgrade it. See [post-quantum-tls-notice](../../samples/post-quantum-tls-notice.md). |
 | `tlsClientRandom` | string | The value of the 32-byte random value provided by the client in a TLS handshake (RFC 8446). |
 | `tlsVersion` | string | The TLS version of the connection to Cloudflare, for example, `TLSv1.3`. |
 | `city` | string \| null | City of the incoming request, for example, `"Austin"`. |
@@ -251,7 +253,7 @@ Adapted (not in the official docs): `writer.end()` replaced with `writer.close()
 ```
 
 - Corrected from the official docs: the official `FixedLengthStream` example calls `writer.end()`, but `WritableStreamDefaultWriter` has no `end()` method (it would throw a TypeError); changed to `writer.close()`.
-- Source: https://developers.cloudflare.com/workers/runtime-apis/request/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/request/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

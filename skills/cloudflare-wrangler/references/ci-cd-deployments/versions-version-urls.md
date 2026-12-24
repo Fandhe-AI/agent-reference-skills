@@ -55,7 +55,8 @@ Alias limits:
 - For branch or PR testing use Previews instead; to test with your zone's performance/security settings use version overrides.
 - A Version URL is not a Preview: it runs one uploaded version against your production resources and is deleted with its version under version retention (see `versions-overview.md`). For branches and pull requests use Previews, which have their own variables, secrets, bindings, and URL. An aliased Version URL also stops working when its version is deleted; an alias does not prevent deletion.
 - Limitation: Version URLs are not generated for Workers that implement a Durable Object (including Containers and Sandbox Workers); to test Durable Objects in isolation use Previews.
-- Source: https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Version URLs are not generated for Workers that configure Federated credentials or OIDC tokens, so undeployed versions cannot execute with the deployed Worker identity. To test changes against staging trust policies, use Previews.
+- Source: https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

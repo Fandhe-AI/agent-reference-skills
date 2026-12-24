@@ -6,15 +6,18 @@ source: https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html
 
 ## Signature / Usage
 
-This guide details the steps needed to install or update the AWS SDK for Python.
+This guide details the steps needed to install or update the AWS SDK for Python (Boto3).
 
 The SDK is composed of two key Python packages: Botocore (the library providing the low-level
 functionality shared between the Python SDK and the AWS CLI) and Boto3 (the package implementing the
 Python SDK itself).
 
-> [!NOTE]
-> Documentation and developers tend to refer to the AWS SDK for Python as "Boto3," and this
-> documentation often does so as well.
+> [!TIP]
+> **Try the new AWS SDK for Python v4** - Now in Developer Preview, this next-generation
+> Python SDK with native async/await support is available for evaluation. You can use it alongside
+> Boto3. Boto3 remains the recommended SDK for production workloads.
+>
+> `Learn more about choosing the right SDK <https://docs.aws.amazon.com/sdk-for-python/v4/guide/choosing-sdk.html>`__
 
 ### Installation
 
@@ -185,7 +188,7 @@ sections.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html (reStructuredText source https://github.com/boto/boto3/blob/1.44.15/docs/source/guide/quickstart.rst, tag 1.44.15; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/boto3/latest/guide/quickstart.html (reStructuredText source https://github.com/boto/boto3/blob/1.45.7/docs/source/guide/quickstart.rst, tag 1.45.7; retrieved 2026-12-24)
 - Adapted from the official docs: version-constraint specifiers are quoted so the shell does not treat `>` / `<` as redirection.
 
 ## Related

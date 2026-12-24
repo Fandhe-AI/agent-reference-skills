@@ -9,7 +9,7 @@ Run the functions of a Firebase extension locally before you install it in a pro
 ## Signature / Usage
 
 > [!IMPORTANT]
-> `firebase-tools` 16.0.1 marks the `ext:*` commands as deprecated: "Firebase Extensions will shut down on March 31, 2027. We recommend migrating active instances to function kits." Do not start new work with extensions.
+> `firebase-tools` 16.0.1 marks most `ext:*` commands (not, for example, `ext:uninstall` or `ext:migrate`) as deprecated. Commands such as `ext:install` warn: "Firebase Extensions will shut down on March 31, 2027. We recommend migrating active instances to function kits." Do not start new work with extensions.
 
 1. Add the extension to the local manifest. The command asks for the parameters, and saves them in `firebase.json` and `extensions/`. It does not deploy.
 

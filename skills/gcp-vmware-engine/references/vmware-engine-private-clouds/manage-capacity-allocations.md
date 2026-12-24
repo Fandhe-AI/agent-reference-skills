@@ -19,6 +19,8 @@ gcloud vmware capacity-allocations list --location=us-west1-a \
 
 ### BYOL license management
 
+New capacity already requires BYOL except under CUDs for new nodes purchased on or before October 15, 2025, and BYOL becomes mandatory for all usage on June 30, 2027 (license-included CUDs run to the end of their term). Deadlines, quota restrictions and the licenses needed per node type are in [vcf-license-management.md](./vcf-license-management.md).
+
 Register and manage Bring Your Own License (BYOL) license keys in the Google Cloud console to apply VMware Cloud Foundation (VCF) portable licenses, acquired from Broadcom or an authorized reseller, to VMware Engine. Registering keys tracks node CPU core capacity in entitlement usage reports. You manage licenses at the Cloud Billing account level, not per project; entitlements cover node CPU core capacity across all projects linked to that Cloud Billing account. For node options and pricing see the VMware Engine pricing page.
 
 Enable the Enterprise Purchasing API (`enterprisepurchasing.googleapis.com`) before you manage or view license keys; the source enables it from the **API Library** in the Google Cloud console.
@@ -96,10 +98,13 @@ To register a license key, go to **License Management**, click **Add License Key
 - Permissive: `roles/owner` and `roles/editor` are mentioned only as roles that can enable the API by default; prefer the narrower admin or viewer roles above.
 - For Broadcom licensing questions contact Broadcom or your reseller; for VMware Engine support contact Customer Care. See also the committed use discounts, quotas and pricing pages.
 - Distance: IAM and Service Usage are in `gcp-foundation`.
-- Source: https://docs.cloud.google.com/vmware-engine/docs/license-management (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- BYOL license management is generally available (release note of October 1, 2026).
+- Source: https://docs.cloud.google.com/vmware-engine/docs/release-notes (October 1 and November 24, 2026 entries; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vmware-engine/docs/license-management (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
+- [vcf-license-management.md](./vcf-license-management.md)
 - [create-private-cloud.md](./create-private-cloud.md)
 - [manage-private-cloud.md](./manage-private-cloud.md)
 - [migrate-ve1-hardware.md](../vmware-engine-private-cloud-operations/migrate-ve1-hardware.md)

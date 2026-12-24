@@ -32,7 +32,7 @@ To serve HTTP traffic directly from a standard web server, use Lambda Web Functi
 
 ### Event Functions and durable functions
 
-[Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html) run for up to 30 minutes per invocation and are ideal for event-driven tasks like processing API requests, handling file uploads, or responding to database changes. On Lambda Managed Instances, functions can run for up to 90 minutes for asynchronous and event source mapping (ESM) invocations. [Durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html) extend this model for workloads that need to run longer and survive interruptions. They automatically checkpoint their progress so they resume reliably after failures, and they can run for up to one year when invoked asynchronously. Use durable functions when you need multi-step workflows, human-in-the-loop approvals, or coordination across services over extended periods.
+[Event Functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html) run for up to 30 minutes per invocation and are ideal for event-driven tasks like processing API requests, handling file uploads, or responding to database changes. On Lambda Managed Instances, functions can run for up to 90 minutes for asynchronous and event source mapping (ESM) invocations. [Durable functions](https://docs.aws.amazon.com/lambda/latest/dg/durable-functions.html) extend this model for workloads that need to run longer and survive interruptions. They automatically checkpoint their progress so they resume reliably after failures, and they can run for up to one year when invoked asynchronously. Use durable functions when you need multi-step workflows, human-in-the-loop approvals, or coordination across services over extended periods.
 
 ### How Lambda works
 
@@ -102,7 +102,7 @@ def calculate_area(length, width):
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/lambda-functions-chapter.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/getting-started.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page introduces Lambda Event Functions, and the borrowed Python handler is the first Event Function created in the Lambda getting-started tutorial.
 - Distance: this page describes AWS Lambda only; for other serverless platforms see `cloudflare-workers`, `vercel` (Functions) and `gcp-run` (Cloud Run functions).
 - Omitted: the `Related information` section (links to other pages).

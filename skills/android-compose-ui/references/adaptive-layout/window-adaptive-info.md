@@ -36,10 +36,11 @@ val windowSizeClass = currentWindowAdaptiveInfo().windowSizeClass
 
 ## Notes
 
-- `@ExperimentalMaterial3AdaptiveApi` opt-in required (module: `androidx.compose.material3.adaptive:adaptive`).
+- No opt-in annotation on `currentWindowAdaptiveInfoV2()`, `currentWindowAdaptiveInfo()`, or `WindowAdaptiveInfo` in 1.3.0 (module: `androidx.compose.material3.adaptive:adaptive`).
 - `currentWindowAdaptiveInfo()` is deprecated in favor of `currentWindowAdaptiveInfoV2()`, which always supports large/extra-large width breakpoints without an opt-in flag; official guide examples still show the deprecated overload as of this writing.
 - `WindowAdaptiveInfo.windowPosture` reports foldable device posture (see `Posture`), independent of `windowSizeClass`.
 - Package: `androidx.compose.material3.adaptive`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/adaptive/adaptive-android/1.3.0/adaptive-android-1.3.0-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

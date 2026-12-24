@@ -48,7 +48,7 @@ Bucket:
 | 10005 | InvalidBucketName | 400 | Bucket name does not meet naming requirements. | Bucket names must be 3-63 chars, lowercase alphanumeric and hyphens, start/end with alphanumeric. |
 | 10006 | NoSuchBucket | 404 | The specified bucket does not exist. | Verify the bucket name is correct and the bucket exists in your account. |
 | 10008 | BucketNotEmpty | 409 | Cannot delete bucket that contains objects. | Delete all objects in the bucket before deleting the bucket. |
-| 10009 | TooManyBuckets | 400 | Account bucket limit exceeded (default: 1,000,000 buckets). | Request a limit increase via the Limits Increase Request Form. |
+| 10009 | TooManyBuckets | 400 | Account bucket limit exceeded (default: 1,000,000 buckets). | [Request a limit increase](./platform-limits.md) for **R2** > **Maximum number of buckets per account**. |
 | 10073 | BucketConflict | 409 | Bucket name already exists. | Choose a different bucket name. Bucket names must be unique within your account. |
 
 Object:
@@ -93,7 +93,7 @@ Service:
 ## Notes
 
 - `PreconditionFailed` (10031): the official page now links the conditional-operations guidance to the dedicated Conditional operations page (`s3-conditional-operations.md`) instead of the S3 extensions page.
-- Source: https://developers.cloudflare.com/r2/api/error-codes/ (production `34d908a`, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/r2/api/error-codes/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24)
 
 ## Related
 

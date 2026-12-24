@@ -18,6 +18,8 @@ GitHub App は用途に応じて 3 つの認証方式を使い分ける。
 - インストールアクセストークンの生成
 - App 自体の管理操作
 
+GitHub Actions のワークフローは、秘密鍵の JWT の代わりに OIDC トークンで App として認証できる（workload federation、public preview。一部のエンドポイントのみ）。[workload-federation.md](./workload-federation.md)
+
 ### JWT の生成
 
 JWT は以下の要素で構成される:
@@ -136,6 +138,8 @@ POST https://github.com/login/oauth/access_token
 Authorization: token USER_ACCESS_TOKEN
 ```
 
+コールバック URL に fragment（`#...`）を含む認可リクエストは 2027-02-01 から拒否される（fragment を含むコールバック URL の登録もできなくなる）。
+
 ### デバイスフロー
 
 ブラウザアクセスが制限される環境（CLI、IoT など）で使用する。
@@ -159,10 +163,13 @@ POST https://github.com/login/oauth/access_token
   grant_type=urn:ietf:params:oauth:grant-type:device_code
 ```
 
+device code の期限が切れると `expired_token` エラーになる。新しい device code を要求し直す。
+
 ### トークンの有効期限
 
-- GitHub はユーザーアクセストークンの有効期限設定を強く推奨
+- user access token は既定で 8 時間で失効し、refresh token は 6 か月で失効する
 - 有効期限切れのトークンはリフレッシュトークンで更新可能
+- GitHub は有効期限付きトークンの使用を強く推奨。2027-01-05 から、新規登録する GitHub App は期限付き user access token のみになる
 
 ## 認証方式の選択ガイド
 
@@ -171,6 +178,11 @@ POST https://github.com/login/oauth/access_token
 | App 管理操作、トークン生成 | JWT（App として認証） |
 | CI/CD、自動化、Bot 操作 | IAT（インストールとして認証） |
 | ユーザーの代理操作、UI 連携 | UAT（ユーザーとして認証） |
+
+## Notes
+
+- Source: https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-a-user-access-token-for-a-github-app （2026-12-24 取得）
+- Source: https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/ 、https://github.blog/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/ （2026-12-24 取得）
 
 ## 公式ドキュメント
 

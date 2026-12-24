@@ -8,6 +8,8 @@ Call Workers AI through the standard OpenAI SDK by swapping `baseURL`: Chat Comp
 
 ## Signature / Usage
 
+`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```js
 import OpenAI from "openai";
 
@@ -26,6 +28,8 @@ const embeddings = await openai.embeddings.create({
 	input: "I love matcha",
 });
 ```
+
+`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
 
 ```bash
 curl --request POST \
@@ -67,7 +71,7 @@ const response = await openai.responses.create({
 | --- | --- | --- | --- |
 | baseURL | string | — | `https://api.cloudflare.com/client/v4/accounts/${ACCOUNT_ID}/ai/v1`. |
 | apiKey | string | — | Workers AI API token. |
-| model | string | — | Workers AI model ID, for example `@cf/meta/llama-3.1-8b-instruct`. |
+| model | string | — | Workers AI model ID, for example `@cf/zai-org/glm-4.7-flash`. |
 | options.rejectIfBusy | boolean | — | Top-level request-body field for synchronous Chat Completions; fails fast when capacity is unavailable. |
 | stream | boolean | — | Responses requests must use `stream: false`; only `false` is supported. |
 
@@ -79,6 +83,7 @@ const response = await openai.responses.create({
 - These endpoints are also compatible with AI Gateway (see the AI Gateway category of this skill; see [integrations-workers-ai-binding.md](../ai-gateway/integrations-workers-ai-binding.md)).
 - The `openai` SDK itself (client API, models, Responses semantics on OpenAI) is covered by openai-api-core; this page covers only the Workers AI base URL and supported endpoints. Anthropic and Gemini SDKs: anthropic-api-core, google-gemini-api.
 - Keep the token in a Worker secret (`env.CLOUDFLARE_API_KEY` here), never in client-side code.
+- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

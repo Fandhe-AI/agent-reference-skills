@@ -64,16 +64,16 @@ curl -X POST https://api.cursor.com/teams/groups/group_PDSPmvukpYgZEDXsoNirw3CFh
 
 | Method | Path | Description |
 | --- | --- | --- |
-| GET | `/teams/directory-groups` | List (`page`, `pageSize` default 50, capped at 200) |
+| GET | `/teams/directory-groups` | List (`page`, `pageSize` default 50, capped at 200); a fine-grained key gets hidden groups only with Manage directory groups |
 | GET | `/teams/directory-groups/:groupId` | Get one (accepts `team_group_...` id or `grp_...` publicId) |
-| POST | `/teams/directory-groups` | Create a manual group (`name` unique among active groups) |
-| PATCH | `/teams/directory-groups/:groupId` | Update `name`, `monthlySpendingLimitDollars` (0 to 2147483647), or `clearMonthlySpendingLimitDollars: true` (not together) |
+| POST | `/teams/directory-groups` | Create a manual group (`name` unique among active groups; `visibility`: `team_admin` default = hidden, only team admins see it, or `team`) |
+| PATCH | `/teams/directory-groups/:groupId` | Update `name`, `monthlySpendingLimitDollars` (0 to 2147483647), or `clearMonthlySpendingLimitDollars: true` (not together), or `visibility` |
 | DELETE | `/teams/directory-groups/:groupId` | Delete an empty group (`204`); `400` if members remain or an active SCIM mapping exists |
 | GET | `/teams/directory-groups/:groupId/members` | List members (`userId`, `name`, `email`, `joinedAt`; `page`, `pageSize`) |
 | POST | `/teams/directory-groups/:groupId/members/bulk-add` | Add up to 100 `userIds`; returns `addedCount` |
 | POST | `/teams/directory-groups/:groupId/members/bulk-remove` | Remove up to 100 `userIds`; returns `removedCount` |
 
-Group object: `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars` (null = no limit), `createdAt`, `updatedAt`. List responses add `pagination` (`page`, `pageSize`, `totalCount`, `totalPages`, `hasNextPage`, `hasPreviousPage`).
+Group object: `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDollars` (null = no limit), `visibility`, `createdAt`, `updatedAt`. List responses add `pagination` (`page`, `pageSize`, `totalCount`, `totalPages`, `hasNextPage`, `hasPreviousPage`).
 
 ### Billing group routes
 
@@ -100,16 +100,17 @@ Group object: `id`, `publicId`, `name`, `memberCount`, `monthlySpendingLimitDoll
 | Status | When |
 | --- | --- |
 | `400` | Malformed group ID, pagination value, or request body |
-| `401` | Invalid key, or missing `read:*` (reads) or `admin:*` (writes) |
+| `401` | Invalid key |
+| `401` / `403` | Missing View directory groups or `read:*` (reads), Manage directory groups or `admin:*` (writes); treat both as a key that can't make the call |
 | `404` | Group doesn't exist on this team |
 | `429` | Rate limit exceeded (`Retry-After: 60`) |
 
 ## Notes
 
-- Directory group routes: reads need `read:*`; writes need `admin:*` (a write with a `read:*` key returns `401`). Rate limit 20 requests per minute per team per route. Write routes take only the `team_group_...` id; `grp_...` is what Origin access grants use. Member add and remove return `400` for SCIM-synced groups (manage in your identity provider); a group with an active SCIM mapping can't be deleted via the API (remove the mapping in the dashboard, remove every member, then delete). A SCIM-synced group is created by syncing, not through the create route.
+- Directory group routes: reads need View directory groups or `read:*`; writes need Manage directory groups or `admin:*`. Rate limit 20 requests per minute per team per route. Write routes take only the `team_group_...` id; `grp_...` is what Origin access grants use. Member add and remove return `400` for SCIM-synced groups (manage in your identity provider); a group with an active SCIM mapping can't be deleted via the API (remove the mapping in the dashboard, remove every member, then delete). A SCIM-synced group is created by syncing, not through the create route.
 - Billing groups: Enterprise; each member is in one group; unassigned members are in the reserved `Unassigned` group; billing groups synced with SCIM can't be modified via the API; create, update, delete, and member routes are limited to 20 requests per minute per team. Deleting is destructive.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/account/teams/admin-api (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/account/teams/admin-api (retrieved 2026-12-24)
 
 ## Related
 

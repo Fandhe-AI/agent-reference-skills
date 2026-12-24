@@ -1,10 +1,12 @@
 # Avoid Large Frames
 
-Large frame selections slow down tools, cause errors, or produce incomplete responses because there is too much context for the model to process at once.
+Large selections can slow down the tools, cause errors, or return incomplete results when there is too much context for your agent to process.
 
 ## Signature / Usage
 
-```
+Adapted (not in the official docs): example prompts that apply the advice on this page.
+
+```text
 # Preferred: work at the component level
 "Generate code for the Card component in this frame"
 "Implement the Header section"
@@ -19,8 +21,9 @@ Large frame selections slow down tools, cause errors, or produce incomplete resp
 - Break down selections to individual components or smaller sections (e.g., `Card`, `Header`, `Sidebar`)
 - If a request feels slow or stuck, reduce your selection size and retry
 - For a large design, the agent can call `get_metadata` for a lightweight outline first, then get design context for only the parts it needs
-- Keeping context manageable leads to more predictable outcomes for both user and model
-- When troubleshooting quality issues, revisit three fundamentals: (1) how the Figma file is organized, (2) how prompts are written, (3) what context is passed to the model
+- When troubleshooting quality issues, revisit three fundamentals: (1) how the Figma file is organized, (2) how prompts are written, (3) what context your agent is getting
+- The official page has no example prompts; the ones above are written for this reference
+- Source: https://developers.figma.com/docs/figma-mcp-server/avoid-large-frames/ (fetched 2026-12-24)
 
 ## Related
 

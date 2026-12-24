@@ -356,10 +356,12 @@ The following quotas describe the maximum number or length of items that you can
 | User pools per Region | 1,000 | Yes | 10,000 | 
 | Identity providers per user pool | 300 | Yes | 1,000 | 
 | Resource servers per user pool | 100 | Yes | 300 | 
-| Users per user pool | 40,000,000 | Yes | Contact your account team. | 
+| Users per user pool | 1,000,000,000 | Yes | Contact your account team. | 
 | Total combined changes in pre token generation Lambda trigger[1](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#cognito-resource-quotas-claims-note) | 5,000 | Yes | Contact your account team. | 
 | Managed login branding styles per user pool | 20 | No | N/A | 
+| App clients per managed login branding style | 100 | No | N/A | 
 | Managed login terms documents per user pool | 40 | No | N/A | 
+| App clients per managed login terms document | 100 | No | N/A | 
 | Custom attributes per user pool | 50 | No | N/A | 
 | Characters per attribute | 2,048 bytes | No | N/A | 
 | Characters in custom attribute name | 20 | No | N/A | 
@@ -458,7 +460,7 @@ The following quotas describe the maximum number or length of items that you can
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link list at the start of the page is omitted; the reference tables and quota sections are placed under Options / Props; callouts are written as GitHub alerts; list markers `+` are written as `-`; spaces inside link text are trimmed; in-page links (`#...`) are written as full page URLs so that they keep working after the heading shift; the wording is unchanged.
 - Corrected from the official docs: the source says "with the default limit value or a lower value."; the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html, retrieved 2026-12-11) states for `UpdateProvisionedLimit` that "The requested value must be between the default limit and your Service Quotas account-level max limit", so a value lower than the default can't be set and the step names the default limit value as the lowest value.
 - Corrected from the official docs: the source says "The quota for each category is measured in Monthly Active Users (MAUs)."; the same page (retrieved 2026-12-11) states that "Operation quotas are defined as the maximum number of requests per second (RPS) for all operations within a category", so the unit is corrected to RPS.

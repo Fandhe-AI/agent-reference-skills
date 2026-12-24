@@ -37,7 +37,7 @@ The event payloads that App Store Connect sends to your webhook listener, descri
 | Beta feedback | `BETA_FEEDBACK_CRASH_SUBMISSION_CREATED` |
 | Background Asset processing | `BACKGROUND_ASSET_VERSION_STATE_UPDATED` |
 | Background Asset internal beta | `BACKGROUND_ASSET_VERSION_INTERNAL_BETA_RELEASE_CREATED` |
-| Background Asset internal beta | `BACKGROUND_ASSET_VERSION_EXTERNAL_BETA_RELEASE_STATE_UPDATED` |
+| Background Asset external beta | `BACKGROUND_ASSET_VERSION_EXTERNAL_BETA_RELEASE_STATE_UPDATED` |
 | Background Asset App Store release | `BACKGROUND_ASSET_VERSION_APP_STORE_RELEASE_STATE_UPDATED` |
 | Alternative marketplace | `ALTERNATIVE_DISTRIBUTION_PACKAGE_VERSION_CREATED` |
 | Alternative marketplace | `ALTERNATIVE_DISTRIBUTION_PACKAGE_AVAILABLE_UPDATED` |
@@ -45,10 +45,12 @@ The event payloads that App Store Connect sends to your webhook listener, descri
 
 ## Notes
 
-- Every event payload includes `data.type` (a specific schema per event, e.g. `buildUploadStateUpdated`), `data.id`, and `data.relationships.instance` pointing to the affected resource (e.g. `appStoreVersions`, `buildUploads`, `betaFeedbackCrashSubmissions`).
-- State-transition events (`*_STATE_UPDATED`) carry `newValue`/`oldValue` or `newState`/`oldState` attributes plus a `timestamp`.
-- Alternative-marketplace events additionally include `appId` and, for availability changes, a `territories` array of ISO 3166-1 alpha-3 codes.
+- Event payloads carry `data.type` (a specific schema per event, e.g. `buildUploadStateUpdated`) and `data.id`. `data.relationships.instance` points to the affected resource (e.g. `appStoreVersions`, `buildUploads`, `betaFeedbackCrashSubmissions`); the official `alternativeDistributionTerritoryAvailabilityUpdated` example has no `instance`, only `marketplaceApp`.
+- Background asset events don't wrap the identifier in `data`: `relationships.instance` holds `id`, `type` and a `self` link directly.
+- State-transition attribute names differ by event: `newValue`/`oldValue` (app version), `newExternalBuildState`/`oldExternalBuildState` (build beta), `newState`/`oldState` (background assets). The official `buildUploadStateUpdated` example carries only `newState`, without `oldState` or `timestamp`.
+- Alternative-marketplace events additionally include a `marketplaceApp` relationship, `appId` and, for availability changes, a `territories` array of ISO 3166-1 alpha-3 codes.
 - Enable specific event types per webhook via the `eventTypes` attribute when creating or modifying a webhook.
+- Source: https://developer.apple.com/documentation/appstoreconnectapi/webhook-events (fetched 2026-12-24)
 
 ## Related
 

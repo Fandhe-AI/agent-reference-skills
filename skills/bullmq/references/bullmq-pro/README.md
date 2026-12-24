@@ -14,6 +14,7 @@ BullMQ の有料拡張版。Groups、Observables、Batches などの高度な機
 | Name | Description | Path |
 |------|-------------|------|
 | BullMQ Pro Batches | WorkerPro でジョブをバッチ処理する機能。複数のジョブを一度に… | [./batches.md](./batches.md) |
+| Concurrency pool | Share one concurrency limit between several workers in the same process | [./concurrency-pool.md](./concurrency-pool.md) |
 | Observables | Observable パターンによるジョブ処理 | [./observables/README.md](./observables/README.md) |
 | Groups | ジョブのグループ化と独立した制御 | [./groups/README.md](./groups/README.md) |
 | BullMQ Pro Telemetry | BullMQ Pro は OpenTelemetry を活用したテレメトリ機能をサポー… | [./telemetry.md](./telemetry.md) |

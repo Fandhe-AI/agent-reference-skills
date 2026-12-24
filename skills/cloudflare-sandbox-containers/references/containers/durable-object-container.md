@@ -67,7 +67,7 @@ export class MyDurableObject extends DurableObject {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| env | Record<string, string> | — | Environment variables for the container. Each variable can use up to 16,000 UTF-8 bytes for its name and value combined (total limit: see limits.md). If `env` exceeds the limits the container fails to start and `monitor()` rejects. Processes started with `exec()` do not receive them (except `PATH`). |
+| env | Record<string, string> | — | Environment variables for the container. Each variable can use up to 16,000 UTF-8 bytes for its name and value combined (total limit: see limits.md). If `env` exceeds the limits the container fails to start and `monitor()` rejects. In production, processes started with `exec()` do not receive them (except `PATH`). |
 | entrypoint | string[] | — | Command and arguments to run. |
 | enableInternet | boolean | `false` | Whether outbound Internet access is allowed. |
 | image | string | — | (durable_object policy only) Required unless `containerSnapshot` is passed. The `cloudflare/debian-trixie` managed image or a value from `ctx.container.images`. |
@@ -83,7 +83,7 @@ export class MyDurableObject extends DurableObject {
 | stdout | "pipe" \| "ignore" | `"pipe"` | Capture or discard standard output. |
 | stderr | "pipe" \| "ignore" \| "combined" | `"pipe"` | `"combined"` merges into stdout (requires `stdout: "pipe"`; ordering between the two is not guaranteed). |
 | cwd | string | — | Working directory. |
-| env | Record<string, string> | — | Variables for the process. Nothing from `start()` or the image is inherited except `PATH`. |
+| env | Record<string, string> | — | Variables for the process. In production, the process inherits only `PATH` from `start()` or the image. Unless you override `PATH` here, it uses the container's startup value, including any override passed to `start()`. Local Docker development can inherit other variables. Pass values here to use them in both environments. |
 | user | string | image user | Linux user and optional group as `user[:group]`; each value can be a name or numeric ID. |
 | signal | AbortSignal | — | Aborting sends `SIGKILL`. If the signal is already aborted, `exec()` rejects with `signal.reason` before dispatching the command; if it aborts while `exec()` is in flight, `exec()` still resolves and immediately queues `SIGKILL`. |
 | pty | boolean \| { cols?: number; rows?: number } | — | Attach to a pseudo-terminal (`true` is 80x24). With `pty`, `stdin` defaults to `"pipe"` and `stderr` is `"combined"`. |
@@ -262,7 +262,7 @@ export class MyDurableObject extends DurableObject {
 - Intercepts: shared limit of 128 entries per container (hostname or glob, including `*`, uses 2; IP, IP:port or CIDR uses 1; `interceptAllOutboundHttp()` uses 2; at most 64 hostname targets or 128 IP/CIDR targets). Re-registering a target replaces its handler and uses no extra entries; intercepts last until the container stops and cannot be removed. Overflow throws `You can't configure more than 128 egress interceptors`. With `enableInternet: false` only intercepted hostnames resolve (a `*` target or `interceptAllOutboundHttp()` makes every hostname resolve); other lookups time out. `interceptAllOutboundHttp()` covers only port 80; add `interceptOutboundHttps("*")` for HTTPS. Register hostname intercepts before `interceptAllOutboundHttp()`. HTTPS interception requires the container to trust `/etc/cloudflare/certs/cloudflare-containers-ca.crt`.
 - For a complete raw TCP example (inbound TCP / bidirectional gRPC through `getTcpPort`), see the official Bidirectional gRPC with Workers and Containers example (public beta).
 - Existing applications that use the deprecated `Container` class from `@cloudflare/containers` migrate to this API; see api-comparison.md (official migration guide, updated 2026-11-09).
-- Source: https://developers.cloudflare.com/containers/api/durable-object-container/ (cloudflare-docs production `9849621`, fetched 2026-12-10). Types checked against `@cloudflare/workers-types` 5.20261208.1 (`snapshotContainer(options?)`, optional `enableInternet`, `"basic"` instance): consistent with the page.
+- Source: https://developers.cloudflare.com/containers/api/durable-object-container/ (cloudflare-docs production `71961e3c3`, fetched 2026-12-24). Types checked against `@cloudflare/workers-types` 5.20261217.1 (`snapshotContainer(options?)`, optional `enableInternet`, `"basic"` instance): consistent with the page.
 - Corrected from the official docs: the `getTcpPort`, `snapshotContainer` and `interceptOutboundHttp` fragments are wrapped in classes and methods so they run; `MyWorker` is a minimal entrypoint (its `ctx.props` usage is illustrative) and must be exported from the Worker entry module for `ctx.exports` to expose it.
 - Adapted from the official docs: the request-signal example, the TCP `connect()` fragment and the TypeScript copies are omitted (the former lacked the `cloudflare:workers` import; the latter used undefined variables outside a function).
 

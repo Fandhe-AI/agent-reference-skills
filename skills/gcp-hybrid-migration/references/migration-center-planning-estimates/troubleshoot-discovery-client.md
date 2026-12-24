@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/migration-center/docs/troubleshooting/trou
 
 # Troubleshoot the Discovery Client
 
-How to resolve issues with the Migration Center discovery client: logs, service account permissions in connected mode, and Windows MSI installation errors.
+How to resolve issues with the Migration Center discovery client: logs, service account permissions in connected mode, Windows MSI installation errors, and SSH host key mismatch errors.
 
 ## Signature / Usage
 
@@ -39,12 +39,32 @@ Setup Wizard.
 
 Right-click the MSI file and run it as an administrator. If "Run as Administrator" is hidden (specific Windows versions or domain policies), the preferred method is to open PowerShell as an administrator and run `msiexec.exe /i mcdc.msi /L*V "C:\installer.log"` (if PowerShell installation fails, check whether you use relative paths or long paths). `mcdc.msi` in this command is a relative path, so run it from the folder that holds the file; whether giving the full path of `mcdc.msi` instead avoids the failure is not confirmed. The alternative is to edit the registry to show the option in the UI.
 
+### Troubleshoot SSH host key mismatch errors
+
+The discovery client verifies target Linux SSH host keys using trust on first use. It records each target machine's SSH host key on first connection and rejects later connections if the key changes, logging an error similar to the following in `C:\ProgramData\Google\mcdc\logs`:
+
+```text
+SSH host key verification failed for HOST:PORT (in "C:\Windows\System32\config\systemprofile\.ssh\known_hosts"; remove the stale entry with ssh-keygen -R if the host key legitimately changed): knownhosts: key mismatch
+```
+
+This error occurs when a target VM is rebuilt, reimaged, or reassigned to a different machine, or when an unauthorized machine intercepts the SSH connection. Before removing a stored key, confirm with your infrastructure administrator that the target VM's SSH host key legitimately changed.
+
+Because the Windows GoogleMCDC service runs as the LocalSystem account, its `known_hosts` file is stored under `C:\Windows\System32\config\systemprofile\.ssh\known_hosts` rather than the signed-in user's `%USERPROFILE%\.ssh\known_hosts`.
+
+To remove the stale entry after a legitimate VM rebuild, open PowerShell or Command Prompt on the machine hosting the discovery client using **Run as administrator**, then run:
+
+```text
+ssh-keygen -R HOST -f "C:\Windows\System32\config\systemprofile\.ssh\known_hosts"
+```
+
+Replace `HOST` with the IP address or hostname of the target machine. For a non-default SSH port, pass `"[HOST]:PORT"` instead of `HOST`. If the error log shows a different `known_hosts` path, pass that path to `-f` instead. Then, in the discovery client application, click **Test connection** for the server, rerun the scan, or wait for the next scheduled collection, which records the new host key automatically.
+
 ## Notes
 
 - Adapted from the official docs: the source turns enforcement of "Disable service account key creation" off without saying at which level, and gives no step to turn it back on. Service account keys are credentials; the text scopes the change to the project, and adds `gcloud resource-manager org-policies disable-enforce` / `enable-enforce` (gcloud 593.0.0 help, `gcp-foundation`). `gcp-foundation` also describes exempting resources with the `disableServiceAccountKeyCreation` tag instead of turning enforcement off (https://docs.cloud.google.com/iam/docs/troubleshoot-org-policies).
 - Deprecated: "Migration Center discovery client v5 reached end of sale on July 30, 2024, and was shut down on June 30, 2025." (https://docs.cloud.google.com/migration-center/docs/deprecations.md.txt, retrieved 2026-11-30). This page covers the current discovery client.
 - IAM in general and organization policies are covered by `gcp-foundation`.
-- Source: https://docs.cloud.google.com/migration-center/docs/troubleshooting/troubleshoot-discovery-client (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migration-center/docs/troubleshooting/troubleshoot-discovery-client (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

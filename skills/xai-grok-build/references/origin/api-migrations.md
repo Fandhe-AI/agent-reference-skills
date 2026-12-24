@@ -44,7 +44,7 @@ curl --request GET \
   --header 'Authorization: Bearer YOUR_ORIGIN_TOKEN'
 ```
 
-Job response shape:
+Job response shape (Get Mirror Transition Job). Transition Repo Mirror does not return the job at the top level: it returns `{ "repository": {...}, "job": {...} }`, so read the job ID from `job.id`:
 
 ```json
 {
@@ -93,9 +93,10 @@ Active-job response fields: `activeJob` (current job, absent when none) and `las
 
 - An Origin App can't request `repository:mirror:write` or `repository:mirror:delete`; it can request `repository:mirror:read` to read `mirror` on Get Repo and call the two job lookups with an installation token. You must also administer the repository on its upstream GitHub source; otherwise `403`.
 - Source inconsistency: the page introduction says to call these endpoints "as a Grok Build user, not from an Origin App", and each endpoint's **Auth** line (including Get Mirror Transition Job and Get Active Mirror Transition Job) says "Grok Build user credential", while the same page says an app "can request `repository:mirror:read` ... to call the two transition job lookups with an installation token". Read the intro and the table as covering the write operations (Transition, Detach); the two read-only job lookups also accept an installation token holding `repository:mirror:read`.
+- These are user policy scopes: Transition requires Write (`repository:mirror:write`), Detach requires Admin (`repository:mirror:delete`). Sign in with `origin auth login`, or pass a Grok Build API key through `origin api`.
 - A repository not in the transition's expected start state, or with an active transition job, returns `FailedPrecondition` (HTTP 400).
-- Detach is permanent through this API. For an `inbound` repository Origin waits up to 2 minutes for the last fetch from GitHub; failures return `FailedPrecondition` (HTTP 400), `Unavailable` (503), or `DeadlineExceeded` (408), and the repository stays mirrored. Detaching an already-detached repository succeeds without effect. Origin keeps the mirror's deploy key but doesn't use it.
-- Source: https://docs.grok.com/build/agents-window/api/origin/migrations (retrieved 2026-12-07)
+- Detach is permanent through this API. For an `inbound` repository Origin waits up to 2 minutes for the last fetch from GitHub; failures return `FailedPrecondition` (HTTP 400), `Unavailable` (503), or `DeadlineExceeded` (408), and the repository stays mirrored. Detaching an already-detached repository succeeds without effect; a repository that never had a mirror, or a detach that races another mirror-state change, returns `FailedPrecondition` (HTTP 400). When the GitHub App installation is gone or suspended, or the GitHub repository no longer exists, Origin detaches without a last fetch. Origin keeps the mirror's deploy key but doesn't use it.
+- Source: https://docs.grok.com/build/agents-window/api/origin/migrations (retrieved 2026-12-24)
 
 ## Related
 

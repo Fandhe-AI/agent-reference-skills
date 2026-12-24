@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Cloud Billing API (cloudbilling) | 139 schemas | [cloudbilling.md](./cloudbilling.md) |
+| Cloud Billing API (cloudbilling) | 79 schemas | [cloudbilling.md](./cloudbilling.md) |

@@ -49,7 +49,7 @@ For Dataflow templates that don't support the FlexRS pipeline option:
   - `autoscalingAlgorithm`: Cannot be used
   - `zone`: Cannot be specified; the service selects the zone in the `region`
   - `region`: Must be a Dataflow location
-  - Machine series: M2, M3 and H3 cannot be used for `workerMachineType` (Java), `machine_type` (Python) or `worker_machine_type` (Go)
+  - Machine series: M2, M3, H3 and Arm machine types cannot be used (FlexRS doesn't support Arm VMs) for `workerMachineType` (Java), `machine_type` (Python) or `worker_machine_type` (Go)
 - Billed resources:
   - Regular and preemptible CPUs
   - Memory
@@ -61,7 +61,7 @@ For Dataflow templates that don't support the FlexRS pipeline option:
 - Billing is a uniform discounted rate regardless of worker type; Dataflow Shuffle and Persistent Disk are not discounted. Prices are not copied; see the Dataflow pricing page.
 - Monitor in the console **Jobs** page (jobs not started show **Queued**) or the job's **Monitoring interface** page (**Job graph** shows "Graph will appear after a job starts"). Dataflow Prime doesn't support FlexRS.
 - The source shows Java, Python and Go option lists separately; the Go list matches Python except the machine option is `worker_machine_type`.
-- Source: https://docs.cloud.google.com/dataflow/docs/guides/flexrs (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dataflow/docs/guides/flexrs (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

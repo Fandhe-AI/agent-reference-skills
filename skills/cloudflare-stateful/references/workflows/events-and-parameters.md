@@ -122,7 +122,7 @@ Ways to pass parameters:
 
 - `WorkflowEvent` and `payload` are immutable; changes are not persisted across steps or restarts. Return state from `step.do`.
 - A type parameter on `WorkflowEvent` does not validate input, and typing the `Workflow` binding does not propagate types into the Workflow itself.
-- `waitForEvent` `type` accepts only letters, digits, `-`, and `_` (up to 100 characters); including `.` fails with `workflow.invalid_event_type`. Timeout range is 1 second to 365 days, default 24 hours. A timeout throws and fails the instance unless caught.
+- `waitForEvent` `type` accepts only letters, digits, `-`, and `_` (up to 100 characters); including `.` fails with `workflow.invalid_event_type`. Timeout range is 1 second to 5 years, default 24 hours. A timeout throws and fails the instance unless caught.
 - Events can be sent before the instance reaches `waitForEvent` (buffered, delivered on the matching `type`), but the instance must already exist. Events can also be sent with the REST API Events endpoint: https://developers.cloudflare.com/api/resources/workflows/subresources/instances/subresources/events/methods/create/ .
 - Calling `waitForEvent` multiple times with different `type` values lets you wait for several events; use control flow to wait conditionally.
 - Adapted from the official docs: the first `fetch` example now requires a bearer token (`TRIGGER_TOKEN`, rejected when unset) because the official handler creates an instance for any caller.
@@ -134,7 +134,7 @@ Ways to pass parameters:
 cf workflows instances create workflows-starter --body '{"params":{"some":"data"}}'
 ```
 - When an instance is created by a cron schedule configured on a Workflow, `event.schedule` includes the cron expression and the scheduled trigger time.
-- Source: https://developers.cloudflare.com/workflows/build/events-and-parameters/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workflows/build/events-and-parameters/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

@@ -42,7 +42,7 @@ Mode resolution order:
 run_conversation()
   1. Generate task_id if not provided
   2. Append user message to conversation history
-  3. Build or reuse cached system prompt (prompt_builder.py)
+  3. Build or reuse cached system prompt (system_prompt.py + prompt_builder.py)
   4. Check if preflight compression is needed (>50% context)
   5. Build API messages from conversation history
      - chat_completions: OpenAI format as-is

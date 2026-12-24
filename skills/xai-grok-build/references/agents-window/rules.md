@@ -159,19 +159,21 @@ Please reply in a concise style. Avoid unnecessary repetition or filler language
 | `docs/**/*.md, docs/**/*.mdx` | `.md` and `.mdx` files under `docs/` (comma-separated) |
 | `tailwind.config.*` | `tailwind.config` with any extension |
 
+Separate multiple patterns in `globs` with commas.
+
 ### Differences between surfaces
 
 | | Agents Window | Terminal UI |
 |---|---|---|
-| Files read | `.mdc` files in `.cursor/rules` | `*.md` files in `.grok/rules/`, plus `*.md` files in `.cursor/rules/` and `.claude/rules/` for compatibility |
+| Files read | `.mdc` files in `.cursor/rules` | `*.md` files in `.grok/rules/`, plus `*.md` and `.mdc` files in `.cursor/rules/` and `*.md` files in `.claude/rules/` for compatibility |
 | Plain `.md` in `.cursor/rules` | Ignored: no frontmatter to carry `description`, `globs`, or `alwaysApply` | Read |
-| `.mdc` in `.cursor/rules` | Read | Not read, so a rule set written for the Agents Window needs copying to `.grok/rules/` as `*.md` |
-| Activation | Four rule types: always, auto-attached by `globs`, agent-requested by `description`, or manual | Every rule loads every session, in full |
+| `.mdc` in `.cursor/rules` | Read | Read, except in subfolders |
+| Activation | Four rule types: always, auto-attached by `globs`, agent-requested by `description`, or manual | `.md` and always-apply `.mdc` rules load every session, in full. `.mdc` rules with `globs` or a `description` load as a pointer to the file; manual ones don't load |
 
 ## Notes
 
 - Four rule types: Project Rules (`.cursor/rules`, version-controlled), User Rules (global to your Grok Build environment, used by Agent (Chat); defined in **Customize → Rules**), Team Rules (managed from the dashboard; Team and Enterprise plans), and `AGENTS.md`.
-- Rule contents are included at the start of the model context. Project rules must use the `.mdc` extension. Rules you want on both surfaces need a copy in `.grok/rules/` as `*.md`, or their content in an `AGENTS.md`, which both surfaces read.
+- Rule contents are included at the start of the model context. Project rules must use the `.mdc` extension. The Terminal UI also reads the `.mdc` rules in `.cursor/rules`, except those in subfolders.
 - File mentions in a rule (for example `@migration-template.sql`) tell Agent where to look; the file's contents are not inlined into the prompt. Put anything that must always be in context directly in the rule body.
 - Create a rule with `/create-rule` in chat, or from **Customize** > **Rules** > **New** next to your project.
 - Best practices: keep rules under 500 lines; split large rules; provide concrete examples or referenced files; avoid vague guidance; reuse rules; reference files instead of copying contents. Avoid copying entire style guides, documenting every command, edge-case instructions, and duplicating the codebase. You can tag `@cursor` on a GitHub issue or PR to have Agent update a rule.
@@ -182,7 +184,7 @@ Please reply in a concise style. Avoid unnecessary repetition or filler language
 - FAQ: if a rule isn't applied, check the rule type (`Apply Intelligently` needs a description; `Apply to Specific Files` needs a matching pattern). Rules do not impact Tab or other AI features. You can ask the agent to create a rule.
 - The source text still contains Cursor names and paths (`.cursor/rules`, `.cursor-plugin/marketplace.json`, `@cursor`).
 - Distinct from Claude Code (CLAUDE.md and rules), OpenAI Codex, and OpenCode rules; this page describes Grok Build only.
-- Source: https://docs.grok.com/build/agents-window/rules (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/rules (retrieved 2026-12-24)
 
 ## Related
 

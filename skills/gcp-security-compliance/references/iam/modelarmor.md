@@ -69,8 +69,8 @@ This page gives no grant command: choose the least-privileged role that covers t
 | Permission | Roles |
 |---|---|
 | `modelarmor.callouts.invoke` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/modelarmor.admin`, `roles/modelarmor.editor`, `roles/securitycenter.admin`, `roles/modelarmor.calloutUser`, `roles/modelarmor.user` (+1 service agent role) |
-| `modelarmor.floorSettings.computeEffectiveFloorSetting` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/modelarmor.editor`, `roles/securitycenter.admin`, `roles/iam.supportUser`, `roles/modelarmor.floorSettingsAdmin` |
-| `modelarmor.floorSettings.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/modelarmor.editor`, `roles/securitycenter.admin`, `roles/iam.supportUser`, `roles/modelarmor.floorSettingsAdmin`, `roles/modelarmor.floorSettingsViewer` |
+| `modelarmor.floorSettings.computeEffectiveFloorSetting` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/modelarmor.editor`, `roles/securitycenter.admin`, `roles/iam.supportUser`, `roles/modelarmor.floorSettingsAdmin` (+2 service agent roles) |
+| `modelarmor.floorSettings.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/modelarmor.editor`, `roles/securitycenter.admin`, `roles/iam.supportUser`, `roles/modelarmor.floorSettingsAdmin`, `roles/modelarmor.floorSettingsViewer` (+2 service agent roles) |
 | `modelarmor.floorSettings.update` | `roles/admin`, `roles/owner`, `roles/securitycenter.admin`, `roles/modelarmor.floorSettingsAdmin` |
 | `modelarmor.locations.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/modelarmor.admin`, `roles/modelarmor.editor`, `roles/modelarmor.viewer`, `roles/securitycenter.admin`, `roles/iam.supportUser`, `roles/modelarmor.calloutUser`, `roles/modelarmor.floorSettingsAdmin`, `roles/modelarmor.floorSettingsViewer`, `roles/modelarmor.user` (+1 service agent role) |
 | `modelarmor.locations.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/modelarmor.admin`, `roles/modelarmor.editor`, `roles/modelarmor.viewer`, `roles/securitycenter.admin`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/modelarmor.calloutUser`, `roles/modelarmor.floorSettingsAdmin`, `roles/modelarmor.floorSettingsViewer`, `roles/modelarmor.user` (+1 service agent role) |
@@ -88,7 +88,7 @@ This page gives no grant command: choose the least-privileged role that covers t
 
 ## Notes
 
-- Roles and permissions of the `modelarmor` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `modelarmor` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/modelarmor (CC BY 4.0; https://developers.google.com/site-policies)
 

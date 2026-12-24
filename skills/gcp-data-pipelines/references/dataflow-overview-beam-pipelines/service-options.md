@@ -46,6 +46,7 @@ Adapted (not in the official docs): the source showed `additionalExperiments : [
 
 | Option | Description |
 |---|---|
+| `auto_vm_selection_machine_families` | Restricts Auto VM Selection to specific Compute Engine machine families and sets their priority order. Specify the machine families as a parameter to the flag. Separate priority ranks with a semicolon (`;`), and separate equally preferred machine families with a vertical bar (`\|`). Use the following format: `--dataflow_service_options="auto_vm_selection_machine_families=MACHINE_FAMILIES"` Replace `MACHINE_FAMILIES` with your ranked list of machine families. For more information, see [Specify machine families](https://docs.cloud.google.com/dataflow/docs/guides/auto-vm-selection#machine-families). |
 | `block_project_ssh_keys` | Prevents VMs from accepting SSH keys that are stored in project metadata. For more information, see [Restrict SSH keys from VMs](https://docs.cloud.google.com/compute/docs/connect/restrict-ssh-keys#block-keys). |
 | `disable_image_streaming` | Fully download containers up-front instead of downloading their content as needed. This option is the opposite of `enable_image_streaming`. |
 | `enable_confidential_compute` | Enables Confidential VM with AMD Secure Encryption Virtualization (SEV) on Dataflow worker VMs. For more information, see [Confidential Computing concepts](https://docs.cloud.google.com/confidential-computing/confidential-vm/docs/about-cvm). This service option is not compatible with Dataflow Prime or worker accelerators. You must specify a [supported machine type](https://docs.cloud.google.com/confidential-computing/confidential-vm/docs/os-and-machine-type). When this option is enabled, the job incurs additional flat per-vCPU and per-GB costs. For more information, see [Dataflow pricing](https://docs.cloud.google.com/dataflow/pricing#confidential_vm). |
@@ -56,7 +57,6 @@ Adapted (not in the official docs): the source showed `additionalExperiments : [
 | `enable_google_cloud_heap_sampling` | Enable heap profiling. For more information, see [Monitoring pipeline performance using Cloud Profile](https://docs.cloud.google.com/dataflow/docs/guides/profiling-a-pipeline). |
 | `enable_google_cloud_profiler` | Enable performance profiling. For more information, see [Monitoring pipeline performance using Cloud Profile](https://docs.cloud.google.com/dataflow/docs/guides/profiling-a-pipeline). |
 | `enable_image_streaming` | Download container content as-needed instead of downloading their full content up-front. This option improves startup time and autoscaling latency for pipelines using custom containers that can process data before their full content is available. You must have the [Container File System API](https://console.cloud.google.com/marketplace/product/google/containerfilesystem.googleapis.com) enabled to benefit from this option. For more information, see [Dataflow container image streaming](https://docs.cloud.google.com/dataflow/docs/guides/run-custom-container#container_image_streaming). |
-| `enable_preflight_validation` | When you run your pipeline on Dataflow, before the job launches, Dataflow performs validation checks on the pipeline. This option is enabled by default. To disable pipeline validation, set this option to `false`. For more information, see [Pipeline validation](https://docs.cloud.google.com/dataflow/docs/guides/deploying-a-pipeline#validation). |
 | `enable_prime` | Enable Dataflow Prime for this job. To explicitly disable Dataflow Prime, set this option to `false`. For more information, see [Use Dataflow Prime](https://docs.cloud.google.com/dataflow/docs/guides/enable-dataflow-prime). |
 | `enable_streaming_engine_resource_based_billing` | Enable resource-based billing for this job. For more information, see [Pricing](https://docs.cloud.google.com/dataflow/docs/streaming-engine#pricing) in "Use Streaming Engine for streaming jobs." |
 | `graph_validate_only` | Runs a job graph validation check to verify whether a replacement job is valid. For more information, see [Validate a replacement job](https://docs.cloud.google.com/dataflow/docs/guides/updating-a-pipeline#validate). |
@@ -89,11 +89,12 @@ Adapted (not in the official docs): the source showed `additionalExperiments : [
 - With gcloud, service options are passed through `--additional-experiments`; in the REST API through the `additionalExperiments` field of `RuntimeEnvironment` / `FlexTemplateRuntimeEnvironment`.
 - Adapted from the official docs: the gcloud example `gcloud dataflow jobs run JOB_NAME --additional-experiments=SERVICE_OPTION` lacked the required `--gcs-location` flag (per gcloud 593.0.0 help) and `--region`.
 - Corrected from the official docs: the REST fragment `{ additionalExperiments : ["SERVICE_OPTION"] ... }` is not valid JSON (unquoted key, `...`).
-- Costly or disruptive options (`enable_confidential_compute`, GPU / TPU `worker_accelerator`, `min_num_workers`, `max_dataflow_custom_metrics_override`) affect cost; try them in a disposable project first. `enable_preflight_validation=false` disables validation checks.
-- Deprecated GPUs: "NVIDIA T4 and P4 GPUs are deprecated on Dataflow and will reach End of Life on August 1, 2027." (https://docs.cloud.google.com/dataflow/docs/deprecations, retrieved 2026-11-28; relevant to `worker_accelerator`).
+- Costly or disruptive options (`enable_confidential_compute`, GPU / TPU `worker_accelerator`, `min_num_workers`, `max_dataflow_custom_metrics_override`) affect cost; try them in a disposable project first.
+- Deprecated GPUs: "NVIDIA T4 and P4 GPUs are deprecated on Dataflow and will reach End of Life on August 1, 2027." (https://docs.cloud.google.com/dataflow/docs/gpu/gpu-support, retrieved 2026-12-24; relevant to `worker_accelerator`).
+- `enable_preflight_validation` is no longer listed in the source (retrieved 2026-12-24).
 - Prices are not copied; see the Dataflow pricing page.
 - The source shows the same syntax for Python and Go (`--dataflow_service_options=SERVICE_OPTION`).
-- Source: https://docs.cloud.google.com/dataflow/docs/reference/service-options (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dataflow/docs/reference/service-options (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

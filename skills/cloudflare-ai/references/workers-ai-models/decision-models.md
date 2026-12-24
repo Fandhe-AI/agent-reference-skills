@@ -1,8 +1,8 @@
 ---
-source: https://developers.cloudflare.com/workers-ai/models/clef/, https://developers.cloudflare.com/workers-ai/models/clef-flash/, https://developers.cloudflare.com/workers-ai/models/clef-omni/, https://developers.cloudflare.com/workers-ai/models/clairic/
+source: https://developers.cloudflare.com/workers-ai/models/clef-2/, https://developers.cloudflare.com/workers-ai/models/clef/, https://developers.cloudflare.com/workers-ai/models/clef-flash/, https://developers.cloudflare.com/workers-ai/models/clef-omni/, https://developers.cloudflare.com/workers-ai/models/clairic/
 ---
 
-# Decision Models (Clef and Clairic)
+# Decision Models (Clef, Clef 2, and Clairic)
 
 Cloudflare-authored "System One"-style models that take a `state` plus typed questions or fields and return probabilities and typed answers instead of free text. They are listed under Text Generation on the Workers AI site.
 
@@ -101,20 +101,21 @@ export default {
 
 | Model ID | Provider | Context window | Properties as stated | Unit pricing |
 |----------|----------|----------------|----------------------|--------------|
+| `@cf/cloudflare/clef-2` | Cloudflare | 65,536 tokens | Vision, Zero data retention; second-generation mixture-of-experts; reads text, JSON, up to 32 images (no audio or video) | $0.24 per M input tokens |
 | `@cf/cloudflare/clef` | Cloudflare | 65,536 tokens | Vision, Zero data retention; 27B multimodal | $0.24 per M input tokens |
 | `@cf/cloudflare/clef-flash` | Cloudflare | 24,576 tokens | Vision, Zero data retention; fast 9B multimodal | $0.038 per M input tokens |
 | `@cf/cloudflare/clef-omni` | Cloudflare | 64,000 tokens | Vision, Zero data retention; 30B mixture-of-experts (3B active); reads text, JSON, images, audio, video | $0.15 per M input tokens |
 | `@cf/cloudflare/clairic` | Cloudflare | 65,536 tokens | Vision, Zero data retention; preview model | $0.24 per M input tokens |
 | `@cf/cloudflare/clairic-flash` | Cloudflare | 65,536 tokens | Vision, Zero data retention; faster, lower-priced Clairic variant (early research preview); same input schema as Clairic with selector `clairic-flash` | $0.10 per M input tokens |
 
-### Clef family input (`clef`, `clef-flash`, `clef-omni`)
+### Clef family input (`clef`, `clef-2`, `clef-flash`, `clef-omni`)
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| model | string | clef-omni (clef-omni page only) | Required. Selector. clef page: pattern `^\s*(clef\|clef-flash)\s*$`, "clef" for `@cf/cloudflare/clef`, "clef-flash" for `@cf/cloudflare/clef-flash`. clef-omni: pattern `^\s*clef-omni\s*$`. |
+| model | string | clef-2 (`clef-2`), clef-omni (`clef-omni`); none for `clef` and `clef-flash` | Required. Selector. clef page: pattern `^\s*(clef\|clef-flash)\s*$`, "clef" for `@cf/cloudflare/clef`, "clef-flash" for `@cf/cloudflare/clef-flash`. clef-omni: pattern `^\s*clef-omni\s*$`. clef-2: pattern `^\s*clef-2\s*$`. |
 | state | string or object/array | — | Required. Content to evaluate: a string, or structured data such as records, chat logs, or application state. Long text state is truncated to fit the model's token limit. |
 | questions | object | — | Required, 1 to 64 properties. Map of question id to a typed question (`noul`, `choice`, or `score`). Ids may use letters, digits, `_`, `.`, `-` (max 100 chars). Answers are returned under the same ids. |
-| images | array | — | maxItems 4. Optional embedded PNG, JPEG, or WebP images placed before the state (4 MiB and 16 megapixels each, 8 MiB total decoded). Remote URLs are not accepted. Whole request body max 13 MiB (clef, clef-flash). |
+| images | array | — | Optional embedded PNG, JPEG, or WebP images placed before the state. Remote URLs are not accepted. clef-2: maxItems 32, 16 MiB total decoded; audio and video are not supported (use clef-omni). clef, clef-flash, clef-omni: maxItems 4; 4 MiB and 16 megapixels each, 8 MiB total decoded. Whole request body max 13 MiB (clef, clef-flash). |
 | audio | array | — | clef-omni only. maxItems 4; 8 MiB and 300 seconds each. Audio and video together at most 16 MiB decoded. |
 | videos | array | — | clef-omni only. maxItems 2; 16 MiB and 60 seconds each, sampled at 2 frames per second. |
 
@@ -145,6 +146,7 @@ Output: `model`, `answers` (one per field; `value` is null when the input does n
 - Clairic field types now include `text`, `number`, `compute` (a number derived from the input), `date`, `time`, `datetime`, `duration`, `boolean`, `enum`, `object`, `list`, `estimate`, `forecast`. Field keys: `instructions`, `nullable` (default true; `compute` requires true), `unit`, `integer`, `decimals`, `knowledge` (text and number only; allows prior-knowledge answers; not with `source_only`), `source_only` (number and date only; not with `null_threshold` or `knowledge`), `minLength` / `maxLength` / `pattern` (text), `minimum` / `maximum` / `exclusiveMinimum` / `exclusiveMaximum` (number), `enum`, `properties` (object fields; property types text, number, boolean, enum), `items` (`text`, `number`, `date`, or an object item spec), `max_items`, `min` / `max` / `step` / `scale` / `null_threshold` / `horizon` / `interval`.
 - Concepts: decision models evaluate supplied state against questions with predefined answer spaces (urgent or not, which team, how severe) and return typed answers with probabilities. `noul` returns a 0 to 1 probability (no `confidence` field; near 0.5 means uncertain). `choice` returns the top option, per-option probabilities, and confidence (include a fallback such as `other`, which does not guarantee safe abstention). `score` returns level probabilities (levels indexed from 0), confidence, and a probability-weighted, possibly fractional level; inspect the whole distribution because different distributions can give the same weighted score. Jev 1.14 adds a beta `box` question (not for production).
 - Interpretation and limits: typed output does not guarantee correctness; probabilities and `confidence` (a statistic of the distribution shape) are estimates that need evaluation on your own labeled data; allowed options constrain output but may omit the right category; do not assume separate questions are statistically independent or multiply their probabilities; keep deterministic checks and business rules in application code; the model does not fetch external data or trigger side effects; choose human review for uncertain or irreversible decisions. Jev models (`typesafe/jev`, `typesafe/jev-1.14.0`, via AI Gateway `/ai/run`) are third-party decision models.
+- `clef-2` values are from its model page and https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/ (pin 41582ade / fetched 2026-12-23); Clef 2 uses the same System One API as Clef and costs the same.
 
 ## Related
 

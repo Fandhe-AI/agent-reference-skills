@@ -97,7 +97,7 @@ db.collection("restaurants").where("category", "==", "burgers")
 
 ## Notes
 
-- Automatic indexes: ascending and descending for each non-array, non-map field (and each map subfield, recursively), ascending / descending plus array-contains for arrays. Collection group scope is not maintained by default.
+- Automatic indexes: ascending and descending for each field, also for a whole map and a whole array; array-contains for each array. Map subfields are indexed recursively: ascending and descending for subfields that are neither arrays nor maps, array-contains for array subfields. Collection group scope is not maintained by default.
 - Exemptions override automatic indexing per field (`*` covers all fields of a collection group); subfields inherit a map's exemption. Exempted fields can still be in manual indexes.
 - A manual index can contain at most one array field. A missing-index error message includes a link that creates it; indexes can also be managed in the console or Firebase CLI.
 - Indexes get a final sort on `__name__` (full path), in the direction of the last sorted field; other directions need their own index.

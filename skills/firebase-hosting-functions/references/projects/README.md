@@ -12,7 +12,7 @@
 | Choose and manage roles | Comparison of the role types | [iam-roles.md](./iam-roles.md) |
 | Basic roles | Owner, Editor, Viewer | [iam-roles-basic.md](./iam-roles-basic.md) |
 | Predefined roles | Firebase-level, category, and product-level roles | [iam-roles-predefined.md](./iam-roles-predefined.md) |
-| Predefined roles for all products | Firebase Admin, Firebase Viewer, SDK service agent roles | [iam-roles-predefined-all-products.md](./iam-roles-predefined-all-products.md) |
+| Predefined roles for all products | Firebase Admin and Firebase Viewer roles | [iam-roles-predefined-all-products.md](./iam-roles-predefined-all-products.md) |
 | Predefined roles for product categories | Develop, Quality, Grow, and Analytics roles | [iam-roles-predefined-category.md](./iam-roles-predefined-category.md) |
 | Product-level predefined roles | Admin and Viewer roles of each product, roles for Hosting deployments | [iam-roles-predefined-product.md](./iam-roles-predefined-product.md) |
 | Custom roles | Custom role from a YAML file, required permissions | [iam-roles-custom.md](./iam-roles-custom.md) |

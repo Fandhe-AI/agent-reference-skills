@@ -48,6 +48,7 @@ const worker = new Worker(
 
 | Metric Name | Description |
 |-------------|-------------|
+| `bullmq.jobs.added` | `Queue.add` / `Queue.addBulk` / `FlowProducer` で追加されたジョブ数（6.9.0+） |
 | `bullmq.jobs.completed` | 正常に完了したジョブ数 |
 | `bullmq.jobs.failed` | 全リトライ後に失敗したジョブ数 |
 | `bullmq.jobs.delayed` | delayed 状態に移行したジョブ数（リトライ遅延含む） |
@@ -82,7 +83,9 @@ const worker = new Worker(
 | Attribute | Description |
 |-----------|-------------|
 | `bullmq.job.name` | ジョブ名 |
-| `bullmq.job.status` | ジョブの状態 |
+| `bullmq.job.state` | ジョブの状態（completed, failed, delayed, retried, waiting, waiting-children）。`bullmq.jobs.added` には付かない |
+
+`bullmq.jobs.added` の属性は `bullmq.queue.name`、`bullmq.job.name`、カスタム属性（Notes 参照）。
 
 ### ゲージ属性（`bullmq.queue.jobs` のみ）
 
@@ -201,13 +204,79 @@ const telemetry = new BullMQOtel({
 });
 ```
 
-## 注意点
+## Notes
 
 - メトリクス収集は `enableMetrics: true` で明示的に有効にする必要があります（デフォルト: false）
 - MeterProvider は BullMQ インスタンス作成前にセットアップしてください
 - カスタムメトリクスオプションを使用すると、BullMQ のデフォルトオプションは無視されます
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/telemetry/metrics.md (tag v6.9.1, fetched 2026-12-23).
 
-## 関連
+### Measuring the job addition rate (6.9.0+)
+
+`bullmq.jobs.added` is incremented every time a job is stored through `Queue.add` or `Queue.addBulk`. In `addBulk` every stored job is counted individually, so if only part of a bulk is stored, only those jobs are counted. Jobs that fail validation or fail to be stored are not counted. Jobs created through `FlowProducer.add` and `FlowProducer.addBulk` are counted as well, using the name of the queue each job was added to as `bullmq.queue.name`.
+
+PromQL example:
+
+```text
+sum by (bullmq_job_name) (rate(bullmq_jobs_added_total[5m]))
+```
+
+You can add more dimensions with the `jobsAddedMetricAttributes` option of `Queue` and `FlowProducer`, either as a static object or as a function evaluated for each added job. The function receives the job `name`, its `data` and its `opts`:
+
+```typescript
+// Static attributes
+const queue = new Queue('myQueue', {
+  connection,
+  telemetry,
+  jobsAddedMetricAttributes: { 'app.tenant': 'acme' },
+});
+
+// Attributes computed per job
+const tenantQueue = new Queue('myQueue', {
+  connection,
+  telemetry,
+  jobsAddedMetricAttributes: ({ name, data, opts }) => ({
+    'app.tenant': data.tenant,
+    'app.priority': opts?.priority ?? 0,
+  }),
+});
+```
+
+The same option is available on `FlowProducer`. It applies to every job of the flow (parents and children, whatever their queue):
+
+```typescript
+import { FlowProducer } from 'bullmq';
+
+// Static attributes
+const flowProducer = new FlowProducer({
+  connection,
+  telemetry,
+  jobsAddedMetricAttributes: { 'app.tenant': 'acme' },
+});
+
+// Attributes computed per job of the flow
+const flowProducerWithFn = new FlowProducer({
+  connection,
+  telemetry,
+  jobsAddedMetricAttributes: ({ name, data, opts }) => ({
+    'app.tenant': data.tenant,
+    'app.priority': opts?.priority ?? 0,
+  }),
+});
+
+await flowProducer.add({
+  name: 'parentJob',
+  queueName: 'parentQueue',
+  data: { tenant: 'acme' },
+  children: [
+    { name: 'childJob', queueName: 'childQueue', data: { tenant: 'acme' } },
+  ],
+});
+```
+
+`bullmq.queue.name` and `bullmq.job.name` cannot be overridden. If the function throws, the job is still added and the error is emitted as an `error` event on the `Queue` or `FlowProducer`. Every distinct combination of attribute values creates a new time series: avoid high-cardinality values such as job ids or user ids, and be careful with values taken from `data`.
+
+## Related
 
 - [./telemetry.md](./telemetry.md) — テレメトリの概要
 - [./traces.md](./traces.md) — 分散トレースの実装

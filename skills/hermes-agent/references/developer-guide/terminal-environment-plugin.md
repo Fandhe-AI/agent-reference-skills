@@ -129,17 +129,7 @@ A hosted deployment runs many tenants' agents in one Hermes process, each agent'
 
 ### File tools and the host filesystem
 
-`read_file`, `write_file`, `patch` and `search_files` go through your environment's `execute()`, so they see exactly the files your commands see. The exception is an environment declaring `uses_host_filesystem = True` (only the built-in `LocalEnvironment` does): there the file tools read, write and search the host directly, run the bundled ripgrep, stat paths on the host, write oversized tool output to `~/.hermes/cache/spillover` and enable LSP diagnostics. A backend that subclasses `LocalEnvironment` to confine its commands (a bubblewrap or other host sandbox) inherits `True` and must turn it off, or the file tools bypass the sandbox:
-
-```python
-from tools.environments.local import LocalEnvironment
-
-
-class AcmeJailEnvironment(LocalEnvironment):
-    uses_host_filesystem = False  # file tools run inside the jail, via execute()
-```
-
-Leave it unset on backends that don't subclass `LocalEnvironment` (default `False`). Hermes v0.22.5 and earlier ignore the attribute and use the host fast path for every `LocalEnvironment` subclass, so pin `requires_hermes` past that.
+`read_file`, `write_file`, `patch` and `search_files` go through your environment's `execute()`, so they see exactly the files your commands see. The exception is an environment declaring `uses_host_filesystem = True` (only the built-in `LocalEnvironment` does): there the file tools read, write and search the host directly, run the bundled ripgrep, stat paths on the host, write oversized tool output to `~/.hermes/cache/spillover` and enable LSP diagnostics. For a new sandbox backend, implement the environment contract and leave `uses_host_filesystem` unset (the default is `False`). An existing plugin that subclasses `LocalEnvironment` to confine its commands must set `uses_host_filesystem = False` explicitly, otherwise it inherits `True` and the file tools bypass the sandbox. `terminal_backends.local.LocalEnvironment` (formerly `tools.environments.local.LocalEnvironment`) is an internal class, not part of the published plugin API; `hermes plugins validate` warns about importing it, so pin `requires_hermes` tightly if you depend on it. Hermes v0.22.5 and earlier ignore the attribute and use the host fast path for every `LocalEnvironment` subclass, so pin `requires_hermes` past that.
 
 ### Images
 

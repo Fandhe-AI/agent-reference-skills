@@ -112,7 +112,7 @@ For another person's session, open the app with `?firebase_telemetry_debug=true`
 - Records of sampled sessions carry `session.sampling.rate`; debug sessions also carry `session.sampling.forced = true`.
 - The Owner and Editor roles include both permissions.
 - For an exclusion filter, the official page shows `sample(insert_id, 0.5)`. The Logging query language names this field `insertId`: use `severity=ERROR AND sample(insertId, 0.5)`, and test it in Logs Explorer first.
-- Official example correction (SDK 0.2.1): `priority: 'IMMEDIATE'` is stored as an ordinary custom attribute and does not change the upload; only `flush()` does. `flush()` also resolves when the upload fails.
+- Official example correction (SDK 0.2.1): `priority: 'IMMEDIATE'` is stored as an ordinary custom attribute and does not change the upload. Records are uploaded in batches automatically; call `flush()` to upload at once. `flush()` also resolves when the upload fails.
 - Do not reload unconditionally after a startup error; the page can end up in a reload loop.
 - Handled exceptions and custom keys: [Customize crash reports](./customize-crash-reports.md).
 - `--fail-with-body` needs curl 7.76.0 or later. Paths, methods, and `updateMask` match the v1alpha discovery document (revision 20261213). The commands were not run.

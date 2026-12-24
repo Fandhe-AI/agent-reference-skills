@@ -74,6 +74,8 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `securityhub:CreateFindingAggregator` | Grants permission to create a finding aggregator, which contains the cross-Region finding aggregation configuration | Write | not listed | not listed |
 | `securityhub:CreateInsight` | Grants permission to create insights in Security Hub. Insights are collections of related findings | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:CreateMembers` | Grants permission to create member accounts in Security Hub | Write | hub | `aws:ResourceTag/${TagKey}` |
+| `securityhub:CreateProviderDeployment` | Grants permission to create a provider deployment | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
+| `securityhub:CreateProviderTenant` | Grants permission to create a provider tenant | Write | not listed | `aws:RequestTag/${TagKey}`, `aws:TagKeys` |
 | `securityhub:CreateTicketV2` | Grants permission to create ticket for a selected OCSF finding | Write | connectorv2 | `aws:ResourceTag/${TagKey}` |
 | `securityhub:DeclineInvitations` | Grants permission to decline Security Hub invitations to become a member account | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:DeleteActionTarget` | Grants permission to delete custom actions in Security Hub | Write | hub | `aws:ResourceTag/${TagKey}` |
@@ -86,6 +88,8 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `securityhub:DeleteInsight` | Grants permission to delete insights from Security Hub | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:DeleteInvitations` | Grants permission to delete Security Hub invitations to become a member account | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:DeleteMembers` | Grants permission to delete Security Hub member accounts | Write | hub | `aws:ResourceTag/${TagKey}` |
+| `securityhub:DeleteProviderDeployment` | Grants permission to delete a provider deployment | Write | provider-deployment\* | `aws:ResourceTag/${TagKey}` |
+| `securityhub:DeleteProviderTenant` | Grants permission to delete a provider tenant | Write | provider-tenant\* | `aws:ResourceTag/${TagKey}` |
 | `securityhub:DescribeActionTargets` | Grants permission to retrieve a list of custom actions using the API | Read | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:DescribeHub` | Grants permission to retrieve information about the hub resource in your account | Read | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:DescribeOrganizationConfiguration` | Grants permission to describe the organization configuration for Security Hub | Read | hub | `aws:ResourceTag/${TagKey}` |
@@ -126,6 +130,8 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `securityhub:GetInvitationsCount` | Grants permission to retrieve the count of Security Hub membership invitations sent to the account | Read | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:GetMasterAccount` | Grants permission to retrieve details about the Security Hub master account | Read | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:GetMembers` | Grants permission to retrieve the details of Security Hub member accounts | Read | hub | `aws:ResourceTag/${TagKey}` |
+| `securityhub:GetProviderDeployment` | Grants permission to retrieve details for a provider deployment | Read | provider-deployment\* | `aws:ResourceTag/${TagKey}` |
+| `securityhub:GetProviderTenant` | Grants permission to retrieve details for a provider tenant | Read | provider-tenant\* | `aws:ResourceTag/${TagKey}` |
 | `securityhub:GetRecommendedPolicyV2` | Grants permission to retrieve policy recommendations for an OCSF finding | Read | hubv2\* | `aws:ResourceTag/${TagKey}` |
 | `securityhub:GetRemediationsV2` | Grants permission to retrieve a list of remediation targets and their metadata | Read | hubv2\* | `aws:ResourceTag/${TagKey}` |
 | `securityhub:GetResourcesStatisticsV2` | Grants permission to retrieve aggregate statistics about resources | Read | hubv2 | `aws:ResourceTag/${TagKey}` |
@@ -151,14 +157,18 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `securityhub:ListInvitations` | Grants permission to retrieve the Security Hub invitations sent to the account | List | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:ListMembers` | Grants permission to retrieve details about Security Hub member accounts associated with the administrator account | List | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:ListOrganizationAdminAccounts` | Grants permission to list the Security Hub administrator accounts for your organization | List | hub | `aws:ResourceTag/${TagKey}` |
+| `securityhub:ListProviderDeployments` | Grants permission to retrieve a list of provider deployments and their metadata for the calling account | List | not listed | not listed |
+| `securityhub:ListProviderTenants` | Grants permission to retrieve a list of provider tenants and their metadata for the calling account | List | not listed | not listed |
 | `securityhub:ListSecurityControlDefinitions` | Grants permission to retrieve a list of security control definitions, which contain details for security controls in the current region | List | not listed | not listed |
 | `securityhub:ListStandardsControlAssociations` | Grants permission to list the enablement status of a security control in standards | List | not listed | not listed |
-| `securityhub:ListTagsForResource` | Grants permission to list of tags associated with a resource | Read | automation-rule, configuration-policy, hub | `aws:ResourceTag/${TagKey}` |
+| `securityhub:ListTagsForResource` | Grants permission to list of tags associated with a resource | Read | automation-rule, configuration-policy, hub, provider-deployment, provider-tenant | `aws:ResourceTag/${TagKey}` |
+| `securityhub:PutProviderParameters` | Grants permission to submit provider parameters for a provider provisioning signal | Write | not listed | not listed |
 | `securityhub:StartConfigurationPolicyAssociation` | Grants permission to associate a configuration policy with a member account or organizational unit in the calling account's organization | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:StartConfigurationPolicyDisassociation` | Grants permission to remove a configuration policy association from a member account or organizational unit in the calling account's organization | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:StartExportJobV2` | Grants permission to start an export job | Write | hubv2 | `aws:ResourceTag/${TagKey}` |
-| `securityhub:TagResource` | Grants permission to add tags to a Security Hub resource | Tagging, Write | aggregatorv2, automation-rule, automation-rulev2, configuration-policy, connector, connectorv2, hub, hubv2 | `aws:ResourceTag/${TagKey}` |
-| `securityhub:UntagResource` | Grants permission to remove tags from a Security Hub resource | Tagging, Write | aggregatorv2, automation-rule, automation-rulev2, configuration-policy, connector, connectorv2, hub, hubv2 | `aws:ResourceTag/${TagKey}` |
+| `securityhub:StartProviderDeployment` | Grants permission to start a provider deployment | Write | provider-deployment\* | `aws:ResourceTag/${TagKey}` |
+| `securityhub:TagResource` | Grants permission to add tags to a Security Hub resource | Tagging, Write | aggregatorv2, automation-rule, automation-rulev2, configuration-policy, connector, connectorv2, hub, hubv2, provider-deployment, provider-tenant | `aws:ResourceTag/${TagKey}` |
+| `securityhub:UntagResource` | Grants permission to remove tags from a Security Hub resource | Tagging, Write | aggregatorv2, automation-rule, automation-rulev2, configuration-policy, connector, connectorv2, hub, hubv2, provider-deployment, provider-tenant | `aws:ResourceTag/${TagKey}` |
 | `securityhub:UpdateActionTarget` | Grants permission to update custom actions in Security Hub | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:UpdateAggregatorV2` | Grants permission to update an aggregatorV2, which configures data aggregation across Regions | Write | aggregatorv2\* | `aws:ResourceTag/${TagKey}` |
 | `securityhub:UpdateAutomationRuleV2` | Grants permission to update an automation rule V2 in Security Hub based on rule Amazon Resource Name (ARN) and input parameters | Write | automation-rulev2\* | `aws:ResourceTag/${TagKey}` |
@@ -169,6 +179,8 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `securityhub:UpdateFindings` | Grants permission to update Security Hub findings | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:UpdateInsight` | Grants permission to update insights in Security Hub | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:UpdateOrganizationConfiguration` | Grants permission to update the organization configuration for Security Hub | Write | hub | `aws:ResourceTag/${TagKey}` |
+| `securityhub:UpdateProviderDeployment` | Grants permission to update the configuration of a provider deployment | Write | provider-deployment\* | `aws:ResourceTag/${TagKey}` |
+| `securityhub:UpdateProviderTenant` | Grants permission to update a provider tenant | Write | provider-tenant\* | `aws:ResourceTag/${TagKey}` |
 | `securityhub:UpdateSecurityControl` | Grants permission to update properties of a specific security control identified by ID or ARN | Write | not listed | not listed |
 | `securityhub:UpdateSecurityHubConfiguration` | Grants permission to update Security Hub configuration | Write | hub | `aws:ResourceTag/${TagKey}` |
 | `securityhub:UpdateSecurityHubV2` | Grants permission to update a Security Hub V2 resource configuration | Write | hubv2\* | `aws:ResourceTag/${TagKey}` |
@@ -205,6 +217,8 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `hub` | `arn:${Partition}:securityhub:${Region}:${Account}:hub/default` | `aws:ResourceTag/${TagKey}` |
 | `hubv2` | `arn:${Partition}:securityhub:${Region}:${Account}:hubv2/${HubV2Id}` | `aws:ResourceTag/${TagKey}` |
 | `product` | `arn:${Partition}:securityhub:${Region}:${Account}:product/${Company}/${ProductId}` | not listed |
+| `provider-deployment` | `arn:${Partition}:securityhub:${Region}:${Account}:provider-deployment/${DeploymentId}` | `aws:ResourceTag/${TagKey}` |
+| `provider-tenant` | `arn:${Partition}:securityhub:${Region}:${Account}:provider-tenant/${TenantId}` | `aws:ResourceTag/${TagKey}` |
 
 ### Condition keys
 
@@ -258,6 +272,8 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `DeleteInsight` | not listed | `securityhub:DeleteInsight` |
 | `DeleteInvitations` | not listed | `securityhub:DeleteInvitations` |
 | `DeleteMembers` | not listed | `securityhub:DeleteMembers` |
+| `DeleteProviderDeployment` | not listed | `securityhub:DeleteProviderDeployment` |
+| `DeleteProviderTenant` | not listed | `securityhub:DeleteProviderTenant` |
 | `DescribeActionTargets` | not listed | `securityhub:DescribeActionTargets` |
 | `DescribeHub` | not listed | `securityhub:DescribeHub` |
 | `DescribeOrganizationConfiguration` | not listed | `securityhub:DescribeOrganizationConfiguration` |
@@ -300,6 +316,8 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `GetInvitationsCount` | not listed | `securityhub:GetInvitationsCount` |
 | `GetMasterAccount` | not listed | `securityhub:GetMasterAccount` |
 | `GetMembers` | not listed | `securityhub:GetMembers` |
+| `GetProviderDeployment` | not listed | `securityhub:GetProviderDeployment` |
+| `GetProviderTenant` | not listed | `securityhub:GetProviderTenant` |
 | `GetRecommendedPolicyV2` | not listed | `securityhub:GetRecommendedPolicyV2` |
 | `GetRemediationsV2` | not listed | `securityhub:GetRemediationsV2` |
 | `GetResourcesStatisticsV2` | not listed | `securityhub:GetResourcesStatisticsV2` |
@@ -325,12 +343,16 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `ListInvitations` | not listed | `securityhub:ListInvitations` |
 | `ListMembers` | not listed | `securityhub:ListMembers` |
 | `ListOrganizationAdminAccounts` | not listed | `securityhub:ListOrganizationAdminAccounts` |
+| `ListProviderDeployments` | not listed | `securityhub:ListProviderDeployments` |
+| `ListProviderTenants` | not listed | `securityhub:ListProviderTenants` |
 | `ListSecurityControlDefinitions` | not listed | `securityhub:ListSecurityControlDefinitions` |
 | `ListStandardsControlAssociations` | not listed | `securityhub:DescribeStandardsControls`, `securityhub:ListStandardsControlAssociations` |
 | `ListTagsForResource` | not listed | `securityhub:ListTagsForResource` |
+| `PutProviderParameters` | not listed | `securityhub:PutProviderParameters` |
 | `StartConfigurationPolicyAssociation` | not listed | `securityhub:StartConfigurationPolicyAssociation` |
 | `StartConfigurationPolicyDisassociation` | not listed | `securityhub:StartConfigurationPolicyDisassociation` |
 | `StartExportJobV2` | not listed | `securityhub:GetFindings`, `securityhub:StartExportJobV2` |
+| `StartProviderDeployment` | not listed | `securityhub:StartProviderDeployment` |
 | `TagResource` | not listed | `securityhub:TagResource` |
 | `UntagResource` | not listed | `securityhub:UntagResource` |
 | `UpdateActionTarget` | not listed | `securityhub:UpdateActionTarget` |
@@ -343,15 +365,19 @@ Snippet taken from https://docs.aws.amazon.com/securityhub/latest/userguide/sh_s
 | `UpdateFindings` | not listed | `securityhub:UpdateFindings` |
 | `UpdateInsight` | not listed | `securityhub:UpdateInsight` |
 | `UpdateOrganizationConfiguration` | not listed | `securityhub:UpdateOrganizationConfiguration` |
+| `UpdateProviderDeployment` | not listed | `securityhub:UpdateProviderDeployment` |
+| `UpdateProviderTenant` | not listed | `securityhub:UpdateProviderTenant` |
 | `UpdateSecurityControl` | not listed | `securityhub:UpdateSecurityControl`, `securityhub:UpdateStandardsControl` |
 | `UpdateSecurityHubConfiguration` | not listed | `securityhub:UpdateSecurityHubConfiguration` |
+| `UpdateSecurityHubV2` | not listed | `securityhub:UpdateSecurityHubV2` |
 | `UpdateStandardsControl` | not listed | `securityhub:UpdateStandardsControl` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/securityhub/latest/userguide/sh_security_iam_id-based-policy-examples.html (retrieved 2026-12-17 as the Markdown twin https://docs.aws.amazon.com/securityhub/latest/userguide/sh_security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
+- API operations without an entry: the "API operations defined by" section of the reference has 136 entries for this prefix (the rows of "API operations and the actions they authorize"). For 2 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.
 
 ## Related
 

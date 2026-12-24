@@ -67,6 +67,8 @@ CREATE OR REPLACE EXTERNAL TABLE mydataset.sales
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/external-data-cloud-storage
 - The other products (Cloud Storage, Bigtable, Spanner, Cloud SQL, AlloyDB) are covered by their own skills.
 - Source: https://docs.cloud.google.com/bigquery/docs/external-data-sources (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Cross-cloud connections are an alternative to standard connections that use BigQuery Omni for AWS, Azure, and Salesforce Data 360 data (see cross-cloud-connections.md).
+- Source: https://docs.cloud.google.com/bigquery/docs/cross-cloud-connections (retrieved 2026-12-24)
 
 ## Related
 
@@ -74,3 +76,4 @@ CREATE OR REPLACE EXTERNAL TABLE mydataset.sales
 - [external-data-cloud-storage.md](./external-data-cloud-storage.md)
 - [federated-queries-intro.md](./federated-queries-intro.md)
 - [connections-api-intro.md](./connections-api-intro.md)
+- [cross-cloud-connections.md](./cross-cloud-connections.md)

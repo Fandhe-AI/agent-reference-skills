@@ -4,8 +4,8 @@
 | --- | --- | --- |
 | gpu-architecture-overview | CDNA/RDNA generation index and documentation map | [gpu-architecture-overview.md](./gpu-architecture-overview.md) |
 | gpu-arch-specs | Product → architecture → LLVM target (gfx) → CU count tables | [gpu-arch-specs.md](./gpu-arch-specs.md) |
-| cdna-architecture | CDNA1-4 design (CU/SIMD, Matrix Core, XCD/GCD chiplet, Infinity Fabric, wave64) | [cdna-architecture.md](./cdna-architecture.md) |
-| rdna-architecture | RDNA1-4 design (WGP, wave32/64, cache hierarchy, gfx1xxx/12xx targets) | [rdna-architecture.md](./rdna-architecture.md) |
+| cdna-architecture | CDNA1-4 design (CU/SIMD, Matrix Core, XCD/GCD, Infinity Fabric, wave64) | [cdna-architecture.md](./cdna-architecture.md) |
+| rdna-architecture | RDNA1-4 overview (WGP, wave32/64, cache hierarchy, gfx10xx/11xx/12xx targets) | [rdna-architecture.md](./rdna-architecture.md) |
 | mi100-microarchitecture | MI100 (CDNA, gfx908) microarchitecture detail | [mi100-microarchitecture.md](./mi100-microarchitecture.md) |
 | mi250-microarchitecture | MI250/MI250X/MI210 (CDNA2, gfx90a) microarchitecture detail | [mi250-microarchitecture.md](./mi250-microarchitecture.md) |
 | mi300-microarchitecture | MI300X/MI300A/MI325X (CDNA3, gfx942) microarchitecture detail | [mi300-microarchitecture.md](./mi300-microarchitecture.md) |

@@ -12,8 +12,9 @@ let handler = ImageRequestHandler(cgImage, orientation: nil)
 let observations = try await handler.perform(request)
 
 for observation in observations {
-    let rightWrist = try? observation.recognizedPoint(.rightWrist)
-    print(rightWrist?.location ?? .zero, rightWrist?.confidence ?? 0)
+    if let rightWrist = observation.joint(for: .rightWrist) {
+        print(rightWrist.location, rightWrist.confidence)
+    }
 }
 ```
 
@@ -33,6 +34,7 @@ for observation in observations {
 - `struct` (value type), unlike class-based `VNDetectHumanBodyPoseRequest`.
 - Adds `detectsHands` for combined body+hand joint detection, not available on the legacy request.
 - File name carries the `-modern` suffix to avoid collision with `vndetecthumanbodyposerequest.md` (legacy VN-prefixed API).
+- Source: https://developer.apple.com/documentation/vision/detecthumanbodyposerequest (retrieved 2026-12-24)
 
 ## Related
 

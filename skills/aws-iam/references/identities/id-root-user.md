@@ -47,7 +47,7 @@ To simplify managing privileged root user credentials across member accounts in 
   > AWS Organizations, with all features enabled, can be used to manage member account settings centrally from the management account and delegated admin accounts. Authorized IAM users or IAM roles in both the management account and delegated admin accounts can close member accounts and update the root email addresses, account names, contact information, alternate contacts, and AWS Regions of member accounts.
 
 - [Close your AWS account.](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html) Standalone AWS accounts that are not part of AWS Organizations require root credentials to close the account. With AWS Organizations, you can close the member accounts centrally from the management account and delegated admin accounts.
-- [Reopen your AWS account.](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-reopening.html) If you closed a standalone account yourself and it has no outstanding balance, you can reopen it during the [post-closure period](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html#post-closure-period). You must sign in as the root user to do so.
+- [Reopen your AWS account.](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-reopening.html) If you closed a standalone, member, or management account yourself and it has no outstanding balance, you can reopen it during the [post-closure period](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html#post-closure-period). You must sign in as the root user to do so.
 - [Restore IAM user permissions.](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html) If the only IAM administrator accidentally revokes their own permissions, you can sign in as the root user to edit policies and restore those permissions.
 
 **Billing Tasks**
@@ -87,8 +87,8 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes the root user and the privileged tasks that centralized root access performs on member accounts, and the borrowed command is the session launch used for those tasks.
+- Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-01)
+- Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user-privileged-task.html (retrieved 2026-12-24): the source page has no code, so a snippet from a related page of this skill is borrowed; the page describes the root user and the privileged tasks that centralized root access performs on member accounts, and the borrowed command is the session launch used for those tasks.
 
 ## Related
 

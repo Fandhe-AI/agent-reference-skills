@@ -176,7 +176,7 @@ Adapted (not in the official docs): the path variable `"${subpath}"` is changed 
 }
 ```
 
-Adapted (not in the official docs): the two `match` statements are nested in `match /b/{bucket}/o`.
+Adapted (not in the official docs): the `match` statement is nested in `match /b/{bucket}/o`.
 
 ```
 service firebase.storage {

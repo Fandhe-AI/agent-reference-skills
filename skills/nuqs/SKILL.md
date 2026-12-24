@@ -14,7 +14,7 @@ user-invocable: false
 nuqs — Type-safe URL query state management for React。
 `React.useState` のドロップイン置換として URL クエリパラメータと状態を同期する。
 
-対象 nuqs v2.10.2（2026-10-08、GitHub tag v2.10.2、docs 原本 packages/docs/content/docs at that tag）。
+対象 nuqs v2.10.3（2026-11-10、GitHub tag v2.10.3、docs 原本 packages/docs/content/docs at that tag）。
 
 ## ディレクトリ構成
 

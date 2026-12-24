@@ -10,7 +10,7 @@ Wrangler commands for creating, developing, deploying, and managing Workers: `in
 
 ### `init`
 
-Create a new project via the create-cloudflare-cli (C3) tool. A variety of web frameworks are available to choose from as well as templates. Dependencies are installed by default, with the option to deploy your project immediately.
+From wrangler 4.177.0, `wrangler init` for a new project shows setup instructions instead of scaffolding one: run `cf init my-worker` to create a standalone Worker, or follow the Workers framework guides. To import an existing Worker from the dashboard, continue to use `wrangler init --from-dash <worker>` (see Notes).
 
 ```txt
 wrangler init [<NAME>] [OPTIONS]
@@ -249,7 +249,7 @@ If sampling persists after using options to filter messages, consider using inst
 | `--local-upstream` | string, optional | Host to act as origin in local mode, defaults to `dev.host` or route. |
 | `--infer-origin-from-routes` | boolean (default: true), optional | Use the first configured route to infer the origin ( `request.url` and the `Host` header) seen by the Worker in local mode. Set to `false` to preserve the real local origin, for example `localhost:8787`, so that Host- or Origin-sensitive logic behaves the same as the actual local request. An explicit `--host`, `--local-upstream`, or `dev.host` takes precedence either way. |
 | `--assets` | string, optional, beta | Folder of static assets to be served. Replaces Workers Sites. Visit assets for more information. |
-| `--site` | string, optional, deprecated, use `--assets` | Folder of static assets for Workers Sites. Caution: Workers Sites is deprecated. Please use Workers Assets or Pages. |
+| `--site` | string, optional, deprecated, use `--assets` | Folder of static assets for Workers Sites. Caution: Workers Sites is deprecated. Use Workers Static Assets instead. |
 | `--site-include` | string[], optional, deprecated | Array of `.gitignore`-style patterns that match file or directory names from the sites directory. Only matched items will be uploaded. |
 | `--site-exclude` | string[], optional, deprecated | Array of `.gitignore`-style patterns that match file or directory names from the sites directory. Matched items will not be uploaded. |
 | `--upstream-protocol` | 'http'\|'https' (default: https), optional | Protocol to forward requests to host on. |
@@ -466,7 +466,11 @@ npx wrangler versions upload && cat "$WRANGLER_OUTPUT_FILE_PATH"
 ```
 
 - Workers Sites flags (`--site`, `--site-include`, `--site-exclude`) are deprecated; use Workers Static Assets instead.
-- Source: https://developers.cloudflare.com/workers/wrangler/commands/workers/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- wrangler 4.177.0: `wrangler init` guidance changed following Create Cloudflare's retirement; Wrangler runs `create-cloudflare@^2` for `--from-dash`. The official commands page still describes scaffolding with C3, so the `--yes` / `NAME` rows above reflect that page. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.177.0
+- wrangler 4.174.0: `tail` (and `pages deployment tail`) rejects a `--sampling-rate` of `0` or a non-number instead of silently ignoring it; valid rates are between 0 and 1. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0
+- wrangler 4.174.0: `secret put` (also `versions secret put`, `pages secret put`, `preview secret put`, `preview base-config secret put`) warns when stdin provides no value or only whitespace; the empty value is still uploaded. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0
+- wrangler 4.174.0: on macOS `/dev/fd/<n>` paths such as `--secrets-file <(...)` are passed through when the shell starts Wrangler itself; launchers such as `npx` and `pnpm dlx` close the descriptor, so pipe the secrets in and pass `/dev/stdin`, or use a file. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/workers/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

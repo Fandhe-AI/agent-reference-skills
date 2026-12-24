@@ -30,7 +30,7 @@ A runtime update typically follows these steps:
 
 1. **Create a version** – Create a runtime version from the image. No function uses the new version until you point an alias to it. For more information, see [Runtime versions](https://docs.aws.amazon.com/lambda/latest/dg/cmr-versions.html).
 
-1. **Test** – Test the new version. For example, pin a test function to the new version with the **Manual** runtime update mode. You can also update a development alias that only your test functions use.
+1. **Test** – Test the new version. For example, set a test function to the new version with the **Manual** runtime update mode. You can also update a development alias that only your test functions use.
 
 1. **Roll out in stages** – Update your aliases one at a time, with a bake period between each update. For more information, see [Safe rollout mechanisms](https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.html#cmr-deploy-updates-safe-rollout).
 
@@ -84,7 +84,7 @@ Functions in **Function update** mode don't change when you roll back an alias. 
 
 After you roll back, fix the issue and roll forward with a new runtime version. Runtime versions are immutable, so you can't fix a version in place.
 
-Runtime consumers can also roll back on their own. A consumer can pin a function to an earlier runtime version with **Manual** mode. For more information, see [Using a customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html).
+Runtime consumers can also roll back on their own. A consumer can set a function to an earlier runtime version with **Manual** mode. For more information, see [Using a customer-managed runtime](https://docs.aws.amazon.com/lambda/latest/dg/cmr-using.html).
 
 Don't delete the faulty version right away. Functions in **Function update** or **Manual** mode might still use it. Check the `RuntimeInvocations` metric for the version before you delete it. For more information, see [Deleting and restoring runtimes](https://docs.aws.amazon.com/lambda/latest/dg/cmr-delete.html).
 
@@ -106,7 +106,7 @@ We recommend that you automate runtime updates with a pipeline, for example with
 
 1. **Publish** – Push the image to Amazon ECR, and replicate it to each Region where you publish the runtime. Then create a runtime version in each Region. To validate the request first, use the `--dry-run` option.
 
-1. **Test** – Pin test functions to the new version, and run integration tests. If the version supports both architectures, test a function on each architecture.
+1. **Test** – Set test functions to the new version, and run integration tests. If the version supports both architectures, test a function on each architecture.
 
 1. **Update aliases in stages** – Update each alias in turn, such as `dev`, `test`, and then `prod`. Update the `prod` alias one Region at a time.
 
@@ -118,7 +118,7 @@ For more information about automating updates across Regions, see [Deploying run
 
 ### Deploy a runtime update in stages
 
-The following example rolls out version `v8.3.2` of the `companyphp8` runtime. First, you create the version and test it with a pinned function. Then you update the `dev`, `test`, and `prod` aliases in turn.
+The following example rolls out version `v8.3.2` of the `companyphp8` runtime. First, you create the version and test it with a function in **Manual** mode. Then you update the `dev`, `test`, and `prod` aliases in turn.
 
 Before you start, make sure that you have the following:
 - A runtime named `companyphp8` in the `us-east-1` Region, in account `123456789012`. Its `dev`, `test`, and `prod` aliases point to version `v8.3.1`.
@@ -128,7 +128,7 @@ Before you start, make sure that you have the following:
 
 #### Deploy a runtime update in stages (AWS CLI)
 
-First, create the new runtime version and test it with a pinned function.
+First, create the new runtime version and test it with a function in **Manual** mode.
 
 **To create and test a new runtime version (AWS CLI)**
 
@@ -152,7 +152,7 @@ First, create the new runtime version and test it with a pinned function.
      --region {{us-east-1}}
    ```
 
-1. To pin the test function to the new version, run the `put-runtime-management-config` command:
+1. To set the test function to the new version, run the `put-runtime-management-config` command:
 
    ```bash
    aws lambda put-runtime-management-config \
@@ -162,7 +162,7 @@ First, create the new runtime version and test it with a pinned function.
      --region {{us-east-1}}
    ```
 
-   The pin takes effect right away. Lambda updates the function, and new invocations use the pinned version.
+   The change takes effect right away. Lambda updates the function, and new invocations use the version that you specified.
 
 1. To test the function, invoke it:
 
@@ -305,7 +305,7 @@ To tell consumers about the problem, you can update the release notes of `v8.3.2
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#cmr-deploy-updates-compatibility`, `#cmr-deploy-updates-monitoring`, `#cmr-deploy-updates-pipeline`, `#cmr-deploy-updates-rollback`, `#cmr-deploy-updates-rollback-concepts`, `#cmr-deploy-updates-safe-rollout`, `#cmr-deploy-updates-staged-rollout`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/cmr-deploy-updates.html#<fragment>); the wording is unchanged.
 

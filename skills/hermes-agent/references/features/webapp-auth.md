@@ -58,7 +58,9 @@ dashboard:
       client_id: "hermes-webapp"
 ```
 
-A reverse proxy on another container or host must be trusted:
+Then restart the gateway and run `hermes webapp --host 127.0.0.1 --port 9120 --no-open`. For local testing, the redirect URI is `http://localhost:9120/auth/callback`.
+
+When the tunnel or reverse proxy connects from another container or host (not loopback), bind `--host 0.0.0.0` (or the LAN IP) and list the proxy as trusted:
 
 ```yaml
 dashboard:
@@ -75,6 +77,8 @@ curl -s http://<host>:9120/api/status | jq '.auth_required, .auth_providers'
 # ["nous"]      # or ["basic"], ["self-hosted"], ["session-token"]
 ```
 
+**Hermes Cloud** in Nous Portal is a managed Hermes instance that needs no tunnel, TLS proxy or OAuth registration.
+
 ## Options / Props
 
 | Provider | Use for | Accounts it admits |
@@ -87,9 +91,9 @@ curl -s http://<host>:9120/api/status | jq '.auth_required, .auth_providers'
 
 | `hermes webapp register` flag | Description |
 |---|---|
-| `--lan` | Register for LAN / Tailscale (`http://<ip>:<port>/auth/callback`); sets `webapp.enabled: true` and `webapp.host: 0.0.0.0`, clears `webapp.public_url` |
+| `--lan` | Register for LAN / Tailscale (`http://<ip>:<port>/auth/callback`); sets `webapp.enabled: true` and `webapp.host: 0.0.0.0` (an existing specific IP is kept), clears `webapp.public_url` |
 | `--public-url URL` | Register `<public_url>/auth/callback`; sets `webapp.enabled: true` and `webapp.public_url` |
-| `--redirect-uri URI` | Register an explicit `http(s)://.../auth/callback` URL |
+| `--redirect-uri URI` | Register an explicit `http(s)://.../auth/callback` URL; also sets `webapp.public_url` for non-loopback `https://` callbacks |
 | `--name NAME` / `--portal-url URL` | Optional label in Nous Portal / Portal base URL override |
 | (no target flag) | Auto-detect from `webapp.public_url`, else a specific `webapp.host`, else the LAN IPv4 address + `webapp.port` (default `9120`) |
 
@@ -107,20 +111,23 @@ curl -s http://<host>:9120/api/status | jq '.auth_required, .auth_providers'
 - One owner per Hermes: everyone who signs in acts as you (same chats, memory, tools, terminal). To give several people Hermes, give each their own agent (`hermes profile create <name>`; separate, not a sandbox) or, when data must be kept apart, their own instance (separate OS user, container, VM or machine); see SECURITY.md section 2.2. When the gate engages with a provider that can admit more than one account, the gateway logs a warning at startup, `hermes doctor` shows it under Dashboard Sign-in and Desktop's Web Access pane shows it; restrict the IdP app to your own account (Okta app assignment, Entra "Assignment required").
 - Plain HTTP on another host loses secure-context APIs (Agent Screen viewer, microphone, clipboard reads, notifications); serve over HTTPS via `webapp.public_url` or reach `127.0.0.1` over an SSH tunnel.
 - Nous: `hermes webapp register` stores the registration in `<gateway_home>/webapp/sign-in-registration.json` (never touches `HERMES_DASHBOARD_OAUTH_CLIENT_ID` in `.env`; Desktop's Settings -> Machines -> Web access writes the same file). Manage clients at https://portal.nousresearch.com/local-dashboards. `dashboard.oauth.token_leeway` (default `60`; `0` strict) is the JWT clock-skew tolerance. OAuth contract v1: authorization-code grant with PKCE (`S256`), 15-minute access tokens.
+- Basic is a single shared credential with no external identity provider or MFA.
 - Basic: sessions are HMAC-signed tokens (stdlib `scrypt` hashing), bound to the username and password so changing either ends every session. `hermes webapp password` writes `username`, a `password_hash` and a signing `secret` under `dashboard.basic_auth` and re-enables the bundled `basic` plugin; restart the gateway afterwards. `--password-stdin` reads the first stdin line (pipe or file, UTF-8, max 1024 bytes); use `-p <profile>` for a standalone agent's own gateway (`hermes -p default webapp password` for the default home). Set an explicit `secret` (e.g. `openssl rand -base64 32`) in Docker/systemd, otherwise every session is logged out on restart. `/auth/password-login` is rate-limited per client IP (default 10 per minute, then `429`) and returns one generic `401`.
 - Session token: no browser login flow; REST accepts `X-Hermes-Session-Token` or `Authorization: Bearer` (Bearer wins; only this provider accepts the dedicated header) and WebSockets use `/api/ws?token=`. Disable with `dashboard.session_token_auth.enabled: false`. No per-user identity; prefer Nous or OIDC for browser access or internet-facing hosts.
 - Self-hosted OIDC: discovery from `{issuer}/.well-known/openid-configuration`; public PKCE and confidential (`client_secret`, layered on PKCE; keep it in `.env`) clients; ID token (`RS256` / `ES256`) verified against `jwks_uri` with `iss` / `aud` pinned and `id_token_leeway` (default `60`); endpoints must be HTTPS (loopback `http://` allowed for local development). `user_id` comes from `sub`, `email` from `email`, display name from `name` / `preferred_username` / `nickname` / `email`.
 - Public URL: use `webapp.public_url`; the gateway Webapp never reads `dashboard.public_url` or `HERMES_DASHBOARD_PUBLIC_URL` (those apply only to the deprecated standalone `hermes dashboard` / `hermes serve`). It must be a valid `http://` or `https://` URL with no credentials, query or fragment (otherwise the listener stays off); OAuth callbacks use `<webapp.public_url>/auth/callback` verbatim, its host (and non-default port) joins the `Host` / `Origin` allowlist (no wildcards), and alias hostnames redirect to the `webapp.public_url` host at sign-in.
 - `dashboard.trusted_proxies`: loopback proxies are trusted automatically; proxies in another container or host must be listed by exact IP or a bounded CIDR (`*`, `0.0.0.0/0`, `::/0` rejected). Only trusted peers may supply `X-Forwarded-Proto` (the `Secure` cookie flag) and `X-Forwarded-For` (rate limits, audit IPs).
-- Tailscale: use `tailscale serve`, never `tailscale funnel` (Funnel exposes the endpoint to the public internet). Enabling Tailscale HTTPS certificates records your `*.ts.net` hostname in public Certificate Transparency logs.
+- Tailscale: if Serve or HTTPS certificates are not yet enabled on your tailnet, `tailscale serve` prints a one-click browser approval link (MagicDNS is on by default on new tailnets). Use `tailscale serve`, never `tailscale funnel` (Funnel exposes the endpoint to the public internet). Enabling Tailscale HTTPS certificates records your `*.ts.net` hostname in public Certificate Transparency logs.
+- Cloudflare Tunnel setup: needs a Cloudflare account and a domain using Cloudflare DNS (without a domain, use Tailscale Serve). In the Cloudflare dashboard create a tunnel under **Networking → Tunnels**, run its install commands on the Hermes host, then add a **Published application** route for your hostname with **Service URL** `http://127.0.0.1:9120`. `cloudflared` on the same host is trusted automatically (loopback); list it in `dashboard.trusted_proxies` only when it runs on another machine or container.
 - Cloudflare Tunnel: use a named tunnel, not a quick tunnel (`cloudflared tunnel --url …` URLs rotate and break the registered OAuth callback). Do not put Cloudflare Access in front of the Webapp route if you connect from Hermes Mobile or Hermes Desktop. Register the public hostname with `hermes webapp register --public-url`. See [Hermes Mobile](../user-guide/mobile.md).
-- `/api/status` adds `bound_host` and `auth_provider_issuers` only for a direct local request (loopback peer, one loopback `Host` header, no proxy headers). This proves a direct local connection, not that the caller is on this machine: a same-machine relay that presents `localhost` and adds no forwarding header looks the same.
-- A provider's `name` is read once at registration and stays its name; override the read-only `issuer_id` property to report a public OAuth client id (never a secret).
+- `/api/status` adds `bound_host` (the address this listener bound) and `auth_provider_issuers` (each provider in `auth_providers` mapped to its public client id, `null` when it has none) only for a direct local request (loopback peer, one loopback `Host` header, no proxy headers). This proves a direct local connection, not that the caller is on this machine: a same-machine relay that presents `localhost` and adds no forwarding header looks the same.
+- A provider's `name` is read once at registration and stays its name (a name that is not a string: the provider is ignored with a warning and the rest of the plugin still loads). Hermes writes the provider name, post-login target and native-app handle into its PKCE cookie itself, ignoring those fields in a `start_login` payload, and sets `provider` on every accepted `Session` / `TokenPrincipal` to that name by copying it with `dataclasses.replace`, so return those classes themselves (a subclass works only if its constructor accepts every dataclass field as a keyword).
+- Override the read-only `issuer_id` property (default `None`) to report a public OAuth client id; never return a secret from it. A property that raises reports `null`.
 - Cookies: `hermes_session_at` (token TTL: 15 min for Nous, 12 h default for basic; `HttpOnly`, `SameSite=Lax`), `hermes_session_pkce` (10 minutes; `SameSite=None; Secure` over HTTPS), `hermes_session_rt` (refresh token TTL; omitted when the provider issues none). All use `Path=/`.
 - Logout: sign out from the Webapp UI (`POST /auth/logout`), or `hermes webapp --sign-out` on the host to close active Webapp sockets (including Agent Screen viewers), revoke one-use loopback links and force every browser signed in through the gate to sign in again (native Desktop / mobile apps that signed in on their own stay signed in). Audit log: JSON lines in `$HERMES_HOME/logs/dashboard-auth.log` with tokens, codes and the `Authorization` header redacted.
 - Custom providers: a plugin registers a `DashboardAuthProvider` subclass with `ctx.register_dashboard_auth_provider(...)`; `supports_password = True` + `complete_password_login(*, username, password)` for a password provider (LDAP, credentials DB), `supports_token` + `verify_token(token=...)` for service-to-service bearer auth (the bundled drain provider), `supports_peer_pass` + `verify_peer_pass(token=...)` for peer passes on `/api/peer/<path>` (scopes `agents:message` and `agents:control`; `/api/status` advertises `peer_access`), `revoke_access_session`, `refresh_reuse_detection = False`, `issued_to_native_app(token=...)` and `single_account = True`.
 - Keycloak worked example (Keycloak 26+ dev container importing a `hermes` realm with a public `hermes-webapp` client, redirect URI `http://localhost:9120/auth/callback`): `hermes config set webapp.public_url http://localhost:9120`, `hermes config set dashboard.oauth.provider self-hosted`, `hermes config set dashboard.oauth.self_hosted.issuer http://localhost:8080/realms/hermes`, `hermes config set dashboard.oauth.self_hosted.client_id hermes-webapp`, `hermes webapp --host 0.0.0.0 --port 9120 --no-open`; the realm JSON is not reproduced here (see the official page).
-- Source: https://hermesagent.com/docs/user-guide/features/webapp-auth (v1.0.8, retrieved 2026-12-23; condensed)
+- Source: https://hermesagent.com/docs/user-guide/features/webapp-auth (v1.0.8, retrieved 2026-12-23; condensed; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 
 ## Related
 

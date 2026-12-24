@@ -1,3 +1,7 @@
+---
+source: https://hermesagent.com/docs/guides/use-mcp-with-hermes
+---
+
 # Using MCP with Hermes Agent
 
 Guide for integrating Model Context Protocol (MCP) servers with Hermes, including setup, filtering strategies, and common patterns.
@@ -98,6 +102,7 @@ mcp_servers:
 
 ## Notes
 
+- Source: https://hermesagent.com/docs/guides/use-mcp-with-hermes (unchanged between v1.0.3 and v1.0.8, checked 2026-12-24)
 - Prefer whitelists (`tools.include`) for financial, customer-facing, or destructive operations
 - Scope servers narrowly: restrict filesystem servers to specific directories, git servers to single repositories
 - Disable unused utilities (`resources: false`, `prompts: false`) to reduce tool surface

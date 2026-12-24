@@ -8,6 +8,42 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `timestream-influxdb:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `timestream-influxdb` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influx-security-db-secrets.html (lines 120-148 of its Markdown twin https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influx-security-db-secrets.md, retrieved 2026-12-24, verbatim except for the placeholder braces removed as noted below: a policy example from the service's own documentation):
+
+Adapted (not in the official docs): the Markdown twin wraps 2 placeholder values in this policy in double curly braces (`{{...}}`); the braces are removed and only the values are kept.
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:DescribeSecret",
+                "secretsmanager:GetSecretValue",
+                "secretsmanager:PutSecretValue",
+                "secretsmanager:UpdateSecretVersionStage"
+            ],
+            "Resource": "arn:aws:secretsmanager:us-east-2:111122223333:secret:MySecret"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetRandomPassword"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Action": [
+                "timestream-influxdb:GetDbInstance"
+            ],
+            "Resource": "arn:aws:timestream-influxdb:us-east-2:111122223333:db-instance/MyDbInstance",
+            "Effect": "Allow"
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -88,8 +124,9 @@ Use `timestream-influxdb:<Action>` in the `Action` element of an IAM policy. The
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_timestream-influxdb.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `timestream-influxdb:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_timestream-influxdb.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influx-security-db-secrets.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influx-security-db-secrets.md). The policy example in Signature / Usage is copied from this page of the service's own documentation with the change described in the next line (code in the AWS documentation: MIT-0).
+- Adapted from the official docs: in lines 120-148 the Markdown twin wraps 2 placeholder values of the policy example in double curly braces (for example `{{MySecret}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

@@ -60,7 +60,7 @@ In addition to listening for events with a background function, you can call fun
 ## Notes
 - The code sample is borrowed from the get-started tutorial because this page has no code of its own.
 - Python and Dart (experimental) are also offered by Firebase; this skill covers Node.js only.
-- Use cases, HTTP triggers, scheduled functions, TypeScript, and locations are separate official pages that are linked by URL until they are added to this skill.
+- Use cases, HTTP triggers, scheduled functions, TypeScript, and locations have their own pages in this skill: [use-cases](./use-cases.md), [http-events](./http-events.md), [schedule-functions](./schedule-functions.md), [typescript](./typescript.md), [locations](./locations.md).
 - Corrected: redirect tracking parameters (`sa`, `ust`, `usg`) are removed from the Cloud Build logs link.
 - Adapted: the uppercase sample exits when `original` is missing or not a string, because any client with write access can store another type and `toUpperCase()` would throw.
 - Source: https://firebase.google.com/docs/functions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

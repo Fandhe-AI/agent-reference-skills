@@ -152,12 +152,12 @@ All `cf` commands also accept `--dry-run` (validate and show what would happen w
 | `cf r2 buckets sippy disable <bucket-name>` | `--cf-r2-jurisdiction`, `--force` |
 | `cf r2 buckets sippy enable <bucket-name>` | `--cf-r2-jurisdiction`, `--destination-access-key-id`, `--destination-provider`, `--destination-secret-access-key`, `--source-access-key-id`, `--source-bucket`, `--source-provider`, `--source-region`, `--source-secret-access-key`, `--source-client-email`, `--source-private-key`, `--source-bucket-url`, `--source-account-key`, `--source-account-name`, `--source-container`, `--source-sas-token` |
 | `cf r2 buckets sippy get <bucket-name>` | `--cf-r2-jurisdiction` |
-| `cf r2 objects bulk-delete` | `--bucket-name` (required), `--prefix`, `--cf-r2-jurisdiction`, `--cf-r2-data-catalog-check`, `--force` |
+| `cf r2 objects bulk-delete` | `--bucket-name` (required), `--prefix` (deprecated, use a `prefixDelete` job via `cf r2 buckets jobs create`), `--cf-r2-jurisdiction`, `--cf-r2-data-catalog-check`, `--force` |
 | `cf r2 objects delete <object-key>` | `--bucket-name` (required), `--cf-r2-jurisdiction`, `--force` |
 | `cf r2 objects get <object-key>` | `--bucket-name` (required), `--cf-r2-jurisdiction`, `--if-none-match`, `--if-modified-since`, `--text` |
 | `cf r2 objects list` | `--bucket-name` (required), `--per-page`, `--prefix`, `--delimiter`, `--cursor`, `--start-after`, `--cf-r2-jurisdiction` |
 | `cf r2 objects put <object-key>` | `--bucket-name` (required), `--cf-r2-jurisdiction`, `--content-type`, `--content-length`, `--cf-r2-storage-class`, `--file` |
-| `cf r2 temporary-credentials create` | `--cf-r2-jurisdiction`, `--actions`, `--bucket` (required), `--objects`, `--parent-access-key-id` (required), `--permission`, `--prefixes`, `--ttl-seconds` |
+| `cf r2 temporary-credentials create` | `--cf-r2-jurisdiction`, `--actions`, `--bucket` (required), `--objects`, `--parent-access-key-id` (required), `--permission`, `--prefixes`, `--ttl-seconds` (required, default 900) |
 | `cf r2 super-slurper connectivity-precheck source` | `--bucket` (required), `--endpoint`, `--keys`, `--path-prefix`, `--region`, `--secret-access-key-id`, `--secret-secret-access-key`, `--secret-client-email`, `--secret-private-key`, `--vendor` (required), `--jurisdiction` |
 | `cf r2 super-slurper connectivity-precheck target` | `--bucket` (required), `--jurisdiction`, `--secret-access-key-id` (required), `--secret-secret-access-key` (required), `--vendor` (required) |
 | `cf r2 super-slurper jobs abort <job-id>` | `--force` |
@@ -186,6 +186,7 @@ All `cf` commands also accept `--dry-run` (validate and show what would happen w
 | | `--force`, `--y` | Skip confirmation |
 | `r2 bucket domain add` | `--domain` (required), `--zone-id` (required) | Custom domain and its zone ID |
 | | `--min-tls` | Minimum TLS version (defaults to 1.0 if not set) |
+| `r2 bucket domain remove`, `r2 bucket domain get` | `--domain` (required) | Custom domain to remove / get |
 | `r2 bucket domain update` | `--domain` (required), `--min-tls` | Update minimum TLS version |
 | `r2 bucket lifecycle add` | `[NAME]` (alias `--id`), `[PREFIX]` | Unique rule name; prefix condition (empty for all prefixes) |
 | | `--expire-days` / `--expire-date` | Expire objects after N days / after YYYY-MM-DD |
@@ -205,6 +206,9 @@ All `cf` commands also accept `--dry-run` (validate and show what would happen w
 | | `--region`, `--access-key-id`, `--secret-access-key` | AWS provider only |
 | | `--service-account-key-file`, `--client-email`, `--private-key` | GCS provider only |
 | | `--r2-access-key-id`, `--r2-secret-access-key` | Credentials for this R2 bucket |
+| `r2 bucket cors delete`, `r2 bucket dev-url enable/disable`, `r2 bucket domain add/remove`, `r2 bucket lock add/set` | `--force` (`--y`) | Skip confirmation |
+| `r2 bucket lifecycle set` | `--force` (`--y`) | Skip confirmation and Basin Catalog validation prompt |
+| `r2 object delete` | `--force` (`--y`) | Skip Basin Catalog validation prompt |
 | `r2 object get` | `<OBJECTPATH>` (`{bucket}/{key}`), `--file`/`--f`, `--pipe`/`--p` | Destination file; pipe to stdout |
 | `r2 object put` | `--file`/`--f`, `--pipe`/`--p` | Path of file to upload; read from pipe |
 | | `--content-type` (`--ct`), `--content-disposition` (`--cd`), `--content-encoding` (`--ce`), `--content-language` (`--cl`), `--cache-control` (`--cc`), `--expires` | HTTP metadata |
@@ -218,7 +222,7 @@ Global flags: `--version` (`-v`), `--cwd`, `--config` (`-c`), `--env` (`-e`), `-
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/r2/reference/cli-commands/ (cloudflare-docs production `9849621`, retrieved 2026-12-10). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
+- Source: https://developers.cloudflare.com/r2/reference/cli-commands/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24). The page was renamed from `wrangler-commands` to `cli-commands` and now documents `cf` alongside Wrangler.
 - Corrected from the official docs: the official global-flags block writes the aliases as `--v`, `--c` and `--e`; the real Wrangler short aliases are single-dash `-v`, `-c` and `-e`.
 - Docs inconsistency: other R2 pages show `lifecycle remove` / `lock remove` with `--id <RULE_ID>` and `notification create` with `--event-type`; this reference lists `--name` (alias `--id`) and `--event-types` (alias `--event-type`), so both spellings work.
 - `r2 bucket local-uploads enable|disable <BUCKET_NAME>` is documented on the Local uploads page but not listed on this Wrangler commands page.

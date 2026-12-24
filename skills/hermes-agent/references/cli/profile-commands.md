@@ -24,7 +24,7 @@ Running `hermes profile` without a subcommand shows help.
 | `rename <old-name> <new-name>` | Rename a profile (directory and alias). |
 | `migrate-identity <old-name> <new-name>` | Retry the session/routing identity migration of a completed rename. |
 | `purge-identity <name>` | Retry the identity purge of a completed delete. |
-| `export <name> [-o <path>]` | Export a profile to a tar.gz archive (default `~/.hermes/profile-exports/<name>-<timestamp>.tar.gz`, never the current directory). |
+| `export <name> [-o <path>]` | Export a profile to a tar.gz archive (default `~/.hermes/profile-exports/<name>-<timestamp>.tar.gz` under the default Hermes home, never the current directory). If that directory sits inside a Git checkout, Hermes uses `~/.hermes-profile-exports/` or a per-user temp directory instead, and refuses with an error if every candidate is inside a checkout; pass `-o` in that case. |
 | `import <archive> [--name <name>]` | Import a profile from a tar.gz archive as a new profile. |
 | `install <source> [--name <name>] [--alias] [--force] [--yes]` | Install a profile distribution from a git URL or local directory. |
 | `update <name> [--force-config] [--yes]` | Re-pull a distribution-managed profile and re-apply its bundle. |
@@ -69,10 +69,14 @@ distribution_owned:   # optional
 | Option | Description |
 |--------|-------------|
 | `<name>` | Valid directory name (alphanumeric, hyphens, underscores). |
-| `--clone` | Copy `config.yaml`, `.env`, `SOUL.md`, skills, `memories/MEMORY.md` / `memories/USER.md`, and the active `memory.provider`'s own config. Sessions, `state.db` and cron jobs are not copied. |
-| `--clone-all` | Copy everything (config, memories, skills, plugins) except sessions, `state.db`, backups, state-snapshots, checkpoints, and cron jobs. From the default agent it also skips the machine-scoped local-model trees (`models/`, `runtimes/`, `node/`) and the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes`. |
-| `--isolated-auth` / `--no-credentials` | Per `hermes profile create` in the CLI commands reference (v1.0): by default a new agent gets the active agent's API keys (bot tokens left out) and model and shares the default agent's logins; `--isolated-auth` copies the logins instead, `--no-credentials` copies none of these. |
+| `--clone` | Copy `config.yaml`, `.env`, `SOUL.md`, skills, `memories/MEMORY.md` / `memories/USER.md`, and the active `memory.provider`'s own config. Sessions, `state.db` and cron jobs are not copied. Messaging bot tokens and allowlists are left behind unless you add `--clone-channels`. |
+| `--clone-all` | Copy everything (config, memories, skills, plugins) except sessions, `state.db`, backups, state-snapshots, checkpoints, and cron jobs. From the default agent it also skips the machine-scoped local-model trees (`models/`, `runtimes/`, `node/`) and the host's own `portal-recovery/` and `lost+found/` at the root of `~/.hermes`. Messaging channels (bot tokens, allowlists, platform sections, pairing store) are left behind in every clone unless you add `--clone-channels`. |
 | `--clone-from <profile>` | Clone from a specific profile; implies `--clone` unless paired with `--clone-all`. |
+| (no credential option) | A new agent gets the active agent's API keys (bot tokens left out) and model and shares the default agent's logins; created from a named agent, it gets a copy of that agent's logins instead. |
+| `--clone-channels` | Also copy the source agent's messaging channels (bot tokens, allowlists, platform sections). Two agents holding one bot token collide, so this is refused while a running multiplexed gateway serves the source. |
+| `--sync-imports` | With `--clone` / `--clone-from`: also carry over the `hermes import-agent` sync manifest, so the new agent stays registered against the same Claude Code / Codex trees (`hermes -p <name> import-agent --sync`). Config is never synced from the source agent. |
+| `--isolated-auth` | Copy the logins (`auth.json`) once instead of sharing the default agent's. Single-use OAuth logins are left out of the copy and read from the default agent, unless the copy kept another credential for that provider (an API key, or for Nous an agent key). Cloning from a named agent always copies its logins this way. |
+| `--no-credentials` | Copy no API keys, logins or model from the launch agent; run `<name> setup` afterwards. Not combinable with `--clone*`, which copies the source's keys. The default agent's logins stay readable for any provider the new agent has not signed in to. |
 | `--no-alias` | Skip wrapper script creation. |
 | `--description "<text>"` | Description used by the kanban orchestrator; persisted in `<profile_dir>/profile.yaml`. |
 | `--no-skills` | Empty profile with zero bundled skills; writes a `.no-bundled-skills` marker. Cannot combine with `--clone`, `--clone-from`, `--clone-all`. Toggle later with `hermes skills opt-out` / `opt-in`. |
@@ -108,11 +112,7 @@ distribution_owned:   # optional
 - Private git repositories work with no extra configuration; install shells out to the normal `git` binary.
 - `hermes completion <shell>` supports `bash`, `zsh`, `fish`, with completion for profile names and subcommands.
 - v1.0: the official page now calls a profile an "agent" in prose ("Agent Commands Reference"); the `hermes profile` command, `-p` / `--profile` flag and `profile.yaml` names are unchanged.
-- Source: https://hermesagent.com/docs/reference/profile-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23); `--isolated-auth` / `--no-credentials` from https://hermesagent.com/docs/reference/cli-commands.
-
-### v1.0.8 additions
-
-- `hermes profile create` flags: `--clone-channels` (also copies bot tokens; refused while a running multiplexed gateway serves the source), `--sync-imports`, `--isolated-auth`, `--no-credentials` (not combinable with `--clone*`).
+- Source: https://hermesagent.com/docs/reference/profile-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24); default credentials of a new agent from https://hermesagent.com/docs/reference/cli-commands (v1.0.8; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24).
 
 ## Related
 

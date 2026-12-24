@@ -4,7 +4,9 @@ source: https://ai-sdk.dev/docs/ai-sdk-harnesses/workflow-utilities
 
 # Workflow Utilities
 
-`@ai-sdk/workflow-harness` provides helpers for running `HarnessAgent` turns inside a workflow: a serializable state machine and runners for time-sliced and semantic agent step turns. You call the runner from your own `'use workflow'` and `'use step'` functions.
+**Deprecated (`HarnessV1` only):** `@ai-sdk/workflow-harness` is deprecated and incompatible with `HarnessV2` adapters (passing a `HarnessV2` agent throws an error). `HarnessAgent` is natively durable when configured with a `world`; this page is only for applications still using `HarnessV1` adapters. See [HarnessAgent](./harness-agent.md) and [Migrating from V1 to V2](./harness-migration-v1-to-v2.md).
+
+`@ai-sdk/workflow-harness` provides helpers for running legacy `HarnessV1` `HarnessAgent` turns inside a workflow: a serializable state machine and runners for time-sliced and semantic agent step turns. You call the runner from your own `'use workflow'` and `'use step'` functions.
 
 ## Signature / Usage
 
@@ -41,7 +43,11 @@ export async function agentStep(
       })
     : await resumeVercelNetworkSandboxSession({ sandboxId });
 
-  return runHarnessAgentStep({ agent, state, sandboxSession });
+  return runHarnessAgentStep({
+    agent,
+    state,
+    sandboxSession,
+  });
 }
 ```
 
@@ -73,6 +79,10 @@ export async function agentWorkflow(input: {
 
 Time slices: omit `stopWhen` on the agent and call `runHarnessAgentTimeSlice({ agent, state, sandboxSession })` from the step; loop the same way.
 
+The budget starts when you call `runHarnessAgentTimeSlice()`. It includes the time the session takes to attach to the sandbox, but not work the step does before the call, such as resuming the sandbox, so leave room for that work.
+
+Attaching is never cut short. When it takes longer than the budget, the slice suspends the turn before reading its output. Keep the budget well above the usual attach time, or the turn makes no progress.
+
 ## Options / Props
 
 | Name | Type | Description |
@@ -94,12 +104,13 @@ Time slices: omit `stopWhen` on the agent and call `runHarnessAgentTimeSlice({ a
 - Resume persistence: workflow persists `HarnessWorkflowState` (incl. `continueFrom`) for the current run. To continue the native session across separate user-turn runs, persist the opaque `resumeFrom` (type `HarnessV1ResumeSessionState` from `@ai-sdk/harness`) by `sessionId` in your own durable storage (the official example uses local files via `'use step'` functions; use durable storage in production), load it before `createHarnessWorkflowState({ ...input, resumeFrom })` and persist `state.resumeFrom` after the loop.
 - For sandbox bridge adapters, `resumeFrom` and `continueFrom` contain the private key that authorizes reconnecting to the running bridge. Workflow stores this key with the step state, so treat your Workflow storage and any resume storage as sensitive.
 - If you use Next.js, wrap your config with `withWorkflow()` (from `workflow/next`, in `next.config.js`) so the Workflow SDK transforms `'use workflow'` and `'use step'` modules. Other frameworks have their own Workflow SDK setup.
-- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/workflow-utilities (ai@7.0.173)
+- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/workflow-utilities (ai@7.1.19, retrieved 2026-12-24)
 - Distance: Workflow DevKit / Vercel platform details are covered by the vercel skill; other durable engines (inngest) are separate skills.
 
 ## Related
 
 - [HarnessAgent](./harness-agent.md)
+- [Migrating from V1 to V2](./harness-migration-v1-to-v2.md)
 - [Harness adapters](./harness-adapters.md)
 - [Harness UI](./harness-ui.md)
 - [WorkflowAgent guide](./workflow-agent-guide.md)

@@ -34,7 +34,7 @@ curl 'https://docs-examples.firebaseio.com/fireblog/posts.json?print=pretty'
 ## Notes
 
 - A request without credentials only succeeds where Security Rules allow public access. See [Authenticate requests](./rest-auth.md).
-- From a privileged server, prefer the Admin SDK. It also holds one connection open, which costs less than many short REST requests.
+- From a privileged server, prefer the Admin SDK. The Node.js and Java SDKs also hold one connection open, which costs less than many short REST requests. The Python and Go SDKs use the REST API.
 - Choose locked mode when creating the database. Test mode lets anyone read and overwrite the data.
 - Source: https://firebase.google.com/docs/database/rest/retrieve-data (retrieved 2026-12-23)
 - Source: https://firebase.google.com/docs/reference/rest/database (methods, retrieved 2026-12-23)

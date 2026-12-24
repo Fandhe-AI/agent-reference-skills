@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/athena/service/2017-05-18/athena-2017-05-18.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/athena/service/2017-05-18/athena-2017-05-18.json
 ---
 
 # Amazon Athena data types (athena)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `athena`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/athena/service/2017-05-18/athena-2017-05-18.json#L1497-L1507 (shape `AuthenticationType`, lines 1497-1507 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/athena/service/2017-05-18/athena-2017-05-18.json#L1510-L1520 (shape `AuthenticationType`, lines 1510-1520 of the model file, verbatim):
 
 ```json
     "com.amazonaws.athena#AuthenticationType": {
@@ -263,6 +263,52 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `NOT_NULL` |  |
 | `NULLABLE` |  |
 | `UNKNOWN` |  |
+
+### CompatibilityConfidence
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `NO_TRANSLATION_NEEDED` |  |
+| `TRANSLATED_TO_TARGET_DIALECT` |  |
+| `TRANSLATION_NEEDS_HUMAN_REVIEW` |  |
+
+### CompatibilityContext
+
+- Kind: structure
+- Identifies the original query that a DuckDB query was translated from as part of a compatibility validation.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Id` | string | no | length 38..38; pattern `^\S+$` | The unique ID of the translation. |
+| `SourceQueryExecutionId` | string | no | length 1..128; pattern `^\S+$` | The ID of the original query execution that was translated. |
+| `SourceWorkGroup` | string | no | pattern `^[a-zA-Z0-9._-]{1,128}$` | The name of the workgroup that ran the original query. |
+
+### CompatibilityResult
+
+- Kind: structure
+- The result of translating a query to DuckDB, and of validating the translated query, if performed.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Id` | string | no | length 38..38; pattern `^\S+$` | The unique ID of the translation. |
+| `TargetQuery` | string | no | length 1..262144 | The translated query string for DuckDB. |
+| `Status` | [CompatibilityStatus](shapes-1.md#compatibilitystatus) | no |  | The status of the translation, and of the validation if one was run. Valid values are `SUCCEEDED` and `FAILED`. |
+| `Confidence` | [CompatibilityConfidence](shapes-1.md#compatibilityconfidence) | no |  | The confidence that the translated query is equivalent to the original query. Valid values are `NO_TRANSLATION_NEEDED`, `TRANSLATED_TO_TARGET_DIALECT`, and `TRANSLATION_NEEDS_HUMAN_REVIEW`. |
+| `SourceQueryExecutionId` | string | no | length 1..128; pattern `^\S+$` | The ID of a previous query execution whose translation result was reused for this query, if any. |
+| `TargetQueryExecutionId` | string | no | length 1..128; pattern `^\S+$` | The ID of the query execution that ran the translated query on DuckDB for validation. |
+| `TargetQueryExecutionAttempts` | list<string> | no | length 0..10 | The IDs of all query executions that were attempted to validate the translated query on DuckDB. Present only when the translated query was validated. |
+| `ResultSummary` | string | no | length 0..8192 | A JSON-formatted summary of the validation, including execution and data validation checks, the checks that passed and failed, and the execution times of the original and translated queries. |
+
+### CompatibilityStatus
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SUCCEEDED` |  |
+| `FAILED` |  |
 
 ### ConnectionType
 
@@ -576,6 +622,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `QueryString` | string | yes | length 1..262144 | The SQL statements that make up the query. |
 | `NamedQueryId` | string | no | length 1..128; pattern `^\S+$` | The unique identifier of the query. |
 | `WorkGroup` | string | no | pattern `^[a-zA-Z0-9._-]{1,128}$` | The name of the workgroup that contains the named query. |
+| `CompatibilityResult` | [NamedQueryCompatibilityResult](shapes-1.md#namedquerycompatibilityresult) | no |  | The result of translating the named query to DuckDB, if a translation has been performed. |
+
+### NamedQueryCompatibilityResult
+
+- Kind: structure
+- The result of translating a named query to DuckDB.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Id` | string | no | length 38..38; pattern `^\S+$` | The unique ID of the translation. |
+| `TargetQuery` | string | no | length 1..262144 | The translated query string for DuckDB. |
+| `Status` | [CompatibilityStatus](shapes-1.md#compatibilitystatus) | no |  | The status of the translation. Valid values are `SUCCEEDED` and `FAILED`. |
+| `Confidence` | [CompatibilityConfidence](shapes-1.md#compatibilityconfidence) | no |  | The confidence that the translated query is equivalent to the original query. Valid values are `NO_TRANSLATION_NEEDED`, `TRANSLATED_TO_TARGET_DIALECT`, and `TRANSLATION_NEEDS_HUMAN_REVIEW`. |
+| `ResultSummary` | string | no | length 0..8192 | A JSON-formatted summary of the translation, including any validation checks that were run and their results. |
 
 ### NotebookMetadata
 
@@ -653,6 +713,9 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ExecutionParameters` | list<string> | no | length 1.. | A list of values for the parameters in a query. The values are applied sequentially to the parameters in the query in the order in which the parameters occur. The list of parameters is not returned in the response. |
 | `SubstatementType` | string | no |  | The kind of query statement that was run. |
 | `QueryResultsS3AccessGrantsConfiguration` | [QueryResultsS3AccessGrantsConfiguration](shapes-1.md#queryresultss3accessgrantsconfiguration) | no |  | Specifies whether Amazon S3 access grants are enabled for query results. |
+| `EngineConfiguration` | [EngineConfiguration](shapes-1.md#engineconfiguration) | no |  | The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation. |
+| `CompatibilityResult` | [CompatibilityResult](shapes-1.md#compatibilityresult) | no |  | The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the `SUCCEEDED` state. |
+| `CompatibilityContext` | [CompatibilityContext](shapes-1.md#compatibilitycontext) | no |  | For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from. |
 
 ### QueryExecutionContext
 
@@ -693,6 +756,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ServiceProcessingTimeInMillis` | long | no |  | The number of milliseconds that Athena took to finalize and publish the query results after the query engine finished running the query. |
 | `ResultReuseInformation` | [ResultReuseInformation](shapes-1.md#resultreuseinformation) | no |  | Contains information about whether previous query results were reused for the query. |
 | `DpuCount` | double | no |  | The number of Data Processing Units (DPUs) that Athena used to run the query. |
+| `DpuConsumedInMillis` | long | no |  | The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used). |
 
 ### QueryExecutionStatus
 
@@ -792,6 +856,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `Identifier` | string | no |  | Information about the operation this query stage plan node is performing. |
 | `Children` | list<[QueryStagePlanNode](shapes-1.md#querystageplannode)> | no |  | Stage plan information such as name, identifier, sub plans, and remote sources of child plan nodes/ |
 | `RemoteSources` | list<string> | no |  | Source plan node IDs. |
+
+### RangeNotSatisfiableException
+
+- Kind: structure (error, client, HTTP 416)
+- The byte range specified in the `Range` header cannot be satisfied for the query result. Returned with HTTP status code 416.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `Message` | string | no |  | A message describing why the requested range cannot be satisfied. |
 
 ### ResourceNotFoundException
 
@@ -1189,7 +1262,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/athena/service/2017-05-18/athena-2017-05-18.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/athena/service/2017-05-18/athena-2017-05-18.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

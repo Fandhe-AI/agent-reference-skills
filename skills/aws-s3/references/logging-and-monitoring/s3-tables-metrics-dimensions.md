@@ -85,6 +85,18 @@ The `AWS/S3/Tables` namespace includes the following PutRows metric. You can fil
 | --- | --- | --- | --- | --- | 
 | PutRowsCommitBlocked | Reports a value of 1 while S3 Tables can't commit the rows that PutRows accepted for a channel, because of an issue that you can fix, such as a disabled or revoked AWS KMS key. No data is reported while commits succeed. To find the cause, call GetChannel. | Count | Sum | 1-minute | 
 
+### Replication metrics for tables and table buckets in CloudWatch
+
+The `AWS/S3/Tables` namespace includes the following replication metrics, which are billed at the same rate as CloudWatch custom metrics. You turn on these metrics for each destination in your replication configuration. You can filter them by source Region, table bucket, namespace, or table, and by destination table bucket, Region, or account. For more information, see [Using S3 Tables replication metrics](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-replication-metrics.html).
+
+**Replication metrics**  
+
+| Metric Name | Description | Units | Statistics | Granularity | 
+| --- | --- | --- | --- | --- | 
+| TableReplicationLatency | The maximum number of seconds that a replica table is behind its source table, measured as the age of the oldest table update that hasn't replicated yet. | Seconds | Maximum | 1-minute | 
+| TableUpdatesPendingReplication | The number of source table updates that haven't replicated to the replica table yet. | Count | Maximum, Sum | 1-minute | 
+| TableReplicationFailed | Whether table updates replicated successfully to the destination. For each table and destination, the value is 1 when table updates fail to replicate, and 0 when they replicate successfully. | Count | Sum | 1-minute |
+
 ### S3 Tables dimensions in CloudWatch
 
 The following dimensions are used to filter S3 Tables metrics.
@@ -97,10 +109,14 @@ The following dimensions are used to filter S3 Tables metrics.
 | Namespace | The namespace within the table bucket that contains one or more tables | my-department | 
 | TableName | The name of a specific table within a namespace | transactions | 
 | ChannelId | The PutRows channel for a table. Used only by PutRows metrics. | default | 
+| DestinationTableBucketName | The name of the destination table bucket for a replication metric. Used only with replication metrics. | my-replica-table-bucket | 
+| SourceRegion | The AWS Region of the source table bucket for a replication metric. Used only with replication metrics. | us-east-1 | 
+| DestinationRegion | The AWS Region of the destination table bucket for a replication metric. Used only with replication metrics. | us-west-2 | 
+| DestinationAccount | The AWS account ID that owns the destination table bucket for a replication metric. Used only with replication metrics. | 111122223333 | 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-metrics-dimensions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-metrics-dimensions.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-metrics-dimensions.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-metrics-dimensions.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-accessing-cloudwatch-metrics.html (retrieved 2026-12-02): it retrieves statistics for an S3 Tables metric by using the `TableBucketName` dimension that this page lists.
 
 ## Related
@@ -110,6 +126,7 @@ The following dimensions are used to filter S3 Tables metrics.
 - [AWS CloudTrail data event log file examples for S3 Tables](./s3-tables-log-files.md)
 - [Logging requests for S3 Tables using server access logging](./s3-tables-server-logs.md)
 - [Monitoring metrics with Amazon CloudWatch](./s3-tables-cloudwatch-metrics.md)
+- [Using S3 Tables replication metrics](../directly-ingest-data-into-s3-tables/s3-tables-replication-metrics.md)
 - [Accessing CloudWatch metrics](./s3-tables-accessing-cloudwatch-metrics.md)
 - [Managing CloudWatch metrics](./s3-tables-managing-cloudwatch-metrics.md)
 - [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables](./s3-tables-storage-lens.md)

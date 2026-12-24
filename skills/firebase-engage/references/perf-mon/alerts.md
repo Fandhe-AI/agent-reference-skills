@@ -10,7 +10,7 @@ Get an email, or run a function, when a metric crosses a threshold.
 
 Send alerts to Discord with Cloud Functions (Blaze plan).
 
-Adapted (not in the official docs): the excerpts are combined into one function, and the imports, the secret, and the request to the webhook, with mentions turned off, are added. Snippet taken from https://firebase.google.com/docs/functions/alert-events
+Adapted (not in the official docs): the excerpts are combined into one function; the percentile, app version, and sample count lines and the emojis are removed; and the imports, the secret, and the request to the webhook, with mentions turned off, are added. Snippet taken from https://firebase.google.com/docs/functions/alert-events
 
 ```javascript
 const {onThresholdAlertPublished} = require("firebase-functions/alerts/performance");

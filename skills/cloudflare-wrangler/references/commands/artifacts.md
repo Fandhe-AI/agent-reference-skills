@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/workers/wrangler/commands/artifacts/
 
 # Artifacts
 
-Manage Artifacts namespaces, repositories, and repo-scoped tokens using Wrangler. Private beta.
+Manage Artifacts namespaces, repositories, and repo-scoped tokens using Wrangler.
 
 ## Signature / Usage
 
@@ -94,8 +94,9 @@ Issue a repo-scoped Artifacts token
 
 ## Notes
 
-- Artifacts is in private beta.
+- Artifacts is generally available (changelog 2026-12-10). Source: https://developers.cloudflare.com/changelog/post/2026-12-10-artifacts-ga/
 - Each command also accepts the global flags; see the global flags page.
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/artifacts/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
 
 ## Related
 

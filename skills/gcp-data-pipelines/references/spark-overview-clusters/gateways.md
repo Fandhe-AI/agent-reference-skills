@@ -168,7 +168,7 @@ systemctl status knox
 - Source inconsistency: the source's Considerations section says "The default Knox Gateway SSL Certificate is valid for 13 months from the cluster creation date", while its Regenerate section gives 5 years for image versions 2.0.93, 2.1.41, 2.2.7 and later.
 - Users need the `dataproc.clusters.use` IAM permission to access enabled component web interfaces.
 - With Component Gateway enabled, Apache Knox and Inverting Proxy are added to the first master node. If the certificate expires, all gateway URLs become inactive; if your organization provided the certificate, obtain and replace it, otherwise renew the self-signed one as above. Move the old `gateway.jks` to a backup directory before restarting Knox.
-- The gateway proxies a subset of services and does not give direct `node:port` access; use an SSH SOCKS proxy for that. It can be used for REST APIs such as YARN and Apache Livy and for history servers. It strips `Proxy-Authorization` before forwarding to Knox.
+- The gateway proxies a subset of services and does not give direct `node:port` access; to use an SSH SOCKS proxy for that, disable Component Gateway when you create the cluster. Enabling Component Gateway doesn't disable SSH, but using both for web interfaces at once (hybrid access) is unsupported and untested. It can be used for REST APIs such as YARN and Apache Livy and for history servers. It strips `Proxy-Authorization` before forwarding to Knox.
 - The base URL is the scheme and authority of the `httpPorts` URLs.
 - VPC Service Controls: requests through the gateway count as part of the Dataproc API surface, so policies for `dataproc.googleapis.com` also control gateway UIs. For clusters without external IPs using private Google connectivity, configure the network to reach `*.dataproc.cloud.google.com` through the restricted range `199.36.153.4/30` (private connectivity for all Google APIs plus DNS as above). Local master DNS configuration is for short-term testing and development, not production.
 - Console: component UIs are enabled by default when creating a cluster in the console (clear "Enable components in the UI" to disable). Terraform `google_dataproc_cluster` can also enable it.
@@ -176,8 +176,13 @@ systemctl status knox
 - The source's second `describe` sample (with `<var>` and `&#92;` markup and `<var>` placeholders) is omitted because its code is mangled; the `describe` and output samples above come from other blocks. The sample outputs contain `...` and are shown as `text`.
 - The source path `/etc/google-managed-spark/dataproc.properties` is copied as written; this is not checked against a verification source.
 - Naming: formerly Dataproc Component Gateway.
-- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/accessing/gateways (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/managed-spark/docs/concepts/accessing/gateways (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `$(echo ${PROXY_ENDPOINT} | ...)` without quotes; the value read from `dataproc.properties` is quoted as `"${PROXY_ENDPOINT}"`.
+
+### Workforce Identity Federation limitation
+
+- Component Gateway doesn't propagate the end-user identity of Workforce Identity Federation users to VPC Service Controls (`cloud.datalab.tunnel.tunnelTraffic`), so identity-based ingress rules can't match these requests.
+- To allow them through a service perimeter, the source configures an ingress rule with `identityType: ANY_IDENTITY` for `dataproc.googleapis.com`. That admits callers without evaluating individual identities at the perimeter, so per-user access control relies on IAM roles. To limit exposure, specify a network-based access level (such as an IP-based condition) in the rule's `sources`; don't use device-based access levels, and never use `accessLevel: "*"`. See the source page for the YAML rule.
 
 ## Related
 

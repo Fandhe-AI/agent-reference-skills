@@ -33,7 +33,7 @@ Crash-free users: 50% for Wednesday, 33.3% for the last two days, and 0% for all
 
 - Web apps have no crash-free metrics; the dashboard shows errors per session and error trends.
 - Only fatal events count (for Unity and Flutter also uncaught exceptions reported as fatals). A filter for non-fatal events or ANRs leaves the charts empty.
-- Both values are aggregated over the period, not averaged. Do not compare crash-free users over periods of different length: the longer the period, the lower the value.
+- Both values are aggregated over the period, not averaged. Do not compare crash-free users over periods of different length: the value is likely to be lower for longer periods.
 - Minimum SDK versions: Apple 10.8.0, Android 18.6.0 (BoM 32.6.0), Flutter 3.4.5, Unity 11.7.0.
 - Opt-in reporting limits the data to users who agreed. With automatic collection disabled, `sendUnsentReports` sends crashes but no sessions, so the charts show low or zero values.
 - Source: https://firebase.google.com/docs/crashlytics/crash-free-metrics (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)

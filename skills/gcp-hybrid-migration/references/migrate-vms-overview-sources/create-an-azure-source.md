@@ -90,12 +90,13 @@ In the Google Cloud console go to Migrate to Virtual Machines, select the Source
 - Applies to Migrate to Virtual Machines documentation version 5.0; Azure source.
 - Caution (source): you cannot edit the GCP region or Azure location fields after creating your source. If you must edit them, wait 24 hours before revoking the credentials you replaced so as not to interrupt an ongoing replication cycle. If the Azure location contains a typo the source does not become active and you have to create a new source; choose the region from the drop-down or copy it from your Azure console JSON View.
 - Credentials: the client secret is a credential; keep it out of source control. The source says only that you must copy the value because you cannot retrieve it later.
+- Windows Server Datacenter: Azure Edition, including Windows Server 2022 and Windows Server 2025, isn't a supported operating system for migration.
 - Temporary disks data is not guaranteed to be migrated with the VM and will not persist after a clone VM or cut-over VM is created.
 - As part of source creation, your project is automatically added as a target project.
 - Differences: you can create and edit an Azure source from the UI; there is no utilization report for an Azure source; the usage is almost identical to AWS as a source (see create-an-aws-source in the `aws-migration-ec2-eks-discovery` category).
 - The source also shows the Azure portal and Console click-paths (summarized above). Try the migration in a disposable project first.
 - Next step: migrating individual VMs (https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/migrating-vms).
-- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/create-an-azure-source (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/create-an-azure-source (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

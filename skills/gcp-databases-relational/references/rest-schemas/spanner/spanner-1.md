@@ -39,6 +39,11 @@ Message types referenced by the methods listed under `references/rest/spanner/`.
 - Version: v1
 - Fields: none in the Discovery document (REST JSON form: `{}`)
 
+### `AllowedProcessingUnits`
+
+- Defines a range of processing units supported by an instance configuration.
+- Version: v1
+
 ### `AsymmetricAutoscalingOption`
 
 - AsymmetricAutoscalingOption specifies the scaling of replicas identified by the given selection.
@@ -824,6 +829,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `initiator` | string | Optional. A user-supplied tag associated with the split points. For example, "initial_data_load", "special_event_1". Defaults to "CloudAddSplitPointsAPI" if not specified. The length of the tag must not exceed 50 characters, or else it is trimmed. Only valid UTF8 characters are allowed. |
 | `splitPoints` | `array<SplitPoints>` | Required. The split points to add. |
 
+### `AllowedProcessingUnits` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `maxProcessingUnits` | integer (int32) | The maximum value of processing units applicable to this interval, inclusive. If unset, there is no predefined limit to the supported number of processing units, although project quota limits still apply. |
+| `minProcessingUnits` | integer (int32) | The minimum value of processing units applicable to this interval, inclusive. |
+| `processingUnitIncrement` | integer (int32) | Allowed increments of processing units between “min” and “max”. |
+
 ### `AsymmetricAutoscalingOption` fields
 
 | Field | Type | Description |
@@ -941,7 +954,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `excludeTxnFromChangeStreams` | boolean | Optional. If you don't set the `exclude_txn_from_change_streams` option or if it's set to `false`, then any change streams monitoring columns modified by transactions will capture the updates made within that transaction. |
+| `excludeTxnFromChangeStreams` | boolean | Optional. For change streams monitoring columns modified by transactions, when `exclude_txn_from_change_streams` is set to `true`, two scenarios are possible: \* If the DDL option `allow_txn_exclusion` is set to `true`, then the updates made within all transactions in this batch write aren't recorded in the change stream. \* If you don't set the DDL option `allow_txn_exclusion` or if it's set to `false`, then the updates made within this transaction are recorded in the change stream. If you don't set the `exclude_txn_from_change_streams` option or if it's set to `false`, then any change streams monitoring columns modified by transactions will capture the updates made within that transaction. |
 | `mutationGroups` | `array<MutationGroup>` | Required. The groups of mutations to be applied. |
 | `requestOptions` | RequestOptions | Common options for this request. |
 
@@ -1211,6 +1224,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Output only. If exists, the time at which the database creation started. |
 | `databaseDialect` | string enum | Output only. The dialect of the Cloud Spanner Database. Values: `DATABASE_DIALECT_UNSPECIFIED`, `GOOGLE_STANDARD_SQL`, `POSTGRESQL`. |
 | `defaultLeader` | string | Output only. The read-write region which contains the database's leader replicas. This is the same as the value of default_leader database option set using DatabaseAdmin.CreateDatabase or DatabaseAdmin.UpdateDatabaseDdl. If not explicitly set, this is empty. |
+| `defaultReadLockMode` | string enum | Output only. The default read lock mode for transactions. If not configured via DDL, `READ_LOCK_MODE_UNSPECIFIED` will be returned. For transactions, if lock mode is unspecified, it defaults to `PESSIMISTIC` for `SERIALIZABLE` isolation and `OPTIMISTIC` for `REPEATABLE_READ` isolation. Values: `READ_LOCK_MODE_UNSPECIFIED`, `PESSIMISTIC`, `OPTIMISTIC`. |
+| `defaultTransactionIsolation` | string enum | Output only. The default isolation level for transactions in this database. If not configured via DDL, `ISOLATION_LEVEL_UNSPECIFIED` will be returned. For transactions, if isolation level is unspecified, it defaults to `SERIALIZABLE`. Values: `ISOLATION_LEVEL_UNSPECIFIED`, `SERIALIZABLE`, `REPEATABLE_READ`. |
 | `earliestVersionTime` | string (google-datetime) | Output only. Earliest timestamp at which older versions of the data can be read. This value is continuously updated by Cloud Spanner and becomes stale the moment it is queried. If you are using this value to recover data, make sure to account for the time from the moment when the value is queried to the moment when you initiate the recovery. |
 | `enableDropProtection` | boolean | Optional. Whether drop protection is enabled for this database. Defaults to false, if not set. For more details, please see how to prevent accidental database deletion (https://cloud.google.com/spanner/docs/prevent-database-deletion). |
 | `encryptionConfig` | EncryptionConfig | Output only. For databases that are using customer managed encryption, this field contains the encryption configuration for the database. For databases that are using Google default or other types of encryption, this field is empty. |
@@ -1432,6 +1447,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `allowedProcessingUnits` | `array<AllowedProcessingUnits>` | Output only. Defines the ranges of allowed processing units supported by this instance configuration. If multiple ranges are specified, an instance using this configuration may use a valid increment in any of the given ranges. For example, an allowed_processing_units specification of `[{min_processing_units:100, max_processing_units:900, processing_unit_increment:100}, {min_processing_units:1000, processing_unit_increment:1000}]` specifies that the instance configuration supports instances with quantities of processing units in multiples of 100 processing units (100, 200, 300 and so on) up to and including 900 processing units and quantities that are at least 1000 processing units and multiples of 1000 processing units (1000, 2000, 3000 and so on). |
 | `baseConfig` | string | Base configuration name, e.g. projects//instanceConfigs/nam3, based on which this configuration is created. Only set for user-managed configurations. `base_config` must refer to a configuration of type `GOOGLE_MANAGED` in the same project as this configuration. |
 | `configType` | string enum | Output only. Whether this instance configuration is a Google-managed or user-managed configuration. Values: `TYPE_UNSPECIFIED`, `GOOGLE_MANAGED`, `USER_MANAGED`. |
 | `displayName` | string | The name of this instance configuration as it appears in UIs. |
@@ -1484,6 +1500,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `location` | string | Required. Name of the location of the replicas (for example, "us-central1"). |
+| `replicaType` | string enum | Optional. The type of replica. Values: `REPLICA_TYPE_UNSPECIFIED`, `READ_WRITE`, `READ_ONLY`, `WITNESS`. |
 
 ### `Key` fields
 
@@ -1935,7 +1952,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `spanner` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/spanner.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261006) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/spanner.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `spanner` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/spanner.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261203) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/spanner.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.

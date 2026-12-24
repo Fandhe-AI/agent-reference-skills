@@ -9,7 +9,7 @@
 | ListDetailPaneScaffold | Three-pane layout implementing the canonical list-detail pattern: shows list and detail panes side by side on expanded windows. | [list-detail-pane-scaffold.md](./list-detail-pane-scaffold.md) |
 | NavigableListDetailPaneScaffold | A version of `ListDetailPaneScaffold` that adds built-in navigation and predictive back handling. | [navigable-list-detail-pane-scaffold.md](./navigable-list-detail-pane-scaffold.md) |
 | NavigableSupportingPaneScaffold | A version of `SupportingPaneScaffold` that adds built-in navigation and predictive back handling. | [navigable-supporting-pane-scaffold.md](./navigable-supporting-pane-scaffold.md) |
-| NavigationSuiteScaffold | Scaffold that automatically swaps between a navigation bar, navigation rail, and navigation drawer based on the current window size class. | [navigation-suite-scaffold.md](./navigation-suite-scaffold.md) |
+| NavigationSuiteScaffold | Scaffold that automatically swaps between a navigation bar and a navigation rail based on the current window size class. | [navigation-suite-scaffold.md](./navigation-suite-scaffold.md) |
 | PaneAdaptedValue | Sealed interface describing the adapted state of a single pane within a `ThreePaneScaffoldValue`. | [pane-adapted-value.md](./pane-adapted-value.md) |
 | PaneScaffoldDirective | Immutable directive describing how many horizontal/vertical partitions a `ThreePaneScaffold`-based layout should use. | [pane-scaffold-directive.md](./pane-scaffold-directive.md) |
 | Posture | Describes the physical folding posture of the current window, exposed as `WindowAdaptiveInfo.windowPosture`. | [posture.md](./posture.md) |

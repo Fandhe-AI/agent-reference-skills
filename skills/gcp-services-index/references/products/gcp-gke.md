@@ -31,7 +31,7 @@ Owner skill: `gcp-gke` (status: 収録済み). gcloud groups: `anthos`, `contain
 | Multi-Cluster Ingress | — | — | — | `multiclusteringress.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/multiclusteringress | 収録済み |
 | Multi-Cluster Metering | — | — | — | `multiclustermetering.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/multiclustermetering | 収録済み |
 | Multi-Cluster Service Discovery | — | — | — | `multiclusterservicediscovery.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/multiclusterservicediscovery | 収録済み |
-| Policy Controller | — | — | — | `anthospolicycontroller.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/anthospolicycontroller | 収録済み |
+| Policy Controller | — | — | — | `anthospolicycontroller.` | 1 | — | Deprecated | https://docs.cloud.google.com/iam/docs/roles-permissions/anthospolicycontroller | 収録済み |
 
 ```bash
 gcloud --help
@@ -42,11 +42,12 @@ The first command shows the top-level help, which lists the GA command groups; t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (329 services) as of 2026-11-14.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
-- Lifecycle information covers only products confirmed against official pages as of 2026-11-14 (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
+- Lifecycle (Policy Controller): Deprecated. Dates: deprecated November 12, 2026; end of support December 31, 2027 (GKE clusters in version 1.39 and later don't support Policy Controller). Successor: Kubernetes ValidatingAdmissionPolicies or self-managed Open Policy Agent (OPA) Gatekeeper; Pod Security Admission is recommended for Pod security bundles. Source: https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller (retrieved 2026-12-24).
+- Lifecycle information covers only products confirmed against official pages as of 2026-11-14 (Policy Controller: 2026-12-24) (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-12-23; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
 
 ## Related
 

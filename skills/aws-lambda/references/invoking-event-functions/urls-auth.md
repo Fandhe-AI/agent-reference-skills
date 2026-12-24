@@ -165,8 +165,6 @@ Note the following about this policy:
 **Create the resource-based policy using the AWS CLI**
 Unless you use the console or AWS SAM to create a function URL with auth type `NONE`, you must add the resource-based policy yourself. Use the following commands to create statements for the `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction` permissions. Each statement must be added in a separate command.
 
-Adapted (not in the official docs): the unquoted `*` of `--principal` is quoted so that the shell does not expand it as a glob.
-
 ```
 aws lambda add-permission \
   --function-name UrlTestFunction \
@@ -175,8 +173,6 @@ aws lambda add-permission \
   --principal '*' \
   --function-url-auth-type NONE
 ```
-
-Adapted (not in the official docs): the unquoted `*` of `--principal` is quoted so that the shell does not expand it as a glob.
 
 ```
 aws lambda add-permission \
@@ -312,10 +308,9 @@ You can also use this condition key in a [service control policy](https://docs.a
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 - Mechanical change (MD051): the in-page fragment links (`#policy-cli`, `#urls-auth-iam`, `#urls-auth-none`, `#urls-governance`) were made absolute URLs of this page (https://docs.aws.amazon.com/lambda/latest/dg/urls-auth.html#<fragment>); the wording is unchanged.
-- Adapted from the official docs: in the two `aws lambda add-permission` examples for the `NONE` auth type the source writes `--principal *` unquoted; it is written `--principal '*'` so that the shell does not expand the `*` against file names before the CLI receives it.
 - Intentionally broad: the resource-based policy for the `NONE` auth type uses `"Principal": "*"`, and the `AWS_IAM` identity-policy example uses `"Resource": "arn:aws:lambda:us-east-1:123456789012:function:*"`, as in the source; a `NONE` function URL is public to anyone who has the URL, so use `AWS_IAM` unless the function is meant to be public, and in real use narrow the resource to the functions that need it.
 
 ## Related

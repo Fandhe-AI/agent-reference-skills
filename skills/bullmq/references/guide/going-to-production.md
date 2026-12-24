@@ -4,6 +4,20 @@ Crucial considerations and tips for a robust deployment of a BullMQ-based applic
 
 ## Signature / Usage
 
+### Checklist
+
+Before you run BullMQ in production, make sure that:
+
+- Redis persistence is enabled, preferably AOF.
+- The Redis `maxmemory-policy` is `noeviction`.
+- Your connections reconnect automatically.
+- You log the errors of your queues and workers.
+- You get alerts when jobs fail, workers stop or jobs pile up.
+- Your workers shut down gracefully on `SIGINT` and `SIGTERM`.
+- Finished jobs are removed automatically.
+- Job data holds no sensitive information in clear text.
+- Unhandled exceptions and rejections do not crash your processes.
+
 ### Persistence
 
 Since BullMQ is based on Redis, persistence needs to be configured manually. Many hosting solutions do not offer persistence by default. Enabling AOF (Append Only File) is recommended; usually 1 second per write is enough for most applications. Persistence affects performance, so benchmark it.
@@ -117,11 +131,12 @@ process.on('unhandledRejection', (reason, promise) => {
 
 ## Notes
 
-- The Persistence, Max memory policy and Automatic reconnections sections apply to the Redis backend (and compatible servers such as Valkey or Dragonfly). With PostgreSQL, check the migrations and tuning tips of the PostgreSQL backend instead; the rest of the recommendations apply to both backends (v6.7.6 official page).
+- The Persistence, Max memory policy and Automatic reconnections sections apply to the Redis backend (and compatible servers such as Valkey or Dragonfly). With PostgreSQL, check the migrations and tuning tips of the PostgreSQL backend instead; the rest of the recommendations apply to both backends (v6.9.1 official page).
 - Persistence has some effect on performance; run benchmarks to be sure it is acceptable.
 - Setting `maxRetriesPerRequest` to anything other than `null` on a Worker can let Redis command exceptions break the worker.
 - Graceful shutdown does not guarantee jobs are never stalled, as a job may take longer than the grace period for the server to restart.
 - The job `data` field is stored in clear text. Avoid storing sensitive data in the job; if unavoidable, encrypt the sensitive part before adding it to the queue.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/going-to-production.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

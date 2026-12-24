@@ -4,22 +4,24 @@ source: https://docs.cloud.google.com/run/docs/configuring/workerpools/manual-sc
 
 # Manually scale worker pools
 
-Manual scaling sets a specific instance count without redeploying, so you can write your own scaling logic with an external system (see https://docs.cloud.google.com/run/docs/configuring/workerpools/crema-autoscaling). Changing the scaling mode or manual instance count does not create a new revision.
+Manual scaling sets a specific instance count without redeploying. Use it for a fixed number of instances, or to control the count from your own system. To scale on CPU utilization instead, see [cpu-autoscaling.md](./cpu-autoscaling.md). Changing the scaling mode or manual instance count does not create a new revision.
 
 ## Signature / Usage
 
 ### gcloud
 
 ```bash
-gcloud run worker-pools deploy WORKER_POOL \
-    --instances=INSTANCE_COUNT \
+gcloud beta run worker-pools deploy WORKER_POOL \
+    --scaling=INSTANCE_COUNT \
     --image IMAGE_URL
 ```
 
 ```bash
-gcloud run worker-pools update WORKER_POOL \
-   --instances=INSTANCE_COUNT
+gcloud beta run worker-pools update WORKER_POOL \
+    --scaling=INSTANCE_COUNT
 ```
+
+The GA commands `gcloud run worker-pools deploy` / `update` have no `--scaling` flag; use `--instances=INSTANCE_COUNT` there (see Notes).
 
 ### YAML
 
@@ -27,7 +29,7 @@ gcloud run worker-pools update WORKER_POOL \
 gcloud run worker-pools describe WORKER_POOL --format export > worker-pool.yaml
 ```
 
-Adapted (not in the official docs): quoted the annotation value; the source writes it in backticks, which is not valid YAML.
+Adapted (not in the official docs): indented `name` and `annotations` under `metadata`; the source shows them at the top level.
 
 ```yaml
 apiVersion: run.googleapis.com/v1
@@ -35,6 +37,7 @@ kind: WorkerPool
 metadata:
   name: WORKER_POOL
   annotations:
+    run.googleapis.com/scalingMode: manual
     run.googleapis.com/manualInstanceCount: "INSTANCE_COUNT"
 ```
 
@@ -50,42 +53,44 @@ Adapted (not in the official docs): quoted the URL (the `?` is otherwise subject
 curl -H "Content-Type: application/json" \
 -H "Authorization: Bearer ACCESS_TOKEN" \
 -X PATCH \
--d '{"scaling":{"manualInstanceCount":INSTANCE_COUNT }}' \
-"https://run.googleapis.com/v2/projects/PROJECT_ID/locations/REGION/workerPools/WORKER_POOL?update_mask=scaling.manualInstanceCount"
+-d '{"scaling":{"scalingMode":"MANUAL","manualInstanceCount":INSTANCE_COUNT}}' \
+"https://run.googleapis.com/v2/projects/PROJECT_ID/locations/REGION/workerPools/WORKER_POOL?update_mask=scaling.scalingMode,scaling.manualInstanceCount"
 ```
 
 ### Disable a worker pool
 
 ```bash
-gcloud run worker-pools update WORKER_POOL --instances=0
+gcloud beta run worker-pools update WORKER_POOL --scaling=0
 ```
 
 ## Options / Props
 
 | Name | Description |
 | --- | --- |
-| `--instances` | Number of instances; setting it switches the pool to manual scaling; `0` disables the pool |
-| `run.googleapis.com/manualInstanceCount` | YAML annotation holding the instance count |
-| `scaling.manualInstanceCount` | REST field (use `update_mask=scaling.manualInstanceCount`) |
+| `--scaling` (beta) | Instance count; an integer sets manual scaling, `0` disables the pool, `auto` turns on CPU autoscaling |
+| `--instances` | Number of instances as a fixed count (manual scaling) |
+| `run.googleapis.com/scalingMode: manual`, `run.googleapis.com/manualInstanceCount` | YAML annotations for the mode and the instance count |
+| `scaling.scalingMode` = `MANUAL`, `scaling.manualInstanceCount` | REST fields (list both in `update_mask`) |
 | `scaling_mode = "MANUAL"` / `manual_instance_count` | Terraform fields |
 
 | Role | Scope |
 | --- | --- |
-| Cloud Run Developer (`roles/run.developer`) | the Cloud Run service (as stated in the source) |
+| Cloud Run Developer (`roles/run.developer`) | the worker pool |
 | Service Account User (`roles/iam.serviceAccountUser`) | the service identity |
-| Artifact Registry Reader (`roles/artifactregistry.reader`) | the image repository (if applicable) |
 
 ## Notes
 
 - Billing: with manual scaling every requested instance is billed as an active instance, even if idle. Pricing: https://cloud.google.com/run/pricing
 - Setting 0 shuts down all instances; the console shows the setting as "Scaling: Manual (Instances: )".
-- Source inconsistency: this page uses `--instances=0` to disable the worker pool; the gcloud help for `gcloud run worker-pools update` / `gcloud run worker-pools deploy` says the `--instances` value should be a positive integer.
-- Corrected from the official docs: YAML annotation `` `INSTANCE_COUNT` `` (backticks) and the unquoted `update_mask` URL.
+- Source inconsistency: this page now uses `gcloud beta ... --scaling` (on 2026-11-15 it used `gcloud run ... --instances`), while https://docs.cloud.google.com/run/docs/managing/workerpools still disables a pool with `--instances=0`. The gcloud help for both flags asks for a positive integer, although both pages use `0`.
+- Corrected from the official docs: the YAML has `name` and `annotations` at the same level as `metadata`; they are indented under it here. The `update_mask` URL is quoted.
 - The source also shows Console and Terraform forms, omitted here.
 - If the exported file has `spec.template.metadata.name` (a revision name), delete it or set a new revision name before applying; revision names are immutable, so reusing the existing name with a changed configuration is rejected.
-- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/manual-scaling (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/manual-scaling (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/run/worker-pools/update (`--scaling`, `--instances`; retrieved 2026-12-24)
 
 ## Related
 
+- [cpu-autoscaling.md](./cpu-autoscaling.md)
 - [deploy-worker-pools.md](./deploy-worker-pools.md)
 - [managing-workerpools.md](./managing-workerpools.md)

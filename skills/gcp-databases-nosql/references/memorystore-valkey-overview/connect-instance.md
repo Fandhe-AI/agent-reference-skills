@@ -18,6 +18,8 @@ gcloud memorystore instances describe INSTANCE_ID --location=REGION_ID
 
 Cluster Mode Enabled: in the `endpoints:` section note the `ipAddress` and `port` (6379 in the source output) of the `connectionType: CONNECTION_TYPE_DISCOVERY` entry; together they are the discovery endpoint. The output also shows fields such as `authorizationMode`, `engineVersion`, `nodeType`, `shardCount`, `replicaCount`, `transitEncryptionMode` and `zoneDistributionConfig`.
 
+IPv6 (Preview): the `ipAddress` field shows the assigned IPv6 address (for example `fd20:0:0:1::`). The Compute Engine VM needs an IPv6 stack type (`IPV4_IPV6` or `IPV6_ONLY`), otherwise `valkey-cli` fails with `Network is unreachable`. Specify the IPv6 address exactly as it appears, without square brackets or the `/96` CIDR suffix.
+
 Cluster Mode Disabled: the output has `mode: CLUSTER_DISABLED` and two connections, `CONNECTION_TYPE_PRIMARY` (primary endpoint) and `CONNECTION_TYPE_READER` (reader endpoint), each with `ipAddress` and `port: 6379`.
 
 ### Cluster Mode Enabled with valkey-cli
@@ -104,7 +106,7 @@ valkey-cli -h PRIMARY_ENDPOINT_ADDRESS -p PORT_NUMBER --tls --cacert /tmp/server
 - Source inconsistency: the source's Cluster Mode Disabled reader TLS example with credentials adds `-c` (cluster mode) while the other Cluster Mode Disabled commands do not; it is omitted here, and the manage-iam-auth page says not to use `-c` with a Cluster Mode Disabled instance.
 - The source also shows the full describe output (PSC forwarding rules, connection IDs, service attachments).
 - Memorystore pages cover managed Valkey / Redis / Memcached on Google Cloud, distinct from Upstash Redis (`upstash`) and Cloudflare Workers KV (`cloudflare-storage`).
-- Source: https://docs.cloud.google.com/memorystore/docs/valkey/connect-instance (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/memorystore/docs/valkey/connect-instance (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the IPv6 (Preview) paragraph is in the HTML version of the page, not in its `.md.txt` twin)
 
 ## Related
 

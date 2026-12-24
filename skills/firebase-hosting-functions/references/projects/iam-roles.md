@@ -8,7 +8,7 @@ Select the role type for a project member, and check or remove an assignment.
 
 ## Signature / Usage
 
-Start with the narrowest role that covers the task: a product role, then a category role, then an all-products role. Use a custom role when no predefined role fits, and basic roles only for administration.
+Start with the narrowest role that covers the task: a product role, then a category role, then an all-products role. Use a custom role when no predefined role fits. Do not grant basic roles in a production environment unless there is no alternative.
 
 Look at the permissions of a role before you assign it:
 

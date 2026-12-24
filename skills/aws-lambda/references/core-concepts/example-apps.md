@@ -6,7 +6,7 @@ source: https://docs.aws.amazon.com/lambda/latest/dg/example-apps.html
 
 ## Signature / Usage
 
-The following resources can be used to quickly create and deploy serverless apps that implement some common Lambda uses cases. For each of the example apps, we provide instructions to either create and configure resources manually using the AWS Management Console, or to use the AWS Serverless Application Model to deploy the resources using IaC. Follow the console intructions to learn more about configuring the individual AWS resources for each app, or use to AWS SAM to quickly deploy resources as you would in a production environment.
+The following resources can be used to quickly create and deploy serverless apps that implement some common Lambda use cases. For each of the example apps, we provide instructions to either create and configure resources manually using the AWS Management Console, or to use the AWS Serverless Application Model to deploy the resources using IaC. Follow the console instructions to learn more about configuring the individual AWS resources for each app, or use AWS SAM to quickly deploy resources as you would in a production environment.
 
 ### File Processing
 - **[PDF Encryption Application](https://docs.aws.amazon.com/lambda/latest/dg/file-processing-app.html)**: Create a serverless application that encrypts PDF files when they are uploaded to an Amazon Simple Storage Service bucket and saves them to another bucket, which is useful for securing sensitive documents upon upload.
@@ -35,7 +35,7 @@ sam deploy --guided
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/example-apps.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/example-apps.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/example-apps.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/example-apps.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/lambda/latest/dg/scheduled-task-app.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed because the page lists example applications that are deployed with AWS SAM, and the borrowed command deploys one of them with `sam deploy --guided`.
 
 ## Related

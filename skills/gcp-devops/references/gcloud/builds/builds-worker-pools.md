@@ -22,6 +22,7 @@ SYNOPSIS
         [--config-from-file=CONFIG_FROM_FILE
           | --worker-disk-size=WORKER_DISK_SIZE
           --worker-machine-type=WORKER_MACHINE_TYPE
+          --worker-ranked-machine-series=MACHINE_SERIES,[...]
           --worker-release=WORKER_RELEASE --peered-network=PEERED_NETWORK
           --peered-network-ip-range=PEERED_NETWORK_IP_RANGE --no-public-egress]
         [GCLOUD_WIDE_FLAG ...]
@@ -79,6 +80,22 @@ FLAGS
             Compute Engine machine type for a worker pool.
 
             If unspecified, Cloud Build uses a standard machine type.
+
+         --worker-ranked-machine-series=MACHINE_SERIES,[...]
+            Ordered, comma-separated list of Compute Engine machine series to
+            consider when provisioning workers, from highest to lowest priority
+            (for example, e,n,c).
+
+            If unspecified, Cloud Build uses a sensible default.
+
+            MACHINE_SERIES must be one of:
+
+             c
+                Performance-optimized machines such as C4.
+             e
+                Cost-optimized machines such as E2.
+             n
+                General-purpose machines such as N4.
 
          --worker-release=WORKER_RELEASE
             Specifies the release channel or version to use for builds in this
@@ -309,8 +326,9 @@ SYNOPSIS
         (--config-from-file=CONFIG_FROM_FILE | --[no-]public-egress
           --worker-disk-size=WORKER_DISK_SIZE
           --worker-machine-type=WORKER_MACHINE_TYPE
-          --worker-release=WORKER_RELEASE) [--region=REGION]
-        [GCLOUD_WIDE_FLAG ...]
+          --worker-release=WORKER_RELEASE --clear-worker-ranked-machine-series
+          | --worker-ranked-machine-series=MACHINE_SERIES,[...])
+        [--region=REGION] [GCLOUD_WIDE_FLAG ...]
 
 DESCRIPTION
     Update a worker pool used by Cloud Build.
@@ -369,6 +387,24 @@ REQUIRED FLAGS
             or specific release versions (for example, 2026.09, legacy). See
             https://docs.cloud.google.com/build/docs/release-channels.
 
+         At most one of these can be specified:
+
+           --clear-worker-ranked-machine-series
+              Clear the ranked machine series list and revert to the Cloud
+              Build default.
+
+           --worker-ranked-machine-series=MACHINE_SERIES,[...]
+              Ordered, comma-separated list of Compute Engine machine series to
+              consider when provisioning workers, from highest to lowest
+              priority (for example, e,n,c). MACHINE_SERIES must be one of:
+
+               c
+                  Performance-optimized machines such as C4.
+               e
+                  Cost-optimized machines such as E2.
+               n
+                  General-purpose machines such as N4.
+
 OPTIONAL FLAGS
      --region=REGION
         Cloud region where the worker pool is updated. See
@@ -400,11 +436,13 @@ NAME
 SYNOPSIS
     gcloud beta builds worker-pools create WORKER_POOL
         [--generation=GENERATION; default=1] [--region=REGION]
-        [--config-from-file=CONFIG_FROM_FILE | --peered-network=PEERED_NETWORK
-          --peered-network-ip-range=PEERED_NETWORK_IP_RANGE --no-public-egress
-          --worker-disk-size=WORKER_DISK_SIZE
+        [--config-from-file=CONFIG_FROM_FILE
+          | --worker-disk-size=WORKER_DISK_SIZE
           --worker-machine-type=WORKER_MACHINE_TYPE
-          --worker-release=WORKER_RELEASE] [GCLOUD_WIDE_FLAG ...]
+          --worker-ranked-machine-series=MACHINE_SERIES,[...]
+          --worker-release=WORKER_RELEASE --peered-network=PEERED_NETWORK
+          --peered-network-ip-range=PEERED_NETWORK_IP_RANGE --no-public-egress]
+        [GCLOUD_WIDE_FLAG ...]
 ```
 
 ### gcloud beta builds worker-pools delete
@@ -459,8 +497,10 @@ SYNOPSIS
         (--config-from-file=CONFIG_FROM_FILE | --[no-]public-egress
           --worker-disk-size=WORKER_DISK_SIZE
           --worker-machine-type=WORKER_MACHINE_TYPE
-          --worker-release=WORKER_RELEASE) [--generation=GENERATION; default=1]
-        [--region=REGION] [GCLOUD_WIDE_FLAG ...]
+          --worker-release=WORKER_RELEASE --clear-worker-ranked-machine-series
+          | --worker-ranked-machine-series=MACHINE_SERIES,[...])
+        [--generation=GENERATION; default=1] [--region=REGION]
+        [GCLOUD_WIDE_FLAG ...]
 ```
 
 ### gcloud alpha builds worker-pools create
@@ -473,11 +513,13 @@ NAME
 SYNOPSIS
     gcloud alpha builds worker-pools create WORKER_POOL
         [--generation=GENERATION; default=1] [--region=REGION]
-        [--config-from-file=CONFIG_FROM_FILE | --peered-network=PEERED_NETWORK
-          --peered-network-ip-range=PEERED_NETWORK_IP_RANGE --no-public-egress
-          --worker-disk-size=WORKER_DISK_SIZE
+        [--config-from-file=CONFIG_FROM_FILE
+          | --worker-disk-size=WORKER_DISK_SIZE
           --worker-machine-type=WORKER_MACHINE_TYPE
-          --worker-release=WORKER_RELEASE] [GCLOUD_WIDE_FLAG ...]
+          --worker-ranked-machine-series=MACHINE_SERIES,[...]
+          --worker-release=WORKER_RELEASE --peered-network=PEERED_NETWORK
+          --peered-network-ip-range=PEERED_NETWORK_IP_RANGE --no-public-egress]
+        [GCLOUD_WIDE_FLAG ...]
 ```
 
 ### gcloud alpha builds worker-pools delete
@@ -532,8 +574,10 @@ SYNOPSIS
         (--config-from-file=CONFIG_FROM_FILE | --[no-]public-egress
           --worker-disk-size=WORKER_DISK_SIZE
           --worker-machine-type=WORKER_MACHINE_TYPE
-          --worker-release=WORKER_RELEASE) [--generation=GENERATION; default=1]
-        [--region=REGION] [GCLOUD_WIDE_FLAG ...]
+          --worker-release=WORKER_RELEASE --clear-worker-ranked-machine-series
+          | --worker-ranked-machine-series=MACHINE_SERIES,[...])
+        [--generation=GENERATION; default=1] [--region=REGION]
+        [GCLOUD_WIDE_FLAG ...]
 ```
 
 ## Options / Props
@@ -545,6 +589,7 @@ SYNOPSIS
 | `gcloud builds worker-pools create` | `--config-from-file=CONFIG_FROM_FILE` | FLAGS | File that contains the configuration for the worker pool to be created. |
 | `gcloud builds worker-pools create` | `--worker-disk-size=WORKER_DISK_SIZE` | FLAGS | Size of the disk attached to the worker. |
 | `gcloud builds worker-pools create` | `--worker-machine-type=WORKER_MACHINE_TYPE` | FLAGS | Compute Engine machine type for a worker pool. |
+| `gcloud builds worker-pools create` | `--worker-ranked-machine-series=MACHINE_SERIES,[...]` | FLAGS | Ordered, comma-separated list of Compute Engine machine series to consider when provisioning workers, from highest to lowest priority (for example, e,n,c). |
 | `gcloud builds worker-pools create` | `--worker-release=WORKER_RELEASE` | FLAGS | Specifies the release channel or version to use for builds in this worker pool. |
 | `gcloud builds worker-pools create` | `--peered-network=PEERED_NETWORK` | FLAGS | Existing network to which workers are peered. |
 | `gcloud builds worker-pools create` | `--peered-network-ip-range=PEERED_NETWORK_IP_RANGE` | FLAGS | An IP range for your peered network. |
@@ -565,16 +610,18 @@ SYNOPSIS
 | `gcloud builds worker-pools update` | `--worker-disk-size=WORKER_DISK_SIZE` | REQUIRED FLAGS | Size of the disk attached to the worker. |
 | `gcloud builds worker-pools update` | `--worker-machine-type=WORKER_MACHINE_TYPE` | REQUIRED FLAGS | Compute Engine machine type for a worker pool. |
 | `gcloud builds worker-pools update` | `--worker-release=WORKER_RELEASE` | REQUIRED FLAGS | Specifies the release channel or version to use for builds in this worker pool. |
+| `gcloud builds worker-pools update` | `--clear-worker-ranked-machine-series` | REQUIRED FLAGS | Clear the ranked machine series list and revert to the Cloud Build default. |
+| `gcloud builds worker-pools update` | `--worker-ranked-machine-series=MACHINE_SERIES,[...]` | REQUIRED FLAGS | Ordered, comma-separated list of Compute Engine machine series to consider when provisioning workers, from highest to lowest priority (for example, e,n,c). |
 | `gcloud builds worker-pools update` | `--region=REGION` | OPTIONAL FLAGS | Cloud region where the worker pool is updated. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs (peered network): the `create` example's `--peered-network` value is `projects/NETWORK_PROJECT_NUMBER/global/networks/default`, where `NETWORK_PROJECT_NUMBER` is the project number (not the ID) of the project that owns the VPC network, as `NetworkConfig.peeredNetwork` requires (`projects/{project}/global/networks/{network}`, `{project}` a project number); it is distinct from `--project=PROJECT_ID`, which names the project of the worker pool. Source: https://docs.cloud.google.com/build/docs/api/reference/rest/v1/projects.locations.workerPools (retrieved 2026-12-11)
 - Incomplete example: the `--worker-disk-size=64GB` example is rejected by gcloud 593.0.0 ("argument --worker-disk-size: value must be greater than or equal to 100GB; received: 64GB"); the minimum is not stated in the help text, so the examples are kept as written. Use a size of at least 100GB.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/worker-pools (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

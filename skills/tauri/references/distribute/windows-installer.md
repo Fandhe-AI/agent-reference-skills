@@ -180,7 +180,7 @@ Default language is `en-US`. `bundle > windows > wix > language` accepts a strin
     "windows": {
       "wix": {
         "language": {
-          "en-US": null,
+          "en-US": {},
           "pt-BR": {
             "localePath": "./wix/locales/pt-BR.wxl"
           }
@@ -365,6 +365,10 @@ The NSIS installer is multi-language: a single installer contains all selected t
 - tauri 2.12.5 (tauri-bundler 2.10.4): with `bundle.windows.allowDowngrades` set to `false`, NSIS installers now also block downgrades over a newer installation made by the MSI installer in silent (`/S`), passive (`/P`) and update (`/UPDATE`) modes. The NSIS installer also quotes the executable path in the file association `shell\open\command` and `DefaultIcon` registry values, and the German, Italian and Swedish NSIS language files were fixed.
 - Source: https://github.com/tauri-apps/tauri/blob/tauri-v2.12.5/crates/tauri-bundler/CHANGELOG.md (fetched 2026-11-14)
 - Source: https://github.com/tauri-apps/tauri-docs/blob/ed0786ec86699e4ffd08f3234e37aa125becb9eb/src/content/docs/distribute/windows-installer.mdx (tauri-docs@ed0786e, fetched 2026-11-14)
+- Source: https://github.com/tauri-apps/tauri-docs/blob/6856fac941d56366b3f6dc72436674b9427b05fb/src/content/docs/distribute/windows-installer.mdx — tauri-apps/tauri-docs@6856fac (fetched 2026-12-23); the WiX `language` object example only
+- 2.13.1 (tauri-bundler 2.11.1): fixes the MSI installer writing its per-machine registry values under `HKEY_CURRENT_USER`, which left them behind when another user uninstalled the app.
+- 2.13.1 (tauri-bundler 2.11.1), NSIS: fixes bundling failing when `productName` contains an apostrophe, file association descriptions with special characters, unquoted executable paths with forward slashes being read as command line flags, and upgrades failing with "Error launching installer" after changing `bundle.publisher` (the previous install location is preserved).
+- Source: https://github.com/tauri-apps/tauri/blob/tauri-bundler-v2.11.1/crates/tauri-bundler/CHANGELOG.md (fetched 2026-12-23)
 
 ## Related
 

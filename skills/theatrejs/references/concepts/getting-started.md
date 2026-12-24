@@ -4,10 +4,12 @@ Minimal setup to author and play back a Theatre.js animation in a browser withou
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the browser-bundles version is updated from the pre-release pin in the official guide to 0.7.2.
+
 ```html
 <script type="module">
   // 1. Import core + studio bundle from CDN (development)
-  import 'https://cdn.jsdelivr.net/npm/@theatre/browser-bundles@0.5.0-insiders.88df1ef/dist/core-and-studio.js'
+  import 'https://cdn.jsdelivr.net/npm/@theatre/browser-bundles@0.7.2/dist/core-and-studio.js'
 
   // We can now access Theatre.core and Theatre.studio from here
   const { core, studio } = Theatre
@@ -47,12 +49,14 @@ project.ready.then(() =>
 
 ## Notes
 
-- Version basis: the CDN URL pins `@theatre/browser-bundles@0.5.0-insiders.88df1ef` verbatim from the official HTML/SVG getting-started guide (`/docs/latest/getting-started/with-html-svg`, fetched 2026-10). The tag is a pre-release ("insiders") build, not a stable release; the guide does not explain why it is pinned. Check the guide for a newer pin before reusing it
+- Version basis: the official HTML/SVG getting-started guide pins the pre-release `@theatre/browser-bundles@0.5.0-insiders.88df1ef`; this page pins the stable 0.7.2 release instead
 - Three.js and React Three Fiber have dedicated getting-started guides with framework-specific idioms
 - The core-only bundle (`@theatre/core`) is used in production; the combined bundle (`core-and-studio`) is for development only
 - CDN production step (official HTML/SVG guide): replace `core-and-studio.js` in the import URL with `core-only.min.js`; only `Theatre.core` is then available, so remove all `Theatre.studio.initialize()` calls. With a bundler, do not import `@theatre/studio` in production builds
 - The CDN snippet needs no bundler because the bundle exposes a global `Theatre`; the bare specifier `@theatre/studio` only resolves with a bundler (as in the THREE.js guide)
-- `obj.onValuesChange()` fires on every tick while the Sequence is playing and also fires once immediately with current values
+- `obj.onValuesChange()` fires once with the current values when subscribing, then each time the values change
+- Adapted: the CDN URL pins 0.7.2; both `core-and-studio.js` and `core-only.min.js` of that version define the `Theatre` global.
+- Source: https://www.theatrejs.com/docs/latest/getting-started/with-html-svg (fetched 2026-12-24), https://cdn.jsdelivr.net/npm/@theatre/browser-bundles@0.7.2/dist/ and https://github.com/theatre-js/theatre/blob/0.7.1/theatre/core/src/coreExports.ts
 
 ## Related
 

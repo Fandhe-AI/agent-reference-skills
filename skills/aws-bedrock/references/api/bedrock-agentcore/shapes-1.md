@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json
 ---
 
 # Amazon Bedrock AgentCore data types (bedrock-agentcore) (part 1/4)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `bedrock-agentcore`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json#L4396-L4402 (shape `ContentStartEvent`, lines 4396-4402 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json#L4406-L4412 (shape `ContentStartEvent`, lines 4406-4412 of the model file, verbatim):
 
 ```json
     "com.amazonaws.bedrockagentcore#ContentStartEvent": {
@@ -175,12 +175,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### AmountMode
 
 - Kind: enum
-- How to interpret the checkout amount for a payment intent. EXACT charges the exact totalAmount (default, immediate buyer-present purchase). UPTO treats totalAmount as a ceiling: off-session charges accumulate up to it, and the service rejects any charge that would take the total above it. Used by the save-and-reuse standing-instruction flow.
+- Specifies how the service interprets the total amount of a payment intent.
 
 | Value | Description |
 |---|---|
-| `EXACT` |  |
-| `UPTO` |  |
+| `EXACT` | Charges exactly the total amount. This is the default, for a purchase that the buyer completes now. |
+| `UPTO` | Treats the total amount as a maximum. Off-session charges can add up to this amount, and the service rejects any charge that would take the total above it. Use it with the `SETUP` capture strategy. |
 
 ### AutomationStream
 
@@ -361,15 +361,15 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### BuyerApprovalStatus
 
 - Kind: enum
-- Buyer Approval state for the current PaymentIntent version.
+- The buyer approval status of the current version of a payment intent.
 
 | Value | Description |
 |---|---|
-| `BUYER_APPROVAL_REQUIRED` |  |
-| `BUYER_APPROVAL_IN_PROGRESS` |  |
-| `BUYER_APPROVAL_CONFIRMED` |  |
-| `BUYER_APPROVAL_REJECTED` |  |
-| `BUYER_APPROVAL_EXPIRED` |  |
+| `BUYER_APPROVAL_REQUIRED` | The buyer hasn't started approving the current version of the payment intent. |
+| `BUYER_APPROVAL_IN_PROGRESS` | The buyer opened the buyer approval URL and hasn't decided yet. |
+| `BUYER_APPROVAL_CONFIRMED` | The buyer approved the current version of the payment intent. |
+| `BUYER_APPROVAL_REJECTED` | The buyer declined the current version of the payment intent. |
+| `BUYER_APPROVAL_EXPIRED` | The buyer approval expired before the buyer decided. |
 
 ### CapacityProviderSessionStatus
 
@@ -391,20 +391,20 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 | Value | Description |
 |---|---|
-| `CAPTURE_PENDING` | Capture acknowledged by the provider but not yet confirmed (PayPal "PENDING", Amazon Pay "Pending"). Not counted in the intent's capturedAmount until it settles. |
-| `CAPTURED` | Funds captured. |
-| `FAILED` | Capture failed. |
+| `CAPTURE_PENDING` | The payment provider accepted the capture but hasn't confirmed it yet, for example a PayPal capture with the status `PENDING` or an Amazon Pay capture with the status `Pending`. A pending capture isn't counted in the payment intent's `capturedAmount` until it settles. |
+| `CAPTURED` | The funds were captured. |
+| `FAILED` | The capture failed. |
 
 ### CaptureStrategy
 
 - Kind: enum
-- Capture timing strategy for a payment intent. INSTANT captures funds at authorization FUTURE holds funds for a later CapturePaymentIntent. SETUP saves a payment method with no charge (save-and-reuse). The service starts a Stripe-hosted Checkout Session in setup mode; later CapturePaymentIntent calls charge the saved method off-session, one or more times, until the charges total the UPTO ceiling. SETUP is supported for Stripe connectors only.
+- Specifies when the funds for a payment intent are captured.
 
 | Value | Description |
 |---|---|
-| `INSTANT` |  |
-| `FUTURE` |  |
-| `SETUP` |  |
+| `INSTANT` | Captures the funds when the payment intent is authorized. |
+| `FUTURE` | Holds the funds when the payment intent is authorized, so that you can capture them later with `CapturePaymentIntent`. |
+| `SETUP` | Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later `CapturePaymentIntent` calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the `UPTO` amount mode. Supported for Stripe payment connectors only. |
 
 ### CloudWatchLogsFilter
 
@@ -1462,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/bedrock-agentcore/service/2024-02-28/bedrock-agentcore-2024-02-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

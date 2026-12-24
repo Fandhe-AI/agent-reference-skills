@@ -15,7 +15,7 @@ user-invocable: false
 Three.js — ブラウザ上で WebGL / WebGPU を活用する 3D グラフィクスライブラリ。
 3D シーン構築・モデル読み込み・アニメーション・シェーダー実装時に参照する。
 
-対象バージョン: r188 / three@0.188.0（タグ `r188`、commit `ef8cc64`）。r187 → r188 の差分は、タグ r187 / r188 の公式 docs・`src/` と Migration Guide を突き合わせて反映。版の記載が r187 / r186 のページは、その版で確認した記録。scripts は r186 時点の内容で、`webgpu_postprocessing_bloom` 例と manual は r188 で差分なしを確認済み。
+対象バージョン: r188 / three@0.188.0（タグ `r188`、commit `ef8cc64`）。r187 → r188 の差分は、タグ r187 / r188 の公式 docs・`src/` と Migration Guide を突き合わせて反映。版の記載が r187 / r186 のページは、その版で確認した記録。scripts のうち install・簡易サーバー・CDN の import map は r188 の manual、`setDecoderPath()` 周りは `DRACOLoader` のソース、`three/webgpu`・`three/tsl`・`three/addons/` は `package.json` の exports で確認済み（`@types/three` と CDN デコーダーの版は未確認）。`webgpu_postprocessing_bloom` 例と manual は r188 で差分なしを確認済み。
 
 - `LightProbe` / `LightProbeGenerator` / `LightProbeHelper` は r188 で非推奨（ライティングに寄与しない）。代替は `Scene.environment` / `LightProbeGrid`。r188 で `SSAOPass` / `SAOPass` / `GTAOPass` / `SSRPass` などの addon と `ScreenNode` の export、`builtinGIContext()` を削除。AO は `GTAONode` / `SSAONode`（`WebGPURenderer`）。r188 で `MeshStandardMaterial` / `MeshPhysicalMaterial` の AO が multi-bounce になり、`AmbientLight` / `HemisphereLight` が鏡面反射も加える。GPU 時間計測は r188 追加の `GPUTimer`（`trackTimestamp` と `resolveTimestampsAsync()` は非推奨・廃止）。`Object3D.DEFAULT_MATRIX_AUTO_UPDATE` / `DEFAULT_MATRIX_WORLD_AUTO_UPDATE` は r188 で非推奨
 - `PostProcessing` は r183 で deprecated の互換ラッパー。後継は `RenderPipeline`

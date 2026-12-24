@@ -188,12 +188,26 @@ aws dynamodb describe-import \
     --import-arn arn:aws:dynamodb:us-east-1:123456789012:table/ProductCatalog/import/01234567890123-a1b2c3d4
 ```
 
+### Pre-warming an imported table
+
+You can't set warm throughput in an import request, for the table or for its global secondary indexes. The new table starts with the same warm throughput as any new table: 12,000 read units and 4,000 write units per second in on-demand mode, or its provisioned capacity in provisioned mode. To pre-warm the table, wait until the import completes and the table status is `ACTIVE`. Use `describe-table` to check its current warm throughput. Then increase it with the console, the AWS CLI `update-table` command, or the `UpdateTable` operation. Request values higher than the current ones. A lower value fails.
+
+The following AWS CLI command doubles the default warm throughput of an on-demand table. Replace {{target-table}} with the name of your table, and replace the values with the throughput that you need.
+
+```
+aws dynamodb update-table \
+    --table-name {{target-table}} \
+    --warm-throughput ReadUnitsPerSecond=24000,WriteUnitsPerSecond=8000
+```
+
+To pre-warm the table's global secondary indexes in the same request, add `--global-secondary-index-updates`. The update is asynchronous. After you increase warm throughput, you can't decrease it, and you pay a one-time fee for the increase. For more information, see [Increase your existing DynamoDB table's warm throughput](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/update-warm-throughput.html).
+
 ## Notes
 
 - Adapted from the official docs: the CloudWatch Logs `Resource` is written in the log group ARN form `arn:aws:logs:<region>:<account>:log-group:/aws-dynamodb/imports:*` (the source wrote `log-group/aws-dynamodb/*`, which is not a valid ARN); the bucket policy lists both the bucket ARN and the object ARN so that `s3:ListBucket` (a bucket-level action) takes effect; the `describe-import` example uses the import ARN form, and the `--import-arn` value is the `ImportArn` returned by `list-imports`.
 - Adapted from the official docs: the backslash line continuation inside the single-quoted `--table-creation-parameters` JSON is removed because it would put a literal backslash in the JSON and break it.
 - Omitted: the source's AWS KMS note after the `import-table` example, because it refers to a "destination Amazon S3 bucket", which an import does not have (on this page the bucket is the import source and the destination is a new DynamoDB table).
-- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.html (Markdown twin https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.Requesting.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - The `{{111122223333}}` values in the identity-based policy are placeholders of the source page and are kept as written; `123456789012` (user `Dave`) in the bucket policy is the page's own placeholder principal.
 - The identity-based policy is an intentionally broad example: `"Resource": "*"` in the `AllowDescribeLogGroups` and `AllowDynamoDBListImports` statements, and the `table/my-table*` and `log-group:/aws-dynamodb/imports:*` patterns. Narrow the resources for real use; the source does not state which of these actions support resource-level permissions.
 - Trailing whitespace at line ends in the source code blocks, including after the `\` line continuations of the AWS CLI example, is removed so that the commands can be copied.

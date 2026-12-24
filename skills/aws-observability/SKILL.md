@@ -97,10 +97,10 @@ skills/aws-observability/
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
 - AWS ドキュメントの本文由来の内容（`references/iam-actions/`、各 operations ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
-- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `cloudtrail.md`・`cloudtrail-data.md`・`cloudwatch.md`・`devops-guru.md`・`logs.md`・`xray.md`）。operations ページの要求行（`Generated example`）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（`iam-actions/` の `application-signals-mcp.md` 以外の全ページ。`application-signals-mcp.md` は公式の例が見つからず、`## Notes` に理由を記載。`workload-telemetry.md` は Statement 1 つだけの抜粋）。operations ページの要求行（`Generated example`）と shapes ページの model 抜粋（`Snippet taken from`、Apache-2.0）は Smithy モデル由来
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、ページへの再構成、Markdown 表への変換（Smithy モデルの変換を含む）。
+改変内容: 抜粋、ページへの再構成、Markdown 表への変換（Smithy モデルの変換を含む）。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

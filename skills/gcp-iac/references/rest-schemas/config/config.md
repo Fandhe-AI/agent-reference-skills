@@ -411,7 +411,7 @@ version: 3
 
 ### `Statefile`
 
-- Contains info about a Terraform state file
+- Contains info about a state file.
 - Version: v1
 
 ### `Status`
@@ -426,7 +426,7 @@ version: 3
 
 ### `TerraformError`
 
-- Errors encountered during actuation using Terraform
+- Errors encountered during actuation using Terraform.
 - Version: v1
 
 ### `TerraformOutput`
@@ -540,14 +540,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `deleteLogs` | string | Output only. Location of Cloud Build logs in Google Cloud Storage, populated when deleting this deployment. Format: `gs://{bucket}/{object}`. |
 | `deleteResults` | ApplyResults | Output only. Location of artifacts from a DeleteDeployment operation. |
 | `errorCode` | string enum | Output only. Error code describing errors that may have occurred. Values: `ERROR_CODE_UNSPECIFIED`, `REVISION_FAILED`, `CLOUD_BUILD_PERMISSION_DENIED`, `DELETE_BUILD_API_FAILED`, `DELETE_BUILD_RUN_FAILED`, `BUCKET_CREATION_PERMISSION_DENIED`, `BUCKET_CREATION_FAILED`, `EXTERNAL_VALUE_SOURCE_IMPORT_FAILED`. |
-| `errorLogs` | string | Output only. Location of Terraform error logs in Google Cloud Storage. Format: `gs://{bucket}/{object}`. |
-| `importExistingResources` | boolean | By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the Terraform state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation. |
+| `errorLogs` | string | Output only. Location of actuation engine error logs in Google Cloud Storage. Format: `gs://{bucket}/{object}`. |
+| `importExistingResources` | boolean | By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation. |
 | `labels` | `map<string, string>` | Optional. User-defined metadata for the deployment. |
 | `latestRevision` | string | Output only. Revision name that was most recently applied. Format: `projects/{project}/locations/{location}/deployments/{deployment}/ revisions/{revision}` |
 | `lockState` | string enum | Output only. Current lock state of the deployment. Values: `LOCK_STATE_UNSPECIFIED`, `LOCKED`, `UNLOCKED`, `LOCKING`, `UNLOCKING`, `LOCK_FAILED`, `UNLOCK_FAILED`. |
 | `name` | string | Identifier. Resource name of the deployment. Format: `projects/{project}/locations/{location}/deployments/{deployment}` |
 | `providerConfig` | ProviderConfig | Optional. This field specifies the provider configurations. |
-| `quotaValidation` | string enum | Optional. Input to control quota checks for resources in terraform configuration files. There are limited resources on which quota validation applies. Values: `QUOTA_VALIDATION_UNSPECIFIED`, `ENABLED`, `ENFORCED`. |
+| `quotaValidation` | string enum | Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies. Values: `QUOTA_VALIDATION_UNSPECIFIED`, `ENABLED`, `ENFORCED`. |
 | `serviceAccount` | string | Required. User-specified Service Account (SA) credentials to be used when actuating resources. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` |
 | `state` | string enum | Output only. Current state of the deployment. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`, `UPDATING`, `DELETING`, `FAILED`, `SUSPENDED`, `DELETED`. |
 | `stateDetail` | string | Output only. Additional information regarding the current state. |
@@ -591,7 +591,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `applyResultsAvailable` | boolean | Output only. Indicating if early apply results are available. |
 | `build` | string | Output only. Cloud Build instance UUID associated with this operation. |
 | `logs` | string | Output only. Location of Deployment operations logs in `gs://{bucket}/{object}` format. |
-| `step` | string enum | The current step the deployment operation is running. Values: `DEPLOYMENT_STEP_UNSPECIFIED`, `PREPARING_STORAGE_BUCKET`, `DOWNLOADING_BLUEPRINT`, `RUNNING_TF_INIT`, `RUNNING_TF_PLAN`, `RUNNING_TF_APPLY`, `RUNNING_TF_DESTROY`, `RUNNING_TF_VALIDATE`, `UNLOCKING_DEPLOYMENT`, `SUCCEEDED`, `FAILED`, `VALIDATING_REPOSITORY`, `RUNNING_QUOTA_VALIDATION`. |
+| `step` | string enum | The current step the deployment operation is running. Values: `DEPLOYMENT_STEP_UNSPECIFIED`, `PREPARING_STORAGE_BUCKET`, `DOWNLOADING_BLUEPRINT`, `RUNNING_TF_INIT`, `RUNNING_TF_PLAN`, `RUNNING_TF_APPLY`, `RUNNING_TF_DESTROY`, `RUNNING_TF_VALIDATE`, `UNLOCKING_DEPLOYMENT`, `SUCCEEDED`, `FAILED`, `VALIDATING_REPOSITORY`, `RUNNING_QUOTA_VALIDATION`, `RUNNING_ENGINE_INIT`, `RUNNING_ENGINE_PLAN`, `RUNNING_ENGINE_APPLY`, `RUNNING_ENGINE_DESTROY`, `RUNNING_ENGINE_VALIDATE`. |
 
 ### `DeploymentOperationSummary` fields
 
@@ -600,14 +600,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `artifacts` | string | Output only. Location of Deployment operations artifacts in `gs://{bucket}/{object}` format. |
 | `build` | string | Output only. Cloud Build instance UUID associated with this operation. |
 | `content` | string | Output only. Location of Deployment operations content in `gs://{bucket}/{object}` format. |
-| `deploymentStep` | string enum | Output only. The current step the deployment operation is running. Values: `DEPLOYMENT_STEP_UNSPECIFIED`, `PREPARING_STORAGE_BUCKET`, `DOWNLOADING_BLUEPRINT`, `RUNNING_TF_INIT`, `RUNNING_TF_PLAN`, `RUNNING_TF_APPLY`, `RUNNING_TF_DESTROY`, `RUNNING_TF_VALIDATE`, `UNLOCKING_DEPLOYMENT`, `SUCCEEDED`, `FAILED`, `VALIDATING_REPOSITORY`, `RUNNING_QUOTA_VALIDATION`. |
+| `deploymentStep` | string enum | Output only. The current step the deployment operation is running. Values: `DEPLOYMENT_STEP_UNSPECIFIED`, `PREPARING_STORAGE_BUCKET`, `DOWNLOADING_BLUEPRINT`, `RUNNING_TF_INIT`, `RUNNING_TF_PLAN`, `RUNNING_TF_APPLY`, `RUNNING_TF_DESTROY`, `RUNNING_TF_VALIDATE`, `UNLOCKING_DEPLOYMENT`, `SUCCEEDED`, `FAILED`, `VALIDATING_REPOSITORY`, `RUNNING_QUOTA_VALIDATION`, `RUNNING_ENGINE_INIT`, `RUNNING_ENGINE_PLAN`, `RUNNING_ENGINE_APPLY`, `RUNNING_ENGINE_DESTROY`, `RUNNING_ENGINE_VALIDATE`. |
 | `logs` | string | Output only. Location of Deployment operations logs in `gs://{bucket}/{object}` format. |
 
 ### `DeploymentSource` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `deployment` | string | Required. The resource name of the source Deployment to import the output from. Format: projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be in the same project and location. |
+| `deployment` | string | Required. The resource name of the source Deployment to import the output from. Format: projects/{project}/locations/{location}/deployments/{deployment} The source deployment must be in the same project and location. A request that sets or applies this reference requires the `config.deployments.get` and `config.revisions.get` IAM permissions on the source deployment. |
 | `outputName` | string | Required. The name of the output variable in the source deployment's latest successfully applied revision. |
 
 ### `DeploymentSpec` fields
@@ -789,8 +789,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Time that the lock was taken. |
 | `info` | string | Extra information to store with the lock, provided by the caller. |
 | `lockId` | string (int64) | Unique ID for the lock to be overridden with generation ID in the backend. |
-| `operation` | string | Terraform operation, provided by the caller. |
-| `version` | string | Terraform version |
+| `operation` | string | Actuation engine operation, provided by the caller. |
+| `version` | string | Actuation engine version |
 | `who` | string | user@hostname when available |
 
 ### `Operation` fields
@@ -837,7 +837,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Output only. Time the preview was created. |
 | `deployment` | string | Optional. Deployment reference. If specified, the preview will be performed using the provided deployment's current state and use any relevant fields from the deployment unless explicitly specified in the preview create request. |
 | `errorCode` | string enum | Output only. Code describing any errors that may have occurred. Values: `ERROR_CODE_UNSPECIFIED`, `CLOUD_BUILD_PERMISSION_DENIED`, `BUCKET_CREATION_PERMISSION_DENIED`, `BUCKET_CREATION_FAILED`, `DEPLOYMENT_LOCK_ACQUIRE_FAILED`, `PREVIEW_BUILD_API_FAILED`, `PREVIEW_BUILD_RUN_FAILED`, `EXTERNAL_VALUE_SOURCE_IMPORT_FAILED`. |
-| `errorLogs` | string | Output only. Link to tf-error.ndjson file, which contains the full list of the errors encountered during a Terraform preview. Format: `gs://{bucket}/{object}`. |
+| `errorLogs` | string | Output only. Link to the error log file, which contains the full list of the errors encountered during a preview. Format: `gs://{bucket}/{object}`. |
 | `errorStatus` | Status | Output only. Additional information regarding the current state. |
 | `labels` | `map<string, string>` | Optional. User-defined labels for the preview. |
 | `logs` | string | Output only. Location of preview logs in `gs://{bucket}/{object}` format. |
@@ -867,7 +867,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `build` | string | Output only. Cloud Build instance UUID associated with this preview. |
 | `logs` | string | Output only. Location of preview logs in `gs://{bucket}/{object}` format. |
 | `previewArtifacts` | PreviewArtifacts | Artifacts from preview. |
-| `step` | string enum | The current step the preview operation is running. Values: `PREVIEW_STEP_UNSPECIFIED`, `PREPARING_STORAGE_BUCKET`, `DOWNLOADING_BLUEPRINT`, `RUNNING_TF_INIT`, `RUNNING_TF_PLAN`, `FETCHING_DEPLOYMENT`, `LOCKING_DEPLOYMENT`, `UNLOCKING_DEPLOYMENT`, `SUCCEEDED`, `FAILED`, `VALIDATING_REPOSITORY`. |
+| `step` | string enum | The current step the preview operation is running. Values: `PREVIEW_STEP_UNSPECIFIED`, `PREPARING_STORAGE_BUCKET`, `DOWNLOADING_BLUEPRINT`, `RUNNING_TF_INIT`, `RUNNING_TF_PLAN`, `FETCHING_DEPLOYMENT`, `LOCKING_DEPLOYMENT`, `UNLOCKING_DEPLOYMENT`, `SUCCEEDED`, `FAILED`, `VALIDATING_REPOSITORY`, `RUNNING_ENGINE_INIT`, `RUNNING_ENGINE_PLAN`. |
 
 ### `PreviewResult` fields
 
@@ -984,18 +984,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `build` | string | Output only. Cloud Build instance UUID associated with this revision. |
 | `createTime` | string (google-datetime) | Output only. Time when the revision was created. |
 | `errorCode` | string enum | Output only. Code describing any errors that may have occurred. Values: `ERROR_CODE_UNSPECIFIED`, `CLOUD_BUILD_PERMISSION_DENIED`, `APPLY_BUILD_API_FAILED`, `APPLY_BUILD_RUN_FAILED`, `QUOTA_VALIDATION_FAILED`, `EXTERNAL_VALUE_SOURCE_IMPORT_FAILED`. |
-| `errorLogs` | string | Output only. Location of Terraform error logs in Google Cloud Storage. Format: `gs://{bucket}/{object}`. |
-| `importExistingResources` | boolean | Output only. By default, Infra Manager will return a failure when Terraform encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the Terraform state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation. |
+| `errorLogs` | string | Output only. Location of actuation engine error logs in Google Cloud Storage. Format: `gs://{bucket}/{object}`. |
+| `importExistingResources` | boolean | Output only. By default, Infra Manager will return a failure when the actuation engine encounters a 409 code (resource conflict error) during actuation. If this flag is set to true, Infra Manager will instead attempt to automatically import the resource into the state (for supported resource types) and continue actuation. Not all resource types are supported, refer to documentation. |
 | `logs` | string | Output only. Location of Revision operation logs in `gs://{bucket}/{object}` format. |
 | `name` | string | Revision name. Format: `projects/{project}/locations/{location}/deployments/{deployment}/ revisions/{revision}` |
 | `providerConfig` | ProviderConfig | Output only. This field specifies the provider configurations. |
-| `quotaValidation` | string enum | Optional. Input to control quota checks for resources in terraform configuration files. There are limited resources on which quota validation applies. Values: `QUOTA_VALIDATION_UNSPECIFIED`, `ENABLED`, `ENFORCED`. |
+| `quotaValidation` | string enum | Optional. Input to control quota checks for resources in configuration files. There are limited resources on which quota validation applies. Values: `QUOTA_VALIDATION_UNSPECIFIED`, `ENABLED`, `ENFORCED`. |
 | `quotaValidationResults` | string | Output only. Cloud Storage path containing quota validation results. This field is set when a user sets Deployment.quota_validation field to ENABLED or ENFORCED. Format: `gs://{bucket}/{object}`. |
 | `serviceAccount` | string | Output only. User-specified Service Account (SA) to be used as credential to manage resources. Format: `projects/{projectID}/serviceAccounts/{serviceAccount}` |
 | `state` | string enum | Output only. Current state of the revision. Values: `STATE_UNSPECIFIED`, `APPLYING`, `APPLIED`, `FAILED`. |
 | `stateDetail` | string | Output only. Additional info regarding the current state. |
 | `terraformBlueprint` | TerraformBlueprint | Output only. A blueprint described using Terraform's HashiCorp Configuration Language as a root module. |
-| `tfErrors` | `array<TerraformError>` | Output only. Errors encountered when creating or updating this deployment. Errors are truncated to 10 entries, see `delete_results` and `error_logs` for full details. |
+| `tfErrors` | `array<TerraformError>` | Output only. Errors encountered when creating or updating this deployment. Errors are truncated to 10 entries, see `apply_results` and `error_logs` for full details. |
 | `tfVersion` | string | Output only. The version of Terraform used to create the Revision. It is in the format of "Major.Minor.Patch", for example, "1.3.10". |
 | `tfVersionConstraint` | string | Output only. The user-specified Terraform version constraint. Example: "=1.3.10". |
 | `updateTime` | string (google-datetime) | Output only. Time when the revision was last modified. |
@@ -1083,7 +1083,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `config` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/config.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/config.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `config` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/config.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261202) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/config.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the JSON example in the `Policy` description (the `google.iam.v1` text shared by the IAM methods) has a trailing comma after the `condition.expression` value (`"expression": "request.time < timestamp('2020-10-01T00:00:00.000Z')", } }`), which is not valid JSON; the same comma is in the proto comment. This page shows the example as a JSON block without that comma. The Discovery text of the YAML example has lost its line breaks and indentation, so the YAML block is taken from the proto comment (`google/iam/v1/policy.proto`, https://github.com/googleapis/googleapis/blob/5ce024537af135bb2a0d3228072dd660047956aa/google/iam/v1/policy.proto, commit `5ce0245`, retrieved 2026-11-21).

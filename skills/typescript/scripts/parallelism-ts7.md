@@ -4,7 +4,7 @@ source: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
 
 # Parallelism (TypeScript 7)
 
-Flags that control parallelism in TypeScript 7.0. `--checkers` and `--builders` are experimental.
+Flags that control parallelism in TypeScript 7.0. `--checkers` and `--builders` are experimental. TypeScript 7.1.2 has the same three flags (`tsc --all`).
 
 ## Set the number of type-checking workers
 

@@ -17,7 +17,7 @@
 | Analytics API: by-user endpoints | By-user variants of the Analytics API metrics, with pagination | [analytics-api-by-user.md](./analytics-api-by-user.md) |
 | AI Code Tracking API | Tracks AI-generated code contributions per commit and accepted AI changes (Enterprise, Alpha) | [ai-code-tracking-api.md](./ai-code-tracking-api.md) |
 | Team Admin API: members, audit logs, usage, spend, and billing items | Read endpoints for members, audit logs, usage, spend, and billing items | [admin-api.md](./admin-api.md) |
-| Team Admin API: spend limits, member removal, repo blocklists, member sessions | Routes for per-user spend limits, member removal, repository blocklists, and member sessions | [admin-api-members-and-limits.md](./admin-api-members-and-limits.md) |
+| Team Admin API: spend limits, member removal, repo blocklists, member sessions, IP allowlist, pool access | Routes for per-user spend limits, member removal, repository blocklists, member sessions, the ingress IP allowlist, and pool access | [admin-api-members-and-limits.md](./admin-api-members-and-limits.md) |
 | Team Admin API: directory groups and billing groups | Team directory groups and billing groups routes; their ids are not interchangeable | [admin-api-groups.md](./admin-api-groups.md) |
 | Team Admin API: model access | Preview routes that read and update the team's model access policy | [admin-api-model-access.md](./admin-api-model-access.md) |
 | Team Admin API: Grok Bot | Routes to enable Grok Bot, manage its capabilities, group access, network policy, and team rules | [admin-api-grok-bot.md](./admin-api-grok-bot.md) |

@@ -8,7 +8,7 @@ Call text generation, text-to-image, image-to-text, speech recognition, translat
 
 ## Signature / Usage
 
-Adapted (not in the official docs): notebook display calls replaced with `print`/plain variables; see Notes.
+Adapted (not in the official docs): notebook display calls replaced with `print`/plain variables; see Notes. `@cf/meta/llama-3-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
 
 ```python
 import os
@@ -46,6 +46,8 @@ print(result["response"])
 
 Other task calls:
 
+`@cf/lykon/dreamshaper-8-lcm` was retired on 2026-11-20 and this call now fails (see Notes).
+
 ```python
 data = client.workers.ai.with_raw_response.run(
     "@cf/lykon/dreamshaper-8-lcm",
@@ -54,6 +56,8 @@ data = client.workers.ai.with_raw_response.run(
 )
 image_bytes = data.read()
 ```
+
+`@cf/llava-hf/llava-1.5-7b-hf` was retired on 2026-11-20 and this call now fails (see Notes).
 
 ```python
 data = client.workers.ai.run(
@@ -85,6 +89,8 @@ result = client.workers.ai.run(
 )
 ```
 
+`@cf/facebook/bart-large-cnn` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```python
 response = client.workers.ai.run(
     "@cf/facebook/bart-large-cnn",
@@ -112,6 +118,8 @@ response["summary"]
 - Get the account ID and token from the dashboard Workers AI page, **Use REST API** (see REST API). Put them in `.env` and keep it out of version control.
 - Notebook download: https://developers.cloudflare.com/workers-ai-notebooks/cloudflare-workers-ai.ipynb ; the Python SDK is https://github.com/cloudflare/cloudflare-python .
 - Model availability and field names vary per model; the catalog is a separate category.
+- Retired on 2026-11-20: `@cf/lykon/dreamshaper-8-lcm` and `@cf/llava-hf/llava-1.5-7b-hf`, which the official notebook still calls. Requests fail with HTTP `410 Gone` and error code `5028`. The announcement suggests `@cf/black-forest-labs/flux-2-klein-9b` and `@cf/moondream/moondream3.1-9B-A2B`; their request shapes differ, so the examples are kept as published. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23).
+- Deprecated on 2026-05-30 and not in the model catalog (pin 41582ade): `@cf/meta/llama-3-8b-instruct` and `@cf/facebook/bart-large-cnn`, which the official notebook still calls. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. The catalog lists no summarization model, so summarize with a text-generation model and a prompt; the `input_text` / `summary` fields do not apply there. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

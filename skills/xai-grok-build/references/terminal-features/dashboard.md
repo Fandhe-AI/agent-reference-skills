@@ -34,9 +34,9 @@ Rows are grouped by state (Needs input, Working, Idle, Inactive, Completed, Fail
 
 - Selecting a row opens a peek panel showing the agent's latest activity. Type to reply: an idle agent receives the message immediately, a busy one queues it. Permission prompts and questions can be answered inline with the number keys. Press `Enter` to attach to the session in a full details view; `Ctrl+\` returns to the dashboard, and `Ctrl+[` / `Ctrl+]` cycle between sessions.
 - The input bar at the bottom dispatches prompts to new sessions. `Ctrl+L` changes the working directory for new agents, and `Ctrl+W` toggles whether they start in a git worktree.
-- Grouping and pins persist under `[dashboard]` in `~/.grok/config.toml`. Set `enabled = false` there, or `GROK_AGENT_DASHBOARD=0`, to disable the feature.
+- Grouping and pins persist under `[dashboard]` in `~/.grok/config.toml`. Set `enabled = false` there, or `GROK_AGENT_DASHBOARD=0`, to disable the feature. An admin can keep it off for everyone on a machine with `[features] dashboard = false` in `/etc/grok/requirements.toml`.
 - Grok Build's dashboard is a separate product feature from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex skill), and OpenCode (opencode-usage skill).
-- Source: https://docs.grok.com/build/features/dashboard (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/features/dashboard (retrieved 2026-12-24)
 
 ## Related
 

@@ -92,9 +92,9 @@ const run = await agent.send("Handle this complex migration", {
 - The Grok Build SDK is an agent SDK, not a standalone model-inference or chat-completions API. Grok Build does not currently document a raw Router endpoint for arbitrary model calls.
 - Use **Balance** in product copy. Use `balanced` only as the SDK wire value. Always pass `optimize_for`.
 - Per-run model overrides are sticky. Later sends without an override keep using the new selection.
-- Billing: all Auto modes bill at the list price of the model each request is routed to; the underlying model can change between requests (prefer a fixed model id for reproducible comparisons); Enterprise model allowlists shape the routing pool, and blocking required models can disable Router.
+- Billing: all Auto modes bill at the list price of the model each request is routed to; the underlying model can change between requests (prefer a fixed model id for reproducible comparisons); Enterprise model allowlists shape the routing pool. Blocking every model a mode routes to sends requests back to classic Auto routing.
 - Troubleshooting a missing Router: call `Cursor.models.list()`; confirm `auto-smart` is present and `optimize_for` includes the value you want; confirm Router is enabled for the team tied to the API key (and the key is in the intended team context for multi-team users); check team model-access policy.
-- Source: https://docs.grok.com/build/agents-window/sdk/typescript (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/sdk/typescript (retrieved 2026-12-24)
 
 ## Related
 

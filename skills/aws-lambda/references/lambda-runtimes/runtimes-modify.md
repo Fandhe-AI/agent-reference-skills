@@ -14,6 +14,7 @@ Lambda provides language-specific [environment variables](https://docs.aws.amazo
 
 Lambda supports configuration-only ways to enable code to be pre-loaded during function initialization through the following language-specific environment variables:
 - `JAVA_TOOL_OPTIONS` – On Java, Lambda supports this environment variable to set additional command-line variables in Lambda. This environment variable allows you to specify the initialization of tools, specifically the launching of native or Java programming language agents using the `agentlib` or `javaagent` options. For more information, see [Understanding the `JAVA_TOOL_OPTIONS` environment variable](https://docs.aws.amazon.com/lambda/latest/dg/java-customization.html#java-tool-options).
+- `AWS_LAMBDA_JAVA_TOOL_OPTIONS` – Available only in the Java 25 runtime. Lambda passes the value of `AWS_LAMBDA_JAVA_TOOL_OPTIONS` to the JVM as `JAVA_TOOL_OPTIONS` and doesn't add its default JVM tuning options. Lambda ignores `JAVA_TOOL_OPTIONS` when `AWS_LAMBDA_JAVA_TOOL_OPTIONS` is set. For more information, see [Replace the default JVM options with `AWS_LAMBDA_JAVA_TOOL_OPTIONS`](https://docs.aws.amazon.com/lambda/latest/dg/java-customization.html#java-tool-options-replace).
 - `NODE_OPTIONS` – Available in [Node.js runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html).
 - `DOTNET_STARTUP_HOOKS` – On .NET runtimes, this environment variable specifies a path to an assembly (dll) that Lambda can use.
 
@@ -40,7 +41,7 @@ In the following example, you create a wrapper script to start the Python interp
 
 1. Create a directory for the layer:
 
-   ```
+   ```bash
    mkdir -p {{python-wrapper-layer/bin}}
    cd {{python-wrapper-layer/bin}}
    ```
@@ -147,7 +148,7 @@ In the following example, you create a wrapper script to start the Python interp
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-modify.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtimes-modify.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-20)
+- Source: https://docs.aws.amazon.com/lambda/latest/dg/runtimes-modify.html (Markdown twin https://docs.aws.amazon.com/lambda/latest/dg/runtimes-modify.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - The `{{...}}` values in the commands, code and text are placeholders as written in the source page (the replaceable values of the Markdown twin), not literal values; replace them before running the commands or building the code.
 
 ## Related

@@ -31,6 +31,10 @@ fun rememberIsInPipMode(): Boolean {
 - Track PiP transitions with `Activity.addOnPictureInPictureModeChangedListener` (`OnPictureInPictureModeChangedProvider`).
 - Package: `android.app.PictureInPictureParams`, `androidx.core.util.Consumer`.
 
+- The Jetpack Picture-in-Picture library is `androidx.core:core-pip`; the latest version is 1.0.0-beta01 and there is no stable release, so its API is not covered here.
+- Source: https://developer.android.com/jetpack/androidx/releases/core (fetched 2026-12-23).
+- Source: https://developer.android.com/develop/ui/compose/system/pip-jetpack (fetched 2026-12-23).
+
 ## Related
 
 - [PiP setup](./pip-setup.md)

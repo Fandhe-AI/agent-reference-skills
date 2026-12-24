@@ -415,8 +415,8 @@ SYNOPSIS
 ## Notes
 
 - The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [alloydb-instances-1.md](./alloydb-instances-1.md).
-- So that this split page has a code example, the EXAMPLES of `gcloud beta alloydb instances list` (a read-only command) are verbatim from `gcloud beta alloydb instances list --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01); the other alpha / beta commands on this page show NAME and SYNOPSIS only.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud beta alloydb instances list` come from its `--help` (see the line on the split page above). Release tracks on this page: alpha, beta.
+- So that this split page has a code example, the EXAMPLES of `gcloud beta alloydb instances list` (a read-only command) are verbatim from `gcloud beta alloydb instances list --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23); the other alpha / beta commands on this page show NAME and SYNOPSIS only.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud beta alloydb instances list` come from its `--help` (see the line on the split page above). Release tracks on this page: alpha, beta.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alloydb/instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

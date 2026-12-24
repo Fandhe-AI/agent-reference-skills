@@ -12,6 +12,8 @@ Single endpoint that accepts an array of provider requests, with fallbacks, time
 https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}
 ```
 
+`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+
 ```bash
 curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
   --header 'Content-Type: application/json' \
@@ -64,7 +66,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | provider | string | — | Provider name (OpenAI, workers-ai, or any supported provider) |
-| endpoint | string | — | Pathname of the provider API, e.g. `chat/completions` or `@cf/meta/llama-3.1-8b-instruct` |
+| endpoint | string | — | Pathname of the provider API, e.g. `chat/completions` or `@cf/zai-org/glm-4.7-flash` |
 | headers | object | — | HTTP headers sent to this provider, including `Authorization` (usually starts with `Token` or `Bearer`) and provider-specific headers, as in the examples above |
 | query | object | — | Payload as the provider's official API expects it |
 | config | object | — | Per-provider retry / timeout settings (below) |
@@ -87,9 +89,12 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
 - Header precedence: provider-level headers override request-level headers, which override gateway settings. E.g. a request-level `cf-aig-cache-ttl: 3600` with a provider-level `"cf-aig-cache-ttl": "0"` on the OpenAI entry disables caching for OpenAI responses.
 - The WebSockets API exposes the same endpoint over a persistent connection; see [usage-websockets-api.md](./usage-websockets-api.md).
 - Corrected from the official docs: the timeout example had a trailing comma after the last `config` object (invalid JSON); the example below removes it and shortens the messages.
+- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
+- `@cf/meta/llama-3.1-8b-instruct-fast` is kept as the official docs publish it, but it is not in the model catalog (pin 41582ade). The 2026-05-08 announcement said this variant would stay active, and no retirement date was found, so check the catalog before using it; `@cf/google/gemma-4-26b-a4b-it` is a listed text-generation model. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
+- Adapted from the official docs: the example ID in the options table is the listed `@cf/zai-org/glm-4.7-flash`; the official docs still name `@cf/meta/llama-3.1-8b-instruct` there.
 - Provider payload formats belong to the provider APIs themselves (openai-api-core, anthropic-api-core, google-gemini-api skills). Pass provider keys only in headers, never in URLs.
 
-Adapted (not in the official docs): trailing comma removed so the JSON body is valid; see Notes.
+Adapted (not in the official docs): trailing comma removed so the JSON body is valid; see Notes. `@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes). `@cf/meta/llama-3.1-8b-instruct-fast` is not in the model catalog (see Notes).
 
 ```bash
 curl 'https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}' \

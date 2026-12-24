@@ -1,5 +1,5 @@
 ---
-source: https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/, https://developers.cloudflare.com/workers-ai/models/llama-guard-3-8b/, https://developers.cloudflare.com/workers-ai/models/kimi-k2.6/, https://developers.cloudflare.com/workers-ai/models/inkling-2-small/, https://developers.cloudflare.com/workers-ai/models/deepseek-v4-flash-0731/, https://developers.cloudflare.com/workers-ai/models/deepseek-v4-pro-0813/, https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1017/, https://developers.cloudflare.com/workers-ai/models/glm-5.2/, https://developers.cloudflare.com/workers-ai/models/glm-5.3/, https://developers.cloudflare.com/workers-ai/models/glm-5.3-flash/, https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/, https://developers.cloudflare.com/workers-ai/models/nemotron-3-120b-a12b/, https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/
+source: https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/, https://developers.cloudflare.com/workers-ai/models/llama-guard-3-8b/, https://developers.cloudflare.com/workers-ai/models/inkling-2-small/, https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1017/, https://developers.cloudflare.com/workers-ai/models/deepseek-v4.1-flash-1214/, https://developers.cloudflare.com/workers-ai/models/glm-5.3/, https://developers.cloudflare.com/workers-ai/models/qwen3.8-27b/, https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/
 ---
 
 # Text Generation Input Parameters
@@ -72,7 +72,7 @@ The source page for Llama Guard 3 expands the `messages` variant. Other pages sh
 | temperature | number | 0.6 | Range 0 to 5. Controls the randomness of the output. |
 | response_format | object | — | Dictate the output format of the generated response. |
 
-### OpenAI-style schema (e.g. `@cf/moonshotai/kimi-k2.6`)
+### OpenAI-style schema (e.g. `@cf/zai-org/glm-5.3`)
 
 Used by the newer models (see the per-model table below). Fields not marked otherwise are optional. Nullable fields are stated as `type | null`.
 
@@ -85,7 +85,7 @@ Used by the newer models (see the per-model table below). Fields not marked othe
 | logit_bias | object \| null | — | Maps token IDs to bias values from -100 to 100. |
 | logprobs | boolean \| null | — | Whether to return log probabilities of the output tokens. |
 | top_logprobs | integer \| null | — | How many top log probabilities to return at each token position (0-20). Requires logprobs=true. |
-| max_tokens | integer \| null | — | Deprecated in favor of max_completion_tokens (kimi-k2.6 wording). The maximum number of tokens to generate. |
+| max_tokens | integer \| null | — | Deprecated in favor of max_completion_tokens (wording of the retired kimi-k2.6 page). The maximum number of tokens to generate. |
 | max_completion_tokens | integer \| null | — | An upper bound for the number of tokens that can be generated for a completion. |
 | metadata | object \| null | — | Set of 16 key-value pairs that can be attached to the object. |
 | modalities | array \| null | — | Output types requested from the model (e.g. ['text'] or ['text', 'audio']). |
@@ -116,21 +116,19 @@ Output (synchronous): `id`, `object`, `created` (Unix timestamp in seconds), `mo
 
 | Model ID | enum | Compatibility aliases as stated |
 |----------|------|---------------------------------|
-| `@cf/moonshotai/kimi-k2.6` | high, none | low, medium, max map to high |
-| `@cf/deepseek-ai/deepseek-v4-flash-0731` | max, high, low, none | minimal maps to low; medium maps to high; xhigh maps to high |
-| `@cf/deepseek-ai/deepseek-v4-pro-0813` | max, high, low, none | minimal maps to low; medium maps to high; xhigh maps to high |
 | `@cf/deepseek-ai/deepseek-v4.1-flash-1017` | max, high, low, none | auto maps to high; minimal maps to none; medium maps to high; xhigh maps to max |
-| `@cf/zai-org/glm-5.2` | max, high, none | low maps to high; medium maps to high; xhigh maps to max; minimal maps to none |
+| `@cf/deepseek-ai/deepseek-v4.1-flash-1214` | max, high, low, none | minimal maps to none; medium maps to high; xhigh maps to max; null and auto map to high |
 | `@cf/zai-org/glm-5.3` | max, high, low (reasoning cannot be disabled) | none, minimal, medium, xhigh map to max |
-| `@cf/zai-org/glm-5.3-flash` | max, high, low (reasoning cannot be disabled) | none, minimal, medium, xhigh map to max |
 | `@cf/qwen/qwen3.8-27b` | low, medium, xhigh | — |
 | `@cf/thinkingmachines/inkling-2-small` | max, high (default), medium, low, minimal, none | xhigh maps to max; null and auto map to high |
 
 ## Notes
 
-- Pages listing the OpenAI-style schema (with a `model` field) in this group: `@cf/google/gemma-4-26b-a4b-it`, the DeepSeek V4 models, `@cf/zai-org/glm-4.7-flash`, the GLM 5.x models, both Kimi models, `@cf/thinkingmachines/inkling-2-small`, `@cf/nvidia/nemotron-3-120b-a12b`, `@cf/daily-co/phonellm-mini-alpha-2`, and `@cf/qwen/qwen3.8-27b`. Wording of individual fields (for example the `max_tokens` deprecation text and the `metadata` description) differs slightly between pages; the table follows kimi-k2.6.
+- Pages listing the OpenAI-style schema (with a `model` field) in this group: `@cf/google/gemma-4-26b-a4b-it`, the DeepSeek V4.1 Flash models, `@cf/zai-org/glm-4.7-flash`, `@cf/zai-org/glm-5.3`, `@cf/thinkingmachines/inkling-2-small`, `@cf/daily-co/phonellm-mini-alpha-2`, and `@cf/qwen/qwen3.8-27b`. Wording of individual fields (for example the `max_tokens` deprecation text and the `metadata` description) differs slightly between pages; the table follows the former `@cf/moonshotai/kimi-k2.6` page.
 - `@cf/openai/gpt-oss-120b` shows an "Input format" switch (Prompt / Messages) with the classic prompt-schema fields above.
-- `@cf/nvidia/nemotron-3-120b-a12b` supports normal reasoning, low reasoning, and reasoning turned off, but not via the top-level `reasoning_effort` field. Pass them through `chat_template_kwargs`: set both `enable_thinking` and `low_effort` for low reasoning; set `enable_thinking` to `False` to turn reasoning off; set `force_nonempty_content` to `True` for coding agents. The low-effort option appends `{reasoning effort: low}` to the latest user message. The page's example for this uses an OpenAI-compatible Python `client` that is not defined on the page, so it is not reproduced here.
+- Retired on 2026-11-20: `@cf/moonshotai/kimi-k2.6`, `@cf/moonshotai/kimi-k2.7-code`, `@cf/deepseek-ai/deepseek-v4-flash-0731`, `@cf/deepseek-ai/deepseek-v4-pro-0813`, `@cf/zai-org/glm-5.2`, `@cf/zai-org/glm-5.3-flash`, and `@cf/nvidia/nemotron-3-120b-a12b`; their `reasoning_effort` settings are no longer listed. Requests fail with HTTP `410 Gone` and error code `5028` (see [errors.md](../workers-ai/errors.md)). `@cf/zai-org/glm-5.3` is a recommended replacement. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23).
+- `reasoning_effort` for `deepseek-v4.1-flash-1214` is from its model catalog entry (supported efforts and normalization; the `null` mapping is stated only there, not in the model page text).
+- Source: https://raw.githubusercontent.com/cloudflare/cloudflare-docs/41582ade5cbd2a4a21cfc90484f43de291fb7eae/src/content/workers-ai-models/deepseek-v4.1-flash-1214.json (pin 41582ade / fetched 2026-12-23).
 - The `response_format`, `stop`, `prediction`, `stream_options`, and `chat_template_kwargs` sub-fields are collapsed on the source pages; consult each model's raw JSON schema (linked as "API Schemas (Raw)" on the model page) for them.
 
 ## Related

@@ -86,6 +86,8 @@ curl https://api.stripe.com/v1/subscriptions \
 | `invoice.paid` | Successful payment; provision access |
 | `invoice.payment_failed` | Payment failure; begin dunning |
 - Error code (`2026-10-28.endive`, non-breaking): `subscription_update_trial_after_billing_cycle_anchor` is returned in `error.code` when `billing_cycle_anchor` is set earlier than `trial_end` on update Subscription or create invoice preview; end the trial first. (Source: https://docs.stripe.com/changelog/endive/2026-10-28/error-code-billing-cycle-trial-end-validation-subscriptions, retrieved 2026-11-14)
+- Billing cycle anchor error code (`2026-12-16.endive`, non-breaking): updating a Subscription `billing_cycle_anchor` to a timestamp more than one price interval away from the current time returns the error code `billing_cycle_anchor_invalid_timestamp` (also on preview Invoice creation). Check `error.code` and, for example, retry with a timestamp within one price interval. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/subscriptions-billing-cycle-anchor-timestamp-error, retrieved 2026-12-24)
+- Collection details (`2026-12-16.endive`, non-breaking): when a subscription invoice fails to finalize, `collection_details.requires_attention` is set with `reason` `failed_invoice_finalization`, the invoice ID and `failed_at`; it is cleared to null asynchronously after that invoice or a later one finalizes. `status` does not change, so an integration that provisions access from `status` should also check this property. Find affected subscriptions with the search query `-collection_details.requires_attention.reason:null`. (Source: https://docs.stripe.com/changelog/endive/2026-12-16/subscriptions-collection-details, retrieved 2026-12-24)
 
 ## Related
 

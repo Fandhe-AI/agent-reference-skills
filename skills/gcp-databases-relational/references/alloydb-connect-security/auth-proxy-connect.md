@@ -8,12 +8,12 @@ One-time setup (download client, prepare an IAM principal, gather instance conne
 
 ## Signature / Usage
 
-### Download the client (v1.17.2 in the source)
+### Download the client (v1.19.0 in the source)
 
 Linux 64-bit (AMD):
 
 ```bash
-wget https://storage.googleapis.com/alloydb-auth-proxy/v1.17.2/alloydb-auth-proxy.linux.amd64 -O alloydb-auth-proxy
+wget https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0/alloydb-auth-proxy.linux.amd64 -O alloydb-auth-proxy
 ```
 
 ```bash
@@ -31,7 +31,7 @@ macOS (ARM64); then run the same `chmod` and PATH steps:
 Adapted (not in the official docs): added `-f` and `-L` to the source's `curl -o` so an HTTP error is not saved as the binary.
 
 ```bash
-curl -fL -o alloydb-auth-proxy https://storage.googleapis.com/alloydb-auth-proxy/v1.17.2/alloydb-auth-proxy.darwin.arm64
+curl -fL -o alloydb-auth-proxy https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0/alloydb-auth-proxy.darwin.arm64
 ```
 
 Docker image:
@@ -188,12 +188,12 @@ const createTcpPool = async config => {
 | `--port INITIAL_PORT_NUMBER` | Starting local port; default `5432`, incremented by one per additional instance. |
 | `--address LOCAL_LISTENER_ADDRESS` | Listener address; default `127.0.0.1`. |
 | `--auto-iam-authn` | Authenticate automatically; works only for the database user matching the IAM account running the proxy. |
-| `--psc` | Connect to a Private Service Connect instance (needs endpoint and private DNS record). |
+| `--psc` | Connect to a Private Service Connect instance (needs an endpoint and a matching private DNS record). |
 | `--public-ip` | Connect to the instance's public IP (Public IP must be enabled; no authorized network entry needed). |
 | `--disable-built-in-telemetry` | Opt out of connection and network health metrics reported to the `alloydb.googleapis.com` metric prefix. |
 | `--gcloud-auth` | Use `gcloud auth login` credentials; not recommended. |
 
-Other platform binaries (v1.17.2): `alloydb-auth-proxy.linux.386`, `.linux.arm64`, `.linux.arm`, `.darwin.amd64`; Windows `alloydb-auth-proxy-x64.exe` and `alloydb-auth-proxy-x86.exe` under `https://storage.googleapis.com/alloydb-auth-proxy/v1.17.2/`.
+Other platform binaries (v1.19.0): `alloydb-auth-proxy.linux.386`, `.linux.arm64`, `.linux.arm`, `.darwin.amd64`; Windows `alloydb-auth-proxy-x64.exe` and `alloydb-auth-proxy-x86.exe` under `https://storage.googleapis.com/alloydb-auth-proxy/v1.19.0/`.
 
 Requirements:
 
@@ -208,6 +208,7 @@ Requirements:
 ## Notes
 
 - Warning from the source: be careful when binding the client to an external interface; anyone with access to that interface or port is authorized to connect. Keep the default `127.0.0.1`. `--address 0.0.0.0` exposes the proxy on all interfaces; the Docker examples use it only inside the container, with `--publish 127.0.0.1:PORT:PORT` on the host.
+- Source inconsistency: this page requires a private DNS record for Private Service Connect without exceptions, while https://docs.cloud.google.com/alloydb/docs/about-private-service-connect (retrieved 2026-12-24) says that newer versions "(such as the Go connector v1.20.0 and later)" fall back to the automatically created `alloydb.goog.` name, so a manual record isn't required when automatic DNS record creation is enabled. That page doesn't name the Auth Proxy version that does this and recommends a manual record for the most robust configuration (see `about-private-service-connect.md`).
 - Use the latest client; releases are monthly (https://github.com/GoogleCloudPlatform/alloydb-auth-proxy/releases). Run it as a persistent service in production.
 - Preferred IAM principal in production: an attached service account (no key). Your user account suits development. A user-managed service account fits hosts outside Google Cloud. Service account keys are a security risk; consider alternatives (https://docs.cloud.google.com/iam/docs/migrate-from-service-account-keys). Prefer ADC over `--gcloud-auth`.
 - Adapted from the official docs: the macOS download was `curl -o alloydb-auth-proxy https://storage.googleapis.com/...darwin.arm64` (no `-f`, so an HTTP error page could be saved as the binary).
@@ -217,6 +218,7 @@ Requirements:
 - Language samples are identical to those for Cloud SQL for PostgreSQL via the Cloud SQL Auth Proxy. The source also shows Linux 32-bit / ARM, macOS AMD64, Windows, Python, Java, Go, C#, Ruby and PHP variants and a custom `--address "0.0.0.0"` startup example (omitted).
 - AlloyDB is managed PostgreSQL on Google Cloud, distinct from Supabase Postgres (`supabase`), Cloudflare D1 / Hyperdrive (`cloudflare-storage`), and the Node.js client `mssql` / ORM `drizzle`. For Dockerfile / image build in general see `docker`; for ADC see `gcp-foundation`.
 - Source: https://docs.cloud.google.com/alloydb/docs/auth-proxy/connect (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/alloydb/docs/auth-proxy/connect (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; the client version 1.19.0 and download URLs)
 
 ## Related
 

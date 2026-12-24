@@ -97,6 +97,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `athena:GetPreparedStatement` | Grants permission to get information about the specified prepared statement | Read | workgroup\* | `aws:ResourceTag/${TagKey}` |
 | `athena:GetQueryExecution` | Grants permission to get information about the specified query execution | Read | workgroup\* | `aws:ResourceTag/${TagKey}` |
 | `athena:GetQueryExecutions` | Grants permission to get query executions. Deprecated. Applies only to AWS services and principals that use Athena JDBC driver earlier than 1.1.0. Use ListQueryExecutions otherwise | Read | not listed | not listed |
+| `athena:GetQueryResultStream` | Grants permission to get the query results stream | Read | workgroup\* | `aws:ResourceTag/${TagKey}` |
 | `athena:GetQueryResults` | Grants permission to get the query results | Read | workgroup\* | `aws:ResourceTag/${TagKey}` |
 | `athena:GetQueryResultsStream` | Grants permission to get the query results stream | Read | workgroup\* | `aws:ResourceTag/${TagKey}` |
 | `athena:GetQueryRuntimeStatistics` | Grants permission to get runtime statistics for the specified query execution | Read | workgroup\* | `aws:ResourceTag/${TagKey}` |
@@ -199,6 +200,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 | `GetNotebookMetadata` | not listed | `athena:GetNotebookMetadata` |
 | `GetPreparedStatement` | not listed | `athena:GetPreparedStatement` |
 | `GetQueryExecution` | not listed | `athena:GetQueryExecution` |
+| `GetQueryResultStream` | not listed | `athena:GetQueryResultStream` |
 | `GetQueryResults` | not listed | `athena:GetQueryResults` |
 | `GetQueryRuntimeStatistics` | not listed | `athena:GetQueryRuntimeStatistics` |
 | `GetResourceDashboard` | not listed | `athena:GetResourceDashboard` |
@@ -246,7 +248,7 @@ Adapted (not in the official docs): the Markdown twin wraps 1 placeholder value 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide with the change described in the next line (code in the AWS documentation: MIT-0).
 - Adapted from the official docs: in lines 41-78 the Markdown twin wraps 1 placeholder value of the policy example in double curly braces (for example `{{vpc-111bbb22}}`); only the braces were removed, leaving the values unchanged.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.

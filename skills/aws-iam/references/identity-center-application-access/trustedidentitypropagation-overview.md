@@ -24,7 +24,7 @@ With trusted identity propagation, you can grant and audit access to AWS resourc
 
 ### Getting started
 
-As of November 23, 2026, you can turn on the simplified experience for trusted identity propagation. The simplified experience reduces the configuration setup for identity propagation. You no longer need to configure OAuth scopes or add the `sts:SetContext` permission to role trust policies. The same identity context, including the username sourced from your identity provider, is carried on every IAM Identity Center federation access path. You can use the username in IAM policy conditions and in AWS CloudTrail searches. This identity context is now available across more than 250 AWS services. For details, see [Simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html).
+As of November 23, 2026, you can turn on the simplified experience for trusted identity propagation. The simplified experience reduces the configuration setup for identity propagation. You no longer need to configure OAuth scopes or add the `sts:SetContext` permission to role trust policies. The same identity context, including the username sourced from your identity provider, is carried on every IAM Identity Center federation access path. You can use the username in IAM policy conditions and in AWS CloudTrail searches. For details, see [Simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html).
 
 ### How trusted identity propagation works
 
@@ -82,7 +82,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/sim
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Omitted: the Topics link list (page navigation).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy uses the identity context of trusted identity propagation in an IAM policy.
 - Caution: the example is a `Deny` statement with `"Principal": "*"` (and a wildcard `Resource`/`Action` in some examples) whose scope is set only by its `Condition`; it restricts access instead of granting it, so check the identities it applies to (including requests without the username context key) before real use.

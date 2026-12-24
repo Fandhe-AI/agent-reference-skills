@@ -82,11 +82,20 @@ REQUIRED FLAGS
 
 OPTIONAL FLAGS
      --auto-renew
-        Enable auto renewal for the commitment.
+        Automatic renewal configuration for the compute commitment. When set,
+        the commitment automatically renews for another identical term upon
+        expiration. If omitted for new commitments, the commitment expires at
+        the end of its term. For existing commitments, omitting this flag
+        leaves the setting unchanged (use --no-auto-renew to disable
+        auto-renewal).
 
      --custom-end-time=CUSTOM_END_TIME
-        Specifies a custom future end date and extends the commitment's ongoing
-        term.
+        Exact future expiration timestamp for the commitment, formatted as an
+        RFC 3339 string (for example, 2027-12-31T23:59:59Z) or a date-only
+        string (for example, 2027-12-31). Providing this value establishes a
+        specific, tailored end date, extending the commitment's ongoing term
+        directly to the provided boundary instead of relying on standard
+        predefined time periods.
 
      --merge-source-commitments=MERGE_SOURCE_COMMITMENTS
         Creates the new commitment by merging the specified source commitments
@@ -128,11 +137,11 @@ OPTIONAL FLAGS
         compute-optimized-c3d, compute-optimized-h3, compute-optimized-h4d,
         compute-optimized-h4d-3tb, general-purpose, general-purpose-c4,
         general-purpose-c4a, general-purpose-c4d, general-purpose-e2,
-        general-purpose-n2, general-purpose-n2d, general-purpose-n4,
-        general-purpose-n4a, general-purpose-n4d, general-purpose-t2d,
-        graphics-optimized, graphics-optimized-g4, graphics-optimized-g4-vgpu,
-        memory-optimized, memory-optimized-m3, memory-optimized-m4,
-        memory-optimized-m4-6tb, memory-optimized-m4n,
+        general-purpose-e4a, general-purpose-n2, general-purpose-n2d,
+        general-purpose-n4, general-purpose-n4a, general-purpose-n4d,
+        general-purpose-t2d, graphics-optimized, graphics-optimized-g4,
+        graphics-optimized-g4-vgpu, memory-optimized, memory-optimized-m3,
+        memory-optimized-m4, memory-optimized-m4-6tb, memory-optimized-m4n,
         memory-optimized-m4n-6tb, memory-optimized-x4-1440-24t,
         memory-optimized-x4-16tb, memory-optimized-x4-1920-32t,
         memory-optimized-x4-24tb, memory-optimized-x4-32tb,
@@ -226,17 +235,17 @@ OPTIONAL FLAGS
                 The size of the local SSD in base-2 GB.
 
          --machine-type=MACHINE_TYPE
-            The predefined or custom machine type that you want to reserve. To
-            supply a custom machine type, the string must be formatted
-            precisely with the word custom, a hyphen, the integer number of
-            vCPUs, a hyphen, and the integer amount of memory in megabytes. For
-            example, custom-32-29440 configures 32 vCPUs and 29440 MB of
+            Name of the predefined or custom machine type to reserve (for
+            example, n2-standard-4). To specify a custom machine type, format
+            the string as custom-VCPUS-MEMORY, where VCPUS is the integer
+            number of vCPUs and MEMORY is the integer amount of memory in MB.
+            For example, custom-32-29440 configures 32 vCPUs and 29440 MB of
             memory.
 
             Different reservation types restrict the available machine series.
             To review the machine series and types that each reservation type
             supports, see
-            https://docs.cloud.google.com/compute/docs/instances/choose-reservation-type#comparison
+            https://docs.cloud.google.com/compute/docs/instances/choose-reservation-type#comparison.
 
          --min-cpu-platform=MIN_CPU_PLATFORM
             Optional minimum CPU platform of the reservation to create.
@@ -326,11 +335,18 @@ POSITIONAL ARGUMENTS
 
 REQUIRED FLAGS
      --amount=AMOUNT
-        Number of licenses purchased.
+        Total number of licenses to purchase for the commitment, formatted as a
+        positive integer. Defines the quantity of the specified license type to
+        reserve and bill against the selected commitment plan.
 
      --license=LICENSE
-        Applicable license URI. For example:
-        https://www.googleapis.com/compute/v1/projects/suse-sap-cloud/global/licenses/sles-sap-12
+        Fully qualified URI of the applicable license to associate with the
+        license commitment. This string specifies the exact Compute Engine
+        license resource path required for the commitment. For example:
+        https://www.googleapis.com/compute/v1/projects/suse-sap-cloud/global/licenses/sles-sap-12.
+
+        The supplied value must correctly format the resource path and point to
+        a valid, existing software or operating system license.
 
      --plan=PLAN
         Duration of the commitment. PLAN must be one of: 12-month, 36-month.
@@ -586,11 +602,20 @@ POSITIONAL ARGUMENTS
 
 FLAGS
      --auto-renew
-        Enable auto renewal for the commitment.
+        Automatic renewal configuration for the compute commitment. When set,
+        the commitment automatically renews for another identical term upon
+        expiration. If omitted for new commitments, the commitment expires at
+        the end of its term. For existing commitments, omitting this flag
+        leaves the setting unchanged (use --no-auto-renew to disable
+        auto-renewal).
 
      --custom-end-time=CUSTOM_END_TIME
-        Specifies a custom future end date and extends the commitment's ongoing
-        term.
+        Exact future expiration timestamp for the commitment, formatted as an
+        RFC 3339 string (for example, 2027-12-31T23:59:59Z) or a date-only
+        string (for example, 2027-12-31). Providing this value establishes a
+        specific, tailored end date, extending the commitment's ongoing term
+        directly to the provided boundary instead of relying on standard
+        predefined time periods.
 
      --plan=PLAN
         Duration of the commitment. PLAN must be (only one value is supported):
@@ -921,8 +946,8 @@ SYNOPSIS
 | `gcloud compute commitments create` | `--plan=PLAN` | REQUIRED FLAGS | Duration of the commitment. |
 | `gcloud compute commitments create` | `--resources=[local-ssd=LOCAL-SSD],[memory=MEMORY],[vcpu=VCPU]` | REQUIRED FLAGS | Resources to be included in the commitment. |
 | `gcloud compute commitments create` | `--resources-accelerator=[count=COUNT],[type=TYPE]` | REQUIRED FLAGS | Manage the configuration of the type and number of accelerator cards to include in the commitment. count The number of accelerators to include. type The specific type (e.g. nvidia-tesla-k80 for NVIDIA Tesla K80) of the accelerator. |
-| `gcloud compute commitments create` | `--auto-renew` | OPTIONAL FLAGS | Enable auto renewal for the commitment. |
-| `gcloud compute commitments create` | `--custom-end-time=CUSTOM_END_TIME` | OPTIONAL FLAGS | Specifies a custom future end date and extends the commitment's ongoing term. |
+| `gcloud compute commitments create` | `--auto-renew` | OPTIONAL FLAGS | Automatic renewal configuration for the compute commitment. |
+| `gcloud compute commitments create` | `--custom-end-time=CUSTOM_END_TIME` | OPTIONAL FLAGS | Exact future expiration timestamp for the commitment, formatted as an RFC 3339 string (for example, 2027-12-31T23:59:59Z) or a date-only string (for example, 2027-12-31). |
 | `gcloud compute commitments create` | `--merge-source-commitments=MERGE_SOURCE_COMMITMENTS` | OPTIONAL FLAGS | Creates the new commitment by merging the specified source commitments and combining their resources. |
 | `gcloud compute commitments create` | `--region=REGION` | OPTIONAL FLAGS | Region of the commitment to create. |
 | `gcloud compute commitments create` | `--resource-manager-tags=[KEY=VALUE,...]` | OPTIONAL FLAGS | Resource manager tags to be bound to the commitment. |
@@ -934,7 +959,7 @@ SYNOPSIS
 | `gcloud compute commitments create` | `--reservation-zone=RESERVATION_ZONE` | OPTIONAL FLAGS | Zone of the reservation to operate on. |
 | `gcloud compute commitments create` | `--accelerator=[count=COUNT],[type=TYPE]` | OPTIONAL FLAGS | Manage the configuration of the type and number of accelerator cards attached. count The number of accelerators to attach to each instance in the reservation. type The specific type (e.g. nvidia-tesla-k80 for nVidia Tesla K80) of accelerator to attach to instances in the reservation. |
 | `gcloud compute commitments create` | `--local-ssd=[interface=INTERFACE],[size=SIZE]` | OPTIONAL FLAGS | Manage the size and the interface of local SSD to use. |
-| `gcloud compute commitments create` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | The predefined or custom machine type that you want to reserve. |
+| `gcloud compute commitments create` | `--machine-type=MACHINE_TYPE` | OPTIONAL FLAGS | Name of the predefined or custom machine type to reserve (for example, n2-standard-4). |
 | `gcloud compute commitments create` | `--min-cpu-platform=MIN_CPU_PLATFORM` | OPTIONAL FLAGS | Optional minimum CPU platform of the reservation to create. |
 | `gcloud compute commitments create` | `--require-specific-reservation` | OPTIONAL FLAGS | Indicates whether the reservation can be consumed by VMs with "any reservation" defined. |
 | `gcloud compute commitments create` | `--resource-policies=[KEY=VALUE,...]` | OPTIONAL FLAGS | The resource policies to include in this reservation. |
@@ -942,8 +967,8 @@ SYNOPSIS
 | `gcloud compute commitments create` | `--share-setting=SHARE_SETTING` | OPTIONAL FLAGS | The projects that can use the reservation. |
 | `gcloud compute commitments create` | `--share-with=SHARE_WITH,[SHARE_WITH,...]` | OPTIONAL FLAGS | If this reservation is shared (--share-setting=projects), then specify a comma-separated list of projects to share the reservation with. |
 | `gcloud compute commitments create-license` | `COMMITMENT` | POSITIONAL ARGUMENTS | Name of the commitment to create. |
-| `gcloud compute commitments create-license` | `--amount=AMOUNT` | REQUIRED FLAGS | Number of licenses purchased. |
-| `gcloud compute commitments create-license` | `--license=LICENSE` | REQUIRED FLAGS | Applicable license URI. |
+| `gcloud compute commitments create-license` | `--amount=AMOUNT` | REQUIRED FLAGS | Total number of licenses to purchase for the commitment, formatted as a positive integer. |
+| `gcloud compute commitments create-license` | `--license=LICENSE` | REQUIRED FLAGS | Fully qualified URI of the applicable license to associate with the license commitment. |
 | `gcloud compute commitments create-license` | `--plan=PLAN` | REQUIRED FLAGS | Duration of the commitment. |
 | `gcloud compute commitments create-license` | `--cores-per-license=CORES_PER_LICENSE` | OPTIONAL FLAGS | Core range of the instance. |
 | `gcloud compute commitments create-license` | `--region=REGION` | OPTIONAL FLAGS | Region of the commitment to create. |
@@ -958,8 +983,8 @@ SYNOPSIS
 | `gcloud compute commitments list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
 | `gcloud compute commitments list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
 | `gcloud compute commitments update` | `COMMITMENT` | POSITIONAL ARGUMENTS | Name of the commitment to update. |
-| `gcloud compute commitments update` | `--auto-renew` | FLAGS | Enable auto renewal for the commitment. |
-| `gcloud compute commitments update` | `--custom-end-time=CUSTOM_END_TIME` | FLAGS | Specifies a custom future end date and extends the commitment's ongoing term. |
+| `gcloud compute commitments update` | `--auto-renew` | FLAGS | Automatic renewal configuration for the compute commitment. |
+| `gcloud compute commitments update` | `--custom-end-time=CUSTOM_END_TIME` | FLAGS | Exact future expiration timestamp for the commitment, formatted as an RFC 3339 string (for example, 2027-12-31T23:59:59Z) or a date-only string (for example, 2027-12-31). |
 | `gcloud compute commitments update` | `--plan=PLAN` | FLAGS | Duration of the commitment. |
 | `gcloud compute commitments update` | `--region=REGION` | FLAGS | Region of the commitment to update. |
 | `gcloud beta compute commitments update-reservations` | `COMMITMENT` | POSITIONAL ARGUMENTS | Name of the commitment to update reservation. |
@@ -983,14 +1008,14 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `calculate-cancellation-fee` / `create` / `create-license` / `update` / `update-reservations` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute commitments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute commitments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute commitments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute commitments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/commitments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

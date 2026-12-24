@@ -131,7 +131,7 @@ The command replaces all scopes. Include the scopes that other programs on the V
 | Option of `initializeApp()` | Description |
 | --- | --- |
 | `credential` | `applicationDefault()`, `cert()`, or `refreshToken()` |
-| `projectId` | Project ID; required with user credentials |
+| `projectId` | Project ID; Authentication requires it with gcloud end user credentials |
 | `databaseURL` | For the Realtime Database |
 | `storageBucket` | Default bucket for Cloud Storage |
 

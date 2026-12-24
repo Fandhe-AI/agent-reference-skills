@@ -180,6 +180,11 @@ Message types referenced by the methods listed under `references/rest/devicerun/
 - Xcode-specific attributes.
 - Version: v1 (same fields in v1alpha)
 
+### `ClientInfo`
+
+- Information about the client which invoked the session.
+- Version: v1alpha
+
 ### `Date`
 
 - Represents a whole or partial calendar date, such as a birthday. The time of day and time zone are either specified elsewhere or are insignificant. The date is relative to the Gregorian Calendar. This can represent one of the following: \* A full date, with non-zero year, month, and day values. \* A month and day, with a zero year (for example, an anniversary). \* A year on its own, with a zero month and a zero day. \* A year and month, with a zero day (for example, a credit card expiration date). Related types: \* google.type.TimeOfDay \* google.type.DateTime \* google.protobuf.Timestamp
@@ -645,6 +650,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `supportedIosVersions` | `array<string>` | Output only. Lists the iOS versions this Xcode can run tests against, e.g. "16.6". This is a property of the toolchain, so it says nothing about whether a device on that iOS version is available; list the `Device` collection to find out. |
 
+### `ClientInfo` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `client` | string | Required. Client name, such as gcloud. Maximum string size is 64 bytes (UTF-8 encoded). |
+| `version` | string | Optional. Client version. Maximum string size is 64 bytes (UTF-8 encoded). |
+
 ### `Date` fields
 
 | Field | Type | Description |
@@ -691,7 +703,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | Output only. The display_name set by users in the ExecutionConfig. |
+| `displayName` | string | Output only. The display name of the execution, e.g. `execution-000` or `execution-001-rerun-000`, which is unique within the job. It is based on the shard index and the retry attempt of the execution, and is also the name of the execution directory in the output directory if set. |
 | `endTime` | string (google-datetime) | Output only. The end time of the execution. |
 | `id` | string | Output only. The unique identifier of the execution. |
 | `outputFiles` | `array<OutputFile>` | Output only. The output files of the execution. |
@@ -825,7 +837,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `displayName` | string | Output only. The display_name set by users in the JobConfig. |
+| `displayName` | string | Output only. The display name of the job, which is unique within the session. It is the display_name set by users in the JobConfig, or `job-{index}` (e.g. `job-000`) based on the position of the job in the session if it is not set. |
 | `endTime` | string (google-datetime) | Output only. The end time of the job. |
 | `executionReports` | `array<ExecutionReport>` | Output only. Reports of the execution attempts of the job. |
 | `id` | string | Output only. The unique identifier of the job. |
@@ -897,7 +909,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `cause` | ResultCause | Output only. Detailed result cause diagnostics. Set if type is not PASSED. |
-| `resultType` | string enum | Output only. The result type of the session/job/execution. Values: `RESULT_TYPE_UNSPECIFIED`, `PASSED`, `FAILED`, `ERROR`, `TIMED_OUT`, `CANCELLED`. |
+| `resultType` | string enum | Output only. The result type of the session/job/execution. Values: `RESULT_TYPE_UNSPECIFIED`, `PASSED`, `FAILED`, `ERROR`, `TIMED_OUT`, `CANCELLED`, `SKIPPED`. |
 
 ### `ResultCause` fields
 
@@ -932,6 +944,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
+| `clientInfo` | ClientInfo | Optional. Information about the client which invoked the session. |
 | `displayName` | string | Optional. User-settable, human-readable name for the session. Maximum size is 63 bytes when encoded as UTF-8. If set, must match regex: `^A-Za-z0-9*$`. |
 | `jobConfigs` | `array<JobConfig>` | Required. Configs of the jobs in the session. |
 | `notificationConfig` | SessionConfigSessionNotificationConfig | Optional. Notification config for the session. |
@@ -941,7 +954,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `pubsubTopic` | `array<string>` | Optional. The Pub/Sub topics to which session events are published. Format: `projects/{project}/topics/{topic}`. See https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions |
+| `pubsubTopic` | `array<string>` | Optional. The Pub/Sub topics to which session events are published. Format: `projects/{project}/topics/{topic}`. See https://cloud.google.com/pubsub/docs/admin#topic_and_subscription_name_restrictions Each published Pub/Sub message includes the following attributes: - `eventType`: The type of event (`JOB_ENDED` or `SESSION_ENDED`). - `payloadFormat`: The format of the `data` field (`JSON`). - `sessionName`: The resource name of the session, in the format `projects/{project}/locations/{location}/sessions/{session}`, where `{project}` is the project number. The `data` field contains a UTF-8 JSON payload corresponding to `eventType`: - `JOB_ENDED`: UTF-8 JSON representation of JobReport. - `SESSION_ENDED`: UTF-8 JSON representation of SessionReport. |
 
 ### `SessionConfigSessionOutputFileDirectoryConfig` fields
 
@@ -990,7 +1003,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1alpha of `devicerun` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/devicerun.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/devicerun.v1.json, v1alpha (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/devicerun.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1alpha of `devicerun` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/devicerun.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/devicerun.v1.json, v1alpha (revision 20261204) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/devicerun.v1alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Caution (the Discovery text above is verbatim): Discovery dropped bracket expressions from the `envVars` key regular expression (`a-zA-Z_*`) and the `displayName` regular expression of `SessionConfig` / `JobConfig` (`^A-Za-z0-9*$`); as written they match literal text such as `a-zA-Z_` rather than character classes; there is no Device Run proto in googleapis (`google/` and `google/cloud/` at commit `5ce0245`, checked 2026-11-19) and no Device Run docs page states the expression, so the original is not known; do not use the rendered text as a validation pattern.
 - Caution (the Discovery text above is verbatim): Discovery dropped bracket expressions from the `IssueSummary` `reason` regular expression; as written, `A-Z*[A-Z0-9]` matches only a literal `A-` followed by any number of `Z` characters and one uppercase letter or digit, so it does not match UPPER_SNAKE_CASE values such as `CUSTOMER_ERROR` that the same sentence describes; it is not the `ErrorInfo` `reason` expression of google.rpc either (that one is `A-Z+[A-Z0-9]` in Discovery); there is no Device Run proto in googleapis (`google/` and `google/cloud/` at commit `5ce0245`, checked 2026-11-19) and no Device Run docs page states the expression, so the original is not known; do not use the rendered text as a validation pattern.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.

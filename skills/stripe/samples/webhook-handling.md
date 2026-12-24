@@ -68,7 +68,7 @@ app.listen(4242);
 
 ```bash
 # ローカル開発: Stripe CLI でイベントを転送
-stripe listen --forward-to localhost:4242/webhook
+stripe listen --all-snapshot --forward-to localhost:4242/webhook
 # 出力される whsec_... を STRIPE_WEBHOOK_SECRET に設定する
 
 # テストイベントの送信

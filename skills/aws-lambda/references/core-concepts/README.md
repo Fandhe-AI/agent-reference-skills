@@ -9,6 +9,6 @@
 | Creating event-driven architectures with Lambda | Understand how events drive serverless applications, which informs the design of your workload and how Lambda fits into this approach. | [concepts-event-driven-architectures.md](./concepts-event-driven-architectures.md) |
 | Designing Lambda applications | Understand criteria for a well-architected event-driven serverless application and how Lambda fits in. | [concepts-application-design.md](./concepts-application-design.md) |
 | Create your first Lambda function | Get started with Lambda by creating and testing your first function in the console. | [getting-started.md](./getting-started.md) |
-| Getting started with example applications and patterns | The following resources can be used to quickly create and deploy serverless apps that implement some common Lambda uses cases. | [example-apps.md](./example-apps.md) |
+| Getting started with example applications and patterns | The following resources can be used to quickly create and deploy serverless apps that implement some common Lambda use cases. | [example-apps.md](./example-apps.md) |
 | Create a serverless file-processing app | One of the most common use cases for Lambda is to perform file processing tasks. | [file-processing-app.md](./file-processing-app.md) |
 | Create an app to perform scheduled database maintenance | You can use AWS Lambda to replace scheduled processes such as automated system backups, file conversions, and maintenance tasks. | [scheduled-task-app.md](./scheduled-task-app.md) |

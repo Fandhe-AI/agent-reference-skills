@@ -83,8 +83,6 @@ connectDataConnectEmulator(dataConnect, 'localhost', 9399);
 
 ### Client cache
 
-Adapted (not in the official docs): the two settings are indented below `clientCache`.
-
 ```yaml
 generate:
   javascriptSdk:
@@ -101,7 +99,7 @@ await executeQuery(queryRef, { fetchPolicy: QueryFetchPolicy.SERVER_ONLY });
 
 ### Enums that may grow
 
-Adapted (not in the official docs): the query result is read from its `movies` field, and the undefined variable in the message is fixed.
+Adapted (not in the official docs): the query result is read from its `movies` field, the default branch prints the value, and the second check with `Object.values(AspectRatio)`, whose message uses an undefined variable, is left out.
 
 ```js
 const { data } = await getOldestMovie();

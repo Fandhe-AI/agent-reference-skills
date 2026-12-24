@@ -48,7 +48,7 @@ See the cloudflare-wrangler skill for the full `limits` configuration.
 | Number of Static Asset files per Worker version | 20,000 | 100,000 |
 | Individual Static Asset file size | 25 MiB | 25 MiB |
 
-To request an adjustment, use the Limit Increase Request Form (https://forms.gle/eX6pXvit1wBv77Yw5).
+For some limits the dashboard prompts you to upgrade from Workers Free to Workers Paid. To request an adjustment, open Limits in the Cloudflare dashboard (https://dash.cloudflare.com/?to=/:account/limits-usage; under **Manage account** go to **Settings** > **Limits**), select **Request increase**, then choose the product and limit (select **Other** if the limit is missing). Cloudflare contacts you if the limit can be increased.
 
 ### Request and response limits
 
@@ -68,7 +68,7 @@ Request body size depends on the domain's Cloudflare plan (exceeding returns `41
 | Business | 200 MB |
 | Enterprise | Up to 5 GB (self-serve) |
 
-Enterprise customers adjust it from the zone's **Network** page (**Maximum Upload Size**). HTTP request bodies sent to an external service by a Durable Object or Container outbound handler are limited to 100 MiB by default. CDN cache limits apply to responses: 512 MB for Free, Pro, and Business, 5 GB for Enterprise.
+Enterprise customers adjust it from the zone's **Network** page (**Maximum Upload Size**). HTTP request bodies sent to an external service by a Durable Object or Container outbound handler are limited to 100 MiB by default. CDN cache limits apply to responses: 512 MB for Free, Pro, and Business, 5 GB for Enterprise. On Enterprise, requests that use Origin Range Requests have a default limit of 200 GB (turn them on per `fetch()` with `cf.originRangeRequests: "on"`, or with a Cache Rule).
 
 ### CPU time
 
@@ -79,11 +79,13 @@ CPU time measures CPU spent executing Worker code; waiting on network (`fetch()`
 | CPU time per HTTP request | 10 ms | 5 min (default: 30 seconds) |
 | CPU time per Cron Trigger | 10 ms | 5 min (default: 30 seconds) for intervals under 1 hour; 15 min for intervals of 1 hour or more |
 
-Exceeding it returns Error 1102 (`Worker exceeded resource limits`); outcome `exceededCpu`. Fixes: raise `cpu_ms`, profile with DevTools, offload to Durable Objects or smaller chunks. The average Worker uses about 2.2 ms per request.
+Exceeding it returns Error 1102 (`Worker exceeded resource limits`); the dashboard shows `Exceeded CPU limit` in the **Errors by outcome** panel on the **Metrics** tab, and the outcome is `exceededCpu`. Fixes: redeploy after a Workers Paid upgrade (see below), raise `cpu_ms` (HTTP requests and Cron Triggers with intervals under one hour), profile with DevTools, offload to Durable Objects or smaller chunks. The average Worker uses about 2.2 ms per request.
+
+Each Worker version gets its default CPU time limit at upload time, based on the account plan at that moment. Versions deployed before an upgrade to Workers Paid do not receive the Paid default: deploy a new version (no code or configuration change needed).
 
 ### Memory
 
-128 MB per isolate (JS heap and WebAssembly), not per invocation. Exceeding returns Error 1102 with outcome `exceededMemory`; you may also see `Memory limit would be exceeded before EOF`. Fixes: stream bodies (`TransformStream`, `node:stream`), keep large data in KV / R2 / D1, use Zod 4.5.0 or later, profile memory with DevTools. In-flight requests complete and a new isolate is created for subsequent requests.
+128 MB per isolate (JS heap and WebAssembly), not per invocation. Exceeding returns Error 1102 with outcome `exceededMemory` (dashboard: `Exceeded memory limit` in the **Errors by outcome** panel); you may also see `Memory limit would be exceeded before EOF`. Fixes: stream bodies (`TransformStream`, `node:stream`), keep large data in KV / R2 / D1, use Zod 4.5.0 or later, profile memory with DevTools. In-flight requests complete and a new isolate is created for subsequent requests.
 
 ### Duration (wall time)
 
@@ -215,7 +217,7 @@ Versions older than 30 days are deleted, unless they are one of the Worker's 100
 - Image Resizing limits are documented in the Images product docs: https://developers.cloudflare.com/images/optimization/transformations/url/.
 - Related product limits: KV https://developers.cloudflare.com/kv/platform/limits/, Durable Objects https://developers.cloudflare.com/durable-objects/platform/limits/, Queues https://developers.cloudflare.com/queues/platform/limits/ (Durable Objects and Queues are covered by the cloudflare-stateful skill).
 
-- Spending limits: to limit usage charges across your account, configure a Workers spending limit ([spend-management.md](./spend-management.md)). A limit can reject new invocations once its threshold is reached. It is separate from the request, CPU time, and resource limits on this page. Source: https://developers.cloudflare.com/workers/platform/limits/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Spending limits: to limit usage charges across your account, configure a Workers spending limit ([spend-management.md](./spend-management.md)). A limit can reject new invocations once its threshold is reached. It is separate from the request, CPU time, and resource limits on this page. Source: https://developers.cloudflare.com/workers/platform/limits/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

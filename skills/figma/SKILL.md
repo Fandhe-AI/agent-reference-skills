@@ -9,7 +9,7 @@ description: >
 user-invocable: false
 ---
 
-対象: developers.figma.com（2026-12-10 再確認。plugins/updates は Update 143、REST changelog は 2026-10-22 まで。一部ページは 2026-11-14 / 2026-10-17 取得のまま）/ Code Connect CLI `@figma/code-connect` v2.2.0（2026-12-09、`figma connect preview --help` 実測）/ Plugin API typings `@figma/plugin-typings` v1.143.0（npm latest。Update 142 の 3D transform（beta）の型を収録）/ REST API OpenAPI `@figma/rest-api-spec` v0.47.0（npm latest、0.44.0 との差分は SLOT 型・`fontVariantPosition`・チーム系型で、teams ページの `org_discoverability`（hidden / discoverable）は openapi.yaml と一致を確認。他の teams / duplicate の項目は未照合）
+対象: developers.figma.com（2026-12-24 に MCP Server 配下の全 24 ページと REST の rate-limits を再取得。plugins/updates は Update 143、REST changelog は 2026-10-22 まで、npm の版も同日に再確認。MCP 以外のページ本文は未照合で、2026-12-10 / 2026-11-14 / 2026-10-17 取得のものを含む）/ Code Connect CLI `@figma/code-connect` v2.2.0（2026-12-09、`figma connect preview --help` 実測）/ Plugin API typings `@figma/plugin-typings` v1.143.0（npm latest。Update 142 の 3D transform（beta）の型を収録）/ REST API OpenAPI `@figma/rest-api-spec` v0.47.0（npm latest、0.44.0 との差分は SLOT 型・`fontVariantPosition`・チーム系型で、teams ページの `org_discoverability`（hidden / discoverable）は openapi.yaml と一致を確認。他の teams / duplicate の項目は未照合）
 
 ## ディレクトリ構成
 
@@ -99,6 +99,7 @@ skills/figma/
       trigger-specific-tools.md
       add-custom-rules.md
       avoid-large-frames.md
+      troubleshooting.md
     code-connect/
       README.md
       overview.md
@@ -198,6 +199,8 @@ skills/figma/
 | MCP で generative plugin / shader のソースを読み書きしたい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
 | MCP から Figma Weave の tool / model を実行したい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
 | MCP での効果的なプロンプトの書き方・カスタムルールを知りたい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
+| MCP でコメントの取得・解決、branch / 版の保存、動画の書き出しをしたい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
+| MCP のエラー・tool が出ない・遅いを解決したい | figma-mcp-server | [references/figma-mcp-server/README.md](references/figma-mcp-server/README.md) |
 | Code Connect を template files（推奨）または legacy parser（React / SwiftUI / Compose / HTML）で導入したい | code-connect | [references/code-connect/README.md](references/code-connect/README.md) |
 | parser ベースの Code Connect を template file へ移行したい・publish エラー（413 等）を解決したい | code-connect | [references/code-connect/README.md](references/code-connect/README.md) |
 | Code Connect の CLI コマンド・config ファイルを調べたい | code-connect | [references/code-connect/README.md](references/code-connect/README.md) |

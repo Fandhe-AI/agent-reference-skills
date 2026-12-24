@@ -51,7 +51,7 @@ const completed = await myQueue.getJobs(['completed'], 0, 100, true);
 
 - `getDelayedCount(timestamp)` excludes jobs scheduled exactly at the cutoff. Calling it without an argument still counts all delayed jobs, including those scheduled for the future; jobs already promoted to waiting or active are not included (feature added in v6.7.0, https://github.com/taskforcesh/bullmq/releases/tag/v6.7.0).
 - `getWaiting()` only retrieves jobs in waiting status. To inspect jobs that are still delayed, use `getJobs(['delayed'], start, end)`.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/guide/jobs/getters.md (tag v6.7.6, fetched 2026-11-14).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/jobs/getters.md (tag v6.9.1, fetched 2026-12-23).
 - `getJobCounts` accepts several statuses at once.
 - `getJobs` supports pagination, so it stays efficient with a large number of jobs.
 - The configuration of repeatable jobs is not returned by `getJobs()`; use `getRepeatableJobs()`.

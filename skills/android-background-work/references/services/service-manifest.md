@@ -31,7 +31,7 @@ Every `Service` subclass must be declared in `AndroidManifest.xml` with a `<serv
 |------|------|---------|-------------|
 | `android:name` | string | — | Fully-qualified class name of the `Service` subclass. Required. |
 | `android:exported` | boolean | varies | Whether other apps' components can start/bind this service. Set `false` to restrict access to the app itself (recommended unless IPC with other apps is intended). |
-| `android:foregroundServiceType` | string | — | Declares the foreground service type(s) this service performs; required for foreground services targeting API 34+. Multiple types separated by `|`. See [foregroundServiceType](./foreground-service-types.md). |
+| `android:foregroundServiceType` | string | — | Declares the foreground service type(s) this service performs; required for foreground services targeting API 34+. Multiple types separated by `\|`. See [foregroundServiceType](./foreground-service-types.md). |
 | `android:description` | string resource | — | Explains what the service does; recommended for foreground services. |
 | `android:process` | string | app's default process | Process the service runs in. A leading `:` creates a private process local to the app. |
 

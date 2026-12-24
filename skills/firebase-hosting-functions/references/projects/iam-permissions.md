@@ -79,7 +79,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 
 - Some read permissions expose secrets: `firebaseauth.configs.getHashConfig` returns the password hash configuration and the password hashes of users, and `firebaseauth.configs.getSecret` returns the client secret.
 - For Cloud Functions, Cloud Firestore, Cloud Storage, and SQL Connect, see the permission lists of Google Cloud: [Cloud Functions](https://cloud.google.com/functions/docs/reference/iam/permissions), [Cloud Firestore](https://cloud.google.com/datastore/docs/access/iam#permissions), [Cloud Storage](https://cloud.google.com/storage/docs/access-control/iam-permissions), [SQL Connect](https://cloud.google.com/iam/docs/roles-permissions/firebasedataconnect).
-- The tables here are a selection. The official page lists every permission of every product, also of the mobile-only products.
+- The tables here are a selection. The official page also lists permissions of other Firebase products, including mobile-only ones; for some, such as Cloud Firestore, it links to the Google Cloud documentation.
 - Source: https://firebase.google.com/docs/projects/iam/permissions (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

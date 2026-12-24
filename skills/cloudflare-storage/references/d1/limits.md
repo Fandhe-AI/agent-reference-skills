@@ -52,6 +52,7 @@ Footnotes:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/d1/platform/limits/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
 - Batch limits: per-query limits apply to each statement inside `db.batch()` (e.g. 100 KB statement length per statement). A `db.batch()` call counts as a single query against the queries-per-invocation limit; 2,000 individual queries in one invocation fail with `Too many API requests by single Worker invocation`.
 - The 10 GB per-database limit cannot be increased. D1 is designed for horizontal scale-out across many smaller (10 GB) databases (per-user, per-tenant, per-entity).
 - Each database is single-threaded and processes queries one at a time: at 1 ms per query at most 1,000 queries/sec; at 100 ms at most 10/sec. There is also per-request overhead not included in reported timings. To raise throughput, reduce the number of requests (use `batch()`). When the queue is full the database returns an "overloaded" error.
@@ -59,7 +60,7 @@ Footnotes:
 - Read queries with an appropriate index take under a millisecond; writes can take several milliseconds. Large `UPDATE` / `DELETE` migrations over many rows must run in chunks (e.g. 1,000 rows at a time).
 - CPU and memory limits are the Workers platform limits (cloudflare-workers skill).
 - A Worker can open up to six simultaneous connections to D1 per invocation.
-- Request limit increases through the Limit Increase Request Form.
+- Request a limit increase: open [Limits in the Cloudflare dashboard](https://dash.cloudflare.com/?to=/:account/limits-usage) (**Manage account** > **Settings** > **Limits**), select **Request increase**, then choose the product and limit. If the product is listed but the limit is missing, select **Other** and describe the limit. If Cloudflare can increase the limit, they will contact you with next steps.
 
 ## Related
 

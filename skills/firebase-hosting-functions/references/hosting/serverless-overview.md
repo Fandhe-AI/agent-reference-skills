@@ -59,7 +59,7 @@ Co-locate the backend with the Hosting servers in `us-west1`, `us-central1`, `us
 - Corrected: the official table lists only Node.js, JavaScript, and TypeScript for Cloud Functions; `firebase-tools` 16.0.1 also deploys Python functions.
 - Corrected: the official table names Container Registry storage for Cloud Run. Container Registry is shut down as of March 18, 2025 (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr); images are stored in Artifact Registry.
 - Corrected: the official page recommends "the preview of" App Hosting. The [App Hosting documentation](../app-hosting/overview.md) does not describe it as a preview. Use App Hosting for full-stack Next.js or Angular apps with server-side rendering.
-- Corrected: the `rewrites` sample lacks the comma after `"region": "us-central1"` on the official page.
+- Corrected: the `rewrites` sample, taken from [Serve dynamic content with Cloud Functions](https://firebase.google.com/docs/hosting/functions), lacks the comma after `"region": "us-central1"` there.
 - Source: https://firebase.google.com/docs/hosting/serverless-overview (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -29,6 +29,8 @@ SecureField("Password", text: $password)
 - Each character is displayed as a dot; dots are hidden in screenshots on iOS.
 - Cut and Copy are disabled; the Caps Lock indicator is shown when active.
 - Accepts the same text-related modifiers as `TextField` (e.g., `onSubmit`, `focused`).
+- The `.roundedBorder` style used above is deprecated at 27.3 on iOS / iPadOS / Mac Catalyst / macOS. The replacement is `textFieldStyle(.bordered)` with `textInputBorderShape(.roundedRectangle)` (27.0+).
+- Source: https://developer.apple.com/documentation/swiftui/textfieldstyle/roundedborder (DocC JSON fetched 2026-12-24)
 
 ## Related
 

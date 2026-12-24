@@ -79,7 +79,7 @@ LIMIT 10
 - Enable the export in the Firebase console: Settings, Integrations, BigQuery card, Link (or Manage), then the Google Analytics toggle. No separate Remote Config export is needed. Tables can take up to a day to appear.
 - The Spark plan can use the BigQuery sandbox, within its limits.
 - Without streaming export, the data is updated once a day, so the console can be more current.
-- `events_*` queries all daily tables. It is not recommended for large data sets; `LIMIT` does not reduce the bytes that BigQuery scans.
+- `events_*` queries all daily tables. It is not recommended for large data sets; on a non-clustered table, a `LIMIT` clause does not reduce compute costs ([BigQuery cost control](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)).
 - Use `user_pseudo_id` to tell users apart.
 - Source: https://firebase.google.com/docs/remote-config/personalization/bigquery (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

@@ -146,8 +146,26 @@ vercel inspect [deployment-id-or-url] --logs
 vercel remove [deployment-url]
 ```
 
-プロジェクト名を指定してデプロイメントを削除。
+稼働中のデプロイメント（有効な preview URL・本番ドメインを持つもの）を残して、プロジェクトのデプロイメントを削除。
+
+```sh
+vercel remove my-project --safe
+```
+
+プロジェクト本体と、その全デプロイメントを削除。
+
+> **警告**: プロジェクト名を渡すと、`--safe` が無い限りプロジェクト自体が現在のスコープから消える。
 
 ```sh
 vercel remove [project-name]
 ```
+
+確認なしで削除（引数と同じデプロイメント ID・URL・プロジェクト名を、対象ごとに `--confirm-name` で指定して承認。`--yes` は非推奨で、エージェントは使用不可）。
+
+```sh
+vercel remove dpl_abcdef123456890 --confirm-name dpl_abcdef123456890
+```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/remove （last verified 2026-12-24）

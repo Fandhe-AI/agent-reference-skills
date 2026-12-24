@@ -76,6 +76,7 @@ The layout adapts to terminal width: full → compact → minimal.
 | `Ctrl+D` | Exit on an empty prompt (with text it deletes under the cursor). While the gateway runs a turn, it exits and leaves the turn running; use `Ctrl+C` to stop the turn instead |
 | `Ctrl+Z` | Suspend to background (Unix; `fg` resumes; not supported on Windows) |
 | `Tab` | Accept auto-suggestion or autocomplete; while the agent is working in the `modern` layout, `Tab` on a typed message queues it for the next turn |
+| `Tab` / `→` on an empty prompt | Accept the suggested next prompt: after a turn the empty prompt can show a dim guess at your next message, and `Tab` or `→` turns it into an editable draft (never sent for you; `Enter` on an empty prompt does not send it). Typing hides it; the first `Esc` hides it until the next turn. Each guess is one extra request on the session's own model that reuses the turn's prompt cache. Providers that report no cache reads, models on a local server, cron and delegated runs get none; after 20 unused guesses in a row it guesses only every 10th turn until you take one. Turn it off with `hermes config set display.prompt_suggestions false` |
 | `!<command>` | Shell mode: run a shell command without spending a model turn (see below) |
 
 On Windows Terminal, `Alt+Enter` is captured by the terminal (fullscreen toggle); use `Ctrl+Enter` or `Ctrl+J` for a newline. On macOS, `F6`/`F7` need Fn (globe) or "Use F1, F2, etc. keys as standard function keys"; `Ctrl+T` / `Ctrl+R` are the reliable fallbacks.
@@ -102,7 +103,7 @@ Type `/` to open the autocomplete dropdown. Commands are case-insensitive.
 | `/model` | Show or change the current model |
 | `/tools` | List available tools |
 | `/skills browse` | Browse the skills hub |
-| `/bg <prompt>` (also `/background`) | Run a separate background session |
+| `/bg <prompt>` | Run a separate background session |
 | `/btw <question>` | Ask a side question without interrupting the current conversation |
 | `/status` | Session info followed by a local Session recap block (no LLM call) |
 | `/context [all]` | Context-usage breakdown by category (`all` adds per-skill and per-toolset costs) |
@@ -124,18 +125,18 @@ Custom commands that run shell commands instantly without invoking the LLM; they
 
 ```yaml
 quick_commands:
-  status:
+  svc:
     type: exec
     command: systemctl status hermes-agent
   gpu:
     type: exec
     command: nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader
-  restart:
+  plat:
     type: alias
-    target: /gateway restart
+    target: /platforms list
 ```
 
-Then type `/status`, `/gpu`, or `/restart` in any chat.
+Then type `/svc`, `/gpu`, or `/plat` in any chat. The CLI runs a built-in command before a quick command of the same name, so give quick commands names that do not match a built-in such as `/status` or `/restart`.
 
 ## Preloading Skills at Launch
 
@@ -149,7 +150,7 @@ Each named skill is loaded into the session prompt before the first turn (intera
 ```yaml
 skills:
   auto_load:
-    - codebase-inspection
+    - hermes-agent-dev
     - github
 ```
 
@@ -199,7 +200,7 @@ The first 3 turns and last 20 turns are preserved; middle content is summarized.
 Run isolated prompts as separate daemon threads without blocking the foreground session.
 
 ```
-/background Analyze the logs in /var/log and summarize any errors from today
+/bg Analyze the logs in /var/log and summarize any errors from today
 ```
 
 | Property | Behavior |
@@ -253,20 +254,21 @@ By default the CLI runs in quiet mode (suppresses verbose tool logging, kawaii-s
 - A one-shot run (`hermes chat -q` without a terminal, `-Q`, `hermes -z`) that has to start the gateway itself starts a sessions-only one, like the dashboard does: it runs your query but does not connect the agent's messaging platforms or run scheduled jobs, and it exits on its own once idle. A gateway that is already running is used as it is, an installed gateway service is started as the full gateway, and starting the full gateway later (the service, `hermes gateway run`, Hermes Desktop, `hermes webapp`) replaces the sessions-only one (v1.0.3).
 - `hermes -z "<prompt>"` returns only the final response text with no cosmetic output — useful for shell script integration.
 - Status bar extras: `🗜️ N` (compression count), `▶ N` (active `/bg` tasks), `📌 N` (stashed drafts), session title badge, and `⚠ YOLO` when YOLO mode is on. A `~` marks a local estimate. Layout: full at 76+ columns, compact at 52–75, minimal below 52.
-- Opt-in vim keys in the prompt, a git-branch status-bar field, a bell and desktop notification when waiting, and `hermes --native` (let your own terminal handle TUI scrollback and search) were introduced in v0.22.0 per the release notes; their exact config keys are not in the CLI page, so check `hermes --help` / configuration.
-- Background sessions: `/bg` is the short form; `display.bell_on_complete` rings the bell on completion.
+- `hermes --tui --native` (alias `--tui-native`; `display.tui_native: true` makes it the default) keeps the TUI conversation in your terminal's native scrollback instead of the alternate screen, with mouse tracking turned off.
+- Opt-in vim keys in the prompt, a git-branch status-bar field, and a bell and desktop notification when waiting were introduced in v0.22.0 per the release notes; their exact config keys are not in the CLI page, so check `hermes --help` / configuration.
+- Background sessions: the command is `/bg`. `/background`, listed here before, is not a command: it is absent from the registry (`hermes_cli/commands.py`) at v0.21.7, v1.0.3 and v1.0.8. `display.bell_on_complete` rings the bell on completion.
 - Layout styles: `display.cli_layout` picks how the classic CLI draws. The default `modern` prints plain scrollback rows (a 40-column bar opens each user message, answer and reasoning block; `❯` your message, `📖`/`💻` tool rows, `│` diffs, `☤` the answer), puts live activity on the composer's top rule and a status line under the composer; `display.cli_layout: classic` keeps the boxed panels and the status bar above the input.
 - Answer wrapping: in both layouts the answer's prose wraps between words at the window width. Code blocks, indented code, tables and links are printed whole, so mouse copy gives the original line; a copied wrapped paragraph includes its line breaks, and `/copy` copies the answer as written. With `display.final_response_markdown: render` (and for the classic boxed answer when streaming is off) the markdown renderer wraps the answer itself and may split a long link. Answers already on screen keep their wrapping when the window narrows. `display.answer_wrap: terminal` prints every answer line whole and lets the terminal wrap it (whole-line mouse copy, but breaks can land inside a word).
 - Inline images: `display.inline_images: auto | kitty | iterm | unicode | off` draws attached images and local images produced by tools (`vision_analyze`, `image_generate`, screenshots) in the transcript. `auto` uses kitty/Ghostty graphics, and in the classic CLI iTerm2, WezTerm and Konsole protocols; everything else gets truecolor half-blocks. Only local files are drawn. The same setting drives the TUI.
-- Worktree cleanup: `hermes -w` sessions create disposable worktrees under `<repo>/.worktrees/`. A sweep runs at `hermes -w` startup and every 6 hours from the cron ticker: idle clean+merged trees are removed, and idle trees with uncommitted changes or unpushed commits are archived then removed (restorable). Commands: `hermes worktree list [--json]`, `hermes worktree prune [--dry-run] [--older-than DAYS] [--trees-only] [--branches-only]`, `hermes worktree restore <name> [--path DIR]`. Inside a session, `/worktree prune [--dry-run]`.
-- Source: https://hermesagent.com/docs/user-guide/cli (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23)
+- Worktree cleanup: `hermes -w` sessions create disposable worktrees under `<repo>/.worktrees/`. A sweep runs at `hermes -w` startup and every 6 hours from the cron ticker: idle clean+merged trees are removed, and idle trees with uncommitted changes or unpushed commits are archived then removed (restorable). Commands: `hermes worktree list [--json]`, `hermes worktree prune [--dry-run] [--older-than DAYS] [--trees-only] [--branches-only]`, `hermes worktree restore <name> [--path DIR]`. `prune` also deletes merged local branches (`--trees-only` leaves branches alone). Ignored files such as `.env` copies are not archived and are deleted with the tree. Inside a session, `/worktree prune [--dry-run]`.
+- Source: https://hermesagent.com/docs/user-guide/cli (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - v1.0: a lost terminal (closed tab, dropped SSH or VS Code remote link, SIGHUP/SIGTERM) is a disconnect: the session's background subagents keep running and their results still reach the session; `/exit`, `/quit`, `/new` and Ctrl+D close the chat and stop them. The `-w` startup sweep also deletes a redundant worktree-less `hermes/hermes-*` / `pr-*` branch only once the session that created it is archived (kept while live or unknown; with no recorded session, until idle 24 hours).
 
 ### Migration (v0.22 -> v0.23)
 
 Migration (v0.22 -> v0.23): the classic CLI (`hermes chat`, and bare `hermes` when `display.interface` is `cli`) is now a gateway client. It discovers or starts the profile's gateway (`hermes gateway ensure`), creates or resumes the session there and attaches over the gateway's local WebSocket, so the same session can be open in Desktop, the TUI or a Telegram topic at once. Closing the terminal detaches (`Detached; accepted work continues at the gateway.`) without cancelling the turn. Working directory, `--model`, `--provider`, `--reasoning`, `--toolsets`, `--max-turns`, `--skills`, `--checkpoints`, `--yolo`, `--accept-hooks`, `--pass-session-id`, `--ignore-rules`, `--base-url`/`--api-key` and `--safe-mode`/`--ignore-user-config` are frozen into the session at creation; `--resume` may repeat the same values but cannot change them. `--resume <id-or-title>` and `-c <title>` resolve a title on the gateway (exact id first, then the latest `"<title> #N"` continuation); with no match the CLI prints `No session found matching '…'` and exits 1; bare `-c` and `--resume latest` resume this workspace's most recent CLI session. Options that need an in-process agent (`--image`, `--worktree`/`-w`, `--no-restore-cwd`, `--run-budget`, `--verbose`/`-v`, `--compact`, and `--create-if-missing` without `-c <name>`) are refused up front (`Unsupported gateway CLI options: …`, exit 2). A `--safe-mode` / `--ignore-user-config` launch must name a model. Slash surface in this mode: `/stop`, `/approve <id> <choice>`, `/answer <id> <text>`, `/discard <admission_id>`, `/branch [title]`, `/model <model> [--provider name]`, `/compress [here [N] | <focus>] [--preview]`, `/yolo [on|off]`, `/help`, `/quit`; use the TUI (`hermes --tui`) for the full slash registry. If a running turn loses its owner while a finite CLI query is queued, the CLI exits with code `3`; resume the printed session and use `/discard <admission_id>` before continuing.
 
-- Official-page discrepancy (both kept verbatim): the "Slash surface in this mode" list above (from the CLI guide) is limited to a few commands and points to the TUI for the full registry, while the Slash Commands Reference documents classic-CLI behaviour for commands such as `/save`, `/rewind` and `/snapshot restore` (see slash-commands.md). Treat the reference as authoritative per command and the list above as the CLI guide's statement of the gateway-client surface; verify on the installed version.
+- Official-page discrepancy (both kept verbatim): the "Slash surface in this mode" list above (from the CLI guide) is limited to a few commands and points to the TUI for the full registry, while the Slash Commands Reference documents classic-CLI behaviour for commands such as `/save`, `/rewind` and `/backup snapshot restore` (see slash-commands.md). Treat the reference as authoritative per command and the list above as the CLI guide's statement of the gateway-client surface; verify on the installed version.
 
 Migration (v0.22 -> v0.23): the v0.22.2 examples `hermes -w` and `hermes chat --verbose` no longer apply to the classic CLI (both flags are refused, see above); the v0.23.1 guide names `hermes --tui -w` for worktrees.
 

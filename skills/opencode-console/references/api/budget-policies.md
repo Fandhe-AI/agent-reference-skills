@@ -301,6 +301,7 @@ Branch on the status code. A failure's body isn't the Management API's `{ error 
 
 - Source: https://opencode.ai/docs/console/api/budget-policies/ (anomalyco/opencode tag v2.6.7, commit e78283a, retrieved 2026-12-23)
 - Distinct from the OpenCode server HTTP API covered by opencode-build.
+- The `policy_...`, `rule_...` and `conn_...` IDs and the `oc_sk_...` keys in the examples are placeholders.
 - Paths in the endpoint table are relative to `https://opencode.ai/console`, as the full URLs in each section show.
 - `PUT` replaces the whole set of budgets: a budget you leave out is deleted. List the policy first and send back every rule you want to keep, with its `id`.
 - The Console steps for the same limits (**Billing** and **Rules**) are in [Budgets](../workspace/budgets.md).

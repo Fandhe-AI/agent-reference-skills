@@ -19,7 +19,7 @@ RCPs alone are not sufficient in granting permissions to the resources in your o
 The [effective permissions](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html#rcp-effects-on-permissions) are the logical intersection between what is allowed by the RCPs and [service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) and what is allowed by the identity-based and resource-based policies.
 
 **RCPs don't affect resources in the management account**  
-RCPs don't affect resources in the management account. They only affect resources in the member accounts within your organization. This also means that RCPs apply to member accounts that are designated as delegated administrators.
+RCPs don't affect resources in the management account. They only affect resources in the member accounts within your organization. This also means that RCPs apply to member accounts that are designated as delegated administrators. For more information, see [Best practices for the management account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html).
 
 ### List of AWS services that support RCPs
 
@@ -55,7 +55,6 @@ RCPs apply to actions for the following AWS services:
 - [Amazon Inspector Scan](https://docs.aws.amazon.com/inspector) `(prefix:inspector-scan)`
 - [Amazon Kendra](https://docs.aws.amazon.com/kendra) `(prefix:kendra)`
 - [Amazon Kinesis Video Streams](https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video) `(prefix:kinesisvideo)`
-- [Amazon Lex V2](https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html) `(prefix:lexv2-runtime)`
 - [Amazon Macie](https://docs.aws.amazon.com/macie) `(prefix:macie2)`
 - [Amazon Managed Blockchain](https://docs.aws.amazon.com/managed-blockchain) `(prefix:managedblockchain)`
 - [Amazon Managed Grafana](https://docs.aws.amazon.com/grafana) `(prefix:grafana)`
@@ -98,7 +97,7 @@ RCPs apply to actions for the following AWS services:
 - [AWS Key Management Service](https://docs.aws.amazon.com/kms) `(prefix:kms)`
 - [AWS Migration Hub Refactor Spaces](https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/what-is-mhub-refactor-spaces.html) `(prefix:refactor-spaces)`
 - [Amazon OpenSearch Service](https://docs.aws.amazon.com/opensearch-service) `(prefix:opensearch)`
-- [AWS Pricing Calculator](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html) `(prefix:pricing)`
+- [AWS Price List](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html) `(prefix:pricing)`
 - [AWS Private CA Connector for Active Directory](https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad) `(prefix:pca-connector-ad)`
 - [AWS Private Certificate Authority](https://docs.aws.amazon.com/privateca) `(prefix:acm-pca)`
 - [AWS Resilience Hub](https://docs.aws.amazon.com/resilience-hub) `(prefix:resiliencehub)`
@@ -136,7 +135,6 @@ RCPs are a type of AWS Identity and Access Management (IAM) policy. They are mos
 - RCPs ***affect only resources*** that are managed by accounts that are part of the organization which has attached the RCPs. They don't affect resources from accounts outside the organization. For example, consider an Amazon S3 bucket that's owned by Account A in an organization. The bucket policy (a resource-based policy) grants access to users from Account B outside the organization. Account A has an RCP attached. That RCP applies to the S3 bucket in Account A even when accessed by users from Account B. However, that RCP does not apply to resources in Account B when accessed by users in Account A.
 - An RCP restricts permissions for resources in member accounts. Any resource in an account has only those permissions permitted by ***every*** parent above it. If a permission is blocked at any level above the account, a resource in the affected account does not have that permission, even if the resource owner attaches a resource-based policy that allows full access to any user.
 - RCPs apply to the resources that are authorized as part of an operation request. These resources can be found in the “Resource type” column of the Action table in the [Service Authorization Reference](https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html#actions_table). If a resource is specified in the "Resource type" column, then the RCPs of the resource owner's account are applied. For example, `s3:GetObject` authorizes the object resource. Whenever a `GetObject` request is made, an applicable RCP will apply to determine whether the requesting principal can invoke the `GetObject` operation. An *applicable RCP* is an RCP that has been attached to an account, to an organizational unit (OU), or to the root of the organization that owns the resource being accessed.
-- RCPs affect only resources in ***member*** accounts in the organization. They have no effect on resources in the management account. This also means that RCPs apply to member accounts that are designated as delegated administrators. For more information, see [Best practices for the management account](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices_mgmt-acct.html).
 - When a principal makes a request to access a resource within an account that has an attached RCP (a resource with an applicable RCP), the RCP is included in the policy evaluation logic to determine whether the principal is allowed or denied access.
 - RCPs impact the effective permissions of principals trying to access resources in a member account with an applicable RCP, regardless of whether the principals belong to the same organizations or not. This includes root users. The exception is when principals are service-linked roles because RCPs do not apply to calls made by service-linked roles. Service-linked roles enable AWS services to perform necessary actions on your behalf and can't be restricted by RCPs.
 - Users and roles must still be granted permissions with appropriate IAM permission policies, including identity-based and resource-based policies. A user or role without any IAM permission policies has no access, even if an applicable RCP allows all services, all actions, and all resources.
@@ -200,9 +198,9 @@ In Figure 1, there is an RCP attached to the Production OU that has an explicit 
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25)
-- Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_evaluation.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_evaluation.md; retrieved 2026-12-02; guide Document history latest entry 2026-09-25): merged as "RCP evaluation" (decision 2026-12-02).
-- Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_syntax.html (retrieved 2026-12-02): borrowed because the page is about RCPs and this snippet is an RCP; the source page has no code.
+- Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-22)
+- Source: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_evaluation.html (Markdown twin https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_evaluation.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-22): merged as "RCP evaluation" (decision 2026-12-02).
+- Snippet taken from https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps_syntax.html (retrieved 2026-12-24): borrowed because the page is about RCPs and this snippet is an RCP; the source page has no code.
 - The image of figure 1 in the merged "RCP evaluation" section is not reproduced; the sentence that refers to it and the figure caption are kept as in the source.
 - Safety: the borrowed snippet is an RCP that denies `s3:*` for every principal (`"Principal": "*"`, `"Resource": "*"`) when `aws:SecureTransport` is false; it is an intentionally broad illustration that must be adapted and tested before it is attached to an organization, an OU or an account.
 

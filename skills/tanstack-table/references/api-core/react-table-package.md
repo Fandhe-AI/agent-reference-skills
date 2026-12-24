@@ -18,18 +18,18 @@ import { useLegacyTable, getCoreRowModel, getSortedRowModel } from '@tanstack/re
 
 | Export (`reference/index`) | Kind | Description |
 |------|------|-------------|
-| `useTable` | function | v9 hook; requires explicit `features` | see [use-table.md](./use-table.md) |
-| `flexRender` / `FlexRender` | function / component | JSX-safe cell/header/footer rendering | see [flex-render.md](./flex-render.md) |
+| `useTable` | function | v9 hook; requires explicit `features`; see [use-table.md](./use-table.md) |
+| `flexRender` / `FlexRender` | function / component | JSX-safe cell/header/footer rendering; see [flex-render.md](./flex-render.md) |
 | `createTableHook`, `createTableHookContexts` | function | Builds typed `AppTable`/`AppCell`/`AppHeader` components bound to a fixed feature set, analogous to TanStack Form's `createFormHook` |
 | `Subscribe` | component | Subscribes to a slice of table state without re-rendering the whole table |
 | `ReactTable`, `AppReactTable`, `Renderable`, `FlexRenderProps` | type | Supporting types for the above |
 
 | Export (`reference/legacy`) | Kind | Description |
 |------|------|-------------|
-| `useLegacyTable` | function | v8-signature-compatible table hook | see `legacy-v8/useLegacyTable.md` |
-| `legacyCreateColumnHelper` | function | v8-compatible column helper | see `legacy-v8/legacyCreateColumnHelper.md` |
-| `getCoreRowModel`, `getFilteredRowModel`, `getSortedRowModel`, `getGroupedRowModel`, `getExpandedRowModel`, `getPaginationRowModel`, `getFacetedRowModel`, `getFacetedMinMaxValues`, `getFacetedUniqueValues` | function | v8-signature stub factories for `useLegacyTable` | see corresponding pages in `legacy-v8/` |
-| `LegacyTable`, `LegacyColumn`, `LegacyRow`, `LegacyCell`, `LegacyHeader`, `LegacyHeaderGroup`, `LegacyColumnDef`, `LegacyTableOptions`, `LegacyReactTable`, `LegacyFeatures`, `LegacyRowModelOptions`, `RowModelFactory`, `FacetedRowModelFactory`, `FacetedMinMaxValuesFactory`, `FacetedUniqueValuesFactory` | type | v8-shaped types for the legacy bridge | see corresponding pages in `legacy-v8/` |
+| `useLegacyTable` | function | v8-signature-compatible table hook; see `legacy-v8/useLegacyTable.md` |
+| `legacyCreateColumnHelper` | function | v8-compatible column helper; see `legacy-v8/legacyCreateColumnHelper.md` |
+| `getCoreRowModel`, `getFilteredRowModel`, `getSortedRowModel`, `getGroupedRowModel`, `getExpandedRowModel`, `getPaginationRowModel`, `getFacetedRowModel`, `getFacetedMinMaxValues`, `getFacetedUniqueValues` | function | v8-signature stub factories for `useLegacyTable`; see corresponding pages in `legacy-v8/` |
+| `LegacyTable`, `LegacyColumn`, `LegacyRow`, `LegacyCell`, `LegacyHeader`, `LegacyHeaderGroup`, `LegacyColumnDef`, `LegacyTableOptions`, `LegacyReactTable`, `LegacyFeatures`, `LegacyRowModelOptions`, `RowModelFactory`, `FacetedRowModelFactory`, `FacetedMinMaxValuesFactory`, `FacetedUniqueValuesFactory` | type | v8-shaped types for the legacy bridge; see corresponding pages in `legacy-v8/` |
 
 ## Notes
 

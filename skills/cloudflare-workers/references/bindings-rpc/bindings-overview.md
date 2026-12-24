@@ -4,7 +4,7 @@ source: https://developers.cloudflare.com/workers/runtime-apis/bindings/
 
 # Bindings (env)
 
-Bindings let a Worker interact with resources on the Cloudflare Developer Platform, with better performance and fewer restrictions than the REST APIs. A binding is a permission and an API in one piece; the underlying secret is never exposed to Worker code.
+Bindings let a Worker interact with resources on the Cloudflare Developer Platform as well as external cloud and AI services. For Cloudflare services, bindings provide better performance and fewer restrictions than the REST APIs. For external providers that support OpenID Connect (OIDC) or mutual TLS, federated credentials and mTLS certificates bring the same capability-binding model to outbound requests without storing static credentials in your Worker. A binding is a permission and an API in one piece; the underlying secret is never exposed to Worker code. Federated credential bindings extend this model to AWS, Google Cloud, Anthropic, and OpenAI by signing short-lived OIDC tokens and authenticating outbound requests outside your Worker's memory.
 
 ## Signature / Usage
 
@@ -94,11 +94,13 @@ export default {
 | Durable Objects | cloudflare-stateful skill; https://developers.cloudflare.com/durable-objects/api/ |
 | Dynamic Worker Loaders | https://developers.cloudflare.com/workers/runtime-apis/bindings/worker-loader/ |
 | Environment Variables | [environment-variables.md](./environment-variables.md) |
+| Federated credentials | [../federated-credentials/overview.md](../federated-credentials/overview.md) |
 | Hyperdrive | See the cloudflare-storage skill. |
 | Images | https://developers.cloudflare.com/images/optimization/binding/ |
 | KV | See the cloudflare-storage skill. |
 | Media Transformations | https://developers.cloudflare.com/stream/transform-videos/bindings/ |
 | mTLS | [mtls.md](./mtls.md) |
+| OIDC tokens | [../federated-credentials/oidc-tokens.md](../federated-credentials/oidc-tokens.md) |
 | Queues | cloudflare-stateful skill; https://developers.cloudflare.com/queues/configuration/javascript-apis/ |
 | R2 | See the cloudflare-storage skill. |
 | Rate Limiting | [rate-limit.md](./rate-limit.md) |
@@ -130,6 +132,7 @@ export default {
 - Passing `env` as an argument remains a helpful pattern for dependency injection and testing; `withEnv` is useful when testing code that relies on an imported `env`.
 - For more advanced needs, see the AsyncLocalStorage API: https://developers.cloudflare.com/workers/runtime-apis/nodejs/asynclocalstorage/
 - The official page's snippets use `Response.new(...)` in the JS top-level scope examples; the standard constructor is `new Response(...)` (the page's own other examples use it).
+- Source: https://developers.cloudflare.com/workers/runtime-apis/bindings/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 

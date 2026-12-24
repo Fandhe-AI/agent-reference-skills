@@ -84,7 +84,7 @@ Repositories can come from any source control provider Grok Build supports: GitH
 
 `env.type` string (required if \`env\` provided) — Execution environment type. cloud uses managed VMs; pool and machine route to your own workers.
 
-`env.name` string (optional) — Named managed environment, pool, or machine name. For env.type: "pool", this is the pool name (defaults to default when omitted). An unknown pool name returns 400 instead of queueing forever. A restricted pool also returns 400 when the caller isn't on its list, or when Grok Build can't confirm the caller's access. Name an any-repo pool to send more than one entry in repos.
+`env.name` string (optional) — Named managed environment, pool, or machine name. For env.type: "pool", this is the pool name (defaults to default when omitted). An unknown pool name returns 400 instead of queueing forever. A restricted pool returns 403 pool\_access\_denied when the caller isn't on its list, and 400 validation\_error when Grok Build can't confirm the caller's access. Name an any-repo pool to send more than one entry in repos.
 
 `repos` array (optional) — Repository configuration. Mutually exclusive with a named cloud environment. Omit both repos and env to start a no-repo agent. You can also omit repos when env.type is pool to target an any-repo pool. Maximum 500 repositories.
 
@@ -378,6 +378,8 @@ Send a follow-up prompt to an existing active agent. Without `delivery`, the pro
 This endpoint returns `400 validation_error` when the agent is a subagent that only its parent agent can drive, with the message "Follow-ups and steers to subagents are not supported. Send them to the parent agent." Send the follow-up or steer to the parent agent instead.
 
 For a [Project chat](./api-endpoints-projects.md#project-chats), or one of its workers, in a Project whose owner turned off its **Service Accounts** switch or made it private, this endpoint returns `403 service_accounts_not_allowed` to the chat's own service account and `404 agent_not_found` to every other caller.
+
+On a [restricted pool](https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool#pool-access), this endpoint returns `403 pool_access_denied` when the caller isn't on its list, and `400 validation_error` when Grok Build can't confirm access.
 
 #### Path parameters
 
@@ -854,7 +856,7 @@ curl --request GET \
 - Source inconsistency: the agent status table describes `ARCHIVED` as "Terminal; claims end and workspace state can be deleted", while the Archive agent endpoint says archived agents "remain readable but cannot accept new runs until unarchived" and offers Unarchive for "reversible \"soft delete\" flows" (see the archive / unarchive endpoints in the artifacts and lifecycle page). Both are reproduced as written; the source does not say whether an agent that expired, or whose workspace state was deleted, can be unarchived, so do not treat `ARCHIVED` as permanent without checking Unarchive.
 - This is the Grok Build Cloud Agents API, distinct from the Claude Agent SDK / Managed Agents (skills `anthropic-agent-sdk`, `anthropic-managed-agents`) and OpenAI Codex cloud tasks (`openai-codex`). The `mcpServers` field defines MCP servers for Grok Build agents only. Source text keeps `cursor.com` / `api.cursor.com` hosts verbatim.
 - List items include only identity fields; `nextCursor` is omitted (not `null`) when there are no more pages. `Get an agent` metadata: execution status lives on runs (`latestRunId`). `IDLE` agents' machines may be hibernated or snapshotted; the status table calls `ARCHIVED` terminal, but archived agents can be unarchived (see the Source inconsistency note above).
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-23)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints (retrieved 2026-12-24)
 
 ## Related
 

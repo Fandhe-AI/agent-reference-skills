@@ -27,7 +27,7 @@ perf.dataCollectionEnabled = false;
 
 ## Notes
 
-- To send nothing before the user agrees, do not call `getPerformance()` until then. You can also start with both flags off: `initializePerformance(app, {dataCollectionEnabled: false, instrumentationEnabled: false})`.
+- To send nothing before the user agrees, do not call `getPerformance()` until then. Starting with both flags off (`initializePerformance(app, {dataCollectionEnabled: false, instrumentationEnabled: false})`) stops trace logging, but the SDK still creates a Firebase installation ID and fetches its configuration from Remote Config.
 - The flags are not stored. Set them on every page load.
 - Mobile apps use `Info.plist` or manifest keys, or Remote Config; see the [official page](https://firebase.google.com/docs/perf-mon/disable-sdk).
 - The flags were checked against the `@firebase/performance` 0.7.15 types.

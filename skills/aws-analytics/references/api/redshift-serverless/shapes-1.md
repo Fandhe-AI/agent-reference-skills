@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json
 ---
 
 # Redshift Serverless data types (redshift-serverless)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `redshift-serverless`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json#L7362-L7372 (shape `TargetAction`, lines 7362-7372 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json#L7976-L7986 (shape `TargetAction`, lines 7976-7986 of the model file, verbatim):
 
 ```json
     "com.amazonaws.redshiftserverless#TargetAction": {
@@ -117,6 +117,53 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `vpcEndpoint` | [VpcEndpoint](shapes-1.md#vpcendpoint) | no |  | The connection endpoint for connecting to Amazon Redshift Serverless. |
 | `endpointArn` | string | no |  | The Amazon Resource Name (ARN) of the VPC endpoint. |
 
+### ExpressConfiguration
+
+- Kind: structure
+- The configuration of Amazon Redshift Serverless with express configuration.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `workgroupArn` | string | no |  | The Amazon Resource Name (ARN) of the default endpoint, in the form `arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default`. |
+| `workgroupName` | string | no | length 3..63; pattern `^[a-z0-9-]+$` | The name of the default endpoint. The value is always `express-default`. |
+| `configParameters` | list<[ConfigParameter](shapes-1.md#configparameter)> | no |  | An array of parameters that are set for Amazon Redshift Serverless with express configuration. The response includes default values for parameters that you haven't set. Query monitoring rule parameters such as `max_join_row_count` are not returned when they are not set or are set to `-1`. The exception is `max_query_execution_time`, which defaults to `14400`. |
+| `maxCapacity` | integer | no |  | The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). The response omits this field when no maximum capacity is set. In that case, capacity scales up to 512 RPUs. |
+| `endpoint` | [Endpoint](shapes-1.md#endpoint) | no |  | The service-managed regional endpoint that you run queries against, in the form `express-default.express.region.redshift-serverless.amazonaws.com`. The port is always `5439`. |
+| `dbName` | string | no |  | The name of the database. The value is always `dev`. |
+| `loggingConfiguration` | [LoggingConfigurationStatus](shapes-1.md#loggingconfigurationstatus) | no |  | The logging configuration of Amazon Redshift Serverless with express configuration: the audit logs exported to Amazon CloudWatch and the status of publishing system tables to Amazon S3 Tables. |
+
+### ExpressS3TablePublishStatus
+
+- Kind: structure
+- Describes the state of publishing system tables to Amazon S3 Tables for Amazon Redshift Serverless with express configuration.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `s3Tables` | list<string> | no | length 0..256 | The system tables currently being published. |
+| `s3TableNamespace` | string | no |  | The identifier of the namespace in the S3 table bucket that holds the published tables. |
+| `s3TableGranularity` | string | no |  | The scope currently in effect: `workgroup` (Amazon Redshift Serverless with express configuration) or `account` (the Amazon Web Services account). |
+| `enabledAll` | boolean | no |  | `true` when every current and future system table is published, rather than an explicit list of tables. |
+| `lastIngestionTimes` | map<string, string> | no |  | A map of system table name to the time that table last received data, as an ISO-8601 timestamp. A table that hasn't been ingested yet is absent from the map. Use it to judge data freshness. |
+
+### IamPrincipalInput
+
+- Kind: structure
+- An IAM role or IAM user, identified by its ARN.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `arn` | string | yes |  | The ARN of the IAM role or IAM user. The principal must be in the same account as the caller. |
+
+### IamPrincipalOutput
+
+- Kind: structure
+- An IAM role or IAM user in a role association.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `arn` | string | yes |  | The ARN of the IAM role or IAM user. |
+| `resolvedUniqueId` | string | no | length 16..128; pattern `^(AROA\|AIDA)[A-Z0-9]+$` | The unique ID that IAM assigned to the principal. Amazon Redshift looks up this ID from the principal ARN when it creates the association. Role IDs begin with `AROA`, and user IDs begin with `AIDA`. The association is tied to this ID. A deleted and recreated IAM principal with the same ARN doesn't inherit the previous principal's association. The response omits this field when an idempotent `DeleteRoleAssociation` request finds no existing association. |
+
 ### IdentityConfiguration
 
 - Kind: structure
@@ -172,6 +219,30 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `message` | string | yes |  |  |
+
+### LoggingConfiguration
+
+- Kind: structure
+- Specifies a change to the logging configuration of Amazon Redshift Serverless with express configuration. `logDestinationType` selects the destination. When it is `s3table`, the S3 Tables members apply. Omit `logExports` in this case. When it is `cloudwatch` or omitted, `logExports` is required. Omit the S3 Tables members in this case.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `logExports` | list<string> | no | length 0..16 | The types of logs to export to Amazon CloudWatch. Available export types are `userlog`, `connectionlog`, and `useractivitylog`. Specify an empty list to stop exporting logs. Required when `logDestinationType` is `cloudwatch` or omitted. Can't be specified when `logDestinationType` is `s3table`. |
+| `logDestinationType` | string | no |  | The destination for the log data. Valid values:<br>- `cloudwatch` - Exports audit logs to Amazon CloudWatch. This is the default.<br>- `s3table` - Publishes system tables to Amazon S3 Tables. |
+| `s3TableAction` | string | no |  | Whether to enable or disable publishing system tables to Amazon S3 Tables. Valid values are `Enable` and `Disable`, and they are case-sensitive. When omitted, defaults to `Enable`. Valid only when `logDestinationType` is `s3table`. |
+| `s3TableNames` | list<string> | no | length 0..256 | The system tables to publish (on enable) or to stop publishing (on disable). Each value is either a system table view name that begins with `sys_` or the keyword `all`, in lowercase. Omitting this field, passing an empty list, or including `all` each select every current and future system table. Each name must be 1-128 characters, and the list can contain up to 256 names. Valid only when `logDestinationType` is `s3table`. |
+| `s3TableKmsKeyId` | string | no |  | The identifier of the Key Management Service key used to encrypt the published Amazon S3 Tables data. When omitted, the data is encrypted with SSE-S3 (Amazon S3 managed keys). Valid only when `logDestinationType` is `s3table`. |
+| `s3TableGranularity` | string | no |  | The scope of the Amazon S3 Tables destination. Valid only when `logDestinationType` is `s3table`. Valid values are case-sensitive:<br>- `workgroup` - Scopes the published tables to Amazon Redshift Serverless with express configuration. This is the default.<br>- `account` - Scopes the published tables to the Amazon Web Services account. |
+
+### LoggingConfigurationStatus
+
+- Kind: structure
+- The current logging configuration of Amazon Redshift Serverless with express configuration.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `logExports` | list<string> | no | length 0..16 | The types of logs exported to Amazon CloudWatch for Amazon Redshift Serverless with express configuration. An empty list means no logs are exported. |
+| `s3TablePublishStatus` | [ExpressS3TablePublishStatus](shapes-1.md#expresss3tablepublishstatus) | no |  | The current status of publishing system tables to Amazon S3 Tables. This field is present only when publishing to S3 Tables is configured. An `UpdateExpressConfiguration` response includes it only when the request enables publishing to S3 Tables. To read the status after any other update, call `GetExpressConfiguration`. |
 
 ### ManagedWorkgroupListItem
 
@@ -246,6 +317,24 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `status` | string | no |  | Whether the price performance target is enabled for the workgroup. |
 | `level` | integer | no | range 1..100 | The target price performance level for the workgroup. Valid values include 1, 25, 50, 75, and 100. These correspond to the price performance levels LOW_COST, ECONOMICAL, BALANCED, RESOURCEFUL, and HIGH_PERFORMANCE. |
 
+### PrincipalInput
+
+- Kind: union
+- An identity principal to associate with or remove from a role type. Only IAM principals are supported.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `iam` | [IamPrincipalInput](shapes-1.md#iamprincipalinput) | no |  | An IAM role or IAM user. |
+
+### PrincipalOutput
+
+- Kind: union
+- An identity principal returned in a role association.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `iam` | [IamPrincipalOutput](shapes-1.md#iamprincipaloutput) | no |  | An IAM role or IAM user. |
+
 ### RecoveryPoint
 
 - Kind: structure
@@ -308,6 +397,16 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `resourceArn` | string | no |  | The Amazon Resource Name (ARN) of the policy. |
 | `policy` | string | no |  | The resource policy. |
+
+### RoleAssociationEntry
+
+- Kind: structure
+- A system-defined role and the principals associated with it.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `roleType` | string | yes | length 1..128 | The system-defined role. |
+| `principals` | list<[PrincipalOutput](shapes-1.md#principaloutput)> | yes |  | The principals associated with the role type. |
 
 ### S3TablePublishStatus
 
@@ -589,7 +688,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/redshift-serverless/service/2021-04-21/redshift-serverless-2021-04-21.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

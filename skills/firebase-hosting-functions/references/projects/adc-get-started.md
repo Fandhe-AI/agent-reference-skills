@@ -38,7 +38,7 @@ gcloud design-center spaces list --project=my-project --location=us-central1
 
 - Supported Firebase products: AI Logic, Authentication, App Check, Cloud Firestore, and Security Rules.
 - Members also need [Firebase IAM roles](./iam-overview.md) for the Firebase products and the console.
-- The Security Rules of a template should deny all access at first. The developer then opens only what the app needs.
+- In the official example template, Security Rules deny all access requests at first; the developer then changes them to fit the access model of the app.
 - Templates cannot contain policies, such as allowed regions or IAM roles. Set regions on the folder or organization.
 - The Firebase console and CLI do not list projects that ADC deployed. Open `https://console.firebase.google.com/project/PROJECT_ID/overview` directly.
 - ADC uses Terraform. You can always get the Terraform code of an application.

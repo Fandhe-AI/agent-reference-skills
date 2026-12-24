@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 4/19)
@@ -32,7 +32,7 @@ Response (`CreateSecondaryNetworkAclEntriesResult`):
 |---|---|---|---|
 | `SecondaryNetworkAclEntries` | list<[SecondaryNetworkAclEntry](shapes-10.md#secondarynetworkaclentry)> |  | Information about the entries that were created. |
 
-Example from the model (`smithy.api#examples` of `CreateSecondaryNetworkAclEntries`, lines 27028-27088 of the model file, verbatim): To create entries in a secondary network ACL
+Example from the model (`smithy.api#examples` of `CreateSecondaryNetworkAclEntries`, lines 27098-27158 of the model file, verbatim): To create entries in a secondary network ACL
 
 ```json
           {
@@ -142,6 +142,7 @@ Request (`CreateSecurityGroupRequest`):
 | `GroupName` | string | yes |  | The name of the security group. Names are case-insensitive and must be unique within the VPC.<br>Constraints: Up to 255 characters in length. Can't start with `sg-`.<br>Valid characters: a-z, A-Z, 0-9, spaces, and .\_-:/()#,@[]+=&;{}!$\* |
 | `VpcId` | string | no |  | The ID of the VPC. Required for a nondefault VPC. |
 | `TagSpecifications` | list<[TagSpecification](shapes-12.md#tagspecification)> | no |  | The tags to assign to the security group. |
+| `MaxRules` | integer | no |  | The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface. |
 | `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
 
 Response (`CreateSecurityGroupResult`):
@@ -151,8 +152,9 @@ Response (`CreateSecurityGroupResult`):
 | `GroupId` | string |  | The ID of the security group. |
 | `Tags` | list<[Tag](shapes-10.md#tag)> |  | The tags assigned to the security group. |
 | `SecurityGroupArn` | string |  | The security group ARN. |
+| `MaxRules` | integer |  | The maximum number of inbound or outbound rules for the security group. |
 
-Example from the model (`smithy.api#examples` of `CreateSecurityGroup`, lines 27459-27470 of the model file, verbatim): To create a security group for a VPC
+Example from the model (`smithy.api#examples` of `CreateSecurityGroup`, lines 27529-27540 of the model file, verbatim): To create a security group for a VPC
 
 ```json
           {
@@ -217,7 +219,7 @@ Response (`Snapshot`):
 | `KmsKeyId` | string |  | The Amazon Resource Name (ARN) of the KMS key that was used to protect the volume encryption key for the parent volume. |
 | `DataEncryptionKeyId` | string |  | The data encryption key identifier for the snapshot. This value is a unique identifier that corresponds to the data encryption key that was used to encrypt the original volume or snapshot copy. Because data encryption keys are inherited by volumes created from snapshots, and vice versa, if snapshots share the same data encryption key identifier, then they belong to the same volume/snapshot lineage. This parameter is only returned by DescribeSnapshots. |
 
-Example from the model (`smithy.api#examples` of `CreateSnapshot`, lines 27563-27580 of the model file, verbatim): To create a snapshot
+Example from the model (`smithy.api#examples` of `CreateSnapshot`, lines 27647-27664 of the model file, verbatim): To create a snapshot
 
 ```json
           {
@@ -288,7 +290,7 @@ Response (`CreateSpotDatafeedSubscriptionResult`):
 |---|---|---|---|
 | `SpotDatafeedSubscription` | [SpotDatafeedSubscription](shapes-10.md#spotdatafeedsubscription) |  | The Spot Instance data feed subscription. |
 
-Example from the model (`smithy.api#examples` of `CreateSpotDatafeedSubscription`, lines 27725-27740 of the model file, verbatim): To create a Spot Instance datafeed
+Example from the model (`smithy.api#examples` of `CreateSpotDatafeedSubscription`, lines 27809-27824 of the model file, verbatim): To create a Spot Instance datafeed
 
 ```json
           {
@@ -364,7 +366,7 @@ Response (`CreateSubnetResult`):
 |---|---|---|---|
 | `Subnet` | [Subnet](shapes-12.md#subnet) |  | Information about the subnet. |
 
-Example from the model (`smithy.api#examples` of `CreateSubnet`, lines 27872-27889 of the model file, verbatim): To create a subnet
+Example from the model (`smithy.api#examples` of `CreateSubnet`, lines 27956-27973 of the model file, verbatim): To create a subnet
 
 ```json
           {
@@ -430,7 +432,7 @@ Request (`CreateTagsRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `CreateTags`, lines 28090-28104 of the model file, verbatim): To add a tag to a resource
+Example from the model (`smithy.api#examples` of `CreateTags`, lines 28174-28188 of the model file, verbatim): To add a tag to a resource
 
 ```json
           {
@@ -720,7 +722,7 @@ Response (`CreateTransitGatewayMulticastDomainResult`):
 - HTTP: `POST /` with `Action=CreateTransitGatewayNetworkFunctionAttachment`
 - CLI: `aws ec2 create-transit-gateway-network-function-attachment`
 - boto3: `create_transit_gateway_network_function_attachment` (client `ec2`)
-- IAM actions: `ec2:CreateTags`
+- IAM actions: `ec2:CreateTags`, `ec2:CreateTransitGatewayNetworkFunctionAttachment`
 
 Request (`CreateTransitGatewayNetworkFunctionAttachmentRequest`):
 
@@ -1053,7 +1055,7 @@ Response (`CreateVerifiedAccessTrustProviderResult`):
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkGateway`
 - CLI: `aws ec2 create-virtual-edge-network-gateway`
 - boto3: `create_virtual_edge_network_gateway` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkGatewayRequest`):
 
@@ -1098,7 +1100,7 @@ Response (`CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult`):
 |---|---|---|---|
 | `VirtualEdgeNetworkGatewayAllowedAdvertisement` | [VirtualEdgeNetworkGatewayAllowedAdvertisement](shapes-14.md#virtualedgenetworkgatewayallowedadvertisement) |  | Information about the allowed advertisement. |
 
-Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewayAllowedAdvertisement`, lines 30549-30572 of the model file, verbatim): To allow a CIDR block from an IPAM pool to be advertised
+Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewayAllowedAdvertisement`, lines 30633-30656 of the model file, verbatim): To allow a CIDR block from an IPAM pool to be advertised
 
 ```json
           {
@@ -1133,7 +1135,7 @@ Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewa
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkGatewayRouteTable`
 - CLI: `aws ec2 create-virtual-edge-network-gateway-route-table`
 - boto3: `create_virtual_edge_network_gateway_route_table` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkGatewayRouteTableRequest`):
 
@@ -1158,7 +1160,7 @@ Response (`CreateVirtualEdgeNetworkGatewayRouteTableResult`):
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkGatewayRouteTableAssociation`
 - CLI: `aws ec2 create-virtual-edge-network-gateway-route-table-association`
 - boto3: `create_virtual_edge_network_gateway_route_table_association` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkGatewayRouteTableAssociationRequest`):
 
@@ -1200,7 +1202,7 @@ Response (`CreateVirtualEdgeNetworkGatewayRoutesResult`):
 |---|---|---|---|
 | `VirtualEdgeNetworkGatewayRoutes` | list<[VirtualEdgeNetworkGatewayRoute](shapes-14.md#virtualedgenetworkgatewayroute)> |  | Information about the routes that were created. |
 
-Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewayRoutes`, lines 30996-31050 of the model file, verbatim): To create routes in a route table
+Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewayRoutes`, lines 31080-31134 of the model file, verbatim): To create routes in a route table
 
 ```json
           {
@@ -1266,7 +1268,7 @@ Example from the model (`smithy.api#examples` of `CreateVirtualEdgeNetworkGatewa
 - HTTP: `POST /` with `Action=CreateVirtualEdgeNetworkRouteServerPeer`
 - CLI: `aws ec2 create-virtual-edge-network-route-server-peer`
 - boto3: `create_virtual_edge_network_route_server_peer` (client `ec2`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `ec2:CreateTags`
 
 Request (`CreateVirtualEdgeNetworkRouteServerPeerRequest`):
 
@@ -1289,177 +1291,15 @@ Response (`CreateVirtualEdgeNetworkRouteServerPeerResult`):
 | `VirtualEdgeNetworkRouteServerPeer` | [VirtualEdgeNetworkRouteServerPeer](shapes-14.md#virtualedgenetworkrouteserverpeer) |  | Information about the route server peer. |
 | `ClientToken` | string |  | Unique, case-sensitive identifier to ensure the idempotency of the request. Only returned if a client token was provided in the request. |
 
-### `CreateVolume`
-
-- Creates an EBS volume that can be attached to an instance in the same Availability Zone.<br>You can create a new empty volume or restore a volume from an EBS snapshot. Any Amazon Web Services Marketplace product codes from the snapshot are propagated to the volume.<br>You can create encrypted volumes. Encrypted volumes must be attached to instances that support Amazon EBS encryption. Volumes that are created from encrypted snapshots are also automatically encrypted. For more information, see [Amazon EBS encryption](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html) in the Amazon EBS User Guide.<br>You can tag your volumes during creation. For more information, see [Tag your Amazon EC2 resources](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html) in the Amazon EC2 User Guide.<br>For more information, see [Create an Amazon EBS volume](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-creating-volume.html) in the Amazon EBS User Guide.
-- HTTP: `POST /` with `Action=CreateVolume`
-- CLI: `aws ec2 create-volume`
-- boto3: `create_volume` (client `ec2`)
-- IAM actions: `ec2:CreateTags`, `ec2:CreateVolume`
-
-Request (`CreateVolumeRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `AvailabilityZone` | string | no |  | The ID of the Availability Zone in which to create the volume. For example, `us-east-1a`.<br>Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but not both. |
-| `AvailabilityZoneId` | string | no |  | The ID of the Availability Zone in which to create the volume. For example, `use1-az1`.<br>Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but not both. |
-| `Encrypted` | boolean | no |  | Indicates whether the volume should be encrypted. The effect of setting the encryption state to `true` depends on the volume origin (new or from a snapshot), starting encryption state, ownership, and whether encryption by default is enabled. For more information, see [Encryption by default](https://docs.aws.amazon.com/ebs/latest/userguide/work-with-ebs-encr.html#encryption-by-default) in the Amazon EBS User Guide.<br>Encrypted Amazon EBS volumes must be attached to instances that support Amazon EBS encryption. For more information, see [Supported instance types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html#ebs-encryption_supported_instances). |
-| `Iops` | integer | no |  | The number of I/O operations per second (IOPS) to provision for the volume. Required for `io1` and `io2` volumes. Optional for `gp3` volumes. Omit for all other volume types.<br>Valid ranges:<br>- gp3: `3,000`(default)`- 80,000` IOPS<br>- io1: `100 - 64,000` IOPS<br>- io2: `100 - 256,000` IOPS<br>Note:<br>[Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS. |
-| `KmsKeyId` | string | no |  | The identifier of the KMS key to use for Amazon EBS encryption. If this parameter is not specified, your KMS key for Amazon EBS is used. If `KmsKeyId` is specified, the encrypted state must be `true`.<br>You can specify the KMS key using any of the following:<br>- Key ID. For example, 1234abcd-12ab-34cd-56ef-1234567890ab.<br>- Key alias. For example, alias/ExampleAlias.<br>- Key ARN. For example, arn:aws:kms:us-east-1:012345678910:key/1234abcd-12ab-34cd-56ef-1234567890ab.<br>- Alias ARN. For example, arn:aws:kms:us-east-1:012345678910:alias/ExampleAlias.<br>Amazon Web Services authenticates the KMS key asynchronously. Therefore, if you specify an ID, alias, or ARN that is not valid, the action can appear to complete, but eventually fails. |
-| `OutpostArn` | string | no |  | The Amazon Resource Name (ARN) of the Outpost on which to create the volume.<br>If you intend to use a volume with an instance running on an outpost, then you must create the volume on the same outpost as the instance. You can't use a volume created in an Amazon Web Services Region with an instance on an Amazon Web Services outpost, or the other way around. |
-| `Size` | integer | no |  | The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size, and you can specify a volume size that is equal to or larger than the snapshot size.<br>Valid sizes:<br>- gp2: `1 - 16,384` GiB<br>- gp3: `1 - 65,536` GiB<br>- io1: `4 - 16,384` GiB<br>- io2: `4 - 65,536` GiB<br>- st1 and sc1: `125 - 16,384` GiB<br>- standard: `1 - 1024` GiB |
-| `SnapshotId` | string | no |  | The snapshot from which to create the volume. You must specify either a snapshot ID or a volume size. |
-| `VolumeType` | [VolumeType](shapes-14.md#volumetype) | no |  | The volume type. This parameter can be one of the following values:<br>- General Purpose SSD: `gp2` \| `gp3`<br>- Provisioned IOPS SSD: `io1` \| `io2`<br>- Throughput Optimized HDD: `st1`<br>- Cold HDD: `sc1`<br>- Magnetic: `standard`<br>Important:<br>Throughput Optimized HDD (`st1`) and Cold HDD (`sc1`) volumes can't be used as boot volumes.<br>For more information, see [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) in the Amazon EBS User Guide.<br>Default: `gp2` |
-| `TagSpecifications` | list<[TagSpecification](shapes-12.md#tagspecification)> | no |  | The tags to apply to the volume during creation. |
-| `MultiAttachEnabled` | boolean | no |  | Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 [Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) in the same Availability Zone. This parameter is supported with `io1` and `io2` volumes only. For more information, see [Amazon EBS Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html) in the Amazon EBS User Guide. |
-| `Throughput` | integer | no |  | The throughput to provision for the volume, in MiB/s. Supported for `gp3` volumes only. Omit for all other volume types.<br>Valid Range: `125 - 2000` MiB/s |
-| `ClientToken` | string | no |  | Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see [Ensure Idempotency](https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html). |
-| `VolumeInitializationRate` | integer | no |  | Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as volume initialization. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.<br>This parameter is supported only for volumes created from snapshots. Omit this parameter if:<br>- You want to create the volume using fast snapshot restore. You must specify a snapshot that is enabled for fast snapshot restore. In this case, the volume is fully initialized at creation.<br>Note:<br>If you specify a snapshot that is enabled for fast snapshot restore and a volume initialization rate, the volume will be initialized at the specified rate instead of fast snapshot restore.<br>- You want to create a volume that is initialized at the default rate.<br>For more information, see [Initialize Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/initalize-volume.html) in the Amazon EC2 User Guide.<br>Valid range: 100 - 300 MiB/s |
-| `Operator` | [OperatorRequest](shapes-8.md#operatorrequest) | no |  | Reserved for internal use. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-
-Response (`Volume`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `AvailabilityZoneId` | string |  | The ID of the Availability Zone for the volume. |
-| `OutpostArn` | string |  | The Amazon Resource Name (ARN) of the Outpost. |
-| `SourceVolumeId` | string |  | The ID of the source volume from which the volume copy was created. Only for volume copies. |
-| `Iops` | integer |  | The number of I/O operations per second (IOPS). For `gp3`, `io1`, and `io2` volumes, this represents the number of IOPS that are provisioned for the volume. For `gp2` volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting. |
-| `Tags` | list<[Tag](shapes-10.md#tag)> |  | Any tags assigned to the volume. |
-| `VolumeType` | [VolumeType](shapes-14.md#volumetype) |  | The volume type. |
-| `FastRestored` | boolean |  | Note:<br>This parameter is not returned by CreateVolume.<br>Indicates whether the volume was created using fast snapshot restore. |
-| `MultiAttachEnabled` | boolean |  | Indicates whether Amazon EBS Multi-Attach is enabled. |
-| `Throughput` | integer |  | The throughput that the volume supports, in MiB/s. |
-| `SseType` | [SSEType](shapes-9.md#ssetype) |  | Note:<br>This parameter is not returned by CreateVolume.<br>Reserved for future use. |
-| `Operator` | [OperatorResponse](shapes-8.md#operatorresponse) |  | The service provider that manages the volume. |
-| `VolumeInitializationRate` | integer |  | The Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate) specified for the volume during creation, in MiB/s. If no volume initialization rate was specified, the value is `null`. |
-| `VolumeArn` | string |  | The Amazon Resource Name (ARN) of the volume. |
-| `OwnerId` | string |  | The ID of the Amazon Web Services account that owns the volume. |
-| `VolumeId` | string |  | The ID of the volume. |
-| `Size` | integer |  | The size of the volume, in GiBs. |
-| `SnapshotId` | string |  | The snapshot from which the volume was created, if applicable. |
-| `AvailabilityZone` | string |  | The Availability Zone for the volume. |
-| `State` | [VolumeState](shapes-14.md#volumestate) |  | The volume state. |
-| `CreateTime` | timestamp |  | The time stamp when volume creation was initiated. |
-| `Attachments` | list<[VolumeAttachment](shapes-14.md#volumeattachment)> |  | Note:<br>This parameter is not returned by CreateVolume.<br>Information about the volume attachments. |
-| `Encrypted` | boolean |  | Indicates whether the volume is encrypted. |
-| `KmsKeyId` | string |  | The Amazon Resource Name (ARN) of the KMS key that was used to protect the volume encryption key for the volume. |
-
-Example from the model (`smithy.api#examples` of `CreateVolume`, lines 31287-31308 of the model file, verbatim): To create a new Provisioned IOPS (SSD) volume from a snapshot
-
-```json
-          {
-            "title": "To create a new Provisioned IOPS (SSD) volume from a snapshot",
-            "documentation": "This example creates a new Provisioned IOPS (SSD) volume with 1000 provisioned IOPS from a snapshot in the Availability Zone ``us-east-1a``.",
-            "input": {
-              "AvailabilityZone": "us-east-1a",
-              "Iops": 1000,
-              "VolumeType": "io1",
-              "SnapshotId": "snap-066877671789bd71b"
-            },
-            "output": {
-              "AvailabilityZone": "us-east-1a",
-              "Attachments": [],
-              "Tags": [],
-              "VolumeType": "io1",
-              "VolumeId": "vol-1234567890abcdef0",
-              "State": "creating",
-              "Iops": 1000,
-              "SnapshotId": "snap-066877671789bd71b",
-              "CreateTime": "2016-08-29T18:52:32.724Z",
-              "Size": 500
-            }
-          },
-```
-
-Example from the model (`smithy.api#examples` of `CreateVolume`, lines 31309-31328 of the model file, verbatim): To create a new volume
-
-```json
-          {
-            "title": "To create a new volume",
-            "documentation": "This example creates an 80 GiB General Purpose (SSD) volume in the Availability Zone ``us-east-1a``.",
-            "input": {
-              "AvailabilityZone": "us-east-1a",
-              "Size": 80,
-              "VolumeType": "gp2"
-            },
-            "output": {
-              "AvailabilityZone": "us-east-1a",
-              "Encrypted": false,
-              "VolumeType": "gp2",
-              "VolumeId": "vol-6b60b7c7",
-              "State": "creating",
-              "Iops": 240,
-              "SnapshotId": "",
-              "CreateTime": "2016-08-29T18:52:32.724Z",
-              "Size": 80
-            }
-          }
-```
-
-### `CreateVpc`
-
-- Creates a VPC with the specified CIDR blocks.<br>A VPC must have an associated IPv4 CIDR block. You can choose an IPv4 CIDR block or an IPAM-allocated IPv4 CIDR block. You can optionally associate an IPv6 CIDR block with a VPC. You can choose an IPv6 CIDR block, an Amazon-provided IPv6 CIDR block, an IPAM-allocated IPv6 CIDR block, or an IPv6 CIDR block that you brought to Amazon Web Services. For more information, see [IP addressing for your VPCs and subnets](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html) in the Amazon VPC User Guide.<br>By default, each instance that you launch in the VPC has the default DHCP options, which include only a default DNS server that we provide (AmazonProvidedDNS). For more information, see [DHCP option sets](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_DHCP_Options.html) in the Amazon VPC User Guide.<br>You can specify DNS options and tenancy for a VPC when you create it. You can't change the tenancy of a VPC after you create it. For more information, see [VPC configuration options](https://docs.aws.amazon.com/vpc/latest/userguide/create-vpc-options.html) in the Amazon VPC User Guide.
-- HTTP: `POST /` with `Action=CreateVpc`
-- CLI: `aws ec2 create-vpc`
-- boto3: `create_vpc` (client `ec2`)
-- IAM actions: `ec2:CreateTags`, `ec2:CreateVpc`
-
-Request (`CreateVpcRequest`):
-
-| Name | Type | Required | Constraints | Description |
-|---|---|---|---|---|
-| `CidrBlock` | string | no |  | The IPv4 network range for the VPC, in CIDR notation. For example, `10.0.0.0/16`. We modify the specified CIDR block to its canonical form; for example, if you specify `100.68.0.18/18`, we modify it to `100.68.0.0/18`. |
-| `Ipv6Pool` | string | no |  | The ID of an IPv6 address pool from which to allocate the IPv6 CIDR block. |
-| `Ipv6CidrBlock` | string | no |  | The IPv6 CIDR block from the IPv6 address pool. You must also specify `Ipv6Pool` in the request.<br>To let Amazon choose the IPv6 CIDR block for you, omit this parameter. |
-| `Ipv4IpamPoolId` | string | no |  | The ID of an IPv4 IPAM pool you want to use for allocating this VPC's CIDR. For more information, see [What is IPAM?](https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html) in the Amazon VPC IPAM User Guide. |
-| `Ipv4NetmaskLength` | integer | no |  | The netmask length of the IPv4 CIDR you want to allocate to this VPC from an Amazon VPC IP Address Manager (IPAM) pool. For more information about IPAM, see [What is IPAM?](https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html) in the Amazon VPC IPAM User Guide. |
-| `Ipv6IpamPoolId` | string | no |  | The ID of an IPv6 IPAM pool which will be used to allocate this VPC an IPv6 CIDR. IPAM is a VPC feature that you can use to automate your IP address management workflows including assigning, tracking, troubleshooting, and auditing IP addresses across Amazon Web Services Regions and accounts throughout your Amazon Web Services Organization. For more information, see [What is IPAM?](https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html) in the Amazon VPC IPAM User Guide. |
-| `Ipv6NetmaskLength` | integer | no |  | The netmask length of the IPv6 CIDR you want to allocate to this VPC from an Amazon VPC IP Address Manager (IPAM) pool. For more information about IPAM, see [What is IPAM?](https://docs.aws.amazon.com/vpc/latest/ipam/what-is-it-ipam.html) in the Amazon VPC IPAM User Guide. |
-| `Ipv6CidrBlockNetworkBorderGroup` | string | no |  | The name of the location from which we advertise the IPV6 CIDR block. Use this parameter to limit the address to this location.<br>You must set `AmazonProvidedIpv6CidrBlock` to `true` to use this parameter. |
-| `VpcEncryptionControl` | [VpcEncryptionControlConfiguration](shapes-15.md#vpcencryptioncontrolconfiguration) | no |  | Specifies the encryption control configuration to apply to the VPC during creation. VPC Encryption Control enables you to enforce encryption for all data in transit within and between VPCs to meet compliance requirements.<br>For more information, see [Enforce VPC encryption in transit](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-encryption-controls.html) in the Amazon VPC User Guide. |
-| `TagSpecifications` | list<[TagSpecification](shapes-12.md#tagspecification)> | no |  | The tags to assign to the VPC. |
-| `DryRun` | boolean | no |  | Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`. |
-| `InstanceTenancy` | [Tenancy](shapes-12.md#tenancy) | no |  | The tenancy options for instances launched into the VPC. For `default`, instances are launched with shared tenancy by default. You can launch instances with any tenancy into a shared tenancy VPC. For `dedicated`, instances are launched as dedicated tenancy instances by default. You can only launch instances with a tenancy of `dedicated` or `host` into a dedicated tenancy VPC.<br>Important: The `host` value cannot be used with this parameter. Use the `default` or `dedicated` values only.<br>Default: `default` |
-| `AmazonProvidedIpv6CidrBlock` | boolean | no |  | Requests an Amazon-provided IPv6 CIDR block with a /56 prefix length for the VPC. You cannot specify the range of IP addresses, or the size of the CIDR block. |
-
-Response (`CreateVpcResult`):
-
-| Name | Type | Constraints | Description |
-|---|---|---|---|
-| `Vpc` | [Vpc](shapes-15.md#vpc) |  | Information about the VPC. |
-
-Example from the model (`smithy.api#examples` of `CreateVpc`, lines 31506-31521 of the model file, verbatim): To create a VPC
-
-```json
-          {
-            "title": "To create a VPC",
-            "documentation": "This example creates a VPC with the specified CIDR block.",
-            "input": {
-              "CidrBlock": "10.0.0.0/16"
-            },
-            "output": {
-              "Vpc": {
-                "InstanceTenancy": "default",
-                "State": "pending",
-                "VpcId": "vpc-a01106c2",
-                "CidrBlock": "10.0.0.0/16",
-                "DhcpOptionsId": "dopt-7a8b9c2d"
-              }
-            }
-          }
-```
-
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Mentions deprecation: input members of the operation `CreateTransitGatewayMeteringPolicyEntry`: the model description of `SourceTransitGatewayAttachmentType` says "The type of the source transit gateway attachment for traffic matching. Note that the tgw-peering resource type has been deprecated. To configure metering policies for Connect, use the transport attachment type."; the model description of `DestinationTransitGatewayAttachmentType` says "The type of the destination transit gateway attachment for traffic matching. Note that the tgw-peering resource type has been deprecated. To configure metering policies for Connect, use the transport attachment type." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 5 operation(s) of this service to IAM actions that the documentation does not map (shown as "not listed"). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 5 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

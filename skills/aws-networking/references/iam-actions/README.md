@@ -16,7 +16,7 @@
 | `networkmanager` | IAM actions of AWS Network Manager (134 actions, 13 resource types, 13 condition keys) | [networkmanager.md](networkmanager.md) |
 | `networkmanager-chat` | IAM actions of AWS Network Manager Chat (7 actions, 0 resource types, 0 condition keys) | [networkmanager-chat.md](networkmanager-chat.md) |
 | `networkmonitor` | IAM actions of Amazon CloudWatch Network Synthetic Monitor (12 actions, 2 resource types, 3 condition keys) | [networkmonitor.md](networkmonitor.md) |
-| `route53` | IAM actions of Amazon Route 53 (87 actions, 10 resource types, 7 condition keys) | [route53.md](route53.md) |
+| `route53` | IAM actions of Amazon Route 53 (87 actions, 9 resource types, 7 condition keys) | [route53.md](route53.md) |
 | `route53-recovery-cluster` | IAM actions of Amazon Route 53 Recovery Cluster (4 actions, 1 resource types, 1 condition keys) | [route53-recovery-cluster.md](route53-recovery-cluster.md) |
 | `route53-recovery-control-config` | IAM actions of Amazon Route 53 Recovery Controls (27 actions, 4 resource types, 3 condition keys) | [route53-recovery-control-config.md](route53-recovery-control-config.md) |
 | `route53-recovery-readiness` | IAM actions of Amazon Route 53 Recovery Readiness (32 actions, 4 resource types, 3 condition keys) | [route53-recovery-readiness.md](route53-recovery-readiness.md) |

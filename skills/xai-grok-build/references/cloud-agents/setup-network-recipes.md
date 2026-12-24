@@ -80,14 +80,18 @@ RUN echo "ubuntu:ubuntu" | chpasswd
 ## Notes
 
 - Adapted from the official docs: the source Dockerfile runs `RUN id -u ubuntu &>/dev/null || useradd -m -s /bin/bash ubuntu`; `RUN` uses `/bin/sh -c` on Linux, where `&>` is not a redirection (`id` runs in the background and `useradd` is skipped), so the example uses the POSIX form `>/dev/null 2>&1`.
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/setup (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/setup (retrieved 2026-12-24)
 - The Dockerfile above is from the official page, except for the POSIX redirection in the user check (see the Adapted line). It grants passwordless sudo and sets a known password (`ubuntu:ubuntu`) for the `ubuntu` user, intended for the isolated Cloud Agent VM; do not reuse it on shared or internet-facing hosts.
 
 ### Running Docker
 
-Cloud agents support Docker workflows, which suit full-stack repos that run many services. For simple setups, installing Docker is often enough; commands like `docker run hello-world` usually work once Docker is installed and the daemon is running. Docker has edge cases because it runs inside another container layer. More complex setups should use `fuse-overlayfs`, `iptables-legacy`, and make sure your cloud agent user can run Docker (the Dockerfile above).
+Cloud agents support Docker workflows, which suit full-stack repos that run many services. For simple setups, installing Docker is often enough; commands like `docker run hello-world` usually work once Docker is installed and the daemon is running. Docker has edge cases because it runs inside another container layer. More complex setups should use `fuse-overlayfs`, `iptables-legacy`, and make sure your cloud agent user can run Docker (the Dockerfile above). Start the Docker daemon in the environment's `start` script so it is up each time an agent starts.
+
+Adapted (not in the official docs): the source's example start command runs the Docker service through `sudo`; that command is omitted here.
 
 ### Running Tailscale
+
+Install the Tailscale or `cloudflared` client in the environment's install script or Dockerfile and start it in the `start` script so it runs each time an agent starts (see [vpn.md](./vpn.md)).
 
 This lets the agent reach private services and data stores through your tailnet without exposing those services to the public internet. Some customers have used `tailscale-orb` (https://circleci.com/developer/orbs/orb/orbiously/tailscale#commands-connect) successfully because its Docker mode follows this pattern. Userspace networking does not let the VM appear as a tailnet exit node.
 
@@ -108,3 +112,4 @@ The Cloud Agent can then call the private service over normal HTTPS with the `CF
 - [setup.md](./setup.md)
 - [security-network.md](./security-network.md)
 - [private-connectivity.md](./private-connectivity.md)
+- [vpn.md](./vpn.md)

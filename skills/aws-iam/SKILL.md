@@ -39,7 +39,7 @@ skills/aws-iam/
     troubleshoot-iam/             # 手書きガイド: access denied エラー・authorization ID・root user・ポリシー・FIDO・ロール・EC2・S3・SAML・CloudFormation・CloudShell・SDK（README + 12）
     reference/                    # 手書きガイド: ARN・IAM identifiers・quotas・dual-stack endpoint・interface VPC endpoints・STS の VPC endpoint policy・federated access の VPC condition key・IAM と連携するサービス一覧・SigV4 署名・IAM JSON ポリシー要素・condition operators・context key・ポリシー変数・評価ロジック・文法・job function 用 managed policies・global condition keys・IAM / STS condition keys（OIDC プロバイダー別・SAML・STS）（README + 52）
     identity-center-getting-started/  # 手書きガイド（IAM Identity Center User Guide）: 概要・quotas・前提条件・Region・instance・SCP・有効化・identity source・外部 IdP チュートリアル（README + 23）
-    identity-center-set-up-your-workforce/  # 手書きガイド（IAM Identity Center User Guide）: ユーザー・グループ・identity source の変更・外部 IdP（SAML / SCIM）・automatic provisioning・SAML 証明書・Microsoft AD・属性マッピング・configurable AD sync（sync scope・一時停止）・Identity Center directory のユーザー / グループ管理（README + 28）
+    identity-center-set-up-your-workforce/  # 手書きガイド（IAM Identity Center User Guide）: ユーザー・グループ・identity source の変更・外部 IdP（SAML / SCIM）・複数の外部 IdP（接続・authentication scope・provisioning isolation・監視・削除）・automatic provisioning・SAML 証明書・Microsoft AD・属性マッピング・configurable AD sync（sync scope・一時停止）・Identity Center directory のユーザー / グループ管理（README + 36）
     identity-center-workforce-access/  # 手書きガイド（IAM Identity Center User Guide）: 認証セッション・セッション時間・再認証・ユーザーアクセスの無効化と SCP による拒否・Identity Center directory のパスワード・MFA（README + 9）
     identity-center-aws-account-access/  # 手書きガイド（IAM Identity Center User Guide）: AWS アカウントアクセス・delegated administration・アクセスの割り当てと取り消し・permission sets（predefined / custom・作成・変更・委任・IAM ポリシー・削除・session duration・relay state）・Deny policy による取り消し・permission set の参照・ABAC（属性の選択・無効化・ABAC ポリシー）・service-linked role（README + 23）
     identity-center-aws-access-portal/  # 手書きガイド（IAM Identity Center User Guide）: AWS access portal・サインイン・認証情報・shortcut links・マルチ Region 対応・resiliency・emergency access（Okta / ADFS の direct IAM federation・通常運用への復帰）（README + 20）
@@ -96,13 +96,13 @@ skills/aws-iam/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）（版は各ページの `- Source:` 行）
-- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0。`coda`・`coda-access` は AWS の CodA のユーザーガイド、取得 2026-12-23）
-- 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: IAM Identity Center User Guide (`https://docs.aws.amazon.com/singlesignon/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。節は `list_<service>.html`（`list_iam-identity-center.html`・`list_sso-oidc.html` 等、サービス別）を使い、account-access-runtime・sso（ポータル API）は対応する節が無い。ポリシー例は、断りの無いものは IAM User Guide または IAM Identity Center User Guide の該当ページ（取得 2026-12-01、MIT-0。`coda`・`coda-access` は AWS の CodA のユーザーガイド、取得 2026-12-23。`identity-sync` は IAM Identity Center User Guide の service-linked role のポリシー、`rolesanywhere` は IAM Roles Anywhere User Guide の VPC エンドポイントポリシー、`signin` は AWS Sign-In User Guide、`user-subscriptions` は Amazon Q Business User Guide、いずれも取得 2026-12-24。`sso-oauth` はリソースベースのポリシー）。`greenlight`・`identitystore-auth` は公式の例が見つからず、`## Notes` に理由を記載
+- 手書きガイド: IAM User Guide (`https://docs.aws.amazon.com/IAM/latest/UserGuide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: IAM Identity Center User Guide (`https://docs.aws.amazon.com/singlesignon/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - 手書きガイド: IAM Identity Center SCIM Implementation Developer Guide (`https://docs.aws.amazon.com/singlesignon/latest/developerguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: IAM Roles Anywhere User Guide (`https://docs.aws.amazon.com/rolesanywhere/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: AWS Sign-In User Guide (`https://docs.aws.amazon.com/signin/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
-- 手書きガイド: AWS Organizations User Guide (`https://docs.aws.amazon.com/organizations/latest/userguide/`) の Markdown twin、取得 2026-12-02（CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: IAM Roles Anywhere User Guide (`https://docs.aws.amazon.com/rolesanywhere/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS Sign-In User Guide (`https://docs.aws.amazon.com/signin/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: AWS Organizations User Guide (`https://docs.aws.amazon.com/organizations/latest/userguide/`) の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の各モデルの `service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデルのページに載るコマンドのみ
 
@@ -113,6 +113,6 @@ skills/aws-iam/
 - Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
-改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、関連ページへの統合、短縮、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+改変内容: 抜粋、トピック単位のページへの再構成、`Snippet taken from` による転記、callout の GitHub alert 化、画像・リンク一覧の省略、関連ページへの統合、短縮、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。`references/iam-actions/` のポリシー例は、プレースホルダーを囲む `{{` `}}` を除去、または行番号を除去（対象のページには Adapted 行を記載）。
 
 本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。

@@ -48,7 +48,7 @@ A raw record:
 
 | Report | Contents |
 | --- | --- |
-| Speed | Path, count, average execution speed, average pending time and permission-denied count for reads, writes, connects and broadcasts |
+| Speed | Path, count, average execution speed, average pending time and permission-denied count for reads, writes, connects and broadcasts (no permission-denied count for broadcasts) |
 | Bandwidth | Path, total, count and average of downloaded and uploaded bytes |
 | Unindexed queries | Path, the index rule to add and the count |
 

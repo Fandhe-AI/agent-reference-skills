@@ -41,19 +41,16 @@ docker run -d \
   --name hermes \
   --restart unless-stopped \
   -v ~/.hermes:/opt/data \
-  -p 9120:9120 \
-  -e HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin \
-  -e HERMES_DASHBOARD_BASIC_AUTH_PASSWORD="$(openssl rand -hex 16)" \
-  -e HERMES_DASHBOARD_BASIC_AUTH_SECRET="$(openssl rand -base64 32)" \
+  -p 127.0.0.1:9120:9120 \
   nousresearch/hermes-agent gateway run
 ```
 
-Interactive sign-in inside the running container (then restart the gateway):
+A non-loopback `webapp.host` or `public_url` requires a Webapp sign-in provider. Until one is configured the gateway keeps running and serves local native clients, but keeps the Webapp off (the container does not exit). So configure a provider inside the running container, then restart the gateway:
 
 ```sh
 # Nous Portal OAuth (recommended for tunnels and public hosts)
 docker exec hermes hermes webapp register --public-url https://hermes.example.com
-# Username and password (trusted LAN / VPN only)
+# Username and password (discouraged; offline or isolated LAN only, never public internet)
 docker exec -i hermes hermes webapp password --username admin --password-stdin < /run/secrets/webapp_password
 ```
 

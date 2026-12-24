@@ -19,6 +19,10 @@ To use trusted identity propagation, ensure your environment meets the following
   - Connect your existing identity provider to IAM Identity Center and provision your users and groups into IAM Identity Center. For more information, see [IAM Identity Center identity source tutorials](https://docs.aws.amazon.com/singlesignon/latest/userguide/tutorials.html).
 - In the legacy experience, connect the AWS managed applications and services in your trusted identity propagation use case to IAM Identity Center. To use trusted identity propagation, AWS managed applications must be connected to IAM Identity Center.
 
+  In contrast, the simplified experience only requires an IAM Identity Center integration for the customer managed or AWS managed entry point applications that users sign in to.
+
+  For more details, see [Prerequisites and considerations for the simplified experience](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-prerequisites.html).
+
 ### Considerations
 
 Keep in mind the following considerations when configuring and using trusted identity propagation:
@@ -80,7 +84,7 @@ Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/set
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overall-prerequisites.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overall-prerequisites.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overall-prerequisites.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overall-prerequisites.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-13)
 - Omitted: the Topics link list (page navigation).
 - Snippet taken from https://docs.aws.amazon.com/singlesignon/latest/userguide/setting-up-tip-redshift.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the borrowed policy is a legacy-experience trusted identity propagation example.
 - Caution: the example is intentionally broad (`"Resource": "*"` in the `Allow` statements); narrow the resources and the `{{...}}` placeholders to your own environment before real use.

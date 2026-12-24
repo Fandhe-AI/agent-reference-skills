@@ -71,8 +71,6 @@ export class AgentServer extends DurableObject {
 }
 ```
 
-Adapted (not in the official docs): the official example never returns a `Response` from `fetch()` and does not await `setAlarm`; both are fixed. See Notes.
-
 ```js
 import { DurableObject } from "cloudflare:workers";
 
@@ -93,9 +91,9 @@ export class AlarmExample extends DurableObject {
 		// If there is no alarm currently set, set one for 10 seconds from now
 		let currentAlarm = await this.storage.getAlarm();
 		if (currentAlarm == null) {
-			await this.storage.setAlarm(Date.now() + 10 * SECONDS);
+			this.storage.setAlarm(Date.now() + 10 * SECONDS);
 		}
-		return new Response("Alarm scheduled");
+		return new Response("Alarm is set");
 	}
 	async alarm() {
 		// The alarm handler will be invoked whenever an alarm fires.
@@ -104,8 +102,6 @@ export class AlarmExample extends DurableObject {
 	}
 }
 ```
-
-Adapted (not in the official docs): the official snippet logs with a double-quoted string, so `${...}` is never interpolated; backticks are used. See Notes.
 
 ```js
 class MyDurableObject extends DurableObject {
@@ -133,9 +129,10 @@ class MyDurableObject extends DurableObject {
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `alarm(alarmInfo)` | `(Object) => void \| Promise<void>` | — | Called when the alarm time is reached. Only one `alarm()` runs at a time per object instance. Can be `async`. |
+| `alarm(alarmInfo)` | `(Object) => void \| Promise<void>` | — | Called by the system at or after the scheduled time. Only one `alarm()` runs at a time per object instance. Can be `async`. |
 | `alarmInfo.retryCount` | `number` | — | Times this alarm event has been retried. |
 | `alarmInfo.isRetry` | `boolean` | — | `true` if this alarm event is a retry. |
+| `alarmInfo.scheduledTime` | `number` | — | The scheduled time for this alarm, in milliseconds since the Unix epoch. |
 
 ## Notes
 
@@ -145,8 +142,7 @@ class MyDurableObject extends DurableObject {
 - If an unexpected error terminates the object, `alarm()` may be re-instantiated on another machine and run from the beginning after a short delay.
 - Alarms vs Cron Triggers: alarms are scheduled programmatically from within an object and each object can have one; Cron Triggers have a per-account limit (see the Workers limits page), but a Worker can have an unlimited number of Durable Objects, each with an alarm; Cron Triggers are configured through the dashboard or API. Cron Triggers are documented in cloudflare-workers.
 - Adapted (not in the official docs): the first example's `alarm()` no longer computes `nextAlarm` from the initial `list()` snapshot. `processEvent()` awaits external I/O, during which `scheduleEvent()` can add events; the handler now updates only the keys it processed and re-lists after processing to choose the next alarm, so new nearer events are not pushed back. Each registration also stores a `gen` token (`crypto.randomUUID()`); after `processEvent()` the handler re-reads the entry and puts/deletes only if `gen` still matches, so an event re-registered under the same ID during the await is kept as the newer registration (it stays due and is picked up by the final `list()`). Before each `processEvent()` the handler also re-reads the entry and skips it if it was deleted, its `gen` changed, or its `runAt` is now in the future; otherwise, while one event's `processEvent()` awaits, `scheduleEvent()` could move a later listed event to a future time and the loop would still run it from the stale snapshot (skipped entries are picked up by the final `list()`). The get-then-write sequence contains only storage awaits, so input/output gates prevent `scheduleEvent()` from interleaving.
-- Corrected from the official docs: `fetch()` in the example returned nothing (a `Response` is required) and `setAlarm` was not awaited; the retry-log message used a double-quoted string so `${alarmInfo?.retryCount}` was printed literally.
-- Source: https://developers.cloudflare.com/durable-objects/api/alarms/index.md (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/durable-objects/api/alarms/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
 
 ## Related
 

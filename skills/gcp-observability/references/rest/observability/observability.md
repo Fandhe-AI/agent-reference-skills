@@ -307,6 +307,54 @@ Base URL: `https://observability.googleapis.com`. Methods are listed by `id`; th
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListOperationsResponse`
 
+### `observability.projects.locations.reports.create`
+
+- Versions: v1
+- `POST https://observability.googleapis.com/v1/{+parent}/reports`
+- Create a Report.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: `Report`; Response: `Operation`
+
+### `observability.projects.locations.reports.delete`
+
+- Versions: v1
+- `DELETE https://observability.googleapis.com/v1/{+name}`
+- Deletes a Report resource.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `Operation`
+
+### `observability.projects.locations.reports.get`
+
+- Versions: v1
+- `GET https://observability.googleapis.com/v1/{+name}`
+- Report Endpoints Gets a Report resource.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `Report`
+
+### `observability.projects.locations.reports.list`
+
+- Versions: v1
+- `GET https://observability.googleapis.com/v1/{+parent}/reports`
+- Lists Report resources
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: —; Response: `ListReportsResponse`
+
+### `observability.projects.locations.reports.patch`
+
+- Versions: v1
+- `PATCH https://observability.googleapis.com/v1/{+name}`
+- Updates a Report resource.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: `Report`; Response: `Operation`
+
+### `observability.projects.locations.reports.send`
+
+- Versions: v1
+- `POST https://observability.googleapis.com/v1/{+name}:send`
+- Sends a Report resource via email.
+- Scopes: `https://www.googleapis.com/auth/cloud-platform`
+- Request: `SendReportRequest`; Response: `Operation`
+
 ### `observability.projects.locations.scopes.get`
 
 - Versions: v1
@@ -645,6 +693,46 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageToken` | query | string | no | The standard list page token. In the REST JSON response the field is `nextPageToken` (`ListOperationsResponse`); pass its value as `pageToken`. |
 | `returnPartialSuccess` | query | boolean | no | When set to `true`, operations that are reachable are returned as normal, and those that are unreachable are returned in the ListOperationsResponse.unreachable field. This can only be `true` when reading across collections. For example, when `name` is set to `"projects/example/locations/-"`. This field is not supported by default and will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise in service or product specific documentation. (Corrected from the Discovery document: the text says `parent`; the path variable of this method is `name`.) The example `projects/example/locations/-` is the common `google.longrunning` text; whether this API supports `-` (reading across locations) is not documented, see Notes. |
 
+### `observability.projects.locations.reports.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The full resource name of the location where the report should be created projects/\[PROJECT_ID\]/locations/\[LOCATION_ID\] For example: projects/my-project/locations/global |
+| `reportId` | query | string | yes | Required. A client-assigned identifier for the report. The maximum length is 63 characters. Valid characters are `a-zA-Z0-9-._~%!$&'()*+,;=@` |
+
+### `observability.projects.locations.reports.delete` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the report to delete. Format: projects/{project}/locations/{location}/reports/{REPORT_ID}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/reports/{reportsId}`. |
+
+### `observability.projects.locations.reports.get` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the report to retrieve. Format: projects/{project}/locations/{location}/reports/{REPORT_ID}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/reports/{reportsId}`. |
+
+### `observability.projects.locations.reports.list` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | path | string | yes | Required. The scope of reports to list Format: projects/{project}/locations/{location} |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of results to return from this request. Note that the server may return fewer reports than requested. If unspecified, the server will pick an appropriate default. The maximum value is 100; values above 100 will be coerced to 100. If not provided, the default page size is 10. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListReports` call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListReports` must match the call that provided the page token (except `page_size`, which may differ). In the REST JSON response the field is `nextPageToken` (`ListReportsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
+
+### `observability.projects.locations.reports.patch` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Identifier. The resource name of the report. Format: projects/{project}/locations/{location}/reports/{report}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/reports/{reportsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The field mask specifying which fields of the report are to be updated. |
+
+### `observability.projects.locations.reports.send` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `name` | path | string | yes | Required. The resource name of the report to send. Format: projects/{project}/locations/{location}/reports/{REPORT_ID} |
+
 ### `observability.projects.locations.scopes.get` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -701,10 +789,12 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `observability` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/observability.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261029) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/observability.v1.json). Resources on this page: folders, organizations, projects.
+- Generated from the Discovery document(s) v1 of `observability` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/observability.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261112) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/observability.v1.json). Resources on this page: folders, organizations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/observability/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
-- Regional endpoints: the Discovery document (`observability` v1, revision 20261029) also lists 45 endpoints of the form `https://observability.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://observability.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://observability.africa-south1.rep.googleapis.com/`) and keep the path.
+- Regional endpoints: the Discovery document (`observability` v1, revision 20261112) also lists 45 endpoints of the form `https://observability.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `eu`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://observability.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://observability.africa-south1.rep.googleapis.com/`) and keep the path.
+- Added to the Discovery description: the `pageToken` rows of 12 methods (`observability.folders.locations.list` … `observability.projects.locations.traceScopes.list`) end with "In the REST JSON response the field is `nextPageToken` (...); pass its value as `pageToken`."; the Discovery descriptions do not say this. The name and the response type come from the same method in the Discovery document. The `pageToken` row of `observability.projects.locations.reports.list` also ends with "`page_size` in the description is the `pageSize` parameter.", which is not in the Discovery description either.
+- Added to the Discovery description: the `pageSize` row of `observability.projects.locations.traceScopes.list` ends with "In the REST JSON response the field is `nextPageToken` (...)."; the Discovery description does not say this. The name and the response type come from the same method in the Discovery document.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Source: https://observability.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)

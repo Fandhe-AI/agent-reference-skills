@@ -17,9 +17,8 @@ Drizzle ORM / Drizzle Kit — TypeScript の headless ORM（対象バージョ�
 `npm i drizzle-orm@rc` / `npm i -D drizzle-kit@rc` でインストールする。`drizzle-kit` は `drizzle-orm` と
 独立バージョニングだが、本スキル対象時点では両者とも `1.0.0-rc.6`（旧 pin は `1.0.0-rc.5` / docs commit
 `55f7f9e`、rc.4 → rc.5 / rc.5 → rc.6 の差分は各ページの `Migration (rc.4 → rc.5)` / `Migration (rc.5 → rc.6)` Notes に記載）。docs 原本は
-`drizzle-team/drizzle-orm-docs` の commit `db7f140`（2026-12-20、取得日 2026-12-23）に pin。
-再取得していないページは各ページ `## Notes` の commit / 取得日のまま。
-`references/connect/`、`advanced/cache.md`、`advanced/read-replicas.md` は `5b71f3f` のまま未追従）。
+`drizzle-team/drizzle-orm-docs` の commit `db7f140`（2026-12-20、取得日 2026-12-23・2026-12-24）に pin。
+再取得していないページは各ページ `## Notes` の commit / 取得日のまま）。
 `pgTable` / `mysqlTable` / `sqliteTable` によるスキーマ宣言、SQL-like クエリビルダーと
 RQB (Relational Queries, `db.query`) の2系統のクエリ API、`drizzle-kit` CLI によるマイグレーション
 （generate / migrate / push / pull）を中核とする API 設計・実装時に参照する。
@@ -35,8 +34,7 @@ rc.6 の主な変更（ドライバーの出力デコード設定の廃止と co
 `pg` index の `.concurrently()` 削除、ESM のみ・Node.js `^20.19.0 || >=22.12.0`、`drizzle-orm/postgres`（旧 `@drizzle-team/minipg`）同梱と
 `db.pipeline` / `db.parallel` / `db.bulkInsert` / `db.bulkUpdate`）は
 `references/migration/v0-v1-changes.md` と `references/getting-started/latest-releases.md` に集約している。
-公式の `read-replicas` ページ本文は rc.5 の挙動と食い違うため verbatim のまま残し、Notes で補足している。
-公式の `cache` ページ本文も rc.6 では削除済みの API を記述したままのため同様に verbatim で残し、Notes に rc.6 での扱いを明記している。
+公式の `cache` ページは docs commit `db7f140` でも rc.6 で削除済みの API を記述しているため、内容は残したうえで冒頭と Notes に rc.6 では利用できないことを明記している。
 `references/realtime/`（Drizzle Pulse）は公式ページが `drizzle-orm` `^1.0.0-rc.6` を要求し、`drizzle-orm@1.0.0-rc.6` は公開済みだが、
 npm の `drizzle-pulse` は最新 `0.5.0`（peer は `drizzle-orm ^1.0.0-rc.5` と `@drizzle-team/minipg`）で rc.6 相当の版が未公開のため、
 公開パッケージでは未検証。詳細は `realtime-overview.md` の Notes。
@@ -230,7 +228,7 @@ skills/drizzle/
 | インストール・クイックスタート（Prisma Postgres を含む）・`generate` と `push` の違い・FAQ | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | `pgTable` 等のテーブル宣言、index/constraint、sequence、view、schema 名前空間、RLS、generated column、custom type | schema | [references/schema/README.md](references/schema/README.md) |
 | 方言別カラム型（PostgreSQL / MySQL / SQLite / SingleStore / CockroachDB / MSSQL）を調べたい | column-types | [references/column-types/README.md](references/column-types/README.md) |
-| DB / ホスティング（Neon, Supabase, Vercel, PGlite, Xata, Nile, Bun, Effect, Netlify, Appwrite, AWS Data API, PlanetScale, drizzle-proxy）への接続方法、方言別ドライバー（MySQL / SQLite: Turso Database, SQLite Cloud, Cloudflare Durable Objects, Bun SQL (MySQL) を含む） | connect | [references/connect/README.md](references/connect/README.md) |
+| DB / ホスティング（同梱ドライバー `drizzle-orm/postgres`、Neon, Supabase, Vercel, PGlite, Xata, Nile, Bun, Effect, Netlify, Appwrite, AWS Data API, PlanetScale, drizzle-proxy）への接続方法、方言別ドライバー（MySQL / SQLite: Turso Database, SQLite Cloud, Cloudflare Durable Objects, Bun SQL (MySQL) を含む） | connect | [references/connect/README.md](references/connect/README.md) |
 | SQL-like な select / insert / update / delete、フィルタ演算子、join、alias、magic `sql` operator | queries | [references/queries/README.md](references/queries/README.md) |
 | `db.query` (RQB)、`defineRelations`、`with` によるネストしたリレーション取得、v1 → v2 移行 | relational-queries | [references/relational-queries/README.md](references/relational-queries/README.md) |
 | `drizzle-kit generate` / `migrate` / `push` / `pull` / `export` / `check` / `up` / `studio`、`drizzle.config.ts` | drizzle-kit | [references/drizzle-kit/README.md](references/drizzle-kit/README.md) |

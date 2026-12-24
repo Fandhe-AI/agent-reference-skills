@@ -12,7 +12,7 @@
 | Background activity launch (BAL) restrictions | Restrictions on activities started from background; `ActivityOptions` opt-in flags for legitimate cases. | [background-activity-launch.md](./background-activity-launch.md) |
 | Common intents | Catalog of frequently used implicit intents for invoking built-in device apps. | [common-intents.md](./common-intents.md) |
 | ComponentActivity and setContent | `ComponentActivity` base class for Compose apps; `setContent` sets composable tree as root. | [component-activity-compose.md](./component-activity-compose.md) |
-| Configuration changes and state restoration | Configuration changes destroy/recreate `Activity`; state must be explicitly saved/restored. | [configuration-changes.md](./configuration-changes.md) |
+| Configuration changes and state restoration | Configuration changes destroy/recreate `Activity` by default (Android 17 excludes some); state must be explicitly saved/restored. | [configuration-changes.md](./configuration-changes.md) |
 | ContentProvider basics | A `ContentProvider` manages access to central data and exposes it via content URIs. | [content-provider-basics.md](./content-provider-basics.md) |
 | Creating a ContentProvider | Implementing a custom `ContentProvider` subclass to expose app data via `ContentResolver`. | [content-provider-creating.md](./content-provider-creating.md) |
 | Intent filters and resolution | `<intent-filter>` declares which implicit `Intent`s a component can receive. | [intent-filters.md](./intent-filters.md) |

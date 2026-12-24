@@ -57,15 +57,18 @@ curl -X POST https://api.cursor.com/teams/daily-usage-data \
   }'
 ```
 
-Spending data:
+Spending data (historical UTC window; omit `startDate` / `endDate` for the current billing cycle):
 
 ```bash
 curl -X POST https://api.cursor.com/teams/spend \
   -u YOUR_API_KEY: \
   -H "Content-Type: application/json" \
   -d '{
-    "searchTerm": "alex@company.com",
-    "page": 2,
+    "startDate": "2026-10-01T00:00:00Z",
+    "endDate": "2026-11-01T00:00:00Z",
+    "sortBy": "spendCents",
+    "sortDirection": "desc",
+    "page": 1,
     "pageSize": 25
   }'
 ```
@@ -83,10 +86,10 @@ curl -X GET "https://api.cursor.com/v2/teams/billing-items?startTime=2026-10-01T
 
 | Method | Path | Description | Rate limit |
 | --- | --- | --- | --- |
-| GET | `/teams/members` | All team members (`id` is always the `user_...` form; also `email`, `name`, `role`, `isRemoved`) | |
+| GET | `/teams/members` | All team members (`id` is always the `user_...` form; also `email`, `name`, `role`, `isRemoved`); a fine-grained key needs View members, otherwise `401` or `403` | |
 | GET | `/teams/audit-logs` | Audit events with filtering | 20/min per team |
 | POST | `/teams/daily-usage-data` | Daily usage metrics aggregated hourly (poll at most hourly) | 20/min per team |
-| POST | `/teams/spend` | Current billing cycle spend with search, sort, pagination | |
+| POST | `/teams/spend` | Per-member spend for the current billing cycle, a historical UTC month, or a custom window; search, directory group filter, sort, pagination | |
 | POST | `/teams/filtered-usage-events` | Detailed usage events (API calls, models, tokens, cost) | 60/min per team |
 | GET | `/v2/teams/billing-items` | Usage events, credits, and adjustments, newest first | 60/min per team |
 
@@ -116,12 +119,15 @@ Response fields per record include `userId`, `day`, `date`, `email`, `isActive`,
 
 | Name | Type | Description |
 | --- | --- | --- |
+| `startDate` | number \| string | Window start, UTC (epoch ms, 10-digit seconds, or ISO 8601); inclusive; on or after `2025-08-01T00:00:00Z`. Alone it must be the 1st of a UTC month (`00:00:00.000Z`) and covers one month (pooled Enterprise and Stripe-anchored teams resolve some fields to their contract or billing cycle) |
+| `endDate` | number \| string | Window end, exclusive; requires `startDate`; at most 31 days. A date-only `"2026-10-31"` excludes October 31 |
 | `searchTerm` | string | Search names and emails |
-| `sortBy` | string | `amount`, `date`, `user` (default `date`) |
-| `sortDirection` | string | `asc` or `desc` (default `desc`) |
-| `page`, `pageSize` | number | Pagination |
+| `directoryGroupIdpId` | string | Filter to members of a Team directory group by its identity provider group ID |
+| `sortBy` | string | `email` (default), `role`, `spendCents`, `includedSpendCents`, `overallSpendCents`, `autoPercentUsed`, `apiPercentUsed`, `includedPercentUsed`, `fastPremiumRequests`, `name`, `hardLimitOverrideDollars`, `monthlyLimitDollars`, `limitProximity` |
+| `sortDirection` | string | `asc` (default) or `desc` |
+| `page`, `pageSize` | number | Pagination (`page` default 1) |
 
-Each `teamMemberSpend` entry has `userId`, `name`, `email`, `role`, `spendCents` (on-demand), `overallSpendCents`, `fastPremiumRequests`, `hardLimitOverrideDollars`, `monthlyLimitDollars`, and `effectivePerUserLimitDollars`; the response adds `subscriptionCycleStart`, `totalMembers`, `totalPages`.
+Each `teamMemberSpend` entry has `userId`, `name`, `email`, `role`, `spendCents` (on-demand), `includedSpendCents` (non-pooled teams), `overallSpendCents` (on-demand plus included, pooled teams), `fastPremiumRequests`, `hardLimitOverrideDollars` (`0` = no override), `monthlyLimitDollars`, and `effectivePerUserLimitDollars`; the response adds `period`, `subscriptionCycleStart`, `totalMembers`, `totalPages`, `limitedUsersCount`, `maxUserSpendCents`. Live percentage fields (`autoPercentUsed`, etc.) are omitted on historical and custom windows; member limit fields always reflect current settings.
 
 ### Usage events: parameters
 
@@ -134,7 +140,7 @@ Each `teamMemberSpend` entry has `userId`, `name`, `email`, `role`, `spendCents`
 | `product` | string | `grok-bot` or `cursor`; unknown value returns `400` (field names are case-sensitive) |
 | `page`, `pageSize` | number | Default 1 and 100, max 1000 |
 
-Filters combine with AND. Events include `timestamp`, `userEmail`, `serviceAccountId`, `cloudAgentId`, `automationId`, `conversationId`, `prAuthor`, `product`, `kind`, `chargedCents`, and `cursorTokenFee` (the Grok Build Token Rate, only when it applies).
+Filters combine with AND. Events include `timestamp`, `userEmail`, `serviceAccountId`, `serviceAccountName`, `projectId`, `projectName` (cloud agent usage in a Project on the key's team; the agent's current Project), `cloudAgentId`, `automationId`, `conversationId`, `prAuthor`, `product`, `kind`, `chargedCents`, and `cursorTokenFee` (the Grok Build Token Rate, only when it applies).
 
 ### Usage events: additional response fields
 
@@ -203,7 +209,7 @@ Billing item fields: `billingItemId`, `eventTime`, `product`, `chargeCategory`, 
 - Reconcile event costs with spend by summing `chargedCents` (includes the Grok Build Token Rate when applicable). Bugbot events carry `prAuthor`, `repo`, and `prNumber`. Grok Bot spend: `product: "grok-bot"`; credit-grant usage has `kind` `Credit` and `chargedCents` 0; Cloud Agent work delegated by Grok Bot returns `cursor`; events before 2026-07-19 have no stored product and return `cursor`. A `503` that repeats calls for a shorter date range.
 - Billing items: the path starts with `/v2/teams`; use a Team API key with `read:*` or `admin:*`. For non-Enterprise teams `pricing.contracted` is `"0.0000000000"` on `included` items (and most `credits` usage). Items with `chargeCategory` `credit` or `adjustment`, and `api_key` / `team` principals, start at `2026-09-01T00:00:00Z`. Fields with no value are omitted; there is no total count.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/account/teams/admin-api (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/account/teams/admin-api (retrieved 2026-12-24)
 
 ## Related
 

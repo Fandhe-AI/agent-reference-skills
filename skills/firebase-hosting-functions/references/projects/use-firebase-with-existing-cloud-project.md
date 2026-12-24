@@ -57,7 +57,7 @@ In the Firebase console, click the button to create a project, then **Add Fireba
 
 ## Notes
 
-- `403 PERMISSION_DENIED` when you add Firebase means that a permission is missing or that you have not accepted the Terms.
+- `403 PERMISSION_DENIED` when you add Firebase can mean that a permission is missing or that you have not accepted the Terms.
 - `PERMISSION_DENIED` when APIs are enabled or API keys are created, although you are Owner or Editor, can come from an inherited [IAM deny policy](https://cloud.google.com/iam/docs/deny-overview) or a [VPC Service Controls](https://cloud.google.com/vpc-service-controls/docs/overview) perimeter.
 - You can disable the APIs and delete the label, the key, and the service accounts manually, but apps and other Google Cloud features can depend on them and stop working.
 - You cannot block adding Firebase to a project. Limit who has `firebase.projects.update`.

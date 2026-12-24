@@ -238,15 +238,12 @@ Example output:
 
 For a description of the fields in the response, see [GetHookResult](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetHookResult.html) in the *AWS CloudFormation API Reference*.
 
-### View findings from controls
-
-Findings from these controls appear on the **Validation results** tab on the CloudFormation console and in `DescribeEvents` output. For more information, see [View findings from controls](https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/aws-managed-proactive-controls-findings.html).
-
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.md; retrieved 2026-12-24; guide Document history latest entry 2025-11-13)
 - The `{{...}}` markers in the code blocks are placeholders from the source (values to replace), so the blocks are not valid as written until the markers are replaced.
 - Corrected from the official docs: the source's target type / target ID example nests `HookResults` inside a `HookResults` element; the ListHookResults response returns `TargetType`, `TargetId` and `HookResults` (elements are HookResultSummary) at the top level, so the example is written that way.
+- As of 2026-12-24, the newest entry in the guide's doc-history.md is dated November 13, 2025, although the 2026-12-02 retrieval of this page recorded 2026-11-29. This page follows the Markdown twin retrieved on 2026-12-24.
 
 ## Related
 
@@ -256,13 +253,12 @@ Findings from these controls appear on the **Validation results** tab on the Clo
 - [Create Hooks using CloudFormation templates](./creating-hooks-with-cloudformation.md)
 - [Creating and managing CloudFormation Hooks](./creating-and-managing-hooks.md)
 - [CloudFormation Hooks concepts](./hooks-concepts.md)
-- [AWS-managed proactive controls](./proactive-controls-hooks.md)
+- [AWS Control Tower proactive controls as Hooks](./proactive-controls-hooks.md)
 - [Data protection and business continuity controls](./aws-managed-proactive-controls.md)
 - [View findings from controls](./aws-managed-proactive-controls-findings.md)
 - [Override controls for an operation](./aws-managed-proactive-controls-proceed.md)
 - [Use controls with AI agents](./aws-managed-proactive-controls-ai-agents.md)
 - [Enable controls across an organization](./aws-managed-proactive-controls-organization.md)
-- [Security and compliance controls from the Control Catalog](./proactive-controls-control-catalog.md)
 - [Activate a proactive control-based Hook in your account](./proactive-controls-hooks-activate-hooks.md)
 - [Delete proactive control-based Hooks in your account](./proactive-controls-hooks-delete-hooks.md)
 - [Guard Hooks](./guard-hooks.md)

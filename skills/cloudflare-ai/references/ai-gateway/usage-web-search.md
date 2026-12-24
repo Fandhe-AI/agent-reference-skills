@@ -95,7 +95,8 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/parallel/v1b
 - OpenAI web search works only on the Responses API endpoint; `/ai/v1/chat/completions` does not accept `web_search_preview`.
 - Anthropic results appear as `server_tool_use` and `web_search_tool_result` content blocks; tool parameters (`max_uses`, `allowed_domains`, `blocked_domains`, `user_location`) follow Anthropic's tool docs (anthropic-api-tools-mcp skill).
 - Alibaba folds search context into the prompt, so `prompt_tokens` increases substantially.
-- Billing: upstream provider web-search rates through Unified Billing; no separate gateway fee. Tool calls and results are visible in logs.
+- Billing: AI Gateway adds the provider's web search fee to the request cost, on top of token costs; Unified Billing charges it with the rest of the model call, at the provider's public rate with no markup, and Google's free search allowances do not apply to Unified Billing requests. BYOK requests are not charged (the provider bills you directly), but their cost in logs and analytics includes the fees. Tool calls and results are visible in logs.
+- Source: https://developers.cloudflare.com/ai-gateway/usage/web-search/ (pin 41582ade / fetched 2026-12-23).
 - AI Gateway has no provider-agnostic search abstraction. The official page also gives equivalent binding calls for Anthropic, xAI, and Alibaba, and a Perplexity chat completions example.
 
 ## Related

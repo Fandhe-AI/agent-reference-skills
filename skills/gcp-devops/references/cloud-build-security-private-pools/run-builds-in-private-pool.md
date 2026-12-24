@@ -14,11 +14,11 @@ Select a private pool for a build either in the build config file (`options.pool
 gcloud config set project BUILD_ORIGIN_PROJECT_ID
 ```
 
-### Grant WorkerPool User to a trigger's service account (cross-project triggers)
+### Grant WorkerPool User to the legacy Cloud Build service account (cross-project triggers)
 
 ```bash
 gcloud projects add-iam-policy-binding PRIVATEPOOL_PROJECT_ID \
-    --member=serviceAccount:SERVICE_ACCOUNT \
+    --member=serviceAccount:TRIGGER_PROJECT_NUMBER@cloudbuild.gserviceaccount.com \
     --role=roles/cloudbuild.workerPoolUser
 ```
 
@@ -58,7 +58,7 @@ gcloud builds submit --config=CONFIG_FILE \
 |---|---|
 | Run builds via the gcloud CLI or the Cloud Build API | Grant the **WorkerPool User** role in the private pool project to the user or service account that requests the build |
 | Automated builds with triggers, trigger project same as the pool project | No permissions need to be granted |
-| Automated builds with triggers, trigger project different from the pool project | Grant the **WorkerPool User** role (`roles/cloudbuild.workerPoolUser`) to the service account used with the trigger, on the project where the private pool lives |
+| Automated builds with triggers, trigger project different from the pool project | Grant the **WorkerPool User** role (`roles/cloudbuild.workerPoolUser`) in the private pool project to the legacy Cloud Build service account (`TRIGGER_PROJECT_NUMBER@cloudbuild.gserviceaccount.com`) from the project where the trigger runs |
 
 ### Placeholders
 
@@ -68,14 +68,15 @@ gcloud builds submit --config=CONFIG_FILE \
 | `REGION` | Region where the pool was created |
 | `PRIVATEPOOL_ID` | Pool ID specified when the pool was created |
 | `CONFIG_FILE` | Path to your build config file |
-| `SERVICE_ACCOUNT` | Email of the service account used with the trigger executing the build |
+| `TRIGGER_PROJECT_NUMBER` | Project number of the project where your trigger runs |
 | `BUILD_ORIGIN_PROJECT_ID` | Project where builds originate |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/build/docs/private-pools/run-builds-in-private-pool (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/private-pools/run-builds-in-private-pool (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Before you begin: create a private pool (see create-manage-private-pools.md) and install gcloud (`gcloud components update`). You can use the same project for the pool and the builds, or different projects.
-- The `gcloud projects add-iam-policy-binding` command grants `roles/cloudbuild.workerPoolUser` on the whole private pool project, so the service account can use every private pool in that project. Grant it only to the service account a trigger uses.
+- The `gcloud projects add-iam-policy-binding` command grants `roles/cloudbuild.workerPoolUser` on the whole private pool project, so the service account can use every private pool in that project.
+- Triggers create builds as the legacy Cloud Build service account, even if the trigger specifies a user-managed service account or the Compute Engine default service account. That is why the legacy account, not the account on the trigger, needs `roles/cloudbuild.workerPoolUser` on the private pool project.
 - Run the build config through `gcloud` / API (https://docs.cloud.google.com/build/docs/running-builds/start-build-manually) or through triggers (https://docs.cloud.google.com/build/docs/running-builds/automate-builds). For on-premises source hosts, Cloud Build provides trigger support for external systems such as GitHub Enterprise and Bitbucket Server.
 - The private pool's region is the region where the build runs (see private-pools-overview.md).
 - Adapted from the official docs: the source `gcloud builds submit --config=CONFIG_FILE` and `--worker-pool=...` were on two lines with no `\` continuation.

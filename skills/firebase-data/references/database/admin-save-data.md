@@ -140,6 +140,7 @@ upvotesRef.transaction((current_value) => {
 
 ## Notes
 
+- Run `initializeApp()` with `databaseURL` once before these examples. See [Get started (Admin)](./admin-start.md).
 - `set`, `update` and `transaction` also return a `Promise`.
 - Do not use incrementing integers as list keys: two clients that write `/posts/2` at the same time overwrite each other. Prefer `push()` to a transaction that generates keys.
 - The transaction function runs several times and must handle `null`, even when data exists.

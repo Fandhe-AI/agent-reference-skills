@@ -33,6 +33,7 @@
 | `GetNotebookMetadata` | Retrieves notebook metadata for the specified notebook ID. | [operations-1.md](operations-1.md#getnotebookmetadata) |
 | `GetPreparedStatement` | Retrieves the prepared statement with the specified name from the specified workgroup. | [operations-1.md](operations-1.md#getpreparedstatement) |
 | `GetQueryExecution` | Returns information about a single execution of a query if you have access to the workgroup in which the query ran. | [operations-1.md](operations-1.md#getqueryexecution) |
+| `GetQueryResultStream` | Returns query results as a raw binary stream for a single query execution specified by `QueryExecutionId`. | [operations-2.md](operations-2.md#getqueryresultstream) |
 | `GetQueryResults` | Streams the results of a single query execution specified by `QueryExecutionId` from the Athena query results location ... | [operations-1.md](operations-1.md#getqueryresults) |
 | `GetQueryRuntimeStatistics` | Returns query execution runtime statistics related to a single execution of a query if you have access to the workgroup ... | [operations-1.md](operations-1.md#getqueryruntimestatistics) |
 | `GetResourceDashboard` | Gets the Live UI/Persistence UI for a session. | [operations-1.md](operations-1.md#getresourcedashboard) |
@@ -60,7 +61,7 @@
 | `ListTableMetadata` | Lists the metadata for the tables in the specified data catalog database. | [operations-1.md](operations-1.md#listtablemetadata) |
 | `ListTagsForResource` | Lists the tags associated with an Athena resource. | [operations-1.md](operations-1.md#listtagsforresource) |
 | `ListWorkGroups` | Lists available workgroups for the account. | [operations-1.md](operations-1.md#listworkgroups) |
-| `PutCapacityAssignmentConfiguration` | Puts a new capacity assignment configuration for a specified capacity reservation. | [operations-1.md](operations-1.md#putcapacityassignmentconfiguration) |
+| `PutCapacityAssignmentConfiguration` | Puts a new capacity assignment configuration for a specified capacity reservation. | [operations-2.md](operations-2.md#putcapacityassignmentconfiguration) |
 | `StartCalculationExecution` | Submits calculations for execution within a session. | [operations-2.md](operations-2.md#startcalculationexecution) |
 | `StartQueryExecution` | Runs the SQL query statements contained in the `Query`. | [operations-2.md](operations-2.md#startqueryexecution) |
 | `StartSession` | Creates a session for running calculations within a workgroup. | [operations-2.md](operations-2.md#startsession) |

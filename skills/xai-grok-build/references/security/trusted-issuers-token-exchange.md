@@ -113,7 +113,7 @@ Error format:
 | --- | --- | --- |
 | `grant_type` | Yes | `urn:ietf:params:oauth:grant-type:jwt-bearer` |
 | `client_id` | Yes | The issuer's client key |
-| `assertion` | Yes | The signed assertion JWT |
+| `assertion` | Yes | The signed assertion JWT (the field is `assertion`, not `client_assertion`) |
 | `expires_in` | No | A shorter token lifetime than the mode's maximum, positive whole seconds |
 
 ### Token response fields
@@ -156,9 +156,10 @@ Error format:
 - Assertion rules: the header can contain only `alg`, `kid`, and `typ`; the JWT is at most 8 KiB; 30 seconds of clock skew is allowed; a `jti` can't be reused, so sign a fresh assertion for every exchange; keep server clocks in sync.
 - In member mode pass the `user_...` ID as received; on a team's issuer the user must be a member of that team or an admin of its organization, on an organization's issuer a member of that organization. Only a team's issuer can mint `cli:session`. A token from another trusted issuer exchange can't be the source of a `service_token` exchange.
 - Refresh: no client proof (the refresh token alone is the credential); without `scope` a refresh returns every scope member mode allows; each refresh token works once (store the new one first); each member-mode exchange starts its own chain; a client with no response may resend the same token within 60 seconds, after which presenting a replaced token revokes the member's grant; each new refresh token lasts the issuer's maximum (30 days at most) and never past the grant; every refresh rechecks issuer, refresh setting, membership, tenancy restrictions, and IP allowlists.
+- Use a `cli:session` token as the API key of the CLI or SDK.
 - Branch on `error`, not `error_description`. `invalid_grant` and `invalid_client` return the same description for every assertion cause.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/security/trusted-issuers/token-exchange (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/security/trusted-issuers/token-exchange (retrieved 2026-12-24)
 
 ## Related
 

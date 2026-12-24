@@ -93,10 +93,11 @@ fly config save --app <pg-app-name>
 	port = 5432
 ```
 
-ClickHouse Managed Postgres (verified TLS, caching off):
+ClickHouse Managed Postgres (verified TLS, caching off): upload the CA, enable it for Hyperdrive, then create the configuration.
 
 ```sh
 npx wrangler cert upload certificate-authority --ca-cert postgres-ca.pem --name clickhouse-postgres-ca
+npx cf hyperdrive mtls bind --mtls-certificate-id '<CA_CERTIFICATE_ID>' --enabled
 npx wrangler hyperdrive create clickhouse-postgres --origin-host '<HOSTNAME>' --origin-port '<PORT>' --database '<DATABASE_NAME>' --origin-scheme postgres --origin-user '<USERNAME>' --origin-password '<PASSWORD>' --ca-certificate-id '<CA_CERTIFICATE_ID>' --sslmode verify-full --caching-disabled
 ```
 
@@ -123,7 +124,7 @@ PlanetScale placement hint:
 |----------|-----------------------------|-------|
 | AWS RDS and Aurora | AWS console: **Public access** = **Yes**; VPC security group allowing `<CLOUDFLARE_IP_RANGES>` (from https://www.cloudflare.com/ips/) to port `5432`; Aurora: **Endpoints** > Endpoint name of type `Writer` + Port; RDS: **Connectivity & security** > Endpoint + Port (default `5432`) | Create a less privileged user (SQL above) |
 | Azure Database for PostgreSQL | Settings > Networking > ensure **Public access** > Firewall rules: one rule per range in `<CLOUDFLARE_IP_RANGES>` (from https://www.cloudflare.com/ips/), converted to start/end IPs; Overview > **Server name**; default database `postgres` | Private: use Tunnel |
-| ClickHouse Managed Postgres | ClickHouse Cloud console: **Connect** > **Directly**; copy host, port, database, user, password; download CA (`postgres-ca.pem`) from **Settings** | Requires Wrangler 4.9.0+; use `verify-full` with the instance CA; example disables caching |
+| ClickHouse Managed Postgres | ClickHouse Cloud console: **Connect** > **Directly**; copy host, port, database, user, password; download CA (`postgres-ca.pem`) from **Settings** | Requires Wrangler 4.9.0+, plus `cf` to enable the uploaded CA certificate; use `verify-full` with the instance CA; example disables caching |
 | CockroachDB | CockroachDB Cloud console: **SQL Users** > **Add User** > **Generate & Save Password**; **Connect** > choose user + database (for example `defaultdb`) > **General connection string** | Cloud allows `0.0.0.0/0` by default |
 | Digital Ocean | Dashboard: database **Overview** > **Connection Details** > **Public network** > **Connection string** > show-password | |
 | Fly | Allocate public IPv6 (IPv4 if your ISP lacks IPv6), configure external service in `fly.toml` (above), deploy; connection string form `postgres://{username}:{password}@{public-hostname}:{port}/{database}?options` | |
@@ -140,6 +141,7 @@ PlanetScale placement hint:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/hyperdrive/examples/connect-to-postgres/postgres-database-providers/clickhouse-managed-postgres/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24; only the ClickHouse Managed Postgres steps were re-checked).
 - To let Hyperdrive reach a database, allow Cloudflare IPs (all ranges or the Hyperdrive ranges) or use Cloudflare Tunnel for private databases. Hyperdrive verifies connectivity on creation.
 - Adapted from the official docs: the official AWS RDS/Aurora, Azure and Google Cloud SQL steps open the database to `0.0.0.0/0` (or `0.0.0.0`-`255.255.255.255`). This page uses the placeholder `<CLOUDFLARE_IP_RANGES>` instead: copy the current ranges from https://www.cloudflare.com/ips/ (ranges are not reproduced here). The preferred option for private databases is a private connection (see [connect-private-database-tunnel](./connect-private-database-tunnel.md) or [connect-private-database-vpc](./connect-private-database-vpc.md)), which needs no public exposure.
 - Pages for Neon, Supabase, PlanetScale and Prisma Postgres warn: use a driver such as node-postgres (pg) or Postgres.js to connect directly to the underlying database instead of the vendor serverless driver / client (Neon serverless driver, Supabase JavaScript client, PlanetScale serverless driver, Prisma Accelerate). Hyperdrive performs global pooling and fast query routing by connecting directly.

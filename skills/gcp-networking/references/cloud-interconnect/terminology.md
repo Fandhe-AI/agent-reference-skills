@@ -49,6 +49,7 @@ gcloud compute interconnects locations list --uri
 
 - VLAN attachment capacity by type: Examples of full use of bandwidth: 2 x 10-Gbps connections need a 20-Gbps VLAN attachment; 5 x 10-Gbps connections need a 50-Gbps attachment. Attachments with combined bandwidth above the connection's do not give more bandwidth.
 - Layer 2 vs Layer 3 (Partner): with Layer 2 you configure BGP between your router and Cloud Router; with Layer 3 the service provider does.
+- This page names only the OCI and AWS variants of Partner Cross-Cloud Interconnect; the variant for Microsoft Azure is in public preview since 2026-11-16 (Cloud Interconnect release notes, https://docs.cloud.google.com/network-connectivity/docs/interconnect/release-notes, retrieved 2026-12-24).
 - Without custom advertisements, Cloud Router advertises subnet routes of its region (regional dynamic routing mode) or all regions (global mode), and learned routes are available in the same scope.
 - Treat the pairing key as sensitive until the attachment is configured; it cannot be modified. To get a new key, delete the VLAN attachment and create a new one (this breaks connectivity of that attachment; try it on a disposable resource first).
 - BGP MD5 authentication keys (both peers must use the same key) are secrets: do not commit, share or print them. The pairing key in the example above is an illustrative value from the source.

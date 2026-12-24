@@ -27,6 +27,7 @@ The following table compares the two delivery options.
 | --- | --- | --- | 
 | Destinations | CloudWatch Logs log group, Amazon S3 (JSON or Parquet), or Amazon Data Firehose. The CloudWatch Logs log group delivery can be extended to mirror logs to S3 Tables in Iceberg format. | Amazon S3 bucket (space-delimited text) | 
 | Log format | Structured JSON (log group), JSON or Apache Parquet (Amazon S3), Apache Iceberg (S3 Tables) | Space-delimited text | 
+| Field selection | Yes (choose which optional fields to include) | No (all fields) |
 | Querying | CloudWatch Logs Insights (log group), Amazon Athena or Spark (S3 Tables) | Amazon Athena | 
 | SQL analytics through S3 Tables | Yes (automatic Iceberg mirror) | No (requires ETL) | 
 | Cross-account aggregation | Yes (Amazon S3 and Firehose destinations support cross-account delivery) | No (same account only) | 
@@ -86,7 +87,7 @@ Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-29)
+- Source: https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.html (Markdown twin https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerLogs.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-17)
 - Snippet taken from https://docs.aws.amazon.com/AmazonS3/latest/userguide/enable-server-access-logging.html (retrieved 2026-12-02): the source page has no code, so the bucket policy that grants `s3:PutObject` to the logging service principal (`logging.s3.amazonaws.com`) for server access log delivery is borrowed from the page "Enabling server access logging" of this skill.
 
 ## Related

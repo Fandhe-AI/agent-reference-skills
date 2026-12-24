@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Google Cloud API endpoints: RFC destinations, proxy, Private Service Connect, service map
 
-How the SDK finds Google Cloud API endpoints. By default each API client class holds the global HTTP endpoints of the supported APIs. Use RFC destinations (on-premises or any cloud edition v1.15) or custom endpoints through communication management (SAP BTP edition v1.1) for proxies, Private Service Connect, HTTP compression or region-specific endpoints.
+How the SDK finds Google Cloud API endpoints. By default each API client class holds the global HTTP endpoints of the supported APIs. Use RFC destinations (on-premises or any cloud edition v1.16) or custom endpoints through communication management (SAP BTP edition v1.1) for proxies, Private Service Connect, HTTP compression or region-specific endpoints.
 
 ## Signature / Usage
 
@@ -18,6 +18,8 @@ Use RFC destinations if you route through a proxy server, want the SDK to reach 
 4. **Logon & Security**: **SSL Certificate** set to the option `DFAULT SSL Client (Standard)` (spelled this way in the source).
 5. Optional: proxy, compression, Private Service Connect (below). Save.
 6. Map the destinations to a client key in the service mapping table: `/GOOG/SDK_IMG` (or `SPRO`) > **ABAP SDK for Google Cloud > Basic Settings > Configure Service Mapping** > **New Entries**; for example `Cloud Pub/Sub API v1`.
+
+Version 1.16 and later (on-premises or any cloud edition): the SDK checks authorization object `S_RFC_ADM` with `ACTVT = 03` (display) on each configured `RFCDEST`, so grant it to the dialog and background users who call Google Cloud APIs.
 
 To get the host and path for a service: **ABAP SDK for Google Cloud > Utilities > Get RFC Settings for Google Cloud Services**, specify the Google Cloud service name and **Execute**.
 
@@ -64,12 +66,14 @@ Depending on the authentication method the table has mandatory and recommended e
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (v1.15) and https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/install-config (SAP BTP edition v1.1), retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/install-config (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/addresses/create (gcloud 593.0.0 help); it reserves a Private Service Connect address and its name and IP are the help's examples. The source creates the endpoints in the Google Cloud project without showing commands. The source also shows console click-paths (omitted).
 - For the SAP system on Google Cloud, an RFC destination to the metadata server must use service number `80` (see `troubleshooting-on-premises-or-any-cloud.md`).
 - Private Service Connect belongs to `gcp-networking`.
 - Source inconsistency (host name format): in the SAP BTP edition authentication page the communication system **Host name** is the service key `url` without `https://`, while the regional endpoint example in the SAP BTP edition install page is written `https://asia-east1-pubsub.googleapis.com`. For the custom endpoint above, the source enters this value as **Host name** with that `https://` prefix; the source does not explain the difference, so check the **Check connection** result after saving.
 - The RFC destination steps come from the on-premises or any cloud edition page; the SAP BTP edition page documents only default and custom endpoints.
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/whats-new#version-1-16 (What's new, version 1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0).
 
 ## Related
 

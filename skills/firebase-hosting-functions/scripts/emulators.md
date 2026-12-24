@@ -50,7 +50,7 @@ firebase emulators:start --inspect-functions
 ## Notes
 
 - With a real project ID, products without a running emulator use **production** data.
-- An export can contain test accounts with password hashes. Do not commit it if it comes from real data.
+- An export can contain test accounts with their passwords in plain text (the Auth emulator stores `passwordHash` as `fakeHash:salt=SALT:password=PASSWORD`). Do not commit it if it comes from real data.
 - `--export-on-exit` replaces the earlier export in the directory.
 - Source: https://firebase.google.com/docs/emulator-suite/install_and_configure (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

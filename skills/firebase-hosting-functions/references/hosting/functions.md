@@ -22,7 +22,7 @@ firebase init functions
 
 Replace the contents of `/functions/index.js` with a function that replies with a `BONG` for each hour of the day:
 
-Adapted (not in the official docs): the function is written with the 2nd gen `onRequest` API instead of `firebase-functions/v1`, and the HTML syntax is fixed. The hour is read in the `Europe/London` time zone and converted to a 12-hour count.
+Adapted (not in the official docs): the function is written with the 2nd gen `onRequest` API instead of `firebase-functions/v1`. The hour is read in the `Europe/London` time zone and converted to a 12-hour count.
 ```javascript
 const {onRequest} = require('firebase-functions/https');
 

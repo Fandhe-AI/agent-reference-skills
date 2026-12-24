@@ -33,7 +33,7 @@ const t: Thing = { name: 0 }; // union assignment
 ```
 
 - The source gives no more detail on those two examples than the code and error code 2322.
-- Types and error messages are the same in TypeScript 7.0 as in 6.0 (same errors, locations and messages), per the typescript-go README.
+- The typescript-go README describes type checking in TypeScript 7.0 as having the same errors, locations and messages as 6.0, but `tsc/CHANGES.md` (microsoft/TypeScript `v7.1.2`) lists intentional differences. They include template literal type inference (full Unicode code points), JavaScript and JSDoc checking, omitted arguments for `undefined` / `unknown` / `any` parameters with `"strict": false`, and declaration conflicts; see [TypeScript 7.0](../versions/typescript-7-0.md) for the list. For declaration conflicts: conflicting declarations now consistently error in all contributing sites (TypeScript 6 sometimes reported only one), so some projects with errors previously fully silenced by `--skipLibCheck` now see declaration conflict errors in non-`.d.ts` files. Source: https://github.com/microsoft/TypeScript/blob/v7.1.2/tsc/CHANGES.md (retrieved 2026-12-23).
 
 ## Related
 

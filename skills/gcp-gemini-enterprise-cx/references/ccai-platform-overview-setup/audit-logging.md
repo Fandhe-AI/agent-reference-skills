@@ -23,6 +23,7 @@ protoPayload.serviceName="contactcenteraiplatform.googleapis.com"
 - `UpdateContactCenter` (LRO, Admin Activity): `contactcenteraiplatform.contactCenters.update - ADMIN_WRITE`
 - `GetContactCenter` (Data Access): `contactcenteraiplatform.contactCenters.get - ADMIN_READ`
 - `ListContactCenters` (Data Access): `contactcenteraiplatform.contactCenters.list - ADMIN_READ`
+- `ListPhoneNumbers` (Data Access): `contactcenteraiplatform.contactCenters.get - ADMIN_READ`
 - `QueryContactCenterQuota` (Data Access): `contactcenteraiplatform.contactCenters.queryQuota - ADMIN_READ`
 - `google.cloud.contactcenteraiplatform.v1alpha1.WorkforceScheduling.GenerateShifts` (LRO, Data Access): `contactcenteraiplatform.locations.generateShifts - ADMIN_READ`
 - `google.longrunning.Operations.CancelOperation` (Admin Activity): `contactcenteraiplatform.operations.cancel - ADMIN_WRITE`
@@ -38,7 +39,7 @@ The log filter for a method is `protoPayload.methodName="<fully qualified method
 
 | Permission type | Methods |
 |---|---|
-| `ADMIN_READ` | `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.GetContactCenter` `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.ListContactCenters` `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.QueryContactCenterQuota` `google.cloud.contactcenteraiplatform.v1alpha1.WorkforceScheduling.GenerateShifts` (LRO) `google.longrunning.Operations.GetOperation` `google.longrunning.Operations.ListOperations` |
+| `ADMIN_READ` | `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.GetContactCenter` `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.ListContactCenters` `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.ListPhoneNumbers` `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.QueryContactCenterQuota` `google.cloud.contactcenteraiplatform.v1alpha1.WorkforceScheduling.GenerateShifts` (LRO) `google.longrunning.Operations.GetOperation` `google.longrunning.Operations.ListOperations` |
 | `ADMIN_WRITE` | `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.CreateContactCenter` (LRO) `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.DeleteContactCenter` (LRO) `google.cloud.contactcenteraiplatform.v1alpha1.ContactCenterAiPlatform.UpdateContactCenter` (LRO) `google.longrunning.Operations.CancelOperation` `google.longrunning.Operations.DeleteOperation` |
 
 ## Notes
@@ -51,7 +52,7 @@ The log filter for a method is `protoPayload.methodName="<fully qualified method
 - The source shows the Console and Logs Explorer only.
 - Source: https://docs.cloud.google.com/logging/docs/audit/configure-data-access ("Exempted principals: You can exempt specific principals from having their data accesses recorded."; organization and folder configurations; `allServices`; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/logging/docs/access-control (Grant access to log buckets, `roles/logging.viewer` and `roles/logging.privateLogViewer`; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/audit-logging (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/audit-logging (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/logging/docs/audit/configure-data-access (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenteraiplatform.googleapis.com/$discovery/rest?version=v1alpha1 (Discovery document `contactcenteraiplatform.v1alpha1`, revision 20260423)
 

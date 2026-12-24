@@ -6,6 +6,8 @@ source: https://developers.cloudflare.com/workers/configuration/secrets/
 
 Secrets are a type of binding that attach encrypted text values (API keys, auth tokens) to a Worker. Values are not visible in Wrangler or the dashboard after being defined.
 
+If the Worker calls AWS, Google Cloud, Anthropic, OpenAI, or any other OpenID Connect (OIDC) workload identity provider, use [federated credentials](../federated-credentials/overview.md) (`federated_credentials` or `oidc_tokens`) instead of storing static API keys as secrets. `federated_credentials` authenticates outbound requests outside the Worker's memory without exposing static keys or short-lived tokens to Worker code.
+
 ## Signature / Usage
 
 Adapted (not in the official docs): the database client is created per request inside the handler instead of at the top level; see Notes.
@@ -62,6 +64,7 @@ API_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
 - Access via the `env` parameter of handlers, `import { env } from "cloudflare:workers"`, or `process.env` when Node.js compatibility is enabled. To the Worker, a secret is indistinguishable from an environment variable.
 - `wrangler secret put` / `delete` create a new version and deploy it immediately; with gradual deployments use `wrangler versions secret put` / `delete` and then `wrangler versions deploy`. Wrangler versions before 3.73.0 require `--x-versions`.
 - `--secrets-file` (on `wrangler deploy` or `wrangler versions upload`) takes a JSON or `.env` file, same formats as `wrangler secret bulk`, up to 100 secrets per bulk request for a single version. Secrets not in the file are preserved from the previous version.
+- REST API uploads: you do not need to re-send secret values. Set `keep_bindings: ["secret_text"]` in `metadata`, or add an `inherit` binding with `version_id: "latest"` (https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
 - Dashboard: Workers & Pages > your Worker > Settings > Variables and Secrets > Add (type Secret) > Deploy. Delete via Edit or the delete icon, then Deploy.
 - Validation: the `secrets` configuration property (key spec: cloudflare-wrangler skill; https://developers.cloudflare.com/workers/wrangler/configuration/#secrets-configuration-property) declares required secret names; `wrangler deploy` and `wrangler versions upload` fail if any required secret is missing. Locally, Wrangler loads keys from `.dev.vars` or `.env` that are listed in `secrets.required` or that override an existing entry in `vars`; undeclared keys not in `secrets.required` or `vars` are excluded, and missing required secrets produce a warning.
 - Do not use `vars` (plaintext) for sensitive information.
@@ -71,9 +74,10 @@ API_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
 - Per-environment files `.dev.vars.<environment-name>` / `.env.<environment-name>`: for `.dev.vars.<environment-name>`, only that file is loaded and all secrets must be defined in it. For `.env`, all matching files merge; for default file selection each key takes the value from the highest-precedence file that defines it: `.env.<environment-name>.local` > `.env.<environment-name>` > `.env.local` > `.env`.
 - Process variables: `CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV="false"` disables loading from `.env` when no `.dev.vars` exists; `CLOUDFLARE_INCLUDE_PROCESS_ENV="true"` (with no `.dev.vars`) includes the whole process environment (set it only when no `.dev.vars` file is selected). With the `secrets` property, Wrangler automatically includes matching `secrets.required` keys from `process.env` only when it takes the enabled `.env` path, that is, when no `.dev.vars` (or `.dev.vars.<environment-name>`) file is selected and `CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV` is not `"false"`; if a `.dev.vars` file is selected, shell values in `process.env` do not fill in missing keys, so add all required values to that file or switch to `.env` files.
 - Per-Worker secrets differ from account-level Secrets Store secrets (https://developers.cloudflare.com/secrets-store/, binding: https://developers.cloudflare.com/secrets-store/integrations/workers/).
-- Source: https://developers.cloudflare.com/workers/configuration/secrets/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/configuration/secrets/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
 
 ## Related
 
 - [environment-variables.md](./environment-variables.md)
 - [bindings-overview.md](./bindings-overview.md)
+- [../federated-credentials/overview.md](../federated-credentials/overview.md)

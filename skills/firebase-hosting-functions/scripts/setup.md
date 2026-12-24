@@ -24,7 +24,7 @@ firebase use --add
 firebase use
 ```
 
-`firebase init` asks before it overwrites a file. Read the prompt if the directory already has `firebase.json` or rules files.
+If you run `firebase init` again for a service, it overwrites the section of that service in `firebase.json` with the default configuration. Commit or back up `firebase.json` and rules files first.
 
 ### Install the SDKs
 

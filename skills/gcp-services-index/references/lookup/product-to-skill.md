@@ -14,8 +14,11 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Access Transparency | `gcp-security-compliance` | `axt` |
 | Actions | 対象外 | `actions` |
 | Advisory Notifications | `gcp-foundation` | `advisorynotifications` |
+| Agent Gateway | `gcp-agent-platform` | `agentgateway` |
+| Agent Identity API | `gcp-agent-platform` | `agentidentity` |
 | Agent Platform (Gemini Enterprise Agent Platform) (formerly Vertex AI) | `gcp-agent-platform` | `aiplatform` |
 | Agent Platform SDK for ABAP (formerly Vertex AI SDK for ABAP) | `gcp-sap-apps` | — |
+| Agent Registry | `gcp-agent-platform` | `agentregistry` |
 | Agent Search (formerly Vertex AI Search) | `gcp-agent-search` | `discoveryengine` |
 | AI Commerce Search API | `gcp-ai-apis` | `retail` |
 | AI Edge Portal | 対象外 | `aiedgeportal` |
@@ -37,6 +40,9 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | App Engine | `gcp-run` | `appengine` |
 | App Engine flexible environment | `gcp-run` | `appengineflex` |
 | App Hub | `gcp-devops` | `apphub` |
+| App Hub Endpoint | `gcp-devops` | `apphubendpoint` |
+| App Optimize API | `gcp-devops` | `appoptimize` |
+| App Topology | `gcp-observability` | `apptopology` |
 | Appliance Activation Service | `gcp-hybrid-migration` | `applianceactivation` |
 | Application Design Center | `gcp-devops` | `designcenter` |
 | Artifact Analysis | `gcp-security` | `containeranalysis` |
@@ -45,6 +51,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Assured Workloads | `gcp-security-compliance` | `assuredworkloads` |
 | Audit Manager | `gcp-security-compliance` | `auditmanager` |
 | AutoML | `gcp-agent-platform` | `automl` |
+| Automotive Custom Data | 対象外 | `automotivecustomdata` |
 | Backup and Disaster Recovery | `gcp-storage` | `backupdr` |
 | Backup for GKE | `gcp-gke` | `gkebackup` |
 | Bare Metal Solution | `gcp-compute` | `baremetalsolution` |
@@ -66,13 +73,15 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Binary Authorization | `gcp-security` | `binaryauthorization` |
 | Blockchain Node Engine | 対象外 | `blockchainnodeengine` |
 | Blockchain Validator Manager | 対象外 | `blockchainvalidatormanager` |
-| Browser | 対象外 | `browser` |
+| Browser | `gcp-foundation` | `browser` |
+| Business AI Code | `gcp-agent-platform` | `businessaicode` |
 | Capacity Planner | `gcp-foundation` | `capacityplanner` |
 | Care Studio | 対象外 | `carestudio` |
 | Certificate Authority Service | `gcp-security` | `privateca` |
 | Certificate Manager | `gcp-security` | `certificatemanager` |
 | Chrome Enterprise Premium | `gcp-security` | `beyondcorp` |
 | Client Auth Config | `gcp-foundation` | `clientauthconfig` |
+| Cloud API Registry | `gcp-api-management` | `cloudapiregistry` |
 | Cloud Architecture Center (design guides) | `gcp-architecture` | — |
 | Cloud Asset Inventory | `gcp-foundation` | `cloudasset` |
 | Cloud Autoscaling | `gcp-compute` | `autoscaling` |
@@ -90,6 +99,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Cloud Domains | `gcp-foundation` | `domains` |
 | Cloud Endpoints | `gcp-api-management` | `endpoints` |
 | Cloud Endpoints Portal | 対象外 | `endpointsportal` |
+| Cloud FTP | `gcp-storage` | `ftp` |
 | Cloud Functions (now Cloud Run functions) | `gcp-run` | `cloudfunctions` |
 | Cloud Healthcare API | 対象外 | `healthcare` |
 | Cloud Hub | `gcp-foundation` | `cloudhub` |
@@ -105,6 +115,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Cloud Logging | `gcp-observability` | `logging` |
 | Cloud Monitoring | `gcp-observability` | `monitoring` |
 | Cloud Notifications | `gcp-security-compliance` | `cloudnotifications` |
+| Cloud Number Registry | `gcp-networking` | `cloudnumberregistry` |
 | Cloud Optimization | 対象外 | `cloudoptimization` |
 | Cloud OS Config | `gcp-compute` | `osconfig` |
 | Cloud Profiler | `gcp-observability` | `cloudprofiler` |
@@ -165,6 +176,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Datastream | `gcp-data-pipelines` | `datastream` |
 | Dell EMC Cloud OneFS | `gcp-storage` | `dellemccloudonefs` |
 | Developer Connect | `gcp-devops` | `developerconnect` |
+| Device Run | `gcp-devops` | `devicerun` |
 | Device Streaming API | 対象外 | `devicestreaming` |
 | Dialogflow | `gcp-dialogflow` | `dialogflow` |
 | Discovery Engine | `gcp-agent-search` | `discoveryengine` |
@@ -178,6 +190,8 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Error Reporting | `gcp-observability` | `errorreporting` |
 | Essential Contacts | `gcp-foundation` | `essentialcontacts` |
 | Eventarc | `gcp-messaging-workflows` | `eventarc` |
+| External Exposure | `gcp-security-compliance` | `externalexposure` |
+| Fault Injection Testing | `gcp-security` | `faulttesting` |
 | Filestore | `gcp-storage` | `file` |
 | Financial Services | 対象外 | `financialservices` |
 | Firebase | 対象外 | `firebase` |
@@ -199,22 +213,29 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Firebase In-App Messaging Campaigns | 対象外 | `firebasemessagingcampaigns` |
 | Firebase Mods | 対象外 | `firebasemods` |
 | Firebase Performance Monitoring | 対象外 | `firebaseperformance` |
+| Firebase Phone Number Verification | `gcp-foundation` | `fpnv` |
 | Firebase Realtime Database | 対象外 | `firebasedatabase` |
 | Firebase Remote Config | 対象外 | `cloudconfig` |
 | Firebase Security Rules | 対象外 | `firebaserules` |
 | Firebase Storage | 対象外 | `firebasestorage` |
+| Firebase Telemetry | `gcp-observability` | `firebasetelemetry` |
+| Firebase Telemetry Admin | `gcp-observability` | `firebasetelemetryadmin` |
 | Firebase Test Lab | 対象外 | `cloudtestservice` |
 | Firestore | `gcp-databases-nosql` | `firestore` |
 | Firewall Insights | `gcp-networking` | `firewallinsights` |
 | FleetEngine | 対象外 | `fleetengine` |
+| Flow | 対象外 | `flow` |
 | Fraud Defense (reCAPTCHA Enterprise) (formerly reCAPTCHA Enterprise) | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Game Servers | 対象外 | `gameservices` |
 | GDC Hardware Management API | `gcp-hybrid-migration` | `gdchardwaremanagement` |
+| Gemini API (IAM roles only; for the API itself use the google-gemini-api skill) | `gcp-agent-platform` | `generativelanguage` |
 | Gemini Cloud Assist | `gcp-agent-platform` | `geminicloudassist` |
 | Gemini Code Assist Management | `gcp-agent-platform` | `geminicodeassistmanagement` |
 | Gemini Data Analytics | `gcp-bigquery` | `geminidataanalytics` |
 | Gemini Enterprise Agent Platform | `gcp-agent-platform` | `aiplatform` |
-| Gemini Enterprise for Customer Experience | `gcp-gemini-enterprise-cx` | `ces` |
+| Gemini Enterprise for Customer Experience (now Gemini for customer experience) | `gcp-gemini-enterprise-cx` | `ces` |
+| Gemini for customer experience | `gcp-gemini-enterprise-cx` | `ces` |
+| Gemini for customer experience (formerly Gemini Enterprise for Customer Experience) | `gcp-gemini-enterprise-cx` | `ces` |
 | Gemini for Google Cloud (formerly Duet AI in Google Cloud) | `gcp-agent-platform` | `cloudaicompanion` |
 | Gemini for Google Cloud API | `gcp-agent-platform` | `cloudaicompanion` |
 | GKE Dataplane Management | `gcp-gke` | `gkedataplanemanagement` |
@@ -229,6 +250,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Google Cloud Lakehouse (formerly BigLake) | `gcp-bigquery` | `biglake` |
 | Google Cloud Managed Lustre | `gcp-storage` | `lustre` |
 | Google Cloud Managed Service for Apache Kafka | `gcp-messaging-workflows` | `managedkafka` |
+| Google Cloud MCP servers | `gcp-agent-platform` | `mcp` |
 | Google Cloud Migration Center | `gcp-hybrid-migration` | `migrationcenter` |
 | Google Cloud NetApp Volumes | `gcp-storage` | `netapp` |
 | Google Cloud Observability | `gcp-observability` | `observability` |
@@ -239,13 +261,16 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Google Distributed Cloud | `gcp-gke` | `gkeonprem` |
 | Google Earth | 対象外 | `earth` |
 | Google Earth Engine | 対象外 | `earthengine` |
+| Google Health | 対象外 | `health` |
 | Google Kubernetes Engine | `gcp-gke` | `container` |
 | Google SecOps for SAP | `gcp-sap-apps` | — |
 | Google Security Operations | 対象外 | `chronicle` |
 | Google Security Operations Service Management | 対象外 | `chroniclesm` |
+| Google Threat Intelligence | `gcp-security-compliance` | `threatintelligence` |
 | Google Workspace add-ons | 対象外 | `gsuiteaddons` |
 | Google Workspace Marketplace | 対象外 | `workspacemarketplace` |
 | Hangouts Chat | 対象外 | `chat` |
+| IAM Connectors | `gcp-agent-platform` | `iamconnectors` |
 | Identity and Access Management | `gcp-foundation` | `iam` |
 | Identity Platform | `gcp-foundation` | `identityplatform` |
 | Identity Toolkit | `gcp-foundation` | `identitytoolkit` |
@@ -271,6 +296,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Maps Analytics | 対象外 | `mapsanalytics` |
 | Maps Platform Datasets | 対象外 | `mapsplatformdatasets` |
 | Marketplace Solutions API | 対象外 | `marketplacesolutions` |
+| MCP Toolbox | `gcp-databases-relational` | `mcptoolbox` |
 | Media Asset | `gcp-media-apis` | `mediaasset` |
 | Media CDN (guides; gcloud edge-cache / REST in gcp-networking) | `gcp-load-balancing` | `networkservices` |
 | Memorystore | `gcp-databases-nosql` | `memorystore` |
@@ -282,6 +308,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Multi-Cluster Ingress | `gcp-gke` | `multiclusteringress` |
 | Multi-Cluster Metering | `gcp-gke` | `multiclustermetering` |
 | Multi-Cluster Service Discovery | `gcp-gke` | `multiclusterservicediscovery` |
+| Navigation Connect | 対象外 | `navigationconnect` |
 | Nest Console | 対象外 | `nestconsole` |
 | NetApp Cloud Volumes Service | `gcp-storage` | `netappcloudvolumes` |
 | Network Connectivity Center | `gcp-networking` | `networkconnectivity` |
@@ -304,6 +331,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Policy Controller | `gcp-gke` | `anthospolicycontroller` |
 | Policy Remediator Manager | `gcp-foundation` | `policyremediatormanager` |
 | Policy Simulator | `gcp-foundation` | `policysimulator` |
+| Predefined roles for job functions (role definitions not included) | `gcp-foundation` | `jobfunctions` |
 | Privileged Access Manager | `gcp-security` | `privilegedaccessmanager` |
 | Progressive Rollout | `gcp-devops` | `progressiverollout` |
 | Proximity Beacon | 対象外 | `proximitybeacon` |
@@ -321,7 +349,9 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Resource Settings | `gcp-foundation` | `resourcesettings` |
 | RISC Configuration Service | `gcp-security-compliance` | `riscconfigurationservice` |
 | RISE with SAP on Google Cloud | `gcp-sap` | — |
+| Roads Management Insights | 対象外 | `roads` |
 | Route Optimization | 対象外 | `routeoptimization` |
+| SaaS Config API | `gcp-devops` | `saasconfig` |
 | SaaS Service Management | `gcp-devops` | `saasservicemgmt` |
 | SAP on Google Cloud (SAP HANA, SAP NetWeaver, HA, certified machine types) | `gcp-sap` | — |
 | SecLM | `gcp-agent-platform` | `seclm` |
@@ -339,6 +369,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Service Consumer Management | `gcp-foundation` | `serviceconsumermanagement` |
 | Service Directory | `gcp-networking` | `servicedirectory` |
 | Service Extensions | `gcp-networking` | `networkactions` |
+| Service Extensions | `gcp-networking` | `serviceextensions` |
 | Service Extensions (guides; gcloud service-extensions / REST in gcp-networking) | `gcp-load-balancing` | `networkactions` |
 | Service Management | `gcp-foundation` | `servicemanagement` |
 | Service Networking | `gcp-foundation` | `servicenetworking` |
@@ -349,6 +380,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Speaker ID | 対象外 | `speakerid` |
 | Spectrum Access System (SAS) | 対象外 | `spectrumsas` |
 | Speech-to-Text | `gcp-ai-apis` | `speech` |
+| Storage Batch Operations | `gcp-storage` | `storagebatchoperations` |
 | Storage Insights | `gcp-storage` | `storageinsights` |
 | Storage Transfer Service | `gcp-storage` | `storagetransfer` |
 | Stream | 対象外 | `stream` |
@@ -358,11 +390,13 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Talent Solution | `gcp-ai-apis` | `cloudjobdiscovery` |
 | Telco Automation API | 対象外 | `telcoautomation` |
 | Telemetry API | `gcp-observability` | `telemetry` |
+| Telemetry Management | `gcp-observability` | `telemetrymanagement` |
 | Timeseries Insights API | `gcp-ai-apis` | `timeseriesinsights` |
 | Transcoder API | `gcp-media-apis` | `transcoder` |
 | Transfer Appliance | `gcp-storage` | `transferappliance` |
 | Translation | `gcp-ai-apis` | `cloudtranslate` |
 | Translation Hub | `gcp-ai-apis` | `translationhub` |
+| Universal Ledger | 対象外 | `universalledger` |
 | Vector Search | `gcp-agent-platform` | `vectorsearch` |
 | Vertex AI (now Agent Platform (Gemini Enterprise Agent Platform)) | `gcp-agent-platform` | `aiplatform` |
 | Vertex AI Agent Engine (formerly LangChain on Vertex AI) | `gcp-agent-platform` | `aiplatform` |
@@ -373,9 +407,12 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Visual Inspection AI | `gcp-agent-platform-ml` | `visualinspection` |
 | VM Migration | `gcp-hybrid-migration` | `vmmigration` |
 | Web Security Scanner | `gcp-security-compliance` | `cloudsecurityscanner` |
+| Wiz | `gcp-security-compliance` | `wiz` |
 | Workflows | `gcp-messaging-workflows` | `workflows` |
 | Workload Certificate | `gcp-foundation` | `workloadcertificate` |
+| Workload Identity API | `gcp-foundation` | `workloadidentity` |
 | Workload Manager | `gcp-devops` | `workloadmanager` |
+| Workspace Key Access | `gcp-security-compliance` | `workspacekeyaccess` |
 
 ```bash
 grep -i "<product>" references/lookup/product-to-skill.md
@@ -383,9 +420,9 @@ grep -i "<product>" references/lookup/product-to-skill.md
 
 ## Notes
 
-- 329 IAM service ids as of 2026-11-14.
+- 364 IAM service ids as of 2026-12-23.
 - `—` in the IAM service id column marks design-guide entries (Architecture Center, Well-Architected Framework, enterprise foundations blueprint) and SAP solution guides that have no IAM service.
-- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-12-23)
 
 ## Related
 

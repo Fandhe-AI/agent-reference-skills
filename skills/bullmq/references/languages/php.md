@@ -127,9 +127,9 @@ $queue = new Queue('myQueue', [
 ## Notes
 
 - The PHP package only implements the Queue class (producer side); use Node.js, Python, Elixir, .NET or Rust workers to process the jobs.
-- Repeatable/scheduled jobs (cron patterns) should be created with one of the SDKs that support job schedulers, such as Node.js, Python, Elixir, .NET or Rust. The PHP client is designed for adding individual jobs, not managing schedulers (official note, v6.7.6).
+- Repeatable/scheduled jobs (cron patterns) should be created with one of the SDKs that support job schedulers, such as Node.js, Python, Elixir, .NET or Rust. The PHP client is designed for adding individual jobs, not managing schedulers (official note, v6.9.1).
 - It shares the same Redis data structures as the Node.js, Python, Elixir, .NET and Rust SDKs, which enables polyglot queue processing.
-- Source: https://github.com/taskforcesh/bullmq/blob/v6.7.6/docs/gitbook/php/introduction.md (tag v6.7.6, fetched 2026-11-14).
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/php/introduction.md (tag v6.9.1, fetched 2026-12-23).
 
 ## Related
 

@@ -102,7 +102,7 @@ Adapted (not in the official docs): the source fragment has a stray `"` after th
 - The editor offers a minimap, highlighting, folding and click-to-copy; **Script with Gemini** can generate code.
 - Setting `TaskParameter` improves performance when the integration has multiple large parameters the script does not use. The Console and API procedures use the same two JSON fragments; each is shown once.
 - Quotas and limits: https://docs.cloud.google.com/application-integration/docs/quotas
-- Source: https://docs.cloud.google.com/application-integration/docs/configure-javascript-task (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/application-integration/docs/configure-javascript-task (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

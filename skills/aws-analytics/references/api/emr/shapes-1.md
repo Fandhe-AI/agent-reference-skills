@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json
 ---
 
 # Amazon EMR data types (emr) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `emr`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json#L4453-L4463 (shape `ExecutionEngineType`, lines 4453-4463 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json#L4453-L4463 (shape `ExecutionEngineType`, lines 4453-4463 of the model file, verbatim):
 
 ```json
     "com.amazonaws.emr#ExecutionEngineType": {
@@ -1468,7 +1468,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/emr/service/2009-03-31/emr-2009-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/emr/service/2009-03-31/emr-2009-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 - Source inconsistency: the model documentation of `BlockPublicAccessConfiguration.Classification` says "The classification within a configuration."; the Amazon EMR API Reference (BlockPublicAccessConfiguration) (https://docs.aws.amazon.com/emr/latest/APIReference/API_BlockPublicAccessConfiguration.html, retrieved 2026-12-19) states "When `BlockPublicSecurityGroupRules` is set to `true`, Amazon EMR prevents cluster creation if one of the cluster's security groups has a rule that allows inbound traffic from 0.0.0.0/0 or ::/0 on a port, unless the port is specified as an exception using `PermittedPublicSecurityGroupRuleRanges`."; the Contents section of that page and the request syntax of `PutBlockPublicAccessConfiguration` (https://docs.aws.amazon.com/emr/latest/APIReference/API_PutBlockPublicAccessConfiguration.html, retrieved 2026-12-19) list only `BlockPublicSecurityGroupRules` and `PermittedPublicSecurityGroupRuleRanges` for this structure, while the model also defines `Classification`, `Configurations` and `Properties` on it, with the same text as the members of the model's `Configuration` structure. The table keeps the model text.
 
 ## Related

@@ -70,8 +70,8 @@ firebase dataconnect:sql:grant --role writer --email EMAIL_ADDRESS
 - Declining migrations prevents accidents, but it is not an access boundary. See [IAM roles](./iam-configuration.md).
 - A direct connection needs `roles/cloudsql.client` and a SQL role.
 - Do not change the schema with SQL tools behind SQL Connect. Connectors that no longer fit may stop working.
-- Private IP works with private services access. Instances that only have Private Service Connect are not supported. From outside the VPC network, commands fail with a timeout.
-- Trial instances have no backups, replicas, high availability or private IP. Do not use them for data that you cannot lose.
+- Private IP works with private services access. Instances that only have Private Service Connect are not supported. From outside the VPC network, commands that connect to PostgreSQL fail with a timeout: `sql:setup`, `sql:migrate`, `sql:grant`, and `deploy` with a schema. `firebase init dataconnect`, `sql:diff` and deployments of a connector alone work.
+- Trial instances have no automatic backups, replicas, high availability or private IP. Do not use them for data that you cannot lose.
 - `asia-south1` is not available for trials on the Spark plan.
 - Source: https://firebase.google.com/docs/sql-connect/manage-services-and-databases (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/route-53/service/2013-04-01/route-53-2013-04-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/route-53/service/2013-04-01/route-53-2013-04-01.json
 ---
 
 # Amazon Route 53 data types (route-53) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `route-53`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/route-53/service/2013-04-01/route-53-2013-04-01.json#L14111-L14121 (shape `ReusableDelegationSetLimitType`, lines 14111-14121 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/route-53/service/2013-04-01/route-53-2013-04-01.json#L14129-L14139 (shape `ReusableDelegationSetLimitType`, lines 14129-14139 of the model file, verbatim):
 
 ```json
     "com.amazonaws.route53#ReusableDelegationSetLimitType": {
@@ -404,10 +404,11 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `ap-southeast-6` |  |
 | `us-isob-west-1` |  |
 | `eusc-de-east-1` |  |
+| `sa-west-1` |  |
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/route-53/service/2013-04-01/route-53-2013-04-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/route-53/service/2013-04-01/route-53-2013-04-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
 
 ## Related
 

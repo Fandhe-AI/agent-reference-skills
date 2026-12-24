@@ -29,5 +29,10 @@ vercel deploy-hooks create cms-rebuild --git-branch main
 > **警告**: 削除した Hook URL は無効になり、それを呼び出していた外部システムからの再デプロイが失敗するようになる。事前に `vercel deploy-hooks list` で ID を確認する。
 
 ```sh
-vercel deploy-hooks delete hook_abc123 --yes --non-interactive
+vercel deploy-hooks delete hook_abc123 --confirm-name hook_abc123 --non-interactive
 ```
+
+## Notes
+
+- Source: https://vercel.com/docs/cli/deploy-hooks （`delete` は last verified 2026-12-24）
+- Source: https://vercel.com/docs/cli/release-notes (last verified 2026-12-24)

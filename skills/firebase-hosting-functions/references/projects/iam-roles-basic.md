@@ -28,7 +28,7 @@ Look for `roles/owner`, `roles/editor`, and `roles/viewer`.
 
 ## Notes
 
-- Every project needs a current Owner. Often only Owners can assign roles and manage Analytics properties, and only Owners get notices about billing, legal changes, and deprecations. Firebase Support handles administrative requests only from Owners.
+- Every project needs a current Owner. Often only Owners can assign roles and manage Analytics properties, and often only Owners receive, by default, notices about billing, legal changes, and deprecations. Firebase Support handles administrative requests only from Owners.
 - To send the notices to other people too, set [essential contacts](https://cloud.google.com/resource-manager/docs/managing-notification-contacts).
 - An organization administrator can do many Owner tasks, but may have to assign the Owner role to themselves for some of them.
 - Prefer [predefined roles](./iam-roles-predefined-category.md) for daily work.

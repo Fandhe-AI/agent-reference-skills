@@ -81,6 +81,7 @@ Response (truncated list of languages):
 - Workers AI cannot guarantee that the model responds according to the schema. In extreme cases the error `JSON Mode couldn't be met` is returned and must be handled.
 - JSON Mode currently does not support streaming.
 - Schema validation libraries (zod) belong to zod; the AI SDK `Output.object` route is on the ai-sdk page.
+- Of the models on that official list, only `@cf/meta/llama-3.3-70b-instruct-fp8-fast` is still in the model catalog (pin 41582ade). `@cf/meta/llama-3-8b-instruct`, `@cf/meta/llama-3.1-8b-instruct` and `@hf/nousresearch/hermes-2-pro-mistral-7b` were deprecated on 2026-05-30, `@cf/deepseek-ai/deepseek-r1-distill-qwen-32b` was retired on 2026-11-20 (HTTP `410` / error `5028`), and `@hf/thebloke/deepseek-coder-6.7b-instruct-awq` is not listed (no retirement date found). Sources: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ and https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

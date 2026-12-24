@@ -47,11 +47,11 @@ type DownloadEvent =
 | Name | Type | Description |
 | --- | --- | --- |
 | headers | `HeadersInit` | Headers to send with the update check request. |
-| timeout | `number` | Timeout in milliseconds. |
+| timeout | `number` | Timeout in milliseconds, for the update check only (not the download). |
 | proxy | `string` | Proxy URL used when checking and downloading updates. |
 | target | `string` | Target identifier for the running application, sent to the backend. |
 
-`DownloadOptions`: `headers?: HeadersInit`, `timeout?: number` (milliseconds).
+`DownloadOptions`: `headers?: HeadersInit`, `timeout?: number` (milliseconds). The download has no timeout by default; this value covers the whole download.
 
 `InstallOptions`:
 
@@ -85,6 +85,8 @@ if (update) {
 }
 ```
 - `guest-js/index.ts` is identical at updater-v2.14.0 and updater-v2.14.1.
+- `CheckOptions.timeout` does not carry over to `download` / `downloadAndInstall`: the `Update` returned by the check is created without a timeout (updater-v2.14.1 `src/updater.rs`).
+- Source: https://github.com/tauri-apps/plugins-workspace/blob/updater-v2.14.1/plugins/updater/src/updater.rs (fetched 2026-12-23)
 
 ## Related
 

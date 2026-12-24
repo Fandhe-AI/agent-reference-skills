@@ -17,7 +17,7 @@ Adapted (not in the official docs): removed the trailing `\` after the last flag
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --enable-private-environment \
     --network NETWORK_ID \
@@ -29,7 +29,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --tags TAGS
 ```
@@ -57,7 +57,7 @@ Adapted (not in the official docs): adds `--service-account "SERVICE_ACCOUNT"`, 
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --web-server-allow-ip ip_range=WS_IP_RANGE,description=WS_RANGE_DESCRIPTION
 ```
@@ -88,7 +88,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --env-variables ENV_VARS \
     --airflow-configs CONFIG_OVERRIDES
@@ -122,7 +122,7 @@ Adapted (not in the official docs): removed the trailing comma after `"VAR_NAME"
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --maintenance-window-start 'DATETIME_START' \
     --maintenance-window-end 'DATETIME_END' \
@@ -156,7 +156,7 @@ The source's example REST request specifies a 6-hour maintenance window between 
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --disable-cloud-data-lineage-integration
 ```
@@ -170,7 +170,7 @@ These steps only link to other pages: [Using customer-managed encryption keys](h
 ```bash
 gcloud composer environments create ENVIRONMENT_NAME \
     --location LOCATION \
-    --image-version composer-3-airflow-2.11.1-build.25 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account "SERVICE_ACCOUNT" \
     --labels LABELS
 ```
@@ -245,11 +245,12 @@ Times are in the local time zone of the environment's region, ignoring daylight 
 - Permissive: users who can add or modify DAGs in a custom environment's bucket can run code as the environment's service account and exercise all its permissions.
 - Database retention is enabled by default; it removes DAG run and user session records older than the configured period but keeps the most recent DAG run information.
 - Adapted from the official docs: the networking example ended with `--subnetwork SUBNETWORK_ID \`; the trailing backslash was removed.
-- Corrected from the official docs: the Step 9 gcloud template is `gcloud composer environments create ENVIRONMENT_NAME --location LOCATION --image-version composer-3-airflow-2.11.1-build.25 --web-server-allow-ip ip_range=WS_IP_RANGE,description=WS_RANGE_DESCRIPTION` without `--service-account`. The source's Step 1 says "When you create an environment, you specify a service account" and "You can't change the service account of your environment later", and its filled-in Step 9 example passes `--service-account`; the command here adds `--service-account "SERVICE_ACCOUNT"` as in the other create commands of this page.
+- Corrected from the official docs: the Step 9 gcloud template is `gcloud composer environments create ENVIRONMENT_NAME --location LOCATION --image-version composer-3-airflow-3.3.1-build.16 --web-server-allow-ip ip_range=WS_IP_RANGE,description=WS_RANGE_DESCRIPTION` without `--service-account`. The source's Step 1 says "When you create an environment, you specify a service account" and "You can't change the service account of your environment later", and its filled-in Step 9 example passes `--service-account`; the command here adds `--service-account "SERVICE_ACCOUNT"` as in the other create commands of this page.
 - Corrected from the official docs: the environment variables REST template had `"VAR_NAME": "VAR_VALUE",`; the trailing comma (not valid JSON) was removed.
 - `ENV_VARS`, `CONFIG_OVERRIDES`, `DATETIME_START` and `LABELS` are placeholders; gcloud 593.0.0 rejects them until they are replaced with `NAME=VALUE` pairs, a date/time value and `KEY=VALUE` pairs.
 - The Step 8 to 11 and Step 16 REST bodies are the source's per-step templates and examples, which show only the fields of that step; the same source page says "You must specify an image version for Managed Airflow (Gen 3). By default, Cloud Composer API uses the default image for Managed Airflow (Gen 2)." They are kept verbatim (apart from the Adapted fix) and marked as partial bodies to merge into the Step 2 body in [create-environments.md](./create-environments.md).
 - Omitted: the Console and Terraform forms; the filled-in gcloud examples and the Step 8, 9, 10 REST examples (they put the service account value across several lines inside quotes); the Step 11 and Step 16 REST template bodies (the source's examples, which carry the request line, are shown instead). The omitted environment variables example set `SENDGRID_API_KEY` to the sample value `example-key` as an inline environment variable value.
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-12-24): image version in the create commands and in the quoted Step 9 template.
 
 ## Related
 

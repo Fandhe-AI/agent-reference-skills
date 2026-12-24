@@ -38,7 +38,7 @@ const perf = getPerformance(app);
 
 - These traces cannot have custom metrics or attributes.
 - Interaction to next paint is missing if the user does not interact with the page.
-- First input delay is deprecated. It needs a legacy polyfill and an interaction within 5 seconds of the page load.
+- First input delay is deprecated. It needs a legacy polyfill, and it is recorded only when the user clicks on the page within 5 seconds of the page load.
 - Source: https://firebase.google.com/docs/perf-mon/page-load-traces (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

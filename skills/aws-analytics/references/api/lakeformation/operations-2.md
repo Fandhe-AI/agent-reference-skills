@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json
 ---
 
 # AWS Lake Formation operations (lakeformation) (part 2/2)
@@ -8,13 +8,38 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `lakeformation` (sdkId `LakeFormation`, protocol `restJson1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `SearchDatabasesByLFTags`, built from the `smithy.api#http` trait; no values or body.
+Generated example (not in the official docs): the request line of `AnalyzeAccess`, built from the `smithy.api#http` trait; no values or body.
 
 ```http
-POST /SearchDatabasesByLFTags HTTP/1.1
+POST /AnalyzeAccess HTTP/1.1
 ```
 
 ## Options / Props
+
+### `AnalyzeAccess`
+
+- Returns the effective access of a principal on a resource, and the Lake Formation permissions and row-level security policies that contributed to it.
+- HTTP: `POST /AnalyzeAccess` (success 200)
+- CLI: `aws lakeformation analyze-access`
+- boto3: `analyze_access` (client `lakeformation`)
+- IAM actions: `lakeformation:AnalyzeAccess`
+
+Request (`AnalyzeAccessRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `Principal` | [DataLakePrincipal](shapes-1.md#datalakeprincipal) | body | yes |  | The principal whose access to analyze. |
+| `Groups` | list<string> | body | no | length 1..1 | For an IAM Identity Center principal, the Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that its session uses. Only one role is supported. |
+| `ContextAttributes` | list<[ContextAttribute](shapes-1.md#contextattribute)> | body | no | length 0..50 | Attributes that override the principal's attributes for the analysis. You can specify up to 50 attributes. If you don't specify any, the analysis uses the principal's existing attributes. |
+| `Resource` | [Resource](shapes-1.md#resource) | body | yes |  | The resource on which to analyze access. |
+
+Response (`AnalyzeAccessResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `AccessDecision` | [AccessDecision](shapes-1.md#accessdecision) | body |  | The principal's access on the resource. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`EntityNotFoundException`](shapes-1.md#entitynotfoundexception), [`FederationSourceException`](shapes-1.md#federationsourceexception), [`FederationSourceRetryableException`](shapes-1.md#federationsourceretryableexception), [`GlueEncryptionException`](shapes-1.md#glueencryptionexception), [`InternalServiceException`](shapes-1.md#internalserviceexception), [`InvalidInputException`](shapes-1.md#invalidinputexception), [`OperationTimeoutException`](shapes-1.md#operationtimeoutexception)
 
 ### `SearchDatabasesByLFTags`
 
@@ -301,12 +326,12 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`EntityNo
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lakeformation/service/2017-03-31/lakeformation-2017-03-31.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `SearchTablesByLFTags`: `lakeformation:SearchTablesByLFTags` (linked to https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_SearchTablesByLFTags.html) | `StartTransaction`: `lakeformation:StartTransaction` (linked to https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_StartTransaction.html) | `UpdateLFTag`: `lakeformation:UpdateLFTag` (linked to https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_UpdateLFTag.html) | `UpdateResource`: `lakeformation:UpdateResource` (linked to https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_UpdateResource.html) | `UpdateTableObjects`: `lakeformation:UpdateTableObjects` (linked to https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_UpdateTableObjects.html) | `UpdateTableStorageOptimizer`: `lakeformation:UpdateTableStorageOptimizer` (linked to https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_UpdateTableStorageOptimizer.html).
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/lakeformation/2017-03-31/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
-- Not published (counts for the whole service): the Service Authorization Reference JSON maps 1 operation(s) to a different set of actions (the documentation's set is shown). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/lakeformation/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/lakeformation/2017-03-31/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/lakeformation/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

@@ -77,12 +77,14 @@ Payload:
 
 ## Notes
 
-- Webhooks are configured on the legacy v0 launch request through `webhook.url` and an optional `webhook.secret` (minimum 32 characters); the v1 API lists webhooks as coming soon.
+- Webhooks are configured on the legacy v0 launch request through `webhook.url` and an optional `webhook.secret` (minimum 32 characters); v1 Project chats also take a `webhook`; other v1 webhooks are listed as coming soon.
 - Only `statusChange` events are sent, when an agent reaches `ERROR` or `FINISHED`.
+- Delivery: Grok Build makes up to 3 attempts per webhook, a few seconds apart, and waits 3 seconds for each response. It retries after a timeout, a network error, or any status outside `2xx` and `3xx` except `400`, `401`, `403`, `404`, `405`, and `410`; it doesn't follow or retry redirects. A retry keeps the same `X-Webhook-ID`, so use it to drop duplicates.
+- A Project chat (see [api-endpoints-projects.md](../references/cloud-agents/api-endpoints-projects.md#project-chats)) takes its `webhook` from the request that starts it; a later request reaching the chat by `conversationKey` doesn't change it. One `statusChange` is sent when each run of the chat finishes or errors (including runs your integration didn't start), none when a run starts. The payload has no `summary`; `id` is the chat's agent ID, and it adds `runId` and a `chat` object (`id`, `projectId`, `conversationKey`, the last omitted when none was given). It doesn't carry replies: on `FINISHED`, call Get A Run with `id` and `runId` and read `result`.
 - Always compute the signature over the raw request body before any parsing, return a 2xx quickly, and use HTTPS endpoints.
 - Adapted from the official docs: the official samples compare signatures with `===` / `==`; constant-time comparisons are used here to avoid a timing side channel.
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks (retrieved 2026-12-07)
-- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/v0 (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/webhooks (retrieved 2026-12-24)
+- Source: https://docs.grok.com/build/agents-window/cloud-agent/api/v0 (retrieved 2026-12-24)
 
 ## Related
 

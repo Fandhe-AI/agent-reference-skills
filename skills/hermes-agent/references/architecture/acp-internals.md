@@ -50,8 +50,8 @@ Key files: `acp_adapter/entry.py`, `server.py`, `session.py`, `events.py`, `perm
 
 ## Notes
 
-- `session/close` (`sessionCapabilities.close`) closes one thread: gateway-backed sessions cancel the editor's work and detach (a later `session/load` attaches again); in-process sessions are dropped, interrupting any active turn and committing memory providers.
-- Source: https://hermesagent.com/docs/developer-guide/acp-internals (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
+- `session/close` (`sessionCapabilities.close`) closes one thread: gateway-backed sessions (`GatewayACPAgent`) cancel this editor's work and detach its subscription; the gateway releases the editor's MCP servers and ends the session row once its queue is idle (`end_reason: acp_disconnect`), the transcript stays and a later `session/load` attaches again. In-process sessions (`HermesACPAgent`) are dropped from memory: any active turn is interrupted, the close waits for active turns or mutating commands to release the session, and memory providers are committed via `shutdown_memory_provider`.
+- Source: https://hermesagent.com/docs/developer-guide/acp-internals (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - Gateway terminal projection (`acp_adapter/gateway_server.py`): waits for completion of the exact submitted admission. A cancelled admission returns `stopReason: cancelled`; a failed admission raises an ACP request error rather than reporting `end_turn`; ordinary completion returns `end_turn`. Cancellation while waiting for the model suppresses the local `Operation interrupted: waiting for model response` status message (actual partial assistant text stays visible). Terminal outcomes come from the gateway's structured execution result, not assistant prose or a session-wide cancellation flag.
 - Stdout is reserved for ACP JSON-RPC; logs go to stderr.
 - `thinking_callback` is `None` in the ACP bridge; reasoning is forwarded through `step_callback`. Every ACP tool call reaches a terminal status; calls still open at turn end are marked `failed`.

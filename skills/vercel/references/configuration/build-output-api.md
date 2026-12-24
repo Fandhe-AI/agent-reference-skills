@@ -142,6 +142,9 @@ Image Optimization API endpoint: `/_vercel/image?url=<url>&w=<width>&q=<quality>
 - Daemons: long-running containers that receive no traffic. The `daemons` object is the complete set for the deployment: when the deployment becomes production, Vercel stops every daemon from an earlier deployment that it does not list (an empty or missing `daemons` declares none). Every listed daemon needs a descriptor; Vercel does not build images from the Build Output API (the image must already be in Vercel Container Registry), though `vercel build` builds each daemon's `Dockerfile`, pushes the image and writes the files. Routes cannot target a daemon. Names: lowercase letters separated by `_`, `__` or `-`, max 64 characters
 - Vercel Daemons has been in public beta since 2026-10-15 (changelog)
 - Native dependencies built locally may not match Vercel's Linux x64 build image
+- `crons`: Cron Jobs are a legacy feature that will be migrated to Schedules (public beta, changelog 2026-11-05); existing jobs migrate automatically after June 30, 2027, once Schedules is generally available, with no action required; the `crons` key and `vercel crons` keep working (changelog 2026-12-17)
+- Source: https://vercel.com/docs/schedules/cron-jobs (fetched 2026-12-24)
+- Source: https://vercel.com/changelog/vercel-cron-jobs-will-migrate-to-schedules (fetched 2026-12-24)
 
 ## Related
 

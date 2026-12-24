@@ -8,7 +8,7 @@ Configure server certificate verification (`verify-ca` / `verify-full`) and clie
 
 ## Signature / Usage
 
-Upload a CA certificate and create a configuration:
+Upload a certificate, enable it for Hyperdrive, then create a configuration. Step 1, upload a CA certificate:
 
 ```bash
 cf ssl mtls-certificates create \
@@ -17,15 +17,22 @@ cf ssl mtls-certificates create \
   --name <CUSTOM_NAME_FOR_CA_CERT>
 ```
 
-Copy the certificate `id` from the JSON response, then enable it for Hyperdrive (to disable it later, after removing it from every configuration that references it, run the same command with `--enabled=false`):
+Wrangler:
+
+```sh
+# requires Wrangler 4.9.0 or greater
+npx wrangler cert upload certificate-authority --ca-cert <PATH_TO_CA_PEM_FILE>.pem --name <CUSTOM_NAME_FOR_CA_CERT>
+```
+
+Step 2, enable the certificate for Hyperdrive. This applies to each CA certificate and client certificate, before you use it in a Hyperdrive configuration. Wrangler does not have a command for this step: if you use Wrangler and do not have `cf` installed, run the command with `npx cf` instead.
 
 ```sh
 cf hyperdrive mtls bind \
-  --mtls-certificate-id <YOUR_CA_CERT_ID> \
+  --mtls-certificate-id <CERTIFICATE_ID> \
   --enabled
 ```
 
-Create a configuration with the CA certificate and SSL mode using `cf`:
+Step 3, create a configuration with the CA certificate and SSL mode using `cf`:
 
 ```sh
 cf hyperdrive create \
@@ -42,11 +49,6 @@ cf hyperdrive create \
 
 Wrangler:
 
-```sh
-# requires Wrangler 4.9.0 or greater
-npx wrangler cert upload certificate-authority --ca-cert \<ROUTE_TO_CA_PEM_FILE\>.pem --name \<CUSTOM_NAME_FOR_CA_CERT\>
-```
-
 ```bash
 # PostgreSQL with verify-full
 npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="postgres://user:password@HOSTNAME_OR_IP_ADDRESS:PORT/database_name" --ca-certificate-id <YOUR_CA_CERT_ID> --sslmode verify-full
@@ -61,6 +63,8 @@ Client certificates:
 # requires Wrangler 4.9.0 or greater
 npx wrangler cert upload mtls-certificate --cert client-cert.pem --key client-key.pem --name <CUSTOM_NAME_FOR_CLIENT_CERTIFICATE>
 ```
+
+Then enable the client certificate with the same `cf hyperdrive mtls bind` command (step 2 above) before you create the configuration:
 
 ```bash
 # PostgreSQL
@@ -80,7 +84,10 @@ npx wrangler hyperdrive create <NAME_OF_HYPERDRIVE_CONFIG> --connection-string="
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/ (cloudflare-docs production `9849621`, retrieved 2026-12-10).
+- Source: https://developers.cloudflare.com/hyperdrive/configuration/tls-ssl-certificates-for-hyperdrive/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
+- Uploading a certificate does not make it available to Hyperdrive: enabling it starts deploying it to the Cloudflare network. The `mtls bind` response includes a `binding_status` of `pending_deployment` while the certificate deploys.
+- With an API token, enabling a certificate requires the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. API: [Bind mTLS Certificate](https://developers.cloudflare.com/api/hyperdrive/mtls/methods/bind/).
+- To disable a certificate, run the same command with `--enabled=false`. This fails while a Hyperdrive configuration references the certificate; remove it from those configurations first.
 - By default all configurations are encrypted (`require`/`REQUIRED`); the database must accept TLS.
 - Provide the root or intermediate CA certificate that signed the database certificate. Use the CA bundle for your specific region; a bundle containing more than one CA certificate (for example a global bundle) cannot be used.
 - Client certificates add an authentication factor beyond username/password; the database must be configured to verify client certificates. Files: `client-cert.pem` and its private key.

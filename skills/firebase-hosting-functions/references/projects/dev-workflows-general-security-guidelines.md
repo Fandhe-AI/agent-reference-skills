@@ -35,7 +35,7 @@ exports.restrictToDomain = beforeUserSignedIn((event) => {
 
 | Environment | Practice |
 | --- | --- |
-| Pre-production | Limit who can sign in with a blocking function, and check the user in Security Rules and on the server |
+| Pre-production | Limit who can sign in with a blocking function that allows only users with email addresses of your domain |
 | Pre-production | Share a temporary version of a web app with a [preview URL](../hosting/test-preview-deploy.md). This is **not** an access restriction |
 | Pre-production | Use the [Local Emulator Suite](../emulator-suite/overview.md) if the environment does not have to persist |
 | Pre-production | Set up Security Rules as in production |

@@ -35,11 +35,25 @@ gcloud alloydb clusters create CLUSTER_ID \
 
 | PostgreSQL-compatible version | AlloyDB minor version |
 |---|---|
+| PostgreSQL 19 (Preview) | 19.0 |
 | PostgreSQL 18 (default) | 18.4 |
 | PostgreSQL 17 | 17.10 |
 | PostgreSQL 16 | 16.14 |
 | PostgreSQL 15 | 15.18 |
 | PostgreSQL 14 | 14.23 |
+
+### PostgreSQL 19 (Preview)
+
+PostgreSQL 19 compatibility is a Preview feature: don't use it for clusters that handle production workloads.
+
+| Area | Preview limitation or change |
+|---|---|
+| How to create | Only `gcloud beta alloydb` or the `v1beta` API; not available in the console, the GA `gcloud alloydb` track, Terraform or the `v1` API |
+| Not supported | Logical replication from the standby; in-place major version upgrades; Database Migration Service; migrating from a Cloud SQL backup; the `pg_overexplain` extension. To migrate data to a PostgreSQL 19 cluster, use file-based data export |
+| `REPACK` | New command (including `REPACK (CONCURRENTLY)`) replacing `VACUUM FULL` and `CLUSTER`; set slots with `max_repack_replication_slots` |
+| Changed defaults and flags | `io_method` defaults to `worker` (supports `worker` and `sync`); `jit` is `off`; `standard_conforming_strings` is `on` and read-only; `escape_string_warning` is removed; `default_toast_compression` is `lz4` (was `pglz`); `max_locks_per_transaction` is `128` (was `64`) |
+| GiST on `inet` / `cidr` | The default operator class is built-in `inet_ops` instead of `btree_gist`; drop and recreate existing `btree_gist` indexes on these columns before migrating |
+| Utilities | `pg_dump`, `pg_dumpall` and `pg_upgrade` don't support database, role or tablespace names containing `\r` or `\n` |
 
 ## Notes
 
@@ -52,8 +66,8 @@ gcloud alloydb clusters create CLUSTER_ID \
 - PostgreSQL 16, 17 and 18 compatibility: logical replication from the standby server isn't supported.
 - Some AlloyDB features require a minimum major version; minimum versions are documented per feature.
 - AlloyDB Omni version policies are covered on a separate Omni page and are out of scope here.
-- The borrowed `gcloud alloydb clusters create` snippet puts the password on the command line: gcloud 593.0.0 has no prompt option (`--password` is required), so use a throwaway initial password and change it afterwards, or prefer IAM database authentication (see the cluster creation page's Notes). `POSTGRES_VERSION` takes the gcloud enum `POSTGRES_14`–`POSTGRES_18`.
-- Source: https://docs.cloud.google.com/alloydb/docs/db-version-policies (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- The borrowed `gcloud alloydb clusters create` snippet puts the password on the command line: gcloud 593.0.0 has no prompt option (`--password` is required), so use a throwaway initial password and change it afterwards, or prefer IAM database authentication (see the cluster creation page's Notes). `POSTGRES_VERSION` takes the gcloud enum `POSTGRES_14`–`POSTGRES_18` on the GA track; `POSTGRES_19` needs `gcloud beta alloydb` during Preview.
+- Source: https://docs.cloud.google.com/alloydb/docs/db-version-policies (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/alloydb/docs/cluster-create (borrowed snippet; retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

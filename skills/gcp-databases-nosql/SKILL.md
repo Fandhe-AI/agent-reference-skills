@@ -136,14 +136,14 @@ skills/gcp-databases-nosql/
 | 各 API のメソッド（firestore / datastore / bigtableadmin / redis / memcache） | rest/firestore、rest/datastore、rest/bigtableadmin、rest/redis、rest/memcache | [references/rest/firestore/README.md](references/rest/firestore/README.md)、[references/rest/datastore/README.md](references/rest/datastore/README.md)、[references/rest/bigtableadmin/README.md](references/rest/bigtableadmin/README.md)、[references/rest/redis/README.md](references/rest/redis/README.md)、[references/rest/memcache/README.md](references/rest/memcache/README.md) |
 | REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | 各 API のメッセージ型（firestore / datastore / bigtableadmin / redis / memcache） | rest-schemas/firestore、rest-schemas/datastore、rest-schemas/bigtableadmin、rest-schemas/redis、rest-schemas/memcache | [references/rest-schemas/firestore/README.md](references/rest-schemas/firestore/README.md)、[references/rest-schemas/datastore/README.md](references/rest-schemas/datastore/README.md)、[references/rest-schemas/bigtableadmin/README.md](references/rest-schemas/bigtableadmin/README.md)、[references/rest-schemas/redis/README.md](references/rest-schemas/redis/README.md)、[references/rest-schemas/memcache/README.md](references/rest-schemas/memcache/README.md) |
-| Firestore の概要・インターフェースの選び方・Standard / Enterprise edition の違い・データモデル（documents / collections / subcollections）・データ型 | firestore-overview | [references/firestore-overview/README.md](references/firestore-overview/README.md) |
+| Firestore の概要・インターフェースの選び方・Standard / Enterprise edition の違い・データモデル（documents / collections / subcollections）・データ型・Knowledge Catalog | firestore-overview | [references/firestore-overview/README.md](references/firestore-overview/README.md) |
 | Firestore のロケーション・クォータと制限・ベストプラクティス（ID・hotspot・500/50/5 ルール）・読み書きの内部動作・課金例 | firestore-overview | [references/firestore-overview/README.md](references/firestore-overview/README.md) |
 | Firestore と Datastore の違い・Datastore mode の制約の把握 | firestore-overview、firestore-datastore-mode | [references/firestore-overview/firestore-or-datastore.md](references/firestore-overview/firestore-or-datastore.md)、[references/firestore-datastore-mode/README.md](references/firestore-datastore-mode/README.md) |
-| Firestore データベースの作成・一覧・更新・削除・clone・認証（ADC・impersonation）・emulator・REST API の使い方 | firestore-databases-data | [references/firestore-databases-data/README.md](references/firestore-databases-data/README.md) |
+| Firestore データベースの作成・一覧・更新（data access mode・real-time updates の切替）・削除・clone・認証（ADC・impersonation）・emulator・REST API の使い方 | firestore-databases-data | [references/firestore-databases-data/README.md](references/firestore-databases-data/README.md) |
 | サーバークライアントライブラリで Firestore にデータを書く・読む（クイックスタート）・`orderBy()` / `limit()` | firestore-databases-data | [references/firestore-databases-data/README.md](references/firestore-databases-data/README.md) |
 | Firestore のトランザクション・バッチ書き込み・ドキュメント / フィールド / コレクションの削除・PESSIMISTIC / OPTIMISTIC 同時実行モード | firestore-writes-transactions | [references/firestore-writes-transactions/README.md](references/firestore-writes-transactions/README.md) |
 | Firestore の単一フィールド / 複合インデックス・index exemption・Enterprise edition のインデックス（sparse / unique / text / geo）・複数範囲フィルター | firestore-indexes-queries | [references/firestore-indexes-queries/README.md](references/firestore-indexes-queries/README.md) |
-| Query Explain（`explain` の default / analyze）・Core operations と Pipeline operations の違い | firestore-indexes-queries | [references/firestore-indexes-queries/README.md](references/firestore-indexes-queries/README.md) |
+| Query Explain（`explain` の default / analyze）・Query insights・Core operations と Pipeline operations の違い | firestore-indexes-queries | [references/firestore-indexes-queries/README.md](references/firestore-indexes-queries/README.md) |
 | Firestore Security Rules（match / allow・条件・query・フィールド単位の検証）・ルールのテストとデプロイ | firestore-security | [references/firestore-security/README.md](references/firestore-security/README.md) |
 | Firestore の IAM ロール・IAM Conditions・CMEK・VPC Service Controls | firestore-security | [references/firestore-security/README.md](references/firestore-security/README.md) |
 | Firestore のバックアップ（スケジュール）・復元（新規 / in-place）・PITR・災害復旧計画 | firestore-operations | [references/firestore-operations/README.md](references/firestore-operations/README.md) |
@@ -160,7 +160,7 @@ skills/gcp-databases-nosql/
 | Bigtable の IAM（ロール・instance / table / backup / authorized view への付与）・認証・CMEK | bigtable-security-operations | [references/bigtable-security-operations/README.md](references/bigtable-security-operations/README.md) |
 | Bigtable のバックアップ（standard / hot）・モニタリング・change streams（CDC） | bigtable-security-operations | [references/bigtable-security-operations/README.md](references/bigtable-security-operations/README.md) |
 | Memorystore for Valkey の概念（shard・node・endpoint）・Cluster Mode・ノード仕様・対応バージョン・クォータ・インスタンスの作成と設定・接続（valkey-cli・TLS）・クライアントライブラリ | memorystore-valkey-overview | [references/memorystore-valkey-overview/README.md](references/memorystore-valkey-overview/README.md) |
-| Memorystore for Valkey のネットワーク（Private Service Connect・service connection policy・複数 VPC）・セキュリティモデル | memorystore-valkey-security | [references/memorystore-valkey-security/README.md](references/memorystore-valkey-security/README.md) |
+| Memorystore for Valkey のネットワーク（Private Service Connect・service connection policy・複数 VPC・IPv6 (Preview)）・セキュリティモデル | memorystore-valkey-security | [references/memorystore-valkey-security/README.md](references/memorystore-valkey-security/README.md) |
 | Memorystore for Valkey の IAM ロール・IAM 認証・Basic（token）認証・in-transit encryption（TLS）・CMEK | memorystore-valkey-security | [references/memorystore-valkey-security/README.md](references/memorystore-valkey-security/README.md) |
 | Memorystore for Valkey の高可用性・レプリカ数・RDB / AOF 永続化・バックアップ・クロスリージョンレプリケーション・シャード数 / ノードタイプのスケーリング | memorystore-valkey-ha-persistence | [references/memorystore-valkey-ha-persistence/README.md](references/memorystore-valkey-ha-persistence/README.md) |
 | Memorystore for Valkey のメンテナンスウィンドウ・セルフサービスメンテナンス・バージョンアップグレード・ベストプラクティス・モニタリング・トラブルシューティング・対応 / ブロックされるコマンド | memorystore-valkey-operations | [references/memorystore-valkey-operations/README.md](references/memorystore-valkey-operations/README.md) |
@@ -195,7 +195,9 @@ skills/gcp-databases-nosql/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-16（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin）
+- 取得日: ガイドは 2026-11-16、更新したページは 2026-12-24（`docs.cloud.google.com/<path>.md.txt` の Markdown twin）
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
+- Memorystore for Memcached は非推奨（2027-02-01 以降は新規プロジェクトで作成不可、2029-01-31 停止）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help、IAM roles-permissions reference、`google-api-python-client` 同梱の Discovery document。取得 2026-11-14 / 2026-12-23）。他の 20 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS のみ

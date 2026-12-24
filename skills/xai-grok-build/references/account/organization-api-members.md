@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/account/organizations/organiza
 
 # Organization API: members and sessions
 
-Read organization membership, move members between the teams linked to your organization, and manage members' sign-in sessions. Enterprise only; Organization API key (Basic auth).
+Read organization membership, list the linked teams, move members between the teams linked to your organization, and manage members' sign-in sessions. Enterprise only; Organization API key (Basic auth).
 
 ## Signature / Usage
 
@@ -26,8 +26,8 @@ Response:
       "name": "Alex",
       "organizationRole": "member",
       "teams": [
-        { "teamId": 7, "teamRole": "member" },
-        { "teamId": 8, "teamRole": "owner" }
+        { "teamId": 7, "teamName": "Platform", "teamSlug": "platform", "teamRole": "member" },
+        { "teamId": 8, "teamName": "Mobile", "teamSlug": "", "teamRole": "owner" }
       ]
     },
     {
@@ -36,7 +36,7 @@ Response:
       "name": "Sam",
       "organizationRole": "admin",
       "teams": [
-        { "teamId": 7, "teamRole": "owner" }
+        { "teamId": 7, "teamName": "Platform", "teamSlug": "platform", "teamRole": "owner" }
       ]
     }
   ],
@@ -49,6 +49,13 @@ Response:
     "hasPreviousPage": false
   }
 }
+```
+
+`GET /organizations/teams` (paginated), lists every linked team:
+
+```bash
+curl -X GET "https://api.cursor.com/organizations/teams?page=1&pageSize=50" \
+  -u YOUR_ORGANIZATION_API_KEY:
 ```
 
 `POST /organizations/team-memberships/sync`:
@@ -125,6 +132,7 @@ curl -X POST https://api.cursor.com/organizations/members/12345/sessions/revoke 
 | Method | Path | Scope |
 | --- | --- | --- |
 | GET | `/organizations/members` | `members:read` (or `members:*`, `admin:*`) |
+| GET | `/organizations/teams` | `organization.teams.read` (or legacy `members:read`, `members:*`, `admin:*`) |
 | POST | `/organizations/team-memberships/sync` | `members:*` |
 | GET | `/organizations/members/:userId/sessions` | `members:*` (View member sign-ins permission) |
 | POST | `/organizations/members/:userId/sessions/revoke` | `members:*` (Sign members out permission) |
@@ -138,7 +146,11 @@ curl -X POST https://api.cursor.com/organizations/members/12345/sessions/revoke 
 | `teamId` | number | Return only members of this team. A team that isn't linked to the organization returns an empty page. |
 | `userId` | number \| string | Return only this user. Accepts the numeric user ID or the encoded `user_…` ID that `GET /teams/members` returns. |
 
-Response fields: `members[]` with `id` (number; the team `GET /teams/members` endpoint returns the same user as an encoded `user_…` ID, so the two don't match as strings), `email`, `name`, `organizationRole` (`admin` or `member`, distinct from each team's `teamRole`), `teams[]` (`teamId`, `teamRole`, e.g. `member`, `owner`); and `pagination` (`page`, `pageSize`, `totalCount`, `totalPages`, `hasNextPage`, `hasPreviousPage`).
+Response fields: `members[]` with `id` (number; the team `GET /teams/members` endpoint returns the same user as an encoded `user_…` ID, so the two don't match as strings), `email`, `name`, `organizationRole` (`admin` or `member`, distinct from each team's `teamRole`), `teams[]` (`teamId`, `teamName`, `teamSlug` (empty string when the team has no slug), `teamRole`, e.g. `member`, `owner`); and `pagination` (`page`, `pageSize`, `totalCount`, `totalPages`, `hasNextPage`, `hasPreviousPage`).
+
+### List teams
+
+`page` (default `1`) and `pageSize` (default `50`, capped at 200). Response: `teams[]` (`teamId`, `teamName`, `teamSlug`), sorted by name then ID, plus `pagination` like the member list. Rate limit 20 requests per minute per organization. Pass the returned `teamId` wherever an Organization API route takes a team ID.
 
 ### Sync: request body
 
@@ -181,7 +193,7 @@ List response: `sessions[]` (`sessionId`, `type` (or `unknown`), `createdAt`, `e
 - Revoking all sessions signs the member out everywhere (their whole Grok Build account, every team and organization and personal use); they keep organization membership and can sign in again. Mixing the two revoke forms, adding other fields, or sending `allSessions: false` returns `400`.
 - Session routes are rate limited to 20 requests per minute per organization; every revoke is recorded in the audit log with the API key's name as the actor. The list route is cursor-based.
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin) and from OpenCode Console (opencode-console).
-- Source: https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api (retrieved 2026-12-24)
 
 ## Related
 

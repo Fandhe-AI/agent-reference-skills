@@ -249,6 +249,13 @@ The bundle IDs are the same in both folders, so key MDM policies on the bundle I
 
 Manually install a configuration profile by double-clicking on the `.mobileconfig` profile in Finder and then enabling it in System Preferences under **General** > **Device Management**. Removing the profile from System Preferences will remove the policies from Grok Build. For more information on configuration profiles, refer to Apple's documentation.
 
+### macOS packaging and MDM deployment
+
+On macOS, the bundle name changed to `Grok Build.app` while the executable name is unchanged. Fresh deployments (including tools like Installomator) install `/Applications/Grok Build.app` alongside an existing `/Applications/Cursor.app` rather than replacing it. On first launch, Grok Build prompts users to move `/Applications/Cursor.app` to the Trash, which users without admin rights cannot complete.
+
+- **Clean up legacy `/Applications/Cursor.app` via MDM:** remove it during the MDM deployment that rolls out `/Applications/Grok Build.app`, so non-admin users are not blocked on the cleanup prompt.
+- **Update existing Munki items in place:** keep your existing Munki software item (named `Cursor`) and update it rather than creating a separate `Grok Build` catalog item.
+
 ### Linux policy file
 
 Linux distributions don't have a standardized enterprise policy system like Windows Registry or macOS configuration profiles. Grok Build reads policies from a JSON file to provide equivalent functionality. Linux policy file support is available in Grok Build version 2.0 and later. The policy file is located at `~/.cursor/policy.json`.
@@ -347,12 +354,13 @@ For organizations with non-admin users, the most reliable approach is to manage 
 ## Notes
 
 - Windows policies can be set at the Computer level and the User level; Computer level takes precedence.
-- Grok Build 2.1 renamed the category name to Grok Build in the Group Policy Editor. Old keys still work. Grok Build recommends using the current ADMX policy file.
+- The Group Policy Editor category name remains `Cursor`. Old keys still work. Grok Build recommends using the current ADMX policy file.
+- Although the installed executable remains `Cursor.exe`, endpoint privilege management tools such as CyberArk EPM may require updated policies for Grok Build.
 - Installers pre-2.0 may incorrectly not respect `/SILENT` flags. Future installers (version 2.0 and later) will ensure that silent installs work correctly.
 - Linux: changes to the policy file take effect when Grok Build restarts. The file is monitored for changes, so updates propagate automatically to running instances. If the policy file doesn't exist, Grok Build runs without policy restrictions.
 - FAQ: Linux policies are supported starting with version 2.0 (file-based, `~/.cursor/policy.json`). Environment variables cannot be used in the policy file; it must be a valid JSON file with static values, so use your configuration management tools to generate the file dynamically if needed. If the policy file has invalid JSON, Grok Build logs an error and runs without policy restrictions; check the main process logs for parsing errors. You can find your team ID by clicking on your team name from the [Grok Dashboard](https://grok.com/dashboard).
 - Grok Build administration is a separate product from Claude Code administration (anthropic-claude-code-admin), OpenAI Codex (openai-codex), and OpenCode Console (opencode-console); its permissions, MDM policies, and MCP allowlists are distinct from theirs.
-- Source: https://docs.grok.com/build/agents-window/enterprise/deployment-patterns (retrieved 2026-12-07)
+- Source: https://docs.grok.com/build/agents-window/enterprise/deployment-patterns (retrieved 2026-12-24)
 
 ## Related
 

@@ -8,6 +8,8 @@ Install or update Wrangler, check the version, and authenticate (OAuth login, au
 
 ## Install Wrangler in a project
 
+wrangler 4.173.0 and later require Node.js 22.19.0 or later (source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0).
+
 ```sh
 npm i -D wrangler@latest
 ```

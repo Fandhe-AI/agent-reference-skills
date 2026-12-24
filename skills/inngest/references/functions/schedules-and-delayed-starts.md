@@ -1,4 +1,4 @@
-# Schedules and Delayed Starts
+# Cron, schedules, and delayed starts
 
 Schedule recurring or future work without keeping an app timer running. Inngest stores the schedule or delay and starts the function when due; it works on serverless hosts and survives restarts and redeploys.
 
@@ -49,6 +49,38 @@ await step.sleep("wait-a-moment", "1 hour");
 await step.sleepUntil("wait-for-timestamp", event.data.run_at);
 ```
 
+### Cron event type
+
+Each time a cron schedule fires, Inngest starts the function with an `inngest/scheduled.timer` event. The `inngest/` prefix is reserved for system events, so you do not send this event yourself.
+
+| Field       | Type     | Description                                                 |
+| ----------- | -------- | ----------------------------------------------------------- |
+| `name`      | `string` | Always `"inngest/scheduled.timer"`.                         |
+| `data.cron` | `string` | The cron expression that fired, including any `TZ=` prefix. |
+| `id`        | `string` | The event ID.                                               |
+| `ts`        | `number` | The event timestamp, in Unix milliseconds.                  |
+
+```json
+{
+  "name": "inngest/scheduled.timer",
+  "data": {
+    "cron": "TZ=Europe/Paris 0 9 * * *"
+  },
+  "id": "01JD3QW6E4Z9M8X7Y5V2T1R0PK",
+  "ts": 1763020800000
+}
+```
+
+Read the event in the handler when you need the schedule, or to tell a cron run apart from other triggers on the same function. In TypeScript, the payload type is `ScheduledTimerEventPayload`, and checking `event.name` narrows to it. See [Check which event started a run](https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/event-and-trigger-concepts#check-which-event-started-a-run).
+
+```typescript
+async ({ event }) => {
+  if (event.name === "inngest/scheduled.timer") {
+    console.log(`Started by cron: ${event.data.cron}`);
+  }
+}
+```
+
 ## Options / Props
 
 | Name | Description |
@@ -66,7 +98,7 @@ await step.sleepUntil("wait-for-timestamp", event.data.run_at);
 - A future `ts` does not delay a waiting run that matches the event; the delay happens before the run, not inside it.
 - Choose: cron to repeat on a calendar schedule; future `ts` to start new work once; sleep step to continue the same run later. Sleeps outlast serverless timeouts, restarts, and redeploys.
 - Check the Limits page for current delay allowances.
-- Source: https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/schedules-and-delayed-starts (fetched 2026-10).
+- Source: https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/events-and-triggers/schedules-and-delayed-starts (retrieved 2026-12-24).
 
 ## Related
 

@@ -15,10 +15,11 @@ await worker.close();
 
 ## Notes
 
-- Shutdown behavior and timeout depend on the SDK (v6.7.6 official page). TypeScript, Python, and .NET wait for active jobs to finish without a built-in timeout; in TypeScript, `close()` does not time out by itself, so make sure your jobs finish in a timely manner. Rust's `close(30_000)` waits for up to 30 seconds and aborts unfinished processing when the deadline expires. Elixir waits up to 30 seconds by default; pass `timeout: milliseconds` to choose another deadline, or `force: true` to skip waiting.
+- Shutdown behavior and timeout depend on the SDK (v6.9.1 official page). TypeScript, Python, .NET, and Go wait for active jobs to finish without a built-in timeout; in TypeScript, `close()` does not time out by itself, so make sure your jobs finish in a timely manner. Rust's `close(30_000)` waits for up to 30 seconds and aborts unfinished processing when the deadline expires. Elixir waits up to 30 seconds by default; pass `timeout: milliseconds` to choose another deadline, or `force: true` to skip waiting. In Go, cancelling the context passed to `worker.Run` stops the worker sooner: it cancels the context of every active job, and `Run` returns once their processors have returned.
 - If shutdown ends before active jobs finish (including when `close()` fails or cannot complete), the jobs can be recovered as stalled by other workers (when stalled-job checking is configured).
 - Even after an ungraceful shutdown (for example a forced process kill), BullMQ's stalled mechanism lets a new worker take over the jobs and continue.
 - Before BullMQ 2.0, a `QueueScheduler` was required to detect stalled jobs; it is not needed since 2.0.
+- Source: https://github.com/taskforcesh/bullmq/blob/v6.9.1/docs/gitbook/guide/workers/graceful-shutdown.md (tag v6.9.1, fetched 2026-12-23).
 
 ## シャットダウンのベストプラクティス
 

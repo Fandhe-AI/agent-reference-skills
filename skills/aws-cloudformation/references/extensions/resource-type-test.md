@@ -9,7 +9,7 @@ source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource
 As you model and develop your resource type, you should have the CloudFormation CLI perform tests to ensure that the resource type is behaving as expected during each event in the resource lifecycle. The CloudFormation CLI performs a suite of tests called contract tests to enforce CloudFormation’s [handler contract](https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test-contract.html). Developing and registering your resource type in CloudFormation signifies an agreement that your resource is compliant and doesn't break any framework expectations. All resources that fail contract tests are blocked from publishing into our registry.
 
 > [!IMPORTANT]
-> A new version of the contract tests is available through the `--v2` flag of the `cfn test` command. Going forward, all newly registered resource types must pass contract tests v2 during registration. We recommend that you adopt `cfn test --v2` early to identify and resolve any gaps, though `cfn test` without the flag continues to work as before. To adopt the new tests, you might need to update your test input files in addition to your handler code. The `--v2` flag supports only resource types developed for the Java runtime. For other languages, such as TypeScript and Go, `cfn test` remains functional.
+> A new version of the contract tests is available through the `--v2` flag of the `cfn test` command. Going forward, all newly registered resource types must pass contract tests v2 during registration. We recommend that you adopt `cfn test --v2` early to identify and resolve any gaps, though `cfn test` without the flag continues to work as before. To adopt the new tests, you might need to update your test input files in addition to your handler code. The `--v2` flag supports resource types developed for Java, Python, TypeScript, and Go. Python, TypeScript, and Go require CloudFormation CLI version 0.2.42 or later.
 
 ### Testing resource types locally using AWS SAM
 
@@ -46,13 +46,14 @@ For more information about testing using AWS SAM CLI, see [Testing and debugging
 
 ### Testing resource types using the --v2 flag
 
-Use the `--v2` flag of the `cfn test` command to run the new version of the contract tests in a Docker container. Unlike the default `cfn test` command, `cfn test --v2` doesn't require AWS SAM or a running local Lambda endpoint for resource types using the Java runtime. The test runner loads your handler package directly. The same test suite runs during type registration, so a type that passes locally will pass at registration.
+Use the `--v2` flag of the `cfn test` command to run the new version of the contract tests in a Docker container. For resource types using the Java runtime, `cfn test --v2` doesn't require AWS SAM or a running local Lambda endpoint; the test runner loads your handler package directly. For other runtimes, the test runner invokes your handler through AWS SAM. This is the same behavior as `cfn test`. The same test suite runs during type registration, so a type that passes locally will pass at registration.
 
 **Prerequisites**
 - Docker installed and running. The `--v2` flag is supported on macOS and Linux.
 - A built handler package (`<my-resource-type>.zip`) in your project root — for example, one created by running `cfn submit --dry-run`.
 - Valid AWS credentials and an AWS Region. Contract tests provision real resources in your account.
 - Outbound network access to the Amazon ECR Public Gallery, so the CloudFormation CLI can download the test runner image.
+- For resource types not using Java, `sam local start-lambda` running in another terminal. On Linux, start it with `--host 0.0.0.0` so the test runner container can reach it.
 
 **To run the tests**, from your project root:
 
@@ -66,7 +67,7 @@ If the image can't be downloaded and a previously downloaded copy is available l
 
 As with the default command, the CloudFormation CLI selects the appropriate tests based on the handlers and properties specified in your resource type schema. The CloudFormation CLI reads test input from the files in the `inputs` directory packaged in your handler package. The same `inputs_1_create.json` / `inputs_1_update.json` / `inputs_1_invalid.json` conventions apply. Note that `overrides.json` is not used by `--v2` — specify input data using input files.
 
-Other `cfn test` options, including `--endpoint`, `--function-name`, `--log-group-name`, `--log-role-arn`, and `--docker-image`, apply only to the default command and have no effect when you specify `--v2`. Arguments passed through to pytest after `--` are likewise not used.
+For resource types not using Java, `--endpoint` and `--function-name` identify your running SAM Local Lambda, with the same defaults as `cfn test` (`http://127.0.0.1:3001`, `TypeFunction`). Other `cfn test` options apply only to the default command, including `--log-group-name`, `--log-role-arn`, and `--docker-image`. Arguments passed through to pytest after `--` are likewise not used.
 
 > [!NOTE]
 > Results can differ from registration if your local test runner image is older than the image used at registration, or when handler behavior depends on the Lambda execution environment.
@@ -81,7 +82,10 @@ The following entries describe common failures and how to resolve them.
 Your installed version of the CloudFormation CLI doesn't include the `--v2` flag. Upgrade the CloudFormation CLI to a version that supports contract tests v2, and then run the command again.
 
 Tests fail with `the RQTS local test runner supports Java projects only`
-Your resource type isn't developed for the Java runtime. The `--v2` flag supports only Java resource types, so resource types developed for other languages can't be tested locally.
+Upgrade the CloudFormation CLI to version 0.2.42 or later. Earlier versions support only Java resource types with `--v2`.
+
+Tests fail with `no SAM Local Lambda is answering`
+Start `sam local start-lambda` from your project root in another terminal, or pass `--endpoint` if it listens on another port. On Linux, start it with `--host 0.0.0.0`.
 
 Tests fail during setup with an expired token error
 Contract tests use your existing credentials if they're already temporary credentials, so an expired session isn't detected until the tests begin provisioning resources. Refresh your credentials and run the command again.
@@ -394,7 +398,7 @@ For more information about testing using the AWS SAM CLI, see [Testing and Debug
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test.md; retrieved 2026-12-02; guide Document history latest entry 2023-12-08)
+- Source: https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test.html (Markdown twin https://docs.aws.amazon.com/cloudformation-cli/latest/userguide/resource-type-test.md; retrieved 2026-12-24; guide Document history latest entry 2023-12-08)
 - The `{{...}}` markers in the code blocks are not all the same kind. `{{SubnetExport}}` is a reference to a stack export that the CloudFormation CLI resolves when it runs the tests, so keep it as written and make sure the export exists. `{{resolve:service-name:reference-key}}` is a CloudFormation dynamic reference that is resolved at run time and must be kept. `{{n}}` in the file-naming conventions is the placeholder to replace with an integer.
 - Source inconsistency: the page opening says that all newly registered resource types must pass contract tests v2 during registration, while the older text on the same page says contract tests are not run during private type registration unless the type name contains one of the namespaces `aws`, `amzn`, `alexa`, `amazon`, `awsquickstart`. The source does not reconcile the two; treat the namespace condition as the documented behavior of the default `cfn test` flow, treat the v2 requirement as stated for newly registered types, and confirm the current behavior against the official page before relying on either.
 - Caution: the JSON examples are shown as in the source and are not valid JSON as written (the `credentials` examples contain `#` comment lines, and one output example uses `<...>` type placeholders).

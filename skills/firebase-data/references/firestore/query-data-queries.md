@@ -199,6 +199,7 @@ querySnapshot.forEach((doc) => {
 ## Notes
 
 - Adapted: the official Web example passes `[['west_coast'], ['east_coast']]` to `array-contains-any`, which compares array elements with arrays. The official Node.js example and the description (arrays containing `west_coast` or `east_coast`) use a flat list.
+- The limits on the number of values, and on `array-contains` together with `array-contains-any`, apply only to Standard edition.
 - `!=` and `not-in` can match many documents; bound them with `limit` or pagination.
 - A field "exists" when set to any value, including `""`, `null` and `NaN`.
 - Combining equality with `<`, `<=`, `>`, `!=` requires a composite index.

@@ -68,4 +68,5 @@ Domain local groups; dropping logins by users from trusted domains (do it as a m
 ## Related
 
 - [configure-ad.md](./configure-ad.md)
+- [cmad.md](./cmad.md) (customer-managed Active Directory)
 - [users.md](./users.md)

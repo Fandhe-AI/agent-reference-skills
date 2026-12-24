@@ -19,6 +19,7 @@ Desktop : http://127.0.0.1:3845/mcp
 - Generate code from selected Figma frames with design context (variables, components, layout)
 - Write native Figma content (frames, components, variables, auto layout) directly from MCP clients in Figma Design, FigJam, and Figma Slides (remote only)
 - Send UI: turn live UI from your browser (production, staging, localhost) into editable design layers in Figma Design (remote only, select clients)
+- Read and summarize comment threads in Figma Design, FigJam, Figma Slides, and Figma Make files with `get_comments`, or use the feedback when implementing changes (remote only; Can view access or higher)
 - Retrieve FigJam resources for use in code generation workflows
 - Retrieve Make file resources for prototype-to-production transitions
 - Leverage Code Connect for consistency between generated code and actual components
@@ -46,13 +47,13 @@ Also listed: Android Studio (desktop and remote, no write), Augment Code, Factor
 ## Notes
 
 - Only MCP clients listed in the [Figma MCP Catalog](https://www.figma.com/mcp-catalog) can connect to the Figma MCP Server
-- Write to canvas is in beta and currently free; will eventually become a usage-based paid feature
 - Writing outside your drafts requires the remote server and a Full seat (the desktop server doesn't support writing)
 - Figma for Government supports the desktop server only
 - The MCP server and Figma Agent can access fonts uploaded to your account
 - Installing Figma skills for your MCP client is recommended for reliable write-to-Figma workflows; skills package recommended workflows and do not add new capabilities
 - The official Overview page has no code examples; for client configuration examples see Remote Server Installation and Desktop Server Installation
 - Usage and rate limits are covered in Plans, access, and permissions
+- Source: https://developers.figma.com/docs/figma-mcp-server/ (fetched 2026-12-24)
 
 ## Related
 

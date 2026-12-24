@@ -4,7 +4,7 @@ source: https://docs.grok.com/build/agents-window/models/claude-sonnet-5-6
 
 # Claude Sonnet 5.6
 
-Claude Sonnet 5.6 is Anthropic's latest medium-tier model and the successor to [Claude Sonnet 5.5](./claude-sonnet-5-5.md). It keeps Sonnet 5.5's per-token pricing and supports a 300k default context window, up to 1M tokens in Max Mode, up to 128k output tokens per response, and image inputs (including images returned by tools). For peak quality on the hardest tasks, use [Claude Opus 5.6](./claude-opus-5-6.md).
+Claude Sonnet 5.6 is Anthropic's latest medium-tier model and the successor to Claude Sonnet 5.5. It keeps Sonnet 5.5's per-token pricing and supports a 300k default context window, up to 1M tokens in Max Mode, up to 128k output tokens per response, and image inputs (including images returned by tools). For peak quality on the hardest tasks, use [Claude Opus 5.6](./claude-opus-5-6.md).
 
 ## Signature / Usage
 

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json
+source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json
 ---
 
 # Amazon OpenSearch Service operations (opensearch) (part 2/2)
@@ -8,13 +8,169 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Operations of `opensearch` (sdkId `OpenSearch`, protocol `restJson1`), from the Smithy model. Nested types link to `shapes-N.md`.
 
-Generated example (not in the official docs): the request line of `GetMigration`, built from the `smithy.api#http` trait; no values or body.
+Generated example (not in the official docs): the request line of `CancelIngestionJob`, built from the `smithy.api#http` trait; no values or body.
 
 ```http
-GET /2021-01-01/opensearch/app-migrations/{migrationId} HTTP/1.1
+POST /2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel HTTP/1.1
 ```
 
 ## Options / Props
+
+### `CancelIngestionJob`
+
+- Cancels an in-progress ingestion job. Documents that were already indexed before the cancellation remain in the index.
+- HTTP: `POST /2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}/cancel` (success 200)
+- CLI: `aws opensearch cancel-ingestion-job`
+- boto3: `cancel_ingestion_job` (client `opensearch`)
+- IAM actions: `es:CancelIngestionJob`
+
+Request (`CancelIngestionJobRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion job belongs to. |
+| `IngestionJobId` | string | uri | yes | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion job to cancel. |
+
+Response (`CancelIngestionJobResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionJobId` | string | body | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the cancelled ingestion job. |
+| `DomainName` | string | body | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion job belongs to. |
+| `IngestionJobName` | string | body | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the cancelled ingestion job. |
+| `Status` | [IngestionJobStatus](shapes-3.md#ingestionjobstatus) | body |  | The current status of the ingestion job. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
+
+### `CreateIngestionJob`
+
+- Creates an ingestion job that performs a one-time bulk ingestion of data from an Amazon S3 bucket into an index in an OpenSearch Service domain. An ingestion job scans the source bucket, indexes the documents it finds, and then completes. To continuously ingest new data as it arrives, use `CreateIngestionStream` instead.
+- HTTP: `POST /2021-01-01/opensearch/domain/{DomainName}/ingestionJob` (success 200)
+- CLI: `aws opensearch create-ingestion-job`
+- boto3: `create_ingestion_job` (client `opensearch`)
+- IAM actions: `es:AddTags`, `es:CreateIngestionJob`
+
+Request (`CreateIngestionJobRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain to ingest data into. |
+| `IngestionJobName` | string | body | yes | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the ingestion job. The name must be unique within the domain. |
+| `IndexName` | string | body | yes | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index to ingest documents into. |
+| `FailureIndexName` | string | body | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index where documents that fail to be ingested are recorded. |
+| `Source` | [IngestionJobSource](shapes-3.md#ingestionjobsource) | body | yes |  | The Amazon S3 source to ingest data from. |
+| `TagList` | list<[Tag](shapes-2.md#tag)> | body | no |  | A list of tags to add to the ingestion job upon creation. You can specify up to 50 tags. |
+
+Response (`CreateIngestionJobResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionJobDetail` | [IngestionJobDetail](shapes-3.md#ingestionjobdetail) | body |  | Details about the created ingestion job. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DependencyFailureException`](shapes-1.md#dependencyfailureexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-2.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
+
+### `CreateIngestionStream`
+
+- Creates an ingestion stream that continuously ingests data from Amazon S3 buckets into an index in an OpenSearch Service domain. An ingestion stream processes Amazon S3 event notifications delivered to an Amazon SQS queue and ingests new objects as they arrive. The stream continues to ingest data until you delete it. To perform a one-time bulk ingestion instead, use `CreateIngestionJob`.
+- HTTP: `POST /2021-01-01/opensearch/domain/{DomainName}/ingestionStream` (success 200)
+- CLI: `aws opensearch create-ingestion-stream`
+- boto3: `create_ingestion_stream` (client `opensearch`)
+- IAM actions: `es:AddTags`, `es:CreateIngestionStream`, `iam:PassRole`
+
+Request (`CreateIngestionStreamRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain to ingest data into. |
+| `IngestionStreamName` | string | body | yes | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the ingestion stream. The name must be unique within the domain. |
+| `IndexName` | string | body | yes | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index to ingest documents into. |
+| `FailureIndexName` | string | body | no | length 1..255; pattern `^([a-z0-9][a-z0-9._-]*\|\.[a-z0-9_-][a-z0-9._-]*\|\.\.[a-z0-9._-]+)$` | The name of the index where documents that fail to be ingested are recorded. |
+| `Source` | [IngestionStreamSource](shapes-3.md#ingestionstreamsource) | body | yes |  | The Amazon S3 source to ingest data from, including the Amazon SQS queue that receives Amazon S3 event notifications. |
+| `RoleArn` | string | body | yes | length 20..2048; pattern `^arn:aws[a-z-]*:iam::\d{12}:role/.+$` | The Amazon Resource Name (ARN) of the IAM role that OpenSearch Service assumes to read data from the source. You must use a role that is in the same account as the domain. |
+| `TagList` | list<[Tag](shapes-2.md#tag)> | body | no |  | A list of tags to add to the ingestion stream upon creation. You can specify up to 50 tags. |
+
+Response (`CreateIngestionStreamResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionStreamDetail` | [IngestionStreamDetail](shapes-3.md#ingestionstreamdetail) | body |  | Details about the created ingestion stream. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DependencyFailureException`](shapes-1.md#dependencyfailureexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`LimitExceededException`](shapes-1.md#limitexceededexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ServiceQuotaExceededException`](shapes-2.md#servicequotaexceededexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
+
+### `DeleteIngestionStream`
+
+- Deletes an ingestion stream. Documents that were already indexed by the stream remain in the index.
+- HTTP: `DELETE /2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}` (success 200)
+- CLI: `aws opensearch delete-ingestion-stream`
+- boto3: `delete_ingestion_stream` (client `opensearch`)
+- IAM actions: `es:DeleteIngestionStream`
+- Idempotent
+
+Request (`DeleteIngestionStreamRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion stream belongs to. |
+| `IngestionStreamId` | string | uri | yes | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion stream to delete. |
+
+Response (`DeleteIngestionStreamResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionStreamId` | string | body | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the deleted ingestion stream. |
+| `DomainName` | string | body | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion stream belonged to. |
+| `IngestionStreamName` | string | body | length 3..32; pattern `^[a-z][a-z0-9-]*$` | The name of the deleted ingestion stream. |
+| `Status` | [IngestionStreamStatus](shapes-3.md#ingestionstreamstatus) | body |  | The current status of the ingestion stream. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`ConflictException`](shapes-1.md#conflictexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
+
+### `GetIngestionJob`
+
+- Returns information about an ingestion job, including its configuration, status, and processing state.
+- HTTP: `GET /2021-01-01/opensearch/domain/{DomainName}/ingestionJob/{IngestionJobId}` (success 200)
+- CLI: `aws opensearch get-ingestion-job`
+- boto3: `get_ingestion_job` (client `opensearch`)
+- IAM actions: `es:GetIngestionJob`
+- Read-only
+
+Request (`GetIngestionJobRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion job belongs to. |
+| `IngestionJobId` | string | uri | yes | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion job to retrieve. |
+
+Response (`GetIngestionJobResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionJobDetail` | [IngestionJobDetail](shapes-3.md#ingestionjobdetail) | body |  | Details about the requested ingestion job. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
+
+### `GetIngestionStream`
+
+- Returns information about an ingestion stream, including its configuration, status, and processing state.
+- HTTP: `GET /2021-01-01/opensearch/domain/{DomainName}/ingestionStream/{IngestionStreamId}` (success 200)
+- CLI: `aws opensearch get-ingestion-stream`
+- boto3: `get_ingestion_stream` (client `opensearch`)
+- IAM actions: `es:GetIngestionStream`
+- Read-only
+
+Request (`GetIngestionStreamRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain that the ingestion stream belongs to. |
+| `IngestionStreamId` | string | uri | yes | length 20..64; pattern `^[a-z0-9]+$` | The unique identifier of the ingestion stream to retrieve. |
+
+Response (`GetIngestionStreamResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionStreamDetail` | [IngestionStreamDetail](shapes-3.md#ingestionstreamdetail) | body |  | Details about the requested ingestion stream. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
 
 ### `GetMigration`
 
@@ -319,6 +475,60 @@ Response (`ListDomainsForPackageResponse`):
 | `NextToken` | string | body |  | When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Send the request again using the returned token to retrieve the next page. |
 
 Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`BaseException`](shapes-1.md#baseexception), [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ValidationException`](shapes-3.md#validationexception)
+
+### `ListIngestionJobs`
+
+- Returns a list of ingestion jobs in a domain.
+- HTTP: `GET /2021-01-01/opensearch/domain/{DomainName}/ingestionJobs` (success 200)
+- CLI: `aws opensearch list-ingestion-jobs`
+- boto3: `list_ingestion_jobs` (client `opensearch`)
+- IAM actions: `es:ListIngestionJobs`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `IngestionJobSummaries`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListIngestionJobsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain to list ingestion jobs for. |
+| `MaxResults` | integer | query `maxResults` | no | range 1..100 | The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use `nextToken` to get the next page of results. |
+| `NextToken` | string | query `nextToken` | no |  | If your initial `ListIngestionJobs` operation returns a `nextToken`, you can include the returned `nextToken` in subsequent `ListIngestionJobs` operations, which returns results in the next page. |
+
+Response (`ListIngestionJobsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionJobSummaries` | list<[IngestionJobSummary](shapes-3.md#ingestionjobsummary)> | body |  | Summary information about each ingestion job. |
+| `NextToken` | string | body |  | When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
+
+### `ListIngestionStreams`
+
+- Returns a list of ingestion streams in a domain.
+- HTTP: `GET /2021-01-01/opensearch/domain/{DomainName}/ingestionStreams` (success 200)
+- CLI: `aws opensearch list-ingestion-streams`
+- boto3: `list_ingestion_streams` (client `opensearch`)
+- IAM actions: `es:ListIngestionStreams`
+- Paginated: inputToken `NextToken`, outputToken `NextToken`, items `IngestionStreamSummaries`, pageSize `MaxResults`
+- Read-only
+
+Request (`ListIngestionStreamsRequest`):
+
+| Name | Type | In | Required | Constraints | Description |
+|---|---|---|---|---|---|
+| `DomainName` | string | uri | yes | length 3..28; pattern `^[a-z][a-z0-9\-]+$` | The name of the domain to list ingestion streams for. |
+| `MaxResults` | integer | query `maxResults` | no | range 1..100 | The maximum number of results to return. Valid values are 1 to 100. If you don't specify a value, the default is 100. You can use `nextToken` to get the next page of results. |
+| `NextToken` | string | query `nextToken` | no |  | If your initial `ListIngestionStreams` operation returns a `nextToken`, you can include the returned `nextToken` in subsequent `ListIngestionStreams` operations, which returns results in the next page. |
+
+Response (`ListIngestionStreamsResponse`):
+
+| Name | Type | In | Constraints | Description |
+|---|---|---|---|---|
+| `IngestionStreamSummaries` | list<[IngestionStreamSummary](shapes-3.md#ingestionstreamsummary)> | body |  | Summary information about each ingestion stream. |
+| `NextToken` | string | body |  | When `nextToken` is returned, there are more results available. The value of `nextToken` is a unique pagination token for each page. Make the call again using the returned token to retrieve the next page. |
+
+Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`DisabledOperationException`](shapes-1.md#disabledoperationexception), [`InternalException`](shapes-1.md#internalexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`ThrottlingException`](shapes-2.md#throttlingexception), [`ValidationException`](shapes-3.md#validationexception)
 
 ### `ListInsights`
 
@@ -1177,11 +1387,11 @@ Errors: [`BaseException`](shapes-1.md#baseexception), [`DisabledOperationExcepti
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/opensearch/2021-01-01/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/opensearch/service/2021-01-01/opensearch-2021-01-01.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/opensearch/2021-01-01/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published (counts for the whole service): the Service Authorization Reference JSON maps 1 operation(s) to a different set of actions (the documentation's set is shown). The JSON states no license, so it is used only for a local cross-check and nothing from it is shown.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/opensearch/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/opensearch/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
 
 ## Related
 

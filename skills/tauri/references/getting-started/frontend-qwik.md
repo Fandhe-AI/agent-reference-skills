@@ -54,7 +54,6 @@ npm run tauri dev
 
 - The source's `// tauri.conf.json` first line is a docs code-block title, not part of the file; it is moved out of the fence so the JSON parses.
 - Added the `tauri` script step; the source runs `npm run tauri` without defining it.
-- The page source omits the comma after the `devUrl` line in its JSON example; it is added above so the snippet is valid JSON.
 - Tauri-side integration settings only; Qwik itself has no dedicated skill here. Vite: vite skill.
 
 ## Related

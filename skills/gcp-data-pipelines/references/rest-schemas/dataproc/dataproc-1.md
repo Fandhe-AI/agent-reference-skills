@@ -365,6 +365,11 @@ Message types referenced by the methods listed under `references/rest/dataproc/`
 - Native SQL Execution Data
 - Version: v1
 
+### `FieldVisibility`
+
+- Visibility rules for individual tool parameters (fields). This allows producers to hide specific fields in tools/list and tools/call.
+- Version: v1
+
 ### `FlexibleInstanceGroupConfig`
 
 - The configuration for High Obtainability (HO) flexible instance groups. Flexible instance group configs serve as the single source of truth for desired state.
@@ -612,6 +617,11 @@ Message types referenced by the methods listed under `references/rest/dataproc/`
 ### `ManagedGroupConfig`
 
 - Specifies the resources used to actively manage an instance group.
+- Version: v1
+
+### `McpToolVisibility`
+
+- Profile describing the visibility restriction of an MCP tool. Key: "google.com/tool.profiles/visibility.restriction"
 - Version: v1
 
 ### `MemoryMetrics`
@@ -1355,6 +1365,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `fallbackNode` | string | Optional. Fallback node information. |
 | `fallbackReason` | string | Optional. Fallback to Spark reason. |
 
+### `FieldVisibility` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `restriction` | string | The visibility restriction labels for this field (comma-separated). |
+| `selector` | string | The name of the parameter in the input_schema or output_schema. |
+
 ### `FlexibleInstanceGroupConfig` fields
 
 | Field | Type | Description |
@@ -1835,6 +1852,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `instanceGroupManagerUri` | string | Output only. The partial URI to the instance group manager for this group. E.g. projects/my-project/regions/us-central1/instanceGroupManagers/my-igm. |
 | `instanceTemplateName` | string | Output only. The name of the Instance Template used for the Managed Instance Group. |
 
+### `McpToolVisibility` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `fieldVisibility` | `array<FieldVisibility>` | A list of field-level visibility restrictions. |
+| `visibilityEnforcementStrategy` | string enum | The strategy used to enforce visibility restrictions. DO NOT USE. This field is not yet implemented. Values: `VISIBILITY_ENFORCEMENT_STRATEGY_UNSPECIFIED`, `COMBINE`, `OVERRIDE`. |
+| `visibilityRestriction` | string | The visibility restriction labels for the tool itself (e.g., "PRODUCER_DEFINED_PREVIEW"). Multiple labels can be provided as a comma-separated string. |
+
 ### `MemoryMetrics` fields
 
 | Field | Type | Description |
@@ -1918,7 +1943,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1 of `dataproc` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dataproc.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dataproc.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1 of `dataproc` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/dataproc.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261201) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/dataproc.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: the link https://cloud.google.com//dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_cluster_data has a double slash after the host name; this page shows it as https://cloud.google.com/dataproc/docs/concepts/configuring-clusters/customer-managed-encryption#use_cmek_with_cluster_data.
 - Corrected from the source proto: the label key and value regular expressions of `ManagedCluster.labels` and `OrderedJob.labels` lost their bracket expressions in the Discovery document (shown as `\p{Ll}\p{Lo}{0,62}` and `\p{Ll}\p{Lo}\p{N}_-{0,63}`); the proto comments read `[\p{Ll}\p{Lo}][\p{Ll}\p{Lo}\p{N}_-]{0,62}` and `[\p{Ll}\p{Lo}\p{N}_-]{0,63}` (`google/cloud/dataproc/v1/workflow_templates.proto`, https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/cloud/dataproc/v1/workflow_templates.proto, commit `97f6460`, retrieved 2026-11-28).
 - Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.

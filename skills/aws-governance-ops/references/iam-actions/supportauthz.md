@@ -8,6 +8,64 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `supportauthz:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `supportauthz` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/awssupport/latest/user/support-authorization-getting-started.html (lines 70-122 of its Markdown twin https://docs.aws.amazon.com/awssupport/latest/user/support-authorization-getting-started.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "supportauthz:CreateSupportPermit",
+                "supportauthz:RegisterKey",
+                "supportauthz:DeleteSupportPermit",
+                "supportauthz:GetSupportPermit",
+                "supportauthz:ListSupportPermits",
+                "supportauthz:ListSupportPermitRequests",
+                "supportauthz:RejectSupportPermitRequest",
+                "supportauthz:GetAction",
+                "supportauthz:ListActions"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "kms:DescribeKey"
+            ],
+            "Resource": "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+            "Condition": {
+                "StringEquals": {
+                    "kms:ViaService": "supportauthz.us-east-1.amazonaws.com"
+                }
+            }
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "kms:CreateGrant"
+            ],
+            "Resource": "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+            "Condition": {
+                "StringEquals": {
+                    "kms:ViaService": "supportauthz.us-east-1.amazonaws.com",
+                    "kms:RetiringServicePrincipal": "us-east-1.supportauthz.amazonaws.com",
+                    "kms:GranteeServicePrincipal": "us-east-1.supportauthz.amazonaws.com"
+                },
+                "ForAllValues:StringEquals": {
+                    "kms:GrantOperations": [
+                        "DescribeKey",
+                        "GetPublicKey",
+                        "Sign"
+                    ]
+                }
+            }
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -60,8 +118,8 @@ Use `supportauthz:<Action>` in the `Action` element of an IAM policy. The tables
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_supportauthz.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (2 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `supportauthz:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_supportauthz.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/awssupport/latest/user/support-authorization-getting-started.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/awssupport/latest/user/support-authorization-getting-started.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related

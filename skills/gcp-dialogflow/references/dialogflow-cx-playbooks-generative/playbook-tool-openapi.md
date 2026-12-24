@@ -122,6 +122,7 @@ The internal schema reference `@dialogflow/sessionId` can be used as a parameter
 - Parameters defined by the OpenAPI schema support the data types `string`, `number`, `integer`, `boolean` and `array`; the `object` type isn't supported.
 - You can't specify query parameters in the console example editor.
 - The request and response bodies must be empty or use the `application/json` format.
+- `$ref` targets (release notes, December 14, 2026): schema parsing for OpenAPI tools, playbooks and agent import or restore rejects non-HTTP(S) external and relative targets (`file:`, `classpath:`, relative paths, other URI schemes, malformed URIs, invalid `@dialogflow/` references, external OpenAPI 3.0 `discriminator.mapping` values) and references resolving to loopback, link-local, private, multicast or other restricted network ranges. Use in-document `#/` references instead of external ones (or supported `@dialogflow/` references on OpenAPI tools).
 
 ### Schema generation
 
@@ -132,6 +133,7 @@ The internal schema reference `@dialogflow/sessionId` can be used as a parameter
 - The source also shows the same API as a JSON schema; omitted here because it repeats the YAML example.
 - The source repeats the `X-SESSION` entry as a separate `@dialogflow/sessionId` snippet; it is left out because it repeats the entry in the schema above, and in the source it indents `in: header` and the following keys by 3 spaces under `- name: X-SESSION`, which is not valid YAML.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/docs/release-notes (release notes, December 14, 2026; retrieved 2026-12-24)
 
 ## Related
 

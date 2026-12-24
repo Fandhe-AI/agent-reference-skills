@@ -190,7 +190,7 @@ Codex adds an identifier to the callback URL. To get the full redirect URI, run 
 
 #### Claude
 
-An administrator of your Claude organization adds the MCP server as a custom connector.
+Requires a Claude Team or Enterprise plan and administrator access to your Claude organization.
 
 Choose one of the following identity sources:
 - For IdP-managed, your IdP issues the ID-JAG. We recommend choosing this option if your IdP supports it.
@@ -207,7 +207,7 @@ Choose one of the following sign-in modes. In either mode, make sure that the cl
 
 1. For **Authentication**, choose **Sign in when needed**. For **OAuth client**, choose **Use your own OAuth client**, enter the client ID for your mode, and leave the client secret blank.
 
-1. Open the connector, and on the **Configuration** tab choose **Set up** next to **Managed authorization**. Choose the identity source. For Claude-issued, enter the role ARN from Step 2 as the tenant ID. Then confirm that the connection checks pass.
+1. Open the connector, and on the **Configuration** tab choose **Set up** next to **Auto-connect**. Choose the identity source. For Claude-issued, enter the role ARN from Step 2 as the tenant ID. Then confirm that the connection checks pass.
 
 1. Choose the Claude member roles that connect through managed authorization, and then choose **Save**.
 
@@ -293,7 +293,7 @@ The following table lists common problems and how to fix them.
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.html (Markdown twin https://docs.aws.amazon.com/signin/latest/userguide/enterprise-managed-authorization.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-10)
 - Caution: the example trust policy for the employee role validates only the audience (`aud`) claim of the IdP; narrow it to the intended identities before real use (see the Claude callout in Step 4 about trusted identity propagation).
 - Scope: this page covers the AWS side of enterprise-managed authorization with AWS Sign-In (IAM OIDC identity provider, role, token exchange). The administration of Claude (Anthropic) and Codex (OpenAI) themselves is outside this skill; see the anthropic-admin-platform and openai-platform-ops skills for those platforms. The IAM User Guide has a separate page with the same topic, `iam-for-agents/enterprise-managed-authorization.md`.
 

@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | AWS Abuse Signal API (`abuse-signal`) | Amazon Web Services Abuse Signal API provides programmatic means to report suspected abuse of Amazon Web Services ... | [abuse-signal/README.md](abuse-signal/README.md) |
-| AWS Account (`account`) | Operations for Amazon Web Services Account Management | [account/README.md](account/README.md) |
+| AWS Account (`account`) | Amazon Web Services Account Management provides operations to view and modify the settings of an Amazon Web Services ... | [account/README.md](account/README.md) |
 | Amazon AppConfig (`appconfig`) | AppConfig helps you safely change application behavior in production without redeploying code. | [appconfig/README.md](appconfig/README.md) |
 | AWS AppConfig Data (`appconfigdata`) | AppConfig Data provides the data plane APIs your application uses to retrieve configuration data. | [appconfigdata/README.md](appconfigdata/README.md) |
 | AWS Artifact (`artifact`) | This reference provides descriptions of the low-level AWS Artifact Service API. | [artifact/README.md](artifact/README.md) |
@@ -12,7 +12,7 @@
 | AWS Config (`config-service`) | Config provides a way to keep track of the configurations of all the Amazon Web Services resources associated with your ... | [config-service/README.md](config-service/README.md) |
 | AWS Control Catalog (`controlcatalog`) | Welcome to the Control Catalog API reference. | [controlcatalog/README.md](controlcatalog/README.md) |
 | AWS Control Tower (`controltower`) | For more information about these types of resources, see the Amazon Web Services Control Tower User Guide. | [controltower/README.md](controltower/README.md) |
-| AWS DevOps Agent Service (`devops-agent`) | AWS DevOps Agent is your always-available operations teammate. | [devops-agent/README.md](devops-agent/README.md) |
+| AWS DevOps Agent Service (`devops-agent`) | AWS Ops Agent is your always-available operations teammate. | [devops-agent/README.md](devops-agent/README.md) |
 | AWS Fault Injection Simulator (`fis`) | Amazon Web Services Fault Injection Service is a managed service that enables you to perform fault injection ... | [fis/README.md](fis/README.md) |
 | AWS Health APIs and Notifications (`health`) | The Health API provides access to the Health information that appears in the Health Dashboard. | [health/README.md](health/README.md) |
 | AWS License Manager (`license-manager`) | License Manager makes it easier to manage licenses from software vendors across multiple Amazon Web Services accounts ... | [license-manager/README.md](license-manager/README.md) |

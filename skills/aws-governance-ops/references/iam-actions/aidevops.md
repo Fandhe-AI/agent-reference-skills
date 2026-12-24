@@ -41,6 +41,7 @@ Snippet taken from https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-
 | `aidevops:BatchDeleteAccessProfileAssignment` | Grants permission to unassign principals from an access profile | Write | access-profile\*, agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:BatchDeleteAccessProfileEntitlement` | Grants permission to delete entitlements from an access profile | Write | access-profile\*, agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:BatchPutAccessProfileEntitlement` | Grants permission to put entitlements on an access profile | Write | access-profile\*, agentspace\* | `aws:ResourceTag/${TagKey}` |
+| `aidevops:CompleteUserAssociation` | Grants permission to complete the caller's per-user association connection | Write | agentspace\*, associations\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:CreateAccessProfile` | Grants permission to create an access profile | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:CreateAccessToken` | Grants permission to create an access token | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:CreateAgentSpace` | Grants permission to create agentspace | Write | agentspace\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
@@ -59,6 +60,7 @@ Snippet taken from https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-
 | `aidevops:DeleteKnowledgeItem` | Grants permission to delete a knowledge item | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:DeletePrivateConnection` | Grants permission to delete a private connection | Write | private-connection\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:DeleteTrigger` | Grants permission to delete a trigger | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
+| `aidevops:DeleteUserAssociation` | Grants permission to delete the caller's per-user association connection | Write | agentspace\*, associations\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:DeregisterService` | Grants permission to deregister a service | Write | service\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:DescribePrivateConnection` | Grants permission to describe a private connection | Read | private-connection\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:DescribeServices` | Grants permission to describe support services | Read | agentspace\* | `aws:ResourceTag/${TagKey}` |
@@ -86,7 +88,10 @@ Snippet taken from https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-
 | `aidevops:GetRecommendation` | Grants permission to get a recommendation | Read | agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:GetService` | Grants permission to get services | Read | service\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:GetTrigger` | Grants permission to get a trigger | Read | agentspace\* | `aws:ResourceTag/${TagKey}` |
+| `aidevops:GetUserAssociation` | Grants permission to get the caller's per-user association connection | Read | agentspace\*, associations\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:InitiateChatForCase` | Grants permission to initiate a chat for a case | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
+| `aidevops:InitiateServiceRegistration` | Grants permission to initiate the OAuth registration flow for a third-party service | Write | not listed | not listed |
+| `aidevops:InitiateUserAssociation` | Grants permission to initiate the caller's per-user association connection | Write | agentspace\*, associations\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:ListAccessProfileAssignments` | Grants permission to list the assignments of an access profile | List | access-profile\*, agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:ListAccessProfileEntitlements` | Grants permission to list the entitlements of an access profile | List | access-profile\*, agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:ListAccessProfiles` | Grants permission to list access profiles | List | agentspace\* | `aws:ResourceTag/${TagKey}` |
@@ -115,6 +120,7 @@ Snippet taken from https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-
 | `aidevops:ListServices` | Grants permission to list services | List | not listed | not listed |
 | `aidevops:ListTagsForResource` | Grants permission to list tags for a resource | Read | agentspace, private-connection, service | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `aidevops:ListTriggers` | Grants permission to list triggers | List | agentspace\* | `aws:ResourceTag/${TagKey}` |
+| `aidevops:ListUserAssociations` | Grants permission to list the caller's per-user association connections | List | agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:ListWebhooks` | Grants permission to list webhooks for association | List | agentspace\*, associations\* | `aidevops:ServiceType`, `aws:ResourceTag/${TagKey}` |
 | `aidevops:RegisterService` | Grants permission to register specific service | Write | service\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `aidevops:RevokeAccessToken` | Grants permission to revoke an access token | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
@@ -140,6 +146,7 @@ Snippet taken from https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-
 | `aidevops:UpdatePrivateConnectionCertificate` | Grants permission to update a private connection certificate | Write | private-connection\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:UpdateRecommendation` | Grants permission to update a recommendation | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:UpdateTrigger` | Grants permission to update a trigger | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
+| `aidevops:UpdateUserAssociation` | Grants permission to update the caller's per-user association connection | Write | agentspace\*, associations\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:ValidateAwsAssociations` | Grants permission to validate aws association | Write | agentspace\* | `aws:ResourceTag/${TagKey}` |
 | `aidevops:AllowVendedLogDeliveryForResource` | Grants permission to authorize vended logs | Permissions management, Write | not listed | not listed |
 
@@ -202,7 +209,7 @@ Snippet taken from https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_devops-agent.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_devops-agent.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-devops-agent-iam-permissions.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/devopsagent/latest/userguide/aws-devops-agent-security-devops-agent-iam-permissions.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 28 entries for this prefix (the rows of "API operations and the actions they authorize"). For 35 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.

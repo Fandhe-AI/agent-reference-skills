@@ -522,7 +522,7 @@ Options of `exec()` shown on this page (full contract in durable-object-containe
 | `stdout` | `"pipe"` \| `"ignore"` | `"pipe"` | `"ignore"` discards output; `output()` then returns an empty buffer. |
 | `stderr` | `"pipe"` \| `"ignore"` \| `"combined"` | `"pipe"` | `"combined"` requires `stdout: "pipe"`; `process.stderr` is then `undefined` and `output.stderr` is an empty `ArrayBuffer`. |
 | `cwd` | string | — | Working directory. |
-| `env` | Record<string, string> | — | The process receives only these variables plus `PATH`; it does not inherit the `env` option of `start()` or image variables. `PATH` comes from the `env` option of `start()`, or from the image when `start()` does not set it. |
+| `env` | Record<string, string> | — | In production, the process receives only these variables plus `PATH`; it does not inherit the `env` option of `start()` or image variables. `PATH` comes from the `env` option of `start()`, or from the image when `start()` does not set it. |
 | `user` | string | image user | Linux user and optional group as `user[:group]`; each value can be a name or numeric ID. Read the `exec()` section of the API reference before relying on it to restrict a process. |
 
 ## Notes
@@ -530,6 +530,7 @@ Options of `exec()` shown on this page (full contract in durable-object-containe
 - Adapted from the official docs: `startAndPrepare()` shares one preparation promise, does not report success before `prepare.js` finishes, and destroys the container on a failed preparation so a later call retries (previously a retry was skipped while the container kept running). Because the prepared flag is in memory, `prepare.js` can run again after a Durable Object restart, so it must be idempotent.
 - Source: https://developers.cloudflare.com/containers/guides/execute-commands/ (cloudflare-docs production `9849621`, fetched 2026-12-10).
 - Commands run inside the container, never on the host.
+- The `env` row above describes production behavior. Local Docker development can inherit other variables, so pass values in `env` to use them in both environments (see durable-object-container.md). This note comes from https://developers.cloudflare.com/containers/api/durable-object-container/ (cloudflare-docs production `71961e3c3`, fetched 2026-12-24), not from this page's source, which is unchanged since `9849621`.
 - `exec()` does not start a stopped container, but waits for one that is still starting. In RPC methods ensure the container is running before calling `exec()`.
 - Arguments go directly to the executable with no shell and no implicit pipes, redirects, globbing or expansion. Use `["bash", "-lc", "<COMMAND>"]` if Bash exists in the image, or `["sh", "-c", "<COMMAND>"]` for a POSIX shell. Pass untrusted values as separate arguments, never interpolated into a shell string.
 - A nonzero exit code resolves `exitCode` normally and does not reject. The merged stream of `stderr: "combined"` has no ordering guarantee between source streams.

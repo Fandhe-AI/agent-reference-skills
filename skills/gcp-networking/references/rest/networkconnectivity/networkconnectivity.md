@@ -81,7 +81,7 @@ Base URL: `https://networkconnectivity.googleapis.com`. Methods are listed by `i
 - Creates a new Network Connectivity Center hub in the parent `projects/{projectsId}/locations/global`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Hub` (v1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#hub), [`Hub` (v1alpha1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#hub-v1alpha1); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `exportPsc`, `exportPscConfig`, `policyMode`, `presetTopology`, `routeTables`, `routingVpcs`, `spokeSummary` (v1 only); `spokes` (v1alpha1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `exportPsc`, `exportPscConfig`, `policyMode`, `presetTopology` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `routeTables`, `routingVpcs`, `spokeSummary` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body); `spokes` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `networkconnectivity.projects.locations.global.hubs.delete`
 
@@ -178,7 +178,7 @@ Base URL: `https://networkconnectivity.googleapis.com`. Methods are listed by `i
 - Updates the description and/or labels of a Network Connectivity Center hub.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Hub` (v1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#hub), [`Hub` (v1alpha1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#hub-v1alpha1); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `exportPsc`, `exportPscConfig`, `policyMode`, `presetTopology`, `routeTables`, `routingVpcs`, `spokeSummary` (v1 only); `spokes` (v1alpha1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `exportPsc`, `exportPscConfig`, `policyMode`, `presetTopology` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `routeTables`, `routingVpcs`, `spokeSummary` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body); `spokes` (v1alpha1 only; defined as `Output only` in the v1alpha1 schema, so do not send it in a request body).
 
 ### `networkconnectivity.projects.locations.global.hubs.queryStatus`
 
@@ -740,7 +740,7 @@ Base URL: `https://networkconnectivity.googleapis.com`. Methods are listed by `i
 - Creates a Network Connectivity Center spoke.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Spoke` (v1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#spoke), [`Spoke` (v1alpha1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#spoke-v1alpha1); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `etag`, `fieldPathsPendingUpdate`, `gateway`, `group`, `linkedProducerVpcNetwork`, `linkedVpcNetwork`, `reasons`, `spokeType` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `etag`, `gateway`, `group`, `linkedProducerVpcNetwork`, `linkedVpcNetwork` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `fieldPathsPendingUpdate`, `reasons`, `spokeType` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `networkconnectivity.projects.locations.spokes.delete`
 
@@ -821,7 +821,7 @@ Base URL: `https://networkconnectivity.googleapis.com`. Methods are listed by `i
 - Updates the parameters of a Network Connectivity Center spoke.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Spoke` (v1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#spoke), [`Spoke` (v1alpha1)](../../rest-schemas/networkconnectivity/networkconnectivity.md#spoke-v1alpha1); Response: `GoogleLongrunningOperation`
-- Request body fields that not every version has (Discovery documents): `etag`, `fieldPathsPendingUpdate`, `gateway`, `group`, `linkedProducerVpcNetwork`, `linkedVpcNetwork`, `reasons`, `spokeType` (v1 only). Send only the fields of the version you call.
+- Request body fields that not every version has (Discovery documents): `etag`, `gateway`, `group`, `linkedProducerVpcNetwork`, `linkedVpcNetwork` (v1 only). Send only the fields of the version you call. Output-only response fields that not every version has (Discovery documents): `fieldPathsPendingUpdate`, `reasons`, `spokeType` (v1 only; defined as `Output only` in the v1 schema, so do not send them in a request body).
 
 ### `networkconnectivity.projects.locations.spokes.setIamPolicy`
 

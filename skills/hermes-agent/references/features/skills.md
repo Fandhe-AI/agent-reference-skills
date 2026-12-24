@@ -26,7 +26,7 @@ All paths write a `.no-bundled-skills` marker into the profile directory. `--rem
 
 ## Using Skills
 
-Every installed skill is a slash command (`/excalidraw sketch the request flow for our API`; bare `/excalidraw` loads it and lets the agent ask). Up to 5 leading `/skill` tokens are loaded in one message (`/github /test-driven-development fix issue #123`); parsing stops at the first token that is not an installed skill. `/plan [request]` is a built-in command that writes a markdown plan under `.hermes/plans/`.
+Every installed skill is a slash command (`/architecture-diagram sketch the request flow for our API`; bare `/architecture-diagram` loads it and lets the agent ask). Up to 5 leading `/skill` tokens are loaded in one message (`/github /test-driven-development fix issue #123`); parsing stops at the first token that is not an installed skill. `/plan [request]` is a built-in command that writes a markdown plan under `.hermes/plans/`.
 
 ## Learning a skill from sources (`/learn`)
 
@@ -67,7 +67,7 @@ Trusted roots are stored in `skills.trusted_project_dirs`; `skills.project_disco
 
 ## Bundled skill updates (`hermes skills reset`)
 
-On install and every `hermes update`, bundled skills sync into `~/.hermes/skills/` with a manifest `~/.hermes/skills/.bundled_manifest` of origin hashes. Unchanged skills update; changed ones are treated as user-modified and skipped. To abandon edits:
+On install and every `hermes update`, bundled skills sync into `~/.hermes/skills/` with a manifest `~/.hermes/skills/.bundled_manifest` of origin hashes. Unchanged skills update; changed ones are treated as user-modified and skipped. `hermes skills diff <name>` prints a unified diff between your copy and the current bundled version, so you can see what a reset would lose. To abandon edits:
 
 ```bash
 # Safe: clears the manifest entry for this skill. Your current copy is preserved,
@@ -138,16 +138,16 @@ skills:
     - ${SKILLS_REPO}/skills
 ```
 
-External directories are read-only. Local skills take precedence over external versions. Non-existent paths are silently ignored.
+External directories are not write-protected: `skill_manage` creates new skills locally but changes existing ones where they are found, including under `external_dirs` (`patch`, `write_file`, `remove_file`, `delete`). Use filesystem permissions if shared skills must stay read-only. Local skills take precedence over external versions. Non-existent paths are silently ignored.
 
 ## Agent-Managed Skills
 
 Agents autonomously create and update skills via the `skill_manage` tool when:
-- Completing complex workflows (5+ tool calls)
+- Working out a multi-step workflow worth repeating
 - Discovering non-trivial solutions after encountering errors
 - Receiving corrections from the user
 
-Available actions: `create`, `patch` (preferred), `edit`, `delete`, `write_file`, `remove_file`.
+Available actions: `create`, `patch` (preferred; with `content` it rewrites the whole `SKILL.md`, and `edit` is the legacy alias for that), `delete`, `write_file`, `remove_file`.
 
 The write-approval gate does not cover direct edits of skill files by the generic file tools or the terminal.
 
@@ -156,10 +156,12 @@ The write-approval gate does not cover direct edits of skill files by the generi
 Group multiple skills under a single slash command for recurring task combinations.
 
 ```bash
-# Create a bundle
+# Create a bundle for backend feature work
 hermes bundles create backend-dev \
+  --skill github \
+  --skill test-driven-development \
   --skill requesting-code-review \
-  --skill test-driven-development
+  -d "Backend feature work — review, test, PR workflow"
 ```
 
 Bundles are stored in `~/.hermes/skill-bundles/<slug>.yaml`. The filename stem becomes the slash command (`/backend-dev`).
@@ -181,7 +183,7 @@ hermes skills reset skill-name --restore   # Restore a bundled skill to baseline
 | `official` | Built-in optional skills | Automatic |
 | `skills-sh` | Vercel's public directory | Community |
 | `well-known` | URL discovery via `/.well-known/skills/index.json` | Community |
-| `github` | Direct repo installs | Community |
+| `github` | Direct repo installs | Trusted for the listed trusted repos (such as `openai/skills`), otherwise Community |
 | `clawhub`, `lobehub`, `browse-sh` | Community marketplaces | Community |
 | Direct HTTPS URL (`url`) | `SKILL.md` plus explicitly referenced support files; name resolved from frontmatter, URL slug, prompt, or `--name` | Community |
 
@@ -197,6 +199,20 @@ hermes skills update   # reinstall changed skills
 hermes skills reset skill-name --restore   # restore bundled version
 ```
 
+Official optional skills (`hermes skills install official/...`) can lose their hub metadata, for example after a manual copy or an install from an older release. Repair it:
+
+```bash
+# Metadata only: record hub provenance for active copies that exactly match
+# the official source. No skill files change.
+hermes skills repair-official 1password
+hermes skills repair-official all
+
+# Replace missing or changed copies with the official source. Existing copies
+# are moved to ~/.hermes/skills/.restore-backups/ first. Asks for confirmation
+# unless you pass --yes.
+hermes skills repair-official 1password --restore
+```
+
 ## Security & Trust Levels
 
 All hub skills are scanned for exfiltration, injection, destructive commands, and supply-chain threats.
@@ -208,7 +224,7 @@ All hub skills are scanned for exfiltration, injection, destructive commands, an
 | `trusted` | Known repos (e.g. `openai/skills`, `anthropics/skills`, `huggingface/skills`, `NVIDIA/skills`, `wandb/skills`, `qdrant/skills`, `pinecone-io/skills`, `makenotion/skills`, `Airtable/skills`, `Shopify/Shopify-AI-Toolkit`) |
 | `community` | Everything else |
 
-The `--force` flag overrides non-dangerous policy blocks but cannot bypass `dangerous` verdicts.
+The `--force` flag overrides non-dangerous policy blocks but cannot bypass `dangerous` verdicts. If the destination contains a skill the Hub does not manage, installation fails even with `--yes`: move the directory first, or use `--force` to replace it and all its files.
 
 ## Environment Variable Declaration
 
@@ -242,11 +258,11 @@ Skills surface as slash commands (`/skill-name`) and respond to natural language
 
 - `hermes sync` (Skill Sync) was removed in v0.22.0.
 - Bundled-skill opt-out: `hermes skills opt-out --remove` deletes only unmodified bundled skills; `opt-in --sync` re-seeds immediately.
-- Skill Bundles are managed with `hermes bundles` (`list`, `show`, `create`, `delete`).
+- Skill Bundles are managed with `hermes bundles` (`list`, `show`, `create`, `delete`, `reload`).
 - Locking one skill: `hermes curator lock <skill>` (or the lock switch in Desktop) keeps it readable and auto-loadable, but `skill_manage`, `write_file`, `patch` and `terminal` all refuse to change it in every kind of session; your own edits still work. See the curator page, "Locking a skill". `skills.guard_agent_created` is a content scanner, independent of the write-approval gate.
 - Conditional activation example (v0.23.1): a curl-based search skill declaring `fallback_for_toolsets: [web]` stays hidden while the web toolset is available and appears only when it is disabled (the v0.22.2 example used the built-in `duckduckgo-search` skill).
 - Vendor skill repos listed in v0.23.1 as install sources and `trusted`: `wandb/skills`, `qdrant/skills`, `pinecone-io/skills`, `makenotion/skills`, `Airtable/skills`, `Shopify/Shopify-AI-Toolkit`. Official optional skill identifiers are now exemplified by `official/security/1password` and `official/mcp/fastmcp`.
-- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23)
+- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - v1.0.3: the official `hermes skills reset` examples use `himalaya` instead of `google-workspace` (v1.0.2 used `google-workspace`), because `google-workspace` is no longer a bundled skill in v1.0.3 (it moved to the optional skills; `hermes skills install official/productivity/google-workspace`). The reset commands themselves are unchanged. The `/skills reset himalaya` slash form is the same command in chat.
 
 ### v1.0.8 additions

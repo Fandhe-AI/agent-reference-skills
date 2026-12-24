@@ -29,8 +29,13 @@ constraints/cloudbuild.useComputeServiceAccount                  (legacy)
 constraints/commerceorggovernance.marketplaceServices            (legacy)
 constraints/compute.managed.blockPreviewFeatures                 (managed)
 constraints/compute.sharedReservationsOwnerProjects              (legacy)
+constraints/container.managed.autopilotPrivilegedAdmission       (managed)
+constraints/discoveryengine.managed.allowedDataSources           (managed)
+constraints/discoveryengine.managed.allowedEgressFqdns           (managed)
+constraints/discoveryengine.managed.disableCustomMcpServerConnector (managed)
 constraints/iam.allowServiceAccountCredentialLifetimeExtension   (legacy)
 constraints/iam.disableCrossProjectServiceAccountUsage           (legacy)
+constraints/iam.managed.disableAccessPolicyBinding               (managed)
 constraints/iam.managed.disableServiceAccountApiKeyCreation      (managed)
 constraints/iam.serviceAccountKeyExposureResponse                (legacy)
 constraints/resourcemanager.allowedExportDestinations            (legacy)
@@ -77,6 +82,7 @@ constraints/vertexai.allowedPartnerModelFeatures                 (legacy)
 | Essential Contacts | `essentialcontacts.managed.allowedContactDomains` | `allowedDomains` list of the form `@example.com`; no effect on existing contacts |
 | Multiple services | `gcp.managed.mcpAllowedServices` | Enforced by default with an empty list: no MCP endpoint can be enabled until services are allow-listed |
 | IAM | `iam.managed.allowedPolicyMembers` | Organization principal sets allowed to be granted roles; your own organization is not automatically allowed; enforcing can block folder/project creation due to automatic Folder Admin/Editor and Owner grants |
+| IAM | `iam.managed.disableAccessPolicyBinding` | Boolean; prevents binding IAM v3 access policies (Unified Access Policies) to resources; restricts by default, so disable it before you create a binding |
 | IAM | `iam.managed.disableServiceAccountApiKeyCreation` | Disables API keys bound to service accounts |
 | IAM | `iam.managed.disableServiceAccountCreation` | Boolean; disables service account creation |
 | IAM | `iam.managed.disableServiceAccountKeyCreation` | Blocks service account key creation |
@@ -129,7 +135,8 @@ constraints/vertexai.allowedPartnerModelFeatures                 (legacy)
 - Retired or renamed legacy names (for example `constraints/compute.disableSerialPortAccess` vs `compute.managed.disableSerialPortAccess`) coexist; managed constraints are designed to replace legacy equivalents.
 - Constraints mentioned in the task scope that carry their own guides: domain restricted sharing, service accounts, locations, resource usage restriction (see `domain-restricted-sharing.md`, `service-account-constraints.md`, `resource-locations.md`, `resource-service-usage.md`). KMS / CMEK constraints (`gcp.restrictNonCmekServices`, `gcp.restrictCmekCryptoKeyProjects`, `cloudkms.*`) are used with gcp-security.
 - Source: https://docs.cloud.google.com/resource-manager/docs/organization-policy/org-policy-constraints
-- Retrieved 2026-11-14. Content is CC BY 4.0; code examples are Apache 2.0.
+- Source: https://docs.cloud.google.com/organization-policy/reference/org-policy-constraints (automatically enforced constraints and `iam.managed.disableAccessPolicyBinding`, retrieved 2026-12-24)
+- Retrieved 2026-11-14 unless noted. Content is CC BY 4.0; code examples are Apache 2.0.
 
 ## Related
 

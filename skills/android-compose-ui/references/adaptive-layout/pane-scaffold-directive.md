@@ -43,15 +43,17 @@ val navigator = rememberListDetailPaneScaffoldNavigator(
 | `defaultPanePreferredHeight` | `Dp` | — | Default preferred height of panes used by the scaffold. |
 | `excludedBounds` | `List<Rect>` | — | Bounds of areas in the window that the layout needs to avoid (e.g. a hinge). |
 | `shouldAutoFocusCurrentDestination` | `Boolean` | — | If `true`, the scaffold automatically moves focus to the current destination. |
-| `windowAdaptiveInfo` | `WindowAdaptiveInfo` | — | (`calculatePaneScaffoldDirective` param) Current window size class and posture, typically from `currentWindowAdaptiveInfo()`. |
+| `windowAdaptiveInfo` | `WindowAdaptiveInfo` | — | (`calculatePaneScaffoldDirective` param) Current window size class and posture, typically from `currentWindowAdaptiveInfoV2()`. |
 | `verticalHingePolicy` | `HingePolicy` | `HingePolicy.AvoidSeparating` | (`calculatePaneScaffoldDirective` param) How a vertical hinge/fold should influence pane placement. |
 
 ## Notes
 
-- `@ExperimentalMaterial3AdaptiveApi` opt-in required.
+- `@ExperimentalMaterial3AdaptiveApi` opt-in is required for `calculatePaneScaffoldDirective`; the `PaneScaffoldDirective` class is not annotated.
+- `currentWindowAdaptiveInfo()` in the usage snippet is deprecated; new code should call `currentWindowAdaptiveInfoV2()`.
 - The default directive used by `rememberListDetailPaneScaffoldNavigator` / `rememberSupportingPaneScaffoldNavigator` is `calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())`.
 - Compact window size classes typically resolve to a single-pane directive (`maxHorizontalPartitions = 1`); expanded (and larger) classes resolve to a two- or three-pane directive.
 - Package: `androidx.compose.material3.adaptive.layout`.
+- Source: https://dl.google.com/android/maven2/androidx/compose/material3/adaptive/adaptive-layout-android/1.3.0/adaptive-layout-android-1.3.0-sources.jar (retrieved 2026-12-24)
 
 ## Related
 

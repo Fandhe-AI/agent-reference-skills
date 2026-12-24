@@ -29,9 +29,10 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
 ## Notes
 
 - Use cost metrics to compare providers, monitor trends, and apply custom pricing for negotiated rates.
-- The metric is an estimate from token counts; the provider's dashboard is authoritative.
+- The metric is an estimate from the tokens sent and received, plus usage fees for built-in provider tools (such as web search) where supported; the provider's dashboard is authoritative.
 - If a provider adds a new model or changes pricing and cost data is outdated or missing, Cloudflare asks users to submit a request via the form linked from the official page.
 - Custom costs override default or public model costs per request.
+- Source: https://developers.cloudflare.com/ai-gateway/observability/costs/ (pin 41582ade / fetched 2026-12-23).
 
 ## Related
 

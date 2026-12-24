@@ -8,6 +8,62 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `application-transformation:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `application-transformation` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-prerequisites.html (lines 59-109 of its Markdown twin https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-prerequisites.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ApplicationTransformationAccess",
+            "Effect": "Allow",
+            "Action": [
+                "application-transformation:*"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "KMSPermissions",
+            "Effect": "Allow",
+            "Action": [
+                "kms:DescribeKey",
+                "kms:Encrypt",
+                "kms:Decrypt",
+                "kms:CreateGrant",
+                "kms:GenerateDataKey"
+            ],
+            "Resource": "arn:aws:kms:::*",
+            "Condition": {
+                "ForAnyValue:StringLike": {
+                    "kms:ResourceAliases": "alias/application-transformation*"
+                }
+            }
+        },
+        {
+            "Sid": "S3Access",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:CreateBucket",
+                "s3:ListBucket",
+                "s3:PutBucketOwnershipControls",
+                "s3:ListAllMyBuckets",
+                "s3:GetBucketLocation"
+            ],
+            "Resource": [
+                "arn:aws:s3:::*"
+            ],
+            "Condition": {
+                "StringEquals": {
+                    "aws:ResourceAccount": "${aws:PrincipalAccount}"
+                }
+            }
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -31,8 +87,9 @@ Use `application-transformation:<Action>` in the `Action` element of an IAM poli
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-transformation.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: none of the searched AWS documentation pages (1 page(s) of the service's own guide and 655 pages of the IAM User Guide, Markdown twins retrieved 2026-12-01) contains a JSON policy example whose `Action` or `NotAction` names `application-transformation:`.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-transformation.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-prerequisites.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-prerequisites.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/microservice-extractor/latest/userguide/microservice-extractor-prerequisites.html): it allows `application-transformation:*` on `*`, that is, every action of the service on every resource. List only the actions you need and, for actions that support resource types (see the actions table), narrow `Resource`. Its second statement limits the `kms:` actions to `arn:aws:kms:::*`, but the Service Authorization Reference gives `arn:${Partition}:kms:${Region}:${Account}:key/${KeyId}` as the ARN format of the `key` resource type of those actions. Its third statement limits `s3:ListAllMyBuckets` to `arn:aws:s3:::*`, but the Service Authorization Reference lists no resource type for that action. Whether these statements allow those actions has not been verified.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
