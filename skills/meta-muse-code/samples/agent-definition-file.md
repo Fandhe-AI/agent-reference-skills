@@ -12,7 +12,7 @@ Keep a reusable agent definition as a Markdown file with YAML frontmatter.
 ---
 name: subagent
 description: Executes one well-defined coding part of a larger plan, such as implementing a module, adding tests or fixing a bug.
-model: muse-ember-1.0
+model: muse-ember-1.1
 effort: medium
 ---
 
@@ -26,8 +26,8 @@ Reply with what you changed and whether the checks pass.
 - Frontmatter holds `name`, `description` and the optional fields; the body is the prompt.
 - Project definitions live in `.agents/agents/` where Muse Code starts and load only after the workspace is trusted. User definitions live in `~/.config/muse/agents/` (or `$XDG_CONFIG_HOME/muse/agents/`).
 - Files and `--agents` load together; on a name collision the precedence is managed, `--agents`, project, user, plugins, built-ins.
-- The `.agents/` directory is read-only inside the sandbox, so the agent cannot rewrite its own definitions. This is separate from Claude Code `.claude/agents` (anthropic-claude-code-extend).
-- Source: https://dev.meta.ai/docs/muse-code/agents (retrieved 2026-12-07)
+- Two checks protect files under `.agents/`: the sandbox blocks shell writes there, and an `edit_file` or `write_file` change stops for your review. `--disable-approval` turns off that review, and `--yolo` turns off both, so the agent can then change its own definitions (see [Immutable guardrails](./immutable-guardrails.md)). This is separate from Claude Code `.claude/agents` (anthropic-claude-code-extend).
+- Source: https://dev.meta.ai/docs/muse-code/agents (retrieved 2026-12-24)
 
 ## Related
 
