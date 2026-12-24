@@ -61,6 +61,7 @@ registries:
 - Reference: gcloud `gcloud network-services agent-gateways` (https://docs.cloud.google.com/sdk/gcloud/reference/network-services/agent-gateways); REST `agentGateways` (https://docs.cloud.google.com/service-mesh/docs/reference/network-services/rest/v1/projects.locations.agentGateways).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview (retrieved 2026-11-21; deployment table, access control, availability, load balancer and token management rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/load-balancing/docs/agent-gateway (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; Application Load Balancer as an Agent Gateway)
+- Source: https://docs.cloud.google.com/gemini/platform/govern/gateways/set-up-agent-gateway (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0; Gemini Enterprise access paths)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway (retrieved 2026-11-21)
 
 ## Related
