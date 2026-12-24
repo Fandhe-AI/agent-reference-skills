@@ -132,7 +132,7 @@ gcloud backup-dr backup-vaults delete BACKUPVAULT_NAME \
 - Cloud Storage is Google Cloud's object storage; it is distinct from Cloudflare R2 (`cloudflare-storage`) and Supabase Storage (`supabase`). IAM is in `gcp-foundation`.
 - Corrected from the official docs: the source runs `gcloud compute instances describe VM_NAME --zone=VM_ZONE ...`, `gcloud backup-dr backup-plan-associations create ...` and `gcloud compute instances delete RESTORED_VM_NAME --zone=TARGET_ZONE` without `--project`, so they act on the gcloud default project; `--project=VM_PROJECT_ID`, `--project=PROJECT_ID` (the backup plan project) and `--project=TARGET_PROJECT_ID` (the restore target) were added. Deleting by name in the wrong project can remove an unrelated VM.
 - Source: https://docs.cloud.google.com/backup-disaster-recovery/docs/quickstarts/gce-instances-backup-vault (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/backup-disaster-recovery/docs/concepts/backup-plan (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/backup-disaster-recovery/docs/cloud-console/backup-plan (formerly `docs/concepts/backup-plan`; retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/backup-dr/backup-plans/create (retrieved 2026-11-14; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

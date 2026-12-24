@@ -104,6 +104,10 @@ https://secretmanager.me-central2.rep.googleapis.com
 | `ca` | Data centers in the Canada | Yes | Yes |
 | `in` | Data centers in the India | Yes | Yes |
 
+### Secret backup and restore locations (Preview)
+
+Secret backup and restore is supported in `asia-northeast2`, `asia-south2`, `europe-west1`, `europe-west3`, `northamerica-northeast2`, `us-east5`, and `us-west2`. See [backup-and-restore.md](./backup-and-restore.md) for the location rules.
+
 ## Notes
 
 - The tables show whether the regionalized services are available. Parameter Manager resources can be created in a global location, a multi-region location, or a specific data location through a regional endpoint.
@@ -113,8 +117,10 @@ https://secretmanager.me-central2.rep.googleapis.com
 - Availability of Secret Manager resources: see the SLA (https://docs.cloud.google.com/secret-manager/sla).
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/secrets/locations/list (gcloud 593.0.0 help).
 - Source: https://docs.cloud.google.com/secret-manager/docs/locations (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- The backup and restore locations section was added on 2026-12-24 from https://docs.cloud.google.com/secret-manager/docs/locations; the rest of the page was not re-checked on that date.
 
 ## Related
 
+- [backup-and-restore.md](./backup-and-restore.md)
 - [choosing-replication.md](./choosing-replication.md)
 - [overview-rs.md](./overview-rs.md)

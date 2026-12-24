@@ -47,6 +47,7 @@ Run to completion; start from CLI, on a schedule, or from a workflow. Array jobs
 ### Worker pools
 
 - No automatic scaling by default: scale manually; at least one instance is needed, and minimum instances `0` means the worker won't start even if the deployment succeeds.
+- CPU autoscaling is in Preview (https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling).
 - Autoscale with Cloud Run External Metrics Autoscaling (CREMA) on Kafka consumer lag, Pub/Sub backlog, or Prometheus queries.
 - Rollouts split instances between revisions (for example 25% = one of four instances), not traffic.
 - Support Direct VPC egress and ingress; no load-balanced endpoint or URL; charged only while instances run.
@@ -62,7 +63,9 @@ Single, individually manageable and addressable (own URL), long-lived instance; 
 - Cloud Run instances are Preview (Pre-GA Offerings Terms apply).
 - The overview page has no code block; the `gcloud run deploy --source .` snippet is taken from https://docs.cloud.google.com/run/docs/quickstarts/build-and-deploy/deploy-nodejs-service.
 - Distance: Cloud Run is Google Cloud's serverless containers platform, distinct from Cloudflare Workers (`cloudflare-workers`), Vercel Functions (`vercel`), and HTTP frameworks (`hono`, `fastify`) that only run inside the container.
-- Source: https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: this page still says "Worker pools don't automatically scale", while the CPU autoscaling page describes CPU autoscaling for worker pools (Preview).
+- Source: https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling (Preview status; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run (retrieved 2026-11-15, worker pool scaling statement 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

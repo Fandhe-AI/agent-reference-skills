@@ -38,11 +38,14 @@ gcloud services enable containerfilesystem.googleapis.com
 - Workstation VMs boot from Compute Engine public Container-Optimized OS (COS) images. If `constraints/compute.trustedimageProjects` is enforced, allow boot disks from `projects/cos-cloud` or all public images.
 - Private Service Connect is used. If `constraints/compute.restrictPrivateServiceConnectProducer` is enforced, add Google as an allowed producer (`under:organizations/433637338589`).
 - If `constraints/compute.disablePrivateServiceConnectCreationForConsumers` is enforced, allow Private Service Connect endpoints connecting to Google APIs (`GOOGLE_APIS`); for private clusters also allow published services (`SERVICE_PRODUCERS`).
+- To require a private gateway for all new clusters in an organization, folder or project, enforce the managed constraint `constraints/workstations.managed.disablePublicClusters` (GA since December 9, 2026). Clusters with a public gateway can then not be created.
 
 ## Notes
 
 - Deleting a cluster (Console: select it, **More options > Delete**) is destructive; try it on a disposable resource first. See https://docs.cloud.google.com/workstations/docs/delete-resources.
 - The source shows only Console steps.
+- Source: https://docs.cloud.google.com/workstations/docs/configure-vpc-service-controls-private-clusters (organization policy constraint; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/workstations/docs/release-notes (December 9, 2026 entry; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/workstations/docs/create-cluster (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

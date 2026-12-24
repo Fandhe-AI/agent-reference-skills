@@ -25,6 +25,16 @@ Replace `CLUSTER_NAME` with the name of the cluster and read `privateEndpoint` i
 | DNS-based (recommended) | Unique immutable FQDN per control plane; reachable from any network that can reach Google Cloud APIs; needs IAM roles/policies and tokens; no bastion needed |
 | IP-based | External and internal endpoints, or internal only (most secure IP option). Nodes always use the internal endpoint |
 
+### Default endpoints of new clusters
+
+| How the cluster is created | Default |
+| --- | --- |
+| GKE 1.38 or later, no IP-based endpoint settings | DNS-based endpoint enabled, IP-based endpoints disabled |
+| Before 1.38, outside the Google Cloud console | IP-based endpoints enabled, DNS-based endpoint disabled |
+| Google Cloud console, all GKE versions | **Access using DNS** selected, **Access using IPv4 addresses** cleared |
+
+Passing any IP-endpoint-related flag at creation (such as `--enable-ip-access`) implicitly enables IP-based access and leaves the DNS-based endpoint disabled unless you also pass `--enable-dns-access`. On an existing cluster that has IP-based access disabled, pass `--enable-ip-access` together with any other IP-endpoint-related flag. When IP-based access is enabled, GKE enables the internal and external endpoints; `--enable-private-endpoint` leaves only the internal one. Existing clusters aren't affected.
+
 ### DNS-based endpoint access controls
 
 - VPC Service Controls: add `container.googleapis.com` and `kubernetesmetadata.googleapis.com` to the perimeter restricted services (enables VPC-SC for all GKE API operations). Not supported directly for public-IP control planes.
@@ -56,7 +66,10 @@ With `NONE`, GKE 1.35.1-gke.1396000 and later prevents creating or updating Vali
 - TLS: DNS-based endpoint certificates come from a public Google CA via the Google Front End; IP-based endpoint certificates are signed by the cluster root CA.
 - Private nodes (cluster, node pool or Autopilot workload level; node-pool/workload overrides cluster) have internal IPs only; egress to the internet needs Cloud NAT or custom NAT. In Shared VPC, enable Private Google Access manually. The control plane always talks to nodes over internal IPs.
 - The source has no executable code; the snippet above is taken from https://docs.cloud.google.com/kubernetes-engine/docs/how-to/network-policy (Snippet taken from that page).
-- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/network-isolation (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Connecting to the DNS-based endpoint requires the `container.clusters.connect` IAM permission, and the cluster endpoint is a `*.gke.goog` hostname instead of an IPv4 address. Terraform adopts the 1.38 default with `terraform-provider-google` 8.13.0 or later (GKE release notes, 2026-12-22, https://docs.cloud.google.com/kubernetes-engine/docs/release-notes, retrieved 2026-12-24).
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/configuration-overview (default before 1.38 only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/latest/network-isolation (default endpoints only; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/network-isolation (retrieved 2026-11-16; endpoint defaults rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - For configuring these settings, see https://docs.cloud.google.com/kubernetes-engine/docs/how-to/latest/network-isolation and https://docs.cloud.google.com/kubernetes-engine/networking/docs/restrict-egress-control-plane.
 
 ## Related

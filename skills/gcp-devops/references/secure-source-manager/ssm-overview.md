@@ -21,6 +21,10 @@ git clone REPOSITORY_URL
 - Create a Secure Source Manager triggers file to connect to Cloud Build (see [create-triggers-file.md](./create-triggers-file.md) and [triggers-file-schema.md](./triggers-file-schema.md)).
 - Use Secure Source Manager webhooks to connect to Jenkins or other services.
 
+### Public endpoint IP addresses
+
+Public HTTPS endpoints (`*.sourcemanager.dev` for the web UI, Git over HTTPS and the API) have no static IP addresses, and the underlying addresses can change without notice. Configure firewall rules and allowlists with the instance's fully qualified domain name, not IP addresses. If static IP addresses are required, use a Private Service Connect instance.
+
 ## Options / Props
 
 ### Feature summary
@@ -52,8 +56,11 @@ git clone REPOSITORY_URL
 ## Notes
 
 - Related pages of the official docs that this overview links to and that are not in this category: access control with IAM, SSH authentication, issues and pull requests, notifications, webhooks, Connect to Cloud Build, Connect to Jenkins, CMEK, and Configure Secure Source Manager in a VPC Service Controls perimeter.
+- The 2026-11-20 release note announces that the IP addresses behind some public hostnames change starting the week of 2026-11-30; SSH endpoints (`*-ssh.*.sourcemanager.dev`) and Private Service Connect instances are not affected.
+- Public endpoint IP addresses: https://docs.cloud.google.com/secure-source-manager/docs/public-network-integrations (HTML page, retrieved 2026-12-24; its `.md.txt` copy did not yet include the section)
+- Release notes: https://docs.cloud.google.com/secure-source-manager/docs/release-notes (retrieved 2026-12-24)
 - Developer Connect (connection setup and Git proxy) is covered by its own pages in `gcp-devops`; Cloud KMS keys and VPC Service Controls are in `gcp-security`.
-- Source: https://docs.cloud.google.com/secure-source-manager/docs/overview (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/secure-source-manager/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/secure-source-manager/docs/use-git (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

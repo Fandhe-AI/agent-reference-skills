@@ -19,10 +19,10 @@ NAME
 SYNOPSIS
     gcloud run jobs deploy [JOB] [--binary-authorization=POLICY]
         [--breakglass=JUSTIFICATION] [--container=CONTAINER]
-        [--gpu-type=GPU_TYPE] [--[no-]gpu-zonal-redundancy] [--key=KEY]
-        [--labels=[KEY=VALUE,...]] [--max-retries=MAX_RETRIES]
-        [--parallelism=PARALLELISM] [--region=REGION]
-        [--remove-containers=[CONTAINER,...]]
+        [--endpoint-mode=ENDPOINT_MODE] [--gpu-type=GPU_TYPE]
+        [--[no-]gpu-zonal-redundancy] [--key=KEY] [--labels=[KEY=VALUE,...]]
+        [--max-retries=MAX_RETRIES] [--parallelism=PARALLELISM]
+        [--region=REGION] [--remove-containers=[CONTAINER,...]]
         [--service-account=SERVICE_ACCOUNT]
         [--set-cloudsql-instances=[CLOUDSQL-INSTANCES,...]]
         [--task-timeout=TASK_TIMEOUT] [--tasks=TASKS; default=1]
@@ -98,6 +98,24 @@ FLAGS
 
         Flags that are not container-specific must be specified before
         --container.
+
+     --endpoint-mode=ENDPOINT_MODE
+        Specifies endpoint mode for a given command. Regional endpoints provide
+        enhanced data residency and reliability by ensuring your request is
+        handled entirely within the specified Google Cloud region. This differs
+        from global endpoints, which may process parts of the request outside
+        the target region. Overrides the default regional/endpoint_mode
+        property value for this command invocation. ENDPOINT_MODE must be one
+        of:
+
+         global
+            (Default) Use global rather than regional endpoints.
+         regional
+            Only use regional endpoints. An error will be raised if a regional
+            endpoint is not available for a given command.
+         regional-preferred
+            Use regional endpoints when available, otherwise use global
+            endpoints. Recommended for most users.
 
      --gpu-type=GPU_TYPE
         The GPU type to use.
@@ -456,6 +474,12 @@ GCLOUD WIDE FLAGS
 
     Run $ gcloud help for details.
 
+REGIONAL ENDPOINTS
+    This command supports regional endpoints. To use regional endpoints for
+    this command, use the --endpoint-mode=regional-preferred flag. To use
+    regional endpoints by default, run $ gcloud config set
+    regional/endpoint_mode regional-preferred.
+
 NOTES
     These variants are also available:
 
@@ -547,6 +571,7 @@ SYNOPSIS
 | `gcloud run jobs deploy` | `--binary-authorization=POLICY` | FLAGS | Binary Authorization policy to check against. |
 | `gcloud run jobs deploy` | `--breakglass=JUSTIFICATION` | FLAGS | Justification to bypass Binary Authorization policy constraints and allow the operation. |
 | `gcloud run jobs deploy` | `--container=CONTAINER` | FLAGS | Specifies a container by name. |
+| `gcloud run jobs deploy` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
 | `gcloud run jobs deploy` | `--gpu-type=GPU_TYPE` | FLAGS | The GPU type to use. |
 | `gcloud run jobs deploy` | `--[no-]gpu-zonal-redundancy` | FLAGS | Set GPU zonal redundancy. |
 | `gcloud run jobs deploy` | `--key=KEY` | FLAGS | CMEK key reference to encrypt the container with. |
@@ -597,10 +622,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud run jobs deploy --vpc-egress all`: "(DEPRECATED) Sends all outbound traffic through Direct VPC egress or the VPC connector. Provides the same functionality as 'all-traffic'. Prefer to use 'all-traffic' instead.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud run jobs deploy --vpc-egress all`: "(DEPRECATED) Sends all outbound traffic through Direct VPC egress or the VPC connector. Provides the same functionality as 'all-traffic'. Prefer to use 'all-traffic' instead.".
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/jobs/deploy (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

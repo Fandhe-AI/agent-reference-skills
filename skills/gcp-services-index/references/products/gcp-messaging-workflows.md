@@ -25,7 +25,7 @@ The first command shows the top-level help, which lists the GA command groups; t
 
 ## Notes
 
-- Product list: IAM roles-permissions service pages (357 services) as of 2026-12-23.
+- Product list: IAM roles-permissions service pages (364 services) as of 2026-12-23.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
 - Lifecycle (Pub/Sub Lite): Deprecated. Dates: Effective January 31, 2027 turned down; unavailable to new customers after September 24, 2024; inactive-use access removed from July 15, 2025. Successor: Google Cloud Managed Service for Apache Kafka or Pub/Sub. Source: https://docs.cloud.google.com/pubsub/lite/docs.md.txt (retrieved 2026-11-14).

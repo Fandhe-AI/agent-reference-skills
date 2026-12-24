@@ -110,38 +110,41 @@ curl -X POST \
 
 | Task | Role | Where |
 |------|------|-------|
-| Create and run an evaluation | `roles/workloadmanager.evaluationAdmin` | Consumer project |
+| Create or update an evaluation | `roles/workloadmanager.evaluationAdmin` | Consumer project and every target project, folder or organization in the evaluation scope |
+| Run an evaluation | `roles/workloadmanager.evaluationAdmin` | Consumer project |
 | Create a service agent (first evaluation only) | `roles/resourcemanager.projectIamAdmin` | Consumer and target projects |
 | Read Cloud Asset Inventory data (custom rules and best practices) | `roles/cloudasset.owner` | Consumer project |
-| Read custom rules from a Cloud Storage bucket (optional) | `roles/storage.objectViewer` | Consumer project |
+| Read custom rules from a Cloud Storage bucket (optional) | `roles/storage.objectViewer` | Custom rules bucket |
 | Create alert notifications (optional) | `roles/monitoring.metricWriter` | Consumer project |
-| Export results to BigQuery (optional) | `roles/bigquery.admin` | Consumer project |
+| Export results to BigQuery (optional) | `roles/bigquery.dataEditor` | Destination BigQuery dataset |
 | Share evaluation findings | `roles/workloadmanager.evaluationAdmin` | Consumer project and target project |
 
 ### Required permissions
 
 | Task | Permissions |
 |------|-------------|
-| Create and run | `workloadmanager.evaluations.create`, `workloadmanager.evaluations.run` (consumer project) |
+| Create or update | `workloadmanager.evaluations.create`, `workloadmanager.evaluations.update` (consumer project and every target project, folder or organization in the evaluation scope) |
+| Run | `workloadmanager.evaluations.run` (consumer project) |
 | Create a service agent | `resourcemanager.projects.setIamPolicy` (consumer and target projects) |
 | Read Cloud Asset Inventory data | `cloudasset.assets.searchAllResources` (consumer project) |
-| Read custom rules from a bucket | `storage.objects.get`, `storage.objects.list` (consumer project) |
+| Read custom rules from a bucket | `storage.objects.get`, `storage.objects.list` (custom rules bucket) |
 | Alert notifications | `monitoring.timeSeries.create` (consumer project) |
-| Export to BigQuery | `bigquery.datasets.get`, `bigquery.tables.create`, `bigquery.tables.updateData` (consumer project) |
+| Export to BigQuery | `bigquery.datasets.get`, `bigquery.tables.create`, `bigquery.tables.updateData` (destination dataset) |
 | Share findings | `workloadmanager.evaluations.create`, `workloadmanager.evaluations.update` (consumer project); `workloadmanager.findings.create` (target project) |
 
 ## Notes
 
+- Source inconsistency: the roles above follow the HTML page retrieved 2026-12-24; its `.md.txt` copy still lists the earlier scopes (consumer project only for creation and for the custom rules bucket, and `roles/bigquery.admin` for export).
 - Adapted from the official docs: the source shows `"ruleNames": ["RULE_NAMES"]` and describes `RULE_NAMES` as a comma-separated list of rule IDs. `ruleNames` is an array of strings in the API, so each rule ID goes in its own element.
 - Prerequisites: create the resources in the target project; enable the Workload Manager API in the consumer project, plus the Cloud Asset API and Cloud Monitoring API when evaluating against custom rules or best practices; set up the required agent or operator on all instances or clusters for SAP, SQL Server, MySQL, Redis, and OpenShift (Preview) workloads.
-- With the API, you must manually create the Workload Manager service agent in the consumer project and grant it `roles/workloadmanager.serviceAgent` in the target projects, plus `roles/workloadmanager.worker` in the consumer project if you set a schedule. The console creates the service agent automatically.
+- With the API, you must manually create the Workload Manager service agent in the consumer project and grant it `roles/workloadmanager.serviceAgent` in the target projects, plus `roles/workloadmanager.worker` in the consumer project if you set a schedule and `roles/bigquery.dataEditor` on the destination dataset if you export results to BigQuery. The console creates the service agent automatically.
 - Console flow: **Name & rules** (workload type, rules table), **Scope & filters** (**Browse projects**, **Share findings**, filters: **Service account**, **Label**, **Name**; filters of the same type use `OR`, different types use `AND`; region for evaluation data), **Frequency & notification** (schedule, **Save to BigQuery dataset** to a regional dataset in the same region as the evaluation, optional **Create a new results table for this evaluation**, alert notifications), then **Review** and **Create**.
 - Share evaluation findings is Preview. Enabling **Share findings** propagates findings to all target projects in the scope; disabling it stops propagation and findings remain visible only within the consumer project. Edit an existing evaluation (**Edit**, **Scope & filters**, **Share findings**, **Save**) to toggle it.
 - Alert notifications can be added to an existing evaluation (**Edit**, **Notification**) for events such as new findings or a failed run.
 - The Discovery document for `workloadmanager.v1` lists only `SAP`, `SQL_SERVER`, and `OTHER` for `evaluationType`; the source additionally lists `MYSQL`, `REDIS`, and `OPENSHIFT`. Values are kept as the source states them.
-- Least privilege: `roles/resourcemanager.projectIamAdmin`, `roles/cloudasset.owner` and `roles/bigquery.admin` are broad roles; grant them only on the projects and for the tasks in the table above, and remove them when no longer needed.
+- Least privilege: `roles/resourcemanager.projectIamAdmin` and `roles/cloudasset.owner` are broad roles; grant them only on the projects and for the tasks in the table above, and remove them when no longer needed.
 - The source also shows Console steps.
-- Source: https://docs.cloud.google.com/workload-manager/docs/evaluate/create-evaluation (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/workload-manager/docs/evaluate/create-evaluation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

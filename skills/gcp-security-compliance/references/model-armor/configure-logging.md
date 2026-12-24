@@ -16,7 +16,7 @@ Ask your administrator to grant the Model Armor Admin role (`roles/modelarmor.ad
 gcloud services enable modelarmor.googleapis.com
 ```
 
-Set the API endpoint override if you use a region or multi-region other than the default `us` multi-region:
+Set the API endpoint override (only required when you use the gcloud CLI); replace `LOCATION` with the region or multi-region where you want to use Model Armor:
 
 ```bash
 gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"
@@ -169,7 +169,7 @@ curl -X POST \
 - Logging is charged at Cloud Logging pricing (https://cloud.google.com/stackdriver/pricing); Model Armor usage charges might also apply (https://cloud.google.com/security-command-center/pricing#model-armor-pricing).
 - Corrected from the official docs: the correlation ID sample began with `uuid=$(uuidgen) \` followed by `curl -X POST ...`; as a one-command prefix assignment, `${uuid}` expanded empty in the headers, so the assignment is now a separate command.
 - Console steps and Python client samples are omitted; see the source page.
-- Source: https://docs.cloud.google.com/model-armor/configure-logging (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/model-armor/configure-logging (retrieved 2026-11-18, endpoint override 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

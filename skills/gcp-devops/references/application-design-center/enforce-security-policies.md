@@ -67,10 +67,11 @@ gcloud alpha design-center spaces application-templates generate-assessment-repo
 ## Notes
 
 - Security Command Center must be active for your organization. An administrator must deploy frameworks in Security Command Center before you can attach them.
-- Assessments run at design time are optional, but misconfigurations should be resolved early because assessments are enforced during the application pre-deployment phase.
-- After the application management boundary is set up, frameworks can be viewed and attached on the design canvas; the assessment produces a security scorecard that can be resolved manually or with Gemini assistance.
-- The assessment output is a report based on the attached frameworks.
-- Source: https://docs.cloud.google.com/application-design-center/docs/enforce-security-policies (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Assessments run at design time are optional, but misconfigurations should be resolved early because assessments are enforced during the application pre-deployment phase, according to https://docs.cloud.google.com/application-design-center/docs/design-application-templates. The Console steps in https://docs.cloud.google.com/application-design-center/docs/deploy-applications mark the application assessment step as optional (Preview).
+- After the application management boundary is set up, frameworks can be viewed and attached on the design canvas. Adding a framework there attaches it to the template only for assessments; it does not deploy the framework to your organization, folder or project.
+- The gcloud command above outputs an assessment report based on the attached frameworks.
+- On the design canvas, **Run all assessments** checks the template against the attached frameworks and any frameworks deployed to your organization or folder. Each framework card shows `Compliant` or the count of warnings and critical issues.
+- Source: https://docs.cloud.google.com/application-design-center/docs/enforce-security-policies (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

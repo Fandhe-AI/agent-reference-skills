@@ -10,6 +10,8 @@ Console quickstart that connects GitHub through a Git repository connection (req
 
 ### Prerequisites
 
+Enable the Developer Connect and Secret Manager APIs, and make sure you have the Developer Connect Admin role (`roles/developerconnect.admin`) on the project.
+
 You need a GitHub account and a repository on GitHub.com. If you are not the owner, ask the owner for admin-level permissions on the repository (or, for an organization repository, the organization owner).
 
 ### Initiate and configure the connection (console)
@@ -39,7 +41,7 @@ gcloud developer-connect connections describe CONNECTION_NAME \
 - Deleting connections and links does not delete the repositories on GitHub.com. To remove the GitHub app, follow GitHub's instructions on modifying installed apps.
 - Deleting a connection is irreversible; try this quickstart on a disposable project first.
 - Snippet taken from https://docs.cloud.google.com/developer-connect/docs/connect-github-repo (the source quickstart is console-only).
-- Source: https://docs.cloud.google.com/developer-connect/docs/connect-repo (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/developer-connect/docs/connect-repo (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

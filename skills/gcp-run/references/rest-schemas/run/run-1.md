@@ -217,11 +217,6 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 - Represents a textual expression in the Common Expression Language (CEL) syntax. CEL is a C-like expression language. The syntax and semantics of CEL are documented at https://github.com/google/cel-spec. Example (Comparison): title: "Summary size limit" description: "Determines if a summary is less than 100 chars" expression: "document.summary.size() < 100" Example (Equality): title: "Requestor is owner" description: "Determines if requestor is the document owner" expression: "document.owner == request.auth.claims.email" Example (Logic): title: "Public documents" description: "Determine whether the document should be publicly visible" expression: "document.type != 'private' && document.type != 'internal'" Example (Data Manipulation): title: "Notification string" description: "Create a notification string with a timestamp." expression: "'New message received at ' + string(document.create_time)" The exact variables and functions that may be referenced within an expression are determined by the service that evaluates it. See the service documentation for additional information.
 - Version: v1
 
-### `FilestoreVolumeSource`
-
-- Represents a volume backed by a Filestore instance.
-- Version: v1
-
 ### `GRPCAction`
 
 - GRPCAction describes an action involving a GRPC port.
@@ -323,6 +318,11 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 - ContainerStatus holds the information of container name and image digest value.
 - Version: v2
 
+### `GoogleCloudRunV2CpuScaling`
+
+- Represents CPU-related scaling settings.
+- Version: v2
+
 ### `GoogleCloudRunV2DockerBuild`
 
 - Build the source using Docker. This means the source has a Dockerfile.
@@ -331,7 +331,7 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 
 ### `GoogleCloudRunV2EmptyDirVolumeSource`
 
-- In memory (tmpfs) ephemeral storage. It is ephemeral in the sense that when the sandbox is taken down, the data is destroyed with it (it does not persist across sandbox runs).
+- Represents in-memory (tmpfs) or disk-backed ephemeral storage. It is ephemeral in the sense that when the sandbox is taken down, the data is destroyed with it (it does not persist across sandbox runs).
 - Version: v2
 
 ### `GoogleCloudRunV2EnvVar`
@@ -372,11 +372,6 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `GoogleCloudRunV2ExportStatusResponse`
 
 - ExportStatusResponse contains the status of image export operation, with the status of each image export job.
-- Version: v2
-
-### `GoogleCloudRunV2FilestoreVolumeSource`
-
-- Represents a volume backed by a Filestore instance.
 - Version: v2
 
 ### `GoogleCloudRunV2GCSVolumeSource`
@@ -858,8 +853,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `medium` | string | The medium on which the data is stored. The default is "" which means to use the node's default medium. Must be an empty string (default), `Memory`, or `Disk`. More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir |
-| `sizeLimit` | string | Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. More info: https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume. Info in Kubernetes: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir |
+| `medium` | string | The medium on which the data is stored. The default is `""` which means to use the node's default medium. Must be an empty string (default), `Memory`, or `Disk`. For more information, see the Kubernetes `emptyDir` volume documentation (https://kubernetes.io/docs/concepts/storage/volumes#emptydir). |
+| `sizeLimit` | string | Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. For more information, see Configure in-memory volume mounts (https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume) and the Kubernetes `emptyDir` volume documentation (https://kubernetes.io/docs/concepts/storage/volumes/#emptydir). |
 
 ### `EnvFromSource` fields
 
@@ -950,12 +945,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `location` | string | Optional. String indicating the location of the expression for error reporting, e.g. a file name and a position in the file. |
 | `title` | string | Optional. Title for the expression, i.e. a short string describing its purpose. This can be used e.g. in UIs which allow to enter the expression. |
 
-### `FilestoreVolumeSource` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `volume` | string | Required. The resource name of the Filestore volume. Format: `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}` |
-
 ### `GRPCAction` fields
 
 | Field | Type | Description |
@@ -1009,7 +998,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `buildpacksBuild` | GoogleCloudRunV2BuildConfigurationBuildpacksBuild | Optional. Builds the source using Buildpacks. |
 | `dockerBuild` | GoogleCloudRunV2BuildConfigurationDockerBuild | Optional. Builds the source using Docker. |
-| `imageRepositoryUri` | string | Required. Artifact Registry URI to store the built image. |
+| `environmentVariables` | `array<GoogleCloudRunV2EnvVar>` | Optional. Environment variables for the build. |
+| `imageRepositoryUri` | string | Optional. Stores the built image in the given Artifact Registry repository. When not specified, Cloud Run will generate an Artifact Registry repository. The user is responsible for managing the repository, cleaning up images, and setting deletion policy. |
 | `serviceAccount` | string | Optional. The service account to use for the build. Its resource name in the format `projects/{project}/serviceAccounts/{email}`. |
 | `tags` | `array<string>` | Optional. Tags to add to the build. |
 | `workerConfiguration` | GoogleCloudRunV2WorkerConfiguration | Optional. Configuration for the worker. |
@@ -1020,7 +1010,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `buildBaseImageUri` | string | Optional. Specify base image other than the default. |
 | `cacheImageUri` | string | Optional. Cache image URI. |
-| `environmentVariables` | `map<string, string>` | Optional. Environment variables for the build. |
+| `environmentVariables` | `map<string, string>` | Optional. Deprecated: Use environment_variables in BuildConfiguration instead. |
 
 ### `GoogleCloudRunV2BuildInfo` fields
 
@@ -1083,13 +1073,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `executionReason` | string enum | Output only. A reason for the execution condition. Values: `EXECUTION_REASON_UNDEFINED`, `JOB_STATUS_SERVICE_POLLING_ERROR`, `NON_ZERO_EXIT_CODE`, `CANCELLED`, `CANCELLING`, `DELETED`, `DELAYED_START_PENDING`, `DELAYED_EXECUTION_EXCEEDING_DURATION_LIMIT`. |
 | `instanceReason` | string enum | Output only. A reason for the instance condition. Values: `INSTANCE_REASON_UNSPECIFIED`, `INSTANCE_DELETED`, `INSTANCE_STOPPED`, `INSTANCE_STOPPING`, `INSTANCE_NON_ZERO_EXIT_CODE`. |
-| `lastTransitionTime` | string (google-datetime) | Last time the condition transitioned from one status to another. |
-| `message` | string | Human readable message indicating details about the current status. |
+| `lastTransitionTime` | string (google-datetime) | Output only. Last time the condition transitioned from one status to another. |
+| `message` | string | Output only. Human readable message indicating details about the current status. |
 | `reason` | string enum | Output only. A common (service-level) reason for this condition. Values: `COMMON_REASON_UNDEFINED`, `UNKNOWN`, `REVISION_FAILED`, `PROGRESS_DEADLINE_EXCEEDED`, `CONTAINER_MISSING`, `CONTAINER_PERMISSION_DENIED`, `CONTAINER_IMAGE_UNAUTHORIZED`, `CONTAINER_IMAGE_AUTHORIZATION_CHECK_FAILED`, `ENCRYPTION_KEY_PERMISSION_DENIED`, `ENCRYPTION_KEY_CHECK_FAILED`, `SECRETS_ACCESS_CHECK_FAILED`, `WAITING_FOR_OPERATION`, `IMMEDIATE_RETRY`, `POSTPONED_RETRY`, `INTERNAL`, `VPC_NETWORK_NOT_FOUND`. |
 | `revisionReason` | string enum | Output only. A reason for the revision condition. Values: `REVISION_REASON_UNDEFINED`, `PENDING`, `RESERVE`, `RETIRED`, `RETIRING`, `RECREATING`, `HEALTH_CHECK_CONTAINER_ERROR`, `CUSTOMIZED_PATH_RESPONSE_PENDING`, `MIN_INSTANCES_NOT_PROVISIONED`, `ACTIVE_REVISION_LIMIT_REACHED`, `NO_DEPLOYMENT`, `HEALTH_CHECK_SKIPPED`, `MIN_INSTANCES_WARMING`. |
-| `severity` | string enum | How to interpret failures of this condition, one of Error, Warning, Info Values: `SEVERITY_UNSPECIFIED`, `ERROR`, `WARNING`, `INFO`. |
-| `state` | string enum | State of the condition. Values: `STATE_UNSPECIFIED`, `CONDITION_PENDING`, `CONDITION_RECONCILING`, `CONDITION_FAILED`, `CONDITION_SUCCEEDED`. |
-| `type` | string | type is used to communicate the status of the reconciliation process. See also: https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting Types common to all resources include: \* "Ready": True when the Resource is ready. |
+| `severity` | string enum | Output only. How to interpret failures of this condition, one of Error, Warning, Info Values: `SEVERITY_UNSPECIFIED`, `ERROR`, `WARNING`, `INFO`. |
+| `state` | string enum | Output only. State of the condition. Values: `STATE_UNSPECIFIED`, `CONDITION_PENDING`, `CONDITION_RECONCILING`, `CONDITION_FAILED`, `CONDITION_SUCCEEDED`. |
+| `type` | string | Output only. type is used to communicate the status of the reconciliation process. See also: https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting Types common to all resources include: \* "Ready": True when the Resource is ready. |
 
 ### `GoogleCloudRunV2Container` fields
 
@@ -1138,12 +1128,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `imageDigest` | string | ImageDigest holds the resolved digest for the image specified and resolved during the creation of Revision. This field holds the digest value regardless of whether a tag or digest was originally specified in the Container object. |
 | `name` | string | The name of the container, if specified. |
 
+### `GoogleCloudRunV2CpuScaling` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `cpuUtilization` | number (float) | Optional. Determines a threshold for CPU utilization before scaling begins. Accepted values are between `0.1` and `0.90` (inclusive) or `0.0` to disable CPU utilization as threshold for scaling. |
+
 ### `GoogleCloudRunV2EmptyDirVolumeSource` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `medium` | string enum | The medium on which the data is stored. Acceptable values today is only MEMORY or none. When none, the default will currently be backed by memory but could change over time. +optional Values: `MEDIUM_UNSPECIFIED`, `MEMORY`, `DISK`. |
-| `sizeLimit` | string | Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. More info: https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume. Info in Kubernetes: https://kubernetes.io/docs/concepts/storage/volumes/#emptydir |
+| `medium` | string enum | The medium on which the data is stored. Acceptable values are `MEMORY`, `DISK`, or unset (`MEDIUM_UNSPECIFIED`). When unset, the default is currently memory-backed but could change over time. Values: `MEDIUM_UNSPECIFIED`, `MEMORY`, `DISK`. |
+| `sizeLimit` | string | Limit on the storage usable by this EmptyDir volume. The size limit is also applicable for memory medium. The maximum usage on memory medium EmptyDir would be the minimum value between the SizeLimit specified here and the sum of memory limits of all containers. The default is nil which means that the limit is undefined. For more information, see Configure in-memory volume mounts (https://cloud.google.com/run/docs/configuring/in-memory-volumes#configure-volume) and the Kubernetes `emptyDir` volume documentation (https://kubernetes.io/docs/concepts/storage/volumes/#emptydir). |
 
 ### `GoogleCloudRunV2EnvVar` fields
 
@@ -1236,12 +1232,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `imageExportStatuses` | `array<GoogleCloudRunV2ImageExportStatus>` | The status of each image export job. |
 | `operationId` | string | The operation id. |
 | `operationState` | string enum | Output only. The state of the overall export operation. Values: `OPERATION_STATE_UNSPECIFIED`, `IN_PROGRESS`, `FINISHED`. |
-
-### `GoogleCloudRunV2FilestoreVolumeSource` fields
-
-| Field | Type | Description |
-|---|---|---|
-| `volume` | string | Required. The resource name of the Filestore volume. Format: `projects/{project}/locations/{location}/volumePools/{volume_pool}/volumes/{volume}` |
 
 ### `GoogleCloudRunV2GCSVolumeSource` fields
 
@@ -1861,7 +1851,6 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `cloudSqlInstance` | GoogleCloudRunV2CloudSqlInstance | For Cloud SQL volumes, contains the specific instances that should be mounted. Visit https://cloud.google.com/sql/docs/mysql/connect-run for more information on how to connect Cloud SQL and Cloud Run. |
 | `emptyDir` | GoogleCloudRunV2EmptyDirVolumeSource | Ephemeral storage used as a shared volume. |
-| `filestore` | GoogleCloudRunV2FilestoreVolumeSource | Optional. Represents a volume backed by a Filestore instance. |
 | `gcs` | GoogleCloudRunV2GCSVolumeSource | Persistent storage backed by a Google Cloud Storage bucket. |
 | `name` | string | Required. Volume's name. |
 | `nfs` | GoogleCloudRunV2NFSVolumeSource | For NFS Voumes, contains the path to the nfs Volume |
@@ -1877,13 +1866,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1 of `run` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/run.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/run.v2.json, v1 (revision 20261031) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/run.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v2, v1 of `run` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/run.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20261113) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/run.v2.json, v1 (revision 20261108) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/run.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Adapted from the Discovery document: the `AuditConfig` description embeds an "Example Policy with multiple AuditConfigs" in one line with the proto field names (`audit_configs`, `audit_log_configs`, `log_type`, `exempted_members`); this page shows it as a JSON block of a `Policy` with the REST JSON (camelCase) field names; the values are unchanged.
 - Corrected from the Discovery document: the `AuditLogConfig` description gives the example `{ "audit_log_configs": [ { "log_type": "DATA_READ", "exempted_members": [ "user:jose@example.com" ] }, { "log_type": "DATA_WRITE" } ] }`, which is the `auditLogConfigs` array of the parent `AuditConfig` written with proto field names, not an `AuditLogConfig` value; the `AuditLogConfig` example above shows the two array elements as `AuditLogConfig` values with the REST JSON (camelCase) field names `logType` and `exemptedMembers` (a whole `AuditConfig` with the same values in REST JSON: `{ "service": "allServices", "auditLogConfigs": [ { "logType": "DATA_READ", "exemptedMembers": [ "user:jose@example.com" ] }, { "logType": "DATA_WRITE" } ] }`).
 - Deprecated: `AuthorizedDomain.name` (v1) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement.
 - Deprecated: `ConfigMapEnvSource.localObjectReference` (v1) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use the "name" field instead."
 - Deprecated: `ConfigMapKeySelector.localObjectReference` (v1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudRunV2BuildConfigurationBuildpacksBuild.environmentVariables` (v2) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use environment_variables in BuildConfiguration instead."
 - Deprecated: `GoogleCloudRunV2BuildpacksBuild.runtime` (v2) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Source: https://run.googleapis.com/$discovery/rest?version=v2, https://run.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 

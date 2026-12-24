@@ -53,14 +53,25 @@ gcloud builds triggers create manual \
 | Approvals | A build stays pending until a user with permission approves it; a denied approval means the build never starts |
 | Build status notifications | Notifiers (BigQuery, HTTP, Slack, SMTP, or your own) read build events from Pub/Sub, on the default `cloud-builds` topic or a user-defined topic |
 
+### Service accounts for build triggers
+
+| Service account | Email | When it is used |
+|---|---|---|
+| User-specified (recommended) | `ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` | You create it and grant only the permissions the trigger's build needs |
+| Compute Engine default | `PROJECT_NUMBER-compute@developer.gserviceaccount.com` | Default build account in projects that ran their first build after the default service account change, unless restricted by organization policies. You must explicitly select a service account (this one or a user-specified one) when creating or updating a trigger |
+| Legacy Cloud Build | `PROJECT_NUMBER@cloudbuild.gserviceaccount.com` | Default build account in projects that ran builds before the change, or in organizations that opted out. A trigger with no `serviceAccount` uses it |
+
+Before you grant IAM roles for a trigger's build steps, check which service account the trigger uses (see `configure-user-specified-service-accounts.md` in the security and private pools category).
+
 ## Notes
 
+- Triggers create the build as the legacy Cloud Build service account even when another account runs it, so that account must keep `cloudbuild.builds.create`: https://docs.cloud.google.com/build/docs/cloud-build-service-account (retrieved 2026-12-24)
 - Cloud Source Repositories: effective June 17, 2024 it is not available to new customers. If your organization had not used it before that date you cannot enable the API or use it, and new projects not connected to an organization cannot enable the API. Organizations that used it before June 17, 2024 are not affected.
 - Cloud Build Pub/Sub triggers are not supported when VPC Service Controls is used.
 - Webhook triggers can define the build configuration inline, which controls which repositories the trigger clones at build time instead of naming a source.
 - Cloud Build is Google Cloud's managed build service; GitHub Actions workflows are covered by the `github-docs` skill. Pub/Sub topics are covered by `gcp-messaging-workflows`.
 - Snippet taken from https://docs.cloud.google.com/build/docs/manually-build-code-source-repos (same category); the overview page itself has no code. See that page for the service account and Preview conditions.
-- Source: https://docs.cloud.google.com/build/docs/triggers (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/build/docs/triggers (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

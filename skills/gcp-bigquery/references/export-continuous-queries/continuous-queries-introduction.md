@@ -106,8 +106,13 @@ Standard BigQuery tables or Apache Iceberg managed tables written by: Storage Wr
 - `AI.GENERATE_TEXT` and other AI functions call Agent Platform (Vertex AI) models from BigQuery; the Gemini Developer API and `google-genai` SDK are in `google-gemini-api`.
 - Pub/Sub, Bigtable, Spanner and Datastream are separate products (see `gcp-messaging-workflows`, `gcp-databases-nosql`, `gcp-databases-relational`).
 - Storage Write API: the source calls the former `tabledata.insertAll` path "Storage Write API (REST)" and the gRPC one "Storage Write API (gRPC)".
+- Supported joins are stream-to-stream and stream-to-table (Preview; see stream-to-table-joins.md).
+- A single continuous query can use `UNION ALL` to combine multiple `TUMBLE` aggregation outputs, even with different grouping keys or aggregate functions (Preview).
+- Source: https://docs.cloud.google.com/bigquery/docs/continuous-queries-introduction (retrieved 2026-12-24; supported stateful operations only)
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 
 - [export-to-pubsub.md](./export-to-pubsub.md)
 - [export-intro.md](./export-intro.md)
+- [stream-to-table-joins.md](./stream-to-table-joins.md)

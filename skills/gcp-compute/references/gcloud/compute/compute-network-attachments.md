@@ -72,10 +72,23 @@ OPTIONAL FLAGS
         An optional, textual description for the network attachment.
 
      --producer-accept-list=[ACCEPT_LIST,...]
-        Projects that are allowed to connect to this network attachment.
+        Comma-separated list of Google Cloud project IDs, project numbers, or
+        service class IDs that are allowed to connect to this network
+        attachment. Specify either project IDs or numbers (for example,
+        trusted-project-1,trusted-project-2), or service class IDs formatted as
+        serviceclasses/SERVICE_CLASS_ID (do not mix projects and service
+        classes). Explicitly specifying this list restricts incoming
+        connections so that only the provided producers are approved to attach
+        their resources.
 
      --producer-reject-list=[REJECT_LIST,...]
-        Projects that are not allowed to connect to this network attachment.
+        Comma-separated list of Google Cloud project IDs, project numbers, or
+        service class IDs that are not allowed to connect to this network
+        attachment. Specify either project IDs or numbers (for example,
+        blocked-project-1,blocked-project-2), or service class IDs formatted as
+        serviceclasses/SERVICE_CLASS_ID (do not mix projects and service
+        classes). Connection requests originating from these specified
+        producers are automatically rejected.
 
      --region=REGION
         Region of the network attachment to create. If not specified, you might
@@ -521,8 +534,9 @@ NAME
         network attachment
 
 SYNOPSIS
-    gcloud compute network-attachments update NAME [--description=DESCRIPTION]
-        [--producer-accept-list=[ACCEPT_LIST,...]]
+    gcloud compute network-attachments update NAME
+        [--connection-preference=CONNECTION_PREFERENCE]
+        [--description=DESCRIPTION] [--producer-accept-list=[ACCEPT_LIST,...]]
         [--producer-reject-list=[REJECT_LIST,...]] [--region=REGION]
         [--subnets=SUBNETS,[SUBNETS,...]] [--subnets-region=SUBNETS_REGION]
         [GCLOUD_WIDE_FLAG ...]
@@ -530,9 +544,9 @@ SYNOPSIS
 DESCRIPTION
     gcloud compute network-attachments update is used to update network
     attachments. You can update the following fields: description, subnets,
-    producer-accept-list and producer-reject-list. If you update the
-    producer-accept-list or producer-reject-list, the full new list should be
-    specified.
+    connection-preference, producer-accept-list and producer-reject-list. If
+    you update the producer-accept-list or producer-reject-list, the full new
+    list should be specified.
 
 EXAMPLES
     To update all the parameters with the new list, run:
@@ -558,14 +572,37 @@ POSITIONAL ARGUMENTS
         Name of the network attachment to update.
 
 FLAGS
+     --connection-preference=CONNECTION_PREFERENCE
+        Connection preference of the network attachment. Changing connection
+        preference from ACCEPT_MANUAL to ACCEPT_AUTOMATIC is not supported. An
+        ACCEPT_AUTOMATIC network attachment is one that always accepts the
+        connection from producer NIC. An ACCEPT_MANUAL network attachment is
+        one that requires an explicit addition of the producer project id or
+        project number to the producer accept list. CONNECTION_PREFERENCE must
+        be one of: ACCEPT_AUTOMATIC, ACCEPT_MANUAL.
+
      --description=DESCRIPTION
         An optional, textual description for the network attachment.
 
      --producer-accept-list=[ACCEPT_LIST,...]
-        Projects that are allowed to connect to this network attachment.
+        Comma-separated list of Google Cloud project IDs, project numbers, or
+        service class IDs allowed to connect to this network attachment.
+        Specify either project IDs or numbers (for example,
+        trusted-project-1,trusted-project-2), or service class IDs formatted as
+        serviceclasses/SERVICE_CLASS_ID (do not mix projects and service
+        classes). Specifying this flag updates the attachment's accept list to
+        exactly match the provided producers, overwriting any previously
+        configured accept list.
 
      --producer-reject-list=[REJECT_LIST,...]
-        Projects that are not allowed to connect to this network attachment.
+        Comma-separated list of Google Cloud project IDs, project numbers, or
+        service class IDs that are not allowed to connect to this network
+        attachment. Specify either project IDs or numbers (for example,
+        blocked-project-1,blocked-project-2), or service class IDs formatted as
+        serviceclasses/SERVICE_CLASS_ID (do not mix projects and service
+        classes). Specifying this flag updates the attachment's reject list to
+        exactly match the provided producers, overwriting any previously
+        configured reject list.
 
      --region=REGION
         Region of the network attachment to update. If not specified, you might
@@ -700,6 +737,7 @@ NAME
 
 SYNOPSIS
     gcloud beta compute network-attachments update NAME
+        [--connection-preference=CONNECTION_PREFERENCE]
         [--description=DESCRIPTION] [--producer-accept-list=[ACCEPT_LIST,...]]
         [--producer-reject-list=[REJECT_LIST,...]] [--region=REGION]
         [--subnets=SUBNETS,[SUBNETS,...]] [--subnets-region=SUBNETS_REGION]
@@ -796,6 +834,7 @@ NAME
 
 SYNOPSIS
     gcloud alpha compute network-attachments update NAME
+        [--connection-preference=CONNECTION_PREFERENCE]
         [--description=DESCRIPTION] [--producer-accept-list=[ACCEPT_LIST,...]]
         [--producer-reject-list=[REJECT_LIST,...]] [--region=REGION]
         [--subnets=SUBNETS,[SUBNETS,...]] [--subnets-region=SUBNETS_REGION]
@@ -810,8 +849,8 @@ SYNOPSIS
 | `gcloud compute network-attachments create` | `--subnets=SUBNETS,[SUBNETS,...]` | REQUIRED FLAGS | The subnetworks provided by the consumer for the producers |
 | `gcloud compute network-attachments create` | `--connection-preference=CONNECTION_PREFERENCE` | OPTIONAL FLAGS | The connection preference of network attachment. Default: "ACCEPT\_AUTOMATIC". |
 | `gcloud compute network-attachments create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the network attachment. |
-| `gcloud compute network-attachments create` | `--producer-accept-list=[ACCEPT_LIST,...]` | OPTIONAL FLAGS | Projects that are allowed to connect to this network attachment. |
-| `gcloud compute network-attachments create` | `--producer-reject-list=[REJECT_LIST,...]` | OPTIONAL FLAGS | Projects that are not allowed to connect to this network attachment. |
+| `gcloud compute network-attachments create` | `--producer-accept-list=[ACCEPT_LIST,...]` | OPTIONAL FLAGS | Comma-separated list of Google Cloud project IDs, project numbers, or service class IDs that are allowed to connect to this network attachment. |
+| `gcloud compute network-attachments create` | `--producer-reject-list=[REJECT_LIST,...]` | OPTIONAL FLAGS | Comma-separated list of Google Cloud project IDs, project numbers, or service class IDs that are not allowed to connect to this network attachment. |
 | `gcloud compute network-attachments create` | `--region=REGION` | OPTIONAL FLAGS | Region of the network attachment to create. |
 | `gcloud compute network-attachments create` | `--subnets-region=SUBNETS_REGION` | OPTIONAL FLAGS | Region of the subnetworks to operate on. |
 | `gcloud compute network-attachments delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the network attachments to delete. |
@@ -833,24 +872,26 @@ SYNOPSIS
 | `gcloud compute network-attachments test-iam-permissions` | `--region=REGION` | POSITIONAL ARGUMENTS | The name of the Google Compute Engine region. |
 | `gcloud compute network-attachments test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | Permissions to be tested. |
 | `gcloud compute network-attachments update` | `NAME` | POSITIONAL ARGUMENTS | Name of the network attachment to update. |
+| `gcloud compute network-attachments update` | `--connection-preference=CONNECTION_PREFERENCE` | FLAGS | Connection preference of the network attachment. |
 | `gcloud compute network-attachments update` | `--description=DESCRIPTION` | FLAGS | An optional, textual description for the network attachment. |
-| `gcloud compute network-attachments update` | `--producer-accept-list=[ACCEPT_LIST,...]` | FLAGS | Projects that are allowed to connect to this network attachment. |
-| `gcloud compute network-attachments update` | `--producer-reject-list=[REJECT_LIST,...]` | FLAGS | Projects that are not allowed to connect to this network attachment. |
+| `gcloud compute network-attachments update` | `--producer-accept-list=[ACCEPT_LIST,...]` | FLAGS | Comma-separated list of Google Cloud project IDs, project numbers, or service class IDs allowed to connect to this network attachment. |
+| `gcloud compute network-attachments update` | `--producer-reject-list=[REJECT_LIST,...]` | FLAGS | Comma-separated list of Google Cloud project IDs, project numbers, or service class IDs that are not allowed to connect to this network attachment. |
 | `gcloud compute network-attachments update` | `--region=REGION` | FLAGS | Region of the network attachment to update. |
 | `gcloud compute network-attachments update` | `--subnets=SUBNETS,[SUBNETS,...]` | FLAGS | The subnetworks provided by the consumer for the producers |
 | `gcloud compute network-attachments update` | `--subnets-region=SUBNETS_REGION` | FLAGS | Region of the subnetworks to operate on. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute network-attachments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute network-attachments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute network-attachments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute network-attachments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Corrected from the official docs (the help text above is verbatim here): the `create --producer-accept-list` description says that specifying the list "restricts incoming connections so that only the provided producers are approved". That holds only with `--connection-preference=ACCEPT_MANUAL`; with the default `ACCEPT_AUTOMATIC`, "new connections are automatically accepted" (https://docs.cloud.google.com/vpc/docs/about-network-attachments, retrieved 2026-12-24). To limit the producers, set `ACCEPT_MANUAL` when you create the attachment. The guide defines the reject list for `ACCEPT_MANUAL` attachments too. For an existing attachment the official docs differ: the `update` help lists `connection-preference` as an updatable field, while the guide says that only the subnet, accept list, reject list and description can be updated.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/network-attachments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
