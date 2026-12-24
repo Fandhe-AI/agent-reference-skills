@@ -198,7 +198,19 @@ In the following steps, you test the `notes` table in the `preview` environment.
 
    The insert often returns an `id` other than 1, because identity values aren’t reused, so keep the `id` that it returns. An update by B changes 0 rows, and an insert by B with A’s `owner_id` fails with `409`.
 
-1. Delete the test row as A with `id=eq.$ID`. Then delete each test user with `aws amplifygen3 backend user delete --env preview --email <email> --yes`.
+1. Delete the test row as A with `id=eq.$ID`.
+
+   Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-users.html
+
+   > [!WARNING]
+   > **Warning:** **a delete can’t be undone.** A delete removes the user, their sessions and their sign-in accounts. What happens to the user’s rows in your tables depends on the column that holds the user’s `id`:
+   >
+   > - **No foreign key** – The rows stay.
+   > - **`references auth."user"(id) on delete cascade`** – The delete removes the rows.
+   > - **`on delete set null`** – The delete clears the column.
+   > - **A plain `references auth."user"(id)`** – The delete fails with 409 `USER_HAS_DEPENDENT_ROWS`, naming your table, while the user still has rows.
+
+   Then delete each test user with `aws amplifygen3 backend user delete --env preview --email <email> --yes`.
 
 > [!WARNING]
 > **Warning:** Your tables hold real data. Delete each test row by its key, never with an unscoped `delete from` or `truncate`.
@@ -232,6 +244,7 @@ For other errors, see [Data API errors](https://docs.aws.amazon.com/amplify/late
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-rls.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-rls.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Adapted (not in the official docs): the `curl` cookie jars are written to `$HOME/amplify-rls-test/`, a folder outside your repository, instead of the current directory, because they hold session cookies.
+- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-users.html (retrieved 2026-12-24): the warning that a user delete can’t be undone is added before the `backend user delete` command; its items are written as a list, and spaces just inside emphasis markers (MD037) are removed.
 - Source inconsistency: this page passes `--output text` to `aws amplifygen3` commands; https://docs.aws.amazon.com/amplify/latest/userguide/environment-variables.html (retrieved 2026-12-24) says "Run `amplifygen3` directly, because the outer `aws` command doesn’t pass `--output`."
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
 

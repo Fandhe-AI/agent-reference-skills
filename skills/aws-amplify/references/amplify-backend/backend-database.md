@@ -26,7 +26,14 @@ The database has the following characteristics:
 - **Serverless** – The database scales up and down with your app’s load, up to the maximum capacity that you set for each environment.
 - **Sleeps when idle** – When your app has no traffic, the backend goes to sleep, and the next request wakes it in seconds. You’re not charged for compute while it’s asleep. For more information about capacity and idle behavior, see [Capacity](https://docs.aws.amazon.com/amplify/latest/userguide/backend-capacity.html).
 - **Usage** – Amplify counts storage whether or not your app has traffic. For more information about backend pricing, see [Pricing and spend limits](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html).
-- **A backend branch for each Git branch** – Each Git branch that you push gets its own backend branch. Merging the Git branch doesn’t delete it. To delete one, run `aws amplifygen3 branch delete`.
+- **A backend branch for each Git branch** – Each Git branch that you push gets its own backend branch. Merging the Git branch doesn’t delete it.
+
+  Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html
+
+  > **Deleting a branch is permanent**  
+  > `aws amplifygen3 branch delete` deletes the branch and its data for good. Check what a branch holds before you delete it.
+
+  To delete one, run `aws amplifygen3 branch delete`.
 - **Point-in-time restore** – Amplify keeps backups for the retention period that you set for each environment. You can restore `production` to any time in that window. Amplify restores the data into a new backend branch.
 - **Extensions** – You can turn on the PostgreSQL extensions that Amplify allows, such as pgvector and PostGIS.
 - **Local development** – To run the database on your computer, see [Develop locally](https://docs.aws.amazon.com/amplify/latest/userguide/backend-local.html).
@@ -47,6 +54,7 @@ Use the following pages to work with the database:
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-database.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-database.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Snippet taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-database-connect.html (retrieved 2026-12-24): the source page has no code, so the `aws amplifygen3 db query` command is borrowed: this page says that you can connect to the database with PostgreSQL clients and tools, and the command runs SQL on it.
+- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html (retrieved 2026-12-24): the warning that deleting a branch is permanent is added before the `branch delete` command.
 - Mechanical change (MD037): spaces just inside emphasis markers (`** text **`) were removed; the wording is unchanged.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; the wording is unchanged.
 

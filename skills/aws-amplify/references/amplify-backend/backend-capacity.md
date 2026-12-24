@@ -88,6 +88,11 @@ aws amplifygen3 backend resume --app my-app
 
 The command returns right away, and the resume continues in the background. When it’s done, `aws amplifygen3 app get --app my-app` shows the backend as `READY`. Until then, the `aws amplifygen3 db` commands can’t connect.
 
+Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html
+
+> **Deleting a branch is permanent**  
+> `aws amplifygen3 branch delete` deletes the branch and its data for good. Check what a branch holds before you delete it.
+
 Amplify refuses the resume while a branch is over its storage limit, or while the free plan’s BCU-hours are used up:
 - To resume a backend over its storage limit, delete the branch, or move to a plan with a storage limit that the branch fits in.
 - To resume a backend that used up its BCU-hours, move to a larger plan, or wait for the count to reset on the first of the month (UTC) and run `backend resume` again.
@@ -95,6 +100,7 @@ Amplify refuses the resume while a branch is over its storage limit, or while th
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-capacity.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-capacity.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
+- Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/multi-environments.html (retrieved 2026-12-24): the warning that deleting a branch is permanent is added before the step that deletes a branch to resume a backend.
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; in-page links are written as absolute URLs of the source page; the wording is unchanged.
 
 ## Related
