@@ -22,22 +22,6 @@ The SDK signs full-access requests with the AWS credentials that it gets from `@
 
 To read or change every row, such as for an admin page or a report across users, create the client with the backend URL, `AMPLIFY_BACKEND_URL`, and `awsCredentialsProvider`, with no publishable key. The client runs as `service_role`: it reads and changes every row, and your row-level security (RLS) policies don’t filter it. For the roles, see [API keys and roles](https://docs.aws.amazon.com/amplify/latest/userguide/backend-keys.html).
 
-```typescript
-// app/api/stats/route.ts
-import { createClient } from '@aws-amplifygen3/backend-client-js'
-import { fromNodeProviderChain } from '@aws-sdk/credential-providers'
-
-export async function GET() {
-  const admin = createClient(process.env.AMPLIFY_BACKEND_URL!, {
-    awsCredentialsProvider: fromNodeProviderChain(),
-  })
-
-  const { count, error } = await admin.from('notes').select('*', { count: 'exact', head: true })
-  if (error) return Response.json({ error: error.message }, { status: 500 })
-  return Response.json({ totalNotes: count })
-}
-```
-
 Amplify sets `AMPLIFY_BACKEND_URL` in every deployment, and the SDK signs each request with the credentials of the environment’s IAM role. The role is the credential, so full access needs no key. It works in the default `scoped` permissions mode, and your only setup is installing `@aws-sdk/credential-providers`. For the permissions of that role, see [Permissions for your app](https://docs.aws.amazon.com/amplify/latest/userguide/add-IAM-roles.html).
 
 > [!IMPORTANT]
@@ -77,7 +61,8 @@ Your server code deploys with the rest of your app, each time you run `aws ampli
 ## Notes
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-server-code.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-server-code.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
-- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links, including in-page links, are written as absolute URLs of the official pages; the wording is unchanged.
+- Omitted: the `app/api/stats/route.ts` example under **Call the backend with full access**, because it returns data read with full access to any caller, without checking who the caller is.
+- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links, including in-page links, are written as absolute URLs of the official pages; apart from the omission above, the wording is unchanged.
 
 ## Related
 

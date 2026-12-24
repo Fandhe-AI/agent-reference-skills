@@ -20,6 +20,8 @@ Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-lam
 
 > With `AuthType: NONE`, anyone can call the URL. The URL is safe when the function acts as the signed-in user for every URL request: it answers 401 to a request without a valid token, and each query that it makes with a user’s token runs under the RLS policies that you configured. Use the full-access client only for events that aren’t URL requests, such as a schedule.
 
+Adapted (not in the official docs): the handler answers 403 to a function URL request before it uses the full-access client.
+
 ```javascript
 // functions/notes-report/index.mjs
 import { createClient } from '@aws-amplifygen3/backend-client-js'
@@ -29,7 +31,8 @@ const admin = createClient(process.env.AMPLIFY_BACKEND_URL, {
   awsCredentialsProvider: fromNodeProviderChain(),
 })
 
-export const handler = async () => {
+export const handler = async (event) => {
+  if (event.requestContext?.http) return { statusCode: 403, body: JSON.stringify({ error: 'Forbidden' }) } // a function URL request
   const { count, error } = await admin.from('notes').select('*', { count: 'exact', head: true })
   if (error) throw new Error(`${error.code}: ${error.message}`)
   console.log(JSON.stringify({ totalNotes: count }))
@@ -80,7 +83,8 @@ Each run writes a line such as `{"totalNotes":3}`. A failed run writes the error
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-lambda-schedule.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-lambda-schedule.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Text taken from https://docs.aws.amazon.com/amplify/latest/userguide/backend-lambda.html (retrieved 2026-12-24): the text about `AuthType: NONE` and the full-access client is added before the full-access handler.
-- Mechanical change: heading levels are shifted under the template sections; links, including in-page links, are written as absolute URLs of the official pages; the wording is unchanged.
+- Adapted (not in the official docs): the handler answers 403 to an event that has `requestContext.http`. The template on https://docs.aws.amazon.com/amplify/latest/userguide/backend-lambda-deploy.html gives the function a URL with `AuthType: NONE`, and https://docs.aws.amazon.com/amplify/latest/userguide/backend-lambda.html (retrieved 2026-12-24) says that a request to the function URL has `requestContext.http` in its event, and to use the full-access client only for events that aren’t URL requests.
+- Mechanical change: heading levels are shifted under the template sections; links, including in-page links, are written as absolute URLs of the official pages; apart from the changes above, the wording is unchanged.
 
 ## Related
 

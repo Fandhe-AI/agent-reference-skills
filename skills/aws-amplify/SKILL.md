@@ -1,7 +1,7 @@
 ---
 name: aws-amplify
 description: >
-  AWS (Amazon Web Services) の AWS Amplify。Gen 3 ガイド（aws amplifygen3、amplify.jsonc、環境変数、独自ドメイン、ロールバック、Hosting 移行、Next.js/Nuxt/Astro/SvelteKit）。API は amplify (CreateApp・CreateBranch・StartJob・CreateWebhook・CreateDomainAssociation)、amplifybackend (CreateBackend・CreateBackendAuth・CloneBackend)、amplifyuibuilder (CreateComponent・CreateForm・StartCodegenJob)、amplifygen3。IAM アクション・AWS CLI・boto3 行、データ型・エラー型。
+  AWS (Amazon Web Services) の AWS Amplify。Gen 3 ガイド（aws amplifygen3、amplify.jsonc、環境変数、独自ドメイン、ロールバック、Hosting 移行、Next.js/Nuxt/Astro/SvelteKit、Data API、ローカル開発、Lambda、S3 統合）。API は amplify (CreateApp・CreateBranch・StartJob・CreateDomainAssociation)、amplifybackend (CreateBackend・CreateBackendAuth)、amplifyuibuilder (CreateComponent・CreateForm・StartCodegenJob)、amplifygen3。IAM アクション・AWS CLI・boto3、データ型・エラー型。
 user-invocable: false
 ---
 
