@@ -312,6 +312,7 @@ To start fresh, delete the key and its replica in the AWS KMS console and choose
 <!-- markdownlint-disable-file MD005 MD037 -->
 
 - Source: https://docs.aws.amazon.com/singlesignon/latest/userguide/troubleshooting.html (Markdown twin https://docs.aws.amazon.com/singlesignon/latest/userguide/troubleshooting.md; retrieved 2026-12-02; guide Document history latest entry 2026-11-13)
+- Source inconsistency: the example that allows `sso:ListApplications` names an instance ARN (or `"*"` for all instances), but the Service Authorization Reference lists no resource type for `sso:ListApplications` (https://docs.aws.amazon.com/service-authorization/latest/reference/list_iam-identity-center.html, retrieved 2026-12-24), and an action with an empty resource types column must be given all resources (https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html, retrieved 2026-12-24). The example is kept as in the source.
 
 ## Related
 

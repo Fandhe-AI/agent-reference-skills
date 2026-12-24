@@ -302,6 +302,8 @@ Since this is the first version of this policy, its ARN is arn:aws:iam::partner:
 
 The following policy template is submitted for temporary access permissions:
 
+Corrected (not in the official docs): the `sqs:ListQueues` statement uses `"Resource": "*"` (see Notes).
+
 ```json
 {
     "Version": "2012-10-17",
@@ -311,7 +313,7 @@ The following policy template is submitted for temporary access permissions:
             "Action": [
                 "sqs:ListQueues"
             ],
-            "Resource": "arn:aws:sqs:*:*:*"
+            "Resource": "*"
         },
         {
             "Effect": "Allow",
@@ -435,6 +437,7 @@ This approach allows customers to explicitly confirm which specific resources ca
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/temporary-delegation-policy-templates.md; retrieved 2026-12-23; guide Document history latest entry 2026-12-01)
 - Caution: some policy templates of the source page use `"Resource": "*"`; they are official examples that are intentionally broad to illustrate template substitution and should be narrowed for real use.
 - Corrected from the official docs: Example 2 of the source page uses `@{AccountId}` in a permission boundary, which contradicts the note of Example 1 that a boundary is shared across all customers and cannot be templated; the example restricts the account with an `aws:ResourceAccount` condition (`${aws:PrincipalAccount}` is used only in the condition value, because policy variables cannot appear in the account part of an ARN).
+- Corrected from the official docs: in the policy template of Example 1, the `sqs:ListQueues` statement uses `"Resource": "*"` instead of `arn:aws:sqs:*:*:*`. The Service Authorization Reference lists no resource type for it (https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html, retrieved 2026-12-24), and an action with an empty resource types column must be given all resources (https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html, retrieved 2026-12-24).
 
 ## Related
 
