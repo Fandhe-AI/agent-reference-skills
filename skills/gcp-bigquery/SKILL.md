@@ -102,9 +102,9 @@ skills/gcp-bigquery/
 | データ読み込み方法の選び方（バッチ・ストリーミング・Storage Write API・DTS）・`bq load` / `LOAD DATA`・Cloud Storage からの Parquet 読み込み | batch-loading | [references/batch-loading/README.md](references/batch-loading/README.md) |
 | 外部テーブル（Cloud Storage・Drive・Bigtable）・BigLake テーブル・オブジェクトテーブルとの違い | external-tables-federated-queries | [references/external-tables-federated-queries/README.md](references/external-tables-federated-queries/README.md) |
 | BigQuery の IAM ロールと権限・データセットのアクセス制御（`GRANT` / `REVOKE`）・IAM Conditions | access-control-iam | [references/access-control-iam/README.md](references/access-control-iam/README.md) |
-| エディション（Standard / Enterprise / Enterprise Plus）・スロット・予約（commitment・reservation・assignment・autoscaling） | workload-cost-management | [references/workload-cost-management/README.md](references/workload-cost-management/README.md) |
+| エディション（Standard / Enterprise / Enterprise Plus）・スロット・予約（commitment・reservation・assignment・autoscaling）・条件付き割り当て・edition のアップグレード | workload-cost-management | [references/workload-cost-management/README.md](references/workload-cost-management/README.md) |
 | SQL 構文（クエリ文・サブクエリ・演算子・データ型・字句構造）・DDL / DML / DCL・手続き型言語・EXPORT / LOAD 文 | googlesql-syntax | [references/googlesql-syntax/README.md](references/googlesql-syntax/README.md) |
-| SQL 関数（集計・ウィンドウ・文字列・日付時刻・JSON・配列・地理・ハッシュ・AEAD 暗号・時系列等）を名前から引きたい | googlesql-functions | [references/googlesql-functions/README.md](references/googlesql-functions/README.md) |
+| SQL 関数（集計・ウィンドウ・文字列・日付時刻・JSON・配列・地理・ハッシュ・AEAD 暗号・FPE・時系列等）を名前から引きたい | googlesql-functions | [references/googlesql-functions/README.md](references/googlesql-functions/README.md) |
 
 ## 他スキルとの使い分け
 
@@ -139,9 +139,9 @@ skills/gcp-bigquery/
 
 - 手順の詳細ページ（個別に 2,570 行を超えるもの）: `bigquery/docs/tables`・`managing-tables`・`managing-table-schemas`・`control-access-to-resources-iam`・`tags`・`column-data-masking`・`user-defined-functions-python`・`migration-assessment`・形式別の読み込み（CSV・JSON・ORC・Avro。Parquet のみ収録）。同じトピックの概要ページ（`tables-intro`・`schemas`・`column-data-masking-intro` 等）で代替する
 - DTS の転送元別ページ（Google Ads・Campaign Manager・YouTube・Amazon S3・Azure Blob・Teradata・Redshift 等、約 64 件）と、移行元別ページ（Teradata・Redshift・Snowflake・Oracle・Hive 等、約 27 件）。Cloud Storage 転送の概要と移行の概要のみ収録
-- BigQuery Graph のガイド（`graph-*`）。GQL のリファレンスは `graph-gql`
+- BigQuery Graph のガイド（`graph-*`）。GQL のリファレンスは `graph-gql`（パイプラインの property graph は `dataform/pipeline-property-graphs.md` に収録）
 - Spark（`use-spark`・`spark-procedures`・`connect-to-spark`）・Managed Service for Apache Airflow 連携（`orchestrate-dags`）・Dataproc Metastore からの移行。`gcp-data-pipelines` の範囲（`spark-connectors-bigquery`・`airflow-operators-integrations`・`dataproc-metastore`）
-- BigQuery の pipelines・data preparations（BigQuery Studio の機能。Dataprep by Trifacta とは別物）
+- BigQuery の pipelines・data preparations（BigQuery Studio の機能。Dataprep by Trifacta とは別物。パイプラインの property graph のみ `dataform/pipeline-property-graphs.md` に収録）
 - Looker・Looker Studio・Connected Sheets
 - データプロファイル・データ品質スキャン（機能は Knowledge Catalog の `dataplex` API。`gcp-knowledge-catalog` の範囲）
 - Data Catalog の概要・廃止告知・移行のガイド（`gcp-knowledge-catalog`）
@@ -153,7 +153,7 @@ skills/gcp-bigquery/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。`references/bq-cli/` の 3 ページは 2026-12-24）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 / 596.0.1 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載。例: `rest/bigquery/bigquery.md` は Discovery document `bigquery` v2 の revision 20261107）
+- 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。2026-12-24 に取得したのは、ガイド 19 ページ（新規 6: AI index・FPE の概念・条件付き割り当て・stream-to-table join・cross-cloud connections・パイプラインの property graph、内容を更新した 13。更新分は各ページの Source 行に範囲を記載）、`references/bq-cli/` の 3 ページ、`bigqueryml-sql` の 6 ページと `googlesql-functions` の 3 ページ）、2026-11-14 / 2026-12-01 / 2026-12-23（機械生成分。gcloud 593.0.0 / 596.0.1 の help、Discovery document、roles-permissions ページ。各ページ Notes に記載。例: `rest/bigquery/bigquery.md` は Discovery document `bigquery` v2 の revision 20261107）
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容を最後に確認した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。`googlesql-syntax` `googlesql-functions` `bigqueryml-sql` `graph-gql` `information-schema` `legacy-sql` `bq-cli` `dataform-cli` の 8 グループは公式の Markdown twin から機械的に変換した。他の 22 カテゴリは公式ガイド由来の手書き
