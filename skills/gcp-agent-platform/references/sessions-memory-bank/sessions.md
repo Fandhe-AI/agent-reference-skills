@@ -51,12 +51,13 @@ print(remote_agent.api_resource.name)
   - Standalone parent instance: To use CMEK, create a standalone parent instance (without deploying agent runtime code) in a supported regional or multi-regional location with a matching Cloud KMS key (`us` key for `us`, `europe` key for `eu`).
   - Deployed runtime: If the parent instance also deploys an agent on Agent Runtime, you must use a single-region location, because deployed runtimes do not support CMEK on multi-regional endpoints (`us` or `eu`).
   - Key change: Once an instance is created with a Cloud KMS key, you cannot change the key; create a new instance to use a different key.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions (retrieved 2026-11-21; required roles rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api (the overview page has no code block of its own).
 - Sessions endpoint used by agents behind Agent Gateway: `https://LOCATION-aiplatform.googleapis.com/API_VERSION/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/sessions`. Not in the official docs: for the multi-regions `us` and `eu` the host cannot be made by replacing `LOCATION` in `LOCATION-aiplatform.googleapis.com`; it is `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`, and `LOCATION` in the path is written as `us` or `eu` (host list before the REST examples in [manage-with-api.md](./manage-with-api.md)).
 - By default Google Cloud encrypts session state and conversation events at rest with Google-owned and Google-managed keys. To use CMEK, specify `encryption_spec` (`kms_key_name`) when you create the parent Agent Runtime instance; all sessions and events under that instance inherit it.
 - Agent Runtime was formerly Vertex AI Agent Engine; Sessions is the Agent Platform name for the session service of that product.
 - The source also links to Sessions with ADK and to IAM Conditions for Sessions (not in this category).
+- Required roles (retrieved 2026-12-24): `roles/aiplatform.user` to create, view or delete an Agent Runtime instance, and `roles/aiplatform.sessionUser` to create and manage sessions and events. For narrower access, `sessionViewer` only gets and lists sessions and lists events, and `sessionEditor` only creates, updates and deletes sessions and appends events (no get or list). `roles/aiplatform.user` doesn't include permissions to access sessions or session events (access-control.md in security-iam-vpc-sc-cmek).
 
 ## Related
 

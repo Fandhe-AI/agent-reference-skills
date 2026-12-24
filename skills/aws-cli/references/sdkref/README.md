@@ -41,6 +41,7 @@
 | Authentication scheme | AWS SDKs and tools can be configured to prefer specific authentication schemes when multiple schemes are supported by a service. | [feature-auth-scheme.md](./feature-auth-scheme.md) |
 | AWS Region | With AWS Regions, you can access AWS services that physically reside in a specific geographic area. | [feature-region.md](./feature-region.md) |
 | AWS STS Regional endpoints | The AWS STS Regional endpoints feature specifies how the SDK determines the AWS service endpoint that it uses to talk to the AWS Security Token Service (AWS STS). | [feature-sts-regionalized-endpoints.md](./feature-sts-regionalized-endpoints.md) |
+| Credential refresh behavior | Most AWS credential providers return temporary credentials that expire and must be refreshed. | [feature-credential-refresh.md](./feature-credential-refresh.md) |
 | Data Integrity Protections for Amazon S3 | AWS SDKs and tools can automatically perform integrity checks when uploading or downloading to Amazon S3. | [feature-dataintegrity.md](./feature-dataintegrity.md) |
 | Dual-stack and FIPS endpoints | Dual-stack endpoints, which support both IPv4 and IPv6 traffic, and Federal Information Processing Standards (FIPS) endpoints. | [feature-endpoints.md](./feature-endpoints.md) |
 | Endpoint discovery | SDKs use endpoint discovery to access service endpoints (URLs to access various resources), while still maintaining flexibility for AWS to alter URLs as needed. | [feature-endpoint-discovery.md](./feature-endpoint-discovery.md) |
