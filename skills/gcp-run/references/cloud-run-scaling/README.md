@@ -7,4 +7,4 @@
 | Minimum instances | Keep warm instances at service or revision level; billing and routing | [min-instances.md](./min-instances.md) |
 | Maximum instances | Cap scaling at service or revision level (revision default 100) | [max-instances.md](./max-instances.md) |
 | Manual scaling | Fixed instance count, disable a service, schedule-based scaling | [manual-scaling.md](./manual-scaling.md) |
-| GPU | NVIDIA RTX PRO 6000 / L4 GPU configuration, quota, zonal redundancy | [gpu.md](./gpu.md) |
+| GPU | NVIDIA RTX PRO 6000 (full or fractional) / L4 GPU configuration, quota, zonal redundancy | [gpu.md](./gpu.md) |
