@@ -54,7 +54,7 @@ This example policy lets a platform administrator turn on agent and workload ide
 ## Notes
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-enable-console.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-enable-console.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
-- Note: agent and workload identity is a preview release (see the source). The `iam:*WorkloadIdentity*` actions in this policy are not listed in the `iam-actions` pages of this skill, so confirm each action's resource types and condition keys in the Service Authorization Reference before narrowing `Resource`.
+- Note: agent and workload identity is a preview release (see the source). The `iam:*WorkloadIdentity*` actions in this policy are listed with their resource types and condition keys in `references/iam-actions/iam-1.md` of this skill; check them before narrowing `Resource`. `iam:ListWorkloadIdentityProviders` lists no resource type there, so it needs `*`.
 - Caution: the statements use `"Resource": "*"`; only `iam:PassWorkloadIdentityTemplate` is limited, by `iam:PassedToService`. The source states that the policy does not limit how a template is built, so check who it is granted to before real use.
 
 ## Related
