@@ -23,5 +23,6 @@ vercel login --github
 ## Related
 
 - [logout.md](./logout.md)
+- [oidc.md](./oidc.md)
 - [whoami.md](./whoami.md)
 - [global-options.md](./global-options.md)
