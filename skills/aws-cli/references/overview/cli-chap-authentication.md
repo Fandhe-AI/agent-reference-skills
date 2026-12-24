@@ -55,7 +55,7 @@ $ aws configure set aws_session_token {{fcZib3JpZ2luX2IQoJb3JpZ2luX2IQoJb3JpZ2lu
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.md; retrieved 2026-12-02; guide Document history latest entry 2025-03-20)
+- Source: https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.html (Markdown twin https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-authentication.md; retrieved 2026-12-24; guide Document history latest entry 2025-03-20)
 - Snippet taken from https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html (retrieved 2026-12-02): the source page has no code; this example from "Setting up the AWS CLI" configures one of the credential types in the table (IAM user short-term credentials).
 
 ## Related
@@ -63,3 +63,4 @@ $ aws configure set aws_session_token {{fcZib3JpZ2luX2IQoJb3JpZ2luX2IQoJb3JpZ2lu
 - [overview](./README.md)
 - [Configuring settings for the AWS CLI](./cli-chap-configure.md)
 - [Using the AWS CLI](./cli-chap-using.md)
+- [Sealing credentials with AWS Credential Daemon](../authentication-and-access-credentials/cli-authentication-credsd.md)
