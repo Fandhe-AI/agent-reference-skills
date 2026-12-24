@@ -213,6 +213,7 @@ API: `environments.patch` with the same `config.softwareConfig.imageVersion` upd
 
 ### Python 3.12 (Airflow 3.3.1, 3.2.2 and 2.11.1)
 
+- Applies from `composer-3-airflow-3.3.1-build.12`, `composer-3-airflow-3.2.2-build.16`, `composer-3-airflow-2.11.1-build.29` (Gen 3) and `composer-2.19.0-airflow-2.11.1` (Gen 2); earlier builds use Python 3.11.8 (https://docs.cloud.google.com/composer/docs/composer-versions, retrieved 2026-12-24).
 - Newly created environments use Python 3.12.16 and Python 3.11.8 is no longer available to them; existing environments keep 3.11.8 until you upgrade to a version that uses 3.12.16.
 - Removed modules and APIs include `imp`, `asyncore`, `asynchat`, `smtpd`, `configparser.SafeConfigParser` and `unittest` aliases such as `assertEquals`. The `backports.tarfile` module is no longer preinstalled.
 - `PythonVirtualenvOperator`: Python 3.12 virtual environments don't include `setuptools`, and `setuptools` 82 and later doesn't provide `pkg_resources`. If virtualenv tasks use packages that need `pkg_resources`, add `setuptools<82` to the operator's `requirements`.

@@ -225,7 +225,7 @@ Applies to Gen 3 builds starting from `composer-3-airflow-3.3.1-build.8`, `compo
 
 ### Python 3.12 and `PythonVirtualenvOperator`
 
-- In Airflow 3.3.1, 3.2.2 and 2.11.1 builds with Python 3.12.16, virtual environments don't include `setuptools`; add `setuptools<82` to `requirements` if a virtualenv task needs `pkg_resources`. See [upgrade-environments.md](../airflow-overview-versions/upgrade-environments.md).
+- Starting from `composer-3-airflow-3.3.1-build.12`, `composer-3-airflow-3.2.2-build.16`, `composer-3-airflow-2.11.1-build.29` and `composer-2.19.0-airflow-2.11.1` (Python 3.12.16), virtual environments don't include `setuptools`; add `setuptools<82` to `requirements` if a virtualenv task needs `pkg_resources`. See [upgrade-environments.md](../airflow-overview-versions/upgrade-environments.md).
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/install-python-dependencies (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/composer/docs/release-notes (release note December 2, 2026; retrieved 2026-12-24)
 
