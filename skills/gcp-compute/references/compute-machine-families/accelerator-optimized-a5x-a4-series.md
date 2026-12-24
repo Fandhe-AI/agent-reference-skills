@@ -54,7 +54,7 @@ Notes: A5X vCPU count 176 equals the 176 physical cores across two 88-core NVIDI
 - Consumption: Spot VMs, Flex-start, future reservations in calendar mode, future reservations for capacity blocks, resource-based CUDs. Capacity must be reserved, or Spot / Flex-start / MIG resize request used.
 - Workloads can only move between A4 and A3 Ultra (not previous-generation series) because of network topology.
 - Limitations: only supported consumption options; no SUDs or flexible CUDs; certain regions/zones; no Persistent Disk; Emerald Rapids platform only; no machine type change; no sole-tenancy; no Windows; `_phy` counters don't update with `ethtool -S` (expected); no Hyperdisk ML created before February 4, 2026.
-- Disks: `hyperdisk-balanced` (only boot), `hyperdisk-extreme`, `hyperdisk-ml`, Local SSD. Max: All Hyperdisk 128 / Balanced 128 / Throughput N/A / ML 128 / Extreme 8 / Local SSD 32. Total 512 TiB.
+- Disks: `hyperdisk-balanced` (only boot), `hyperdisk-throughput` (up to 10,000 MiB/s and 40,000 IOPS per instance; one volume provides at most 2,400 MiB/s), `hyperdisk-extreme`, `hyperdisk-ml`, Local SSD. Max: All Hyperdisk 128 / Balanced 128 / Throughput 128 / ML 128 / Extreme 8 / Local SSD 32. Total 512 TiB.
 - Maintenance: minimum 90 days; stop and restart with Local SSD persistence; advance notice 90 days; on-demand Yes; simulate No.
 
 ## Notes
@@ -65,7 +65,8 @@ Notes: A5X vCPU count 176 equals the 176 physical cores across two 88-core NVIDI
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/accelerator-types/list (gcloud 593.0.0 help); the source page has no code.
 - Source inconsistency: this page's A4X Max and A4X machine type notes say "a vCPU is implemented as a single hardware hyper-thread on one of the available CPU platforms", while machine-resource.md (compute-machine-types) lists A4X Max and A4X with CPU type "NVIDIA Grace", architecture "Arm" and "vCPU =" "Core" (A4 is Intel with "vCPU =" "Thread"). Treat A4X Max and A4X vCPUs as physical Arm cores, like the other Arm series (C4A, N4A).
 - Source (compared page, machine-resource.md): https://docs.cloud.google.com/compute/docs/machine-resource (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source (A4 Hyperdisk Throughput limits): https://docs.cloud.google.com/compute/docs/disks/hd-types/hyperdisk-throughput (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines (retrieved 2026-11-17, A4 disks 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

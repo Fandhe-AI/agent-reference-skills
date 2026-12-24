@@ -82,7 +82,7 @@ Capacity: combined Hyperdisk plus Persistent Disk volumes can't exceed 128 per i
 - Source inconsistency: the page text says up to 2,944 GB of memory, while the machine type table lists 2,952 GB for `a3-ultragpu-8g`; both are kept as written.
 - Prices are not copied.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/accelerator-types/list (gcloud 593.0.0 help); the source page has no code.
-- Source inconsistency: this page says "When provisioning `a3-highgpu-1g`, `a3-highgpu-2g`, or `a3-highgpu-4g` machine types, you must create instances by using Spot VMs or Flex-start VMs", while provisioning-models.md (compute-overview) says the standard model supports "any machine series, except A5X, A4X Max, A4X, A4, and A3 Ultra". Follow this page for A3 High with 1, 2 or 4 GPUs.
+- Source inconsistency: this page says "When provisioning `a3-highgpu-1g`, `a3-highgpu-2g`, or `a3-highgpu-4g` machine types, you must create instances by using Spot VMs or Flex-start VMs", while provisioning-models.md (compute-overview) says the standard model supports "any machine series, except A5X, A4X Max, A4X, A4, A3 Ultra, and Z4M `-cd` machine types". Follow this page for A3 High with 1, 2 or 4 GPUs.
 - Source (provisioning models): https://docs.cloud.google.com/compute/docs/instances/provisioning-models (retrieved 2026-11-17)
 - Source: https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
 
