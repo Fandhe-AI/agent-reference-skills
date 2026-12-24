@@ -54,7 +54,7 @@ skills/gcp-networking/
         zone-management-<group>.md  # GA は gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS
     iam/                          # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
-      <service>.md                # apim / dns / edgecontainer / edgenetwork / firewallinsights / ids / networkactions（Service Extensions）/ networkconnectivity / networkmanagement / networksecurity-1・2 / networkservices-1・2 / servicedirectory / vpcaccess / cloudnumberregistry / serviceextensions
+      <service>.md                # apim / dns / edgecontainer / edgenetwork / firewallinsights / ids / networkactions（Service Extensions）/ networkconnectivity-1・2 / networkmanagement / networksecurity-1・2 / networkservices-1・2 / servicedirectory / vpcaccess / cloudnumberregistry / serviceextensions
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
@@ -139,7 +139,7 @@ skills/gcp-networking/
 
 1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/network-services/README.md`）→ グループページ・コマンドページを引く。`gcloud compute` 配下のネットワーク系コマンド（`networks` / `subnets` / `firewall-rules` / `routers` / `vpn-gateways` / `interconnects` / `addresses` / LB の各リソース等）は `gcp-compute` にある
 2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `apim` / `dns` / `ids` / `networkconnectivity` / `networkmanagement` / `networksecurity` / `networkservices` / `servicedirectory` / `trafficdirector` / `vpcaccess`。VPC・サブネット・ルート・firewall rules・Cloud Router・VPN・Interconnect・NAT・ロードバランサーの Compute REST は `gcp-compute`
-3. IAM ロール・権限 → `references/iam/README.md` の索引から `<service>.md` を引く。`networksecurity` は `networksecurity-1.md` / `networksecurity-2.md`、`networkservices` は `networkservices-1.md` / `networkservices-2.md` に分割されているため、ロール ID（例: `roles/networkconnectivity.hubAdmin`）で `references/iam/` 配下を grep して該当ファイルを特定する。`roles/compute.*`（`compute.networkAdmin` / `compute.securityAdmin` 等）は `gcp-compute`
+3. IAM ロール・権限 → `references/iam/README.md` の索引から `<service>.md` を引く。`networkconnectivity` は `networkconnectivity-1.md` / `networkconnectivity-2.md`、`networksecurity` は `networksecurity-1.md` / `networksecurity-2.md`、`networkservices` は `networkservices-1.md` / `networkservices-2.md` に分割されているため、ロール ID（例: `roles/networkconnectivity.hubAdmin`）で `references/iam/` 配下を grep して該当ファイルを特定する。`roles/compute.*`（`compute.networkAdmin` / `compute.securityAdmin` 等）は `gcp-compute`
 4. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
 5. ロードバランサー・Cloud CDN・Media CDN・Service Extensions の概念・手順は `gcp-load-balancing`。Cloud Armor・IAP・Certificate Manager は `gcp-security`
 6. 非推奨を確認するときは、Classic VPN の動的ルーティングは `cloud-vpn/classic-vpn-deprecation.md`を引く
@@ -161,7 +161,7 @@ skills/gcp-networking/
 | `gcloud network-services`（meshes・gateways・http / grpc / tcp / tls routes・service-lb-policies・service-bindings・endpoint-policies）のフラグを調べたい | gcloud/network-services | [references/gcloud/network-services/README.md](references/gcloud/network-services/README.md) |
 | `gcloud number-registry`（alpha: custom-ranges・realms・registry-books・ipam-admin-scopes 等）を調べたい | gcloud/number-registry | [references/gcloud/number-registry/README.md](references/gcloud/number-registry/README.md) |
 | `gcloud service-directory`（namespaces・services・endpoints）のフラグを調べたい | gcloud/service-directory | [references/gcloud/service-directory/README.md](references/gcloud/service-directory/README.md) |
-| `gcloud service-extensions`（wasm-plugins・lb-traffic-extensions・lb-route-extensions・lb-edge-extensions・authz-extensions）のフラグを調べたい | gcloud/service-extensions | [references/gcloud/service-extensions/README.md](references/gcloud/service-extensions/README.md) |
+| `gcloud service-extensions`（wasm-plugins・lb-traffic-extensions・lb-route-extensions・lb-edge-extensions・authz-extensions・producer-extensions）のフラグを調べたい | gcloud/service-extensions | [references/gcloud/service-extensions/README.md](references/gcloud/service-extensions/README.md) |
 | `gcloud zone-management`（alpha: zones・identity-providers・service-accounts 等）を調べたい | gcloud/zone-management | [references/gcloud/zone-management/README.md](references/gcloud/zone-management/README.md) |
 | ロール ID の権限一覧・事前定義ロールを調べたい（`roles/dns.*` / `roles/networkconnectivity.*` / `roles/networksecurity.*` / `roles/networkservices.*` / `roles/servicedirectory.*` / `roles/ids.*` / `roles/vpcaccess.*` 等） | iam | [references/iam/README.md](references/iam/README.md) |
 | REST のメソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
