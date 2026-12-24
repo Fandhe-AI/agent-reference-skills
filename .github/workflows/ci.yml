@@ -47,7 +47,8 @@ jobs:
       # git の一覧にあるのに展開されていない（skip-worktree の）対象があれば失敗させる。
       - name: Verify checked paths are present
         run: |
-          list="$(git ls-files -t -- ':(glob)skills/*/SKILL.md' skills-lock.json .github/scripts .claude/skills .agents/skills)"
+          targets=(':(glob)skills/*/SKILL.md' skills-lock.json .github/scripts .claude/skills .agents/skills)
+          list="$(git ls-files -t -- "${targets[@]}")"
           missing="$(awk '$1 == "S"' <<< "${list}")"
           if [ -n "${missing}" ]; then
             echo "::error::sparse-checkout から漏れた検査対象がある"
