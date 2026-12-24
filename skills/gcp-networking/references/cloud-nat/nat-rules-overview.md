@@ -14,11 +14,18 @@ A NAT rule defines a match condition and an action; when a packet matches, Cloud
 inIpRange(destination.ip, "198.51.100.0/24")
 ```
 
-### Rule expressions for Private NAT (CEL)
+### Rule expressions for Private NAT (CEL, Preview)
+
+Match by source range and next hop:
 
 ```text
-inIpRange(source.ip, "192.168.1.0/24") && nexthop.hub == "//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB"
-destination.ip == "192.168.2.2" && nexthop.hub == "//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB"
+'inIpRange(source.ip, "192.168.1.0/24") && nexthop.hub == "//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB"'
+```
+
+Match by destination address and next hop:
+
+```text
+'destination.ip == "192.168.2.2" && nexthop.hub == "//networkconnectivity.googleapis.com/projects/PROJECT_ID/locations/global/hubs/HUB"'
 ```
 
 ### Create a rule (gcloud help example)
@@ -36,7 +43,7 @@ gcloud compute routers nats rules create 1 --nat=my-nat \
 
 | Characteristic | Public NAT | Private NAT |
 |---|---|---|
-| Rule types | Source-based or destination-based | Source-based or destination-based (Preview), and next-hop-only |
+| Rule types | Source-based or destination-based | Source-based and destination-based (both Preview), and next-hop-only |
 | Combinations | Only source or only destination addresses | Only source or only destination addresses, combined with the next hop |
 | IP version | IPv4 only | IPv4 only |
 | IP forwarding support | Yes, with a matching source-based rule | Yes, with a matching source-based rule and, for forwarded source IPs outside a custom subnet list, `--nat-all-subnet-ip-ranges` on the gateway |
@@ -98,7 +105,7 @@ gcloud compute routers nats rules create 1 --nat=my-nat \
 |---|
 | `minPortsPerVm` is applied independently per rule (including default); a VM exhausting a rule's ports drops new connections matching that rule. One NAT IP has 64,512 usable ports, so `minPortsPerVm` 1,024 supports 63 VMs per IP (64,512 / 1,024). |
 | Default rule: ports for each VM served by the gateway. Source-based: only if the VM's primary IP or alias range matches the rule source. Destination-based: each VM gets ports from the default rule and every destination rule. |
-| VMs with IP forwarding get `minPortsPerVm` from the default rule, every source-based rule and every destination-based rule at once; the default rule does not process their forwarded traffic, and packets matching no source-based rule are dropped. |
+| VMs with IP forwarding get `minPortsPerVm` from the default rule, every source-based rule and every destination-based rule at once; the default rule does not process their forwarded traffic, and forwarded packets (arbitrary source IP addresses) matching no source-based rule are dropped. |
 | `minExtraIpsNeeded` (from `routers.getRouterStatus`) shows how many IPs a rule needs. |
 
 ### Port allocation (Private NAT)

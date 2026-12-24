@@ -74,6 +74,7 @@ gcloud network-connectivity hubs list-spokes HUB \
 - Adding a VLAN attachment or Cloud VPN tunnel to a hybrid spoke with site-to-site data transfer enabled makes NCC update its BGP session to re-advertise prefixes learned by the other such spokes of the hub.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/hubs/list-spokes (gcloud 593.0.0 help).
 - Pricing and SLA are on the NCC pricing and SLA pages (not copied).
+- Partner Cross-Cloud Interconnect for Microsoft Azure is in public preview since 2026-11-16 (Cloud Interconnect release notes, https://docs.cloud.google.com/network-connectivity/docs/interconnect/release-notes, retrieved 2026-12-24).
 - Hybrid spokes in a different project from the hub are Preview since 2026-12-10 (NCC release notes, https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/release-notes, retrieved 2026-12-24).
 - Corrected from the official docs: the source writes the role as `networkconnectivity.googleapis.com/spokeAdmin`, which is not an IAM role ID; the IAM roles reference (https://docs.cloud.google.com/iam/docs/roles-permissions/networkconnectivity, retrieved 2026-11-17) lists it as `roles/networkconnectivity.spokeAdmin`.
 - Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)

@@ -39,8 +39,8 @@ gcloud network-connectivity spokes \
 | Keyword | Meaning | Where |
 |---|---|---|
 | `ALL_PRIVATE_IPV4_RANGES` | All private IPv4 addresses from subnet ranges exported by a VPC spoke | Export, VPC spoke only |
-| `ALL_IPV4_RANGES` | All IPv4 (`0.0.0.0/0`) | VPC or hybrid spoke; import and export |
-| `ALL_IPV6_RANGES` | All IPv6 (`::/0`) | VPC or hybrid spoke except Router appliance; import and export |
+| `ALL_IPV4_RANGES` | All IPv4 (`0.0.0.0/0`) | Export: VPC or hybrid spoke; import: hybrid spoke only |
+| `ALL_IPV6_RANGES` | All IPv6 (`::/0`) | Export: VPC or hybrid spoke; import: hybrid spoke only; not Router appliance spokes |
 
 ### Defaults
 
@@ -76,7 +76,7 @@ gcloud network-connectivity spokes \
 - Transit dynamic route re-advertisement: Requires all hybrid spokes in the same routing VPC network (site-to-site data transfer prerequisite), site-to-site data transfer enabled on both sending and receiving hybrid spokes, and appropriate import filters on the receiver. Regional routing mode: same-region transit routes re-advertised; global: all regions (MED adds an inter-regional cost for other regions). Cloud Router advertisement mode does not control re-advertisement; only data transfer, export filters and import filters do.
 - The borrowed example only changes the spoke description; the filter flags are set with the same `update` command. Changing filters changes which routes the hub exchanges, so try them on a disposable hub first.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/spokes/linked-interconnect-attachments/update (gcloud 593.0.0 help); the filter flags above are listed in the same command's synopsis.
-- IPv6 launch stage: the NCC release notes (https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/release-notes, retrieved 2026-12-24) say on 2026-12-18 that "IPv6 dynamic routes support for hybrid spokes' include and exclude spoke filters is generally available". Source inconsistency: the export filter rules on this page still say "CIDRs can be IPv4 or IPv6 (Preview)", while its import filter rules carry no Preview label.
+- IPv6 launch stage: the NCC release notes (https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/release-notes, retrieved 2026-12-24) say on 2026-12-18 that "IPv6 dynamic routes support for hybrid spokes' include and exclude spoke filters is generally available", and on 2025-08-25 that "IPv4 and IPv6 address range filtering for VPC spokes is available in GA". Source inconsistency: the export filter rules on this page still say "CIDRs can be IPv4 or IPv6 (Preview)", while its import filter rules carry no Preview label.
 - Source inconsistency: for import filters plus Cloud Router subnet route advertisement, this page says "This technique only supports IPv4 subnet ranges because import filters only support IPv4 ranges", but the same page says import filters "support IPv4 and IPv6 address ranges (except for Router appliance spokes, which support only IPv4 address ranges)". Safe reading: import filters accept IPv6, and this advertisement technique covers IPv4 subnet ranges only; use Cloud Router custom advertisements for IPv6 prefixes.
 - Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/spoke-filters-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 

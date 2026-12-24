@@ -67,6 +67,7 @@ Both types can coexist on one VM.
 | `private-network-ip` | URI of a reserved static internal IPv4 address; ephemeral if omitted |
 | `internal-ipv6-address` | URI of a reserved static internal IPv6 address; ephemeral if omitted |
 | `stack-type` | `IPV4_ONLY` (default), `IPV4_IPV6` or `IPV6_ONLY`; must be compatible with the stack type of the attachment's subnet |
+| `aliases` | Alias IP ranges: specific ranges, specific IP addresses or prefix lengths, separated by semicolons; values of different types can't be mixed. For an address reserved from the attachment's subnet, give the IP address itself, not the resource URI. Instance templates support only prefix lengths |
 | `enable-vpc-scoped-dns` | Enables VPC-scoped DNS resolution |
 
 ### Specifications
@@ -74,7 +75,7 @@ Both types can coexist on one VM.
 | Specifications |
 |---|
 | The VM needs at least two network interfaces: `nic0` connects to a producer subnet, and the others can be Private Service Connect interfaces. The producer subnet must be in the same region as the network attachment. |
-| Each interface of one VM must connect to a different network attachment with a different subnet, and to an attachment in a different VPC network unless the consumer network uses an RDMA network profile for Falcon VPC networks and the producer uses virtual interfaces. |
+| Each Private Service Connect interface of one VM must connect to a different network attachment with a different subnet, and to an attachment in a different VPC network unless the consumer network uses an RDMA network profile for Falcon VPC networks and the producer uses virtual interfaces. |
 | Allocated IP addresses can't overlap with the subnets of the VM's other interfaces. If the attachment has too few IP addresses, creating the VM or adding the dynamic interface fails. |
 | You must configure the guest OS manually to route traffic through the interface. |
 | Alias IP ranges are supported and must come from the primary IPv4 range of the attachment's subnet. |
@@ -89,6 +90,7 @@ Both types can coexist on one VM.
 | A static internal IP address is reserved in the producer project but allocated from the consumer attachment's subnet; other producers can't use it. |
 | It can be the primary IP address of the interface, or individually reserved IPv4 addresses can be alias IPs. |
 | It stays reserved after the VM or dynamic interface is deleted and can be reused. |
+| Instance templates can't assign static IP addresses to these interfaces. For a MIG, create it from a template with ephemeral addresses, then assign reserved addresses to individual VMs. |
 | It becomes unusable if the consumer deletes their project, replaces the attachment's subnet, or removes your authorization to use the attachment. Delete it to release it back to the consumer's subnet. |
 
 ### VPC-scoped DNS resolution
@@ -114,7 +116,7 @@ Both types can coexist on one VM.
 ## Notes
 
 - Google recommends avoiding multi-tenant designs in which several consumer projects connect to the same interface VM: one consumer ending its connection by one of the actions above stops the VM for all of them.
-- Service class ID: some Google services provide one so that consumers can authorize the service in the attachment's accept list. The producer must specify it when creating the interface, and creation fails without permission to use that ID.
+- Service class ID: some Google services provide one so that consumers can authorize the service in the attachment's accept list. If the attachment is configured to accept producers by service class ID, the producer must specify it when creating the interface, and creation fails without permission to use that ID.
 - The API doesn't prevent dynamic interfaces on Windows VMs, but packets don't flow.
 - VPC Service Controls is supported but requires additional routing configuration.
 - Static internal IP addresses are generally available since 2026-12-01 and VPC-scoped DNS resolution since 2026-12-10 (VPC release notes, https://docs.cloud.google.com/vpc/docs/release-notes, retrieved 2026-12-24).

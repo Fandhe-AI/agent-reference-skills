@@ -73,6 +73,7 @@ gcloud network-connectivity spokes linked-vpc-network update \
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/network-connectivity/spokes/linked-vpc-network/update (gcloud 593.0.0 help).
 - Creating spokes and proposals is in the official "Work with hubs and spokes" guide; the full `gcloud network-connectivity` reference is generated separately.
 - Clarified from the official docs: this page lists only mesh and star topologies for VPC spokes, while the connectivity topologies page (https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/connectivity-topologies, retrieved 2026-11-17) also allows VPC spokes in the `prod`, `non-prod` and `services` groups of the hybrid inspection topology.
+- Source inconsistency: this page lists IPv4 and IPv6 dynamic routes as importable, but the dynamic route exchange page says route exchange with VPC spokes supports IPv4 addressing only; see [dynamic-route-exchange-with-vpc-spokes.md](./dynamic-route-exchange-with-vpc-spokes.md).
 - Source: https://docs.cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/vpc-spokes-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
