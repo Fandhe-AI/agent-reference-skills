@@ -102,7 +102,7 @@ Preview features: geo-partitioning (20 partitions per instance, 50 placements pe
 | Administrative action rate | 5 per second per project per user (averaged over 100 seconds); includes polling long-running operations |
 | Request size other than commits | 10 MiB (includes create/update database, reads, streaming reads, SQL and streaming SQL) |
 
-### Backups, change streams, Data Boost, queues, pre-splitting
+### Backups, change streams, Data Boost, queues, pre-splitting, remote functions
 
 | Value | Limit |
 |-------|-------|
@@ -119,6 +119,7 @@ Preview features: geo-partitioning (20 partitions per instance, 50 placements pe
 | Pre-splitting: split points per request / request size | 100 / 1 MiB |
 | Pre-splitting: per node for all databases in the instance | 50 |
 | Pre-splitting: added or updated per minute / per day per node | 10 / 200 |
+| Remote function calls per second per project per region (default quota) | 20 |
 
 ## Notes
 
@@ -128,7 +129,9 @@ Preview features: geo-partitioning (20 partitions per instance, 50 placements pe
 - Find a transaction's mutation count with commit statistics.
 - The borrowed commands assume the default instance was set with `gcloud config set spanner/instance test-instance` (see gcloud.md); otherwise pass `--instance=INSTANCE`.
 - Geo-partitioning and saved queries are Preview (Pre-GA terms, "as is").
+- Source inconsistency: the quotas page still labels remote functions Preview, while the December 09, 2026 release note says they are generally available (https://docs.cloud.google.com/spanner/docs/release-notes).
 - Source: https://docs.cloud.google.com/spanner/quotas (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/spanner/quotas (retrieved 2026-12-24; the remote function quota only)
 - Source: https://docs.cloud.google.com/spanner/docs/getting-started/gcloud (borrowed command)
 
 ## Related
