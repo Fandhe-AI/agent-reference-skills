@@ -14,7 +14,7 @@ source: https://docs.cloud.google.com/appengine/docs/flexible/reference/app-yaml
 runtime: python
 ```
 
-`runtime: python` alone selects Python 2.7 or 3.7, both past end of support. Always combine it with `env: flex` (required) and `runtime_config.runtime_version` set to a GA version from [flexible-support-schedule.md](./flexible-support-schedule.md), for example `"3.14"`; the `"3.15"` shown below is Preview.
+`runtime: python` alone selects Python 2.7 or 3.7, both past end of support. Always combine it with `env: flex` (required) and `runtime_config.runtime_version` set to a GA version from [flexible-support-schedule.md](./flexible-support-schedule.md), for example `"3.15"` as shown below (GA since November 23, 2026).
 
 ```yaml
 runtime_config:
@@ -183,9 +183,10 @@ Automatic scaling is the default.
 ## Notes
 
 - Legacy health checks using `/_ah/health` are deprecated; use split health checks (enabled by default). Health checks are not forwarded to the app unless `path` is set; a custom check succeeds on `200 OK`. Redundant health checkers can make polling appear more frequent than configured.
-- `runtime: python` selects Python 2.7 or 3.7, both past end of support per [flexible-support-schedule.md](./flexible-support-schedule.md); use `runtime_config` with a supported version (the source's own example uses `runtime_version: "3.15"`, which is Preview in the schedule). Runtimes past end of support cannot be re-deployed.
+- `runtime: python` selects Python 2.7 or 3.7, both past end of support per [flexible-support-schedule.md](./flexible-support-schedule.md); use `runtime_config` with a supported version (the source's own example uses `runtime_version: "3.15"`). Runtimes past end of support cannot be re-deployed.
 - Port forwarding is "intended to help with situations where you might need to attach a debugger or profiler" (source). A firewall rule with source `0.0.0.0/0` exposes that forwarded debugger port of every instance to the internet; restrict `--source-ranges` to your own IP or range and target the rule with `--target-tags` set to the version's `instance_tag`.
 - Source also covers advanced network setup (custom subnet + VPN) and firewall rules for port forwarding; not reproduced here.
+- Source: https://docs.cloud.google.com/appengine/docs/flexible/python/release-notes (November 23, 2026 entry; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/appengine/docs/flexible/reference/app-yaml (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

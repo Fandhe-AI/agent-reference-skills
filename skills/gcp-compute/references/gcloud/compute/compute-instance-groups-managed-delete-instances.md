@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-groups managed delete-instances
 
+Adapted (not in the official docs): in this help text, the `Example:` in the `--instances` flag description uses `--project=PROJECT_ID` and placeholders for the existing resources; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-groups managed delete-instances - delete instances
@@ -43,7 +45,15 @@ POSITIONAL ARGUMENTS
 
 REQUIRED FLAGS
      --instances=INSTANCE,[INSTANCE,...]
-        Names of instances to delete.
+        Comma-separated list of VM instance names or fully-qualified URIs to
+        permanently remove and delete from the managed instance group. The
+        specified instances must currently exist within the target group.
+
+        Example:
+
+            $ gcloud compute instance-groups managed delete-instances \
+                INSTANCE_GROUP --zone=us-central1-a --instances=INSTANCE_1,INSTANCE_2 \
+                --project=PROJECT_ID
 
 OPTIONAL FLAGS
      --no-graceful-shutdown
@@ -132,7 +142,7 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute instance-groups managed delete-instances` | `NAME` | POSITIONAL ARGUMENTS | Name of the managed instance group to operate on. |
-| `gcloud compute instance-groups managed delete-instances` | `--instances=INSTANCE,[INSTANCE,...]` | REQUIRED FLAGS | Names of instances to delete. |
+| `gcloud compute instance-groups managed delete-instances` | `--instances=INSTANCE,[INSTANCE,...]` | REQUIRED FLAGS | Comma-separated list of VM instance names or fully-qualified URIs to permanently remove and delete from the managed instance group. |
 | `gcloud compute instance-groups managed delete-instances` | `--no-graceful-shutdown` | OPTIONAL FLAGS | End an ongoing graceful shutdown, or delete the specified instances without graceful shutdown. |
 | `gcloud compute instance-groups managed delete-instances` | `--skip-instances-on-validation-error` | OPTIONAL FLAGS | Specifies whether the request should proceed even if the request includes instances that are not members of the group or that are already being deleted or abandoned. |
 | `gcloud compute instance-groups managed delete-instances` | `--region=REGION` | OPTIONAL FLAGS | Region of the managed instance group to operate on. |
@@ -140,8 +150,10 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Adapted: the `Example:` commands inside the flag descriptions are part of the official `gcloud help` text; in those that change resources, only `--project=PROJECT_ID` and the placeholders for existing resources are added here (not in the official docs), so replace them with your values.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The flag descriptions on this page are the `gcloud help` text of 596.0.1, whose wording differs in many places from the previous release, including what it says about required and mutually exclusive flags; example values in them such as `my-project` are the help's own, so replace them with yours.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Adapted line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-groups/managed/delete-instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

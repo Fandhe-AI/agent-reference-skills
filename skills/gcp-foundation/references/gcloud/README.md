@@ -8,7 +8,7 @@
 | gcloud cloudlocationfinder | 6 commands across release tracks | [cloudlocationfinder/README.md](./cloudlocationfinder/README.md) |
 | gcloud domains | 61 commands across release tracks | [domains/README.md](./domains/README.md) |
 | gcloud essential-contacts | 18 commands across release tracks | [essential-contacts/README.md](./essential-contacts/README.md) |
-| gcloud iam | 366 commands across release tracks | [iam/README.md](./iam/README.md) |
+| gcloud iam | 378 commands across release tracks | [iam/README.md](./iam/README.md) |
 | gcloud identity | 45 commands across release tracks | [identity/README.md](./identity/README.md) |
 | gcloud org-policies | 9 commands across release tracks | [org-policies/README.md](./org-policies/README.md) |
 | gcloud organizations | 18 commands across release tracks | [organizations/README.md](./organizations/README.md) |
@@ -18,7 +18,7 @@
 | gcloud quotas | 22 commands across release tracks | [quotas/README.md](./quotas/README.md) |
 | gcloud recommender | 39 commands across release tracks | [recommender/README.md](./recommender/README.md) |
 | gcloud resource-config | 8 commands across release tracks | [resource-config/README.md](./resource-config/README.md) |
-| gcloud resource-manager | 190 commands across release tracks | [resource-manager/README.md](./resource-manager/README.md) |
+| gcloud resource-manager | 191 commands across release tracks | [resource-manager/README.md](./resource-manager/README.md) |
 | gcloud services | 93 commands across release tracks | [services/README.md](./services/README.md) |
 | gcloud support | 14 commands across release tracks | [support/README.md](./support/README.md) |
 | gcloud workload-identity | 3 commands across release tracks | [workload-identity/README.md](./workload-identity/README.md) |

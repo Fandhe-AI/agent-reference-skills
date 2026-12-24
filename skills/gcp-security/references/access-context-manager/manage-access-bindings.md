@@ -219,8 +219,11 @@ A successful delete returns a 2xx status and an empty response.
 - Corrected from the official docs: the source describes the REST `SESSION_LENGTH` as "ISO 8601 duration format, such as `30m` for 30 minutes, or `2h` for two hours". The Access Context Manager v1 Discovery document types `SessionSettings.sessionLength` as `format: google-duration`, whose JSON form is seconds with an `s` suffix (`1800s`, `7200s`); `30m` / `2h` are the gcloud `--session-length` forms.
 - Adapted from the official docs: the source appends `?filter=FILTER` to the URL. The service-account filters in the table contain spaces, which must be URL-encoded; `curl -G --data-urlencode "filter=..."` encodes the value and sends it as a query parameter of the same `GET` request.
 - Source: https://docs.cloud.google.com/access-context-manager/docs/manage-access-bindings (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Bindings can also target all workforce pools in an organization (`--federated-principal`, session settings in `scopedAccessSettings` only) to set sessions of up to 90 days; this is GA for project and application scopes and is described in [extended-session-length.md](./extended-session-length.md). For Google Cloud user sessions, the maximum session length is 24 hours.
+- Source: https://docs.cloud.google.com/access-context-manager/docs/session-controls-for-reauthentication (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0); used only for the note on maximum session lengths.
 
 ## Related
 
+- [extended-session-length.md](./extended-session-length.md)
 - [create-access-policy.md](./create-access-policy.md)
 - [overview.md](./overview.md)

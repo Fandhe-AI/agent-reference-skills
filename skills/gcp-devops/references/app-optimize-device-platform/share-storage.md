@@ -4,21 +4,43 @@ source: https://docs.cloud.google.com/developer-device-platform/device-run/share
 
 # Share Cloud Storage buckets with the Developer Device Platform
 
-Developer Device Platform (DDP) has a dedicated service agent that reads and writes Cloud Storage on its own credentials, not yours. A bucket in another project, or with extra access controls, must be shared with the service agent explicitly. Status: Preview.
+Developer Device Platform (DDP) has a dedicated service agent that reads and writes Cloud Storage with its own credentials. Both the calling principal of `CreateSession` and the service agent need Cloud Storage permissions on the referenced buckets. Status: Preview.
 
 ## Signature / Usage
 
-### Grant read access on a bucket
+### Grant the caller access
 
-Adapted (not in the official docs): the source put `--role` on the same line after a stray `\` continuation; it is split onto its own line so the command parses. `PROJECT_ID` in the service agent address is replaced with `PROJECT_NUMBER`.
+```bash
+gcloud storage buckets add-iam-policy-binding gs://INPUT_BUCKET_NAME \
+  --member="serviceAccount:CALLER_SERVICE_ACCOUNT" \
+  --role="roles/storage.objectViewer"
+
+gcloud storage buckets add-iam-policy-binding gs://OUTPUT_BUCKET_NAME \
+  --member="serviceAccount:CALLER_SERVICE_ACCOUNT" \
+  --role="roles/storage.objectUser"
+```
+
+### Grant the service agent read access on a bucket in another project
+
+Adapted (not in the official docs): the literal `<var>` tags that the source shows around the placeholders are removed.
 
 ```bash
 gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
-  --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-devicerun.iam.gserviceaccount.com" \
-  --role="roles/storage.objectViewer"
+    --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-devicerun.iam.gserviceaccount.com" \
+    --role="roles/storage.objectViewer"
 ```
 
 ## Options / Props
+
+### Caller permissions (required from January 18, 2027)
+
+| Bucket | Permissions | Example role |
+|---|---|---|
+| Input (test binaries, APKs, IPAs, pushed files) | `storage.objects.get` | `roles/storage.objectViewer` |
+| Output | `storage.objects.create`, `storage.objects.delete` | `roles/storage.objectUser` |
+| Smart sharding | `storage.objects.get`, `storage.objects.create`, `storage.objects.delete` | `roles/storage.objectUser` |
+
+### Service agent
 
 | Item | Value |
 |---|---|
@@ -29,13 +51,12 @@ gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
 
 ## Notes
 
-- Corrected from the official docs: the source wrote `--role="roles/storage.objectViewer"` on the same line after the `\` continuation (`... \  --role=...`), which does not parse; the example puts `--role` on its own line.
-- The service agent uses its own credentials to read and write Cloud Storage buckets and objects, download input files into the internal system, and upload files to the output bucket.
-- Grant `roles/storage.objectViewer` on the specific bucket (not project-wide) when the bucket is in a different project from the one where the DDP request starts. Granting `roles/storage.objectUser` would allow uploads, but the source recommends against placing output files in buckets outside the project where DDP was triggered.
-- Validation: if the service agent cannot access the specified files, the test fails to start.
-- Corrected from the official docs: the source writes the agent address as `service-PROJECT_ID@gcp-sa-devicerun.iam.gserviceaccount.com`. Project-level service agents use the project number (`service-PROJECT_NUMBER@gcp-sa-SERVICE.iam.gserviceaccount.com`, see the service agents reference in the `gcp-foundation` skill), so use the number of the project where DDP runs; confirm the address in that project's IAM page before binding.
+- Starting January 18, 2027, the caller needs these permissions directly; grant them before that date to avoid `403` (`PERMISSION_DENIED`) errors (2026-11-19 release note).
+- Prefer bucket-level grants, as in the commands above, over project-wide ones. Sharing is needed for the service agent when the bucket is in a different project or has bucket-level access restrictions; the source recommends against placing output files in buckets outside the project where DDP was triggered.
+- Validation: if the caller or the service agent cannot access the specified buckets, the session fails to start.
 - Related docs named by the source: service agent types, the list of all service agents, and Cloud Storage roles and permissions (IAM documentation).
-- Source: https://docs.cloud.google.com/developer-device-platform/device-run/share-storage (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Release notes: https://docs.cloud.google.com/developer-device-platform/release-notes (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/developer-device-platform/device-run/share-storage (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

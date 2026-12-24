@@ -8,7 +8,7 @@ Use the Google Cloud console to add projects to, remove projects from, and list 
 
 ## Signature / Usage
 
-The source page is Console-only. Before changing a scope, confirm your roles on the scoping project and on each project to add (the source asks for Monitoring Admin on all of them; custom roles or other predefined roles might also provide the required permissions). Command from https://docs.cloud.google.com/monitoring/access-control.
+The source page is Console-only. Before changing a scope, confirm your roles on the scoping project and on each project to add (the source asks for Monitoring Metrics Scopes Admin on all of them; custom roles or other predefined roles might also provide the required permissions). Command from https://docs.cloud.google.com/monitoring/access-control.
 
 Adapted (not in the official docs): `$PROJECT_ID` is quoted to avoid word splitting.
 
@@ -36,20 +36,21 @@ Go to Monitoring **Settings**, select the project (for App Hub, the host project
 
 | Role | Where |
 |---|---|
-| Monitoring Admin (`roles/monitoring.admin`) | On the scoping project and on each project added to or removed from the metrics scope; custom roles or other predefined roles might also provide the required permissions. |
+| Monitoring Metrics Scopes Admin (`roles/monitoring.metricsScopesAdmin`) | On the scoping project and on each project added to or removed from the metrics scope; custom roles or other predefined roles might also provide the required permissions. |
 
 ## Notes
 
 - VPC Service Controls: the perimeter check runs when a project is added to a metrics scope. If the perimeter exists first, the added project must be in the same perimeter as the scoping project or connected by a perimeter bridge, otherwise the add fails. If you configure the metrics scope first and create perimeters afterwards, the check does not run, and you can access time-series data of projects in different perimeters.
 - Removing a project stops the scoping project from charting or monitoring its data; chart, dashboard, alerting policy, uptime check and group configurations are not changed, but the series displayed or monitored may change. Removal can improve performance or free quota.
 - A role granting Monitoring read on the scoping project lets the principal view charts and alerting policies that display data from projects in the scope.
-- App Hub host and management projects: manage the scope here or with the API; Google Cloud manages the scope of app-enabled folders unless the quota is exhausted.
+- App Hub host projects: manage the scope here or with the API. Google Cloud manages the scope of management projects unless the quota is exhausted; see [metrics-scope-for-management-projects.md](./metrics-scope-for-management-projects.md).
 - The source also shows the programmatic route (Cloud Monitoring API), not part of this page.
 - Snippet taken from https://docs.cloud.google.com/monitoring/access-control; Adapted from the official docs: the variable was quoted.
-- Source inconsistency: the access-control page (https://docs.cloud.google.com/monitoring/access-control) says modifying a metrics scope through the API needs `monitoring.metricsScopes.link` (in `roles/monitoring.metricsScopesAdmin`), and in the console that permission or `roles/monitoring.editor`; this page asks for Monitoring Admin.
-- Source: https://docs.cloud.google.com/monitoring/settings/multiple-projects (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the access-control page (https://docs.cloud.google.com/monitoring/access-control) says modifying a metrics scope through the API needs `monitoring.metricsScopes.link` (in `roles/monitoring.metricsScopesAdmin`), and in the console that permission or `roles/monitoring.editor`; this page asks for Monitoring Metrics Scopes Admin.
+- Source: https://docs.cloud.google.com/monitoring/settings/multiple-projects (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
 - [settings.md](./settings.md)
+- [metrics-scope-for-management-projects.md](./metrics-scope-for-management-projects.md)
 - [access-control.md](./access-control.md)

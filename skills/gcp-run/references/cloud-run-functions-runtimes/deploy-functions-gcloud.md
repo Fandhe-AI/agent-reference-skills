@@ -116,7 +116,7 @@ Run in the directory containing the sample code. Replace `REGION` with a Cloud R
 gcloud run deploy nodejs-http-function \
       --source . \
       --function helloGET \
-      --base-image nodejs24 \
+      --base-image nodejs26 \
       --region REGION \
       --allow-unauthenticated
 ```
@@ -125,7 +125,7 @@ gcloud run deploy nodejs-http-function \
 gcloud run deploy python-http-function \
       --source . \
       --function hello_get \
-      --base-image python314 \
+      --base-image python315 \
       --region REGION \
       --allow-unauthenticated
 ```
@@ -160,7 +160,7 @@ gcloud projects delete PROJECT_ID
 | --- | --- |
 | `--source` | `.` (current directory) |
 | `--function` | Entry point: `helloGET` (Node.js), `hello_get` (Python) |
-| `--base-image` | Runtime ID, e.g. `nodejs24`, `python314` |
+| `--base-image` | Runtime ID, e.g. `nodejs26`, `python315` |
 | `--region` | e.g. `europe-west1` |
 | `--allow-unauthenticated` | Makes the function public |
 
@@ -172,7 +172,7 @@ gcloud projects delete PROJECT_ID
 - Corrected from the official docs: the source's `package.json` has no `"type"` field while its `index.js` uses `import { http } from '@google-cloud/functions-framework'`; `"type": "module"` is added (see nodejs.md: declare `"type": "module"` to use `import`).
 - The source also shows Go, Java, Ruby, PHP and .NET samples, Console deploy and delete steps.
 - The default compute service account is used for builds unless overridden; a dedicated user-managed service account is preferable (`gcp-foundation`).
-- Source: https://docs.cloud.google.com/run/docs/quickstarts/functions/deploy-functions-gcloud (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/quickstarts/functions/deploy-functions-gcloud (retrieved 2026-11-15, Node.js and Python deploy commands 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -102,7 +102,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 DESCRIPTION
-    Desribes a single Anywhere Cache instance if it exists.
+    Describes a single Anywhere Cache instance if it exists.
 
 EXAMPLES
     The following command describes the anywhere cache instance of bucket
@@ -393,7 +393,10 @@ NAME
 
 SYNOPSIS
     gcloud alpha storage buckets anywhere-caches create URL ZONE [ZONE ...]
-        [--[no-]enable-ingest-on-write] [--ttl=TTL] [GCLOUD_WIDE_FLAG ...]
+        [--ttl=TTL]
+        [[--[no-]enable-ingest-on-write
+          : --ingest-on-write-prefixes=PREFIX,[PREFIX,...]
+          | --ingest-on-write-prefixes-file=FILE]] [GCLOUD_WIDE_FLAG ...]
 ```
 
 ### gcloud alpha storage buckets anywhere-caches describe
@@ -405,7 +408,7 @@ NAME
 
 SYNOPSIS
     gcloud alpha storage buckets anywhere-caches describe ID [--raw]
-        [GCLOUD_WIDE_FLAG ...]
+        [--show-ingest-on-write-prefixes] [GCLOUD_WIDE_FLAG ...]
 ```
 
 ### gcloud alpha storage buckets anywhere-caches disable
@@ -453,8 +456,13 @@ NAME
         instances
 
 SYNOPSIS
-    gcloud alpha storage buckets anywhere-caches update ID [ID ...]
-        [--[no-]enable-ingest-on-write] [--ttl=TTL] [GCLOUD_WIDE_FLAG ...]
+    gcloud alpha storage buckets anywhere-caches update ID [ID ...] [--ttl=TTL]
+        [[--[no-]enable-ingest-on-write
+          : --add-ingest-on-write-prefixes=PREFIX,[PREFIX,...]
+          --remove-ingest-on-write-prefixes=PREFIX,[PREFIX,...]
+          | --clear-ingest-on-write-prefixes
+          | --ingest-on-write-prefixes=PREFIX,[PREFIX,...]
+          | --ingest-on-write-prefixes-file=FILE]] [GCLOUD_WIDE_FLAG ...]
 ```
 
 ## Options / Props
@@ -482,13 +490,13 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `disable` / `resume` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a resource you did not intend; the examples here use `--project=PROJECT_ID`, which sets the project that the command runs against (quota and billing) but does not limit which existing bucket a `gs://BUCKET` URL refers to, because bucket names are global across projects. Replace it and the bucket names in the example with your values, and confirm the bucket name and the project that owns it (for example with `gcloud storage buckets describe gs://BUCKET`) before the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the examples pass `--admission-policy='ADMIT_ON_SECOND_MISS'`; the flag is hidden (absent from the SYNOPSIS) and gcloud 593.0.0 warns that the `ADMIT_ON_SECOND_MISS` choice is deprecated and mapped to `ADMIT_ON_FIRST_MISS`, so the runnable form omits it.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the help examples use `--ttl=6h`, but the Anywhere Cache page (https://docs.cloud.google.com/storage/docs/anywhere-cache) says the TTL can be set between 24 hours and 7 days, so the runnable form uses `--ttl=24h`, the documented minimum and default.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/anywhere-caches (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

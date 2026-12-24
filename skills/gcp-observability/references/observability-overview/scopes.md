@@ -94,9 +94,9 @@ Adapted (not in the official docs): a missing comma between `logScope` and `trac
 | Log scope | Projects per log scope | 5 |
 | Log scope | Log views or projects per log scope | 100 |
 | Metrics scope | Metrics scopes per project | 1 |
-| Metrics scope | Projects per metrics scope | 375 |
+| Metrics scope | Projects per metrics scope | 375 (default) |
 | Trace scope | Trace scopes per project | 100 |
-| Trace scope | Views per trace scope | 20 |
+| Trace scope | Views per trace scope | 200 (for optimal performance, limit it to 10) |
 
 ### Scope types
 
@@ -112,7 +112,7 @@ Adapted (not in the official docs): a missing comma between `logScope` and `trac
 | Task | Role | Granted on |
 |---|---|---|
 | Create and view log scopes, get the default log scope | Logs Configuration Writer (`roles/logging.configWriter`) | Your project |
-| Modify a metrics scope | Monitoring Admin (`roles/monitoring.admin`) | Your project and each project you add to the metrics scope |
+| Modify a metrics scope | Monitoring Metrics Scopes Admin (`roles/monitoring.metricsScopesAdmin`) | Your project and each project you add to the metrics scope |
 | Create and view trace scopes, get and set default scopes | Observability Scopes Editor (`roles/observability.scopesEditor`) | Your project |
 
 | Permissions |
@@ -135,7 +135,7 @@ Adapted (not in the official docs): a missing comma between `logScope` and `trac
 - Adapted from the official docs: the REST response example `"logScope": "...",` had no comma after the `logScope` value; a comma was added.
 - Corrected from the official docs: the required-permissions list read `monitoring.metricsscopes.{link, get, list}`. The IAM roles and permissions reference for Monitoring lists only `monitoring.metricsScopes.link` (camel case; no `monitoring.metricsScopes.get` or `monitoring.metricsScopes.list` appears in any role, and Monitoring Metrics Scopes Viewer `roles/monitoring.metricsScopesViewer` holds only `resourcemanager.projects.get` and `resourcemanager.projects.list`), and Observability Scopes Editor `roles/observability.scopesEditor` includes `monitoring.metricsScopes.link`. The brace lists of the source are written out as full permission names.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/monitoring and https://docs.cloud.google.com/iam/docs/roles-permissions/observability (retrieved 2026-11-14; CC BY 4.0), for the permission names.
-- Source: https://docs.cloud.google.com/stackdriver/docs/observability/scopes (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/stackdriver/docs/observability/scopes (retrieved 2026-11-18, limits and roles 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - REST reference: https://docs.cloud.google.com/stackdriver/docs/reference/observability/api/rest/v1/projects.locations.scopes
 - gcloud: https://docs.cloud.google.com/sdk/gcloud/reference/observability/scopes/describe and https://docs.cloud.google.com/sdk/gcloud/reference/observability/scopes/update
 

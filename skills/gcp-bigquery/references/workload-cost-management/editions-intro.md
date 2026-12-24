@@ -66,6 +66,11 @@ OPTIONS (
 - Source: https://docs.cloud.google.com/bigquery/docs/editions-intro (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language (retrieved 2026-11-19).
 - Prices are not copied; see https://cloud.google.com/bigquery/pricing.
+- Conflicting official statements: the editions introduction still says to delete and recreate a reservation to change its edition, while the reservation tasks page and the release notes of December 15, 2026 describe an in-place upgrade (Preview) of reservations and capacity commitments. If you delete and recreate, note that running jobs that use slots of a deleted reservation fail.
+- In-place upgrade (Preview): `bq update` with `--edition` (`ENTERPRISE` or `ENTERPRISE_PLUS`), `--reservations`, and `--capacity_commitments` (Google Cloud CLI `596.0.0` or later); needs `roles/bigquery.resourceAdmin` on the administration project. The edition can't be downgraded afterwards, so check the effect on workloads and billing first.
+- Upgrade limits: the operation must not increase flexible slots overall; all reservations in a reservation group must be upgraded together; reservations with `CONTINUOUS` assignments can't be upgraded in place; `ENTERPRISE_PLUS` isn't supported in BigQuery Omni regions.
+- Source: https://docs.cloud.google.com/bigquery/docs/reservations-tasks (retrieved 2026-12-24; edition upgrade section only)
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 

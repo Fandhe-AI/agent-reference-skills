@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/run/docs/deploy-worker-pools
 
 # Deploy worker pools to Cloud Run
 
-Deploy container images to a new Cloud Run worker pool or a new revision of an existing one. Worker pools are designed for continuous background work; unlike services they have no load-balanced endpoint/URL and do not support autoscaling.
+Deploy container images to a new Cloud Run worker pool or a new revision of an existing one. Worker pools are designed for continuous background work; unlike services they have no load-balanced endpoint/URL. They use manual scaling with 1 instance by default; CPU autoscaling is in Preview (see [cpu-autoscaling.md](./cpu-autoscaling.md)).
 
 ## Signature / Usage
 
@@ -148,6 +148,7 @@ spec:
 - A successful deployment does not mean the container is healthy; configure startup probes and liveness checks and watch the logs.
 - Cross-project images: grant the Cloud Run service agent (`...@serverless-robot-prod.iam.gserviceaccount.com`, visible with "Include Google-provided role grants") Artifact Registry Reader (or Storage Object Viewer for Container Registry) on the project owning the registry; for stronger security grant only on the specific repository or bucket.
 - Containers that depend on each other need healthchecks so Cloud Run follows startup order; without them it tries to start all containers.
+- Source inconsistency: this page still says that worker pools "do not support autoscaling", while the release notes (November 18, 2026) and https://docs.cloud.google.com/run/docs/configuring/workerpools/cpu-autoscaling describe CPU autoscaling in Preview (checked 2026-12-24).
 - Source inconsistency: the single-container YAML uses `image: IMAGE` while the replacement list names `IMAGE_URL`; kept verbatim.
 - Corrected from the official docs: curl URL `workerPools/WORKER_POOL>?forceNewRevision=true` (stray `>`) and the sidecar YAML with two `containers:` keys.
 - Corrected from the official docs: the REST create and update bodies were `'{template: {containers: [{image: "IMAGE_URL"}]}}'` (unquoted keys, not valid JSON), and the create URL `https://run.googleapis.com/v2/projects/PROJECT_ID/locations/REGION/workerPools?workerPoolId=WORKER_POOL` was unquoted.
@@ -155,7 +156,7 @@ spec:
 - The source also shows Console and Terraform forms, and the Cloud Run region list, omitted here.
 - Cloud Run / Cloud Run functions are Google Cloud's serverless containers/functions, distinct from Cloudflare Workers (`cloudflare-workers`), Vercel Functions (`vercel`), and HTTP frameworks (`hono`, `fastify`).
 - If the exported file has `spec.template.metadata.name` (a revision name), delete it or set a new revision name before applying; revision names are immutable, so reusing the existing name with a changed configuration is rejected.
-- Source: https://docs.cloud.google.com/run/docs/deploy-worker-pools (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/deploy-worker-pools (retrieved 2026-11-15, autoscaling statement 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
@@ -163,3 +164,4 @@ spec:
 - [quickstart-deploy-workerpool.md](./quickstart-deploy-workerpool.md)
 - [managing-workerpools.md](./managing-workerpools.md)
 - [manual-scaling.md](./manual-scaling.md)
+- [cpu-autoscaling.md](./cpu-autoscaling.md)

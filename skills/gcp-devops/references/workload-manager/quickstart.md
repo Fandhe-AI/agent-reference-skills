@@ -35,26 +35,29 @@ curl -X POST \
 
 | Task | Role | Where |
 |------|------|-------|
-| Create and run an evaluation | Workload Manager Evaluation Administrator (`roles/workloadmanager.evaluationAdmin`) | Consumer project |
+| Create or update an evaluation | Workload Manager Evaluation Administrator (`roles/workloadmanager.evaluationAdmin`) | Consumer project and every target project, folder or organization in the evaluation scope |
+| Run an evaluation | Workload Manager Evaluation Administrator (`roles/workloadmanager.evaluationAdmin`) | Consumer project |
 | Create a service agent (first evaluation only) | Project IAM Admin (`roles/resourcemanager.projectIamAdmin`) | Consumer and target projects |
 | Read Cloud Asset Inventory data | Cloud Asset Owner (`roles/cloudasset.owner`) | Consumer project |
-| Read custom rules from a Cloud Storage bucket (optional) | Storage Object Viewer (`roles/storage.objectViewer`) | Consumer project |
+| Read custom rules from a Cloud Storage bucket (optional) | Storage Object Viewer (`roles/storage.objectViewer`) | Custom rules bucket |
 
 ### Required permissions
 
 | Task | Permissions |
 |------|-------------|
-| Create and run an evaluation | `workloadmanager.evaluations.create`, `workloadmanager.evaluations.run` (consumer project) |
+| Create or update an evaluation | `workloadmanager.evaluations.create`, `workloadmanager.evaluations.update` (consumer project and every target project, folder or organization in the evaluation scope) |
+| Run an evaluation | `workloadmanager.evaluations.run` (consumer project) |
 | Create a service agent (first evaluation only) | `resourcemanager.projects.setIamPolicy` (consumer and target projects) |
 | Read Cloud Asset Inventory data | `cloudasset.assets.searchAllResources` (consumer project) |
-| Read custom rules from a bucket (optional) | `storage.objects.get`, `storage.objects.list` (consumer project) |
+| Read custom rules from a bucket (optional) | `storage.objects.get`, `storage.objects.list` (custom rules bucket) |
 
 ## Notes
 
+- Source inconsistency: the roles above follow the HTML page retrieved 2026-12-24; its `.md.txt` copy still lists the earlier scopes (consumer project only for creation and for the custom rules bucket).
 - Filters: multiple filters within the same filter type use `OR` logic; filters across different filter types use `AND` logic.
 - Clean up: you can delete `my-custom-evaluation` and the optional Cloud Storage bucket; deleting an evaluation doesn't affect your workloads. Try cleanup on a disposable project first.
 - Snippet taken from https://docs.cloud.google.com/workload-manager/docs/evaluate/create-evaluation (the REST equivalent of **Run**)
-- Source: https://docs.cloud.google.com/workload-manager/docs/quickstart (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/workload-manager/docs/quickstart (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

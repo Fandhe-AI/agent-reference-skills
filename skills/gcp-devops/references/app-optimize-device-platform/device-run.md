@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/developer-device-platform/device-run
 
 # Device Run overview
 
-Device Run is the Developer Device Platform service that runs tests and executables on physical and virtual Android devices and physical iOS devices. It is driven by `gcloud beta device-run` (iOS submit uses `gcloud alpha device-run`, see the iOS page) or the Device Run REST API. This page summarizes capabilities and the settings shared by Android instrumentation tests, Android executables and iOS XCTests. Status: Preview.
+Device Run is the Developer Device Platform service that runs tests and executables on physical and virtual Android devices and physical iOS devices. It is driven by `gcloud beta device-run` or the Device Run REST API. This page summarizes capabilities and the settings shared by Android instrumentation tests, Android executables and iOS XCTests. Status: Preview.
 
 ## Signature / Usage
 
@@ -21,7 +21,7 @@ job-000   execution-000   ERROR
 Show the details with `--full`:
 
 ```bash
-gcloud beta device-run sessions describe --full session-94b57778
+gcloud beta device-run sessions describe session-94b57778 --full
 ```
 
 Output resembling:
@@ -101,11 +101,12 @@ sessionReport:
 
 | Area | Capability |
 |---|---|
-| Test types | Android instrumentation tests (`.apk`), Android executables (compiled binaries), iOS XCTests (`.ipa` or `.zip`). |
+| Test types | Android instrumentation tests (`.apk`), Android executables (compiled binaries), iOS XCTests (`.zip` test archives, with optional helper `.ipa` packages). |
 | Device targeting | `--device` with OS and model identifiers from the Device Catalog; comma-separated IDs or repeated `--device` flags run the same suite on multiple devices in parallel. |
 | Execution mode | Synchronous by default (summary on completion); `--async` returns a session ID immediately, monitored with `gcloud beta device-run sessions wait`. |
-| Timeouts | `--instrumentation-timeout` or `--xctest-timeout`. |
-| Flaky tests | `--flaky-test-attempts` sets maximum retry attempts. |
+| Timeouts | `--instrumentation-timeout`, `--executable-timeout` or `--xctest-timeout`; `1m` to `3h`, default `5m`. |
+| Flaky tests | `--flaky-test-attempts` sets maximum attempts; Android instrumentation also takes `--flaky-test-retry-level` and `--[no-]flaky-test-parallel-retry`. `SKIPPED` executions are not retried. |
+| Billing reports | `sessions describe --full`, the `v1alpha` REST API or `SESSION_ENDED` Pub/Sub notifications show `billingReport` (`physicalDeviceDuration`, `virtualDeviceDuration`). |
 | Software versions | `gcloud beta device-run software-versions list` and `describe` show packages such as AndroidX Test Orchestrator and Apple Xcode, supported OS versions and defaults. |
 | Android Test Orchestrator | Runs each test in its own `Instrumentation` instance to isolate shared state and crashes. |
 | Sharding | `--sharding-option=uniform` (even split across a given number of shards) or `--sharding-option=smart` (historical durations, target total duration). |
@@ -118,18 +119,39 @@ sessionReport:
 |---|---|
 | Default bucket | `PROJECT_ID-devicerun`. |
 | Custom bucket | `--bucket-name=my-custom-bucket`. |
-| Input files | Local paths given to `--test`, `--executable`, `--apps`, `--additional-apps`, `--other-files-to-push` or `--xctestrun-file` are copied to `gs://BUCKET_NAME/automation/inputs/DATE_TIME_FOUR_CHARS_SUFFIX/` on every run. |
+| Input files | Local paths given to `--test`, `--executable`, `--target-app`, `--pre-target-apps`, `--post-target-apps` (or deprecated `--apps`), `--additional-apps`, `--other-files-to-push` or `--xctestrun-file` are copied to `gs://BUCKET_NAME/automation/inputs/DATE_TIME_FOUR_CHARS_SUFFIX/` on every run. |
 | Direct `gs://` paths | Reference existing Cloud Storage paths to skip upload time for large files. |
-| Result files | `gs://BUCKET_NAME/automation/sessions/session-[SESSION_ID]/`. |
+| Result files | `gs://BUCKET_NAME/automation/sessions/SESSION_ID/` (`SESSION_ID` starts with `session-`). |
+
+### Session status and result
+
+| Status | Meaning |
+|---|---|
+| `PENDING` | Waiting for an available device allocation. |
+| `RUNNING` | Actively executing on the allocated device. |
+| `DONE` | Execution has finished; inspect the result. |
+| `SUSPENDED` | Paused, typically while waiting on project or device quota. |
+
+| Result | Meaning |
+|---|---|
+| `PASSED` | All test cases that ran passed, or the executable exited with code `0`. |
+| `FAILED` | One or more test cases failed, or the executable exited non-zero. |
+| `ERROR` | Input validation, setup or infrastructure error; inspect `result.cause`. |
+| `TIMED_OUT` | Exceeded the configured timeout. |
+| `CANCELLED` | Cancelled by the user or the system. |
+| `SKIPPED` | Finished without running any test case (all filtered, ignored or skipped, or an empty uniform shard). The device is still allocated. |
 
 ## Notes
 
 - Status: Preview.
+- Poll `sessions describe` every 30 to 60 seconds, not in a tight loop, or use `sessions wait`.
+- `--performance-metrics` samples CPU and memory of the app under test (2026-12-17 release note): https://docs.cloud.google.com/developer-device-platform/release-notes (retrieved 2026-12-24)
+- Make sure the `beta` component is installed (`gcloud components install beta`); run `gcloud components update` if `device-run` subcommands are not found.
 - You control the Cloud Storage bucket: DDP does not delete its contents. Remove them manually when no longer needed or configure lifecycle management on the bucket (see the Cloud Storage object deletion overview). Deleting objects is irreversible; try it on a disposable bucket first.
 - To use the Google Cloud CLI, provide the project ID; append `--help` to any `gcloud` command for usage details. Command summary: https://docs.cloud.google.com/sdk/gcloud/reference/beta/device-run. REST reference: https://docs.cloud.google.com/developer-device-platform/reference/device-run/rest.
 - The Android executable page is linked by the source but is not part of this category.
 - The source also describes migrating from Firebase Test Lab (links to a migration guide, flag translation and migration skill).
-- Source: https://docs.cloud.google.com/developer-device-platform/device-run (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/developer-device-platform/device-run (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

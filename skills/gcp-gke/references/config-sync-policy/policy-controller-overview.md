@@ -53,10 +53,11 @@ spec:
 
 ## Notes
 
-- Deprecated: Policy Controller is deprecated as of November 12, 2026, reaches end of support on December 31, 2027, and isn't supported by GKE 1.39 and later; see [policy-controller-deprecation.md](./policy-controller-deprecation.md). The overview page itself does not state this.
+- Deprecated: Policy Controller is deprecated as of November 12, 2026, reaches end of support on December 31, 2027, and isn't supported by GKE 1.39 and later; see [policy-controller-deprecation.md](./policy-controller-deprecation.md).
+- Schedule: from January 31, 2027 you can't enable Policy Controller in fleet host projects that don't already have it enabled; projects that already have it can keep running it and enable it on new or existing member clusters (GKE 1.38 and earlier). On December 31, 2027 technical support, security patching and the Google Cloud console dashboard end.
 - Constraints can be applied through the Kubernetes API or distributed from a central source (such as Git) by using Config Sync.
 - Policy bundles install their constraints with the `dryrun` enforcement action by default (per the deprecation page).
-- Source: https://docs.cloud.google.com/kubernetes-engine/policy-controller/docs/overview (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/kubernetes-engine/policy-controller/docs/overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller (retrieved 2026-11-16; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

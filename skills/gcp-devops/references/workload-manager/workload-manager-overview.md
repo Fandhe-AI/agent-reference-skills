@@ -28,7 +28,7 @@ curl -X GET \
 ## Notes
 
 - The "Guided deployment automation" page (`deployment-overview.md`) also lists Oracle Database as a supported workload; this overview names only SAP S/4HANA and SQL Server.
-- gcloud 593.0.0 has a `workload-manager` command group only on the `alpha` track (`gcloud alpha workload-manager evaluations` and `rules`); there is no GA or `beta` group. This category uses the console and the REST API.
+- gcloud 596.0.1 has the `workload-manager` command group (`evaluations` and `rules`) on the `alpha` and `beta` tracks (593.0.0 had only `alpha`); there is no GA group: https://docs.cloud.google.com/sdk/gcloud/reference/beta/workload-manager (retrieved 2026-12-24). This category uses the console and the REST API.
 - VPC Service Controls itself is covered by `gcp-security`; Cloud Build private pools by this skill's Cloud Build pages.
 - The source also shows a video.
 - Snippet taken from https://docs.cloud.google.com/workload-manager/docs/evaluate/create-evaluation
