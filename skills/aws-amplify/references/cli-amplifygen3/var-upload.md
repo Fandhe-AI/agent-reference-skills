@@ -134,7 +134,7 @@ To write an environment’s variables back out to a local dotenv file, use
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `file` | string | — | Path of the dotenv file to upload, one KEY=VALUE per line (a shell-style export prefix, export KEY=VALUE, is accepted). Defaults to .env in the current directory. |
-| `--secrets` | string | — | Comma-separated names of the variables to store as secrets, for example API_KEY,DB_PASSWORD. Skips the prompt. Pass “” to store none of them as secrets. |
+| `--secrets` | string | — | Comma-separated names of the variables to store as secrets, for example API_KEY,DB_PASSWORD. Skips the prompt. Pass "" to store none of them as secrets. |
 | `--scope` | string | — | Where the uploaded variables are delivered, applied to every variable in the file: a dotenv file has no syntax for a per-variable scope. A new variable defaults to ‘ALL’. Left out, an existing variable keeps the scope it already has. To scope one variable on its own, use `aws amplifygen3 var set --scope`.<br>• `ALL`<br>• `BUILD`<br>• `RUNTIME`<br>• `BACKEND` |
 | `--app` | string | — | App name. If omitted, the name is read from amplify.jsonc in the current directory, then package.json, then the current directory name. Shorthand: -a. |
 | `--env` | string | — | Environment to upload the variables to. Defaults to preview. Repeat the flag for several environments, for example -e preview -e production. Shorthand: -e. |
@@ -145,6 +145,7 @@ To write an environment’s variables back out to a local dotenv file, use
 - The Global Options section and the shared note at the top of the Examples section are omitted because they are the same on every command page.
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- Curly double quotes that the source renders (U+201C and U+201D) are written as straight double quotes so that names and values can be copied.
 
 ## Related
 
