@@ -171,7 +171,7 @@ Resources:
 - Adapted from the official docs: the source Markdown twin wraps 15 placeholder values in the code on this page in double curly braces; only the braces were removed, leaving the values unchanged.
 - Double curly braces around 1 placeholder value in the description text (added by the Markdown twin) were removed to match the rendered page.
 - The `EgressNetworkConnectors` row describes the connectors available to the MicroVM "at runtime", while https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-microvmimage.html (retrieved 2026-12-24) describes "The list of egress network connectors available to the MicroVM at image build time." and marks the property `Required: Yes`.
-- The examples set `BaseImageVersion: "0"`. https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html (retrieved 2026-12-24) states "Base image versions follow a deprecation lifecycle:", including "`EXPIRED` – Cannot build or run. Rebuild your image on a supported version.", and "`x86_64` is supported starting with base image version 3."
+- The examples set `BaseImageVersion: "0"`. https://docs.aws.amazon.com/lambda/latest/dg/microvms-images.html (retrieved 2026-12-24) states "Base image versions follow a deprecation lifecycle:", including "**`EXPIRED`** – Cannot build or run. Rebuild your image on a supported version.", and "`x86_64` is supported starting with base image version 3."
 
 ## Related
 
