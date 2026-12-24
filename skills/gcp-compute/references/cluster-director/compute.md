@@ -113,7 +113,7 @@ Intel Xeon or third-generation AMD EPYC Milan processors, selected by Compute En
 
 ### H4D (Preview, compute nodes only)
 
-Fifth-generation AMD EPYC Turin processors with Titanium offload processors, for tightly coupled HPC simulations. H4D compute nodes must be paired with x86-based login nodes (N4, N4D, C4, N2D, E2 or N2). Each instance uses all 192 physical cores of a single host server, with SMT disabled. Host-side Cloud RDMA networking offers up to 200 Gbps; standard TCP networking runs over gVNIC. Outbound data transfer to the internet is limited to 1 Gbps. H4D nodes run Rocky Linux 8 while login nodes always run Ubuntu LTS, so compile your applications directly on an H4D compute node (see [os-images.md](./os-images.md)).
+Fifth-generation AMD EPYC Turin processors with Titanium offload processors, for tightly coupled HPC simulations. H4D compute nodes must be paired with x86-based login nodes (N4, N4D, C4, N2D, E2 or N2). Each instance uses all 192 physical cores of a single host server, with SMT disabled. Host-side Cloud RDMA networking offers up to 200 Gbps; standard TCP networking runs over gVNIC. Outbound data transfer from an H4D instance to the internet is limited to 1 Gbps, so the 200 Gbps default egress in the table doesn't apply to internet traffic. H4D nodes run Rocky Linux 8 while login nodes always run Ubuntu LTS, so compile your applications directly on an H4D compute node (see [os-images.md](./os-images.md)).
 
 | Machine type | vCPUs | Memory (GB) | Titanium SSD | Default egress (Gbps) |
 |---|---|---|---|---|
