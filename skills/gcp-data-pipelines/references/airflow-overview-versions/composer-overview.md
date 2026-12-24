@@ -13,7 +13,7 @@ Managed Service for Apache Airflow ("Managed Airflow", formerly Cloud Composer) 
 ```bash
 gcloud composer environments create example-environment \
     --location us-central1 \
-    --image-version composer-3-airflow-2.11.1-build.27 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account ENVIRONMENT_SERVICE_ACCOUNT
 ```
 
@@ -88,6 +88,7 @@ gcloud composer environments create example-environment \
 - For production use cases, the source strongly recommends highly resilient environments.
 - Naming: Cloud Composer is now Managed Service for Apache Airflow; Gen 3 / Gen 2 / Legacy Gen 1 correspond to Cloud Composer 3 / 2 / 1. The gcloud group stays `composer`.
 - The source also shows a figure and links to the Console, Terraform and API pages; they are omitted here.
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/run-apache-airflow-dag-gcloud (retrieved 2026-12-24): image version of the borrowed create example.
 
 ## Related
 

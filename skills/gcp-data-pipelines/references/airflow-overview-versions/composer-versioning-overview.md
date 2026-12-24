@@ -13,7 +13,7 @@ Describes the major versions of Managed Service for Apache Airflow (Managed Airf
 ```bash
 gcloud composer environments create example-environment \
     --location us-central1 \
-    --image-version composer-3-airflow-2.11.1-build.27 \
+    --image-version composer-3-airflow-3.3.1-build.16 \
     --service-account ENVIRONMENT_SERVICE_ACCOUNT
 ```
 
@@ -154,6 +154,12 @@ gcloud composer environments create example-environment \
 - Version-support statements on this page do not replace the list of images at https://docs.cloud.google.com/composer/docs/composer-versions, which holds the per-build support dates.
 - The source also links to pricing pages and to per-generation pages for the features compared above; links are omitted.
 - Naming: Managed Service for Apache Airflow was formerly Cloud Composer (Gen 3 / Gen 2 / Legacy Gen 1 = Cloud Composer 3 / 2 / 1).
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/run-apache-airflow-dag-gcloud (retrieved 2026-12-24): image version of the borrowed create example.
+- Default version (Gen 3): "The default Airflow version for new Managed Airflow (Gen 3) environments is changed to Airflow 3.3.1 (`composer-3-airflow-3`)" (release note December 15, 2026, https://docs.cloud.google.com/composer/docs/release-notes, retrieved 2026-12-24). The `composer-3-airflow-3` alias appears in that release note and on the environment creation page (https://docs.cloud.google.com/composer/docs/composer-3/create-environments), but not in the version alias table of the versioning overview.
+- Python 3.12.16: Airflow 3.3.1, 3.2.2 and 2.11.1 moved from Python 3.11.8 to 3.12.16 (release note December 2, 2026, https://docs.cloud.google.com/composer/docs/release-notes). The image list (https://docs.cloud.google.com/composer/docs/composer-versions, retrieved 2026-12-24) shows 3.12.16 for `composer-3-airflow-3.3.1-build.12`, `composer-3-airflow-3.2.2-build.16`, `composer-3-airflow-2.11.1-build.29`, `composer-2.19.0-airflow-2.11.1` and later. Existing environments keep Python 3.11.8 until you upgrade them.
+- Source inconsistency: the comparison table above still shows Python 3.11.8 for Gen 2 and Gen 3 (the page's HTML says "Last updated 2026-12-21 UTC", checked 2026-12-24), while the release note and the image list say 3.12.16. The table is kept as written.
+- Gen 2 new versions: "After April 2027, no new Managed Airflow Gen 2 versions will be released". You can continue using existing Gen 2 versions, upgrade to already released versions and create new Gen 2 environments with released versions within 12 months after their release date (18 months for extended upgrade timeline versions). The release note recommends migrating to Gen 3 and planning the upgrade to Airflow 3 (release note December 2, 2026, https://docs.cloud.google.com/composer/docs/release-notes, retrieved 2026-12-24).
+- Gen 2 regions: new Gen 2 environments can no longer be created in Delhi (`asia-south2`), Dammam (`me-central2`), Tel Aviv (`me-west1`), Toronto (`northamerica-northeast2`) and Santiago (`southamerica-west1`). Existing Gen 2 environments in these regions aren't affected (release note December 4, 2026, https://docs.cloud.google.com/composer/docs/release-notes, retrieved 2026-12-24).
 
 ## Related
 

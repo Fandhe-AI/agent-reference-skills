@@ -214,6 +214,21 @@ from dependencies import coin_module
 - The source also shows Console steps and Terraform (`pypi_packages` in `software_config`); the Terraform examples are omitted here.
 - `gcloud beta composer environments list-packages` is used as written; the command also exists in the GA track in gcloud 593.0.0.
 
+### Source package builds and version specifiers
+
+Applies to Gen 3 builds starting from `composer-3-airflow-3.3.1-build.8`, `composer-3-airflow-3.2.2-build.12` and `composer-3-airflow-2.11.1-build.25`.
+
+- `pip` enforces PEP 440 version specifiers and supports the `.*` wildcard only with `==` and `!=` (for example use `gcsfs>=0.8` instead of `gcsfs>=0.8.*`).
+- Isolated source builds: `pip` builds `.tar.gz` source packages in an isolated environment, can't use build tools already installed in the environment (such as `setuptools`) and downloads build dependencies from the configured index. If a private or custom repository is your only index, either make sure it has `.whl` packages for `setuptools` and the other `[build-system] requires` dependencies, or publish your packages as `.whl`.
+- As a temporary workaround you can disable build isolation with `no-build-isolation = false` in the `[global]` section of `pip.conf` (despite the name, the value `false` disables isolation). It works only if the build dependencies are already installed in the environment.
+- Legacy `pkg_resources` builds: source packages that rely on `pkg_resources` might fail to build, and disabling build isolation doesn't fix this because `pkg_resources` isn't available in the preinstalled `setuptools`. Use later third-party versions that ship `.whl` packages; build your own packages as `.whl` or remove `pkg_resources` from their build scripts.
+
+### Python 3.12 and `PythonVirtualenvOperator`
+
+- In Airflow 3.3.1, 3.2.2 and 2.11.1 builds with Python 3.12.16, virtual environments don't include `setuptools`; add `setuptools<82` to `requirements` if a virtualenv task needs `pkg_resources`. See [upgrade-environments.md](../airflow-overview-versions/upgrade-environments.md).
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/install-python-dependencies (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/composer/docs/release-notes (release note December 2, 2026; retrieved 2026-12-24)
+
 ## Related
 
 - [write-dags.md](./write-dags.md)
