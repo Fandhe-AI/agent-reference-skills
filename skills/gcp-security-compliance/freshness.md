@@ -1,6 +1,6 @@
 # gcp-security-compliance: 鮮度・ライセンス・既知の制約
 
-SKILL.md から分けた節。
+SKILL.md から分けた節。原文のまま置いている。
 
 ## 鮮度・ライセンス・既知の制約
 
