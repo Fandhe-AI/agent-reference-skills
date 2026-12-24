@@ -141,7 +141,7 @@ skills/gcp-foundation/
 | ロール ID の権限一覧・事前定義ロールを調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | allow policy / deny policy / 変更の反映を理解したい | iam-guides/access-policies | [references/iam-guides/access-policies/README.md](references/iam-guides/access-policies/README.md) |
 | IAM Conditions（期限付き・時間帯・リソース名）を書きたい | iam-guides/conditions | [references/iam-guides/conditions/README.md](references/iam-guides/conditions/README.md) |
-| ロール選択・カスタムロール作成、ロール種別 | iam-guides/roles、iam-guides/role-types | [references/iam-guides/roles/README.md](references/iam-guides/roles/README.md)、[references/iam-guides/role-types/README.md](references/iam-guides/role-types/README.md) |
+| ロール選択・カスタムロール作成、ロール種別、職務別の事前定義ロール（job functions） | iam-guides/roles、iam-guides/role-types | [references/iam-guides/roles/README.md](references/iam-guides/roles/README.md)、[references/iam-guides/role-types/README.md](references/iam-guides/role-types/README.md) |
 | サービスアカウントの概念・作成・権限・鍵・ベストプラクティス | iam-guides/service-account-concepts、service-account-lifecycle、service-accounts、service-account-credentials | [references/iam-guides/service-account-concepts/README.md](references/iam-guides/service-account-concepts/README.md)、[references/iam-guides/service-account-lifecycle/README.md](references/iam-guides/service-account-lifecycle/README.md)、[references/iam-guides/service-accounts/README.md](references/iam-guides/service-accounts/README.md)、[references/iam-guides/service-account-credentials/README.md](references/iam-guides/service-account-credentials/README.md) |
 | サービスエージェントを理解したい | iam-guides/service-agents | [references/iam-guides/service-agents/README.md](references/iam-guides/service-agents/README.md) |
 | Workload Identity Federation（外部 IdP・GitHub Actions・他クラウド・Kubernetes） | iam-guides/workload-identity-federation、federation-credentials、workload-and-workforce-federation | [references/iam-guides/workload-identity-federation/README.md](references/iam-guides/workload-identity-federation/README.md)、[references/iam-guides/federation-credentials/README.md](references/iam-guides/federation-credentials/README.md)、[references/iam-guides/workload-and-workforce-federation/README.md](references/iam-guides/workload-and-workforce-federation/README.md) |
@@ -196,3 +196,4 @@ skills/gcp-foundation/
 - ガイドは主要ページの要約で、公式の全ページではない
 - 変更ログ（release notes）と言語別サンプルは未収録（言語別コードは `gcp-client-libraries`）
 - 権限の一括対応表（deny-permissions-support）は収録せず公式 URL を参照する
+- 職務別の事前定義ロール（job functions）9 件は、ロール ID・表示名・説明だけを `iam-guides/role-types/job-function-roles.md` に収録。権限の一覧は未収録（公式 URL と調べ方は同ページ）
