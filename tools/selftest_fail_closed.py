@@ -9,6 +9,7 @@ GCP = os.path.join(TOOLS, 'gcp', 'durable')
 HIT = 'pass' + 'word = ' + 'abcdefgh' + '1234'  # 代入形に当たる架空の値。検査に掛からないよう分けて書く
 KEYFMT = 'gh' + 'p_' + 'a1B2' * 9  # 鍵形式に当たる架空の値
 SYNTAX = 'def broken(:\n'
+SUMMARY = 'print("secret-pattern hits 0 non-placeholder 0")\nprint("key-format hits 0")\n'
 CRASH = 'raise RuntimeError("x")\n'
 FAKE_GH = '''#!/bin/bash
 case "$*" in
@@ -17,12 +18,13 @@ case "$*" in
   "pr merge"*) touch "$FAKE/merged";;
   *mergeStateStatus*) echo CLEAN;;
   *"--json state "*) [ -e "$FAKE/merged" ] && echo MERGED || echo OPEN;;
-  *mutation*) exit "${FAKE_MUTATION:-0}";;
+  *mutation*) case "${FAKE_MUTATION:-0}" in 0) exit 0;; 1) exit 1;; *) [[ "$*" != *"t=$FAKE_MUTATION"* ]]; exit;; esac;;
   "api graphql"*) [ "${FAKE_THREADS:-0}" = 0 ] || exit 1; printf '%b' "$FAKE_OPEN";;
   *) echo x;;
 esac
 '''
 FAKE_GIT = '#!/bin/bash\n[ "$1" = diff ] && cat "$FAKE/diff"\nexit 0\n'
+PY = [sys.executable, '-B', '-I']
 results = []
 
 
@@ -63,7 +65,8 @@ def gate_cases(tmp):
             ('正常（検出なし）', {}, True), ('検出あり', {'diff': HIT}, False), ('検出あり（鍵形式）', {'diff': KEYFMT}, False),
             ('検出あり、確認済みの行', {'diff': HIT, 'reviewed': 'a.md:1\n'}, True), ('検出あり、確認済みの一覧が無い', {'diff': HIT, 'reviewed': None}, False),
             ('ゲートの構文エラー', {'gate': SYNTAX}, False), ('ゲートの未捕捉の例外', {'gate': CRASH}, False), ('ゲートのファイル無し', {'gate': ''}, False),
-            ('ゲートが何も出さずに 0 で終わる', {'gate': 'pass\n'}, False)]):
+            ('ゲートが何も出さずに 0 で終わる', {'gate': 'pass\n'}, False), ('件数の行だけを出して 1 で終わる', {'gate': SUMMARY + 'raise SystemExit(1)\n'}, False),
+            ('鍵形式の件数の行が無い', {'gate': SUMMARY.split('\n')[0] + '\n'}, False)]):
         made, _, out = chain(os.path.join(tmp, f'gate{i}'), sap, **kw)
         check(f'sap_chain.sh {name}: PR を{"作る" if want else "作らずに止まる"}', made == want and ('STOP' in out) != want)
 
@@ -72,44 +75,60 @@ def thread_cases(tmp):
     row = 'T1\\tskills/s/SKILL.md\\tP2 SKILL.md\\n'
     for i, script in enumerate(('sap/bin/sap_chain.sh', 'bin/mkchain.sh', 'bin-scratch/mkchain.sh')):
         for j, (name, env, want) in enumerate([('未解決なし', {}, True), ('スレッドの取得に失敗', {'FAKE_THREADS': '1'}, False), ('分割の P2 を解決', {'FAKE_OPEN': row}, True),
-                                               ('スレッドの解決に失敗', {'FAKE_OPEN': row, 'FAKE_MUTATION': '1'}, False)]):
+                                               ('スレッドの解決に失敗', {'FAKE_OPEN': row, 'FAKE_MUTATION': '1'}, False),
+                                               ('2 件のうち先頭だけ解決に失敗', {'FAKE_OPEN': row + row.replace('T1', 'T2'), 'FAKE_MUTATION': 'T1'}, False)]):
             _, merged, out = chain(os.path.join(tmp, f'thr{i}-{j}'), script, env=env, pr='12')
             check(f'{script} {name}: {"マージする" if want else "マージせずに止まる"}', merged == want and ('STOP' in out) != want)
 
 
 def count_cases(tmp):
     ok, hit, empty = (os.path.join(tmp, 'count', x) for x in ('ok', 'hit', 'empty'))
-    write(os.path.join(ok, 'a.md'), 'x\n'); write(os.path.join(hit, 'a.md'), HIT + '\n'); os.makedirs(empty)
+    part = os.path.join(tmp, 'count/part'); write(os.path.join(ok, 'a.md'), 'x\n'); write(os.path.join(part, 'a.md'), 'x\n'); os.makedirs(os.path.join(part, 'closed')); os.chmod(os.path.join(part, 'closed'), 0); write(os.path.join(hit, 'a.md'), HIT + '\n'); os.makedirs(empty)
     files = sorted(glob.glob(os.path.join(GCP, '*/prepr-tools/secret_count.sh')))
     check('secret_count.sh が見つかる', files)
     for f in files:
         n = os.path.relpath(f, GCP)
-        for name, d, rc, text in (('正常', ok, 0, 'hits=0'), ('検出あり', hit, 0, 'hits=1'), ('ディレクトリ無し', ok + '-none', 2, ''), ('.md が無い', empty, 2, '')):
+        for name, d, rc, text in (('正常', ok, 0, 'hits=0'), ('検出あり', hit, 0, 'hits=1'), ('ディレクトリ無し', ok + '-none', 2, ''), ('.md が無い', empty, 2, ''), *([('読めないディレクトリがある', part, 2, '')] if os.getuid() else [])):
             r = run(['bash', f, d]); check(f'{n} {name}', r.returncode == rc and text in r.stdout)
 
 
+    for f in sorted(glob.glob(os.path.join(GCP, '*/prepr-tools/secret_shapes_tree.py'))):
+        n = os.path.relpath(f, GCP)
+        for name, d, rc in (('正常', ok, 0), ('検出あり', hit, 3), ('ディレクトリ無し', ok + '-none', 2), ('.md が無い', empty, 2)):
+            check(f'{n} {name}', run([*PY, f, d]).returncode == rc)
+    os.chmod(os.path.join(part, 'closed'), 0o755)  # 一時ディレクトリを片付けられるように戻す
+
+
 def aws_cases(tmp):
-    for i, (name, page, gate, want) in enumerate([('正常', 'x\n', None, True), ('検出あり', HIT + '\n', None, False), ('ゲートの構文エラー', 'x\n', SYNTAX, False),
-                                                 ('ゲートのファイル無し', 'x\n', '', False), ('生成物が無い', None, None, False)]):
+    for i, (name, page, gate, want) in enumerate([('正常', 'x\n', None, 0), ('検出あり', HIT + '\n', None, 1), ('ゲートの構文エラー', 'x\n', SYNTAX, 2),
+                                                 ('ゲートのファイル無し', 'x\n', '', 2), ('生成物が無い', None, None, 2)]):
         t = os.path.join(tmp, f'aws{i}'); a = os.path.join(t, 'aws/tools'); os.makedirs(a); os.makedirs(os.path.join(t, 'w'))
         shutil.copy(os.path.join(TOOLS, 'aws/tools/run_checks.sh'), a)
         if gate is None: shutil.copy(os.path.join(TOOLS, 'aws/tools/secret_gate.py'), a)
         elif gate: write(os.path.join(a, 'secret_gate.py'), gate)
         if page: write(os.path.join(t, 'w/gen/aws-x/a.md'), page)
         run(['bash', os.path.join(a, 'run_checks.sh'), *(os.path.join(t, 'w', x) for x in ('gen', 'checks', 'stub', 'models', 'base', 'prev'))])
-        got = [l for l in open(os.path.join(t, 'w/checks/exits.txt')).read().split('\n') if l.startswith('secret_gate stdin exit ')]
-        check(f'aws run_checks.sh {name}: 終了コードは{"0" if want else "0 以外"}', len(got) == 1 and got[0].endswith(' exit 0') == want)
+        got = open(os.path.join(t, 'w/checks/exits.txt')).read().split('\n')
+        check(f'aws run_checks.sh {name}: 終了コード {want}', f'secret_gate stdin exit {want}' in got)
+        if not page: check(f'aws run_checks.sh {name}: check_operations も失敗', 'check_operations (all skills) exit 1' in got)
+    t = os.path.join(tmp, 'aws-ops'); a = os.path.join(t, 'aws/tools'); os.makedirs(a); shutil.copy(os.path.join(TOOLS, 'aws/tools/run_checks.sh'), a)
+    write(os.path.join(a, 'check_operations.py'), 'import sys\nsys.exit("aws-x" in sys.argv)\n')
+    for n in ('ok/aws-y', 'ng/aws-x', 'ng/aws-y'): write(os.path.join(t, n, 'a.md'), 'x\n')
+    for g, want in (('ok', 0), ('ng', 1)):
+        run(['bash', os.path.join(a, 'run_checks.sh'), *(os.path.join(t, x) for x in (g, 'checks-' + g, 'stub', 'models', 'base', 'prev'))])
+        check(f'aws run_checks.sh check_operations が{"全部成功" if g == "ok" else "一部失敗"}: 終了コード {want}', f'check_operations (all skills) exit {want}' in open(os.path.join(t, f'checks-{g}/exits.txt')).read())
 
 
 def azure_cases(tmp):
     t = os.path.join(tmp, 'az'); p = lambda n: os.path.join(t, n); z = os.path.join(TOOLS, 'azure/tools')
     write(p('gen/azure-x/a.md'), 'x\n'); write(p('u.txt'), 'skills/azure-x/a.md\n'); write(p('plan.tsv'), f'unit\tlist\nu\t{p("u.txt")}\n'); write(p('held.tsv'), 'sha256\n')
     def gate(page):
-        return run([sys.executable, '-I', os.path.join(z, 'secret_gate.py')] if not page else ['bash', '-c', 'printf "%s\\n" "+++ b/azure-x/a.md" "@@ -0,0 +1 @@" "+$1" | "$2" -I "$3"', '_', page, sys.executable, os.path.join(z, 'secret_gate.py')]).stdout
+        return run(['bash', '-c', 'printf "%s\\n" "+++ b/azure-x/a.md" "@@ -0,0 +1 @@" "+$1" | "$2" -B -I "$3"', '_', page, sys.executable, os.path.join(z, 'secret_gate.py')]).stdout
     hit = gate(HIT)
+    for name, d, ok in (('正常', 'gen', True), ('対象のページが無い', 'none', False)): check(f'azure secret_feed.py {name}', (run([*PY, os.path.join(z, 'secret_feed.py'), p(d)]).returncode == 0) == ok)
     for name, text, want in (('正常', gate('x'), 0), ('保留の外に検出あり', hit, 1), ('ゲートの出力が空（異常終了）', '', 1), ('REVIEW の行が欠けている', hit.split('\n')[0] + '\n', 1)):
         write(p('gate.txt'), text)
-        r = run([sys.executable, '-I', os.path.join(z, 'mark_held_units.py'), *map(p, ('gen', 'plan.tsv', 'held.tsv', 'out.tsv', 'out-held.txt', 'gate.txt'))])
+        r = run([*PY, os.path.join(z, 'mark_held_units.py'), *map(p, ('gen', 'plan.tsv', 'held.tsv', 'out.tsv', 'out-held.txt', 'gate.txt'))])
         check(f'azure mark_held_units.py {name}: 終了コード {want}', r.returncode == want and 'Traceback' not in r.stderr)
 
 

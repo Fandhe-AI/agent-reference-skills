@@ -15,7 +15,7 @@ git add -A -- $(cat "$list")
 npx -y markdownlint-cli2 --config .markdownlint.jsonc $(grep '\.md$' "$list") 2>&1 | tail -1
 # 秘密情報パターン（件数のみ、fail-closed）
 d="$(git diff --staged --diff-filter=ACMR)" || { echo "git diff failed"; exit 1; }
-rc=0; a="$(printf '%s\n' "$d" | grep -E '^\+' | grep -vE '^\+\+\+')" || rc=$?
+rc=0; a="$(printf '%s\n' "$d" | grep -E '^\+($|[^+]|\+$|\+[^+])')" || rc=$?
 [ "$rc" -le 1 ] || { echo "grep failed $rc"; exit 1; }
 rc=0; h="$(printf '%s\n' "$a" | grep -ciE '(password|passwd|secret|client_secret|api_?key|[a-z_]*token|aws_secret_access_key|private_?key)[[:space:]]*[:=][[:space:]]*[^[:space:]]{8,}')" || rc=$?
 [ "$rc" -le 1 ] || { echo "grep failed $rc"; exit 1; }

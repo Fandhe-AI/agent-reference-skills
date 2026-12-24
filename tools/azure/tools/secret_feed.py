@@ -4,7 +4,10 @@ import glob, os, sys
 root = sys.argv[1]
 pat = sys.argv[2] if len(sys.argv) > 2 else "azure-*"
 out = sys.stdout
-for p in sorted(glob.glob(os.path.join(root, pat, "**", "*.md"), recursive=True)):
+pages = sorted(glob.glob(os.path.join(root, pat, "**", "*.md"), recursive=True))
+if not pages:
+    sys.exit(f"secret_feed: no .md under {root}/{pat}")  # 空の入力をゲートが「検出なし」にしないよう、失敗で終わる
+for p in pages:
     out.write(f"+++ b/{os.path.relpath(p, root)}\n@@ -0,0 +1 @@\n")
     with open(p, encoding="utf-8") as f:
         for l in f:
