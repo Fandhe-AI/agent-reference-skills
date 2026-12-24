@@ -2768,6 +2768,8 @@ def option_value(name):
 
 
 def read_names(fp):
+    if not os.path.isfile(fp):
+        sys.exit(f'--write のファイルがありません: {fp}')
     with open(fp, encoding='utf-8') as f:
         return set(f.read().split())
 
@@ -3503,19 +3505,25 @@ def main():
             segs = re.split(r'(^\s*(?:`{3,}|~{3,})[^\n]*\n.*?^\s*(?:`{3,}|~{3,})\s*$)', text, flags=re.S | re.M)
             rev = {}
             text = ''.join(s if k % 2 else relink(s, path, fname, rev) for k, s in enumerate(segs))
-            if EXISTING is not None:  # 全ページの生成でも、--existing を付ければ部分更新と同じ表記になる
-                old_page = existing_text(b['group'], fname)
-                # 既存ページの fence 名を保つ（SQL_FIXES の old も既存の名前で書かれている）
+            old_page = existing_text(b['group'], fname)
+
+            def normalize(s):
+                # 既存ページの fence 名を保つ
                 if old_page is not None and '```googlesql' not in old_page:
-                    text = re.sub(r'^([ \t]*`{3,})googlesql$', r'\1sql', text, flags=re.M)
+                    s = re.sub(r'^([ \t]*`{3,})googlesql$', r'\1sql', s, flags=re.M)
                 # twin はコード表記の中に <var> を残す
                 # 左から順にバッククォートを対にする（隣のコード表記との間の </var> は消さない）
-                text = re.sub(r'`[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), text)
+                return re.sub(r'`[^`\n]*`', lambda m: re.sub(r'</?var>', '', m.group(0)), s)
+            if EXISTING is not None:  # 全ページの生成でも、--existing を付ければ部分更新と同じ表記になる
+                text = normalize(text)
             fixnotes = []
             edited = f'{b["group"]}/{fname}' in STD_PREFIX_PAGES  # 公式の本文・コードを書き換えたページ
             for fp, old, new, note in SQL_FIXES:
                 if fp == f'{b["group"]}/{fname}':
                     if old is not None:  # None は Notes の追記のみ
+                        # 本文を正規化したときは、正規化の前の表記で書かれた項目も同じ正規化で照合する
+                        if EXISTING is not None and text.count(old) != 1:
+                            old, new = normalize(old), normalize(new)
                         assert text.count(old) == 1, (fp, old)
                         text = text.replace(old, new)
                         edited = True
