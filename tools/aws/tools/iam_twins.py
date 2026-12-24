@@ -321,6 +321,8 @@ else:
             body = open(os.path.join(d, m['file']), encoding='utf-8').read().split('\n')[int(r['start']) - 1:int(r['end'])] if m else []
             if hashlib.sha256('\n'.join(body).encode('utf-8')).hexdigest() != r['sha256']:
                 raise SystemExit(f"--pinned: {p}: the pinned lines of {r['url']} are missing or changed")
+            if not allowlisted_only(body)[0]:   # 自動の選定と同じ秘密情報ゲート。値は出さない
+                raise SystemExit(f"--pinned: {p}: the pinned lines of {r['url']} do not pass secret_gate.allowlisted_only")
             picks.append((p, m['effective_url'], int(r['start']), int(r['end']), m['file'], m['sha256'], 'own', 'Action', m['retrieved']))
             continue
         tws = [r['twin'] for r in plan if r['prefix'] == p and r['twin']]   # 空でも IAM User Guide は候補にする
