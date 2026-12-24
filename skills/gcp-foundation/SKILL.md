@@ -189,7 +189,7 @@ skills/gcp-foundation/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: ガイドは 2026-11-14（その後に取得・確認したページの日付は各ページの本文と Notes に記載）、gcloud は 2026-11-14 / 2026-12-01 / 2026-12-23、REST・スキーマの Discovery document と IAM ページは 2026-11-14 / 2026-12-23（各ページの Notes に記載）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0 と v2.204.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0 と v2.204.1、IAM の取得日 2026-11-14 と 2026-12-23 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（gcloud 593.0.0 / 596.0.1 / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01 / 2026-12-23）
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
