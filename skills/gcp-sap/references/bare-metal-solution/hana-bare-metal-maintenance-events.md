@@ -10,7 +10,7 @@ How to manage and monitor host maintenance events for Compute Engine bare metal 
 
 ### View information about a maintenance event
 
-For each event Google sends an advance notification: 60 days for a planned event and 14 days for an emergent event. All planned host maintenance events for bare metal instances are classified as `SCHEDULED`, and all emergent events as `UNSCHEDULED`. View an event by querying the instance with the Google Cloud CLI (`gcloud compute instances describe` shows `"maintenanceStatus": "PENDING"` while pending and `ONGOING` during maintenance), the REST API, the metadata server, or Cloud Logging; roles and permissions are in https://docs.cloud.google.com/compute/docs/instances/monitor-plan-host-maintenance-event . Filter for your instance with the `machineType` metadata field. In the Logs Explorer an entry looks like this:
+For each event Google sends an advance notification: 60 days for a planned event and 28 days for an emergent event. All planned host maintenance events for bare metal instances are classified as `SCHEDULED`, and all emergent events as `UNSCHEDULED`. View an event by querying the instance with the Google Cloud CLI (`gcloud compute instances describe` shows `"maintenanceStatus": "PENDING"` while pending and `ONGOING` during maintenance), the REST API, the metadata server, or Cloud Logging; roles and permissions are in https://docs.cloud.google.com/compute/docs/instances/monitor-plan-host-maintenance-event . Filter for your instance with the `machineType` metadata field. In the Logs Explorer an entry looks like this:
 
 ```text
 metadata: {
@@ -27,10 +27,9 @@ methodName: "compute.instances.upcomingMaintenance"
 
 ### Trigger a maintenance event
 
-You can trigger a host maintenance event at any time before the advance notification period ends.
+You can trigger a host maintenance event at any time before the advance notification period ends, by using the gcloud CLI or the REST API (https://docs.cloud.google.com/compute/docs/instances/trigger-host-maintenance-event). The source's customer-triggered example runs the `gcloud compute instances perform-maintenance` command.
 
-- X4: stop and then start the instance, because manually triggering host maintenance does not work for X4 instances (https://docs.cloud.google.com/compute/docs/troubleshooting/known-issues#x4-ctm); see https://docs.cloud.google.com/compute/docs/instances/stop-start-instance .
-- X5: see https://docs.cloud.google.com/compute/docs/instances/trigger-host-maintenance-event . To trigger a host maintenance event for an X5 instance, do not use the gcloud CLI or REST API resources that stop and start instances.
+- Don't trigger a host maintenance event with the gcloud CLI or REST API resources that stop and start instances: it doesn't guarantee that the instance restarts on an updated host, and the instance might fail to start if host capacity is temporarily unavailable.
 - Before triggering an emergent maintenance, back up any data or configuration stored locally on the bare metal instance, because the instance is moved to a different, healthy host.
 
 ### Simulate a maintenance event
@@ -57,7 +56,7 @@ Maintenance window is completed for this instance. All maintenance notifications
 | Type | Notification | Description |
 | --- | --- | --- |
 | Planned maintenance | 60 days in advance | Scheduled activity (`SCHEDULED`) |
-| Emergent maintenance (unplanned) | 14-day window to start it yourself | Needed for medium to high severity security, hardware or software issues with a high potential for outages; the instance is moved to a different, healthy host (`UNSCHEDULED`) |
+| Emergent maintenance (unplanned) | 28-day window to start it yourself | Needed for medium to high severity security, hardware or software issues with a high potential for outages; the instance is moved to a different, healthy host (`UNSCHEDULED`) |
 | Critical maintenance (unplanned) | None | Critical security update or a host error (https://docs.cloud.google.com/compute/docs/instances/host-maintenance-overview#hosterror) that crashed the instance |
 
 ### Maintenance lifecycle
@@ -78,8 +77,11 @@ Maintenance window is completed for this instance. All maintenance notifications
 
 ## Notes
 
-- For emergent events the same sequences apply with a 14-day notification period.
-- Source: https://docs.cloud.google.com/sap/docs/manage-maintenance-events-for-bare-metal-instances (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- For emergent events the same sequences apply with a 28-day notification period.
+- Source: https://docs.cloud.google.com/sap/docs/manage-maintenance-events-for-bare-metal-instances (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Changed on 2026-11-19: "The advance notification period for emergent host maintenance events on Compute Engine X4 and X5 bare metal instances has increased from 14 days to 28 days." This is about Compute Engine X4 and X5 instances, not Bare Metal Solution servers.
+- Source: https://docs.cloud.google.com/sap/docs/release-notes (November 19, 2026 entry; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- The previous version of the source (retrieved 2026-11-30) told X4 users to stop and start the instance to trigger maintenance; the current source says not to, for trigger purposes. The "no longer applicable" note below is about an instance that you stop and start during the notification period.
 - Maintenance event no longer applicable: if an unplanned issue migrates the instance to a different, healthy host, or if you stop and start the instance during the notification period and it is provisioned on a host that runs the latest firmware, the previously notified event is automatically resolved, potentially saving downtime for your SAP HANA workload. In rare scenarios an event you were notified about can become inapplicable.
 - The source also shows two diagrams of the customer-triggered and Google-triggered sequences.
 - Triggering, stopping, or simulating a maintenance event restarts a production SAP HANA instance; plan failover and back up first, and test the simulation on a non-production instance.

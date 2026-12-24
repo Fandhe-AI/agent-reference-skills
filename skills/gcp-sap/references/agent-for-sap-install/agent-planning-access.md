@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning
 
 # Google Cloud's Agent for SAP planning: authentication, IAM roles, metrics and support
 
-Authentication and access requirements, Cloud Monitoring use, installation options and support for version 3.16 (latest) of Google Cloud's Agent for SAP. The agent supports all operating systems supported by SAP NetWeaver and SAP HANA (see the SAP NetWeaver and SAP HANA OS support pages at https://docs.cloud.google.com/sap/docs/netweaver-os-support and https://docs.cloud.google.com/sap/docs/sap-hana-os-support).
+Authentication and access requirements, Cloud Monitoring use, installation options and support for version 3.17 (latest) of Google Cloud's Agent for SAP. The agent supports all operating systems supported by SAP NetWeaver and SAP HANA (see the SAP NetWeaver and SAP HANA OS support pages at https://docs.cloud.google.com/sap/docs/netweaver-os-support and https://docs.cloud.google.com/sap/docs/sap-hana-os-support).
 
 ## Signature / Usage
 
@@ -39,7 +39,7 @@ Compute Engine recommends allowing full access to all Cloud APIs and restricting
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/planning (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config-on-vm (the planning page has no code of its own).
 - Service account: on a Compute Engine instance the agent uses the host instance's service account by default (a limited-role account or the Compute Engine default service account, which has broad permissions by default). If the agent does not run on a Compute Engine instance, create a service account with a JSON key (see the Bare Metal Solution configuration page) and establish connectivity to Google Cloud APIs with Private Google Access for on-premises hosts.
 - Warning from the source: giving Secret Manager access to the Compute Engine default service account increases the security risk; create a single-purpose service account with the necessary permissions and limit users' shell access to compute instances.

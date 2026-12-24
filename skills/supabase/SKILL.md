@@ -15,7 +15,11 @@ user-invocable: false
 Supabase 公式ドキュメントの全 API を網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象バージョン: ドキュメントは supabase.com の Markdown twin (`<page>.md`) と llms/*.txt（取得日 2026-10-16。`llms/cli.txt` と `llms/server.txt` は 2026-12-10 に再取得）。Supabase CLI は v3.6.0 基準（npm latest、2026-12-10 公開。`references/cli/` と一部 `scripts/` を v3.2〜3.6 の追加分まで反映：config validate / convert、db lint `--ignore`、declarative sync `--exit-code`、test db `--jobs`、init の config.jsonc 化、gen types `--lang` / Swift、Postgres 13 / 14 非対応、skill display。experimental な `supabase stack` の詳細は v3.2〜3.4 の記述のまま未再確認。周辺ページ（data-api/generating-types・deployment・functions/deploy・client-js/initialization・platform/branching・local-dev 等）と `scripts/{local-dev,project,test}.md` の他の箇所は旧フラグ記述が残り一部未追従）、`@supabase/server` 1.10.0（npm latest、2026-12-01。差分は X-Client-Info の telemetry タグのみ）。prerelease（supabase 4.0.0-next.x、3.6.0-beta.x、2.122.0-beta.x、`@supabase/server` の rc / beta / alpha）は対象外。supabase.com の CLI 以外のガイド本文は 2026-12 時点で本文比較していない（未追従の可能性）。
+対象バージョン: Supabase CLI v3.8.0（npm `latest`。フラグは `-h` で照合、取得日 2026-12-24）、`@supabase/server` 1.10.0（npm latest）。
+
+2026-12-24 に公式の `.md` / changelog と突き合わせたのは、CLI の対象指定（v3 移行ガイド）に関わるページ、Storage の versioning（Public Alpha）と署名付き URL、Realtime の認可・Replay・制限・料金・protocol、Edge Functions の deploy と制限、`http` extension、dedicated pooler の CVE、接続管理、リードレプリカ、C# の型生成、branching の GitHub 連携。突き合わせは各ページの該当箇所に限る。それ以外のページは取得日 2026-10-16（`llms/cli.txt` と `llms/server.txt` は 2026-12-10）のまま。
+
+未追従（公式ガイドに 2026-10-16 以降の差分がある領域を含み、上記の該当箇所以外は未反映）: ai、auth（rate limits 表、ソーシャルログインの移転後ページを含む）、cron、database（webhooks を含む）、data-api、getting-started、integrations、queues、security、self-hosting、observability（telemetry）、platform（backups を含む）、realtime / storage / functions / local-development / deployment の残り。このほか C# / Dart / Swift / Kotlin / Python クライアント（C# の公式サポート化と版の例を含む）、server-sdk、management-api も未確認。新規ガイド（ASP.NET Core、Blazor、IaC / Terraform、database token access、scoped OAuth、self-hosted OAuth server）は未収録。対象外の prerelease: supabase 3.9.0-beta / 4.0.0-next、`supabase_flutter` 3.0.0-dev、supabase-swift v3 alpha、supabase-kt 4 alpha、supabase-py v3 alpha。
 
 ## ディレクトリ構成
 
@@ -82,6 +86,7 @@ skills/supabase/
       analytics-buckets.md
       cdn.md
       debugging.md
+      object-versioning.md
       overview.md
       s3-protocol.md
       serving.md
@@ -288,7 +293,7 @@ skills/supabase/
 | プロジェクトセットアップ、クイックスタート、API キー、アーキテクチャ概要 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | テーブル操作、RLS、Extensions、クエリ最適化、トリガー、ロール権限、バックアップ、Vault | database | [references/database/README.md](references/database/README.md) |
 | ログイン、サインアップ、OAuth、MFA、セッション、JWT、SSO、匿名認証、サーバーパッケージ選択・JWT クレーム・カスタム OAuth/OIDC プロバイダ | auth | [references/auth/README.md](references/auth/README.md) |
-| ファイルアップロード、画像変換、CDN、バケット、S3 互換、Storage Vectors | storage | [references/storage/README.md](references/storage/README.md) |
+| ファイルアップロード、画像変換、CDN、バケット、S3 互換、Storage Vectors、オブジェクトの versioning・lifecycle policy | storage | [references/storage/README.md](references/storage/README.md) |
 | Edge Functions、Deno、デプロイ、バックグラウンドタスク、WebSocket、WASM | functions | [references/functions/README.md](references/functions/README.md) |
 | Broadcast、Presence、Postgres Changes、リアルタイム認可 | realtime | [references/realtime/README.md](references/realtime/README.md) |
 | pgvector、埋め込み、セマンティック検索、ハイブリッド検索、RAG | ai | [references/ai/README.md](references/ai/README.md) |

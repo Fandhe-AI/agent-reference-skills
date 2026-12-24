@@ -130,9 +130,11 @@ supabase functions deploy [function-name]
 |-------|------|
 | `--no-verify-jwt` | JWT 検証を無効化してデプロイ |
 | `--import-map <path>` | Import Map ファイルのパス |
-| `--prune` | ローカルに無いリモート関数も削除（CLI v3） |
-| `--yes` | ホスト変更の確認を承認（CLI v3。非対話・JSON・agent 実行では必須） |
-| `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+| `--use-api` | Docker を使わずサーバー側でバンドル |
+| `-j, --jobs <n>` | 並列ジョブの最大数（既定 1） |
+| `--prune` | ローカルに無いリモート関数も削除。対象を `--remote=<ref>` で確かめてから使う |
+| `--yes` | ホスト変更の確認を承認（非対話・JSON・agent 実行では必須） |
+| `--remote[=<ref\|branch>]` | 対象プロジェクトの指定（既定はリンク済みプロジェクト） |
 
 ### 使用例
 
@@ -174,8 +176,8 @@ supabase functions delete <function-name>
 
 | フラグ | 説明 |
 |-------|------|
-| `--yes` | 削除の確認を承認（CLI v3。非対話・JSON・agent 実行では必須） |
-| `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+| `--yes` | 削除の確認を承認（非対話・JSON・agent 実行では必須） |
+| `--remote[=<ref\|branch>]` | 対象プロジェクトの指定（既定はリンク済みプロジェクト） |
 
 ### 使用例
 
@@ -195,7 +197,8 @@ supabase functions download <function-name>
 
 | フラグ | 説明 |
 |-------|------|
-| `--project-ref <ref>` | プロジェクト参照ID。v3 で deprecated（v4 で削除）、`--remote` を使用 |
+| `--remote[=<ref\|branch>]` | 対象プロジェクトの指定（既定はリンク済みプロジェクト） |
+| `--use-api` | Docker を使わずサーバー側で展開 |
 
 ### 使用例
 
@@ -281,6 +284,12 @@ JWT 検証有効時に使用可能なトークン:
 - `anon` キー
 - `service_role` キー
 - ユーザーの JWT トークン
+
+## Notes
+
+- 3.8.0 のリリースノートによると、`functions deploy` は関数の source root 内のファイルだけをアップロードする。複数関数の deploy 失敗後の巻き戻しが飛ばされる不具合も修正された
+- Management API の `/deploy` エンドポイントは、ソースが変わっていない関数の再バンドルを省く（詳細は [Edge Functions デプロイ](../functions/deploy.md)）
+- Source: https://github.com/supabase/cli/releases/tag/v3.8.0 （取得日 2026-12-24。フラグは `supabase@3.8.0` の `-h` で照合）
 
 ## Related
 

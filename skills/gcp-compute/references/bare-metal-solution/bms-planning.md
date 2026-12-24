@@ -56,19 +56,20 @@ Each server comes with 200 GB of network attached storage for the boot disk. CPU
 
 ### Firmware
 
-Latest recommended: `TS54`. Outdated firmware can cause delayed and limited support, loss of critical features, and security, compliance and performance issues.
+Latest recommended: `TS74`. Outdated firmware can cause delayed and limited support, loss of critical features, and security, compliance and performance issues.
 
 | Firmware version | Machine types | Lifecycle | EOL / deprecation |
 |---|---|---|---|
+| BIOS_PUR043.59.00.000 (TS74) | all `o2-standard-*-metal`, `o2-highmem-224-metal` | GA | To be determined |
 | BIOS_PUR043.45.00.002 (TS54) | all `o2-standard-*-metal`, `o2-highmem-224-metal` | GA | To be determined |
 | BIOS_PUR043.37.14.021 (TS24.02) | same general-purpose set | End of Life | April 2024 |
 | BIOS_PUR043.37.16.023 (TS24.05) | same general-purpose set | End of Life | April 2024 |
 | 3.50.58 | `o2-ultramem-672-metal`, `o2-ultramem-896-metal` | GA | March 2024 |
 | 3.80.24 | `o2-ultramem-672-metal`, `o2-ultramem-896-metal` | GA | To be determined |
 
-TS54 features: interactive serial console support; RAS features (Adaptive Double Device Data Correction, Post Package Repair); better reliability at shutdown/startup; fixes for a UEFI security issue, initial RAM disk reboot issues, BMC IPMI client issues, and false fan/CPU-voltage alarms.
+TS74 (current version) features: critical security patches and core machine performance upgrades. TS54 (previous version) features: interactive serial console support; RAS features (Adaptive Double Device Data Correction, Post Package Repair); better reliability at shutdown/startup; fixes for a UEFI security issue, initial RAM disk reboot issues, BMC IPMI client issues, and false fan/CPU-voltage alarms.
 
-Upgrade: contact Customer Care (https://cloud.google.com/support-hub). 5 days notice is needed; the upgrade takes about 10 hours; three servers can be upgraded concurrently in a 10 hour window. OVM users need configuration changes after the TS54 upgrade (see known issue "OVM server can't connect to OVM Manager after TS54 firmware upgrade").
+Upgrade: contact Customer Care (https://cloud.google.com/support-hub). 5 days notice is needed; the upgrade takes about 10 hours; three servers can be upgraded concurrently in a 10 hour window. OVM users need OVM configuration changes for the firmware upgrade; contact Customer Care (also see known issue "OVM server can't connect to OVM Manager after TS54 firmware upgrade").
 
 ### Operating systems
 
@@ -172,7 +173,7 @@ Active-Standby: set a higher base route priority on the secondary BGP session. A
 - Optional NATVM / JumpVM Compute Engine VMs provide internet access and remote access; regional instance groups with internal passthrough load balancers give redundancy.
 - Distance line: VPC networks and firewall policies themselves are in `gcp-networking`, and Cloud Load Balancing in `gcp-load-balancing`; VM-side settings are in this skill.
 - The page also shows diagrams (omitted).
-- Source: https://docs.cloud.google.com/bare-metal/docs/bms-planning (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bare-metal/docs/bms-planning (retrieved 2026-11-17, firmware 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

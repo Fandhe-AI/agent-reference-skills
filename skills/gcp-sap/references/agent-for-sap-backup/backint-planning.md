@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-back
 
 # Backint backup and recovery planning: bucket layout, encryption and compression
 
-Planning guide for the Backint feature of Google Cloud's Agent for SAP (version 3.16 (latest) documentation). The feature backs up and recovers SAP HANA systems running on Google Cloud, on Bare Metal Solution, on premises, or on other cloud providers. It is certified by SAP and stores and retrieves backups directly in Cloud Storage by using SAP-native backup and recovery functions.
+Planning guide for the Backint feature of Google Cloud's Agent for SAP (version 3.17 (latest) documentation). The feature backs up and recovers SAP HANA systems running on Google Cloud, on Bare Metal Solution, on premises, or on other cloud providers. It is certified by SAP and stores and retrieves backups directly in Cloud Storage by using SAP-native backup and recovery functions.
 
 ## Signature / Usage
 
@@ -76,7 +76,7 @@ Parallel upload restrictions: it cannot be combined with `encryption_key` / `kms
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-backup-recovery (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Cost: you pay for Cloud Storage. Estimate with the Google Cloud Pricing Calculator using full / delta / incremental backup sizes and growth, daily log backup change rate times retention days, bucket location and type (single-region buckets must be used only for testing), storage class, Class A / Class B operations, and network egress (ingress into Cloud Storage is free). Prices are not copied; see https://cloud.google.com/storage/pricing.
 - Object quotas of Cloud Storage apply to backups (https://docs.cloud.google.com/storage/quotas#objects).
 - Bucket choice: select dual-regional or multi-regional buckets in regions the same as or close to your SAP HANA instances.

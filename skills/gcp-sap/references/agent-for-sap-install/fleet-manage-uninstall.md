@@ -4,71 +4,47 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-mana
 
 # Manage and uninstall Google Cloud's Agent for SAP on a VM fleet
 
-Change the configuration of agents installed by a VM Extension Manager policy, extend or restrict a global policy to zones, and uninstall the agent by deleting the policy (Google Cloud's Agent for SAP 3.16 (latest) documentation). When you update a policy, VM Extension Manager rolls the changes out to all applicable VMs, typically within one minute. If you modify inclusion labels, the agent might be installed on new VMs or uninstalled from VMs that no longer match.
+Change how a VM Extension Manager policy configures the agent or which VMs it targets, include or exclude zones in a global policy, and uninstall the agent by deleting the policy (Google Cloud's Agent for SAP 3.17 (latest) documentation).
 
 ## Signature / Usage
 
-### Modify the agent configuration
+### Update a policy
 
-Caution: `update` replaces the whole policy. Every optional flag you omit (`--config-from-file`, `--inclusion-labels`, `--priority`, `--description`) reverts to its default value, so always repeat the settings you want to keep. This applies to all `update` commands on this page, including the two below that restate only part of the flags.
+Caution: a gcloud CLI update replaces the full policy definition. Include `--extensions=google-cloud-sap-extension` and every existing policy flag, such as `--config-from-file`, `--inclusion-labels`, `--priority` and `--description`. Optional fields you omit revert to their default values instead of keeping the values of the existing policy; if you omit `--inclusion-labels`, the updated policy removes the label selectors and applies to all VMs in the target scope. For a global policy, also pass the rollout plan (`--rollout-predefined-plan` or `--rollout-custom-plan`) on every update; see Notes.
 
-When you update a policy with gcloud, the request acts as a complete replacement: optional fields you omit revert to their default values instead of keeping the existing values. Zonal policy (square brackets mark optional flags):
+VM Extension Manager rolls out the changes to all applicable VMs, typically within one minute. If you modify inclusion labels, the agent might be installed on new VMs or uninstalled from existing VMs, depending on whether they match the updated labels.
 
-Adapted (not in the official docs): the source wraps `CONFIG_FILE_PATH` in backticks inside double quotes, which the shell runs as a command substitution; the backticks are removed.
+| Scope | Command |
+|-------|---------|
+| Project | `gcloud compute global-vm-extension-policies update` or `gcloud compute zone-vm-extension-policies update`, with `--extensions=google-cloud-sap-extension`, `--config-from-file=google-cloud-sap-extension="CONFIG_FILE_PATH"` and the existing policy flags; global policies also take `--rollout-predefined-plan=ROLLOUT_PLAN` or `--rollout-custom-plan` |
+| Organization or folder (Preview) | `gcloud preview compute global-vm-extension-policies update` or `gcloud preview compute zone-vm-extension-policies update`, with `--organization` or `--folder`, `--zone` for zonal policies, and the flags above |
 
-```text
-gcloud compute zone-vm-extension-policies update POLICY_NAME \
-  --zone=ZONE \
-  --extensions=google-cloud-sap-extension \
-  --config-from-file=google-cloud-sap-extension="CONFIG_FILE_PATH" \
-  [--inclusion-labels=KEY_1=VALUE_1 \]
-  [--inclusion-labels=KEY_2=VALUE_2,KEY_3=VALUE_3 \]
-  [--priority=PRIORITY_NUMBER \]
-  [--description="DESCRIPTION"]
-```
+In the Console (project scope), open the policy under the Global policies or Zonal policies tab, click Edit, change the configuration file content of "Google Cloud's Extension for SAP", and save.
 
-Global policy:
+### Include or exclude zones in a global policy
 
-```text
-gcloud compute global-vm-extension-policies update POLICY_NAME \
-  --project=PROJECT_ID \
-  --extensions=google-cloud-sap-extension \
-  --rollout-predefined-plan=ROLLOUT_PLAN_OPTION \
-  --config-from-file=google-cloud-sap-extension="CONFIG_FILE_PATH" \
-  [--inclusion-labels=KEY_1=VALUE_1 \]
-  [--inclusion-labels=KEY_2=VALUE_2,KEY_3=VALUE_3 \]
-  [--priority=PRIORITY_NUMBER \]
-  [--description="DESCRIPTION"]
-```
+Organization-scoped and folder-scoped commands are Preview.
 
-### Include new zones in a global policy
-
-VMs created in a new zone after a global policy was rolled out are not covered automatically; restart the rollout with `--rollout-retry-uuid` (any UUID). The source example omits `--inclusion-labels`, `--priority` and `--description`; add the ones your policy already uses, otherwise they revert to their defaults:
-
-```bash
-gcloud compute global-vm-extension-policies update POLICY_NAME \
-    --project=PROJECT_ID \
-    --extensions=google-cloud-sap-extension  \
-    --rollout-predefined-plan=ROLLOUT_PLAN_OPTION \
-    --config-from-file=google-cloud-sap-extension="CONFIG_FILE_PATH" \
-    --rollout-retry-uuid=UUID
-```
-
-### Exclude zones from a global policy
-
-Supply a custom rollout plan that lists the zones to apply the policy in. The source example omits `--config-from-file`, `--inclusion-labels`, `--priority` and `--description`; because `update` is a complete replacement, add the flags your policy already uses (as in the previous commands), otherwise they revert to their defaults:
-
-```bash
-gcloud compute global-vm-extension-policies update POLICY_NAME \
-    --project=PROJECT_ID \
-    --extensions=google-cloud-sap-extension  \
-    --rollout-custom-plan=projects/PROJECT_ID/locations/global/rolloutPlans/NEW_CUSTOM_PLAN_NAME \
-    --rollout-retry-uuid=UUID
-```
+- Include zones added after rollout: restart the rollout by running `gcloud compute global-vm-extension-policies update` (project scope) or `gcloud preview compute global-vm-extension-policies update` (organization and folder scopes) with `--rollout-retry-uuid` and a UUID, keeping all existing policy fields unchanged.
+- Exclude zones: pass `--rollout-custom-plan` (instead of `--rollout-predefined-plan`) with a plan that lists only the target zones when you create the global policy, and include the same flag on later updates. An update rollout does not remove existing replicated zonal policies or uninstall the agent from omitted zones; to exclude zones where a policy has already rolled out, delete the global policy and recreate it with the custom rollout plan.
 
 ### Uninstall the agent from the fleet
 
-Delete the policy that manages the fleet. Zonal policy:
+Delete the policy that manages the agent.
+
+Caution: this uninstalls the agent from the VMs managed by the policy, and the agent is required for SAP support of SAP systems on Google Cloud (see `install-agent.md`). Before you delete, check the policy name, its scope and the VMs it covers. VM Extension Manager removes the agent from all accessible VMs within one minute of the deletion; it skips a VM that is inaccessible (guest agent removed or VM deleted) and removes the agent when that VM becomes available again.
+
+Snippet taken from https://docs.cloud.google.com/compute/docs/vm-extensions/manage-vm-extensions (project-scoped global policy):
+
+Adapted (not in the official docs): removed `--rollout-retry-uuid=RETRY_UUID`, which the source says to set only when retrying a delete of a policy in the `DELETING` state.
+
+```bash
+gcloud compute global-vm-extension-policies delete POLICY_NAME \
+  --project=PROJECT_ID \
+  --rollout-predefined-plan=ROLLOUT_PLAN
+```
+
+Snippet taken from https://docs.cloud.google.com/compute/docs/vm-extensions/manage-vm-extensions (project-scoped zonal policy):
 
 ```bash
 gcloud compute zone-vm-extension-policies delete POLICY_NAME \
@@ -76,35 +52,28 @@ gcloud compute zone-vm-extension-policies delete POLICY_NAME \
   --zone=ZONE
 ```
 
-Global policy:
-
-```bash
-gcloud compute global-vm-extension-policies delete POLICY_NAME \
-  --project=PROJECT_ID \
-  --rollout-predefined-plan=ROLLOUT_PLAN_OPTION
-```
+For organization-scoped or folder-scoped policies (Preview), use `gcloud preview compute global-vm-extension-policies delete` or `gcloud preview compute zone-vm-extension-policies delete` with `--organization` or `--folder`, plus `--zone` for zonal policies.
 
 ## Options / Props
 
 | Placeholder | Description |
 |-------------|-------------|
 | `POLICY_NAME` | Name of the policy to modify or delete. |
-| `ZONE` / `PROJECT_ID` | Zone where a zonal policy applies / project where the policy is located. |
-| `CONFIG_FILE_PATH` | Local path of the JSON file with the agent configuration. `--config=google-cloud-sap-extension="CONFIG"` is an inline alternative; Google Cloud recommends `--config-from-file`; use only one of them. |
-| `ROLLOUT_PLAN_OPTION` | `slow_rollout` (recommended) or `fast_rollout`; or use `--rollout-custom-plan`, but not both in one command. |
-| `KEY_1=VALUE_1` | Label selector; a VM must have all labels of a selector; repeated `--inclusion-labels` flags match any selector (logical OR); omitting the flag targets all VMs in the zone or project. |
-| `PRIORITY_NUMBER` | Integer `0` to `65535`. |
-| `UUID` | Universally unique identifier of the retry request (see "Retry a rollout" in the VM Extension Manager global policy documentation). |
-| `NEW_CUSTOM_PLAN_NAME` | Name of the custom rollout plan that lists the zones. |
+| `PROJECT_ID` / `ZONE` | Project of the policy / zone of a zonal policy. |
+| `CONFIG_FILE_PATH` | Local path of the JSON file with the agent configuration. |
+| `ROLLOUT_PLAN` | `slow_rollout` or `fast_rollout` (global policy update and delete). |
+| `UUID` | Universally unique identifier for `--rollout-retry-uuid` when restarting a rollout. |
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-manage-on-vm-fleet (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Deleting a policy: another active, lower-priority policy that declares the agent keeps it installed on matching VMs. VM Extension Manager removes the agent from accessible VMs within one minute; a VM that is inaccessible (guest agent removed or VM deleted) is skipped and the agent is removed when the VM becomes available again.
-- Source inconsistency: the zonal update example wraps the config path in literal backticks inside the double quotes (as in `"` + backtick + `CONFIG_FILE_PATH` + backtick + `"`), which the global example does not; the synopsis is copied as written and shown in a `text` fence because it uses `[...]` optional markers.
-- These commands change or remove the agent on many production VMs. Because `update` is a complete replacement, restate the full configuration; test with a narrow selector first. Deleting a policy is destructive for the agent installation (not for SAP data).
-- The Console also supports editing and deleting policies; Console steps are omitted. VM Extension Manager and `gcloud compute` commands belong to the gcp-compute skill.
-- Corrected from the official docs: in the zonal policy example the source wraps `CONFIG_FILE_PATH` in backticks inside the double quotes of `--config-from-file`; the shell would run the path as a command (command substitution), so the backticks are removed, matching the global policy example.
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-manage-on-vm-fleet (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/vm-extensions/manage-vm-extensions (delete commands, rollout timing, label changes, reverted optional fields; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the VM Extension Manager delete example includes `--rollout-retry-uuid=RETRY_UUID`; its own text says "Setting this field when the policy is not in the `DELETING` state causes an error", so the line is removed.
+- Rollout plan of a global policy update: the official pages differ when no plan flag is passed. The VM Extension Manager guide says "If you don't specify a rollout plan flag, VM Extension Manager uses slow_rollout", while the gcloud reference (https://docs.cloud.google.com/sdk/gcloud/reference/compute/global-vm-extension-policies/update, retrieved 2026-12-24) says exactly one of `--rollout-predefined-plan` or `--rollout-custom-plan` must be specified. Passing one explicitly satisfies both.
+- Deleting a policy: if another active, lower-priority policy at any hierarchy level still applies to a VM and declares `google-cloud-sap-extension`, the agent remains installed on that VM.
+- Don't include plaintext passwords in the configuration (see the security note in `fleet-install-policies.md`).
+- These commands change or remove the agent on many production VMs. Test an update with a narrow selector first. Deleting a policy removes the agent installation (not SAP data).
+- VM Extension Manager and `gcloud compute` commands belong to the gcp-compute skill.
 
 ## Related
 

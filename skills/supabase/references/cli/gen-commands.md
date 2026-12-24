@@ -3,7 +3,7 @@
 ## Signature / Usage
 
 ```bash
-supabase gen types typescript [flags]
+supabase gen types [<language>] [flags]
 ```
 
 詳細は以下の節に記載する。
@@ -22,9 +22,11 @@ supabase gen types typescript
 |-------|------|
 | `--remote` | リモート（リンク済みプロジェクト）から型生成（CLI v3）。`--remote=<ref>` で別プロジェクト、`--remote=<url>` で DB URL を指定 |
 | `--schema <schemas>` | 対象スキーマ（カンマ区切り。デフォルト: `public`）。名前を指定したスキーマが出力に無いと v3.2.0 以降は stderr に警告する |
-| `--lang <lang>` | 出力言語（`typescript` / `go` / `python` / `swift` / `dart` / `json`、既定 `typescript`。CLI 3.6.0 の `gen types -h` で確認） |
+| `--lang <lang>` | 出力言語（`typescript` / `go` / `python` / `swift` / `dart` / `csharp` / `json`、既定 `typescript`）。位置引数 `<language>` でも指定できる |
+| `--csharp-namespace <name>` | C# 型の namespace。既定はカレントの唯一の `.csproj` の `<RootNamespace>.Database`（`.csproj` が無い、または複数ある場合は指定が必要）。C# の生成には `Supabase` 8.17.0 以降と、同じ版の `Supabase.Typegen`（`dotnet tool install`）が要る |
+| `--query-timeout <duration>` | DB クエリの最大タイムアウト（既定 `15s`） |
 | `--swift-access-control <internal\|public>` | Swift 型のアクセス制御（既定 `internal`） |
-| `--swift-typegen-source <version\|branch\|sha\|path>` | supabase-swift のどこから typegen をビルドするか。省略時は最寄りの `Package.resolved` の pin。`SUPABASE_TYPEGEN` と `PATH` フォールバックは v3.3.0 で削除。初回は Swift ツールチェーンが要りビルドに数分かかる |
+| `--swift-typegen-source <version\|branch\|sha\|path>` | 実行する `supabase-typegen` の指定。supabase-swift の版は検証済みの prebuilt binary をダウンロードし、branch / 完全な commit SHA / ローカル checkout はソースからビルドする。省略時は最寄りの `Package.resolved` の pin、無ければ最新の 3.x リリース |
 | `--linked` | deprecated（v3、v4 で削除）。`--remote` を使用 |
 | `--local` | deprecated（v3、v4 で削除）。v3 ではローカルが既定のため no-op |
 | `--db-url <url>` | deprecated（v3、v4 で削除）。`--remote=<url>` を使用 |
@@ -226,6 +228,8 @@ type UserUpdate = TablesUpdate<"users">
 
 ### GitHub Actions 例
 
+Adapted (not in the official docs): this workflow is written for this page; all actions are pinned to commit SHAs, the `SUPABASE_PROJECT_ID` secret is passed through `PROJECT_ID`, and the variable is quoted.
+
 ```yaml
 name: Generate Types
 on:
@@ -236,12 +240,13 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
-      - run: supabase gen types typescript --remote=${{ secrets.SUPABASE_PROJECT_REF }} > src/types/database.types.ts
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+      - run: supabase gen types typescript --remote="$PROJECT_ID" > src/types/database.types.ts
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      - uses: stefanzweifel/git-auto-commit-action@v5
+          PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+      - uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403 # v5
         with:
           commit_message: "chore: update database types"
 ```
@@ -259,8 +264,9 @@ jobs:
 
 ## Notes
 
-- `supabase gen types --lang <lang>` は CLI 3.6.0 のヘルプにある形で、本ページの `gen types typescript` は v2 系の書き方。どちらも実測は 3.6.0 の `gen types -h`（`typescript` サブコマンドの有無は未確認）
+- 言語は位置引数（`gen types typescript`）か `--lang` で指定する（CLI 3.8.0 の `gen types -h`、取得日 2026-12-24）。`typegen` の C# 出力は 3.7.0 で追加: https://github.com/supabase/cli/releases/tag/v3.7.0
 - Source: https://github.com/supabase/cli/releases/tag/v3.3.0（Swift 型生成の変更）、v3.2.0（`--schema` の警告、`RETURNS TABLE` / Postgres 14 の型の改善）、取得日 2026-12-10
+- Adapted workflow (Generate Types): written for this page, not copied from the official docs; all actions are pinned to commit SHAs (`supabase/setup-cli` at v3.2.0), and the `SUPABASE_PROJECT_ID` secret is passed through a quoted `PROJECT_ID` variable.
 
 ## Related
 

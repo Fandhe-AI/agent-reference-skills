@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations
 
 # Updating, upgrading from other agents, and uninstalling the agent
 
-How to upgrade to version 3.16 (latest) of Google Cloud's Agent for SAP from the legacy Backint agent and the monitoring agents for SAP HANA and SAP NetWeaver, how to check for and install updates, and how to uninstall the agent. For installation guides see category agent-for-sap-install (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config).
+How to upgrade to version 3.17 (latest) of Google Cloud's Agent for SAP from the legacy Backint agent and the monitoring agents for SAP HANA and SAP NetWeaver, how to check for and install updates, and how to uninstall the agent. For installation guides see category agent-for-sap-install (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/install-config).
 
 ## Signature / Usage
 
@@ -63,7 +63,7 @@ googet latest google-cloud-sap-agent
 
 ### Install an update
 
-(Recommended) update to version 3.16 (latest). RHEL:
+(Recommended) update to version 3.17 (latest). RHEL:
 
 Adapted (not in the official docs): the source adds `--nogpgcheck`, which turns off package signature verification for a package installed as root; it is removed so the package manager verifies the signature.
 
@@ -137,7 +137,7 @@ Remove-Service -Name 'google-cloud-sap-agent'
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Deprecated (https://docs.cloud.google.com/sap/docs/release-notes, retrieved 2026-11-30): "[January 11, 2024] The Cloud Storage Backint agent for SAP HANA is deprecated, and is replaced by the *Backint* feature of version 3.0 of Google Cloud's Agent for SAP."
 - Deprecated (same release notes): "[June 05, 2023] Google Cloud's monitoring agent for SAP HANA is deprecated, and is replaced by the *SAP HANA monitoring metrics collection* feature of version 2.0 of Google Cloud's Agent for SAP." and "[February 14, 2023] Google Cloud's monitoring agent for SAP NetWeaver is deprecated, and is replaced by Google Cloud's Agent for SAP."
 - Agent end of support (same release notes): "[September 02, 2025] Support for version 2 of Google Cloud's Agent for SAP ended on July 31, 2025." and "[September 13, 2024] Version 1 of Google Cloud's Agent for SAP has reached the end of support."

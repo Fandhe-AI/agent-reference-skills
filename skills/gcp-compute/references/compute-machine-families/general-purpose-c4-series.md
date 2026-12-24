@@ -8,7 +8,7 @@ Compute Engine general-purpose machine series C4D (AMD EPYC Turin), C4A (Google 
 
 ## Signature / Usage
 
-Bare metal machine types named in the source: C4D `c4d-standard-384-metal`, `c4d-highcpu-384-metal`, `c4d-highmem-384-metal`; C4A `c4a-highmem-96-metal`; C4 `c4-standard-288-metal`, `c4-standard-288-lssd-metal`, `c4-highmem-288-metal`, `c4-highmem-288-lssd-metal`. For more consistent C4 vCPU performance, the source says to disable vCPU boosting and limit the vCPUs to the sustainable all-core turbo frequency by setting `turboMode=ALL_CORE_MAX` in `AdvancedMachineFeatures` of the `instances.insert` request. To list machine types and the zones that offer them:
+Bare metal machine types named in the source: C4D `c4d-standard-384-metal`, `c4d-highcpu-384-metal`, `c4d-highmem-384-metal`, `c4d-standard-384-lssd-metal`, `c4d-highmem-384-lssd-metal`; C4A `c4a-highmem-96-metal`; C4 `c4-standard-288-metal`, `c4-standard-288-lssd-metal`, `c4-highmem-288-metal`, `c4-highmem-288-lssd-metal`. For more consistent C4 vCPU performance, the source says to disable vCPU boosting and limit the vCPUs to the sustainable all-core turbo frequency by setting `turboMode=ALL_CORE_MAX` in `AdvancedMachineFeatures` of the `instances.insert` request. To list machine types and the zones that offer them:
 
 ```bash
 gcloud compute machine-types list \
@@ -24,8 +24,8 @@ gcloud compute machine-types list \
 - Consumption: on-demand, Spot VMs, future reservations; resource-based and flexible CUDs; compact and spread placement policies.
 - Confidential VM with AMD SEV, excluding bare metal and configurations with more than 255 vCPUs.
 - Doesn't support All Core Turbo Mode setting (always runs without frequency restrictions). Doesn't support custom machine types. Doesn't support Persistent Disk.
-- Disks: NVMe only; `hyperdisk-balanced`, `hyperdisk-extreme`, `hyperdisk-throughput`, Titanium SSD (with `-lssd`). Total Hyperdisk capacity: 257 TiB for less than 32 vCPUs, 512 TiB for 32 or more vCPUs.
-- NICs: VMs require gVNIC (v1.4.2 or later recommended); bare metal requires Intel IDPF LAN PF driver.
+- Disks: NVMe only; `hyperdisk-balanced`, `hyperdisk-balanced-high-availability` (VMs only), `hyperdisk-extreme`, `hyperdisk-throughput`, `hyperdisk-ml` (VMs only), Titanium SSD (with `-lssd`). VMs support multi-writer mode for Hyperdisk Balanced, Balanced High Availability and Extreme. Total Hyperdisk capacity: 257 TiB for less than 32 vCPUs, 512 TiB for 32 or more vCPUs.
+- NICs: VMs require gVNIC (v1.4.2 or later recommended); bare metal requires Intel IDPF LAN PF driver. Bare metal supports up to 10 network interfaces by using SR-IOV Virtual Functions with the IDPF driver.
 
 | vCPUs | Memory GB (standard / highcpu / highmem) | NUMA domains | Default egress (Gbps) | Tier_1 egress (Gbps) |
 |---|---|---|---|---|
@@ -41,9 +41,9 @@ gcloud compute machine-types list \
 | 384 | 1,488 / 720 / 3,024 | 2 (full machine) | Up to 100 | Up to 200 |
 | 384 `-metal` | 1,536 / 768 / 3,072 | 2 (full machine) | Up to 100 | Up to 200 |
 
-C4D `-lssd` (`c4d-standard-N-lssd`, `c4d-highmem-N-lssd`; memory and bandwidth as above): 8 vCPUs 1 x 375 GiB; 16: 1 x 375; 32: 2 x 375 (750 GiB); 48: 4 x (1,500); 64: 6 x (2,250); 96: 8 x (3,000); 192: 16 x (6,000); 384: 32 x (12,000 GiB).
+C4D `-lssd` (`c4d-standard-N-lssd`, `c4d-highmem-N-lssd`; memory and bandwidth as above): 8 vCPUs 1 x 375 GiB; 16: 1 x 375; 32: 2 x 375 (750 GiB); 48: 4 x (1,500); 64: 6 x (2,250); 96: 8 x (3,000); 192: 16 x (6,000); 384: 32 x (12,000 GiB); 384 `-lssd-metal` (`standard` and `highmem`; memory as for `-metal`): 4 x 3,000 GiB (12,000 GiB).
 
-C4D max disks (same for standard, highcpu, highmem and `-lssd` of the same vCPU count, except `c4d-highmem-48` Throughput = 64):
+C4D max disks (same for standard, highcpu, highmem and `-lssd` of the same vCPU count):
 
 | vCPUs | Hyperdisk per VM | Balanced | Throughput | ML | Extreme |
 |---|---|---|---|---|---|
@@ -51,12 +51,13 @@ C4D max disks (same for standard, highcpu, highmem and `-lssd` of the same vCPU 
 | 4 | 8 | 8 | 8 | 0 | 0 |
 | 8 | 16 | 16 | 16 | 0 | 0 |
 | 16, 32, 48 | 32 | 32 | 32 | 0 | 0 |
-| 64, 96 | 32 | 32 | 64 | 0 | 8 |
-| 192 | 64 | 64 | 64 | 0 | 8 |
+| 64, 96, 192 | 64 | 64 | 64 | 0 | 8 |
 | 384 | 128 | 128 | 128 | 0 | 8 |
-| 384 `-metal` | 128 | 128 | 8 | 0 | 8 |
+| 384 `-metal` (standard, highmem) | 128 | 128 | 8 | 0 | 8 |
+| 384 `-metal` (highcpu) | 128 | 128 | 32 | 0 | 8 |
+| 384 `-lssd-metal` | 128 | 128 | 128 | 0 | 8 |
 
-C4D maintenance (all: typical frequency minimum 30 days, live migrate, 7 days advanced notification, simulate maintenance Yes): on-demand maintenance Yes for `c4d-*-lssd` and `c4d-*-384`; No for all others. Caveat (from live-migration-process.md, quoted in Notes): bare metal instances "don't support live migration", so the `c4d-*-384-metal` types use `TERMINATE` and `RESTART`, unlike the source table's "Live migrate" for `c4d-*-384`.
+C4D maintenance (all: typical frequency minimum 30 days, up to 7 days advanced notification, simulate maintenance Yes): VMs live migrate; `c4d-*-metal` and `c4d-*-lssd-metal` restart in place. On-demand maintenance: Yes for `c4d-*-lssd`, `c4d-*-384`, `c4d-*-metal` and `c4d-*-lssd-metal`; No for all others.
 
 ### C4A (Google Axion, Arm Neoverse V2, Titanium)
 
@@ -137,15 +138,17 @@ C4 maintenance (frequency minimum 30 days, advanced notification 7 days): `c4-*-
 ## Notes
 
 - Hyperdisk Throughput and Hyperdisk ML maximum counts above are the "Maximum number of disks" columns; capacity limits are on the Hyperdisk size and attachment limits page.
+- Source inconsistency (C4D Hyperdisk ML): the supported disk types list Hyperdisk ML for VMs, while the disk count table gives 0 for every C4D machine type.
+- Source inconsistency (C4D bare metal disks): the bare metal page says "You can attach Hyperdisk Balanced and Hyperdisk Extreme disks to C4D bare metal instances", while the disk count table and the Hyperdisk Throughput page also give Hyperdisk Throughput for C4D bare metal.
 - Custom machine types are not available for C4D, C4A or C4 (C-series).
 - Prices are not copied; see the VM pricing page. Console, REST and gcloud forms are not in this source.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/machine-types/list (gcloud 593.0.0 help); the source page has no code.
 - Regional availability: C4D zones are listed in the Available regions and zones table (select machine series C4D); bare metal availability is on the bare metal instances page. C4A / C4 availability is in the same regions-and-zones table.
 - Per VM Tier_1 networking: see high-bandwidth networking configuration.
-- Source inconsistency: the "Maintenance experience for C4D instances" table gives "Live migrate" for `c4d-*-384` and "All others", which includes the `c4d-*-384-metal` bare metal types, while live-migration-process.md (compute-host-tenancy) says bare metal instances "don't support live migration. The maintenance behavior for these instances is set to `TERMINATE` and `RESTART`". The C4A and C4 tables on this page list their `-metal` types as "Terminate"; treat C4D bare metal the same way.
 - Corrected from the official docs: the C4A "Supported disk types" lists write Hyperdisk ML as `hyperdisk-ML`; other lists on the same page use `hyperdisk-ml`, the lowercase disk type name used elsewhere in this skill, so both C4A lines use `hyperdisk-ml`.
-- Source (compared page, live-migration-process.md): https://docs.cloud.google.com/compute/docs/instances/live-migration-process (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/compute/docs/general-purpose-machines (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source (C4D network interfaces): https://docs.cloud.google.com/compute/docs/instances/bare-metal-instances and https://docs.cloud.google.com/compute/docs/release-notes (retrieved 2026-12-24)
+- Source (C4D multi-writer mode): https://docs.cloud.google.com/compute/docs/disks/sharing-disks-between-vms (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/compute/docs/general-purpose-machines (retrieved 2026-11-17, C4D section 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

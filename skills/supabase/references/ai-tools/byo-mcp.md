@@ -164,7 +164,7 @@ The function imports a `Database` type so the Supabase client inside the tools k
 
 ```bash
 supabase start
-supabase gen types typescript --local > supabase/functions/mcp/database.types.ts
+supabase gen types typescript > supabase/functions/mcp/database.types.ts
 ```
 
 Replace the contents of `supabase/functions/mcp/index.ts`. Compared with the public server, the handler moves inside a `pipeline` so it receives the caller's Supabase client, and the tools query a table instead of adding numbers:
@@ -223,7 +223,7 @@ The nested form, `withOAuthProtectedResource(withSupabase({ auth: 'user' }, hand
 
 With the local stack running, serve the function with `supabase functions serve mcp`. An unauthenticated request returns `401` with a `WWW-Authenticate` header naming the metadata document, and the metadata document (`/functions/v1/mcp/oauth-protected-resource`) points clients at your project's Auth server. The MCP Inspector or Claude Code (`claude mcp add --transport http todos http://127.0.0.1:54321/functions/v1/mcp`, then `/mcp` to authenticate) can run the OAuth flow.
 
-Deploy: link your project, push the Auth settings from `config.toml`, and deploy the function (same three commands as the public server). The official Deploy step does not apply database migrations: before `supabase functions deploy mcp`, confirm the linked project and run `supabase db push` to apply the `todos` table and RLS policy migration; otherwise `list_todos` fails on a fresh remote project because the table does not exist. Deploy your frontend with the consent route to the origin configured as the Auth Site URL.
+Deploy: link your project, push the Auth settings from `config.toml`, and deploy the function (same three commands as the public server). The official Deploy step does not apply database migrations: before `supabase functions deploy mcp`, confirm the linked project and run `supabase db push --remote` (add `--yes` in non-interactive runs) to apply the `todos` table and RLS policy migration; otherwise `list_todos` fails on a fresh remote project because the table does not exist. Deploy your frontend with the consent route to the origin configured as the Auth Site URL.
 
 ### Connect from MCP clients
 

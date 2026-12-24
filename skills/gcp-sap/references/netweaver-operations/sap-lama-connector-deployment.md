@@ -38,7 +38,7 @@ The download is a `tar` file, `gcp-connectorversion.tar`, that contains: the con
 
 ### Install Google Cloud's Agent for SAP
 
-You must install Google Cloud's Agent for SAP on all Compute Engine instances and Bare Metal Solution servers that run any SAP system ([SAP Note 2456406 - SAP on Google Cloud Platform: Support Prerequisites](https://launchpad.support.sap.com/#/notes/2456406)). Version 3.16 (latest at retrieval, 2026-11-30) of Google Cloud's Agent for SAP is the successor of Google Cloud's monitoring agent for SAP NetWeaver version 2, monitoring agent for SAP HANA version 2, and the Cloud Storage Backint agent for SAP HANA, and includes the optional feature Backint based backup and recovery for SAP HANA. The agent is packaged with the RHEL "for SAP" images (all) and with SLES 15 SP4 for SAP and later versions. SAP Host Agent with the `saposcol` program is required on any host running an SAP system.
+You must install Google Cloud's Agent for SAP on all Compute Engine instances and Bare Metal Solution servers that run any SAP system ([SAP Note 2456406 - SAP on Google Cloud Platform: Support Prerequisites](https://launchpad.support.sap.com/#/notes/2456406)). Version 3.17 (latest at retrieval, 2026-12-24) of Google Cloud's Agent for SAP is the successor of Google Cloud's monitoring agent for SAP NetWeaver version 2, monitoring agent for SAP HANA version 2, and the Cloud Storage Backint agent for SAP HANA, and includes the optional feature Backint based backup and recovery for SAP HANA. The agent is packaged with the RHEL "for SAP" images (all) and with SLES 15 SP4 for SAP and later versions. SAP Host Agent with the `saposcol` program is required on any host running an SAP system.
 
 ### Install the OS storage library and operation definitions on managed VMs
 
@@ -113,7 +113,7 @@ Entries in the **Virtualization** and **Storage Manager** views are created auto
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-lama-connector-deployment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-lama-connector-deployment (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The source says the `asc` signature file `gcp-connectorversion.tar.asc` can be used to confirm that the `tar` file downloaded correctly, but gives no verification command and no public key or key source, so none is given here; ask Cloud Customer Care (the source of the download) how to verify it.
 - The `install.sh` / `install.cmd` scripts run with root / administrative privileges on each managed SAP VM and install the SAP Host Agent extensions; test the installation on a non-production system first.
 - The service account key is a long-lived credential; the source says to store the JSON key file in a safe place and, for a dedicated service account, to rotate keys regularly (planning guide). The key contents are pasted into SAP Landscape Management (use the real key only as the source describes; never place it in code or a repository).

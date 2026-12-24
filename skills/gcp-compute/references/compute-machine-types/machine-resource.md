@@ -96,8 +96,8 @@ Example: `c3-standard-22` has 22 vCPUs and, as a `standard` type, 88 GB of memor
 | C2D | Compute optimized | VM | AMD EPYC Milan | x86 | 2 to 112 | Thread | 4 to 896 GB |
 | X5 | Memory optimized | Bare metal | Intel Granite Rapids | x86 | 688-2,064 | Thread | 12,288 to 49,152 GB |
 | X4 | Memory optimized | Bare metal | Intel Sapphire Rapids | x86 | 480 to 1,920 | Thread | 6,144 to 32,768 GB |
-| M4N | Network optimized and memory optimized | VM | Intel Emerald Rapids | x86 | 16 to 224 | Thread | 248 to 5,952 GB |
-| M4 | Memory optimized | VM | Intel Emerald Rapids | x86 | 16 to 224 | Thread | 248 to 5,952 GB |
+| M4N | Network optimized and memory optimized | VM | Intel Emerald Rapids | x86 | 2 to 224 | Thread | 31 to 5,952 GB |
+| M4 | Memory optimized | VM | Intel Emerald Rapids | x86 | 2 to 224 | Thread | 31 to 5,952 GB |
 | M3 | Memory optimized | VM | Intel Ice Lake | x86 | 32 to 128 | Thread | 976 to 3,904 GB |
 | M2 | Memory optimized | VM | Intel Cascade Lake | x86 | 208 to 416 | Thread | 5,888 to 11,776 GB |
 | M1 | Memory optimized | VM | Intel Skylake and Broadwell | x86 | 40 to 160 | Thread | 961 to 3,844 GB |
@@ -224,7 +224,7 @@ Example: `c3-standard-22` has 22 vCPUs and, as a `standard` type, 88 GB of memor
 - Source (sole-tenant nodes): https://docs.cloud.google.com/compute/docs/nodes/sole-tenant-nodes (retrieved 2026-11-17)
 - Source (accelerator-optimized machine family): https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines (retrieved 2026-11-17)
 - Source (memory-optimized machine family): https://docs.cloud.google.com/compute/docs/memory-optimized-machines (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/compute/docs/machine-resource (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/machine-resource (retrieved 2026-11-17, M4 and M4N rows 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
