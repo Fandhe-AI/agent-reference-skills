@@ -66,6 +66,7 @@ Open an interactive psql shell against the backend database. Targets the branch 
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
 - Curly double quotes that the source renders (U+201C and U+201D) are written as straight double quotes so that names and values can be copied.
+- The source page has no `Examples` section, so no example is given; the only code block is the Synopsis.
 
 ## Related
 

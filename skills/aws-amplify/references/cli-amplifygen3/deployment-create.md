@@ -92,6 +92,7 @@ With `--output` or `--query`, the progress goes to stderr and stdout carries one
 - The command's own options, which the source lists as prose, are arranged as the table in `## Options / Props`; the wording is unchanged.
 - The source page at `deployment create` is headed `deploy`; the heading is kept.
 - Flags that the source renders with an en dash (U+2013, for example `–yes`) are written with two hyphens and in backticks (`--yes`) so that they can be copied.
+- The source page has no `Examples` section, so no example is given; the only code block is the Synopsis.
 
 ## Related
 
