@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| Dataproc Metastore API (metastore) | 96 schema definitions (92 types; a type that differs by version has one definition per version) | [metastore.md](./metastore.md) |
+| Dataproc Metastore API (metastore) | 98 schema definitions (92 types; a type that differs by version has one definition per version) | [metastore.md](./metastore.md) |

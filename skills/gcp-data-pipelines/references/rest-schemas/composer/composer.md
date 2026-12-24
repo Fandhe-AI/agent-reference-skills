@@ -58,7 +58,12 @@ Message types referenced by the methods listed under `references/rest/composer/`
 ### `ComposerWorkloadStatus`
 
 - Workload status.
-- Version: v1 (same fields in v1beta1)
+- Version: v1
+
+### `ComposerWorkloadStatus` (v1beta1)
+
+- Workload status.
+- Version: v1beta1
 
 ### `ConfigConflict`
 
@@ -248,7 +253,12 @@ Message types referenced by the methods listed under `references/rest/composer/`
 ### `OperationMetadata`
 
 - Metadata describing an operation.
-- Version: v1 (same fields in v1beta1)
+- Version: v1
+
+### `OperationMetadata` (v1beta1)
+
+- Metadata describing an operation.
+- Version: v1beta1
 
 ### `PollAirflowCommandRequest`
 
@@ -478,7 +488,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `name` | string | Name of a workload. |
-| `status` | ComposerWorkloadStatus | Output only. Status of a workload. |
+| `status` | ComposerWorkloadStatus (definitions by version: [`ComposerWorkloadStatus` (v1)](#composerworkloadstatus), [`ComposerWorkloadStatus` (v1beta1)](#composerworkloadstatus-v1beta1)) | Output only. Status of a workload. |
 | `type` | string enum | Type of a workload. Values: `COMPOSER_WORKLOAD_TYPE_UNSPECIFIED`, `CELERY_WORKER`, `KUBERNETES_WORKER`, `KUBERNETES_OPERATOR_POD`, `SCHEDULER`, `DAG_PROCESSOR`, `TRIGGERER`, `WEB_SERVER`, `REDIS`. |
 
 ### `ComposerWorkloadStatus` fields
@@ -487,6 +497,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `detailedStatusMessage` | string | Output only. Detailed message of the status. |
 | `state` | string enum | Output only. Workload state. Values: `COMPOSER_WORKLOAD_STATE_UNSPECIFIED`, `PENDING`, `OK`, `WARNING`, `ERROR`, `SUCCEEDED`, `FAILED`. |
+| `statusMessage` | string | Output only. Text to provide more descriptive status. |
+
+### `ComposerWorkloadStatus` (v1beta1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `detailedStatusMessage` | string | Output only. Detailed message of the status. |
+| `state` | string enum | Output only. Workload state. Values: `COMPOSER_WORKLOAD_STATE_UNSPECIFIED`, `PENDING`, `OK`, `WARNING`, `ERROR`, `SUCCEEDED`, `FAILED`, `RETIRING`. |
 | `statusMessage` | string | Output only. Text to provide more descriptive status. |
 
 ### `ConfigConflict` fields
@@ -805,6 +823,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `resource` | string | Output only. The resource being operated on, as a \[relative resource name\]( /apis/design/resource_names#relative_resource_name). |
 | `resourceUuid` | string | Output only. The UUID of the resource being operated on. |
 | `state` | string enum | Output only. The current operation state. Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `SUCCEEDED`, `SUCCESSFUL`, `FAILED`. |
+
+### `OperationMetadata` (v1beta1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. The time the operation was submitted to the server. |
+| `endTime` | string (google-datetime) | Output only. The time when the operation terminated, regardless of its success. This field is unset if the operation is still ongoing. |
+| `operationType` | string enum | Output only. The type of operation being performed. Values: `TYPE_UNSPECIFIED`, `CREATE`, `DELETE`, `UPDATE`, `CHECK`, `SAVE_SNAPSHOT`, `LOAD_SNAPSHOT`, `DATABASE_FAILOVER`, `MIGRATE`, `HIBERNATE`, `RESUME`. |
+| `resource` | string | Output only. The resource being operated on, as a \[relative resource name\]( /apis/design/resource_names#relative_resource_name). |
+| `resourceUuid` | string | Output only. The UUID of the resource being operated on. |
+| `state` | string enum | Output only. The current operation state. Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `SUCCESSFUL`, `FAILED`. |
 
 ### `PollAirflowCommandRequest` fields
 

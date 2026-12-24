@@ -90,7 +90,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `BackendMetastore`
 
 - Represents a backend metastore for the federation.
-- Version: v1 (same fields in v1beta, v1alpha)
+- Version: v1
+
+### `BackendMetastore` (v1beta)
+
+- Represents a backend metastore for the federation.
+- Version: v1beta (same fields in v1alpha)
 
 ### `BackfillStatus`
 
@@ -105,7 +110,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `BigLakeMetastoreMigrationConfig`
 
 - Defines the configuration required to migrate metadata from a Dataproc Metastore service to BigLake Metastore.
-- Version: v1 (same fields in v1beta, v1alpha)
+- Version: v1
+
+### `BigLakeMetastoreMigrationConfig` (v1beta)
+
+- Defines the configuration required to migrate metadata from a Dataproc Metastore service to BigLake Metastore.
+- Version: v1beta (same fields in v1alpha)
 
 ### `Binding`
 
@@ -614,6 +624,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `metastoreType` | string enum | The type of the backend metastore. Values: `METASTORE_TYPE_UNSPECIFIED`, `BIGQUERY`, `DATAPROC_METASTORE`. |
 | `name` | string | The relative resource name of the metastore that is being federated. The formats of the relative resource names for the currently supported metastores are listed below: BigQuery projects/{project_id} Dataproc Metastore projects/{project_id}/locations/{location}/services/{service_id} |
 
+### `BackendMetastore` (v1beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `metastoreType` | string enum | The type of the backend metastore. Values: `METASTORE_TYPE_UNSPECIFIED`, `DATAPLEX`, `BIGQUERY`, `DATAPROC_METASTORE`. |
+| `name` | string | The relative resource name of the metastore that is being federated. The formats of the relative resource names for the currently supported metastores are listed below: BigQuery projects/{project_id} Dataproc Metastore projects/{project_id}/locations/{location}/services/{service_id} |
+
 ### `BackfillStatus` fields
 
 | Field | Type | Description |
@@ -644,6 +661,18 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `hiveConfig` | HiveConfig | Optional. At least one of hive_config or iceberg_config must be provided, otherwise, a validation error will be thrown. If only one is provided, the service only migrates tables of that specific type. If both are provided, both Hive and Iceberg tables will be migrated.Configuration for migrating Hive tables to a BigLake Hive catalog. |
 | `icebergConfig` | IcebergConfig | Optional. Configuration for migrating Iceberg tables to a BigLake Iceberg REST catalog. |
 | `mode` | string enum | Required. Defines the behavior of the migration execution. Values: `MIGRATION_MODE_UNSPECIFIED`, `BACKFILL`. |
+| `reportPath` | string | Optional. The Cloud Storage path where the backfill / dry run report should be written. If not provided, the report will be generated in the service's artifacts bucket. Format: "gs://path/to/folder" |
+
+### `BigLakeMetastoreMigrationConfig` (v1beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `backfillStatus` | BackfillStatus | Output only. |
+| `conflictPolicy` | string enum | Optional. The policy to handle conflicts when migrating resources, defaults to SKIP if not specified. Values: `CONFLICT_POLICY_UNSPECIFIED`, `SKIP`, `OVERWRITE`. |
+| `dryRun` | boolean | Optional. If true, performs discovery of requested resources and analysis against the target catalog to come up with a plan for each resource (e.g. Create, Update, Skip, etc.). No metadata is actually migrated. |
+| `hiveConfig` | HiveConfig | Optional. At least one of hive_config or iceberg_config must be provided, otherwise, a validation error will be thrown. If only one is provided, the service only migrates tables of that specific type. If both are provided, both Hive and Iceberg tables will be migrated.Configuration for migrating Hive tables to a BigLake Hive catalog. |
+| `icebergConfig` | IcebergConfig | Optional. Configuration for migrating Iceberg tables to a BigLake Iceberg REST catalog. |
+| `mode` | string enum | Required. Defines the behavior of the migration execution. Values: `MIGRATION_MODE_UNSPECIFIED`, `BACKFILL`, `INCREMENTAL_SYNC`. |
 | `reportPath` | string | Optional. The Cloud Storage path where the backfill / dry run report should be written. If not provided, the report will be generated in the service's artifacts bucket. Format: "gs://path/to/folder" |
 
 ### `Binding` fields
@@ -800,7 +829,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `backendMetastores` | `map<string, BackendMetastore>` | A map from BackendMetastore rank to BackendMetastores from which the federation service serves metadata at query time. The map key represents the order in which BackendMetastores should be evaluated to resolve database names at query time and should be greater than or equal to zero. A BackendMetastore with a lower number will be evaluated before a BackendMetastore with a higher number. |
+| `backendMetastores` | `map<string, BackendMetastore>` (definitions by version: [`BackendMetastore` (v1)](#backendmetastore), [`BackendMetastore` (v1beta, v1alpha)](#backendmetastore-v1beta)) | A map from BackendMetastore rank to BackendMetastores from which the federation service serves metadata at query time. The map key represents the order in which BackendMetastores should be evaluated to resolve database names at query time and should be greater than or equal to zero. A BackendMetastore with a lower number will be evaluated before a BackendMetastore with a higher number. |
 | `createTime` | string (google-datetime) | Output only. The time when the metastore federation was created. |
 | `endpointUri` | string | Output only. The federation endpoint. |
 | `labels` | `map<string, string>` | User-defined labels for the metastore federation. |
@@ -1006,7 +1035,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `biglakeMetastoreMigrationConfig` | BigLakeMetastoreMigrationConfig | Configuration information specific to migrating from Dataproc Metastore to BigLake Metastore. |
+| `biglakeMetastoreMigrationConfig` | BigLakeMetastoreMigrationConfig (definitions by version: [`BigLakeMetastoreMigrationConfig` (v1)](#biglakemetastoremigrationconfig), [`BigLakeMetastoreMigrationConfig` (v1beta, v1alpha)](#biglakemetastoremigrationconfig-v1beta)) | Configuration information specific to migrating from Dataproc Metastore to BigLake Metastore. |
 | `createTime` | string (google-datetime) | Output only. The time when the migration execution was started. |
 | `endTime` | string (google-datetime) | Output only. The time when the migration execution finished. |
 | `name` | string | Output only. The relative resource name of the migration execution, in the following form: projects/{project_number}/locations/{location_id}/services/{service_id}/migrationExecutions/{migration_execution_id} |

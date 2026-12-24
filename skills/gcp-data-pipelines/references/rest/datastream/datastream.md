@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `datastream.projects.locations.connectionProfiles.create`
 
@@ -300,9 +300,9 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent that owns the collection of ConnectionProfiles. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
 | `connectionProfileId` | query | string | yes | Required. The connection profile identifier. |
-| `force` | query | boolean | no | Optional. Create the connection profile without validating it. |
+| `force` | query | boolean | no | Optional. Create the connection profile without validating it. Only in v1 (not in v1alpha1). |
 | `requestId` | query | string | no | Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
-| `validateOnly` | query | boolean | no | Optional. Only validate the connection profile, but don't create any resources. The default is false. |
+| `validateOnly` | query | boolean | no | Optional. Only validate the connection profile, but don't create any resources. The default is false. Only in v1 (not in v1alpha1). |
 
 ### `datastream.projects.locations.connectionProfiles.delete` parameters
 
@@ -338,7 +338,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required in the URL: names the resource that this method acts on. Identifier. The resource's name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/connectionProfiles/{connectionProfilesId}`. |
-| `force` | query | boolean | no | Optional. Update the connection profile without validating it. |
+| `force` | query | boolean | no | Optional. Update the connection profile without validating it. Only in v1 (not in v1alpha1). |
 | `requestId` | query | string | no | Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the ConnectionProfile resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. If the user does not provide a mask then all fields will be overwritten. |
 | `validateOnly` | query | boolean | no | Optional. Only validate the connection profile, but don't update any resources. The default is false. |
@@ -400,10 +400,10 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent that owns the collection of PrivateConnections. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
-| `force` | query | boolean | no | Optional. If set to true, will skip validations. |
+| `force` | query | boolean | no | Optional. If set to true, will skip validations. Only in v1 (not in v1alpha1). |
 | `privateConnectionId` | query | string | yes | Required. The private connectivity identifier. |
 | `requestId` | query | string | no | Optional. A request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
-| `validateOnly` | query | boolean | no | Optional. When supplied with PSC Interface config, will get/create the tenant project required for the customer to allow list and won't actually create the private connection. |
+| `validateOnly` | query | boolean | no | Optional. When supplied with PSC Interface config, will get/create the tenant project required for the customer to allow list and won't actually create the private connection. Only in v1 (not in v1alpha1). |
 
 ### `datastream.projects.locations.privateConnections.delete` parameters
 
