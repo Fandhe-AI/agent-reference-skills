@@ -620,9 +620,13 @@ using the `DETERMINISTIC_AEAD_AES_SIV_CMAC_256` type.
 
 The following statement creates a table `EncryptedCustomerData` containing a
 column of unique IDs and a column of ciphertext. The statement encrypts the
-plaintext `favorite_animal` using the first_level_keyset provided. You can see
-that the ciphertext for `favorite_animal` is the same for customers 2 and 3
-since their plaintext `favorite_animal` is the same.
+plaintext `favorite_animal` using the first_level_keyset provided. The
+ciphertext is the same only when the keyset, the plaintext, and
+`additional_data` are all identical. This example passes `customer_id` as
+`additional_data`, so the ciphertexts for customers 2 and 3 differ although
+their plaintext `favorite_animal` is the same.
+
+Adapted (not in the official docs): the input table `daead.RawCustomerData`, which this page never creates, is changed to `aead.RawCustomerData`, the table created at the start of this example.
 
 ```googlesql
 DECLARE kms_resource_name STRING;
@@ -639,7 +643,7 @@ SELECT
     CAST(CAST(customer_id AS STRING) AS BYTES)
   ) AS encrypted_animal
 FROM
-  daead.RawCustomerData;
+  aead.RawCustomerData;
 ```
 
 The following query uses the first_level_keyset to decrypt data in the
@@ -904,8 +908,10 @@ FROM my_table;
 ## Notes
 
 - Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/fpe_functions (Markdown twin and rendered page fetched 2026-12-24).
-- Converted mechanically from the official Markdown twin: headings are one level lower than on the page; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The prose is otherwise unchanged.
+- Converted mechanically from the official Markdown twin: headings are one level lower than on the page; and the text of each code block is taken from the rendered page, because the twin shortens the dashes in result-table borders. The other changes to the text and the code examples, beyond this conversion, are listed in the Notes below.
 - Links to other pages of this reference point to the local files when the target heading exists here; all other links point to the official docs.
+- Corrected from the official docs: the text before the `daead.EncryptedCustomerData` example says the ciphertext is the same for customers 2 and 3 because their plaintext is the same. The example passes each row's `customer_id` as `additional_data`, which is bound to the ciphertext, and customers 2 and 3 have different IDs, so their ciphertexts differ; the sentence is changed accordingly.
+- Corrected from the official docs: the `DETERMINISTIC_ENCRYPT` example reads `daead.RawCustomerData`, which no step on this page creates; the input is changed to `aead.RawCustomerData`, the table that the first statement of this example creates.
 
 ## Related
 
