@@ -48,7 +48,7 @@ MyStateMachine:
 
 EventBridge Scheduler event scheduling also supports *dead-letter queues (DLQ)* for unprocessed events. For more information on dead-letter queues, see [Configuring a dead-letter queue for EventBridge Scheduler](https://docs.aws.amazon.com/scheduler/latest/UserGuide/configuring-schedule-dlq.html) in the *EventBridge Scheduler User Guide*.
 
-When a DLQ ARN is specified, AWS SAM configures permissions for the Scheduler schedule to send messages to the DLQ. When a DLQ ARN is not specified, AWS SAM will create the DLQ resource.
+When a DLQ ARN is specified, AWS SAM configures permissions for the Scheduler schedule to send messages to the DLQ. When the `Type` property of the DLQ configuration is set instead of an ARN, AWS SAM will create the DLQ resource.
 
 ### Examples
 
@@ -116,8 +116,8 @@ To learn more about defining the `ScheduleV2` EventBridge Scheduler property, se
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-eventbridge-scheduler.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-eventbridge-scheduler.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; trailing spaces in the code are removed; the wording is unchanged.
-- Source inconsistency: the source says "When a DLQ ARN is not specified, AWS SAM will create the DLQ resource."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-scheduledeadletterconfig.html (retrieved 2026-12-24) states for `Type` "When this property is set, AWS SAM automatically creates a dead-letter queue".
+- Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; trailing spaces in the code are removed; the wording is unchanged except for the correction below.
+- Corrected from the official docs: the source says "When a DLQ ARN is not specified, AWS SAM will create the DLQ resource."; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-scheduledeadletterconfig.html (retrieved 2026-12-24) shows for `Type` "When this property is set, AWS SAM automatically creates a dead-letter queue" and an example with `Type: SQS`.
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Python 3.8 |  python3.8  | Amazon Linux 2 |  Oct 14, 2024  |  Jul 29, 2027  |  Aug 31, 2027  |" in its "Deprecated runtimes" table; `python3.8` is used in the last example on this page.
 
 ## Related

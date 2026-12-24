@@ -105,6 +105,8 @@ You can control access to your HTTP APIs by defining a Lambda authorizer within 
 
 The following is an example AWS SAM template section for a Lambda authorizer:
 
+Adapted (not in the official docs): `FunctionInvokeRole` is replaced with `EnableFunctionDefaultPermissions: true`.
+
 ```
 Resources:
   MyApi:
@@ -116,7 +118,7 @@ Resources:
         Authorizers:
           MyLambdaRequestAuthorizer:
             FunctionArn: !GetAtt MyAuthFunction.Arn
-            FunctionInvokeRole: !GetAtt MyAuthFunctionRole.Arn
+            EnableFunctionDefaultPermissions: true
             Identity:
               Headers:
                 - Authorization
@@ -150,7 +152,7 @@ Resources:
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-lambda-authorizer.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-lambda-authorizer.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; the wording is unchanged.
-- Source inconsistency: the HTTP API example sets `FunctionInvokeRole` to `MyAuthFunctionRole`, the role that AWS SAM generates for `MyAuthFunction`; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-httpapi-lambdaauthorizer.html (retrieved 2026-12-24) describes the property as "The ARN of the IAM role that has the credentials required for API Gateway to invoke the authorizer function." and uses a separate role, `LambdaAuthInvokeRole`, in its example.
+- Adapted from the official docs: the source HTTP API example sets `FunctionInvokeRole: !GetAtt MyAuthFunctionRole.Arn`, the execution role that AWS SAM generates for `MyAuthFunction`, while https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-httpapi-lambdaauthorizer.html (retrieved 2026-12-24) describes `FunctionInvokeRole` as "The ARN of the IAM role that has the credentials required for API Gateway to invoke the authorizer function." The same page states for `EnableFunctionDefaultPermissions` "Specify this property as `true` to automatically create permissions between your HTTP API resource and your Lambda authorizer."
 - Deprecated: https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html (retrieved 2026-12-24) states "| Node.js 12 |  nodejs12.x  | Amazon Linux 2 |  Mar 31, 2023  |  Mar 31, 2023  |  Apr 30, 2023  |" in its "Deprecated runtimes" table; `nodejs12.x` is used in the examples on this page.
 
 ## Related

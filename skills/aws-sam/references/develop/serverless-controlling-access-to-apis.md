@@ -15,7 +15,7 @@ The following table summarizes the mechanisms that each resource type supports.
 | Mechanisms for controlling access | AWS::Serverless::HttpApi | AWS::Serverless::Api |
 | --- | --- | --- |
 | Lambda authorizers | ✓ | ✓ |
-| IAM permissions |  | ✓ |
+| IAM permissions | ✓ | ✓ |
 | Amazon Cognito user pools | ✓ \* | ✓ |
 | API keys |  | ✓ |
 | Resource policies |  | ✓ |
@@ -32,7 +32,7 @@ The following table summarizes the mechanisms that each resource type supports.
 
 - **IAM permissions** – You can control who can invoke your API using [AWS Identity and Access Management (IAM) permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_controlling.html). Users calling your API must be authenticated with IAM credentials. Calls to your API succeed only if there is an IAM policy attached to the IAM user that represents the API caller, an IAM group that contains the user, or an IAM role that the user assumes.
 
-  Only the `AWS::Serverless::Api` resource type supports IAM permissions.
+  Both the `AWS::Serverless::HttpApi` and `AWS::Serverless::Api` resource types support IAM permissions.
 
   For more information, see [Control access to an API with IAM permissions](https://docs.aws.amazon.com/apigateway/latest/developerguide/permissions.html) in the *API Gateway Developer Guide*. For an example, see [IAM permission example for AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-permissions.html).
 - **Amazon Cognito user pools** – Amazon Cognito user pools are user directories in Amazon Cognito. A client of your API must first sign in a user to the user pool and obtain an identity or access token for the user. Then the client calls your API with one of the returned tokens. The API call succeeds only if the required token is valid.
@@ -94,9 +94,9 @@ For more information about API Gateway responses, see [Gateway responses in API 
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; the wording is unchanged except for the correction below.
 - The source page has no code. The snippet above is copied from the page about API keys, which this page lists.
-- Source inconsistency: the source says "Only the `AWS::Serverless::Api` resource type supports IAM permissions." and leaves the `AWS::Serverless::HttpApi` cell of the "IAM permissions" row empty; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-httpapi-httpapiauth.html (retrieved 2026-12-24) describes `EnableIamAuthorizer` of `AWS::Serverless::HttpApi` as "Specify whether to use IAM authorization for the API route."
+- Corrected from the official docs: the source says "Only the `AWS::Serverless::Api` resource type supports IAM permissions." and leaves the `AWS::Serverless::HttpApi` cell of the "IAM permissions" row empty; https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-httpapi-httpapiauth.html (retrieved 2026-12-24) shows "You can specify `AWS_IAM` as a default authorizer if `EnableIamAuthorizer` is set to `true`." and an example with `EnableIamAuthorizer: true` and `DefaultAuthorizer: AWS_IAM`.
 
 ## Related
 
