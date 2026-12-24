@@ -79,6 +79,7 @@ When you copy the cookie, follow these rules. If you don’t, the user appears s
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-server-side.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/backend-auth-server-side.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links are written as absolute URLs of the official pages; the wording is unchanged.
+- Not in the source page: on Amplify Hosting, `proxy.ts` needs Next.js 16.2 or later, so the file name for Next.js 16 under "Write cookies back from middleware" doesn’t apply to 16.0 and 16.1. On those versions, a `proxy.ts` fails the build: name the file `middleware.ts`, export `middleware`, and keep it on the edge runtime (don’t set `runtime: "nodejs"`). See the Middleware section of https://docs.aws.amazon.com/amplify/latest/userguide/ssr-supported-features.html#ssr-supported-features-middleware and "Using middleware" in https://docs.aws.amazon.com/amplify/latest/userguide/ssr-amplify-support.html (retrieved 2026-12-24).
 
 ## Related
 
