@@ -52,7 +52,7 @@ gcloud run services update SERVICE \
 | Instance isolation | Each instance is sandboxed by a VMM-enforced boundary; container boundary is weaker than the instance boundary |
 | Sandboxing layers | Two layers: hardware-backed (x86 virtualization) and a software kernel layer, in both execution environments |
 | Cloud Run sandboxes (Preview) | Run in the same instance, share CPU and memory; read-only root file system; no access to parent env vars, mounted secrets, or metadata server credentials; outbound egress blocked by default |
-| State | Instances are stateless; file systems are in-memory; worker pools also support ephemeral disks (Preview) |
+| State | Instances are stateless; file systems are in-memory; services, jobs and worker pools can also mount an ephemeral disk (GA since November 4, 2026) |
 | Persistent data | Cloud SQL, Memorystore, Cloud Storage or NFS (Filestore) volume mounts; Secret Manager for secrets |
 | Image encryption | Customer-managed encryption keys (CMEK), including Cloud KMS Autokey |
 | Default identity | Compute Engine default service account; configure a dedicated service identity for production and sensitive workloads |
@@ -72,6 +72,7 @@ gcloud run services update SERVICE \
 - Distance: Cloud Run is Google Cloud's serverless container platform, distinct from Cloudflare Workers (`cloudflare-workers`) and Vercel Functions (`vercel`).
 - The Agent Identity flags `--identity-type` and `--functional-type` are available only in `gcloud beta run deploy` (and alpha) in gcloud 593.0.0; GA `gcloud run deploy` rejects them as unrecognized arguments. The source does not name the release track.
 - Source inconsistency: this page equates the Console **Allow public access** option with disabling the Invoker IAM check (`--no-invoker-iam-check`); https://docs.cloud.google.com/run/docs/authenticating/public lists the Console **Allow public access** choice under that method and also under the "grant `roles/run.invoker` to `allUsers`" method. To make a service private again, re-enable the check and remove any `allUsers` binding (see the cloud-run-auth `public.md` page).
+- Source inconsistency: this page still describes ephemeral disks as Preview and only for worker pools, while the release notes (November 4, 2026) announce GA for services, jobs and worker pools (checked 2026-12-24; https://docs.cloud.google.com/run/docs/release-notes).
 - Source: https://docs.cloud.google.com/run/docs/securing/security (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/run/docs/authenticating/public (retrieved 2026-11-15; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/run/docs/securing/ingress
