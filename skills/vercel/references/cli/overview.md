@@ -61,6 +61,9 @@ vercel deploy
 - Release notes (vercel@69.1.0): `vercel logout` no longer runs with `--token` or `VERCEL_TOKEN` (before, it revoked the passed token and left the saved login in place); `vercel login` and `vercel signup` also refuse `VERCEL_TOKEN`.
 - Release notes (vercel@69.5.0): `vercel httpstat` shows curl timings when `httpstat` is unavailable and no options are forwarded.
 - Release notes (vercel@69.6.0): `vercel billing overview` shows a scheduled Pro cancellation date and a dashboard billing settings link.
+- Release notes (vercel@69.9.0): a request that fails because no trusted CA signed the server's certificate, as when a proxy re-signs HTTPS traffic, prints `Couldn't verify the certificate of <host>.` with how to trust the CA with `NODE_EXTRA_CA_CERTS` (`network_error` in JSON).
+- Release notes (vercel@69.10.0): when a team asks for SAML authentication but you are not a member of it, the CLI shows that you don't have access to the team instead of starting a login that can't succeed.
+- Release notes (vercel@69.10.0): added `vercel reviews` to show and turn on or off a team's Code Review and Security Review. It has no docs page yet (checked 2026-12-24).
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 - Source: https://vercel.com/docs/cli (fetched 2026-12-24; installation section only)
 

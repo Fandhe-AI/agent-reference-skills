@@ -58,7 +58,7 @@ Discount eligibility stated in the source: SUDs (up to 30%) for M2 and M1; resou
 - NVMe interface only; Intel IDPF driver required (VirtIO-net, gVNIC, SCSI not supported). An OS without IDPF support may leave the instance unreachable.
 - X5 disks: `hyperdisk-balanced`, `hyperdisk-balanced-high-availability`, `hyperdisk-throughput`, `hyperdisk-extreme`, `hyperdisk-ml`. X4 disks: `hyperdisk-balanced`, `hyperdisk-extreme`.
 - Max 8 Hyperdisk Extreme or 32 Hyperdisk Balanced per instance; total Hyperdisk volumes max 32; total capacity max 512 TiB. X5 per-type limits (all five types): Hyperdisk 32, Balanced 32, Balanced HA 32, Throughput 32, Extreme 8, ML 32. X4 per-type limits (all six types): Hyperdisk 32, Balanced 32, Throughput not available, Extreme 8.
-- Maintenance: minimum 90 days between events; Restart in place; advance notification 60 days; on-demand Yes; simulate Yes. Emergent maintenance: notification 14 days, Restart in place; instances move to a healthy host; you can trigger it any time within the 14 days, otherwise it starts automatically at the end.
+- Maintenance: minimum 90 days between events; Restart in place; advance notification 60 days; on-demand Yes; simulate Yes. Emergent maintenance: notification 28 days, Restart in place; instances move to a healthy host; you can trigger it any time within the 28 days, otherwise it starts automatically at the end.
 
 ### M4N machine types
 
@@ -158,7 +158,7 @@ Discount eligibility stated in the source: SUDs (up to 30%) for M2 and M1; resou
 - Source inconsistency: the M2 limitations say "Sole tenant nodes are available for only the `m2-ultramem-416` shape.", while the sole-tenant node type table lists both `m2-node-416-11776` (416 vCPUs, 11,776 GB) and `m2-node-416-8832` (416 vCPUs, 8,832 GB); in the M2 table on this page 11,776 GB is the memory of `m2-ultramem-416` and 8,832 GB that of `m2-hypermem-416`.
 - Source (sole-tenant node types): https://docs.cloud.google.com/compute/docs/nodes/sole-tenant-nodes (retrieved 2026-11-17)
 - Corrected from the official docs: the X5 "Supported disk types" list writes Hyperdisk Balanced High Availability as `hyperdisk-balanced-ha`, while the M4N and other lists on the same page use `hyperdisk-balanced-high-availability`, the disk type name used elsewhere in this skill; the X5 line uses the latter.
-- Source: https://docs.cloud.google.com/compute/docs/memory-optimized-machines (retrieved 2026-11-17, M4 and M4N machine types 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/memory-optimized-machines (retrieved 2026-11-17, M4 and M4N machine types and the X5 and X4 maintenance features 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

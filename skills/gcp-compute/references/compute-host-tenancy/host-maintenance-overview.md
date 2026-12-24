@@ -37,7 +37,7 @@ compute.instances.automaticRestart
 | Event | Description |
 |---|---|
 | Maintenance event | Compute Engine must move VMs off the host. With live migration enabled on a supported type, minimal disruption. Lightweight hypervisor and network upgrades are applied in the background without moving the instance. Sole-tenant VMs: planned host maintenance roughly every 4 to 6 weeks; live migration support depends on the node group's host maintenance policy. |
-| Emergent maintenance | Impending host failure or urgent hardware issue. Typically 7 to 14 days advance notice, shorter if severe. Compute Engine starts the maintenance automatically when the notification window ends if no action is taken. It replaces a pending planned maintenance event. The reason is in the `maintenanceReasons` field of the instance metadata. |
+| Emergent maintenance | Impending host failure or urgent hardware issue. Typically 7 to 28 days advance notice, shorter if severe. Compute Engine starts the maintenance automatically when the notification window ends if no action is taken. It replaces a pending planned maintenance event. The reason is in the `maintenanceReasons` field of the instance metadata. |
 | Host error (`compute.instances.hostError`) | Hardware/software issue on the physical machine or data center infrastructure crashed the instance. With automatic restart (default) the instance restarts typically within 3 minutes of detection, up to 5.5 minutes depending on the issue. Unplanned maintenance on that host is scheduled with typically a few hours of advance notice. |
 
 ### Host maintenance policy settings
@@ -107,7 +107,7 @@ gcloud compute instances stop test-instance \
 - Source (Deploy Confidential Space workloads, cited above as `deploy-workloads.md`): https://docs.cloud.google.com/confidential-computing/confidential-space/docs/deploy-workloads (retrieved 2026-11-17)
 - Source (Create a Confidential VM instance, cited above as `create-a-confidential-vm-instance.md`): https://docs.cloud.google.com/confidential-computing/confidential-vm/docs/create-a-confidential-vm-instance (retrieved 2026-11-17)
 - Source (Set VM host maintenance policy, cited above as `setting-vm-host-options.md`): https://docs.cloud.google.com/compute/docs/instances/setting-vm-host-options (retrieved 2026-11-17)
-- Source: https://docs.cloud.google.com/compute/docs/instances/host-maintenance-overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/instances/host-maintenance-overview (retrieved 2026-11-17, emergent maintenance 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
