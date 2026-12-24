@@ -1,5 +1,5 @@
 ---
-source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor
+source: https://docs.cloud.google.com/gemini/platform/optimize/evaluation/evaluate-harbor
 ---
 
 # Evaluate agents in Harbor sandboxes (Preview)
@@ -157,7 +157,7 @@ curl -q --fail-with-body -X POST \
 - `coding_quality_v1` scores coding trajectories ([rubric-metric-details.md](./rubric-metric-details.md)). Omit `evaluationConfig.metrics` to use only the verifier scripts.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the example reads it into `TOKEN` in a subshell without tracing or export and passes it as a header file (`-H @file`, curl 7.55.0 or later; `<(...)` needs bash or zsh). `-q` skips `.curlrc`. Adapted from the official docs: `--fail-with-body` (curl 7.76.0 or later) is added, so an HTTP error exits non-zero.
 - Preview: subject to the "Pre-GA Offerings Terms". The source also has a skill benchmark walkthrough, dataset revisions, more quotas and an error table.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-harbor (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/platform/optimize/evaluation/evaluate-harbor (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

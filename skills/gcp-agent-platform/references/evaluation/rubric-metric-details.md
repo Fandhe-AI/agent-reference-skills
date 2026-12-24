@@ -1,5 +1,5 @@
 ---
-source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details
+source: https://docs.cloud.google.com/gemini/platform/models/rubric-metric-details
 ---
 
 # Managed rubric-based metric details
@@ -268,10 +268,10 @@ fluency = types.RubricMetric.FLUENCY
 
 - Options / Props has one table per managed metric, as in the source (the source tables have no header row; the `Property` / `Value` header is added for Markdown).
 - Judge models: the latest versions of most managed metrics (for example `general_quality_v3`, `instruction_following_v3`, `safety_v4`, `final_response_match_v4`) use Gemini 4 Hydrogen as the judge. Metrics that generate rubrics or extract intents (for example `final_response_quality_v3`, `tool_use_quality_v3`, `multi_turn_task_success_v2`) use Gemini 4 Neon for those steps. `coding_quality_v1` uses Gemini 3.1 Pro. Custom metrics without a judge model, such as `types.LLMMetric`, also use Gemini 4 Neon for rubric generation and Gemini 4 Hydrogen as the judge. Adapted from the official docs: the source writes these names without the number ("Gemini Hydrogen") and links to the `4-neon` and `4-hydrogen` model pages; the number is added here.
-- Regional availability: the 2026-11-21 source limited the latest versions to locations where their judge model is available; the 2026-12-24 text no longer says so. If a latest version fails in your location, pin the previous version (for example `types.RubricMetric.GENERAL_QUALITY(version='v1')`; not in the current official docs).
+- Regional availability: the 2026-11-21 source limited the latest versions to locations where their judge model is available; the 2026-12-24 text no longer says so. If a latest version fails in your location, pin an earlier version (for example `types.RubricMetric.GENERAL_QUALITY(version='v1')`; not in the current official docs).
 - Overview (from the source): for metrics with adaptive rubrics, most include both the workflow for rubric generation for each prompt and rubric validation, which can be run separately; for metrics with static rubrics, no per-prompt rubrics are generated.
 - In google-cloud-aiplatform 2.10.0, `version='v1'` pins a version (`LazyLoadedPrebuiltMetric.__call__(version=None, **kwargs)`). The `agentplatform` loader's `GENERAL_QUALITY` passes `version="v1"` by default, not the latest version of that metric; the `vertexai` loader passes none. To compare under the same conditions, pin the version as in Pin a metric version.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/platform/models/rubric-metric-details (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
