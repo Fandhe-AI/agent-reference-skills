@@ -3274,8 +3274,8 @@ def param_versions(mv, shown):
         has = [v for v in ps if pn in ps[v]]; t = ''
         if len(has) < len(ps): t += f' Only in {", ".join(has)} (not in {", ".join(v for v in ps if v not in has)}).'
         vals = {v: enum_values(ps[v][pn]) for v in has}; en = [v for v in has if vals[v]]
-        part = {x: [v for v in en if x in vals[v]] for x in sorted(set().union(*vals.values()))}
-        part = {x: vs for x, vs in part.items() if len(vs) < len(en)}
+        part = {x: [v for v in has if x in vals[v]] for x in sorted(set().union(*vals.values()))}
+        part = {x: vs for x, vs in part.items() if len(vs) < len(has)}  # en ではなく has と比べる。表の元にした版に enum が無くても、ほかの版の値を落とさない
         if part: t += ' Values only in some versions: ' + ', '.join(f'`{x}` ({", ".join(vs)})' for x, vs in part.items()) + '.'
         if en and len(en) < len(has): t += f' No enum values in {", ".join(v for v in has if v not in en)}.'
         return t

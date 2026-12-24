@@ -43,9 +43,9 @@ def check(tmp):
         if f.endswith('.json') and f.rsplit('.', 2)[0] != API: os.symlink(os.path.join(disc, f), os.path.join(d, f))
     S = lambda **k: dict({'type': 'string', 'location': 'query', 'description': 'A query value.'}, **k)
     view = lambda e: S(enum=e, enumDescriptions=[''] * len(e))
-    json.dump(doc('v1', ['RED'], ['X'], {'onlyStable': S(), 'view': view(['BASIC', 'OLD_STABLE'])}), open(os.path.join(d, f'{API}.v1.json'), 'w'))
-    json.dump(doc('v1beta1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'view': view(['BASIC', 'FULL_BETA']), 'mode': view(['M'])}), open(os.path.join(d, f'{API}.v1beta1.json'), 'w'))
-    json.dump(doc('v1alpha1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'view': view(['BASIC', 'FULL_BETA']), 'mode': view(['M', 'M_ALPHA'])}), open(os.path.join(d, f'{API}.v1alpha1.json'), 'w'))
+    json.dump(doc('v1', ['RED'], ['X'], {'onlyStable': S(), 'level': S(), 'view': view(['BASIC', 'OLD_STABLE'])}), open(os.path.join(d, f'{API}.v1.json'), 'w'))
+    json.dump(doc('v1beta1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'level': view(['L_BETA']), 'view': view(['BASIC', 'FULL_BETA']), 'mode': S()}), open(os.path.join(d, f'{API}.v1beta1.json'), 'w'))
+    json.dump(doc('v1alpha1', ['RED', 'BLUE_BETA'], ['X', 'Y_BETA'], {'onlyBeta': S(), 'level': view(['L_BETA']), 'view': view(['BASIC', 'FULL_BETA']), 'mode': view(['M_ALPHA'])}), open(os.path.join(d, f'{API}.v1alpha1.json'), 'w'))
     r = subprocess.run([sys.executable, '-I', os.path.join(g, 'gen_machine.py'), 'gcp-networking', os.path.join(tmp, 'out'), '--only', 'rest', '--apis', API],
                        capture_output=True, text=True, env=dict(os.environ, HELP=tmp))
     if r.returncode: sys.exit('生成に失敗: ' + r.stderr[-1500:])
@@ -63,6 +63,7 @@ def check(tmp):
         ('引数の enum の、v1 だけの値に版の印が付く', '`OLD_STABLE` (v1)' in row('view')),
         ('全部の版にある値に印を付けない', '`BASIC` (' not in row('view')),
         ('v1 に無い引数の enum の、v1alpha1 だけの値が版つきで出る', '`M_ALPHA` (v1alpha1)' in row('mode')),
+        ('v1 に enum が無い引数の、ほかの版の値が版つきで出る', '`L_BETA` (v1beta1, v1alpha1)' in row('level') and 'No enum values in v1.' in row('level')),
         ('全部の版にある引数に印を付けない', row('parent') != '' and 'Only in' not in row('parent'))]
     bad = [n for n, ok in checks if not ok]
     for n, ok in checks: print('ok  ' if ok else 'FAIL', n)
