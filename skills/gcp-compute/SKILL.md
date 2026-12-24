@@ -94,7 +94,7 @@ skills/gcp-compute/
 | 停止 / 一時停止 / リセットの違い・グローバル / リージョン / ゾーンリソース | compute-overview | [references/compute-overview/README.md](references/compute-overview/README.md) |
 | マシンファミリー・シリーズ・タイプの体系・コンピューティング最適化・メモリ最適化・Arm VM | compute-machine-types | [references/compute-machine-types/README.md](references/compute-machine-types/README.md) |
 | 汎用マシン（C4 / N4 / C3 / N2 / E2 / N1 / Tau）・カスタムマシンタイプ・アクセラレータ最適化マシン（A4 / A3 / A2 / G4 / G2）を選びたい | compute-machine-families | [references/compute-machine-families/README.md](references/compute-machine-families/README.md) |
-| インスタンス作成の方法と構成オプション・インスタンステンプレートを作りたい | compute-instances | [references/compute-instances/README.md](references/compute-instances/README.md) |
+| インスタンス作成の方法と構成オプション・インスタンステンプレートを作りたい・HA controller（Preview）で別ゾーンへフェイルオーバーしたい | compute-instances | [references/compute-instances/README.md](references/compute-instances/README.md) |
 | VM の停止・再起動・削除（課金への影響を含む） | compute-instance-lifecycle | [references/compute-instance-lifecycle/README.md](references/compute-instance-lifecycle/README.md) |
 | メタデータサーバー・定義済みメタデータキー・起動スクリプト・シャットダウンスクリプト・ゲスト環境・ゲストエージェント | compute-metadata-scripts | [references/compute-metadata-scripts/README.md](references/compute-metadata-scripts/README.md) |
 | VM への SSH 接続・OS Login の設定・IAP TCP 転送・シリアルポート出力・シリアルコンソール | compute-access-ssh | [references/compute-access-ssh/README.md](references/compute-access-ssh/README.md) |

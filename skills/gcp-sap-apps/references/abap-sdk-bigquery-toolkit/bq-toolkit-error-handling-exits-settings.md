@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery Toolkit for SAP: source data errors, structure changes, enhancement exits and advanced settings
 
-How the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.15) reacts to data errors (`SKIP` and `BREAK` flags), how to handle changes to SAP dictionary objects, the enhancement points available to ABAP developers, and the system-level advanced settings parameters.
+How the BigQuery Toolkit for SAP (on-premises or any cloud edition v1.16) reacts to data errors (`SKIP` and `BREAK` flags), how to handle changes to SAP dictionary objects, the enhancement points available to ABAP developers, and the system-level advanced settings parameters.
 
 ## Signature / Usage
 
@@ -78,9 +78,9 @@ In SAP GUI run `/GOOG/SDK_IMG` (or `SPRO` > **SAP Reference IMG**), click **ABAP
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-operations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-operations (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-replication (the operations twin has no ABAP code; this block shows the error parameters returned to the caller).
-- Edition: on-premises or any cloud edition v1.15 only; SAP BTP edition v1.1 page https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-operations.
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - Enhancement exits: you are responsible for any custom code written within the implementation of these enhancement points. The source strongly recommends testing it thoroughly in a non-production environment before deploying to production; Google Cloud does not provide support for custom features.
 - Advanced settings: modify the parameters only after a comprehensive analysis of the impact of new values on performance; you are responsible for ensuring the new values do not cause failures or performance issues. Do not modify the advanced settings when an initial load is in progress.
 - Source inconsistency: the advanced settings steps name the configuration table `/GOOG/BQ_PARAM`, while the overview page names the parameter table `/GOOG/BQTR_PARAMS`.

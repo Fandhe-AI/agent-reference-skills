@@ -87,10 +87,10 @@ gcloud compute future-reservations delete my-reservation \
 - `cancel` and `delete` are destructive: lock time rules above apply, and a canceled or deleted request cannot be restored.
 - Compute Engine; VPC and firewall concerns are out of scope here.
 - Corrected from the official docs: the source spells the canceled procurement status `CANCELED` and names the update status field `AmendmentStatus` with the values `AMENDMENT_PENDING_APPROVAL`, `AMENDMENT_APPROVED` and `AMENDMENT_DECLINED`; the table uses the Compute API spellings so that filters on these values match.
-- Source inconsistency: this page lists "Memory-optimized: M3, M4, M4N, and X4" and "Storage-optimized: Z3 and Z4M" as the only series for future reservation requests, while choose-reservation-type.md lists "X5, X4, Z4D, Z4M\*, and Z3" among the supported machine series for future reservations.
+- Source inconsistency: this page lists "Memory-optimized: M3, M4, M4N, and X4" and "Storage-optimized: Z3 and Z4M" as the only series for future reservation requests, while choose-reservation-type.md lists "X5, X4, Z4D, Z4M (except -cd)\*, and Z3" among the supported machine series for future reservations.
 - Source inconsistency: the source says "Canceled (`CANCELED`)" and "Update pending approval (`AMENDMENT_PENDING_APPROVAL`)", while the Compute API `FutureReservationStatus` schema lists `procurementStatus` values `APPROVED`, `CANCELLED`, `COMMITTED`, `DECLINED`, `DRAFTING`, `FAILED`, `FAILED_PARTIALLY_FULFILLED`, `FULFILLED`, `PENDING_AMENDMENT_APPROVAL`, `PENDING_APPROVAL`, `PROCURING`, `PROVISIONING` and `amendmentStatus` values `AMENDMENT_APPROVED`, `AMENDMENT_DECLINED`, `AMENDMENT_IN_REVIEW`. Use the API spellings when filtering or reading `status` in API and gcloud output.
 - Source (`FutureReservationStatus` enums): Compute Engine API v1 Discovery document https://compute.googleapis.com/$discovery/rest?version=v1, schema `FutureReservationStatus` (retrieved 2026-11-14)
-- Source (Choose a reservation type, cited above as `choose-reservation-type.md`): https://docs.cloud.google.com/compute/docs/instances/choose-reservation-type (retrieved 2026-11-17)
+- Source (Choose a reservation type, cited above as `choose-reservation-type.md`): https://docs.cloud.google.com/compute/docs/instances/choose-reservation-type (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/compute/docs/instances/future-reservations-overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

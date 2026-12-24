@@ -27,10 +27,10 @@ gcloud beta services identity create --service=aiplatform.googleapis.com --proje
 | Agent Platform Express User ^Beta^ | `roles/aiplatform.expressUser` | Grants user access to Agent Platform Express. |
 | Agent Platform User | `roles/aiplatform.user` | Grants access to use all resource in Agent Platform. |
 | Agent Platform Viewer | `roles/aiplatform.viewer` | Grants access to view all resource in Agent Platform. |
-| Agent Platform Agents Admin Role ^Beta^ | `roles/aiplatform.agentsAdmin` | Grants full administrative access to Agent Platform agents, including reading and managing their memories and their access control policies. |
+| Agent Platform Agents Admin Role ^Beta^ | `roles/aiplatform.agentsAdmin` | Grants full administrative access to Agent Platform agents and collaborative projects, including reading and managing their memories and their access control policies. |
 | Agent Platform Agents Creator Role ^Beta^ | `roles/aiplatform.agentsCreator` | Grants access to create and discover Agent Platform agents and their auth providers, and to create and list collaborative projects. |
-| Agent Platform Agents User Role ^Beta^ | `roles/aiplatform.agentsUser` | Grants access to view agents and to create, update, cancel, and delete their tasks. |
-| Agent Platform Agents Viewer Role ^Beta^ | `roles/aiplatform.agentsViewer` | Grants read-only access to Agent Platform agents. |
+| Agent Platform Agents User Role ^Beta^ | `roles/aiplatform.agentsUser` | Grants access to view agents and to create, update, cancel, and delete their tasks, and to work in collaborative projects and their memories. |
+| Agent Platform Agents Viewer Role ^Beta^ | `roles/aiplatform.agentsViewer` | Grants read-only access to Agent Platform agents and collaborative projects, including project memories. |
 | Colab Enterprise Admin | `roles/aiplatform.colabEnterpriseAdmin` | Admin role of using colab enterprise. |
 | Colab Enterprise User | `roles/aiplatform.colabEnterpriseUser` | User role of using colab enterprise. |
 | Agent Platform Feature Store EntityType owner | `roles/aiplatform.entityTypeOwner` | Provides full access to all permissions for a particular entity type resource. Lowest-level resources where you can grant this role: Entity type |
@@ -107,6 +107,7 @@ gcloud beta services identity create --service=aiplatform.googleapis.com --proje
 
 - Service agent roles: Each description in the source ends with: "Do not grant service agent roles to any principals except service agents."
 - Additional roles for BigQuery tables in a different project: The term "home project" refers to the project where the Agent Platform dataset or model is located; "different project" refers to any other project.
+- Breaking change (2026-12-07 release note): `roles/aiplatform.user`, `roles/aiplatform.editor`, `roles/aiplatform.viewer`, `roles/aiplatform.expressUser` and `roles/aiplatform.expressAdmin` no longer include, where they previously did, the Memory Bank permissions (`aiplatform.memories.*`, `aiplatform.memoryRevisions.*`) or the Sessions permissions (`aiplatform.sessions.create`, `delete`, `get`, `list` and `update`, and `aiplatform.sessionEvents.append` and `list`). The release note doesn't list `aiplatform.sessions.run`. `roles/aiplatform.admin` keeps them, and agents on Agent Runtime that use Agent Identity or the default service agent aren't affected. User accounts and custom service accounts need the dedicated `memoryUser` / `memoryEditor` / `memoryViewer` and `sessionUser` / `sessionEditor` / `sessionViewer` roles above, or a custom role. Source inconsistency: the permission lists on the access control page (retrieved 2026-12-24) still show the permissions that each of the five roles previously included; follow the release note, and check a role with `gcloud iam roles describe`.
 - Custom roles are recommended: "Predefined roles often contain more permissions than you need." Example from the source: a custom role with only `aiplatform.endpoints.predict`, assigned to a service account on an endpoint, lets it call the endpoint for predictions but not control the endpoint.
 - Granting `aiplatform.endpoints.deploy` in a custom role might allow a user to export other deployed or deployable models from the project; to allow deploying specific models but not others, the source recommends separate projects.
 - Basic roles (Owner, Editor, Viewer) caution: "Basic roles include thousands of permissions across all Google Cloud services. In production environments, don't grant basic roles unless there is no alternative." `roles/aiplatform.admin` grants full access to all Agent Platform resources.
@@ -122,7 +123,8 @@ gcloud beta services identity create --service=aiplatform.googleapis.com --proje
 - The service agents and BigQuery tables are copied from the source, including links, apart from the two marked cells. The predefined-role and service-agent-role tables are rebuilt from the source's two-column (`Role` / `Permissions`) tables: the role name, role ID and description are taken from each `Role` cell, and permission lists for each role are omitted here; the source lists the full permissions per role (for example `roles/aiplatform.viewer` and the service agents). See https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform. The source also describes Console steps and a Workbench instances page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup (its note says the response might display only the Vertex AI Service Agent although the Reasoning Engine Service Agent is also created).
 - General IAM, service accounts and Organization Policy are covered by the `gcp-foundation` skill.
-- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control (retrieved 2026-11-21; predefined role descriptions and permission lists of the broad roles rechecked 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes (2026-12-07 entry, retrieved 2026-12-23; CC BY 4.0; Memory Bank and Sessions permissions)
 
 ## Related
 

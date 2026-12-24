@@ -34,7 +34,7 @@ Stock is linked to a unique material ID per product, and the textual description
 
 Replace `SEARCH_KEY`, `EMBEDDINGS_MODEL_KEY` and `<SAP_PLANT_ID>` (the SAP plant ID, as the source writes it).
 
-Parameter name conflict: this sample instantiates `/goog/cl_vector_search` with `iv_search_key`, while the Vector Search guide (category abap-sdk-vertex-ai-search, page vector-search-query) instantiates the same class with `iv_search_name` (both the on-premises or any cloud edition v1.15 and the SAP BTP edition v1.1 guide). No source settles which name the constructor takes; if `iv_search_key` does not compile in your system, use `iv_search_name`.
+Parameter name conflict: this sample instantiates `/goog/cl_vector_search` with `iv_search_key`, while the Vector Search guide (category abap-sdk-vertex-ai-search, page vector-search-query) instantiates the same class with `iv_search_name` (both the on-premises or any cloud edition v1.16 and the SAP BTP edition v1.1 guide). No source settles which name the constructor takes; if `iv_search_key` does not compile in your system, use `iv_search_name`.
 
 Adapted (not in the official docs): the source continues to the answer generation when no unit of measure is found in `MARM` or `BAPI_MATERIAL_AVAILABILITY` returns an error; here both paths end the program with `EXIT` (as the source does after a failed search), so the model only answers with a stock value read from SAP.
 
@@ -142,7 +142,7 @@ ENDTRY.
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/architectures/abap-sdk/serving-subsystem-sap (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/architectures/abap-sdk/serving-subsystem-sap (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Edition: the page targets the on-premises or any cloud edition of ABAP SDK for Google Cloud; the Agent Platform SDK for ABAP is embedded in the latest version of the SDK.
 - The ABAP samples are indented code blocks inside numbered steps in the source (not fenced); they are fenced here with the 7-space indent removed. The alternative step 1 sample (retrieve the material ID with a `SELECT` on `MAKT` with a range on `MAKT-MAKTX` when the dataset is small and in SAP, then the same `BAPI_MATERIAL_AVAILABILITY` call) is omitted.
 - Source inconsistency: the text says to prefix the stock with "Available stock", while the sample code concatenates `'Additional Context'`; the step 3 sample repeats the same concatenation of step 2, so running both appends the context twice. Both are kept as written.

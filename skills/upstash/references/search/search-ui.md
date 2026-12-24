@@ -95,6 +95,7 @@ Customization via normal React props (`className`, `highlightClassName`):
 - Use a read-only token in the frontend (safe to expose); with Next.js, set it as `NEXT_PUBLIC_YOUR_READONLY_TOKEN` in `.env`. Optionally handle search in a separate backend API.
 - Based on the Radix UI Dialog primitive and cmdk.
 - Creating new Upstash Search databases is no longer supported; for new projects the official docs recommend Upstash Vector.
+- Source inconsistency: this page's source points to Upstash Vector for new projects, while https://upstash.com/docs/search/overall/getstarted (fetched 2026-12-24 from upstash/docs `1edb649b`) points to Redis Search
 - This is Upstash Search, distinct from Upstash Redis Search (a full-text extension inside Upstash Redis).
 - Source: https://upstash.com/docs/search/ui/search-bar (fetched 2026-10).
 

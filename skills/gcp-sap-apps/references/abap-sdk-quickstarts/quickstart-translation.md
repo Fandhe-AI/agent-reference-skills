@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Quickstart: translate text with Cloud Translation
 
-Create an ABAP program (on-premises or any cloud edition v1.15) or an ABAP class (SAP BTP edition v1.1) that translates text from English to German by using the Cloud Translation API v2, through the client stub `/GOOG/CL_TRANSLATION_V2`.
+Create an ABAP program (on-premises or any cloud edition v1.16) or an ABAP class (SAP BTP edition v1.1) that translates text from English to German by using the Cloud Translation API v2, through the client stub `/GOOG/CL_TRANSLATION_V2`.
 
 ## Signature / Usage
 
@@ -151,8 +151,8 @@ ENDCLASS.
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-translation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-translation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-translation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-translation (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Both code blocks omit the Apache 2.0 license-header comment shown by the source; the remaining lines are copied with the common indentation removed (the irregular indentation inside the on-premises block is the source's own). The source also shows SAP GUI / ADT click-paths (omitted).
 - Source inconsistency: the SAP BTP edition source tells you to create the class `ZGOOG_CL_QS_TRANSLATION`, but its code defines `ZCL_QS_TRANSLATE_TEXT`.
 - The Cloud Translation API itself is described in the gcp-ai-apis skill and is not described here.

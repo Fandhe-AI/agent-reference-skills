@@ -112,6 +112,7 @@ await box.delete() // when done with the target site
 
 ## Notes
 
+- TypeScript: import Zod from `zod/v3`; the SDK's types do not accept Zod 4 schemas yet (Source: https://upstash.com/docs/box/overall/sdks, fetched 2026-12-24 from upstash/docs `1edb649b`). The official example on this page still imports from `zod`, so with Zod 4 installed change the import
 - Official guide was rewritten: it now uses the managed browser (`browser: true`) instead of installing Playwright and Chromium with `exec.command`, and the old manual `npx playwright install chromium --with-deps` + snapshot structure is gone
 - Migrating an existing Playwright script is usually a single line: `chromium.launch()` becomes `chromium.connectOverCDP(await box.browser.cdpUrl())`
 - The CDP URL carries its auth token; anyone who has it gets full control of the browser, so treat it as a secret

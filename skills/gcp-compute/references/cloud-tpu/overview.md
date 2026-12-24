@@ -36,6 +36,7 @@ gcloud compute instances create TPU_NAME \
 | TPU7x | Ironwood |
 | TPU v6e | Trillium |
 | TPU v5p | — |
+| TPU v5e | — |
 
 ### Benefits
 
@@ -52,7 +53,7 @@ Good fit: models dominated by matrix computations; no custom PyTorch/JAX operati
 - The twin has no H1; the title is derived from the URL slug. The source also links to "Migrate from the Cloud TPU API" (see [tpus-in-compute-engine.md](./tpus-in-compute-engine.md)); no deprecation date is stated.
 - Distance line: Cloud TPU VMs on Compute Engine; GPUs and TPUs on GKE nodes are in `gcp-gke`; CUDA programming is in `nvidia-cuda`.
 - The source has no code block; the snippet above is borrowed.
-- Source: https://docs.cloud.google.com/compute/docs/tpus/overview (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/docs/tpus/overview (retrieved 2026-11-17, TPU versions 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/compute/docs/tpus/create-tpu-vm-instance (retrieved 2026-11-17).
 
 ## Related

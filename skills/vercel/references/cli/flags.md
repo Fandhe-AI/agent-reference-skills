@@ -149,6 +149,7 @@ vercel flags connections remove storefront --source-project checkout
 - Release notes (vercel@69.1.0): `vercel flags stale` and `vercel flags cleanup` are listed in `--help` as `[beta]`; `flags stale` has `--reason`.
 - Release notes (vercel@69.5.0): fixed `flags entities create` on a project with no flags, and `entities create` / `update` / `delete` no longer send value labels (a label added while the command runs is no longer deleted).
 - Release notes (vercel@69.5.1): `vercel flags datafile` sends the user token as `Authorization: Bearer`; `--help` says to evaluate flags with a Vercel Flags SDK instead of reading the datafile in the app.
+- Release notes (vercel@69.9.0): `vercel flags override --share [url]` shares suggested overrides that recipients can review and apply in Flags Explorer. `--file <path>` reads overrides from a JSON file, and `--file -` reads them from stdin. The docs page does not list these options yet (checked 2026-12-24).
 - Source: https://vercel.com/docs/cli/flags (fetched 2026-12-10; stale, cleanup, update, archive, delete, confirm-name, yes, and SDK key sections re-checked 2026-12-24, `connections`, `override`, and token expiry re-checked 2026-12-24)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 

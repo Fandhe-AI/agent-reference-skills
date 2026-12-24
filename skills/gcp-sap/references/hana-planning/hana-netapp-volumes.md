@@ -80,8 +80,9 @@ File server options for SAP HANA on Google Cloud (Filestore and Google Cloud Net
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-with-gcnv (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0) for the file server options and sizing guidance.
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-with-gcnv (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0) for the file server options and sizing guidance.
+- Source inconsistency: the planning guide recommends NFSv3 for volumes that need to support multiple TCP connections, while the NetApp Volumes guide recommends NFSv4.1 and sets `nconnect=16` in its mount options. Both are kept as written.
 - This procedure stops SAP HANA, copies data and detaches and deletes disks on a production SAP system (step 10 deletes the old disks): try it in a non-production environment first and delete the detached disks only after you have confirmed that the system works as expected.
 - Hyperdisk and Persistent Disk usage here are covered in `hana-disk-storage.md`; NetApp Volumes itself (service levels, regions, volume creation) belongs to the `gcp-storage` skill; Filestore also belongs to `gcp-storage`.
 - The source also links the NetApp Volumes "Supported regions" page for regional availability.

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # BigQuery Toolkit for SAP: target table properties, field names and data type mapping
 
-When you configure replication in the BigQuery Data Transfer module (on-premises or any cloud edition v1.15), you can specify settings that apply when the toolkit creates the target table in BigQuery: table name, the default naming option for fields, extra fields to capture record changes and enable record count queries, and table partitioning. By default the toolkit uses the field names and data types of the SAP source table; before the target table is created you can customize field names or change the BigQuery data type.
+When you configure replication in the BigQuery Data Transfer module (on-premises or any cloud edition v1.16), you can specify settings that apply when the toolkit creates the target table in BigQuery: table name, the default naming option for fields, extra fields to capture record changes and enable record count queries, and table partitioning. By default the toolkit uses the field names and data types of the SAP source table; before the target table is created you can customize field names or change the BigQuery data type.
 
 ## Signature / Usage
 
@@ -83,9 +83,9 @@ Change the type in the **External Data Element** column of the field mapping scr
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/bq-toolkit-for-sap-operations (the overview twin has no code).
-- Edition: on-premises or any cloud edition v1.15 only; SAP BTP edition v1.1 page https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/bq-toolkit-for-sap-overview.
+- Edition: on-premises or any cloud edition v1.16 only; not available in the SAP BTP edition (the SAP BTP URL redirects to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/feature-not-available).
 - `LRAW` limitation: the toolkit maps `LRAW` fields to `STRING` by default but does not support replication for tables where an `LRAW` column is part of the primary key. This is a standard limitation inherited from SAP Embedded BW, which prohibits `RAW` and `LRAW` types in key fields or indexes (https://help.sap.com/docs/SAP_BW4HANA/107a6e8a38b74ede94c833ca3b7b6f51/eda398dc0f6d49ff9acef7a27246704a.html?version=2021.06).
 - Primary keys: the toolkit does not automatically create primary key constraints in BigQuery from the SAP table definition because it replicates into staging tables. To maintain data integrity for reporting, the source suggests a Change Data Capture (CDC) pattern with BigQuery `MERGE` statements (https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-manipulation-language#merge_statement) from the staging table into a target table with informational (non-enforced) primary keys (https://docs.cloud.google.com/bigquery/docs/primary-foreign-keys).
 - Source inconsistency: the source calls the `X` type kind data "hexadecimal" and says the default mapping applies "in the source BigQuery table", where the target BigQuery table is meant. The source says the **Custom Names** flag is stored in `/GOOG/BQTR_MASTR`; the overview page also names `/GOOG/BQTR_MASTER` elsewhere.

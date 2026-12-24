@@ -35,7 +35,7 @@ Which guide to use:
 - The terminal has the Google Cloud CLI and the Terraform CLI (manual guide).
 - If OS login is enabled in the project metadata, disable it temporarily until the deployment is complete: the procedure configures SSH keys in instance metadata, metadata-based SSH keys are disabled when OS login is on, and the deployment fails. Enable it again afterwards.
 
-To avoid exposing a VM to the internet: use a NAT gateway, create firewall rules that block external access you do not need, give each VM a network tag (`network_tags = "TAG"`) and create it without an external IP (`public_ip = false`).
+To avoid exposing a VM to the internet: use a NAT gateway, create firewall rules that block external access you do not need, give each VM a network tag (`network_tags = ["TAG"]`) and create it without an external IP (`public_ip = false`).
 
 ### Network, Cloud NAT and firewall rules
 
@@ -51,8 +51,9 @@ wget https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sa
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source writes `network_tags = "TAG"`, but `variables.tf` of the official module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana_scaleout/sap_hana_scaleout_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`.
 - Snippet taken from https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide (the overview has no code of its own).
 - The manual guide is SLES only (SUSE Linux Enterprise Server for SAP); the Terraform guide lists no OS restriction beyond the `linux_image` and `linux_image_project` arguments.
 - Excluded pages: the Terraform guide links the Deployment Manager based SAP HANA deployment guide (https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide) and the HA cluster configuration guides (https://docs.cloud.google.com/sap/docs/sap-hana-ha-config-rhel, https://docs.cloud.google.com/sap/docs/sap-hana-ha-config-sles). Deployment Manager is covered by the gcp-iac skill; the Terraform-based guide is https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf. The Deployment Manager page carries "Cloud Deployment Manager reaches end of support on March 31, 2026." (https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide, retrieved 2026-11-30); the SAP HANA HA configuration guides carry "Cloud Deployment Manager reached end of support on December 31, 2025." (https://docs.cloud.google.com/sap/docs/sap-hana-ha-config-sles, retrieved 2026-11-30). Source inconsistency: SAP pages give different dates and tenses for the end of support; each is kept as written.

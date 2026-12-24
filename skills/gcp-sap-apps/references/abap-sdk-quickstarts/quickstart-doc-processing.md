@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Quickstart: process documents with Document AI
 
-Process documents (invoices) from a source Cloud Storage bucket and store the processed document (JSON file) in a target bucket by using the batch processing capability of the Document AI API, through the client stub `/GOOG/CL_DOCUMENTAI_V1`. Applies to the on-premises or any cloud edition v1.15 (ABAP program) and the SAP BTP edition v1.1 (ABAP class).
+Process documents (invoices) from a source Cloud Storage bucket and store the processed document (JSON file) in a target bucket by using the batch processing capability of the Document AI API, through the client stub `/GOOG/CL_DOCUMENTAI_V1`. Applies to the on-premises or any cloud edition v1.16 (ABAP program) and the SAP BTP edition v1.1 (ABAP class).
 
 ## Signature / Usage
 
@@ -155,8 +155,8 @@ In the Google Cloud console open the Cloud Storage **Buckets** page and the targ
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-doc-processing (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-doc-processing (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-doc-processing (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-doc-processing (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Both code blocks omit the Apache 2.0 license-header comment shown by the source; the remaining lines are copied with the common indentation removed. The source also shows SAP GUI / ADT click-paths and Console steps (omitted).
 - Source inconsistency: the SAP BTP edition source tells you to create the class `ZGOOG_CL_QS_DOCUMENT_AI`, but its code defines `zcl_qs_process_documents`.
 - The Document AI API, Cloud Storage buckets and processors are Google Cloud products described in the gcp-ai-apis and gcp-storage skills; they are not described here.

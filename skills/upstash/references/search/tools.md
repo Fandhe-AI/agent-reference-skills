@@ -78,6 +78,7 @@ const result: CrawlerResult = await crawlAndIndex(options);
 - Crawler: discovers internal doc links, crawls and extracts content, tracks new or obsolete data, upserts records. Missing CLI options are prompted.
 - The crawler docs suggest combining it with QStash Schedule to keep the index up to date; example: https://github.com/upstash/search-js/tree/main/examples/search-docs
 - Creating new Upstash Search databases is no longer supported (stated on the crawler page); for new projects the official docs recommend Upstash Vector.
+- Source inconsistency: the crawler page points to Upstash Vector for new projects, while https://upstash.com/docs/search/overall/getstarted (fetched 2026-12-24 from upstash/docs `1edb649b`) points to Redis Search
 - This is Upstash Search, distinct from Upstash Redis Search.
 - Sources (fetched 2026-10): https://upstash.com/docs/search/tools/databasemigrator, https://upstash.com/docs/search/tools/documentationcrawler
 

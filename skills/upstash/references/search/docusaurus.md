@@ -53,6 +53,7 @@ npx --package @upstash/docusaurus-theme-upstash-search index-docs-upstash
 - Use the read-only token in `themeConfig`; use the non-read-only token (`UPSTASH_SEARCH_REST_TOKEN`) for indexing because data is upserted.
 - Create the search database with the Upstash generated embedding model.
 - Creating new Upstash Search databases is no longer supported; for new projects the official docs recommend Upstash Vector.
+- Source inconsistency: this page's source points to Upstash Vector for new projects, while https://upstash.com/docs/search/overall/getstarted (fetched 2026-12-24 from upstash/docs `1edb649b`) points to Redis Search
 - This is Upstash Search, distinct from Upstash Redis Search.
 - Source: https://upstash.com/docs/search/integrations/docusaurus (fetched 2026-10); repository: https://github.com/upstash/docusaurus-theme-upstash-search
 

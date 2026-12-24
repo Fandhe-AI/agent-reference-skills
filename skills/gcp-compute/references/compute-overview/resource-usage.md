@@ -126,6 +126,7 @@ Quota counts TPU chips per region; request per TPU version. Running instances an
 | TPU7x | `TPUs per TPU family`, dimension `tpu_family:tpu7x` | `Preemptible TPU slices tpu7x` |
 | v6e | `TPUs per TPU family`, dimension `tpu_family:CT6E` | `Preemptible TPU slices v6e` |
 | v5p | `TPU v5p chips` | `Preemptible TPU v5p chips` |
+| v5e | `TPU v5 Lite PodSlice chips` | `Preemptible TPU v5 Lite Podslice chips` |
 
 ### Preemptible quotas and external IPs
 
@@ -144,7 +145,7 @@ Spend-based commitments need no quota. Before buying a resource-based commitment
 - The source also shows Console steps for requesting quota; API rate-limit quotas are on a separate "API quota" page. Source CPU table also has rows for C3D/C4/C4A/C4D/C4N written as one row each; they are condensed here with the same names.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/compute/zones/list (gcloud 593.0.0 help); the quota page itself has no code.
 - Prices are not copied; see resource-based pricing and VM instance pricing pages.
-- Source: https://docs.cloud.google.com/compute/resource-usage (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/compute/resource-usage (retrieved 2026-11-17, TPU quota names 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

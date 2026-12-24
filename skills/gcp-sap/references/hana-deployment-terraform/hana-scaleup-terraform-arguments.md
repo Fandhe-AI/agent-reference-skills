@@ -103,7 +103,8 @@ All arguments of the `sap_hana` module as the scale-up guide lists them. Argumen
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: `variables.tf` of the official `sap_hana` module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana/sap_hana_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`, so write `network_tags = ["TAG"]`, and the validation of `disk_type` does not accept `pd-balanced` although the guide lists it. The table keeps the guide's text; check the `variables.tf` of your module version.
 - `sap_hana_sidadm_password` and `sap_hana_system_password` are temporary placeholders in the example (`TempPa55word`); use the `_secret` arguments (Secret Manager) instead of plain text, as the source recommends. Plain-text passwords end up in the Terraform configuration and state.
 - `public_ip` defaults to `true`; the source recommends `public_ip = false` with a NAT gateway and a network tag so the VM is not exposed to the internet.
 - Terraform creates real VMs and disks that incur cost; try the configuration in a disposable project first.

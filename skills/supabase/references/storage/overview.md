@@ -55,6 +55,7 @@ const { data: deleted, error: deleteError } = await supabase.storage.deleteBucke
 - Public バケットでもアップロード・更新・削除には認証が必要（RLS ポリシーで制御）
 - バケット名はプロジェクト内で一意である必要がある
 - バケット名に使える文字は英小文字、数字、ハイフン、ピリオドのみ
+- バケット単位の versioning と lifecycle policy（Public Alpha）は [object-versioning.md](./object-versioning.md)
 
 ## 関連
 

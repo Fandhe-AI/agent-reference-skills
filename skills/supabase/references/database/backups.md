@@ -32,7 +32,7 @@ Supabase は Pro 以上のプランでデータベースの自動バックアッ
 
 ```bash
 # supabase CLI で pg_dump エクスポート
-supabase db dump --db-url "postgresql://postgres:[PASSWORD]@db.[PROJECT_REF].supabase.co:5432/postgres" -f backup.sql
+supabase db dump -f backup.sql --remote="postgresql://postgres:[PASSWORD]@db.[PROJECT_REF].supabase.co:5432/postgres"
 
 # psql で直接エクスポート
 pg_dump "postgresql://postgres:[PASSWORD]@db.[PROJECT_REF].supabase.co:5432/postgres" \
@@ -58,6 +58,7 @@ pg_dump "postgresql://postgres:[PASSWORD]@db.[PROJECT_REF].supabase.co:5432/post
 - PITR を使用するには Small 以上のコンピュートアドオンが必要
 - バックアップ保持期間外のデータは復元できない
 - Edge Functions のコードはバックアップに含まれない（GitHub 等でバージョン管理する）
+- `supabase db dump` はローカル DB が既定。接続文字列は `--remote=<url>` で渡す（`--db-url` は deprecated）。Source: https://supabase.com/docs/guides/local-development/cli/migrating-to-v3.md （取得日 2026-12-24）
 
 ## 関連
 

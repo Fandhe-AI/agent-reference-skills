@@ -6,7 +6,7 @@
 | TPU architecture | TPU chip, Pod, slice, topology, cube, SparseCore, TPU VM architecture | [system-architecture-tpu-vm.md](./system-architecture-tpu-vm.md) |
 | TPU resources in Compute Engine | TPU to Compute Engine concept map, migration from the Cloud TPU API, limitations | [tpus-in-compute-engine.md](./tpus-in-compute-engine.md) |
 | TPUs overview (Compute Engine) | Provisioning options and TPU versions supported in Compute Engine | [overview.md](./overview.md) |
-| TPU machines | TPU7x / v6e / v5p machine types, topologies, consumption options | [tpu-machines.md](./tpu-machines.md) |
+| TPU machines | TPU7x / v6e / v5p / v5e machine types, topologies, consumption options | [tpu-machines.md](./tpu-machines.md) |
 | Create a TPU VM instance | Single-host TPU VM with on-demand, Spot, reservation, Flex-start | [create-tpu-vm-instance.md](./create-tpu-vm-instance.md) |
 | Create a MIG with multi-host TPU slices | Instance template, workload policy with accelerator topology, MIG | [create-tpu-mig-multi-host-slice.md](./create-tpu-mig-multi-host-slice.md) |
 | TPU regions and zones | Supported zones by TPU version and region | [regions-zones.md](./regions-zones.md) |

@@ -25,6 +25,7 @@ nohup openclaw gateway > gateway.log 2>&1 &
 ## Notes
 
 - Source: https://upstash.com/docs/box/guides/openclaw-setup (fetched 2026-11-14; no version pin on the site).
+- Keep-alive boxes require a paid plan; on the free plan `keepAlive: true` fails with a `403` error (Source: https://upstash.com/docs/box/overall/keep-alive, fetched 2026-12-24 from upstash/docs `1edb649b`)
 - Original docs use `sudo npm install -g openclaw` inside the box; this page rewrites it to a user-space install
 - Use the Box API key as the SSH password; the `-L` flag forwards the OpenClaw dashboard port to the local machine
 - Set `nohup openclaw gateway > gateway.log 2>&1 &` as the box's init script (Upstash Console) so the gateway restarts automatically on crash

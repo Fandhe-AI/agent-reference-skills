@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud
 
 # Quickstart: invoke Cloud Run functions
 
-Create an ABAP program that invokes a 2nd gen HTTP Cloud Run function (`cf-gen2-hello-with-args`) which builds a message from the arguments it receives, using the Cloud Run functions API through the client stubs `/GOOG/CL_CLOUDFUNC_V2` and `/GOOG/CL_CLOUDFUNC_INVOKER`. This quickstart exists for the on-premises or any cloud edition v1.15 only; the SAP BTP edition has no counterpart page in the collected set.
+Create an ABAP program that invokes a 2nd gen HTTP Cloud Run function (`cf-gen2-hello-with-args`) which builds a message from the arguments it receives, using the Cloud Run functions API through the client stubs `/GOOG/CL_CLOUDFUNC_V2` and `/GOOG/CL_CLOUDFUNC_INVOKER`. This quickstart exists for the on-premises or any cloud edition v1.16 only; the SAP BTP edition has no counterpart page in the collected set.
 
 ## Signature / Usage
 
@@ -91,7 +91,7 @@ Response: Hello Johnny! Full Name: John Doe
 
 ## Notes
 
-- Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-cloud-functions (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/quickstart-cloud-functions (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - The ABAP block omits the Apache 2.0 license-header comment shown by the source and is copied with the common indentation removed. The JavaScript block is copied with the common indentation of the source's code block removed (the first four lines keep the source's own two-space offset relative to the closing `};`). The source also shows SAP GUI click-paths (omitted).
 - Source inconsistency: the prerequisites name the client keys `DEMO-CF` and `DEMO-CF-INVOKER` (hyphens), but the code and the "Replace the following" list use `DEMO_CF` and `DEMO_CF_INVOKER` (underscores).
 - Authentication for invoking Cloud Run functions is described in the source's authentication page for the on-premises or any cloud edition: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication-cloud-functions (category `abap-sdk-authentication` of this skill).

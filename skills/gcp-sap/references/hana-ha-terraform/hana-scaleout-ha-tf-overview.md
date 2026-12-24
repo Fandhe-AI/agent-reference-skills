@@ -46,11 +46,12 @@ $ wget https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/
 | Internet access | Needed during deployment to download Google Cloud's Agent for SAP and, with SAP-certified Linux images, to register the license and reach OS vendor repositories. A Cloud NAT gateway plus VM network tags provides this without external IPs. |
 | Cloud NAT | Specify at least 160 as the minimum number of ports per compute instance; OS updates run concurrent processes that can exceed the default and cause activation or download errors. |
 | Firewall rules | The implied rule blocks incoming connections from outside the VPC network. Create rules for the default SAP ports (TCP/IP of All SAP Products) and for connections from your computer or corporate network. |
-| VM exposure | Use a NAT gateway, block external access you do not need, set `network_tags = "TAG"` and `public_ip = false` in the provided Terraform configuration file (the guide's deploy example writes the tags as a list, `network_tags = ["hana-ha-ntwk-tag"]`; see the deploy page). |
+| VM exposure | Use a NAT gateway, block external access you do not need, set `network_tags = ["TAG"]` and `public_ip = false` in the provided Terraform configuration file. |
 
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-tf-deployment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source writes `network_tags = "TAG"`, but `variables.tf` of the official module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_hana_ha/sap_hana_ha_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`.
 - Source inconsistency: the scale-up guide (https://docs.cloud.google.com/sap/docs/sap-hana-ha-tf-deployment) lists `GlobalOnly` as the accepted `vmDnsSetting` value together with `ZonalPreferred`, while this guide writes `GlobalDefault`; each page keeps its own value.
 - The guide is intended for advanced SAP HANA users familiar with Linux high-availability configurations for SAP HANA.
 - For a scale-out system with standby hosts for SAP HANA automatic host failover, the source points to https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-tf-deployment-guide and https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles; for a system without a Linux HA cluster or standby hosts, to https://docs.cloud.google.com/sap/docs/sap-hana-deployment-guide-tf.

@@ -21,7 +21,7 @@ The guide deploys two SAP NetWeaver instances, each on a Compute Engine VM in a 
 - An NFS file share, such as Filestore Enterprise.
 - If OS login is enabled in project metadata, disable it temporarily until deployment is complete: the procedure configures SSH keys in instance metadata, and with OS login enabled the deployment fails.
 
-To avoid exposing a VM to the internet: use a NAT gateway, create firewall rules that block all external access you don't require, and specify a network tag for each VM (with the Google-provided Terraform file, `network_tags = "TAG"`).
+To avoid exposing a VM to the internet: use a NAT gateway, create firewall rules that block all external access you don't require, and specify a network tag for each VM (with the Google-provided Terraform file, `network_tags = ["TAG"]`).
 
 ### Network, NAT gateway and firewall rules
 
@@ -167,6 +167,7 @@ The RHEL guide's example file is identical except `linux_image = "rhel-8-4-sap-h
 - Compute Engine machine types and Filestore are covered by the `gcp-compute` and `gcp-storage` skills; Assured Workloads folders are covered by `gcp-security-compliance`.
 - Source: https://docs.cloud.google.com/sap/docs/netweaver-ha-config-sles-tf (SLES, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sap/docs/netweaver-ha-config-rhel-tf (RHEL, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source writes `network_tags = "TAG"`, but `variables.tf` of the official module (https://storage.googleapis.com/cloudsapdeploy/terraform/latest/terraform/sap_nw_ha/sap_nw_ha_module.zip, checked 2026-12-24) declares `network_tags` as `list(string)`. The same file has no `sap_mnt_size` variable, although the RHEL guide lists it.
 - The `$ ` and `# ` prefixes in command blocks are the source's shell prompts.
 - The source also shows Console steps for network, NAT and firewall rules; they are omitted.
 - Source inconsistency: the SAP HANA scale-up HA Terraform guide (https://docs.cloud.google.com/sap/docs/sap-hana-ha-tf-deployment) and this page write `GlobalOnly` as an accepted `vmDnsSetting` value, while the scale-out HA Terraform guide (https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-tf-deployment) writes `GlobalDefault` or `ZonalPreferred`. Check the Compute Engine internal DNS documentation before you set it. The `gcp-compute` skill does not confirm any of these values: `references/compute-metadata-scripts/predefined-metadata-keys.md` lists the metadata key `vmdnssetting` ("Enables zonal DNS and global DNS for project VMs") without values, and the REST project field `vmDnsSetting` in `references/rest-schemas/compute/compute-9.md` is output only with the enum values `GLOBAL_DEFAULT`, `UNSPECIFIED_VM_DNS_SETTING`, `ZONAL_DEFAULT` and `ZONAL_ONLY`. The source's values and default are therefore kept as written and are unconfirmed.
