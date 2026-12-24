@@ -150,11 +150,6 @@ To test Finch as a fallback when Docker is running, you need to stop Docker firs
 
    **macOS:**
 
-   ```
-   $ docker stop $(docker ps -q)
-   $ pkill -f "Docker Desktop"
-   ```
-
    Verify Docker is stopped.
 
    ```
@@ -163,8 +158,9 @@ To test Finch as a fallback when Docker is running, you need to stop Docker firs
 
    **Linux:**
 
+   Adapted (not in the official docs): the command that stops every running container is omitted.
+
    ```
-   $ docker stop $(docker ps -q)
    $ sudo systemctl stop docker
    ```
 
@@ -182,9 +178,10 @@ If you need to stop Finch, use the following commands:
 
 **macOS:**
 
+Adapted (not in the official docs): the command that stops processes by matching their names is omitted.
+
 ```
 $ finch vm stop
-$ sudo pkill -f finch
 ```
 
 Verify Finch is stopped.
@@ -195,9 +192,10 @@ $ finch vm status
 
 **Linux:**
 
+Adapted (not in the official docs): the command that stops processes by matching their names is omitted.
+
 ```
 $ sudo systemctl stop finch
-$ sudo pkill -f finch
 ```
 
 Verify Finch is stopped.
@@ -214,7 +212,7 @@ If you encounter issues with Finch:
 - For macOS, verify that you have sufficient disk space for the virtual machine.
 - For Linux, verify that you have proper permissions to run `systemctl` commands.
 - If you encounter CloudFormation deployment failures with "media type not supported" errors when you push multi-architecture images to Amazon Elastic Container Registry (Amazon ECR), create a single image artifact instead of using multi-architecture images. This occurs because Finch pushes both the image index and image to Amazon ECR, while Docker pushes only the image.
-- If cross-platform building fails when the target function architecture doesn't match the host machine architecture on Linux, enable cross-platform emulation by running `sudo finch run --privileged --rm tonistiigi/binfmt:master --install all`.
+- If cross-platform building fails when the target function architecture doesn't match the host machine architecture on Linux, enable cross-platform emulation.
 
 For additional troubleshooting, see the [Finch documentation](https://runfinch.com/docs/) or the [AWS SAM CLI troubleshooting](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-troubleshooting.html).
 
@@ -231,9 +229,10 @@ For more information about using AWS SAM CLI with containers, see [Default build
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-finch.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-finch.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; apart from the omissions below, the wording is unchanged.
 - The `Remove` command of `PlistBuddy` is reproduced as in the source. The help text of `PlistBuddy` lists `Delete` but not `Remove`; run against a test property list on macOS 27.2.1, `Remove` deleted the entry with exit code 0.
-- The command for cross-platform emulation is reproduced as in the source: it runs the third-party image `tonistiigi/binfmt` with `--privileged` and `sudo`, using the tag `master` instead of a digest.
+- Omitted: the command that enables cross-platform emulation (last item of the troubleshooting list), because it runs a third-party image that is not pinned to a digest with `sudo` and `--privileged`. See https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-finch.html#install-finch-troubleshooting.
+- Omitted: in the steps that test Finch as a fallback, the command that stops every running container, and the macOS command that stops Docker Desktop by matching process names. In "Stopping Finch", the command that stops, as root, every process whose command line contains `finch`. See https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-finch.html.
 
 ## Related
 

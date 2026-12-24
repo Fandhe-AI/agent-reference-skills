@@ -72,7 +72,7 @@ Docker is available on many different operating systems, including most modern L
    ```
 
 > [!NOTE]
-> On Linux, to build and run Lambda Event Functions with a different instruction set architecture than your host machine, there are additional steps to configure Docker. For example, to run `arm64` functions on an `x86_64` machine, you can run the following command to configure the Docker daemon: `docker run --rm --privileged multiarch/qemu-user-static --reset -p yes`.
+> On Linux, to build and run Lambda Event Functions with a different instruction set architecture than your host machine, there are additional steps to configure Docker.
 
 If you run into issues installing Docker, see [Troubleshooting installation errors](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html#sam-cli-troubleshoot-install). Or, see the [Troubleshooting](https://docs.docker.com/engine/install/linux-postinstall/#troubleshooting) section of **Post-installation steps for Linux** on the Docker Docs website.
 
@@ -123,8 +123,8 @@ For how to install the AWS SAM CLI, see [Install the AWS SAM CLI](https://docs.a
 ## Notes
 
 - Source: https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-docker.html (Markdown twin https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-docker.md; retrieved 2026-12-24; guide Document history latest entry 2026-11-20)
-- Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; a space just inside a link text is removed; the wording is unchanged.
-- The command in the note about `arm64` functions is reproduced as in the source: it runs the third-party image `multiarch/qemu-user-static` with `--privileged`, without a tag or digest.
+- Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists are omitted; list markers `+` are written as `-` followed by one space; callouts are written as GitHub alerts; links are written as absolute URLs of the official pages; non-breaking spaces are written as spaces; a space just inside a link text is removed; apart from the omissions below, the wording is unchanged.
+- Omitted: the sentence with the example command for running `arm64` functions on an `x86_64` machine, because the command runs a third-party image that is not pinned to a digest with `--privileged`. See https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-docker.html#install-docker-instructions-linux.
 
 ## Related
 
