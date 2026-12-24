@@ -64,10 +64,13 @@ npm install @upstash/ratelimit @upstash/redis hono @hono/node-server
 npm install -D tsx concurrently
 ```
 
+Adapted (not in the official docs): `bodyLimit` is added, so that a request body over 100 KB gets `413`.
+
 ```ts server/index.ts
 import { serve } from "@hono/node-server";
 import { getConnInfo } from "@hono/node-server/conninfo";
 import { Hono } from "hono";
+import { bodyLimit } from "hono/body-limit";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 
@@ -79,7 +82,12 @@ const ratelimit = new Ratelimit({
   prefix: "ratelimit:chat",
 });
 
-app.post("/api/chat", async (c) => {
+const limitBody = bodyLimit({
+  maxSize: 100 * 1024, // 100 KB
+  onError: (c) => c.json({ error: "Request body too large" }, 413),
+});
+
+app.post("/api/chat", limitBody, async (c) => {
   const ip = getConnInfo(c).remote.address ?? "anonymous";
   const { success, limit, remaining, reset } = await ratelimit.limit(ip);
 
@@ -123,6 +131,8 @@ npm install @upstash/ratelimit @upstash/redis
 npm install -D @cloudflare/vite-plugin cf
 ```
 
+Adapted (not in the official docs): the `Content-Length` check is added, so that a request body over 100 KB, or one without a declared length, gets `413` before it is read.
+
 ```ts worker/index.ts
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis/cloudflare";
@@ -162,6 +172,14 @@ export default {
         return Response.json(
           { error: "Too many requests" },
           { status: 429, headers },
+        );
+      }
+
+      const length = Number(request.headers.get("content-length") ?? NaN);
+      if (!(length <= 100 * 1024)) {
+        return Response.json(
+          { error: "Request body too large" },
+          { status: 413, headers },
         );
       }
 
@@ -245,6 +263,7 @@ const { success } = await tokenLimit.limit("user_123", { rate: promptTokens });
 - **Hono**: `getConnInfo` also returns the connecting address. Behind a proxy, read the header your platform sets, and only trust it when a proxy you control sets it (same spoofing risk)
 - `Retry-After` is derived from `reset`; with a sliding window treat it as an estimate
 - In a Worker, `ctx.waitUntil(pending)` lets background work such as analytics finish after the response
+- Adapted examples: the official Hono and Cloudflare Worker examples read the JSON body with no size limit. The Hono example uses the Body Limit Middleware (https://hono.dev/docs/middleware/builtin/body-limit, fetched 2026-12-24) and the Worker example checks `Content-Length`. In the Express example, `express.json()` already limits the body to 100 KB by default (https://expressjs.com/en/api.html#express.json, fetched 2026-12-24)
 - Give each limiter its own `prefix` so counters don't mix
 - Express / Hono need the Vite `server.proxy` for `/api` in development (see the Redis Vite quickstart page)
 - Source: https://upstash.com/docs/redis/sdks/ratelimit-ts/vite (fetched 2026-12-24 from upstash/docs `1edb649b`)
