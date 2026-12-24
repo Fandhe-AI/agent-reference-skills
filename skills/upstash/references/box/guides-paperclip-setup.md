@@ -85,6 +85,7 @@ print(invite.stdout)
 - The public URL has no bearer or basic auth; access control is Paperclip's login, so keep `--bind lan` and treat the invite URL as a secret
 - Other visitors see a sign-in page; new members join by invitation from Paperclip
 - If Claude runs fail with "requires Claude Code 2.1.280 or newer", add `CLAUDE_CODE_EXECUTABLE=/opt/runner/bin/claude` as a plain environment variable under the agent's **Secrets & variables** and send a new message
+- `invite.stdout` is the raw stdout of the command, as in the official guide; other pages of this skill read `result`, which holds stdout on success and stderr (or stdout) on failure (`Run` in the `@upstash/box` 0.8.3 type definitions, checked 2026-12-24)
 - Source: https://upstash.com/docs/box/guides/paperclip-setup (fetched 2026-12-24 from upstash/docs `1edb649b`)
 
 ## Related
