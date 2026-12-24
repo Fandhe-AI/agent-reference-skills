@@ -12,6 +12,14 @@ VPC Service Controls can mitigate the risk of data exfiltration from CX Agent St
 
 When you create a service perimeter, include both CX Agent Studio (`ces.googleapis.com`) and CX Insights (`contactcenterinsights.googleapis.com`) as protected services. Include any services that you want to restrict (for example, `storage.googleapis.com`, `bigquery.googleapis.com`) under the **Restricted services** pane. For optional dependencies, see the VPC Service Controls documentation for Integration Connectors.
 
+### Private connectivity to the CX Agent Studio API
+
+To call `ces.googleapis.com` without the public internet, use Private Google Access or Private Service Connect from a VPC network or an on-premises network connected by Cloud VPN or Cloud Interconnect. There is no separate private base URL; DNS and routing direct traffic.
+
+- Prefer `restricted.googleapis.com` (`199.36.153.4/30`, `2600:2d00:0002:1000::/56`) or a Private Service Connect endpoint with the `vpc-sc` bundle. `private.googleapis.com` (`199.36.153.8/30`, `2600:2d00:0002:2000::/56`) or the `all-apis` bundle also reaches APIs that VPC Service Controls doesn't support, which gives less exfiltration protection.
+- Multi-regional endpoints (`ces.us.rep.googleapis.com`, `ces.eu.rep.googleapis.com`) aren't reachable through those VIPs or global bundles. Create a Private Service Connect endpoint for regional and multi-regional Google APIs and a private DNS zone for the hostname (needed even with a `*.googleapis.com` wildcard record); enable global access for clients in other regions or hybrid networks. VPC Service Controls still applies.
+- Protecting `bigquery.googleapis.com` also protects the BigQuery Storage API used to stream conversation logs.
+
 ### Service Directory for private network access
 
 CX Agent Studio integrates with Service Directory private network access, so it can connect to OpenAPI tools targets inside your VPC network. This keeps traffic within the Google Cloud network and enforces IAM and VPC Service Controls. If you use load balancing within the perimeter, read the load balancing details in the Private network access overview.
