@@ -73,7 +73,7 @@ Memory options are determined by the Compute Engine machine type. In "Certified 
 
 ### Certified custom machine types for SAP HANA (production)
 
-SAP also certifies custom machine types for production use of SAP HANA on Google Cloud. Custom machine types are subject to customization rules defined by Compute Engine, which differ by machine type (see "Create a VM with a custom machine type"). To view the certified custom machine types, go to "Certified solutions and machine types", select **SAP HANA** in the **Certified SAP solution** menu, and see the machine types that end with `custom` in their names. The certified vCPU and memory conditions are on the `sap-certifications-hana.md` page of the `sap-overview` category.
+SAP also certifies custom machine types for production use of SAP HANA on Google Cloud. Custom machine types are subject to customization rules defined by Compute Engine, which differ by machine type (see "Create a VM with a custom machine type"). To view the certified custom machine types, go to "Certified solutions and machine types", select **SAP HANA** in the **Certified SAP solution** menu, and see the machine types that end with `custom` in their names. The certified vCPU and memory conditions are on the `sap-certifications-hana.md` page of the `sap-overview` category; the CPU platforms of `n2-highmem-custom` are on `sap-certifications-general-purpose.md`.
 
 ## Notes
 

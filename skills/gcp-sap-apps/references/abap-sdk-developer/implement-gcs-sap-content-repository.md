@@ -13,7 +13,7 @@ Data flow: documents attached to business objects and business data (archived by
 ### Prerequisites
 
 - Enable the Cloud Storage API in the project and create Cloud Storage buckets (choose the storage class; see Storage classes, Bucket naming guidelines and Bucket locations in the Cloud Storage docs).
-- Install the latest version of the on-premises or any cloud edition of the SDK: it installs the content repository subpackage. If you use version 1.9 or earlier, update to the latest version (Update ABAP SDK for Google Cloud, `install-config#abap-sdk-update`).
+- Install the latest version of the on-premises or any cloud edition of the SDK: it installs the content repository subpackage. If you use version 1.9 or earlier, update to the latest version (Update ABAP SDK for Google Cloud, `install-config#abap-sdk-update`). Before you update to version 1.16 or later, remove any `cl_http_utility=>escape_url` calls on SDK path or query parameters (the SDK now encodes them, and double encoding causes HTTP 400 or 404 errors). If you use RFC destinations, also grant `S_RFC_ADM` with `ACTVT = 03` on each configured RFC destination to the dialog and background users who call Google Cloud APIs.
 - Set up authentication as for other APIs and note the client key; it is used for the content repository configuration.
 - The service account of the client key must have `roles/storage.objectCreator` and `roles/storage.admin` on the bucket.
 
@@ -100,6 +100,7 @@ All enhancement points are in the class `/GOOG/CL_CONTENT_REPO_GCS`, enhancement
 ## Notes
 
 - Source (on-premises or any cloud edition v1.16): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/implement-gcs-sap-content-repository (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config (update cautions, v1.16; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/add-iam-policy-binding (gcloud 593.0.0 help; the source page has no code of its own). Adapted from the help: the help's example user is replaced by the client key's service account, and a second binding adds `roles/storage.admin`, because the source requires both roles for that service account.
 - Source inconsistency: the source's enhancement-exit table describes `/GOOG/POST_PROCESS_DOC_SEARCH` as "Additional preprocessing in the `DOC_SEARCH` method", although the option name says post-processing. It is kept as the source writes it.
 - Warning from the source: "Before you start using the content repository, carefully consider your **Cloud Storage bucket** and **data file naming convention**. Don't modify these fields once the repository is in use. If you change these fields after the repository becomes active, then you lose access to your data that is already stored in the repository."

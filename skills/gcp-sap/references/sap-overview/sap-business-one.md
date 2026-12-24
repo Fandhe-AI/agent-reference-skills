@@ -46,7 +46,7 @@ module "sap_hana" {
 
 ### Certified machine types
 
-The planning guide no longer lists VM types. For the machine types SAP has certified to run SAP Business One with SAP HANA, open "Certified solutions and machine types" (https://docs.cloud.google.com/sap/docs/sap-certifications#certified_solutions_and_machine_types) and select "SAP Business One with SAP HANA" in the **Certified SAP solution** menu; select "SAP HANA" for the types certified for SAP HANA. The **Memory** column shows the memory of each machine type. The rows tagged "SAP Business One with SAP HANA" are also in [sap-certifications-general-purpose.md](./sap-certifications-general-purpose.md).
+The planning guide no longer lists VM types. For the machine types SAP has certified to run SAP Business One with SAP HANA, open "Certified solutions and machine types" (https://docs.cloud.google.com/sap/docs/sap-certifications#certified-solutions-and-machine-types) and select "SAP Business One with SAP HANA" in the **Certified SAP solution** menu; select "SAP HANA" for the types certified for SAP HANA. The **Memory** column shows the memory of each machine type. The rows tagged "SAP Business One with SAP HANA" are also in [sap-certifications-general-purpose.md](./sap-certifications-general-purpose.md).
 
 ### Google Cloud services typically used
 
