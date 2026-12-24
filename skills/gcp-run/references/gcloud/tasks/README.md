@@ -3,7 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | gcloud tasks acknowledge | alpha tasks acknowledge | [tasks-acknowledge.md](./tasks-acknowledge.md) |
-| gcloud tasks batch-create | 2 commands (alpha, beta); beta tasks batch-create … | [tasks-batch-create.md](./tasks-batch-create.md) |
+| gcloud tasks batch-create | 3 commands (alpha, beta, ga); tasks batch-create … | [tasks-batch-create.md](./tasks-batch-create.md) |
 | gcloud tasks buffer | 3 commands (alpha, beta, ga); tasks buffer … | [tasks-buffer.md](./tasks-buffer.md) |
 | gcloud tasks cancel-lease | alpha tasks cancel-lease | [tasks-cancel-lease.md](./tasks-cancel-lease.md) |
 | gcloud tasks cmek-config | 6 commands (alpha, beta, ga); tasks cmek-config describe … | [tasks-cmek-config.md](./tasks-cmek-config.md) |
