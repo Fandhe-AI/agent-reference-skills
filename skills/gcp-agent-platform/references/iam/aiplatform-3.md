@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform
 
 ## Signature / Usage
 
-Predefined roles of `aiplatform` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `aiplatform.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/aiplatform.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
+Predefined roles of `aiplatform` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `aiplatform.*` namespace). Roles can also include permissions of other services (for example `cloudkms.keyHandles.create` in `roles/aiplatform.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it. The index continues on [aiplatform-4.md](./aiplatform-4.md).
 
 ### Roles
 
