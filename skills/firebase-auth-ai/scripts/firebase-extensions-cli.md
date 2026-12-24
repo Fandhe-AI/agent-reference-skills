@@ -32,7 +32,7 @@ firebase ext:migrate --project <project-id>
 
 ## Migrate step by step
 
-Follow [the migration guide](../references/extensions/users-migrate.md): update, install the kit, export into it, deploy, and verify. Export before you uninstall, and uninstall only after you verify the kit.
+Follow [the migration guide](../references/extensions/users-migrate.md): update, install the kit, export into it, deploy, and verify. Export before you deploy the kit, and uninstall only after you verify the kit.
 
 Install the kit:
 
@@ -40,7 +40,7 @@ Install the kit:
 firebase functions:kits:install --template migration --no-configure --package <npm-package-name> --project <project-id>
 ```
 
-Export the configuration into the kit. This also stops Extensions from managing the secrets:
+Export the configuration into the kit. If you accept the prompt and the transfer succeeds, this also stops Extensions from managing the secrets; check the output for secret errors before you uninstall:
 
 ```bash
 firebase ext:export --mode functions --instance <extension-instance-id> --kit-instance <kit-instance-id> --project <project-id>

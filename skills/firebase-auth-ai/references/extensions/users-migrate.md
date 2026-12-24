@@ -58,7 +58,7 @@ firebase ext:migrate --ext-instance firestore-bigquery-export-abcd --package @fi
 
 ### Option B: the kit commands
 
-Write down the extension instance ID and the replacement package name (both from `ext:list`). You can reorder commands or do extra work between the steps, but export the configuration before you uninstall, and uninstall only after you verify the kit.
+Write down the extension instance ID and the replacement package name (both from `ext:list`). You can reorder commands or do extra work between the steps, but export the configuration into the kit before you deploy it, and uninstall only after you verify the kit.
 
 #### 1. Upgrade the extension instance to the latest version
 
@@ -87,7 +87,7 @@ Write down the instance ID you choose. This creates `function-kits/<kit-name>/so
 
 #### 3. Configure it identically to the extension
 
-This exports parameters, environment variables, and secret references into `function-kits/<kit-name>/config-<instance-id>/.env.<project-id>`, and stops Extensions managing the secrets. Confirm the project first.
+This exports parameters, environment variables, and secret references into `function-kits/<kit-name>/config-<instance-id>/.env.<project-id>`, and, if you accept the CLI prompt and the transfer succeeds, stops Extensions managing the secrets. Confirm the project first, and check the output for secret errors before you uninstall.
 
 ```bash
 firebase ext:export --mode functions --instance <extension-instance-id> --kit-instance <kit-instance-id> --project <project-id>
@@ -206,7 +206,7 @@ Which roles are needed depends on what the CLI must create and configure. An acc
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date)
 - Sample CLI output is reduced to the lines the text refers to. The truncated last log line of the official sample is omitted, and `document_name` varies with your configuration.
 - The official prose names `firebase functions:logs`; the command in firebase-tools 16.0.1 is `functions:log`.
-- `ext:uninstall --immediate` in firebase-tools 16.0.1 warns that uninstalling permanently destroys secrets still labelled `firebase-extensions-managed`; exporting the configuration keeps them.
+- `ext:uninstall --immediate` in firebase-tools 16.0.1 warns that uninstalling permanently destroys secrets still labelled `firebase-extensions-managed`; exporting the configuration keeps them only when the secret transfer succeeds (`lib/commands/ext-export.js`: declining the prompt, or a failure with `--force`, still writes the configuration).
 - The `--force` behavior on a failed secret transfer is not in the official page; it comes from `lib/extensions/migrate.js` and `lib/commands/ext-migrate.js` in firebase-tools 16.0.1.
 - `--immediate` uninstalls an extension however it was installed.
 

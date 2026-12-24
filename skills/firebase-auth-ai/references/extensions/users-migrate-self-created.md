@@ -145,7 +145,7 @@ firebase functions:kits:install --no-configure --directory <path-to-your-fork> -
 
 #### 2. Configure it identically to the extension
 
-This writes parameters, environment variables, and secret references to `function-kits/<kit-name>/config-<instance-id>/.env.<project-id>`, and stops Extensions managing the secrets. Confirm the project first.
+This writes parameters, environment variables, and secret references to `function-kits/<kit-name>/config-<instance-id>/.env.<project-id>`, and, if you accept the CLI prompt and the transfer succeeds, stops Extensions managing the secrets. Confirm the project first, and check the output for secret errors before you uninstall.
 
 ```bash
 firebase ext:export --mode functions --instance <extension-instance-id> --kit-instance <kit-instance-id> --project <project-id>
@@ -238,7 +238,7 @@ Installing the same package later for `production` offers to reuse the `testing`
 - Source: https://firebase.google.com/docs/extensions/faq-and-troubleshooting (retrieved 2026-12-23; the shutdown date)
 - Sample CLI output is left out or linked.
 - The official prose names `firebase functions:logs`; the command in firebase-tools 16.0.1 is `functions:log`.
-- `ext:uninstall --immediate` in firebase-tools 16.0.1 warns that uninstalling permanently destroys secrets still labelled `firebase-extensions-managed`; exporting the configuration keeps them.
+- `ext:uninstall --immediate` in firebase-tools 16.0.1 warns that uninstalling permanently destroys secrets still labelled `firebase-extensions-managed`; exporting the configuration keeps them only when the secret transfer succeeds (`lib/commands/ext-export.js`: declining the prompt, or a failure with `--force`, still writes the configuration).
 
 ## Related
 
