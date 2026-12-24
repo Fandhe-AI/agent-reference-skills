@@ -762,5 +762,26 @@
   "quote": "The legacy GDC connected rack hardware (also known as \"Config 1\" and \"Config 2\") has reached end-of-sale and can no longer be ordered.",
   "notes": "Same release notes: \"The Google Distributed Cloud connected racks form factor, also known as Config 1 and Config 2, has been deprecated and all documentation for Google Distributed Cloud connected features related to this form factor has been removed from product documentation.\" and \"Google continues to support your existing legacy rack deployments until the end of your contract term.\" July 08, 2024: \"As of this release, Google Distributed Cloud connected no longer supports Cloud control plane clusters.\" and raw block storage for VM workloads removed (these concern edgecontainer, owned by gcp-networking). Distributed Cloud Edge Appliance (https://docs.cloud.google.com/distributed-cloud/edge-appliance/deprecated-notice.md.txt): \"Distributed Cloud Edge Appliance has been discontinued.\" (no IAM service identified; applianceactivation may or may not be related, unconfirmed).",
   "retrieved": "2026-11-30"
+ },
+ {
+  "svc": "anthospolicycontroller",
+  "status": "deprecated",
+  "dates": "deprecated November 12, 2026; end of support December 31, 2027 (GKE clusters in version 1.39 and later don't support Policy Controller)",
+  "successor": "Kubernetes ValidatingAdmissionPolicies or self-managed Open Policy Agent (OPA) Gatekeeper; Pod Security Admission is recommended for Pod security bundles",
+  "url": "https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller",
+  "quote": "Policy Controller is deprecated as of November 12, 2026, and reaches end of support on December 31, 2027.",
+  "notes": "gcloud 595.0.0 release notes: \"Deprecated gcloud container fleet|hub policycontroller. Policy Controller reaches end of support on 2027-12-31.\"",
+  "retrieved": "2026-12-24"
+ },
+ {
+  "svc": "cloudscheduler",
+  "status": "deprecated",
+  "scope": "the legacy authentication method for jobs that target Pub/Sub only; Cloud Scheduler continues",
+  "dates": "deprecated February 20, 2024; shutdown begins January 19, 2027 (gradual rollout across regions)",
+  "successor": "the Cloud Scheduler service agent, which must have the Cloud Scheduler Service Agent role (`roles/cloudscheduler.serviceAgent`) in each project",
+  "url": "https://docs.cloud.google.com/scheduler/docs/deprecations",
+  "quote": "Legacy authentication method for Pub/Sub targets | February 20, 2024 | January 19, 2027 (gradual rollout)",
+  "notes": "Starting January 19, 2027, Cloud Scheduler will authenticate to Pub/Sub only by using the Cloud Scheduler service agent.",
+  "retrieved": "2026-12-24"
  }
 ]
