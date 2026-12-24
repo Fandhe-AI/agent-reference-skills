@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/app-lifecycle-manager/update-saas-offering
 
 # Update a SaaS offering
 
-App Lifecycle Manager updates multiple provisioned units with rollouts. A rollout targets units by their `UnitKind` and can apply a CEL `unit_filter` to target a subset. Update flow: create a release (the update itself), create a rollout kind (how the release is deployed), then create a rollout. A rollback is performed by upgrading units to a previous release. For a single unit, use the controls on the Unit details page.
+App Lifecycle Manager updates multiple provisioned units with rollouts. A rollout targets units by their `UnitKind` and can apply a CEL `unit_filter` to target a subset. Update flow: create a release (the update itself), create a rollout kind (how the release is deployed), then create a rollout. A rollback is performed by upgrading units to a previous release. For a single unit, use the controls on the Unit details page (see deploy-saas-offering).
 
 ## Signature / Usage
 

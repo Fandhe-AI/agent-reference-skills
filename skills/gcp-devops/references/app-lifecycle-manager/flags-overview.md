@@ -93,7 +93,7 @@ The console can manage feature flags whether App Lifecycle Manager manages your 
 
 ## Notes
 
-- The `flags` commands exist only in the `beta` and `alpha` tracks of gcloud 593.0.0 (not GA); keep `gcloud beta`. The help lists `--flag-value-type` choices as lowercase `bool`, `double`, `int`, `string`; the flag key maximum length is 256 bytes (beta help).
+- The `flags` commands exist only in the `beta` track of gcloud 596.0.1 (no GA or `alpha`): https://docs.cloud.google.com/sdk/gcloud/reference/beta/app-lifecycle-manager/flags (retrieved 2026-12-24); keep `gcloud beta`. The help lists `--flag-value-type` choices as lowercase `bool`, `double`, `int`, `string`; the flag key maximum length is 256 bytes (beta help).
 - For boolean flags only, `--with-default-evaluation` populates default `Enabled` (true) and `Disabled` (false) variants with `defaultVariant` set to `Disabled`. Otherwise define the variants and evaluation specification with `--variants` and `--evaluation-spec`.
 - Non-boolean flags must be defined explicitly at creation. Percentage-based allocations are not supported for non-boolean flags; use the `defaultVariant` configuration or CEL-based targeting.
 - Why rollouts: without staged rollouts, a flag change (for example enabling a feature for 1% of users) propagates instantly across all application instances, and a regression can hit the whole infrastructure at once; rollouts distribute flag changes gradually. Rollout of flag changes updates live units; try on a disposable project first.

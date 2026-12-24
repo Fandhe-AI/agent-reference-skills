@@ -48,7 +48,7 @@ Artifact Registry supports requests to the `gcr.io` domain in `gcr.io` repositor
 
 - The current source page (2026-12-24) has only the introduction and the domain mapping. The Container Registry shutdown details, the Limitations table and the two notes on storage buckets and `pkg.dev` repositories come from the earlier version retrieved 2026-11-19. The former "Migrate automatically to Artifact Registry" page (`transition/auto-migrate-gcr-ar`) now redirects to the Artifact Registry overview.
 - Creating an Artifact Registry repository does not create Cloud Storage buckets in your project. Automation that interacts with Container Registry storage buckets must be updated; for example, grant Artifact Registry permissions on the repositories that host `gcr.io` images instead of Cloud Storage permissions on buckets.
-- For more control over repository locations, transition to `pkg.dev` repositories; they have no `gcr.io` domain support, so more changes to existing automation and workflows are needed (see "Choose a transition option" in the transition page).
+- For more control over repository locations, transition to `pkg.dev` repositories; they have no `gcr.io` domain support, so more changes to existing automation and workflows are needed.
 - Snippet taken from https://docs.cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling (the `credHelpers` example); this page has no code of its own.
 - Source: https://docs.cloud.google.com/artifact-registry/docs/transition/gcr-repositories (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
