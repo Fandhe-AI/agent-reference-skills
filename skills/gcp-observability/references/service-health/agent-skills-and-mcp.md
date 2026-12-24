@@ -43,7 +43,7 @@ List the resources that an incident affects (`list_project_impacts`, Preview):
 | Endpoint | `https://servicehealth.googleapis.com/mcp` |
 | Transport | Streamable HTTP |
 | Enablement | Enabled when you enable the Personalized Service Health API |
-| Role | MCP Tool User (`roles/mcp.toolUser`), which has `mcp.tools.call` |
+| Roles | On the project: MCP Tool User (`roles/mcp.toolUser`), which has `mcp.tools.call`, and a role that can read the events, such as Personalized Service Health Viewer (`roles/servicehealth.viewer`); see [manage-access.md](./manage-access.md) |
 | Authentication | OAuth 2.0 with IAM |
 | OAuth scope | `https://www.googleapis.com/auth/servicehealth.read-only` |
 
@@ -69,11 +69,14 @@ List the resources that an incident affects (`list_project_impacts`, Preview):
 ## Notes
 
 - An empty `list_project_impacts` response doesn't mean that the project is unaffected: `Impact` records exist only for incidents where the affected resources can be identified. Use the relevance of the event to decide whether an incident affects the project ([concepts.md](./concepts.md)).
+- The MCP server page lists only MCP Tool User as a required role. The Google Cloud MCP access control page adds "the required roles for any Google Cloud products or services that you access", so the table also lists the Service Health role.
 - The source recommends a separate identity for agents that use MCP tools, so that access can be controlled and monitored.
 - If you use Model Armor with this MCP server: requests go through cross-jurisdictional routing, which might break data residency commitments, and with logging enabled Model Armor logs the entire payload, which might expose sensitive information.
 - The skill is installed from the `google/skills` repository on GitHub. Review its content before you give an agent access to a project.
 - Source: https://docs.cloud.google.com/service-health/docs/agent-skills-overview (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/service-health/docs/use-service-health-mcp (MCP server, tools and tool arguments; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/mcp/access-control (roles for MCP tools; retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/service-health/docs/manage-access (Viewer role; retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/service-health/docs/release-notes (November 19, 2026 entry; retrieved 2026-12-24)
 
 ## Related
