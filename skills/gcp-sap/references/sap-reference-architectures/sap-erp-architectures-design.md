@@ -72,8 +72,8 @@ gcloud compute disks create my-disk-1 my-disk-2 --zone=us-east1-a
 | SAP HANA (S/4HANA, Suite on HANA) | `/usr/sap` | Balanced Persistent Disk |
 | SAP HANA | `/hana/data`, `/hana/log` | SSD-based Persistent Disk or Hyperdisk |
 | SAP HANA | `/hana/shared`, `/hanabackup` (each marked `*`) | Balanced Persistent Disk |
-| SAP ABAP instance | `/sapmnt` (marked `†`), `/usr/sap` | Balanced Persistent Disk |
-| SAP ASE | `/usr/sap`, `/sapmnt` | Balanced Persistent Disk |
+| SAP ABAP instance | `/sapmnt` (marked `†` in the HANA guides and `*` in the ASE/Db2 guide), `/usr/sap` | Balanced Persistent Disk |
+| SAP ASE | `/usr/sap` | Balanced Persistent Disk |
 | SAP ASE | `/sybase/SAP_SID/sapdata1`, `/sybase/SAP_SID/log_dir` | SSD-based Persistent Disk or Hyperdisk |
 | SAP ASE | `/sybase/SAP_SID/saptemp`, `/sybase/SAP_SID/sapdiag` | Balanced Persistent Disk |
 | IBM Db2 | `/sapmnt`, `/usr/sap`, `/db2/DB_SID`, `/db2/DB_SID/db2dump`, `/db2/DB_SID/saptmp1`, `/db2backup` | Balanced Persistent Disk |
