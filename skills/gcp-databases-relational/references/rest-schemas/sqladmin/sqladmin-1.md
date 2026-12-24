@@ -429,7 +429,12 @@ Message types referenced by the methods listed under `references/rest/sqladmin/`
 ### `Operation`
 
 - An Operation resource. For successful operations that return an Operation resource, only the fields relevant to the operation are populated in the resource.
-- Version: v1 (same fields in v1beta4)
+- Version: v1
+
+### `Operation` (v1beta4)
+
+- An Operation resource. For successful operations that return an Operation resource, only the fields relevant to the operation are populated in the resource.
+- Version: v1beta4
 
 ### `OperationError`
 
@@ -1530,6 +1535,35 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `targetProject` | string | The project ID of the target instance related to this operation. |
 | `user` | string | The email address of the user who initiated this operation. |
 
+### `Operation` (v1beta4) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `acquireSsrsLeaseContext` | AcquireSsrsLeaseContext | The context for acquire SSRS lease operation, if applicable. |
+| `apiWarning` | ApiWarning | An Admin API warning message. |
+| `backupContext` | BackupContext | The context for backup operation, if applicable. |
+| `endTime` | string (google-datetime) | The time this operation finished in UTC timezone in RFC 3339 (https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. |
+| `error` | OperationErrors | If errors occurred during processing of this operation, this field will be populated. |
+| `exportContext` | ExportContext | The context for export operation, if applicable. |
+| `importContext` | ImportContext | The context for import operation, if applicable. |
+| `insertTime` | string (google-datetime) | The time this operation was enqueued in UTC timezone in RFC 3339 (https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. |
+| `kind` | string | This is always `sql#operation`. |
+| `name` | string | An identifier that uniquely identifies the operation. You can use this identifier to retrieve the Operations resource that has information about the operation. |
+| `operationType` | string enum | The type of the operation. Valid values are: \* `CREATE` \* `DELETE` \* `UPDATE` \* `RESTART` \* `IMPORT` \* `EXPORT` \* `BACKUP_VOLUME` \* `RESTORE_VOLUME` \* `CREATE_USER` \* `DELETE_USER` \* `CREATE_DATABASE` \* `DELETE_DATABASE` Values: `SQL_OPERATION_TYPE_UNSPECIFIED`, `IMPORT`, `EXPORT`, `CREATE`, `UPDATE`, `DELETE`, `RESTART`, `BACKUP` (deprecated, see Notes), `SNAPSHOT` (deprecated, see Notes), `BACKUP_VOLUME`, `DELETE_VOLUME`, `RESTORE_VOLUME`, `INJECT_USER`, `CLONE`, `STOP_REPLICA`, `START_REPLICA`, `PROMOTE_REPLICA`, `CREATE_REPLICA`, `CREATE_USER`, `DELETE_USER`, `UPDATE_USER`, `CREATE_DATABASE`, `DELETE_DATABASE`, `UPDATE_DATABASE`, `FAILOVER`, `DELETE_BACKUP`, `RECREATE_REPLICA`, `TRUNCATE_LOG`, `DEMOTE_MASTER`, `MAINTENANCE`, `ENABLE_PRIVATE_IP` (deprecated, see Notes), `DEFER_MAINTENANCE` (deprecated, see Notes), `CREATE_CLONE` (deprecated, see Notes), `RESCHEDULE_MAINTENANCE`, `START_EXTERNAL_SYNC`, `LOG_CLEANUP`, `AUTO_RESTART`, `REENCRYPT`, `SWITCHOVER`, `UPDATE_BACKUP`, `ACQUIRE_SSRS_LEASE`, `RELEASE_SSRS_LEASE`, `RECONFIGURE_OLD_PRIMARY`, `CLUSTER_MAINTENANCE` (deprecated, see Notes), `SELF_SERVICE_MAINTENANCE` (deprecated, see Notes), `SWITCHOVER_TO_REPLICA`, `MAJOR_VERSION_UPGRADE`, `ADVANCED_BACKUP` (deprecated, see Notes), `MANAGE_BACKUP`, `ENHANCED_BACKUP`, `REPAIR_READ_POOL`, `CREATE_READ_POOL`, `PRE_CHECK_MAJOR_VERSION_UPGRADE`, `CREATE_BLUE_GREEN_DEPLOYMENT`, `SWITCHOVER_BLUE_GREEN_DEPLOYMENT`, `DELETE_BLUE_GREEN_DEPLOYMENT`, `SETUP_MIGRATION`, `AGENT_SEND_MESSAGE`. |
+| `preCheckMajorVersionUpgradeContext` | PreCheckMajorVersionUpgradeContext | The context for pre-check major version upgrade operation, if applicable. This field is only populated when the operation_type is PRE_CHECK_MAJOR_VERSION_UPGRADE. The PreCheckMajorVersionUpgradeContext message itself contains the details for that pre-check, such as the target database version for the upgrade and the results of the check (including any warnings or errors found). |
+| `selfLink` | string | The URI of this resource. |
+| `startTime` | string (google-datetime) | The time this operation actually started in UTC timezone in RFC 3339 (https://tools.ietf.org/html/rfc3339) format, for example `2012-11-15T16:19:00.094Z`. |
+| `startWorkloadCaptureContext` | StartWorkloadCaptureContext | The context for the `StartWorkloadCapture` operation, which contains details to start recording the workload (SQL queries) on a Cloud SQL instance. |
+| `startWorkloadReplayContext` | StartWorkloadReplayContext | The context for the `StartWorkloadReplay` operation, which contains details about starting the execution of a captured workload (recorded read and write SQL queries) on a replay instance (the Cloud SQL instance where the recorded SQL queries are executed). |
+| `status` | string enum | The status of an operation. Values: `SQL_OPERATION_STATUS_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`. |
+| `stopWorkloadCaptureContext` | StopWorkloadCaptureContext | The context for the `StopWorkloadCapture` operation, which contains details to stop recording the workload (SQL queries) on a Cloud SQL instance. |
+| `stopWorkloadReplayContext` | StopWorkloadReplayContext | The context for the `StopWorkloadReplay` operation, which contains details about stopping the execution of a captured workload (recorded read and write SQL queries) on a replay instance. |
+| `subOperationType` | SqlSubOperationType | Optional. The sub operation based on the operation type. |
+| `targetId` | string | Name of the resource on which this operation runs. |
+| `targetLink` | string | — |
+| `targetProject` | string | The project ID of the target instance related to this operation. |
+| `user` | string | The email address of the user who initiated this operation. |
+
 ### `OperationError` fields
 
 | Field | Type | Description |
@@ -1561,7 +1595,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `items` | `array<Operation>` | List of operation resources. |
+| `items` | `array<Operation>` (definitions by version: [`Operation` (v1)](#operation), [`Operation` (v1beta4)](#operation-v1beta4)) | List of operation resources. |
 | `kind` | string | This is always `sql#operationsList`. |
 | `nextPageToken` | string | The continuation token, used to page through large result sets. Provide this value in a subsequent request to return the next page of results. |
 

@@ -251,10 +251,15 @@ Message types referenced by the methods listed under `references/rest/containera
 - Container message for hash values.
 - Version: v1
 
+### `Hash` (v1alpha1)
+
+- Container message for hash values.
+- Version: v1alpha1
+
 ### `Hash` (v1beta1)
 
 - Container message for hash values.
-- Version: v1beta1 (same fields in v1alpha1)
+- Version: v1beta1
 
 ### `Hint`
 
@@ -725,7 +730,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `fileHash` | `array<Hash>` (definitions by version: [`Hash` (v1)](#hash), [`Hash` (v1beta1, v1alpha1)](#hash-v1beta1)) | Required. Collection of file hashes. |
+| `fileHash` | `array<Hash>` (definitions by version: [`Hash` (v1)](#hash), [`Hash` (v1beta1)](#hash-v1beta1), [`Hash` (v1alpha1)](#hash-v1alpha1)) | Required. Collection of file hashes. |
 
 ### `FileLocation` fields
 
@@ -1089,6 +1094,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `type` | string | Required. The type of hash that was performed, e.g. "SHA-256". |
 | `value` | string (byte) | Required. The hash value. |
 
+### `Hash` (v1alpha1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `type` | string enum | The type of hash that was performed. Values: `NONE`, `SHA256`, `GO_MODULE_H1`, `DIRSUM_SHA256`. |
+| `value` | string (byte) | The hash value. |
+
 ### `Hash` (v1beta1) fields
 
 | Field | Type | Description |
@@ -1182,7 +1194,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `location` | `array<Location>` | All of the places within the filesystem versions of this package have been found. |
 | `name` | string | Required. Output only. The name of the installed package. |
 | `packageType` | string | Output only. The type of package; whether native or non native (e.g., ruby gems, node.js packages, etc.). |
-| `version` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | Output only. The version of the package. |
+| `version` | Version (definitions by version: [`Version` (v1beta1)](./containeranalysis-3.md#version-v1beta1), [`Version` (v1alpha1)](./containeranalysis-3.md#version-v1alpha1)) | Output only. The version of the package. |
 
 ### `Justification` fields
 
@@ -1302,7 +1314,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `cpeUri` | string | Deprecated. The CPE URI in CPE format (https://cpe.mitre.org/specification/) |
 | `path` | string | The path from which we gathered that this package/version is installed. |
-| `version` | Version (definitions by version: [`Version` (v1)](./containeranalysis-3.md#version), [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | Deprecated. The version installed at this location. |
+| `version` | Version (definitions by version: [`Version` (v1)](./containeranalysis-3.md#version), [`Version` (v1beta1)](./containeranalysis-3.md#version-v1beta1), [`Version` (v1alpha1)](./containeranalysis-3.md#version-v1alpha1)) | Deprecated. The version installed at this location. |
 
 ### `MaliciousContentLLMResult` fields
 
@@ -1414,7 +1426,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `compliance` | ComplianceNote | A note describing a compliance check. |
 | `createTime` | string (google-datetime) | Output only. The time this note was created. This field can be used as a filter in list requests. |
 | `deployable` | Deployable | A note describing something that can be deployed. |
-| `discovery` | Discovery | A note describing a provider/analysis type. |
+| `discovery` | Discovery (definition for this version: [`Discovery` (v1alpha1)](./containeranalysis-1.md#discovery-v1alpha1)) | A note describing a provider/analysis type. |
 | `dsseAttestation` | DSSEAttestationNote | A note describing a dsse attestation note. |
 | `expirationTime` | string (google-datetime) | Time of expiration for this note, null if note does not expire. |
 | `kind` | string enum | Output only. This explicitly denotes which kind of note is specified. This field can be used as a filter in list requests. Values: `KIND_UNSPECIFIED`, `PACKAGE_VULNERABILITY`, `BUILD_DETAILS`, `IMAGE_BASIS`, `PACKAGE_MANAGER`, `DEPLOYABLE`, `DISCOVERY`, `ATTESTATION_AUTHORITY`, `UPGRADE`, `COMPLIANCE`, `SBOM`, `SPDX_PACKAGE`, `SPDX_FILE`, `SPDX_RELATIONSHIP`, `DSSE_ATTESTATION`, `VULNERABILITY_ASSESSMENT`, `SBOM_REFERENCE`, `SECRET`, `AI_SKILL_ANALYSIS`. |
@@ -1444,7 +1456,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `build` | Build | A note describing build provenance for a verifiable build. |
 | `createTime` | string (google-datetime) | Output only. The time this note was created. This field can be used as a filter in list requests. |
 | `deployable` | Deployable | A note describing something that can be deployed. |
-| `discovery` | Discovery | A note describing the initial analysis of a resource. |
+| `discovery` | Discovery (definition for this version: [`Discovery` (v1beta1)](./containeranalysis-1.md#discovery)) | A note describing the initial analysis of a resource. |
 | `expirationTime` | string (google-datetime) | Time of expiration for this note. Empty if note does not expire. |
 | `intoto` | InToto | A note describing an in-toto link. |
 | `kind` | string enum | Output only. The type of analysis. This field can be used as a filter in list requests. Values: `NOTE_KIND_UNSPECIFIED`, `VULNERABILITY`, `BUILD`, `IMAGE`, `PACKAGE`, `DEPLOYMENT`, `DISCOVERY`, `ATTESTATION`, `INTOTO`, `SBOM`, `SPDX_PACKAGE`, `SPDX_FILE`, `SPDX_RELATIONSHIP`, `VULNERABILITY_ASSESSMENT`, `SBOM_REFERENCE`, `SECRET`, `AI_SKILL_ANALYSIS`. |
@@ -1574,7 +1586,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Required. Immutable. The name of the package. |
 | `packageType` | string | The type of package; whether native or non native (e.g., ruby gems, node.js packages, etc.). |
 | `url` | string | The homepage for this package. |
-| `version` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | The version of the package. |
+| `version` | Version (definitions by version: [`Version` (v1beta1)](./containeranalysis-3.md#version-v1beta1), [`Version` (v1alpha1)](./containeranalysis-3.md#version-v1alpha1)) | The version of the package. |
 
 ### `PackageInfoNote` fields
 
@@ -1806,7 +1818,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `contentHash` | Hash (definition for this version: [`Hash` (v1beta1, v1alpha1)](#hash-v1beta1)) | Deprecated, do not use. Use uri instead. The hash of the resource content. For example, the Docker digest. |
+| `contentHash` | Hash (definitions by version: [`Hash` (v1beta1)](#hash-v1beta1), [`Hash` (v1alpha1)](#hash-v1alpha1)) | Deprecated, do not use. Use uri instead. The hash of the resource content. For example, the Docker digest. |
 | `name` | string | Deprecated, do not use. Use uri instead. The name of the resource. For example, the name of a Docker image - "Debian". |
 | `uri` | string | Required. The unique URI of the resource. For example, `https://gcr.io/project/image@sha256:foo` for a Docker image. |
 
@@ -1904,7 +1916,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `kind` | string enum | Required. Type of secret. Values: `SECRET_KIND_UNSPECIFIED`, `SECRET_KIND_UNKNOWN`, `SECRET_KIND_GCP_SERVICE_ACCOUNT_KEY`, `SECRET_KIND_GCP_API_KEY`, `SECRET_KIND_GCP_OAUTH2_CLIENT_CREDENTIALS`, `SECRET_KIND_GCP_OAUTH2_ACCESS_TOKEN`, `SECRET_KIND_ANTHROPIC_ADMIN_API_KEY`, `SECRET_KIND_ANTHROPIC_API_KEY`, `SECRET_KIND_AZURE_ACCESS_TOKEN`, `SECRET_KIND_AZURE_IDENTITY_TOKEN`, `SECRET_KIND_DOCKER_HUB_PERSONAL_ACCESS_TOKEN`, `SECRET_KIND_GITHUB_APP_REFRESH_TOKEN`, `SECRET_KIND_GITHUB_APP_SERVER_TO_SERVER_TOKEN`, `SECRET_KIND_GITHUB_APP_USER_TO_SERVER_TOKEN`, `SECRET_KIND_GITHUB_CLASSIC_PERSONAL_ACCESS_TOKEN`, `SECRET_KIND_GITHUB_FINE_GRAINED_PERSONAL_ACCESS_TOKEN`, `SECRET_KIND_GITHUB_OAUTH_TOKEN`, `SECRET_KIND_HUGGINGFACE_API_KEY`, `SECRET_KIND_OPENAI_API_KEY`, `SECRET_KIND_PERPLEXITY_API_KEY`, `SECRET_KIND_STRIPE_SECRET_KEY`, `SECRET_KIND_STRIPE_RESTRICTED_KEY`, `SECRET_KIND_STRIPE_WEBHOOK_SECRET`. |
-| `locations` | `array<SecretLocation>` (definitions by version: [`SecretLocation` (v1)](#secretlocation), [`SecretLocation` (v1beta1, v1alpha1)](#secretlocation-v1beta1)) | Optional. Locations where the secret is detected. |
+| `locations` | `array<SecretLocation>` (definitions by version: [`SecretLocation` (v1)](./containeranalysis-2.md#secretlocation), [`SecretLocation` (v1beta1, v1alpha1)](./containeranalysis-2.md#secretlocation-v1beta1)) | Optional. Locations where the secret is detected. |
 | `statuses` | `array<SecretStatus>` | Optional. Status of the secret. |
 
 ## Notes

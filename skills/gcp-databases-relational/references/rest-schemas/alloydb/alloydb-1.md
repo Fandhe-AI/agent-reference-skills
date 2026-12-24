@@ -110,7 +110,12 @@ Message types referenced by the methods listed under `references/rest/alloydb/`.
 ### `ClusterUpgradeDetails`
 
 - Upgrade details of a cluster. This cluster can be primary or secondary.
-- Version: v1 (same fields in v1beta, v1alpha)
+- Version: v1
+
+### `ClusterUpgradeDetails` (v1beta)
+
+- Upgrade details of a cluster. This cluster can be primary or secondary.
+- Version: v1beta (same fields in v1alpha)
 
 ### `ConnectionInfo`
 
@@ -958,6 +963,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `stageInfo` | `array<StageInfo>` | Array containing stage info associated with this cluster. |
 | `upgradeStatus` | string enum | Upgrade status of the cluster. Values: `STATUS_UNSPECIFIED`, `NOT_STARTED`, `IN_PROGRESS`, `SUCCESS`, `FAILED`, `PARTIAL_SUCCESS`, `CANCEL_IN_PROGRESS`, `CANCELLED`. |
 
+### `ClusterUpgradeDetails` (v1beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `clusterType` | string enum | Cluster type which can either be primary or secondary. Values: `CLUSTER_TYPE_UNSPECIFIED`, `PRIMARY`, `SECONDARY`. |
+| `databaseVersion` | string enum | Database version of the cluster after the upgrade operation. This will be the target version if the upgrade was successful otherwise it remains the same as that before the upgrade operation. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`, `POSTGRES_19`. |
+| `instanceUpgradeDetails` | `array<InstanceUpgradeDetails>` | Upgrade details of the instances directly associated with this cluster. |
+| `name` | string | Normalized name of the cluster |
+| `stageInfo` | `array<StageInfo>` | Array containing stage info associated with this cluster. |
+| `upgradeStatus` | string enum | Upgrade status of the cluster. Values: `STATUS_UNSPECIFIED`, `NOT_STARTED`, `IN_PROGRESS`, `SUCCESS`, `FAILED`, `PARTIAL_SUCCESS`, `CANCEL_IN_PROGRESS`, `CANCELLED`. |
+
 ### `ConnectionInfo` fields
 
 | Field | Type | Description |
@@ -1431,7 +1447,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `nextPageToken` | string | A token identifying a page of results the server should return. |
-| `supportedDatabaseFlags` | `array<SupportedDatabaseFlag>` | The list of SupportedDatabaseFlags. |
+| `supportedDatabaseFlags` | `array<SupportedDatabaseFlag>` (definitions by version: [`SupportedDatabaseFlag` (v1)](./alloydb-2.md#supporteddatabaseflag), [`SupportedDatabaseFlag` (v1beta, v1alpha)](./alloydb-2.md#supporteddatabaseflag-v1beta)) | The list of SupportedDatabaseFlags. |
 
 ### `ListUsersResponse` fields
 
@@ -1571,7 +1587,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `requestedCancellation` | boolean | Output only. Identifies whether the user has requested cancellation of the operation. Operations that have successfully been cancelled have google.longrunning.Operation.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`. |
 | `statusMessage` | string | Output only. Human-readable status of the operation, if any. |
 | `target` | string | Output only. Server-defined resource path for the target of the operation. |
-| `upgradeClusterStatus` | UpgradeClusterStatus | Output only. UpgradeClusterStatus related metadata. |
+| `upgradeClusterStatus` | UpgradeClusterStatus (definitions by version: [`UpgradeClusterStatus` (v1)](./alloydb-2.md#upgradeclusterstatus), [`UpgradeClusterStatus` (v1beta, v1alpha)](./alloydb-2.md#upgradeclusterstatus-v1beta)) | Output only. UpgradeClusterStatus related metadata. |
 | `verb` | string | Output only. Name of the verb executed by the operation. |
 
 ### `Policy` fields

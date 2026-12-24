@@ -590,7 +590,12 @@ Message types referenced by the methods listed under `references/rest/containera
 ### `Discovery`
 
 - A note that indicates a type of analysis a provider would perform. This note exists in a provider's project. A `Discovery` occurrence is created in a consumer's project at the start of analysis.
-- Version: v1beta1 (same fields in v1alpha1)
+- Version: v1beta1
+
+### `Discovery` (v1alpha1)
+
+- A note that indicates a type of analysis a provider would perform. This note exists in a provider's project. A `Discovery` occurrence is created in a consumer's project at the start of analysis. The occurrence's operation will indicate the status of the analysis. Absence of an occurrence linked to this note for a resource indicates that analysis hasn't started.
+- Version: v1alpha1
 
 ### `DiscoveryNote`
 
@@ -1724,8 +1729,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `description` | string | A vendor-specific description of this note. |
 | `fixedLocation` | VulnerabilityLocation (definition for this version: [`VulnerabilityLocation` (v1alpha1)](./containeranalysis-3.md#vulnerabilitylocation-v1alpha1)) | The fix for this specific package version. |
 | `isObsolete` | boolean | Whether this Detail is obsolete. Occurrences are expected not to point to obsolete details. |
-| `maxAffectedVersion` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | The max version of the package in which the vulnerability exists. |
-| `minAffectedVersion` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | The min version of the package in which the vulnerability exists. |
+| `maxAffectedVersion` | Version (definition for this version: [`Version` (v1alpha1)](./containeranalysis-3.md#version-v1alpha1)) | The max version of the package in which the vulnerability exists. |
+| `minAffectedVersion` | Version (definition for this version: [`Version` (v1alpha1)](./containeranalysis-3.md#version-v1alpha1)) | The min version of the package in which the vulnerability exists. |
 | `package` | string | The name of the package where the vulnerability was found. This field can be used as a filter in list requests. |
 | `packageType` | string | The type of package; whether native or non native(ruby gems, node.js packages etc) |
 | `severityName` | string | The severity (eg: distro assigned severity) for this vulnerability. |
@@ -1740,8 +1745,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `description` | string | A vendor-specific description of this note. |
 | `fixedLocation` | VulnerabilityLocation (definition for this version: [`VulnerabilityLocation` (v1beta1)](./containeranalysis-3.md#vulnerabilitylocation)) | The fix for this specific package version. |
 | `isObsolete` | boolean | Whether this detail is obsolete. Occurrences are expected not to point to obsolete details. |
-| `maxAffectedVersion` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | The max version of the package in which the vulnerability exists. |
-| `minAffectedVersion` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | The min version of the package in which the vulnerability exists. |
+| `maxAffectedVersion` | Version (definition for this version: [`Version` (v1beta1)](./containeranalysis-3.md#version-v1beta1)) | The max version of the package in which the vulnerability exists. |
+| `minAffectedVersion` | Version (definition for this version: [`Version` (v1beta1)](./containeranalysis-3.md#version-v1beta1)) | The min version of the package in which the vulnerability exists. |
 | `package` | string | Required. The name of the package where the vulnerability was found. |
 | `packageType` | string | The type of package; whether native or non native(ruby gems, node.js packages etc). |
 | `severityName` | string | The severity (eg: distro assigned severity) for this vulnerability. |
@@ -1801,6 +1806,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `analysisKind` | string enum | Required. Immutable. The kind of analysis that is handled by this discovery. Values: `NOTE_KIND_UNSPECIFIED`, `VULNERABILITY`, `BUILD`, `IMAGE`, `PACKAGE`, `DEPLOYMENT`, `DISCOVERY`, `ATTESTATION`, `INTOTO`, `SBOM`, `SPDX_PACKAGE`, `SPDX_FILE`, `SPDX_RELATIONSHIP`, `VULNERABILITY_ASSESSMENT`, `SBOM_REFERENCE`, `SECRET`, `AI_SKILL_ANALYSIS`. |
 
+### `Discovery` (v1alpha1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `analysisKind` | string enum | The kind of analysis that is handled by this discovery. Values: `KIND_UNSPECIFIED`, `PACKAGE_VULNERABILITY`, `BUILD_DETAILS`, `IMAGE_BASIS`, `PACKAGE_MANAGER`, `DEPLOYABLE`, `DISCOVERY`, `ATTESTATION_AUTHORITY`, `UPGRADE`, `COMPLIANCE`, `SBOM`, `SPDX_PACKAGE`, `SPDX_FILE`, `SPDX_RELATIONSHIP`, `DSSE_ATTESTATION`, `VULNERABILITY_ASSESSMENT`, `SBOM_REFERENCE`, `SECRET`, `AI_SKILL_ANALYSIS`. |
+
 ### `DiscoveryNote` fields
 
 | Field | Type | Description |
@@ -1830,7 +1841,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `architecture` | string enum | The CPU architecture for which packages in this distribution channel were built. Values: `ARCHITECTURE_UNSPECIFIED`, `X86`, `X64`. |
 | `cpeUri` | string | Required. The cpe_uri in CPE format (https://cpe.mitre.org/specification/) denoting the package manager version distributing a package. |
 | `description` | string | The distribution channel-specific description of this package. |
-| `latestVersion` | Version (definitions by version: [`Version` (v1)](./containeranalysis-3.md#version), [`Version` (v1beta1, v1alpha1)](./containeranalysis-3.md#version-v1beta1)) | The latest available version of this package in this distribution channel. |
+| `latestVersion` | Version (definitions by version: [`Version` (v1)](./containeranalysis-3.md#version), [`Version` (v1beta1)](./containeranalysis-3.md#version-v1beta1), [`Version` (v1alpha1)](./containeranalysis-3.md#version-v1alpha1)) | The latest available version of this package in this distribution channel. |
 | `maintainer` | string | A freeform string denoting the maintainer of this package. |
 | `url` | string | The distribution channel-specific homepage for this package. |
 
