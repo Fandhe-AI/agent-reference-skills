@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/bigquery/docs/dts-introduction
 
 # Introduction to the BigQuery Data Transfer Service
 
-The BigQuery Data Transfer Service automates scheduled, managed data transfers into BigQuery. It also supports backfills to recover from outages or gaps, dataset copies, and scheduled queries. It can't be used to transfer data out of BigQuery. Transfers are configured with the Google Cloud console, the `bq` command-line tool, or the BigQuery Data Transfer Service API; the **Pipelines & Connections** page offers a streamlined workflow in Preview.
+The BigQuery Data Transfer Service automates scheduled, managed data transfers into BigQuery. It also supports backfills to recover from outages or gaps, dataset copies, and scheduled queries. It can't be used to transfer data out of BigQuery. Transfers are configured with the Google Cloud console, the `bq` command-line tool, or the BigQuery Data Transfer Service API; the **Pipelines & Connections** page (generally available) also offers a streamlined workflow.
 
 ## Signature / Usage
 
@@ -45,6 +45,9 @@ bq ls \
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/scheduling-queries (the `bq ls` example).
 - The source also shows links to each data source guide (not reproduced) and a Console workflow.
 - Source: https://docs.cloud.google.com/bigquery/docs/dts-introduction (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
+- The **Pipelines & Connections** page is generally available and permanently replaces the separate **Data transfers**, **Scheduling**, and **Scheduled queries** pages in the navigation menu (release notes, December 14, 2026).
+- Source: https://docs.cloud.google.com/bigquery/docs/dts-introduction (retrieved 2026-12-24; configuration surfaces only)
+- Source: https://docs.cloud.google.com/bigquery/docs/release-notes (retrieved 2026-12-24)
 
 ## Related
 
