@@ -82,6 +82,8 @@ To create the policy in the IAM console, complete the following steps:
 
 1. Choose the **JSON** tab and paste the following policy document:
 
+   Adapted (not in the official docs): removed `bedrock:Converse` and `bedrock:ConverseStream`, which are API operations rather than IAM actions, and added `wafv2:PutPermissionPolicy`, which adding a custom firewall requires.
+
    ```json
    {
      "Version": "2012-10-17",
@@ -144,14 +146,13 @@ To create the policy in the IAM console, complete the following steps:
            "wafv2:GetWebACL",
            "wafv2:ListTagsForResource",
            "wafv2:ListWebACLs",
+           "wafv2:PutPermissionPolicy",
            "wafv2:UpdateIPSet",
            "wafv2:UpdateWebACL",
            "bedrock:ListFoundationModels",
            "bedrock:GetFoundationModel",
            "bedrock:ListInferenceProfiles",
            "bedrock:GetInferenceProfile",
-           "bedrock:Converse",
-           "bedrock:ConverseStream",
            "bedrock:InvokeModel",
            "bedrock:InvokeModelWithResponseStream",
            "bedrock:CountTokens",
@@ -218,6 +219,8 @@ To create the policy with the AWS CLI, complete the following steps:
 
 - Source: https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_id-based-policy-examples.html (Markdown twin https://docs.aws.amazon.com/amplify/latest/userguide/security_iam_id-based-policy-examples.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-08)
 - Omitted: the **Topics** link list of the source page.
+- Corrected from the official docs: the source says "bedrock:Converse" and "bedrock:ConverseStream" in the policy document; https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html and https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_ConverseStream.html (retrieved 2026-12-24) show that these operations require the `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` actions, which the policy already grants, and https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonbedrock.html (retrieved 2026-12-24) lists no `bedrock:Converse` or `bedrock:ConverseStream` action.
+- Corrected from the official docs: the source says "wafv2:GetPermissionPolicy" without "wafv2:PutPermissionPolicy" in the policy document; https://docs.aws.amazon.com/amplify/latest/userguide/customize-your-app-firewall-custom.html (retrieved 2026-12-24) lists `wafv2:PutPermissionPolicy` among the permissions for "Add a custom firewall to your app".
 - Mechanical change: heading levels are shifted under the template sections; list markers `+` are written as `-` followed by one space; links, including in-page links, are written as absolute URLs of the official pages; the wording is unchanged.
 
 ## Related
