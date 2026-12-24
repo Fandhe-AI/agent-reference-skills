@@ -20,7 +20,7 @@ Google Cloud (GCP) のカスタマーエクスペリエンス（コンタクト�
 
 参照本文は英語（公式ドキュメントの原語）。**製品専用の gcloud グループはこれらのプロダクトに無い**ため本スキルは gcloud のカテゴリを持たず、手順の正は REST とコンソール。API の有効化・組織ポリシー・サービス境界・認証・Cloud Run へのデプロイ・Model Armor の floor setting といった共通の gcloud コマンドは、使う手順のページに例として収録する（探索手順 2）。
 
-製品名の変更: Contact Center AI Insights → Customer Experience Insights。API 名（`contactcenterinsights`）・IAM ロール接頭辞は旧名のまま。Gemini Enterprise for Customer Experience は IAM リファレンス・release notes などで Gemini for customer experience とも表記される（手書き本文は主に旧表記）。
+製品名の変更: Contact Center AI Insights → Customer Experience Insights。API 名（`contactcenterinsights`）・IAM ロール接頭辞は旧名のまま。公式ドキュメントには Gemini Enterprise for Customer Experience と Gemini for customer experience の両表記がある。
 
 ## ディレクトリ構成
 

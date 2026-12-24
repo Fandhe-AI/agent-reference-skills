@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/
 
 # Python code tools
 
-Inline Python code can be provided as a tool for a CX Agent Studio agent. The code accepts inputs from the agent and returns a result used in the conversation, so you can implement custom logic, call proprietary APIs or databases, and get deterministic outcomes.
+Inline Python code can be provided as a tool for a CX Agent Studio agent. The code accepts inputs from the agent and returns a result used in the conversation, so you can implement custom business logic, call public HTTP APIs (or invoke configured OpenAPI, MCP or Integration Connector tools through the `tools` global variable), and get deterministic outcomes.
 
 ## Signature / Usage
 
@@ -28,7 +28,7 @@ The `context` object of type `ToolContext` is a globally available variable (no 
 
 The callback checks `_session.get("modality")` and masks out tools not applicable to the active modality (text or voice) before the model generates its response.
 
-The official page says "In your Python tool code, you have access to certain classes and functions that help you write the code" (see the Python runtime reference (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/python)) and that for `context` "You don't need to import it or define it as a parameter"; for `CallbackContext` and `LlmRequest` in this callback, `tools` in the next example, how they become available is not stated in the official docs, so the examples assume the CX Agent Studio Python runtime provides them; `ces_requests` in the network example is pre-injected in the sandbox (no `requests` import needed).
+The official page says "In your Python tool code, you have access to certain classes and functions that help you write the code" (see the Python runtime reference (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/reference/python)) and that for `context` "You don't need to import it or define it as a parameter"; for `CallbackContext` and `LlmRequest` in this callback, how they become available is not stated in the official docs, so the examples assume the CX Agent Studio Python runtime provides them; `tools` in the next example is a global variable of the runtime; `ces_requests` in the network example is pre-injected in the sandbox (no `requests` import needed).
 
 Not in the official docs: the tool names in the two lists are examples. Replace them with the names of the tools your agent actually has, for each modality; the source's own list of chat and telephony tools differs from the names in this sample (see Notes), and a tool whose name is not in a list stays visible to the model.
 

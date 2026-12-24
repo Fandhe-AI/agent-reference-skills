@@ -59,6 +59,8 @@ gcloud projects add-iam-policy-binding VPC_NETWORK_PROJECT \
 
 If the agent application is in a different project from the Service Directory service, also run the first command with the agent project in place of `SERVICE_DIRECTORY_PROJECT`.
 
+To troubleshoot, set up a private uptime check to verify the Service Directory configuration.
+
 ### Allow external endpoints with Allowed origins
 
 With VPC Service Controls enabled, tools and callbacks that call external HTTP or HTTPS URLs without Service Directory are blocked with a `403` error unless you add each external origin (including external OAuth token endpoints) to **Allowed origins** for the project and location.
@@ -68,8 +70,6 @@ With VPC Service Controls enabled, tools and callbacks that call external HTTP o
 - Set them in the console (project location settings) or with `projects.locations.updateSecuritySettings` (`endpointControlPolicy.allowedOrigins` of `SecuritySettings`).
 - A blocked request gets `403 Forbidden` from CX Agent Studio and writes no `VpcServiceControlAuditMetadata` entry; check the tool call error response or application logs instead of VPC Service Controls audit logs.
 - Changes can take up to 9 minutes to take effect (cached settings expire after 3 minutes of inactivity or at most 9 minutes under continuous traffic).
-
-To troubleshoot, set up a private uptime check to verify the Service Directory configuration.
 
 ## Notes
 
