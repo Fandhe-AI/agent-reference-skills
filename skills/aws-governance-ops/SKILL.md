@@ -122,7 +122,7 @@ skills/aws-governance-ops/
 - operation と IAM アクションの対応（`IAM actions` 行）と `references/iam-actions/` のページ（アクション・リソース型・condition key）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_*.html`。対象は各ページの `## Notes` の `- Source:` 行）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。ポリシー例の出典は各ページの `Snippet taken from` 行と `## Notes` の `- Source:` 行
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `<model>/<version>/service-2.json`（版は各ページの `source:` 行と同じ）から `xform_name` で導出（`config-service` のディレクトリ名は `config`、`config/2014-11-12/service-2.json`）
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデルのページ（`config-service` は `configservice`）に載るコマンドのみ
-- 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）
+- 訂正（`Corrected from the official docs`）の根拠: AWS AppConfig API Reference（`https://docs.aws.amazon.com/appconfig/2019-10-09/APIReference/`、取得 2026-12-17、CC BY-SA 4.0）と AWS Resilience Hub User Guide（`https://docs.aws.amazon.com/resilience-hub/latest/userguide/security-iam-resilience-cross-account-roles.html`、取得 2026-12-19、CC BY-SA 4.0）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
