@@ -37,7 +37,7 @@ Titles and descriptions are verbatim from the official page, in its order.
 The permission lists of these roles are not included in this skill. Use one of these:
 
 - The official page, which lists every permission of the 9 roles: https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions . Each role has an anchor made from its ID without `roles/`, for example `#iam.dataScientist`.
-- `gcloud iam roles describe`, as shown above.
+- `gcloud iam roles describe`, as shown above. The official roles overview lists this command as a way to determine if a permission is included in a role.
 
 ## Notes
 
@@ -45,6 +45,7 @@ The permission lists of these roles are not included in this skill. Use one of t
 - The guide https://docs.cloud.google.com/iam/docs/job-functions/roles-for-job-functions describes the users that each role is designed for. It writes the title of `roles/iam.devOps` as "DevOps"; the roles page writes "Dev Ops".
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions (last updated 2026-12-16, retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/iam/docs/job-functions/roles-for-job-functions (last updated 2026-12-16, retrieved 2026-12-24; CC BY 4.0)
+- Source: https://docs.cloud.google.com/iam/docs/roles-overview (last updated 2026-12-16, retrieved 2026-12-24; CC BY 4.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/roles/describe (`gcloud help` of Google Cloud CLI 593.0.0, retrieved 2026-11-14; the web page was checked on 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
