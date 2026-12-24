@@ -35,7 +35,8 @@ for ((i=$1;i<=$2;i++)); do
     echo "created #$n (idx $i)"
   fi
   sleep 240; $B/prwait.sh $n
-  r=$(SKILL=$SK $B/resolve_split.sh $n); echo "$r"
+  r=$(SKILL=$SK $B/resolve_split.sh $n); rc=$?; echo "$r"
+  [ "$rc" = 0 ] || { echo "STOP at #$n idx $i (resolve_split failed rc=$rc)"; exit 0; }
   if echo "$r" | grep -q '^OPEN'; then echo "STOP at #$n idx $i (open findings)"; exit 0; fi
   sleep 5
   st=$(gh pr view $n --json mergeStateStatus -q .mergeStateStatus)
