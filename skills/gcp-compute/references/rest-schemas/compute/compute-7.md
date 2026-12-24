@@ -748,7 +748,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `attachments` | `map<string, InterconnectAttachmentGroupAttachment>` | Attachments in the AttachmentGroup. Keys are arbitrary user-specified strings. Users are encouraged, but not required, to use their preferred format for resource links as keys. Note that there are add-members and remove-members methods in gcloud. The size of this map is limited by an "Attachments per group" quota. |
-| `configured` | InterconnectAttachmentGroupConfigured | — |
+| `configured` | InterconnectAttachmentGroupConfigured | Output only. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | An optional description of this resource. Provide this property when you create the resource. |
 | `etag` | string | Opaque system-generated token that uniquely identifies the configuration. If provided when patching a configuration in update mode, the provided token must match the current token or the update is rejected. This provides a reliable means of doing read-modify-write (optimistic locking) as described byAIP 154. |
@@ -756,7 +756,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `intent` | InterconnectAttachmentGroupIntent | — |
 | `interconnectGroup` | string | The URL of an InterconnectGroup that groups these Attachments' Interconnects. Customers do not need to set this unless directed by Google Support. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Always compute#interconnectAttachmentGroup. |
-| `logicalStructure` | InterconnectAttachmentGroupLogicalStructure | — |
+| `logicalStructure` | InterconnectAttachmentGroupLogicalStructure | Output only. |
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 
@@ -770,21 +770,21 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `availabilitySla` | InterconnectAttachmentGroupConfiguredAvailabilitySLA | — |
+| `availabilitySla` | InterconnectAttachmentGroupConfiguredAvailabilitySLA | Output only. |
 
 ### `InterconnectAttachmentGroupConfiguredAvailabilitySLA` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `effectiveSla` | string enum | — Values: `EFFECTIVE_SLA_UNSPECIFIED`, `NO_SLA`, `PRODUCTION_CRITICAL`, `PRODUCTION_NON_CRITICAL`. |
-| `intendedSlaBlockers` | `array<InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers>` | — |
+| `effectiveSla` | string enum | Output only. Values: `EFFECTIVE_SLA_UNSPECIFIED`, `NO_SLA`, `PRODUCTION_CRITICAL`, `PRODUCTION_NON_CRITICAL`. |
+| `intendedSlaBlockers` | `array<InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers>` | Output only. |
 
 ### `InterconnectAttachmentGroupConfiguredAvailabilitySLAIntendedSlaBlockers` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `attachments` | `array<string>` | Output only. \[Output Only\] URLs of any particular Attachments to explain this blocker in more detail. |
-| `blockerType` | string enum | — Values: `BLOCKER_TYPE_UNSPECIFIED`, `INCOMPATIBLE_METROS`, `INCOMPATIBLE_REGIONS`, `MISSING_GLOBAL_ROUTING`, `NO_ATTACHMENTS`, `NO_ATTACHMENTS_IN_METRO_AND_ZONE`, `OTHER`. |
+| `blockerType` | string enum | Output only. Values: `BLOCKER_TYPE_UNSPECIFIED`, `INCOMPATIBLE_METROS`, `INCOMPATIBLE_REGIONS`, `MISSING_GLOBAL_ROUTING`, `NO_ATTACHMENTS`, `NO_ATTACHMENTS_IN_METRO_AND_ZONE`, `OTHER`. |
 | `documentationLink` | string | Output only. \[Output Only\] The url of Google Cloud public documentation explaining this requirement. This is set for every type of requirement. |
 | `explanation` | string | Output only. \[Output Only\] A human-readable explanation of this requirement and why it's not met. This is set for every type of requirement. |
 | `metros` | `array<string>` | Output only. \[Output Only\] Metros used to explain this blocker in more detail. These are three-letter lowercase strings like "iad". This will be set for some blockers (like NO_ATTACHMENTS_IN_METRO_AND_ZONE) but does not apply to others. |
@@ -801,20 +801,20 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `regions` | `array<InterconnectAttachmentGroupLogicalStructureRegion>` | — |
+| `regions` | `array<InterconnectAttachmentGroupLogicalStructureRegion>` | Output only. |
 
 ### `InterconnectAttachmentGroupLogicalStructureRegion` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `metros` | `array<InterconnectAttachmentGroupLogicalStructureRegionMetro>` | — |
+| `metros` | `array<InterconnectAttachmentGroupLogicalStructureRegionMetro>` | Output only. |
 | `region` | string | Output only. \[Output Only\] The name of a region, like "us-central1". |
 
 ### `InterconnectAttachmentGroupLogicalStructureRegionMetro` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `facilities` | `array<InterconnectAttachmentGroupLogicalStructureRegionMetroFacility>` | — |
+| `facilities` | `array<InterconnectAttachmentGroupLogicalStructureRegionMetroFacility>` | Output only. |
 | `metro` | string | Output only. \[Output Only\] The name of the metro, as a three-letter lowercase string like "iad". This is the first component of the location of an Interconnect. |
 
 ### `InterconnectAttachmentGroupLogicalStructureRegionMetroFacility` fields
@@ -822,7 +822,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `facility` | string | Output only. \[Output Only\] The name of a facility, like "iad-1234". |
-| `zones` | `array<InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone>` | — |
+| `zones` | `array<InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone>` | Output only. |
 
 ### `InterconnectAttachmentGroupLogicalStructureRegionMetroFacilityZone` fields
 
@@ -892,10 +892,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `etag` | string | — |
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
 | `items` | `array<InterconnectAttachmentGroup>` | A list of InterconnectAttachmentGroup resources. |
-| `kind` | string | — |
+| `kind` | string | Output only. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -907,10 +907,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `attachmentStatuses` | `array<InterconnectAttachmentGroupsOperationalStatusAttachmentStatus>` | — |
-| `configured` | InterconnectAttachmentGroupConfigured | — |
+| `attachmentStatuses` | `array<InterconnectAttachmentGroupsOperationalStatusAttachmentStatus>` | Output only. |
+| `configured` | InterconnectAttachmentGroupConfigured | Output only. |
 | `groupStatus` | string enum | Output only. Summarizes the status of the group. Values: `DEGRADED`, `FULLY_DOWN`, `FULLY_UP`, `UNSPECIFIED`. |
-| `intent` | InterconnectAttachmentGroupIntent | — |
+| `intent` | InterconnectAttachmentGroupIntent | Output only. |
 | `operational` | InterconnectAttachmentGroupConfigured | Output only. The operational state of the group, including only active Attachments. |
 
 ### `InterconnectAttachmentGroupsOperationalStatusAttachmentStatus` fields
@@ -1065,7 +1065,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `configured` | InterconnectGroupConfigured | — |
+| `configured` | InterconnectGroupConfigured | Output only. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
 | `description` | string | An optional description of this resource. Provide this property when you create the resource. |
 | `etag` | string | Opaque system-generated token that uniquely identifies the configuration. If provided when patching a configuration in update mode, the provided token must match the current token or the update is rejected. This provides a reliable means of doing read-modify-write (optimistic locking) as described by AIP 154. |
@@ -1074,27 +1074,27 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `interconnects` | `map<string, InterconnectGroupInterconnect>` | Interconnects in the InterconnectGroup. Keys are arbitrary user-specified strings. Users are encouraged, but not required, to use their preferred format for resource links as keys. Note that there are add-members and remove-members methods in gcloud. The size of this map is limited by an "Interconnects per group" quota. |
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Always compute#InterconnectGroup |
 | `name` | string | Name of the resource. Provided by the client when the resource is created. The name must be 1-63 characters long, and comply withRFC1035. Specifically, the name must be 1-63 characters long and match the regular expression `[a-z]([-a-z0-9]*[a-z0-9])?` which means the first character must be a lowercase letter, and all following characters must be a dash, lowercase letter, or digit, except the last character, which cannot be a dash. |
-| `physicalStructure` | InterconnectGroupPhysicalStructure | — |
+| `physicalStructure` | InterconnectGroupPhysicalStructure | Output only. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for the resource. |
 
 ### `InterconnectGroupConfigured` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `topologyCapability` | InterconnectGroupConfiguredTopologyCapability | — |
+| `topologyCapability` | InterconnectGroupConfiguredTopologyCapability | Output only. |
 
 ### `InterconnectGroupConfiguredTopologyCapability` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `intendedCapabilityBlockers` | `array<InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers>` | — |
-| `supportedSla` | string enum | — Values: `NO_SLA`, `PRODUCTION_CRITICAL`, `PRODUCTION_NON_CRITICAL`, `UNSPECIFIED`. |
+| `intendedCapabilityBlockers` | `array<InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers>` | Output only. |
+| `supportedSla` | string enum | Output only. Values: `NO_SLA`, `PRODUCTION_CRITICAL`, `PRODUCTION_NON_CRITICAL`, `UNSPECIFIED`. |
 
 ### `InterconnectGroupConfiguredTopologyCapabilityIntendedCapabilityBlockers` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `blockerType` | string enum | — Values: `INCOMPATIBLE_METROS`, `NOT_AVAILABLE`, `NO_INTERCONNECTS`, `NO_INTERCONNECTS_IN_METRO_AND_ZONE`, `OTHER`, `UNSPECIFIED`. |
+| `blockerType` | string enum | Output only. Values: `INCOMPATIBLE_METROS`, `NOT_AVAILABLE`, `NO_INTERCONNECTS`, `NO_INTERCONNECTS_IN_METRO_AND_ZONE`, `OTHER`, `UNSPECIFIED`. |
 | `documentationLink` | string | Output only. \[Output Only\] The url of Google Cloud public documentation explaining this requirement. This is set for every type of requirement. |
 | `explanation` | string | Output only. \[Output Only\] A human-readable explanation of this requirement and why it's not met. This is set for every type of requirement. |
 | `facilities` | `array<string>` | Output only. \[Output Only\] Facilities used to explain this blocker in more detail. Like physicalStructure.metros.facilities.facility, this is a numeric string like "5467". |
@@ -1118,13 +1118,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `metros` | `array<InterconnectGroupPhysicalStructureMetros>` | — |
+| `metros` | `array<InterconnectGroupPhysicalStructureMetros>` | Output only. |
 
 ### `InterconnectGroupPhysicalStructureMetros` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `facilities` | `array<InterconnectGroupPhysicalStructureMetrosFacilities>` | — |
+| `facilities` | `array<InterconnectGroupPhysicalStructureMetrosFacilities>` | Output only. |
 | `metro` | string | Output only. \[Output Only\] The name of the metro, as a three-letter lowercase string like "iad". This is the first component of the location of Interconnects underneath this. |
 
 ### `InterconnectGroupPhysicalStructureMetrosFacilities` fields
@@ -1132,7 +1132,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `facility` | string | Output only. \[Output Only\] The ID of this facility, as a numeric string like "5467". This is the third component of the location of Interconnects in this facility. |
-| `zones` | `array<InterconnectGroupPhysicalStructureMetrosFacilitiesZones>` | — |
+| `zones` | `array<InterconnectGroupPhysicalStructureMetrosFacilitiesZones>` | Output only. |
 
 ### `InterconnectGroupPhysicalStructureMetrosFacilitiesZones` fields
 
@@ -1185,10 +1185,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `etag` | string | — |
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
 | `items` | `array<InterconnectGroup>` | A list of InterconnectGroup resources. |
-| `kind` | string | — |
+| `kind` | string | Output only. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1203,7 +1203,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `configured` | InterconnectGroupConfigured | Output only. The configuration analysis, as returned by Get. |
 | `groupStatus` | string enum | Output only. Summarizes the status of the group. Values: `DEGRADED`, `FULLY_DOWN`, `FULLY_UP`, `GROUPS_STATUS_UNSPECIFIED`. |
 | `intent` | InterconnectGroupIntent | Output only. The intent of the resource, as returned by Get. |
-| `interconnectStatuses` | `array<InterconnectGroupsOperationalStatusInterconnectStatus>` | — |
+| `interconnectStatuses` | `array<InterconnectGroupsOperationalStatusInterconnectStatus>` | Output only. |
 | `operational` | InterconnectGroupConfigured | Output only. The operational state of the group, including only active Interconnects. |
 
 ### `InterconnectGroupsOperationalStatusInterconnectStatus` fields
@@ -1480,7 +1480,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `etag` | string | end_interface: MixerGetResponseWithEtagBuilder |
+| `etag` | string | — |
 | `result` | InterconnectMacsecConfig | — |
 
 ### `InterconnectsSetNameRequest` fields
@@ -1669,7 +1669,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. Type of resource. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1687,7 +1687,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. Type of resource. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1839,7 +1839,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
-| `items` | `array<MachineImage>` (definitions by version: [`MachineImage` (v1, preview, beta)](#machineimage), [`MachineImage` (alpha)](#machineimage-alpha)) | A list of MachineImage resources. |
+| `items` | `array<MachineImage>` (definitions by version: [`MachineImage` (v1, preview, beta)](./compute-7.md#machineimage), [`MachineImage` (alpha)](#machineimage-alpha)) | A list of MachineImage resources. |
 | `kind` | string | Output only. \[Output Only\] The resource type, which is alwayscompute#machineImagesListResponse for machine image lists. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
@@ -1954,7 +1954,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the official docs (the Discovery text above is verbatim): the `encryption` description of `InterconnectAttachmentGroupsCreateMembersInterconnectAttachmentInput` (compute `alpha` Discovery document) names the default, unencrypted value `alpha`, but the field's enum is `IPSEC` and `NONE` only; the `enumDescriptions` entry for `NONE` reads "This is the default value, which means the Interconnect Attachment will carry unencrypted traffic", so the unencrypted default is `NONE`.

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-groups managed create-instance
 
-Adapted (not in the official docs): in this help text, the `create-instance` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ADDRESS_ID`, `NAME_ID`, `VALUE`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create-instance` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ADDRESS_ID`, `NAME_ID`, `VALUE`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the example in the `--instance` description names the target project and the existing resource with placeholders (`PROJECT_ID`, `INSTANCE_GROUP`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

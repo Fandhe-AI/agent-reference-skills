@@ -10,16 +10,16 @@
 | Compute Engine part 3 | 2 roles | [compute-3.md](./compute-3.md) |
 | Compute Engine part 4 | 2 roles | [compute-4.md](./compute-4.md) |
 | Compute Engine part 5 | 18 roles | [compute-5.md](./compute-5.md) |
-| Compute Engine part 6 | 15 roles, permission index: 75 rows | [compute-6.md](./compute-6.md) |
-| Compute Engine part 7 | permission index: 117 rows | [compute-7.md](./compute-7.md) |
+| Compute Engine part 6 | 15 roles, permission index: 76 rows | [compute-6.md](./compute-6.md) |
+| Compute Engine part 7 | permission index: 119 rows | [compute-7.md](./compute-7.md) |
 | Compute Engine part 8 | permission index: 110 rows | [compute-8.md](./compute-8.md) |
-| Compute Engine part 9 | permission index: 117 rows | [compute-9.md](./compute-9.md) |
-| Compute Engine part 10 | permission index: 112 rows | [compute-10.md](./compute-10.md) |
-| Compute Engine part 11 | permission index: 126 rows | [compute-11.md](./compute-11.md) |
-| Compute Engine part 12 | permission index: 117 rows | [compute-12.md](./compute-12.md) |
-| Compute Engine part 13 | permission index: 111 rows | [compute-13.md](./compute-13.md) |
-| Compute Engine part 14 | permission index: 115 rows | [compute-14.md](./compute-14.md) |
-| Compute Engine part 15 | permission index: 107 rows | [compute-15.md](./compute-15.md) |
+| Compute Engine part 9 | permission index: 116 rows | [compute-9.md](./compute-9.md) |
+| Compute Engine part 10 | permission index: 107 rows | [compute-10.md](./compute-10.md) |
+| Compute Engine part 11 | permission index: 132 rows | [compute-11.md](./compute-11.md) |
+| Compute Engine part 12 | permission index: 112 rows | [compute-12.md](./compute-12.md) |
+| Compute Engine part 13 | permission index: 113 rows | [compute-13.md](./compute-13.md) |
+| Compute Engine part 14 | permission index: 111 rows | [compute-14.md](./compute-14.md) |
+| Compute Engine part 15 | permission index: 118 rows | [compute-15.md](./compute-15.md) |
 | Confidential Computing | 4 roles, permission index: 5 rows | [confidentialcomputing.md](./confidentialcomputing.md) |
 | Cluster Director | 3 roles, permission index: 16 rows | [hypercomputecluster.md](./hypercomputecluster.md) |
 | Oracle Database@Google Cloud service agent | 1 role | [oci.md](./oci.md) |

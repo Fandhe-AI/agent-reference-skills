@@ -226,9 +226,7 @@ REQUIRED FLAGS
             selected zone and resource type.
 
             Example: $ gcloud compute future-reservations create
-            ai-training-reservation --zone=us-central1-a --tpu-version=TPU_VERSION
-            --chip-count=16 --no-auto-delete-auto-created-reservations
-            --start-time=START_TIME --duration=DURATION --project=PROJECT_ID
+            ai-training-reservation --zone=us-central1-a --chip-count=16
 
          --workload-type=WORKLOAD_TYPE
             The workload type of the TPU reservation. WORKLOAD_TYPE must be one
@@ -433,6 +431,15 @@ NOTES
         $ gcloud alpha compute future-reservations create
 
         $ gcloud beta compute future-reservations create
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud compute future-reservations create ai-training-reservation \
+    --zone=us-central1-a --tpu-version=TPU_VERSION --chip-count=16 \
+    --no-auto-delete-auto-created-reservations \
+    --start-time=START_TIME --duration=DURATION --project=PROJECT_ID
 ```
 
 ### gcloud compute future-reservations delete
@@ -668,7 +675,7 @@ gcloud compute future-reservations list
 
 ### gcloud compute future-reservations update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`); the example in the `--clear-accelerator` description names the target project and the existing resource with placeholders (`PROJECT_ID`, `FUTURE_RESERVATION`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1299,9 +1306,9 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): the `list` example ("To list all Compute Engine future reservations") passes the positional argument `my-future-reservation`, but the `list` SYNOPSIS takes no positional arguments; the runnable form drops it (use `--filter` to narrow the list).
-- Adapted (not in the official docs): the examples inside the flag descriptions that change resources also use `--project=PROJECT_ID`, and placeholders for existing resources; replace them with your values.
+- Adapted (not in the official docs): the example inside the `--clear-accelerator` description of `update` also uses `--project=PROJECT_ID`, and a placeholder for the existing resource (`FUTURE_RESERVATION`); replace them with your values.
 - Note on the help text: the `--chip-count` description says "such as GPUs or TPUs", but the SYNOPSIS puts `--chip-count` in the `--tpu-version` group; GPUs are specified with `--accelerator`.
-- Adapted (not in the official docs): the `--chip-count` example adds the flags that the SYNOPSIS requires (with placeholders).
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the example in the `--chip-count` description of `create` leaves out flags that the SYNOPSIS requires; the runnable form adds them (with placeholders) and `--project=PROJECT_ID`.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

@@ -141,7 +141,7 @@ skills/gcp-foundation/
 | ロール ID の権限一覧・事前定義ロールを調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | allow policy / deny policy / 変更の反映を理解したい | iam-guides/access-policies | [references/iam-guides/access-policies/README.md](references/iam-guides/access-policies/README.md) |
 | IAM Conditions（期限付き・時間帯・リソース名）を書きたい | iam-guides/conditions | [references/iam-guides/conditions/README.md](references/iam-guides/conditions/README.md) |
-| ロール選択・カスタムロール作成、ロール種別 | iam-guides/roles、iam-guides/role-types | [references/iam-guides/roles/README.md](references/iam-guides/roles/README.md)、[references/iam-guides/role-types/README.md](references/iam-guides/role-types/README.md) |
+| ロール選択・カスタムロール作成、ロール種別、職務別の事前定義ロール（job functions） | iam-guides/roles、iam-guides/role-types | [references/iam-guides/roles/README.md](references/iam-guides/roles/README.md)、[references/iam-guides/role-types/README.md](references/iam-guides/role-types/README.md) |
 | サービスアカウントの概念・作成・権限・鍵・ベストプラクティス | iam-guides/service-account-concepts、service-account-lifecycle、service-accounts、service-account-credentials | [references/iam-guides/service-account-concepts/README.md](references/iam-guides/service-account-concepts/README.md)、[references/iam-guides/service-account-lifecycle/README.md](references/iam-guides/service-account-lifecycle/README.md)、[references/iam-guides/service-accounts/README.md](references/iam-guides/service-accounts/README.md)、[references/iam-guides/service-account-credentials/README.md](references/iam-guides/service-account-credentials/README.md) |
 | サービスエージェントを理解したい | iam-guides/service-agents | [references/iam-guides/service-agents/README.md](references/iam-guides/service-agents/README.md) |
 | Workload Identity Federation（外部 IdP・GitHub Actions・他クラウド・Kubernetes） | iam-guides/workload-identity-federation、federation-credentials、workload-and-workforce-federation | [references/iam-guides/workload-identity-federation/README.md](references/iam-guides/workload-identity-federation/README.md)、[references/iam-guides/federation-credentials/README.md](references/iam-guides/federation-credentials/README.md)、[references/iam-guides/workload-and-workforce-federation/README.md](references/iam-guides/workload-and-workforce-federation/README.md) |
@@ -189,10 +189,11 @@ skills/gcp-foundation/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: ガイドは 2026-11-14（その後に取得・確認したページの日付は各ページの本文と Notes に記載）、gcloud は 2026-11-14 / 2026-12-01 / 2026-12-23、REST・スキーマの Discovery document と IAM ページは 2026-11-14 / 2026-12-23（各ページの Notes に記載）
-- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページを最後に生成・更新した時点を示す。内容に差分が無かったページは再生成していないため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0 と v2.204.1 の表記が混在する
+- 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0 と v2.204.1、IAM の取得日 2026-11-14 と 2026-12-23 の表記が混在する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成（gcloud 593.0.0 / 596.0.1 / Discovery / IAM reference、取得 2026-11-14 / 2026-12-01 / 2026-12-23）
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）
 - ガイドは主要ページの要約で、公式の全ページではない
 - 変更ログ（release notes）と言語別サンプルは未収録（言語別コードは `gcp-client-libraries`）
 - 権限の一括対応表（deny-permissions-support）は収録せず公式 URL を参照する
+- 職務別の事前定義ロール（job functions）9 件は、ロール ID・表示名・説明だけを `iam-guides/role-types/job-function-roles.md` に収録。権限の一覧は未収録（公式 URL と調べ方は同ページ）

@@ -89,7 +89,7 @@ skills/gcp-compute/
     batch/                        # Batch: 概要・ジョブの作成と実行・サンプルジョブ・VM の OS 環境・ネットワーク・認証・再試行・タイムアウト・クォータ
       README.md
       <page>.md
-    cloud-tpu/                    # Cloud TPU: 概要・アーキテクチャ・Compute Engine の TPU・TPU マシンタイプ・TPU VM / MIG の作成・リージョン・TPU7x / v6e・計画
+    cloud-tpu/                    # Cloud TPU: 概要・アーキテクチャ・Compute Engine の TPU・TPU マシンタイプ・TPU VM / MIG の作成・リージョン・TPU7x / v6e / v5p / v5e・計画
       README.md
       <page>.md                   # 例: tpus-in-compute-engine.md
     bare-metal-solution/          # Bare Metal Solution: 概要・計画・セットアップ・IAM・セキュリティ・メンテナンス・SSH 鍵

@@ -48,7 +48,11 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 
 ### `ProjectsSetDefaultNetworkTierRequest`
 
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview, beta)
+
+### `ProjectsSetDefaultNetworkTierRequest` (alpha)
+
+- Version: alpha
 
 ### `ProjectsSetDefaultServiceAccountRequest`
 
@@ -169,7 +173,17 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `Quota`
 
 - A quotas entry.
-- Version: v1 (same fields in beta, alpha)
+- Version: v1
+
+### `Quota` (alpha)
+
+- A quotas entry.
+- Version: alpha
+
+### `Quota` (beta)
+
+- A quotas entry.
+- Version: beta
 
 ### `QuotaExceededInfo`
 
@@ -483,7 +497,12 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 ### `ReservationAffinity`
 
 - Specifies the reservations that this instance can consume from.
-- Version: v1 (same fields in preview, beta, alpha)
+- Version: v1 (same fields in preview)
+
+### `ReservationAffinity` (beta)
+
+- Specifies the reservations that this instance can consume from.
+- Version: beta (same fields in alpha)
 
 ### `ReservationAggregatedList`
 
@@ -576,7 +595,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `project` | Project (definitions by version: [`Project` (v1)](./compute-9.md#project), [`Project` (preview)](#project-preview), [`Project` (beta, alpha)](./compute-9.md#project-beta)) | The project data. The returned Project data does not contain regional or zonal quota usage data. Global quota limits are present. For accurate, real-time quota usage numbers, query the global projects.get (https://cloud.google.com/compute/docs/reference/rest/v1/projects/get) endpoint. |
+| `project` | Project (definitions by version: [`Project` (v1)](./compute-9.md#project), [`Project` (preview)](#project-preview), [`Project` (beta)](./compute-9.md#project-beta), [`Project` (alpha)](./compute-9.md#project-alpha)) | The project data. The returned Project data does not contain regional or zonal quota usage data. Global quota limits are present. For accurate, real-time quota usage numbers, query the global projects.get (https://cloud.google.com/compute/docs/reference/rest/v1/projects/get) endpoint. |
 
 ### `ProjectsDisableXpnResourceRequest` fields
 
@@ -622,6 +641,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `networkTier` | string enum | Default network tier to be set. Values: `FIXED_STANDARD`, `PREMIUM`, `STANDARD`, `STANDARD_OVERRIDES_FIXED_STANDARD`. |
+
+### `ProjectsSetDefaultNetworkTierRequest` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `networkTier` | string enum | Default network tier to be set. Values: `FIXED_STANDARD`, `PREMIUM`, `SELECT`, `STANDARD`, `STANDARD_OVERRIDES_FIXED_STANDARD`. |
 
 ### `ProjectsSetDefaultServiceAccountRequest` fields
 
@@ -1015,6 +1040,24 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `owner` | string | \[Output Only\] Owning resource. This is the resource on which this quota is applied. |
 | `usage` | number (double) | \[Output Only\] Current usage of this metric. |
 
+### `Quota` (alpha) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `limit` | number (double) | \[Output Only\] Quota limit for this metric. |
+| `metric` | string enum | \[Output Only\] Name of the quota metric. Values: `A2_CPUS`, `AFFINITY_GROUPS`, `AMD_S9300_GPUS`, `AUTOSCALERS`, `BACKEND_BUCKETS`, `BACKEND_SERVICES`, `C2D_CPUS`, `C2_CPUS`, `C3_CPUS`, `COMMITMENTS`, `COMMITTED_A2_CPUS`, `COMMITTED_C2D_CPUS`, `COMMITTED_C2_CPUS`, `COMMITTED_C3_CPUS`, `COMMITTED_CPUS`, `COMMITTED_E2_CPUS`, `COMMITTED_LICENSES`, `COMMITTED_LOCAL_SSD_TOTAL_GB`, `COMMITTED_M3_CPUS`, `COMMITTED_MEMORY_OPTIMIZED_CPUS`, `COMMITTED_N2A_CPUS`, `COMMITTED_N2D_CPUS`, `COMMITTED_N2_CPUS`, `COMMITTED_NVIDIA_A100_80GB_GPUS`, `COMMITTED_NVIDIA_A100_GPUS`, `COMMITTED_NVIDIA_H100_GPUS`, `COMMITTED_NVIDIA_K80_GPUS`, `COMMITTED_NVIDIA_L4_GPUS`, `COMMITTED_NVIDIA_P100_GPUS`, `COMMITTED_NVIDIA_P4_GPUS`, `COMMITTED_NVIDIA_T4_GPUS`, `COMMITTED_NVIDIA_V100_GPUS`, `COMMITTED_T2A_CPUS`, `COMMITTED_T2D_CPUS`, `COMMITTED_Z3_CPUS`, `CPUS`, `CPUS_ALL_REGIONS`, `DISKS_TOTAL_GB`, `E2_CPUS`, `EXTERNAL_MANAGED_FORWARDING_RULES`, `EXTERNAL_NETWORK_LB_FORWARDING_RULES`, `EXTERNAL_PROTOCOL_FORWARDING_RULES`, `EXTERNAL_VPN_GATEWAYS`, `FIREWALLS`, `FORWARDING_RULES`, `GLOBAL_EXTERNAL_MANAGED_BACKEND_SERVICES`, `GLOBAL_EXTERNAL_MANAGED_FORWARDING_RULES`, `GLOBAL_EXTERNAL_PROXY_LB_BACKEND_SERVICES`, `GLOBAL_INTERNAL_ADDRESSES`, `GLOBAL_INTERNAL_MANAGED_BACKEND_SERVICES`, `GLOBAL_INTERNAL_TRAFFIC_DIRECTOR_BACKEND_SERVICES`, `GPUS_ALL_REGIONS`, `HDB_TOTAL_GB`, `HDB_TOTAL_IOPS`, `HDB_TOTAL_THROUGHPUT`, `HEALTH_CHECKS`, `IMAGES`, `INSTANCES`, `INSTANCE_GROUPS`, `INSTANCE_GROUP_MANAGERS`, `INSTANCE_TEMPLATES`, `INTERCONNECTS`, `INTERCONNECT_ATTACHMENTS_PER_REGION`, `INTERCONNECT_ATTACHMENTS_TOTAL_MBPS`, `INTERCONNECT_TOTAL_GBPS`, `INTERNAL_ADDRESSES`, `INTERNAL_TRAFFIC_DIRECTOR_FORWARDING_RULES`, `IN_PLACE_SNAPSHOTS`, `IN_USE_ADDRESSES`, `IN_USE_BACKUP_SCHEDULES`, `IN_USE_MAINTENANCE_WINDOWS`, `IN_USE_SNAPSHOT_SCHEDULES`, `LOCAL_SSD_TOTAL_GB`, `M1_CPUS`, `M2_CPUS`, `M3_CPUS`, `MACHINE_IMAGES`, `N2A_CPUS`, `N2D_CPUS`, `N2_CPUS`, `NETWORKS`, `NETWORK_ATTACHMENTS`, `NETWORK_ENDPOINT_GROUPS`, `NETWORK_FIREWALL_POLICIES`, `NET_LB_SECURITY_POLICIES_PER_REGION`, `NET_LB_SECURITY_POLICY_RULES_PER_REGION`, `NET_LB_SECURITY_POLICY_RULE_ATTRIBUTES_PER_REGION`, `NODE_GROUPS`, `NODE_TEMPLATES`, `NVIDIA_A100_80GB_GPUS`, `NVIDIA_A100_GPUS`, `NVIDIA_K80_GPUS`, `NVIDIA_L4_GPUS`, `NVIDIA_P100_GPUS`, `NVIDIA_P100_VWS_GPUS`, `NVIDIA_P4_GPUS`, `NVIDIA_P4_VWS_GPUS`, `NVIDIA_T4_GPUS`, `NVIDIA_T4_VWS_GPUS`, `NVIDIA_V100_GPUS`, `PACKET_MIRRORINGS`, `PD_EXTREME_TOTAL_PROVISIONED_IOPS`, `PREEMPTIBLE_CPUS`, `PREEMPTIBLE_LOCAL_SSD_GB`, `PREEMPTIBLE_NVIDIA_A100_80GB_GPUS`, `PREEMPTIBLE_NVIDIA_A100_GPUS`, `PREEMPTIBLE_NVIDIA_H100_GPUS`, `PREEMPTIBLE_NVIDIA_K80_GPUS`, `PREEMPTIBLE_NVIDIA_L4_GPUS`, `PREEMPTIBLE_NVIDIA_P100_GPUS`, `PREEMPTIBLE_NVIDIA_P100_VWS_GPUS`, `PREEMPTIBLE_NVIDIA_P4_GPUS`, `PREEMPTIBLE_NVIDIA_P4_VWS_GPUS`, `PREEMPTIBLE_NVIDIA_T4_GPUS`, `PREEMPTIBLE_NVIDIA_T4_VWS_GPUS`, `PREEMPTIBLE_NVIDIA_V100_GPUS`, `PREEMPTIBLE_TPU_LITE_DEVICE_V4`, `PREEMPTIBLE_TPU_LITE_DEVICE_V5`, `PREEMPTIBLE_TPU_LITE_PODSLICE_V5`, `PREEMPTIBLE_TPU_PODSLICE_V4`, `PRIVATE_V6_ACCESS_SUBNETWORKS`, `PSC_ILB_CONSUMER_FORWARDING_RULES_PER_PRODUCER_NETWORK`, `PSC_INTERNAL_LB_FORWARDING_RULES`, `PUBLIC_ADVERTISED_PREFIXES`, `PUBLIC_DELEGATED_PREFIXES`, `QUEUED_RESOURCES`, `REGIONAL_AUTOSCALERS`, `REGIONAL_EXTERNAL_MANAGED_BACKEND_SERVICES`, `REGIONAL_EXTERNAL_NETWORK_LB_BACKEND_SERVICES`, `REGIONAL_INSTANCE_GROUP_MANAGERS`, `REGIONAL_INTERNAL_LB_BACKEND_SERVICES`, `REGIONAL_INTERNAL_MANAGED_BACKEND_SERVICES`, `REGIONAL_INTERNAL_TRAFFIC_DIRECTOR_BACKEND_SERVICES`, `REGION_EXTERNAL_MANAGED_BACKEND_BUCKETS`, `REGION_INTERNAL_MANAGED_BACKEND_BUCKETS`, `RESERVATIONS`, `RESOURCE_POLICIES`, `ROUTERS`, `ROUTES`, `SECURITY_POLICIES`, `SECURITY_POLICIES_PER_REGION`, `SECURITY_POLICY_ADVANCED_RULES_PER_REGION`, `SECURITY_POLICY_CEVAL_RULES`, `SECURITY_POLICY_RULES`, `SECURITY_POLICY_RULES_PER_REGION`, `SERVICE_ATTACHMENTS`, `SNAPSHOTS`, `SSD_TOTAL_GB`, `SSL_CERTIFICATES`, `SSL_POLICIES`, `STATIC_ADDRESSES`, `STATIC_BYOIP_ADDRESSES`, `STATIC_EXTERNAL_IPV6_ADDRESS_RANGES`, `SUBNETWORKS`, `T2A_CPUS`, `T2D_CPUS`, `TARGET_HTTPS_PROXIES`, `TARGET_HTTP_PROXIES`, `TARGET_INSTANCES`, `TARGET_POOLS`, `TARGET_SSL_PROXIES`, `TARGET_TCP_PROXIES`, `TARGET_VPN_GATEWAYS`, `TPU_LITE_DEVICE_V4`, `TPU_LITE_DEVICE_V5`, `TPU_LITE_PODSLICE_V5`, `TPU_PODSLICE_V4`, `URL_MAPS`, `VARIABLE_IPV6_PUBLIC_DELEGATED_PREFIXES`, `VPN_GATEWAYS`, `VPN_TUNNELS`, `XPN_SERVICE_PROJECTS`. |
+| `owner` | string | \[Output Only\] Owning resource. This is the resource on which this quota is applied. |
+| `usage` | number (double) | \[Output Only\] Current usage of this metric. |
+
+### `Quota` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `limit` | number (double) | \[Output Only\] Quota limit for this metric. |
+| `metric` | string enum | \[Output Only\] Name of the quota metric. Values: `A2_CPUS`, `AFFINITY_GROUPS`, `AUTOSCALERS`, `BACKEND_BUCKETS`, `BACKEND_SERVICES`, `C2D_CPUS`, `C2_CPUS`, `C3_CPUS`, `COMMITMENTS`, `COMMITTED_A2_CPUS`, `COMMITTED_C2D_CPUS`, `COMMITTED_C2_CPUS`, `COMMITTED_C3_CPUS`, `COMMITTED_CPUS`, `COMMITTED_E2_CPUS`, `COMMITTED_LICENSES`, `COMMITTED_LOCAL_SSD_TOTAL_GB`, `COMMITTED_M3_CPUS`, `COMMITTED_MEMORY_OPTIMIZED_CPUS`, `COMMITTED_N2A_CPUS`, `COMMITTED_N2D_CPUS`, `COMMITTED_N2_CPUS`, `COMMITTED_NVIDIA_A100_80GB_GPUS`, `COMMITTED_NVIDIA_A100_GPUS`, `COMMITTED_NVIDIA_H100_GPUS`, `COMMITTED_NVIDIA_K80_GPUS`, `COMMITTED_NVIDIA_L4_GPUS`, `COMMITTED_NVIDIA_P100_GPUS`, `COMMITTED_NVIDIA_P4_GPUS`, `COMMITTED_NVIDIA_T4_GPUS`, `COMMITTED_NVIDIA_V100_GPUS`, `COMMITTED_T2A_CPUS`, `COMMITTED_T2D_CPUS`, `COMMITTED_Z3_CPUS`, `CPUS`, `CPUS_ALL_REGIONS`, `DISKS_TOTAL_GB`, `E2_CPUS`, `EXTERNAL_MANAGED_FORWARDING_RULES`, `EXTERNAL_NETWORK_LB_FORWARDING_RULES`, `EXTERNAL_PROTOCOL_FORWARDING_RULES`, `EXTERNAL_VPN_GATEWAYS`, `FIREWALLS`, `FORWARDING_RULES`, `GLOBAL_EXTERNAL_MANAGED_BACKEND_SERVICES`, `GLOBAL_EXTERNAL_MANAGED_FORWARDING_RULES`, `GLOBAL_EXTERNAL_PROXY_LB_BACKEND_SERVICES`, `GLOBAL_INTERNAL_ADDRESSES`, `GLOBAL_INTERNAL_MANAGED_BACKEND_SERVICES`, `GLOBAL_INTERNAL_TRAFFIC_DIRECTOR_BACKEND_SERVICES`, `GPUS_ALL_REGIONS`, `HDB_TOTAL_GB`, `HDB_TOTAL_IOPS`, `HDB_TOTAL_THROUGHPUT`, `HEALTH_CHECKS`, `IMAGES`, `INSTANCES`, `INSTANCE_GROUPS`, `INSTANCE_GROUP_MANAGERS`, `INSTANCE_TEMPLATES`, `INTERCONNECTS`, `INTERCONNECT_ATTACHMENTS_PER_REGION`, `INTERCONNECT_ATTACHMENTS_TOTAL_MBPS`, `INTERCONNECT_TOTAL_GBPS`, `INTERNAL_ADDRESSES`, `INTERNAL_TRAFFIC_DIRECTOR_FORWARDING_RULES`, `IN_PLACE_SNAPSHOTS`, `IN_USE_ADDRESSES`, `IN_USE_BACKUP_SCHEDULES`, `IN_USE_SNAPSHOT_SCHEDULES`, `LOCAL_SSD_TOTAL_GB`, `M1_CPUS`, `M2_CPUS`, `M3_CPUS`, `MACHINE_IMAGES`, `N2A_CPUS`, `N2D_CPUS`, `N2_CPUS`, `NETWORKS`, `NETWORK_ATTACHMENTS`, `NETWORK_ENDPOINT_GROUPS`, `NETWORK_FIREWALL_POLICIES`, `NET_LB_SECURITY_POLICIES_PER_REGION`, `NET_LB_SECURITY_POLICY_RULES_PER_REGION`, `NET_LB_SECURITY_POLICY_RULE_ATTRIBUTES_PER_REGION`, `NODE_GROUPS`, `NODE_TEMPLATES`, `NVIDIA_A100_80GB_GPUS`, `NVIDIA_A100_GPUS`, `NVIDIA_K80_GPUS`, `NVIDIA_L4_GPUS`, `NVIDIA_P100_GPUS`, `NVIDIA_P100_VWS_GPUS`, `NVIDIA_P4_GPUS`, `NVIDIA_P4_VWS_GPUS`, `NVIDIA_T4_GPUS`, `NVIDIA_T4_VWS_GPUS`, `NVIDIA_V100_GPUS`, `PACKET_MIRRORINGS`, `PD_EXTREME_TOTAL_PROVISIONED_IOPS`, `PREEMPTIBLE_CPUS`, `PREEMPTIBLE_LOCAL_SSD_GB`, `PREEMPTIBLE_NVIDIA_A100_80GB_GPUS`, `PREEMPTIBLE_NVIDIA_A100_GPUS`, `PREEMPTIBLE_NVIDIA_H100_GPUS`, `PREEMPTIBLE_NVIDIA_K80_GPUS`, `PREEMPTIBLE_NVIDIA_L4_GPUS`, `PREEMPTIBLE_NVIDIA_P100_GPUS`, `PREEMPTIBLE_NVIDIA_P100_VWS_GPUS`, `PREEMPTIBLE_NVIDIA_P4_GPUS`, `PREEMPTIBLE_NVIDIA_P4_VWS_GPUS`, `PREEMPTIBLE_NVIDIA_T4_GPUS`, `PREEMPTIBLE_NVIDIA_T4_VWS_GPUS`, `PREEMPTIBLE_NVIDIA_V100_GPUS`, `PREEMPTIBLE_TPU_LITE_DEVICE_V5`, `PREEMPTIBLE_TPU_LITE_PODSLICE_V5`, `PREEMPTIBLE_TPU_PODSLICE_V4`, `PRIVATE_V6_ACCESS_SUBNETWORKS`, `PSC_ILB_CONSUMER_FORWARDING_RULES_PER_PRODUCER_NETWORK`, `PSC_INTERNAL_LB_FORWARDING_RULES`, `PUBLIC_ADVERTISED_PREFIXES`, `PUBLIC_DELEGATED_PREFIXES`, `REGIONAL_AUTOSCALERS`, `REGIONAL_EXTERNAL_MANAGED_BACKEND_SERVICES`, `REGIONAL_EXTERNAL_NETWORK_LB_BACKEND_SERVICES`, `REGIONAL_INSTANCE_GROUP_MANAGERS`, `REGIONAL_INTERNAL_LB_BACKEND_SERVICES`, `REGIONAL_INTERNAL_MANAGED_BACKEND_SERVICES`, `REGIONAL_INTERNAL_TRAFFIC_DIRECTOR_BACKEND_SERVICES`, `RESERVATIONS`, `RESOURCE_POLICIES`, `ROUTERS`, `ROUTES`, `SECURITY_POLICIES`, `SECURITY_POLICIES_PER_REGION`, `SECURITY_POLICY_ADVANCED_RULES_PER_REGION`, `SECURITY_POLICY_CEVAL_RULES`, `SECURITY_POLICY_RULES`, `SECURITY_POLICY_RULES_PER_REGION`, `SERVICE_ATTACHMENTS`, `SNAPSHOTS`, `SSD_TOTAL_GB`, `SSL_CERTIFICATES`, `SSL_POLICIES`, `STATIC_ADDRESSES`, `STATIC_BYOIP_ADDRESSES`, `STATIC_EXTERNAL_IPV6_ADDRESS_RANGES`, `SUBNETWORKS`, `T2A_CPUS`, `T2D_CPUS`, `TARGET_HTTPS_PROXIES`, `TARGET_HTTP_PROXIES`, `TARGET_INSTANCES`, `TARGET_POOLS`, `TARGET_SSL_PROXIES`, `TARGET_TCP_PROXIES`, `TARGET_VPN_GATEWAYS`, `TPU_LITE_DEVICE_V5`, `TPU_LITE_PODSLICE_V5`, `TPU_PODSLICE_V4`, `URL_MAPS`, `VARIABLE_IPV6_PUBLIC_DELEGATED_PREFIXES`, `VPN_GATEWAYS`, `VPN_TUNNELS`, `XPN_SERVICE_PROJECTS`. |
+| `owner` | string | \[Output Only\] Owning resource. This is the resource on which this quota is applied. |
+| `usage` | number (double) | \[Output Only\] Current usage of this metric. |
+
 ### `QuotaExceededInfo` fields
 
 | Field | Type | Description |
@@ -1061,7 +1104,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Alwayscompute#recoverableSnapshotAggregatedList for aggregated lists of recoverablesnapshots. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1079,7 +1122,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. \[Output Only\] Type of resource. Alwayscompute#recoverableSnapshotList for lists of recoverablesnapshots. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1175,7 +1218,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `quotaStatusWarning.data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
 | `quotaStatusWarning.data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
 | `quotaStatusWarning.message` | string | \[Output Only\] A human-readable description of the warning code. |
-| `quotas` | `array<Quota>` | \[Output Only\] Quotas assigned to this region. |
+| `quotas` | `array<Quota>` (definitions by version: [`Quota` (v1)](#quota), [`Quota` (beta)](#quota-beta)) | \[Output Only\] Quotas assigned to this region. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `status` | string enum | \[Output Only\] Status of the region, either UP orDOWN. Values: `DOWN`, `UP`. |
 | `supportsPzs` | boolean | Output only. \[Output Only\] Reserved for future use. |
@@ -1197,7 +1240,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `quotaStatusWarning.data[].key` | string | \[Output Only\] A key that provides more detail on the warning being returned. For example, for warnings where there are no results in a list request for a particular zone, this key might be scope and the key value might be the zone name. Other examples might be a key indicating a deprecated resource and a suggested replacement, or a warning about invalid network settings (for example, if an instance attempts to perform IP forwarding but is not enabled for IP forwarding). |
 | `quotaStatusWarning.data[].value` | string | \[Output Only\] A warning data value corresponding to the key. |
 | `quotaStatusWarning.message` | string | \[Output Only\] A human-readable description of the warning code. |
-| `quotas` | `array<Quota>` | \[Output Only\] Quotas assigned to this region. |
+| `quotas` | `array<Quota>` (definition for this version: [`Quota` (alpha)](#quota-alpha)) | \[Output Only\] Quotas assigned to this region. |
 | `selfLink` | string | \[Output Only\] Server-defined URL for the resource. |
 | `selfLinkWithId` | string | Output only. \[Output Only\] Server-defined URL for this resource with the resource id. |
 | `status` | string enum | \[Output Only\] Status of the region, either UP orDOWN. Values: `DOWN`, `UP`. |
@@ -1361,7 +1404,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `kind` | string | Output only. Type of the resource. Alwayscompute#regionInstanceGroupManagerResizeRequestList for a list of Resize Requests. |
 | `nextPageToken` | string | Output only. This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. Unreachable resources. |
 | `warning` | object | Output only. Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1558,7 +1601,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `id` | string | \[Output Only\] Unique identifier for the resource; defined by the server. |
-| `items` | `array<Region>` (definitions by version: [`Region` (v1, beta)](#region), [`Region` (preview)](#region-preview), [`Region` (alpha)](#region-alpha)) | A list of Region resources. |
+| `items` | `array<Region>` (definitions by version: [`Region` (v1, beta)](./compute-10.md#region), [`Region` (preview)](./compute-10.md#region-preview), [`Region` (alpha)](./compute-10.md#region-alpha)) | A list of Region resources. |
 | `kind` | string | Output only. \[Output Only\] Type of resource. Always compute#regionList for lists of regions. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
@@ -1661,7 +1704,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `items` | `array<ReliabilityRisk>` | A list of ReliabilityRisk resources. |
 | `nextPageToken` | string | \[Output Only\] This token allows you to get the next page of results for list requests. If the number of results is larger thanmaxResults, use the nextPageToken as a value for the query parameter pageToken in the next list request. Subsequent list requests will have their own nextPageToken to continue paging through the results. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
-| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. end_interface: MixerListResponseWithEtagBuilder |
+| `unreachables` | `array<string>` | Output only. \[Output Only\] Unreachable resources. |
 | `warning` | object | \[Output Only\] Informational warning message. |
 | `warning.code` | string enum | \[Output Only\] A warning code, if applicable. For example, Compute Engine returns NO_RESULTS_ON_PAGE if there are no results in the response. Values: `CLEANUP_FAILED`, `DEPRECATED_RESOURCE_USED`, `DEPRECATED_TYPE_USED`, `DISK_SIZE_LARGER_THAN_IMAGE_SIZE`, `EXPERIMENTAL_TYPE_USED`, `EXTERNAL_API_WARNING`, `FIELD_VALUE_OVERRIDEN` (deprecated, see Notes), `INJECTED_KERNELS_DEPRECATED`, `INVALID_HEALTH_CHECK_FOR_DYNAMIC_WIEGHTED_LB`, `LARGE_DEPLOYMENT_WARNING`, `LIST_OVERHEAD_QUOTA_EXCEED`, `MISSING_TYPE_DEPENDENCY`, `NEXT_HOP_ADDRESS_NOT_ASSIGNED`, `NEXT_HOP_CANNOT_IP_FORWARD`, `NEXT_HOP_INSTANCE_HAS_NO_IPV6_INTERFACE`, `NEXT_HOP_INSTANCE_NOT_FOUND`, `NEXT_HOP_INSTANCE_NOT_ON_NETWORK`, `NEXT_HOP_NOT_RUNNING`, `NOT_CRITICAL_ERROR`, `NO_RESULTS_ON_PAGE`, `PARTIAL_SUCCESS`, `QUOTA_INFO_UNAVAILABLE`, `REQUIRED_TOS_AGREEMENT`, `RESOURCE_IN_USE_BY_OTHER_RESOURCE_WARNING`, `RESOURCE_NOT_DELETED`, `SCHEMA_VALIDATION_IGNORED`, `SINGLE_INSTANCE_PROPERTY_TEMPLATE`, `UNDECLARED_PROPERTIES`, `UNREACHABLE`. |
 | `warning.data` | `array<object>` | \[Output Only\] Metadata about this warning in key: value format. For example: "data": \[ { "key": "scope", "value": "zones/us-east1-d" }\] |
@@ -1695,7 +1738,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `advancedDeploymentControl` | ReservationAdvancedDeploymentControl | Advanced control for cluster management, applicable only to DENSE deployment type reservations. |
-| `aggregateReservation` | AllocationAggregateReservation (definition for this version: [`AllocationAggregateReservation` (v1, preview)](./compute-1.md#allocationaggregatereservation)) | Reservation for aggregated resources, providing shape flexibility. |
+| `aggregateReservation` | AllocationAggregateReservation (definitions by version: [`AllocationAggregateReservation` (v1)](./compute-1.md#allocationaggregatereservation), [`AllocationAggregateReservation` (preview)](./compute-1.md#allocationaggregatereservation-preview)) | Reservation for aggregated resources, providing shape flexibility. |
 | `commitment` | string | Output only. \[Output Only\] Full or partial URL to a parent commitment. This field displays for reservations that are tied to a commitment. |
 | `confidentialComputeType` | string enum | — Values: `CONFIDENTIAL_COMPUTE_TYPE_BMSAI`, `CONFIDENTIAL_COMPUTE_TYPE_TDX`, `CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED`. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
@@ -1729,7 +1772,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `advancedDeploymentControl` | ReservationAdvancedDeploymentControl | Advanced control for cluster management, applicable only to DENSE deployment type reservations. |
-| `aggregateReservation` | AllocationAggregateReservation (definition for this version: [`AllocationAggregateReservation` (beta, alpha)](./compute-1.md#allocationaggregatereservation-beta)) | Reservation for aggregated resources, providing shape flexibility. |
+| `aggregateReservation` | AllocationAggregateReservation (definition for this version: [`AllocationAggregateReservation` (alpha)](./compute-1.md#allocationaggregatereservation-alpha)) | Reservation for aggregated resources, providing shape flexibility. |
 | `commitment` | string | Output only. \[Output Only\] Full or partial URL to a parent commitment. This field displays for reservations that are tied to a commitment. |
 | `confidentialComputeType` | string enum | — Values: `CONFIDENTIAL_COMPUTE_TYPE_BMSAI`, `CONFIDENTIAL_COMPUTE_TYPE_TDX`, `CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED`. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
@@ -1764,7 +1807,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `advancedDeploymentControl` | ReservationAdvancedDeploymentControl | Advanced control for cluster management, applicable only to DENSE deployment type reservations. |
-| `aggregateReservation` | AllocationAggregateReservation (definition for this version: [`AllocationAggregateReservation` (beta, alpha)](./compute-1.md#allocationaggregatereservation-beta)) | Reservation for aggregated resources, providing shape flexibility. |
+| `aggregateReservation` | AllocationAggregateReservation (definition for this version: [`AllocationAggregateReservation` (beta)](./compute-1.md#allocationaggregatereservation-beta)) | Reservation for aggregated resources, providing shape flexibility. |
 | `commitment` | string | Output only. \[Output Only\] Full or partial URL to a parent commitment. This field displays for reservations that are tied to a commitment. |
 | `confidentialComputeType` | string enum | — Values: `CONFIDENTIAL_COMPUTE_TYPE_BMSAI`, `CONFIDENTIAL_COMPUTE_TYPE_TDX`, `CONFIDENTIAL_COMPUTE_TYPE_UNSPECIFIED`. |
 | `creationTimestamp` | string | Output only. \[Output Only\] Creation timestamp inRFC3339 text format. |
@@ -1804,6 +1847,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `consumeReservationType` | string enum | Specifies the type of reservation from which this instance can consume resources: ANY_RESERVATION (default),SPECIFIC_RESERVATION, or NO_RESERVATION. See Consuming reserved instances for examples. Values: `ANY_RESERVATION`, `NO_RESERVATION`, `SPECIFIC_RESERVATION`, `UNSPECIFIED`. |
+| `key` | string | Corresponds to the label key of a reservation resource. To target aSPECIFIC_RESERVATION by name, specifygoogleapis.com/reservation-name as the key and specify the name of your reservation as its value. |
+| `values` | `array<string>` | Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. |
+
+### `ReservationAffinity` (beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `consumeReservationType` | string enum | Specifies the type of reservation from which this instance can consume resources: ANY_RESERVATION (default),SPECIFIC_RESERVATION, or NO_RESERVATION. See Consuming reserved instances for examples. Values: `ANY_RESERVATION`, `ANY_RESERVATION_THEN_FAIL`, `NO_RESERVATION`, `SPECIFIC_RESERVATION`, `SPECIFIC_THEN_ANY_RESERVATION`, `SPECIFIC_THEN_NO_RESERVATION`, `UNSPECIFIED`. |
 | `key` | string | Corresponds to the label key of a reservation resource. To target aSPECIFIC_RESERVATION by name, specifygoogleapis.com/reservation-name as the key and specify the name of your reservation as its value. |
 | `values` | `array<string>` | Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. |
 
@@ -1892,7 +1943,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261026) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, preview, beta, alpha of `compute` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/compute.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v1 (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.v1.json, preview (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.preview.json, beta (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.beta.json, alpha (revision 20261130) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/compute.alpha.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Fields of an inline object (a field whose Discovery definition has its own `properties`) are listed as `parent.child` rows below the parent row; `[]` marks the elements of an array, for example `access[].role`.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
