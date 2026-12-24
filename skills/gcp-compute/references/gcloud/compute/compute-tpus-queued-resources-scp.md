@@ -74,10 +74,15 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      [[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]
-        Specifies the files to copy.
+        Local or remote file and directory paths to copy. Multiple source paths
+        can be specified as a space-separated list. Remote source paths must be
+        formatted as [USER@]INSTANCE:SRC.
 
      [[USER@]INSTANCE:]DEST
-        Specifies a destination for the source files.
+        Target file or directory path where the copied source files are saved.
+        Can be a local file system path or a remote path on a TPU node within
+        the queued resource formatted as [USER@]INSTANCE:DEST (for example,
+        ubuntu@my-queued-resource:/workspace/data).
 
 FLAGS
      --batch-size=BATCH_SIZE; default=64
@@ -93,20 +98,21 @@ FLAGS
         value will be treated as ``--batch-size=all``.
 
      --compress
-        Enable compression.
+        If set, enables SSH/SCP data compression for the file transfer between
+        the local machine and the TPU nodes of the queued resource.
 
      --dry-run
         Print the equivalent scp/ssh command that would be run to stdout,
         instead of executing it.
 
      --force-key-file-overwrite
-        If enabled, the gcloud command-line tool will regenerate and overwrite
-        the files associated with a broken SSH key without asking for
-        confirmation in both interactive and non-interactive environments.
+        If set, regenerates and overwrites the files associated with a broken
+        SSH key without asking for confirmation in both interactive and
+        non-interactive environments.
 
-        If disabled, the files associated with a broken SSH key will not be
-        regenerated and will fail in both interactive and non-interactive
-        environments.
+        If disabled using --no-force-key-file-overwrite, the files associated
+        with a broken SSH key are not regenerated and the command fails in both
+        interactive and non-interactive environments.
 
      --node=NODE; default="0"
         TPU node(s) to connect to. The supported value is a single 0-based
@@ -125,7 +131,8 @@ FLAGS
         specific ssh/scp features.
 
      --recurse
-        Upload directories recursively.
+        If set, transfers directories and all nested subdirectories
+        recursively. Required when copying a directory.
 
      --scp-flag=SCP_FLAG
         Additional flags to be passed to scp(1). This flag may be repeated.
@@ -250,15 +257,15 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud compute tpus queued-resources scp` | `[[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | Specifies the files to copy. |
-| `gcloud compute tpus queued-resources scp` | `[[USER@]INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Specifies a destination for the source files. |
+| `gcloud compute tpus queued-resources scp` | `[[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | Local or remote file and directory paths to copy. |
+| `gcloud compute tpus queued-resources scp` | `[[USER@]INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Target file or directory path where the copied source files are saved. |
 | `gcloud compute tpus queued-resources scp` | `--batch-size=BATCH_SIZE` | FLAGS | Batch size for simultaneous command execution on the client's side. Default: 64. |
-| `gcloud compute tpus queued-resources scp` | `--compress` | FLAGS | Enable compression. |
+| `gcloud compute tpus queued-resources scp` | `--compress` | FLAGS | If set, enables SSH/SCP data compression for the file transfer between the local machine and the TPU nodes of the queued resource. |
 | `gcloud compute tpus queued-resources scp` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
-| `gcloud compute tpus queued-resources scp` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
+| `gcloud compute tpus queued-resources scp` | `--force-key-file-overwrite` | FLAGS | If set, regenerates and overwrites the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
 | `gcloud compute tpus queued-resources scp` | `--node=NODE` | FLAGS | TPU node(s) to connect to. Default: "0". |
 | `gcloud compute tpus queued-resources scp` | `--plain` | FLAGS | Suppress the automatic addition of ssh(1)/scp(1) flags. |
-| `gcloud compute tpus queued-resources scp` | `--recurse` | FLAGS | Upload directories recursively. |
+| `gcloud compute tpus queued-resources scp` | `--recurse` | FLAGS | If set, transfers directories and all nested subdirectories recursively. |
 | `gcloud compute tpus queued-resources scp` | `--scp-flag=SCP_FLAG` | FLAGS | Additional flags to be passed to scp(1). |
 | `gcloud compute tpus queued-resources scp` | `--ssh-key-file=SSH_KEY_FILE` | FLAGS | The path to the SSH key file. |
 | `gcloud compute tpus queued-resources scp` | `--strict-host-key-checking=STRICT_HOST_KEY_CHECKING` | FLAGS | Override the default behavior of StrictHostKeyChecking for the connection. |
@@ -271,9 +278,9 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `scp` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/tpus/queued-resources/scp (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

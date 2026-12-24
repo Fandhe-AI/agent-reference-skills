@@ -6,4 +6,4 @@
 | gcloud bms | 81 commands across release tracks | [bms/README.md](./bms/README.md) |
 | gcloud cluster-director | 31 commands across release tracks | [cluster-director/README.md](./cluster-director/README.md) |
 | gcloud compute | 2896 commands across release tracks | [compute/README.md](./compute/README.md) |
-| gcloud oracle-database | 109 commands across release tracks | [oracle-database/README.md](./oracle-database/README.md) |
+| gcloud oracle-database | 113 commands across release tracks | [oracle-database/README.md](./oracle-database/README.md) |
