@@ -183,7 +183,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `POST https://iam.googleapis.com/v1/{+parent}/scimTenants`
-- Gemini Enterprise only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.
+- Gemini Enterprise and Looker only. Creates a new WorkforcePoolProviderScimTenant in a WorkforcePoolProvider. You cannot reuse the name of a deleted SCIM tenant until 30 days after deletion.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimTenant`; Response: `WorkforcePoolProviderScimTenant`
 
@@ -191,7 +191,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `DELETE https://iam.googleapis.com/v1/{+name}`
-- Gemini Enterprise only. Deletes a WorkforcePoolProviderScimTenant. You can undelete a SCIM tenant for 30 days. After 30 days, deletion is permanent. You cannot update deleted SCIM tenants. However, you can view and list them.
+- Gemini Enterprise and Looker only. Deletes a WorkforcePoolProviderScimTenant. You can undelete a SCIM tenant for 30 days. After 30 days, deletion is permanent. You cannot update deleted SCIM tenants. However, you can view and list them.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimTenant`
 
@@ -199,7 +199,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `GET https://iam.googleapis.com/v1/{+name}`
-- Gemini Enterprise only. Gets an individual WorkforcePoolProviderScimTenant.
+- Gemini Enterprise and Looker only. Gets an individual WorkforcePoolProviderScimTenant.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimTenant`
 
@@ -215,7 +215,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `GET https://iam.googleapis.com/v1/{+parent}/scimTenants`
-- Gemini Enterprise only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted SCIM tenants are also listed.
+- Gemini Enterprise and Looker only. Lists all non-deleted WorkforcePoolProviderScimTenants in a WorkforcePoolProvider. If `show_deleted` is set to `true`, then deleted SCIM tenants are also listed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkforcePoolProviderScimTenantsResponse`
 
@@ -223,7 +223,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `PATCH https://iam.googleapis.com/v1/{+name}`
-- Gemini Enterprise only. Updates an existing WorkforcePoolProviderScimTenant.
+- Gemini Enterprise and Looker only. Updates an existing WorkforcePoolProviderScimTenant.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimTenant`; Response: `WorkforcePoolProviderScimTenant`
 
@@ -247,7 +247,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `POST https://iam.googleapis.com/v1/{+parent}/tokens`
-- Gemini Enterprise only. Creates a new WorkforcePoolProviderScimToken in a WorkforcePoolProviderScimTenant. You cannot reuse the name of a deleted SCIM token until 30 days after deletion.
+- Gemini Enterprise and Looker only. Creates a new WorkforcePoolProviderScimToken in a WorkforcePoolProviderScimTenant. You cannot reuse the name of a deleted SCIM token until 30 days after deletion.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimToken`; Response: `WorkforcePoolProviderScimToken`
 
@@ -255,7 +255,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `DELETE https://iam.googleapis.com/v1/{+name}`
-- Gemini Enterprise only. Deletes a WorkforcePoolProviderScimToken. You can undelete a SCIM token for 30 days. After 30 days, the SCIM token is permanently deleted. You cannot update deleted SCIM tokens, however, you can view and list them.
+- Gemini Enterprise and Looker only. Deletes a WorkforcePoolProviderScimToken. You can undelete a SCIM token for 30 days. After 30 days, the SCIM token is permanently deleted. You cannot update deleted SCIM tokens, however, you can view and list them.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimToken`
 
@@ -263,7 +263,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `GET https://iam.googleapis.com/v1/{+name}`
-- Gemini Enterprise only. Gets an individual WorkforcePoolProviderScimToken.
+- Gemini Enterprise and Looker only. Gets an individual WorkforcePoolProviderScimToken.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `WorkforcePoolProviderScimToken`
 
@@ -271,7 +271,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `GET https://iam.googleapis.com/v1/{+parent}/tokens`
-- Gemini Enterprise only. Lists all non-deleted WorkforcePoolProviderScimTokenss in a WorkforcePoolProviderScimTenant. If `show_deleted` is set to `true`, then deleted SCIM tokens are also listed.
+- Gemini Enterprise and Looker only. Lists all non-deleted WorkforcePoolProviderScimTokenss in a WorkforcePoolProviderScimTenant. If `show_deleted` is set to `true`, then deleted SCIM tokens are also listed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `ListWorkforcePoolProviderScimTokensResponse`
 
@@ -279,7 +279,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `PATCH https://iam.googleapis.com/v1/{+name}`
-- Gemini Enterprise only. Updates an existing WorkforcePoolProviderScimToken.
+- Gemini Enterprise and Looker only. Updates an existing WorkforcePoolProviderScimToken.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `WorkforcePoolProviderScimToken`; Response: `WorkforcePoolProviderScimToken`
 
@@ -287,7 +287,7 @@ Base URL: `https://iam.googleapis.com`. Methods are listed by `id`; the `Version
 
 - Versions: v1
 - `POST https://iam.googleapis.com/v1/{+name}:undelete`
-- Gemini Enterprise only. Undeletes a WorkforcePoolProviderScimTenant, that was deleted fewer than 30 days ago.
+- Gemini Enterprise and Looker only. Undeletes a WorkforcePoolProviderScimTenant, that was deleted fewer than 30 days ago.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `UndeleteWorkforcePoolProviderScimTenantRequest`; Response: `WorkforcePoolProviderScimTenant`
 
@@ -1196,21 +1196,21 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
-| `workforcePoolProviderScimTenantId` | query | string | yes | Required. Gemini Enterprise only. The ID to use for the SCIM tenant, which becomes the final component of the resource name. This value should be 4-32 characters, containing the characters `[a-z0-9-]`. |
+| `parent` | path | string | yes | Required. Gemini Enterprise and Looker only. The parent to create SCIM tenant. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
+| `workforcePoolProviderScimTenantId` | query | string | yes | Required. Gemini Enterprise and Looker only. The ID to use for the SCIM tenant, which becomes the final component of the resource name. This value should be 4-32 characters, containing the characters `[a-z0-9-]`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise and Looker only. The name of the SCIM tenant to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
 | `hardDelete` | query | boolean | no | Optional. Deletes the SCIM tenant immediately. This operation cannot be undone. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise and Looker only. The name of the SCIM tenant to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.getIamPolicy` parameters
 
@@ -1222,17 +1222,17 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to list SCIM tenants. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
-| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. |
-| `pageToken` | query | string | no | Optional. Gemini Enterprise only. A page token, received from a previous `ListScimTenants` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderScimTenantsResponse`); pass its value as `pageToken`. |
-| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise only. Whether to return soft-deleted SCIM tenants. |
+| `parent` | path | string | yes | Required. Gemini Enterprise and Looker only. The parent to list SCIM tenants. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}' |
+| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tenants to return. If unspecified, at most 50 SCIM tenants will be returned. The maximum value is 100; values above 100 are truncated to 100. |
+| `pageToken` | query | string | no | Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListScimTenants` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderScimTenantsResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tenants. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.patch` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
+| `name` | path | string | yes | Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Tenant. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise and Looker only. The list of fields to update. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.setIamPolicy` parameters
 
@@ -1250,42 +1250,42 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent tenant to create SCIM token. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
-| `workforcePoolProviderScimTokenId` | query | string | yes | Required. Gemini Enterprise only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: `([a-z]([a-z0-9\\-]{2,30}[a-z0-9]))` |
+| `parent` | path | string | yes | Required. Gemini Enterprise and Looker only. The parent tenant to create SCIM token. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
+| `workforcePoolProviderScimTokenId` | query | string | yes | Required. Gemini Enterprise and Looker only. The ID to use for the SCIM token, which becomes the final component of the resource name. This value should be 4-32 characters and follow the pattern: `([a-z]([a-z0-9\\-]{2,30}[a-z0-9]))` |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise and Looker only. The name of the SCIM token to delete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM token to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise and Looker only. The name of the SCIM token to retrieve. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Gemini Enterprise only. The parent to list SCIM tokens. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
-| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise only. The maximum number of SCIM tokens to return. If unspecified, at most 2 SCIM tokens will be returned. |
-| `pageToken` | query | string | no | Optional. Gemini Enterprise only. A page token, received from a previous `ListWorkforcePoolProviderScimTokens` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderScimTokensResponse`); pass its value as `pageToken`. |
-| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise only. Whether to return soft-deleted SCIM tokens. |
+| `parent` | path | string | yes | Required. Gemini Enterprise and Looker only. The parent to list SCIM tokens. Format: 'locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}' |
+| `pageSize` | query | integer (int32) | no | Optional. Gemini Enterprise and Looker only. The maximum number of SCIM tokens to return. If unspecified, at most 2 SCIM tokens will be returned. |
+| `pageToken` | query | string | no | Optional. Gemini Enterprise and Looker only. A page token, received from a previous `ListWorkforcePoolProviderScimTokens` call. Provide this to retrieve the subsequent page. In the REST JSON response the field is `nextPageToken` (`ListWorkforcePoolProviderScimTokensResponse`); pass its value as `pageToken`. |
+| `showDeleted` | query | boolean | no | Optional. Gemini Enterprise and Looker only. Whether to return soft-deleted SCIM tokens. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.tokens.patch` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. Gemini Enterprise only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise only. The list of fields to update. |
+| `name` | path | string | yes | Identifier. Gemini Enterprise and Looker only. The resource name of the SCIM Token. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/ {workforce_pool_provider}/scimTenants/{scim_tenant}/tokens/{token}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}/tokens/{tokensId}`. |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. Gemini Enterprise and Looker only. The list of fields to update. |
 
 ### `iam.locations.workforcePools.providers.scimTenants.undelete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Gemini Enterprise only. The name of the SCIM tenant to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
+| `name` | path | string | yes | Required. Gemini Enterprise and Looker only. The name of the SCIM tenant to undelete. Format: `locations/{location}/workforcePools/{workforce_pool}/providers/{provider}/scimTenants/{scim_tenant}`. Format for this method (from its `flatPath`): `locations/{locationsId}/workforcePools/{workforcePoolsId}/providers/{providersId}/scimTenants/{scimTenantsId}`. |
 
 ### `iam.locations.workforcePools.providers.undelete` parameters
 
@@ -1908,7 +1908,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v2, v1, v2beta of `iam` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/iam.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v2.json, v1 (revision 20261023) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v1.json, v2beta (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/iam.v2beta.json). Resources on this page: iamPolicies, locations, organizations, permissions, policies, projects.
+- Generated from the Discovery document(s) v2, v1, v2beta of `iam` (retrieved 2026-12-23; byte-identical to `googleapiclient/discovery_cache/documents/iam.<version>.json` in google-api-python-client v2.204.1, commit `e891d4c`, use these pinned files for type lookups: v2 (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/iam.v2.json, v1 (revision 20261125) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/iam.v1.json, v2beta (revision 20250502) https://github.com/googleapis/google-api-python-client/blob/e891d4cc165f399f9f2619e4ad62095154e634a7/googleapiclient/discovery_cache/documents/iam.v2beta.json). Resources on this page: iamPolicies, locations, organizations, permissions, policies, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are listed under `references/rest-schemas/iam/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `iam.projects.locations.oauthClients.list` is "Lists all non-deleted OauthClients in a project. If `show_deleted` is set to `true`, then deleted OauthClients are also listed.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.

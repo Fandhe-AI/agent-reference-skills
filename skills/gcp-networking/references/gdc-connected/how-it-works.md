@@ -41,8 +41,16 @@ gcloud edge-cloud container machines list --location=us-central1
 | Workloads keep running for up to 7 days without a connection to Google Cloud; after that, Distributed Cloud must contact Google Cloud to refresh authentication tokens and storage encryption keys and to synchronize hardware management and audit logging data. |
 | Management and audit logging traffic is encrypted and travels over the internet; proxied internet connections are not supported. |
 | A zone belongs to one Google Cloud project, but individual clusters in the zone can be attached to different projects. |
-| Storage is exposed through Rakuten Symcloud Storage; local storage is encrypted with LUKS and supports CMEK with Cloud KMS. |
+| Storage is exposed through Rakuten Symcloud Storage; local storage is encrypted with LUKS and supports CMEK with Cloud KMS. LUKS and SED passphrases are rotated automatically on a regular schedule. |
+| Symcloud Storage (called Robin CNS in the console, gcloud CLI and API) can be configured on select Distributed Cloud connected configurations. It is integrated from release 1.14 (upgrade the target cluster to 1.14 or later first): the required license is obtained and installed automatically. It needs a 3-machine zone, wipes all unused local persistent volumes on each node when enabled, and can't be disabled afterwards. |
 | GPU workloads run on NVIDIA L4 GPUs on select hardware configurations; the requirement must be specified when ordering. |
+
+### Features introduced in release 1.14.0
+
+| Feature | Description |
+|---|---|
+| Just-in-time full cluster repair | The systems integrator ships replacement machines together with secure USB drives, and a field technician bootstraps the machines on site. Servers G1 (Dell XR11) only. |
+| Artifact caching (Preview) | An `ArtifactPuller` resource lists Cloud Storage objects, such as VM images, that are downloaded once and served from a persistent volume in the cluster. |
 
 ### Networking summary
 
@@ -61,8 +69,11 @@ gcloud edge-cloud container machines list --location=us-central1
 - Hardware: By default you can only order servers in a three-machine configuration. Each server needs at minimum one in-band and one out-of-band connection to a single Layer 2 ToR switch; two ToR switches and two in-band connections per machine (one per switch) are recommended. Workload-connectivity switch ports must be in the same VLAN (additional tagged VLANs can be trunked). The BMC interface connects to one ToR switch and must be configured as an 802.1q trunk with the matching native VLAN.
 - Networking summary: Differences from Google Cloud equivalents: components are local to the zone; a Distributed Cloud network has no direct connectivity to a VPC network; by default networks have no connectivity across zones (cross-zone networking can be configured explicitly). Pre-configured virtual networking settings cannot be modified after the hardware is delivered.
 - Networking summary: Outbound traffic to the local network and the internet uses the built-in NAT; Pod and Service CIDR blocks are not directly accessible from either. Layer 2 load balancing is based on MetalLB.
+- Release 1.14.0 is dated 2026-12-15 and release 1.14.1 2026-12-18; updates roll out gradually across regions (release notes, https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/release-notes, retrieved 2026-12-24).
+- If Symcloud Storage was already enabled with a Cloud Marketplace license, enabling the integration switches the cluster to the integrated license but doesn't cancel the Marketplace subscription; the source says to confirm first with your Google account team that your order includes Symcloud Storage.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/edge-cloud/container/machines/list (gcloud 593.0.0 help); the source page has no code block.
-- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/how-it-works (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/storage, https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/security and https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/artifact-caching (Symcloud Storage, passphrase rotation, artifact caching; retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/how-it-works (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

@@ -8,6 +8,24 @@ source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_
 
 Use `servicequotas:<Action>` in the `Action` element of an IAM policy. The tables below list the actions, resource types, condition keys and API operations of `servicequotas` from the Service Authorization Reference.
 
+Snippet taken from https://docs.aws.amazon.com/servicequotas/latest/userguide/sq_tags_access.html (lines 15-27 of its Markdown twin https://docs.aws.amazon.com/servicequotas/latest/userguide/sq_tags_access.md, retrieved 2026-12-24, verbatim: a policy example from the service's own documentation):
+
+```json
+{
+    "Version":"2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": ["servicequotas:RequestServiceQuotaIncrease"],
+            "Resource": "arn:aws:servicequotas:*:*:athena/*",
+            "Condition": {
+                "StringEquals": {"aws:ResourceTag/Owner": "admin"}
+            }
+        }
+    ]
+}
+```
+
 ## Options / Props
 
 ### Actions
@@ -90,7 +108,8 @@ Use `servicequotas:<Action>` in the `Action` element of an IAM policy. The table
 ## Notes
 
 - Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-quotas.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
-- No policy example: the service's own documentation has one (https://docs.aws.amazon.com/servicequotas/latest/userguide/sq_tags_access.html, retrieved 2026-12-24), but it does not match the version of the Service Authorization Reference used on this page, so it is not copied here: it limits `servicequotas:RequestServiceQuotaIncrease` with the condition key `aws:ResourceTag/Owner`, which the actions table does not list for that action. This is the only condition key of the only action in the example, so if the key is not evaluated for that action, the example allows nothing.
+- Source: https://docs.aws.amazon.com/servicequotas/latest/userguide/sq_tags_access.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/servicequotas/latest/userguide/sq_tags_access.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
+- Caution about the policy example above (https://docs.aws.amazon.com/servicequotas/latest/userguide/sq_tags_access.html): it allows `servicequotas:RequestServiceQuotaIncrease` only with the condition key `aws:ResourceTag/Owner`, but the actions table does not list this key for that action. Whether the key is evaluated for that action has not been verified. It is the only condition of the only statement, so if the key is not in the request, the example allows nothing.
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 
 ## Related
