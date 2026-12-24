@@ -75,7 +75,8 @@ REQUIRED FLAGS
      Exactly one of these must be specified:
 
        --producer-forwarding-rule=PRODUCER_FORWARDING_RULE
-          Target forwarding rule that receives forwarded traffic.
+          Name or URI of the target internal forwarding rule that receives
+          forwarded Private Service Connect traffic.
 
        --target-service=TARGET_SERVICE
           URL of the target service that receives forwarded traffic.
@@ -137,17 +138,15 @@ OPTIONAL FLAGS
         compute/region property value for this command invocation.
 
      --propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT
-        The number of consumer spokes that connected Private Service Connect
-        endpoints can be propagated to through Network Connectivity Center.
-        This limit lets the service producer limit how many propagated Private
-        Service Connect connections can be established to this service
-        attachment from a single consumer.
+        The maximum number of propagated Private Service Connect connections
+        that can be established to this service attachment from the following
+        resources:
 
-        If the connection preference of the service attachment is
-        ACCEPT_MANUAL, the limit applies to each project or network that is
-        listed in the consumer accept list. If the connection preference of the
-        service attachment is ACCEPT_AUTOMATIC, the limit applies to each
-        project that contains a connected endpoint.
+        * If the connection preference is ACCEPT_MANUAL, the limit applies to
+          each project, network, or endpoint that is listed in the consumer
+          accept list.
+        * If the connection preference is ACCEPT_AUTOMATIC, the limit applies
+          to each project that contains a connected endpoint.
 
         If unspecified, the default propagated connection limit is 250.
 
@@ -188,7 +187,8 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --global-producer-forwarding-rule
-          If set, the forwarding rule is global.
+          If set, the target forwarding rule specified by
+          --producer-forwarding-rule is global rather than regional.
 
        --producer-forwarding-rule-region=PRODUCER_FORWARDING_RULE_REGION
           Region of the forwarding rule to operate on. If not specified, you
@@ -658,17 +658,15 @@ FLAGS
         compute/region property value for this command invocation.
 
      --propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT
-        The number of consumer spokes that connected Private Service Connect
-        endpoints can be propagated to through Network Connectivity Center.
-        This limit lets the service producer limit how many propagated Private
-        Service Connect connections can be established to this service
-        attachment from a single consumer.
+        The maximum number of propagated Private Service Connect connections
+        that can be established to this service attachment from the following
+        resources:
 
-        If the connection preference of the service attachment is
-        ACCEPT_MANUAL, the limit applies to each project or network that is
-        listed in the consumer accept list. If the connection preference of the
-        service attachment is ACCEPT_AUTOMATIC, the limit applies to each
-        project that contains a connected endpoint.
+        * If the connection preference is ACCEPT_MANUAL, the limit applies to
+          each project, network, or endpoint that is listed in the consumer
+          accept list.
+        * If the connection preference is ACCEPT_AUTOMATIC, the limit applies
+          to each project that contains a connected endpoint.
 
         If unspecified, the default propagated connection limit is 250.
 
@@ -986,7 +984,7 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud compute service-attachments create` | `NAME` | POSITIONAL ARGUMENTS | Name of the service attachment to create. |
 | `gcloud compute service-attachments create` | `--nat-subnets=NAT_SUBNETS,[NAT_SUBNETS,...]` | REQUIRED FLAGS | The subnetworks provided by service producer to use for NAT |
-| `gcloud compute service-attachments create` | `--producer-forwarding-rule=PRODUCER_FORWARDING_RULE` | REQUIRED FLAGS | Target forwarding rule that receives forwarded traffic. |
+| `gcloud compute service-attachments create` | `--producer-forwarding-rule=PRODUCER_FORWARDING_RULE` | REQUIRED FLAGS | Name or URI of the target internal forwarding rule that receives forwarded Private Service Connect traffic. |
 | `gcloud compute service-attachments create` | `--target-service=TARGET_SERVICE` | REQUIRED FLAGS | URL of the target service that receives forwarded traffic. |
 | `gcloud compute service-attachments create` | `--connection-preference=CONNECTION_PREFERENCE` | OPTIONAL FLAGS | This defines the service attachment's connection preference. Default: "ACCEPT\_AUTOMATIC". |
 | `gcloud compute service-attachments create` | `--consumer-accept-list=[PROJECT_OR_NETWORK=LIMIT,...]` | OPTIONAL FLAGS | Specifies which consumer projects or networks are allowed to connect to the service attachment. |
@@ -996,10 +994,10 @@ SYNOPSIS
 | `gcloud compute service-attachments create` | `--enable-proxy-protocol` | OPTIONAL FLAGS | If True, then enable the proxy protocol which is for supplying client TCP/IP address data in TCP connections that traverse proxies on their way to destination servers. |
 | `gcloud compute service-attachments create` | `--nat-ips-per-endpoint=NAT_IPS_PER_ENDPOINT` | OPTIONAL FLAGS | The number of NAT IP addresses to be allocated per connected endpoint. |
 | `gcloud compute service-attachments create` | `--nat-subnets-region=NAT_SUBNETS_REGION` | OPTIONAL FLAGS | Region of the subnetworks to operate on. |
-| `gcloud compute service-attachments create` | `--propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT` | OPTIONAL FLAGS | The number of consumer spokes that connected Private Service Connect endpoints can be propagated to through Network Connectivity Center. |
+| `gcloud compute service-attachments create` | `--propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT` | OPTIONAL FLAGS | The maximum number of propagated Private Service Connect connections that can be established to this service attachment from the following resources |
 | `gcloud compute service-attachments create` | `--reconcile-connections` | OPTIONAL FLAGS | Determines whether to apply changes to consumer accept or reject lists to existing connections or only to new connections. |
 | `gcloud compute service-attachments create` | `--region=REGION` | OPTIONAL FLAGS | Region of the service attachment to create. |
-| `gcloud compute service-attachments create` | `--global-producer-forwarding-rule` | OPTIONAL FLAGS | If set, the forwarding rule is global. |
+| `gcloud compute service-attachments create` | `--global-producer-forwarding-rule` | OPTIONAL FLAGS | If set, the target forwarding rule specified by --producer-forwarding-rule is global rather than regional. |
 | `gcloud compute service-attachments create` | `--producer-forwarding-rule-region=PRODUCER_FORWARDING_RULE_REGION` | OPTIONAL FLAGS | Region of the forwarding rule to operate on. |
 | `gcloud compute service-attachments delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the service attachments to delete. |
 | `gcloud compute service-attachments delete` | `--region=REGION` | FLAGS | Region of the service attachments to delete. |
@@ -1026,7 +1024,7 @@ SYNOPSIS
 | `gcloud compute service-attachments update` | `--nat-ips-per-endpoint=NAT_IPS_PER_ENDPOINT` | FLAGS | The number of NAT IP addresses to be allocated per connected endpoint. |
 | `gcloud compute service-attachments update` | `--nat-subnets=NAT_SUBNETS,[NAT_SUBNETS,...]` | FLAGS | The subnetworks provided by service producer to use for NAT |
 | `gcloud compute service-attachments update` | `--nat-subnets-region=NAT_SUBNETS_REGION` | FLAGS | Region of the subnetworks to operate on. |
-| `gcloud compute service-attachments update` | `--propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT` | FLAGS | The number of consumer spokes that connected Private Service Connect endpoints can be propagated to through Network Connectivity Center. |
+| `gcloud compute service-attachments update` | `--propagated-connection-limit=PROPAGATED_CONNECTION_LIMIT` | FLAGS | The maximum number of propagated Private Service Connect connections that can be established to this service attachment from the following resources |
 | `gcloud compute service-attachments update` | `--[no-]reconcile-connections` | FLAGS | Determines whether to apply changes to consumer accept or reject lists to existing connections or only to new connections. |
 | `gcloud compute service-attachments update` | `--region=REGION` | FLAGS | Region of the service attachment to update. |
 | `gcloud compute service-attachments update` | `--remove-obsolete-endpoint-accept-reject-entries` | FLAGS | If set to true, this flag cleans up the service attachment's consumer accept and reject lists by removing entries for Private Service Connect endpoints that are no longer connected. |
@@ -1037,14 +1035,15 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. This command group has no `get-iam-policy` command in any release track, so no read-only example replaces the removed one.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute service-attachments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute service-attachments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected and Removed lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute service-attachments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute service-attachments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected and Removed lines above).
+- Note on the second `update` example (the help text above keeps it): it passes accept and reject lists together with `ACCEPT_AUTOMATIC`. With that preference "the service attachment automatically accepts all inbound connection requests from any consumer", and the guide says to set the lists to empty when you change to it (https://docs.cloud.google.com/vpc/docs/manage-private-service-connect-services). To limit the consumers, use `ACCEPT_MANUAL` with the lists.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/service-attachments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

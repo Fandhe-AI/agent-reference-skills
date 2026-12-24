@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `discoveryengine.billingAccounts.billingAccountLicenseConfigs.distributeLicenseConfig`
 
@@ -1445,6 +1445,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. Full resource name of DataStore, such as `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}`. If the caller does not have permission to access the DataStore, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested DataStore does not exist, a NOT_FOUND error is returned. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}`. |
+| `view` | query | string enum | no | Optional. The view to apply to the returned DataStore. Defaults to DataStoreView.DATA_STORE_VIEW_BASIC if unspecified. DataStoreView.DATA_STORE_VIEW_FULL additionally populates DataStore.icon_uri for a connector-backed data store. Resolving the connector icon requires extra lookups, so request it only when the caller renders the icon. Values: `DATA_STORE_VIEW_UNSPECIFIED`, `DATA_STORE_VIEW_BASIC`, `DATA_STORE_VIEW_FULL`. Only in v1alpha (not in v1, v1beta). |
 
 ### `discoveryengine.projects.locations.collections.dataStores.getCompletionConfig` parameters
 
@@ -1479,6 +1480,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Filter by solution type . For example: `filter = 'solution_type:SOLUTION_TYPE_SEARCH'` |
 | `pageSize` | query | integer (int32) | no | Maximum number of DataStores to return. If unspecified, defaults to 10. The maximum allowed value is 50. Values above 50 will be coerced to 50. If this field is negative, an INVALID_ARGUMENT is returned. |
 | `pageToken` | query | string | no | A page token ListDataStoresResponse.next_page_token, received from a previous DataStoreService.ListDataStores call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to DataStoreService.ListDataStores must match the call that provided the page token. Otherwise, an INVALID_ARGUMENT error is returned. In the REST JSON response the field is `nextPageToken` (`GoogleCloudDiscoveryengineV1ListDataStoresResponse`); pass its value as `pageToken`. |
+| `view` | query | string enum | no | Optional. The view to apply to the returned DataStores. Defaults to DataStoreView.DATA_STORE_VIEW_BASIC if unspecified. DataStoreView.DATA_STORE_VIEW_FULL additionally populates DataStore.icon_uri for connector-backed data stores. Resolving connector icons requires extra lookups, so request it only when the caller renders the icons. Values: `DATA_STORE_VIEW_UNSPECIFIED`, `DATA_STORE_VIEW_BASIC`, `DATA_STORE_VIEW_FULL`. Only in v1alpha (not in v1, v1beta). |
 
 ### `discoveryengine.projects.locations.collections.dataStores.models.operations.get` parameters
 

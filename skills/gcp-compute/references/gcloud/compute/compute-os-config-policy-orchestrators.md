@@ -48,10 +48,16 @@ EXAMPLES
             --policy-id my-policy
 
 POSITIONAL ARGUMENTS
-     Policy orchestrator resource - Policy orchestrator to create. The
-     arguments in this group can be used to specify the attributes of this
-     resource. (NOTE) Some attributes are not given arguments in this group but
-     can be set in other ways.
+     Policy orchestrator resource - ID or fully qualified resource identifier
+     of the policy orchestrator to create. Specify the value as a short ID (for
+     example, my-orchestrator) or as a fully qualified resource path (for
+     example,
+     projects/my-project/locations/global/policyOrchestrators/my-orchestrator).
+     If you provide a short ID, then you must specify the parent folder
+     (--folder), organization (--organization), or project (--project or the
+     core/project property). The arguments in this group can be used to specify
+     the attributes of this resource. (NOTE) Some attributes are not given
+     arguments in this group but can be set in other ways.
 
      To set the project attribute:
       * provide the argument policy_orchestrator on the command line with a
@@ -93,7 +99,10 @@ POSITIONAL ARGUMENTS
 
 REQUIRED FLAGS
      --policy-type=POLICY_TYPE
-        Policy type to use. POLICY_TYPE must be (only one value is supported):
+        Type of policy to use for the policy orchestrator, specified as a
+        string enum. Currently, the only supported value is
+        os_policy_assignment_v1, which corresponds to the OS policy assignment
+        format version 1. POLICY_TYPE must be (only one value is supported):
 
          os_policy_assignment_v1
             OS policy assignment v1.
@@ -119,7 +128,10 @@ OPTIONAL FLAGS
         numbers. Can beused together with --include-projects.
 
      --include-locations=INCLUDE_LOCATIONS
-        Applies policy to selected locations, e.g. us-central1-a.
+        Comma-separated list of Google Cloud locations (such as zones, for
+        example, us-central1-a,us-east4-b) where the policy orchestrator
+        applies the policy. Specifying this flag restricts the scope of the
+        orchestrator to only the provided locations.
 
      --include-projects=INCLUDE_PROJECTS
         Applies policy to selected projects. Comma-separated list of project
@@ -135,7 +147,9 @@ OPTIONAL FLAGS
         https://cloud.google.com/compute/docs/os-configuration-management/working-with-os-policies#os-policy-assignment.
 
      --policy-id=POLICY_ID
-        Policy id. Must be specified for DELETE action.
+        Unique identifier of the orchestrated OS policy assignment resource
+        (for example, nginx-baseline-8). This value must be provided as a plain
+        text string and is required when --action=delete.
 
      --state=STATE; default="ACTIVE"
         State of the policy orchestrator. STATE must be one of:
@@ -189,10 +203,16 @@ EXAMPLES
             POLICY_ORCHESTRATOR_ID --folder=FOLDER_ID
 
 POSITIONAL ARGUMENTS
-     Policy orchestrator resource - policy orchestrator to delete. The
-     arguments in this group can be used to specify the attributes of this
-     resource. (NOTE) Some attributes are not given arguments in this group but
-     can be set in other ways.
+     Policy orchestrator resource - ID or fully qualified resource identifier
+     of the policy orchestrator to delete. Specify the value as a short ID (for
+     example, my-orchestrator) or as a fully qualified resource path (for
+     example,
+     projects/my-project/locations/global/policyOrchestrators/my-orchestrator).
+     If you provide a short ID, then you must specify the parent folder
+     (--folder), organization (--organization), or project (--project or the
+     core/project property). The arguments in this group can be used to specify
+     the attributes of this resource. (NOTE) Some attributes are not given
+     arguments in this group but can be set in other ways.
 
      To set the project attribute:
       * provide the argument policy_orchestrator on the command line with a
@@ -259,7 +279,7 @@ NOTES
 
 ### gcloud compute os-config policy-orchestrators describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POLICY_ORCHESTRATOR_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`POLICY_ORCHESTRATOR_ID`), also in its description, for checking a resource before a change (give it the same ID and the same `--folder`, `--organization` or `--project` as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -282,10 +302,16 @@ EXAMPLES
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
-     Policy orchestrator resource - The policy orchestrator to describe. The
-     arguments in this group can be used to specify the attributes of this
-     resource. (NOTE) Some attributes are not given arguments in this group but
-     can be set in other ways.
+     Policy orchestrator resource - ID or fully qualified resource identifier
+     of the policy orchestrator to describe. Specify the value as a short ID
+     (for example, my-orchestrator) or as a fully qualified resource path (for
+     example,
+     projects/my-project/locations/global/policyOrchestrators/my-orchestrator).
+     If you provide a short ID, then you must specify the parent folder
+     (--folder), organization (--organization), or project (--project or the
+     core/project property). The arguments in this group can be used to specify
+     the attributes of this resource. (NOTE) Some attributes are not given
+     arguments in this group but can be set in other ways.
 
      To set the project attribute:
       * provide the argument policy_orchestrator on the command line with a
@@ -482,10 +508,16 @@ EXAMPLES
             POLICY_ORCHESTRATOR_ID --folder=FOLDER_ID --state=stopped
 
 POSITIONAL ARGUMENTS
-     Policy orchestrator resource - Policy orchestrator to update. The
-     arguments in this group can be used to specify the attributes of this
-     resource. (NOTE) Some attributes are not given arguments in this group but
-     can be set in other ways.
+     Policy orchestrator resource - ID or fully qualified resource identifier
+     of the policy orchestrator to update. Specify the value as a short ID (for
+     example, my-orchestrator) or as a fully qualified resource path (for
+     example,
+     projects/my-project/locations/global/policyOrchestrators/my-orchestrator).
+     If you provide a short ID, then you must specify the parent folder
+     (--folder), organization (--organization), or project (--project or the
+     core/project property). The arguments in this group can be used to specify
+     the attributes of this resource. (NOTE) Some attributes are not given
+     arguments in this group but can be set in other ways.
 
      To set the project attribute:
       * provide the argument policy_orchestrator on the command line with a
@@ -551,7 +583,9 @@ FLAGS
         https://cloud.google.com/compute/docs/os-configuration-management/working-with-os-policies#os-policy-assignment.
 
      --policy-id=POLICY_ID
-        Policy id. Must be specified for DELETE action.
+        Unique name of the OS policy assignment that the update targets,
+        specified as a string ID (for example, baseline-policy). Required when
+        you specify --action=DELETE.
 
      --state=STATE
         State of the policy orchestrator. STATE must be one of:
@@ -568,10 +602,16 @@ FLAGS
      At most one of these can be specified:
 
        --clear-folders
-          Clears included folders from policy orchestrator selectors.
+          If set, clears all included folders from the policy orchestrator
+          selectors and removes folder-based targeting restrictions.
 
        --include-folders=INCLUDE_FOLDERS
-          Applies policy to selected folders only.
+          Comma-separated list of numeric Google Cloud folder IDs to which the
+          policy orchestrator applies (for example, 123456,789012). If you
+          specify this flag, then this flag replaces any previously included
+          folders in the policy orchestrator's resource hierarchy selector with
+          the listed folders. You can use this flag together with
+          --include-projects.
 
      Locations to include in the policy orchestrator, e.g. us-central1-a. If
      include-locations is set, clear-locations must not be set.
@@ -579,10 +619,15 @@ FLAGS
      At most one of these can be specified:
 
        --clear-locations
-          Clears included locations from policy orchestrator selectors.
+          If set, clears all included locations from the policy orchestrator
+          selectors and removes location-based targeting restrictions.
 
        --include-locations=INCLUDE_LOCATIONS
-          Applies policy to selected locations only.
+          Comma-separated list of Google Cloud locations to which the policy
+          orchestrator applies (for example, us-central1-a,us-west1-b). If you
+          specify this flag, then this flag replaces any previously included
+          locations in the policy orchestrator's location selector and
+          restricts the orchestrator rollout to the listed locations.
 
      Projects to include in the policy orchestrator. Comma separated list of
      project numbers. If include-projects is set, clear-projects must not be
@@ -591,10 +636,16 @@ FLAGS
      At most one of these can be specified:
 
        --clear-projects
-          Clears included projects from policy orchestrator selectors.
+          If set, clears all included projects from the policy orchestrator
+          selectors and removes project-based targeting restrictions.
 
        --include-projects=INCLUDE_PROJECTS
-          Applies policy to selected projects only.
+          Comma-separated list of Google Cloud project numbers to which the
+          policy orchestrator applies (for example, 123456789012,987654321098).
+          If you specify this flag, then this flag replaces any previously
+          included projects in the policy orchestrator's resource hierarchy
+          selector with the listed projects. You can use this flag together
+          with --include-folders.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -775,15 +826,15 @@ SYNOPSIS
 | `gcloud compute os-config policy-orchestrators create` | `POLICY_ORCHESTRATOR` | POSITIONAL ARGUMENTS | ID of the policy\_orchestrator or fully qualified identifier for the policy\_orchestrator. |
 | `gcloud compute os-config policy-orchestrators create` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | Folder of the policy\_orchestrator. |
 | `gcloud compute os-config policy-orchestrators create` | `--organization=ORGANIZATION` | POSITIONAL ARGUMENTS | Organization of the policy\_orchestrator. |
-| `gcloud compute os-config policy-orchestrators create` | `--policy-type=POLICY_TYPE` | REQUIRED FLAGS | Policy type to use. |
+| `gcloud compute os-config policy-orchestrators create` | `--policy-type=POLICY_TYPE` | REQUIRED FLAGS | Type of policy to use for the policy orchestrator, specified as a string enum. |
 | `gcloud compute os-config policy-orchestrators create` | `--action=ACTION` | OPTIONAL FLAGS | Action to be taken on policy. Default: "upsert". |
 | `gcloud compute os-config policy-orchestrators create` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud compute os-config policy-orchestrators create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the policy orchestrator. |
 | `gcloud compute os-config policy-orchestrators create` | `--include-folders=INCLUDE_FOLDERS` | OPTIONAL FLAGS | Applies policy to selected folders. |
-| `gcloud compute os-config policy-orchestrators create` | `--include-locations=INCLUDE_LOCATIONS` | OPTIONAL FLAGS | Applies policy to selected locations, e.g. us-central1-a. |
+| `gcloud compute os-config policy-orchestrators create` | `--include-locations=INCLUDE_LOCATIONS` | OPTIONAL FLAGS | Comma-separated list of Google Cloud locations (such as zones, for example, us-central1-a,us-east4-b) where the policy orchestrator applies the policy. |
 | `gcloud compute os-config policy-orchestrators create` | `--include-projects=INCLUDE_PROJECTS` | OPTIONAL FLAGS | Applies policy to selected projects. |
 | `gcloud compute os-config policy-orchestrators create` | `--policy-file=POLICY_FILE` | OPTIONAL FLAGS | Absolute path to the OS policy assignment file on your local client. |
-| `gcloud compute os-config policy-orchestrators create` | `--policy-id=POLICY_ID` | OPTIONAL FLAGS | Policy id. |
+| `gcloud compute os-config policy-orchestrators create` | `--policy-id=POLICY_ID` | OPTIONAL FLAGS | Unique identifier of the orchestrated OS policy assignment resource (for example, nginx-baseline-8). |
 | `gcloud compute os-config policy-orchestrators create` | `--state=STATE` | OPTIONAL FLAGS | State of the policy orchestrator. Default: "ACTIVE". |
 | `gcloud compute os-config policy-orchestrators delete` | `POLICY_ORCHESTRATOR` | POSITIONAL ARGUMENTS | ID of the policy\_orchestrator or fully qualified identifier for the policy\_orchestrator. |
 | `gcloud compute os-config policy-orchestrators delete` | `--folder=FOLDER` | POSITIONAL ARGUMENTS | Folder of the policy\_orchestrator. |
@@ -806,21 +857,21 @@ SYNOPSIS
 | `gcloud compute os-config policy-orchestrators update` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud compute os-config policy-orchestrators update` | `--description=DESCRIPTION` | FLAGS | Description of the policy orchestrator. |
 | `gcloud compute os-config policy-orchestrators update` | `--policy-file=POLICY_FILE` | FLAGS | Absolute path to the OS policy assignment file on your local client. |
-| `gcloud compute os-config policy-orchestrators update` | `--policy-id=POLICY_ID` | FLAGS | Policy id. |
+| `gcloud compute os-config policy-orchestrators update` | `--policy-id=POLICY_ID` | FLAGS | Unique name of the OS policy assignment that the update targets, specified as a string ID (for example, baseline-policy). |
 | `gcloud compute os-config policy-orchestrators update` | `--state=STATE` | FLAGS | State of the policy orchestrator. |
-| `gcloud compute os-config policy-orchestrators update` | `--clear-folders` | FLAGS | Clears included folders from policy orchestrator selectors. |
-| `gcloud compute os-config policy-orchestrators update` | `--include-folders=INCLUDE_FOLDERS` | FLAGS | Applies policy to selected folders only. |
-| `gcloud compute os-config policy-orchestrators update` | `--clear-locations` | FLAGS | Clears included locations from policy orchestrator selectors. |
-| `gcloud compute os-config policy-orchestrators update` | `--include-locations=INCLUDE_LOCATIONS` | FLAGS | Applies policy to selected locations only. |
-| `gcloud compute os-config policy-orchestrators update` | `--clear-projects` | FLAGS | Clears included projects from policy orchestrator selectors. |
-| `gcloud compute os-config policy-orchestrators update` | `--include-projects=INCLUDE_PROJECTS` | FLAGS | Applies policy to selected projects only. |
+| `gcloud compute os-config policy-orchestrators update` | `--clear-folders` | FLAGS | If set, clears all included folders from the policy orchestrator selectors and removes folder-based targeting restrictions. |
+| `gcloud compute os-config policy-orchestrators update` | `--include-folders=INCLUDE_FOLDERS` | FLAGS | Comma-separated list of numeric Google Cloud folder IDs to which the policy orchestrator applies (for example, 123456,789012). |
+| `gcloud compute os-config policy-orchestrators update` | `--clear-locations` | FLAGS | If set, clears all included locations from the policy orchestrator selectors and removes location-based targeting restrictions. |
+| `gcloud compute os-config policy-orchestrators update` | `--include-locations=INCLUDE_LOCATIONS` | FLAGS | Comma-separated list of Google Cloud locations to which the policy orchestrator applies (for example, us-central1-a,us-west1-b). |
+| `gcloud compute os-config policy-orchestrators update` | `--clear-projects` | FLAGS | If set, clears all included projects from the policy orchestrator selectors and removes project-based targeting restrictions. |
+| `gcloud compute os-config policy-orchestrators update` | `--include-projects=INCLUDE_PROJECTS` | FLAGS | Comma-separated list of Google Cloud project numbers to which the policy orchestrator applies (for example, 123456789012,987654321098). |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same ID and scope as the change: the `delete` and `update` examples use `--folder=FOLDER_ID`, so check with `--folder=FOLDER_ID` instead of `--project`. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs (placeholders for existing resources): the `create`, `delete` and `update` examples in `gcloud help` name an existing folder (`123456`) and policy orchestrator (`my-orchestrator`) that change resources when run; the Adapted examples here use the placeholders `FOLDER_ID` and `POLICY_ORCHESTRATOR_ID` (also in the description sentence), so replace them with your own IDs before running; the rest of the command is as the help gives it.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/os-config/policy-orchestrators (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `securitycenter.organizations.securityHealthAnalyticsSettings.customModules.listDescendant`
 
@@ -139,7 +139,7 @@ Base URL: `https://securitycenter.googleapis.com`. Methods are listed by `id`; t
 - `POST https://securitycenter.googleapis.com/v1/{+parent}/findings:group`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/securitycenter`
-- Request: [`GroupFindingsRequest` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsrequest), [`GroupFindingsRequest` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsrequest-v1beta1); Response: [`GroupFindingsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsresponse), [`GroupFindingsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsresponse-v1beta1)
+- Request: [`GroupFindingsRequest` (v1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsrequest), [`GroupFindingsRequest` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsrequest-v1beta1); Response: [`GroupFindingsResponse` (v1)](../../rest-schemas/securitycenter/securitycenter-2.md#groupfindingsresponse), [`GroupFindingsResponse` (v1beta1)](../../rest-schemas/securitycenter/securitycenter-3.md#groupfindingsresponse-v1beta1)
 - Request body fields that not every version has (Discovery documents): `compareDuration` (v1 only). Send only the fields of the version you call.
 
 ### `securitycenter.organizations.sources.findings.list`
@@ -1013,7 +1013,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Format for this method (from its `flatPath`): `organizations/{organizationsId}/sources/{sourcesId}`. |
-| `compareDuration` | query | string (google-duration) | no | — v1 only (v1beta1 does not have this parameter). Deprecated (`deprecated: true` in the v1 Discovery document). |
+| `compareDuration` | query | string (google-duration) | no | — Only in v1 (not in v1beta1). Deprecated (`deprecated: true` in the v1 Discovery document). |
 | `fieldMask` | query | string (google-fieldmask) | no | — |
 | `filter` | query | string | no | — |
 | `orderBy` | query | string | no | — |

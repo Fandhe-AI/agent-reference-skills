@@ -23,7 +23,8 @@
 | Confidential Computing | 4 roles, permission index: 5 rows | [confidentialcomputing.md](./confidentialcomputing.md) |
 | Cluster Director | 3 roles, permission index: 16 rows | [hypercomputecluster.md](./hypercomputecluster.md) |
 | Oracle Database@Google Cloud service agent | 1 role | [oci.md](./oci.md) |
-| Oracle Database@Google Cloud part 1 | 32 roles, permission index: 96 rows | [oracledatabase-1.md](./oracledatabase-1.md) |
-| Oracle Database@Google Cloud part 2 | permission index: 52 rows | [oracledatabase-2.md](./oracledatabase-2.md) |
+| Oracle Database@Google Cloud part 1 | 32 roles, permission index: 95 rows | [oracledatabase-1.md](./oracledatabase-1.md) |
+| Oracle Database@Google Cloud part 2 | permission index: 54 rows | [oracledatabase-2.md](./oracledatabase-2.md) |
 | Cloud OS Config | 23 roles, permission index: 48 rows | [osconfig.md](./osconfig.md) |
-| Cloud TPU | 6 roles, permission index: 25 rows | [tpu.md](./tpu.md) |
+| Cloud TPU part 1 | 6 roles, permission index: 21 rows | [tpu-1.md](./tpu-1.md) |
+| Cloud TPU part 2 | permission index: 4 rows | [tpu-2.md](./tpu-2.md) |

@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://deploymentmanager.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://deploymentmanager.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `deploymentmanager.compositeTypes.delete`
 
@@ -377,7 +377,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `project` | path | string | yes | The project ID for this request. |
-| `createPolicy` | query | string enum | no | Sets the policy to use for creating new resources. Values: `CREATE_OR_ACQUIRE`, `ACQUIRE`. |
+| `createPolicy` | query | string enum | no | Sets the policy to use for creating new resources. Values: `CREATE_OR_ACQUIRE`, `ACQUIRE`. Values only in some versions: `CREATE` (v2beta, alpha). |
 | `header.bypassBillingFilter` | query | boolean | no | — |
 | `preview` | query | boolean | no | If set to true, creates a deployment and creates "shell" resources but does not actually instantiate these resources. This allows you to preview what your deployment looks like. After previewing a deployment, you can deploy your resources by making a request with the `update()` method or you can use the `cancelPreview()` method to cancel the preview altogether. Note that the deployment will still exist after you cancel the preview and you must separately delete this deployment if you want to remove it. |
 
@@ -397,7 +397,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `project` | path | string | yes | The project ID for this request. |
 | `deployment` | path | string | yes | The name of the deployment for this request. |
-| `createPolicy` | query | string enum | no | Sets the policy to use for creating new resources. Values: `CREATE_OR_ACQUIRE`, `ACQUIRE`. |
+| `createPolicy` | query | string enum | no | Sets the policy to use for creating new resources. Values: `CREATE_OR_ACQUIRE`, `ACQUIRE`. Values only in some versions: `CREATE` (v2beta, alpha). |
 | `deletePolicy` | query | string enum | no | Sets the policy to use for deleting resources. Values: `DELETE`, `ABANDON`. |
 | `header.bypassBillingFilter` | query | boolean | no | — |
 | `preview` | query | boolean | no | If set to true, updates the deployment and creates and updates the "shell" resources but does not actually alter or instantiate these resources. This allows you to preview what your deployment will look like. You can use this intent to preview how an update would affect your deployment. You must provide a `target.config` with a configuration if this is set to true. After previewing a deployment, you can deploy your resources by making a request with the `update()` or you can `cancelPreview()` to remove the preview altogether. Note that the deployment will still exist after you cancel the preview and you must separately delete this deployment if you want to remove it. |
@@ -430,7 +430,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `project` | path | string | yes | The project ID for this request. |
 | `deployment` | path | string | yes | The name of the deployment for this request. |
-| `createPolicy` | query | string enum | no | Sets the policy to use for creating new resources. Values: `CREATE_OR_ACQUIRE`, `ACQUIRE`. |
+| `createPolicy` | query | string enum | no | Sets the policy to use for creating new resources. Values: `CREATE_OR_ACQUIRE`, `ACQUIRE`. Values only in some versions: `CREATE` (v2beta, alpha). |
 | `deletePolicy` | query | string enum | no | Sets the policy to use for deleting resources. Values: `DELETE`, `ABANDON`. |
 | `header.bypassBillingFilter` | query | boolean | no | — |
 | `preview` | query | boolean | no | If set to true, updates the deployment and creates and updates the "shell" resources but does not actually alter or instantiate these resources. This allows you to preview what your deployment will look like. You can use this intent to preview how an update would affect your deployment. You must provide a `target.config` with a configuration if this is set to true. After previewing a deployment, you can deploy your resources by making a request with the `update()` or you can `cancelPreview()` to remove the preview altogether. Note that the deployment will still exist after you cancel the preview and you must separately delete this deployment if you want to remove it. |

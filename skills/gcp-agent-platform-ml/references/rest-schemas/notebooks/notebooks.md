@@ -13,7 +13,12 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 ### `AcceleratorConfig`
 
 - An accelerator configuration for a VM instance Definition of a hardware accelerator. Note that there is no check on `type` and `core_count` combinations. TPUs are not supported. See GPUs on Compute Engine (https://cloud.google.com/compute/docs/gpus/#gpus-list) to find a valid combination.
-- Version: v2 (same fields in v1)
+- Version: v2
+
+### `AcceleratorConfig` (v1)
+
+- Definition of a hardware accelerator. Note that not all combinations of `type` and `core_count` are valid. See GPUs on Compute Engine (https://cloud.google.com/compute/docs/gpus/#gpus-list) to find a valid combination. TPUs are not supported.
+- Version: v1
 
 ### `AccessConfig`
 
@@ -140,7 +145,12 @@ Message types referenced by the methods listed under `references/rest/notebooks/
 ### `Event`
 
 - The definition of an Event for a managed / semi-managed notebook instance.
-- Version: v2 (same fields in v1)
+- Version: v2
+
+### `Event` (v1)
+
+- The definition of an Event for a managed / semi-managed notebook instance.
+- Version: v1
 
 ### `Execution`
 
@@ -392,7 +402,12 @@ version: 3
 ### `ReservationAffinity`
 
 - A reservation that an instance can consume from.
-- Version: v2 (same fields in v1)
+- Version: v2
+
+### `ReservationAffinity` (v1)
+
+- Reservation Affinity for consuming Zonal reservation.
+- Version: v1
 
 ### `ResetInstanceRequest`
 
@@ -619,6 +634,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `coreCount` | string (int64) | Optional. Count of cores of this accelerator. |
 | `type` | string enum | Optional. Type of this accelerator. Values: `ACCELERATOR_TYPE_UNSPECIFIED`, `NVIDIA_TESLA_P100` (deprecated, see Notes), `NVIDIA_TESLA_V100`, `NVIDIA_TESLA_P4`, `NVIDIA_TESLA_T4`, `NVIDIA_TESLA_A100`, `NVIDIA_A100_80GB`, `NVIDIA_L4`, `NVIDIA_H100_80GB`, `NVIDIA_H100_MEGA_80GB`, `NVIDIA_H200_141GB`, `NVIDIA_TESLA_T4_VWS`, `NVIDIA_TESLA_P100_VWS` (deprecated; use `NVIDIA_TESLA_T4_VWS`, see Notes), `NVIDIA_TESLA_P4_VWS`, `NVIDIA_B200`, `NVIDIA_RTX6000`. |
 
+### `AcceleratorConfig` (v1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `coreCount` | string (int64) | Count of cores of this accelerator. |
+| `type` | string enum | Type of this accelerator. Values: `ACCELERATOR_TYPE_UNSPECIFIED`, `NVIDIA_TESLA_K80`, `NVIDIA_TESLA_P100`, `NVIDIA_TESLA_V100`, `NVIDIA_TESLA_P4`, `NVIDIA_TESLA_T4`, `NVIDIA_TESLA_A100`, `NVIDIA_L4`, `NVIDIA_A100_80GB`, `NVIDIA_TESLA_T4_VWS`, `NVIDIA_TESLA_P100_VWS`, `NVIDIA_TESLA_P4_VWS`, `NVIDIA_H100_80GB`, `NVIDIA_H100_MEGA_80GB`, `TPU_V2`, `TPU_V3`. |
+
 ### `AccessConfig` fields
 
 | Field | Type | Description |
@@ -812,6 +834,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `reportTime` | string (google-datetime) | Optional. Event report time. |
 | `type` | string enum | Optional. Event type. Values: `EVENT_TYPE_UNSPECIFIED`, `IDLE`, `HEARTBEAT`, `HEALTH`, `MAINTENANCE`, `METADATA_CHANGE`. |
 
+### `Event` (v1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `details` | `map<string, string>` | Optional. Event details. This field is used to pass event information. |
+| `reportTime` | string (google-datetime) | Event report time. |
+| `type` | string enum | Event type. Values: `EVENT_TYPE_UNSPECIFIED`, `IDLE`, `HEARTBEAT`, `HEALTH`, `MAINTENANCE`. |
+
 ### `Execution` fields
 
 | Field | Type | Description |
@@ -873,7 +903,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `acceleratorConfigs` | `array<AcceleratorConfig>` | Optional. The hardware accelerators used on this instance. If you use accelerators, make sure that your configuration has enough vCPUs and memory to support the `machine_type` you have selected (https://cloud.google.com/compute/docs/gpus/#gpus-list). Currently supports only one accelerator configuration. |
+| `acceleratorConfigs` | `array<AcceleratorConfig>` (definition for this version: [`AcceleratorConfig` (v2)](#acceleratorconfig)) | Optional. The hardware accelerators used on this instance. If you use accelerators, make sure that your configuration has enough vCPUs and memory to support the `machine_type` you have selected (https://cloud.google.com/compute/docs/gpus/#gpus-list). Currently supports only one accelerator configuration. |
 | `bootDisk` | BootDisk | Optional. The boot disk for the VM. |
 | `confidentialInstanceConfig` | ConfidentialInstanceConfig | Optional. Confidential instance configuration. |
 | `containerImage` | ContainerImage | Optional. Use a container image to start the notebook instance. |
@@ -886,7 +916,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `metadata` | `map<string, string>` | Optional. Custom metadata to apply to this instance. |
 | `minCpuPlatform` | string | Optional. The minimum CPU platform to use for this instance. The list of valid values can be found in https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform#availablezones |
 | `networkInterfaces` | `array<NetworkInterface>` | Optional. The network interfaces for the VM. Supports only one interface. |
-| `reservationAffinity` | ReservationAffinity | Optional. Specifies the reservations that this instance can consume from. |
+| `reservationAffinity` | ReservationAffinity (definition for this version: [`ReservationAffinity` (v2)](#reservationaffinity)) | Optional. Specifies the reservations that this instance can consume from. |
 | `serviceAccounts` | `array<ServiceAccount>` | Optional. The service account that serves as an identity for the VM instance. Currently supports only one service account. |
 | `shieldedInstanceConfig` | ShieldedInstanceConfig | Optional. Shielded VM configuration. Images using supported Shielded VM features (https://cloud.google.com/compute/docs/instances/modifying-shielded-vm). |
 | `systemMetadata` | `map<string, string>` | Output only. Represents system-managed metadata for this instance: the subset of `metadata` whose keys are recognized Workbench system keys. |
@@ -973,7 +1003,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `acceleratorConfig` | AcceleratorConfig | The hardware accelerator used on this instance. If you use accelerators, make sure that your configuration has enough vCPUs and memory to support the `machine_type` you have selected (https://cloud.google.com/compute/docs/gpus/#gpus-list). |
+| `acceleratorConfig` | AcceleratorConfig (definition for this version: [`AcceleratorConfig` (v1)](#acceleratorconfig-v1)) | The hardware accelerator used on this instance. If you use accelerators, make sure that your configuration has enough vCPUs and memory to support the `machine_type` you have selected (https://cloud.google.com/compute/docs/gpus/#gpus-list). |
 | `bootDiskSizeGb` | string (int64) | Input only. The size of the boot disk in GB attached to this instance, up to a maximum of 64000 GB (64 TB). The minimum recommended value is 100 GB. If not specified, this defaults to 100. |
 | `bootDiskType` | string enum | Input only. The type of the boot disk attached to this instance, defaults to standard persistent disk (`PD_STANDARD`). Values: `DISK_TYPE_UNSPECIFIED`, `PD_STANDARD`, `PD_SSD`, `PD_BALANCED`, `PD_EXTREME`. |
 | `canIpForward` | boolean | Optional. Flag to enable ip forwarding or not, default false/off. https://cloud.google.com/vpc/docs/using-routes#canipforward |
@@ -1001,7 +1031,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `noRemoveDataDisk` | boolean | Input only. If true, the data disk will not be auto deleted when deleting the instance. |
 | `postStartupScript` | string | Path to a Bash script that automatically runs after a notebook instance fully boots up. The path must be a URL or Cloud Storage path (`gs://path-to-file/file-name`). |
 | `proxyUri` | string | Output only. The proxy endpoint that is used to access the Jupyter notebook. |
-| `reservationAffinity` | ReservationAffinity | Optional. The optional reservation affinity. Setting this field will apply the specified Zonal Compute Reservation (https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) to this notebook instance. |
+| `reservationAffinity` | ReservationAffinity (definition for this version: [`ReservationAffinity` (v1)](#reservationaffinity-v1)) | Optional. The optional reservation affinity. Setting this field will apply the specified Zonal Compute Reservation (https://cloud.google.com/compute/docs/instances/reserving-zonal-resources) to this notebook instance. |
 | `serviceAccount` | string | The service account on this instance, giving access to other Google Cloud services. You can use any service account within the same project, but you must have the service account user permission to use the instance. If not specified, the Compute Engine default service account (https://cloud.google.com/compute/docs/access/service-accounts#default_service_account) is used. |
 | `serviceAccountScopes` | `array<string>` | Optional. The URIs of service account scopes to be included in Compute Engine instances. If not specified, the following scopes (https://cloud.google.com/compute/docs/access/service-accounts#accesscopesiam) are defined: - https://www.googleapis.com/auth/cloud-platform - https://www.googleapis.com/auth/userinfo.email If not using default scopes, you need at least: https://www.googleapis.com/auth/compute |
 | `shieldedInstanceConfig` | ShieldedInstanceConfig | Optional. Shielded VM configuration. Images using supported Shielded VM features (https://cloud.google.com/compute/docs/instances/modifying-shielded-vm). |
@@ -1168,7 +1198,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `event` | Event | Required. The Event to be reported. |
+| `event` | Event (definition for this version: [`Event` (v1)](#event-v1)) | Required. The Event to be reported. |
 | `vmId` | string | Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
 
 ### `ReportInstanceInfoRequest` fields
@@ -1182,7 +1212,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `event` | Event | Required. The Event to be reported. |
+| `event` | Event (definition for this version: [`Event` (v2)](#event)) | Required. The Event to be reported. |
 | `vmId` | string | Required. The VM hardware token for authenticating the VM. https://cloud.google.com/compute/docs/instances/verifying-instance-identity |
 
 ### `ReportInstanceTelemetryRequest` fields
@@ -1205,6 +1235,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `consumeReservationType` | string enum | Required. Specifies the type of reservation from which this instance can consume resources: RESERVATION_ANY (default), RESERVATION_SPECIFIC, or RESERVATION_NONE. See Consuming reserved instances for examples. Values: `RESERVATION_UNSPECIFIED`, `RESERVATION_NONE`, `RESERVATION_ANY`, `RESERVATION_SPECIFIC`. |
 | `key` | string | Optional. Corresponds to the label key of a reservation resource. To target a RESERVATION_SPECIFIC by name, use compute.googleapis.com/reservation-name as the key and specify the name of your reservation as its value. |
 | `values` | `array<string>` | Optional. Corresponds to the label values of a reservation resource. This can be either a name to a reservation in the same project or "projects/different-project/reservations/some-reservation-name" to target a shared reservation in the same zone but in a different project. |
+
+### `ReservationAffinity` (v1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `consumeReservationType` | string enum | Optional. Type of reservation to consume Values: `TYPE_UNSPECIFIED`, `NO_RESERVATION`, `ANY_RESERVATION`, `SPECIFIC_RESERVATION`. |
+| `key` | string | Optional. Corresponds to the label key of reservation resource. |
+| `values` | `array<string>` | Optional. Corresponds to the label values of reservation resource. |
 
 ### `ResizeDiskRequest` fields
 

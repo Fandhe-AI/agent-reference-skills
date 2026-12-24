@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `metastore.projects.locations.federations.create`
 
@@ -17,7 +17,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `POST https://metastore.googleapis.com/v1/{+parent}/federations`
 - Creates a metastore federation in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Federation`; Response: `Operation`
+- Request: [`Federation`](../../rest-schemas/metastore/metastore.md#federation) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `metastore.projects.locations.federations.delete`
 
@@ -33,7 +33,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+name}`
 - Gets the details of a single federation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Federation`
+- Request: —; Response: [`Federation`](../../rest-schemas/metastore/metastore.md#federation) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `metastore.projects.locations.federations.getIamPolicy`
 
@@ -49,7 +49,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+parent}/federations`
 - Lists federations in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListFederationsResponse`
+- Request: —; Response: [`ListFederationsResponse`](../../rest-schemas/metastore/metastore.md#listfederationsresponse) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `metastore.projects.locations.federations.patch`
 
@@ -57,7 +57,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `PATCH https://metastore.googleapis.com/v1/{+name}`
 - Updates the fields of a federation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Federation`; Response: `Operation`
+- Request: [`Federation`](../../rest-schemas/metastore/metastore.md#federation) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `metastore.projects.locations.federations.setIamPolicy`
 
@@ -354,7 +354,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+name}`
 - Gets details of a single migration execution.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `MigrationExecution`
+- Request: —; Response: [`MigrationExecution`](../../rest-schemas/metastore/metastore.md#migrationexecution) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `metastore.projects.locations.services.migrationExecutions.list`
 
@@ -362,7 +362,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+parent}/migrationExecutions`
 - Lists migration executions on a service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListMigrationExecutionsResponse`
+- Request: —; Response: [`ListMigrationExecutionsResponse`](../../rest-schemas/metastore/metastore.md#listmigrationexecutionsresponse) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `metastore.projects.locations.services.moveTableToDatabase`
 
@@ -419,7 +419,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `POST https://metastore.googleapis.com/v1/{+service}:startMigration`
 - Starts the Managed Migration process.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `StartMigrationRequest`; Response: `Operation`
+- Request: [`StartMigrationRequest`](../../rest-schemas/metastore/metastore.md#startmigrationrequest) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `metastore.projects.locations.services.testIamPermissions`
 

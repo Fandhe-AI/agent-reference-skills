@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://datafusion.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://datafusion.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `datafusion.projects.locations.get`
 
@@ -24,7 +24,7 @@ Base URL: `https://datafusion.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://datafusion.googleapis.com/v1/{+parent}/instances`
 - Creates a new Data Fusion instance in the specified project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Instance`; Response: `Operation`
+- Request: [`Instance` (v1)](../../rest-schemas/datafusion/datafusion.md#instance), [`Instance` (v1beta1)](../../rest-schemas/datafusion/datafusion.md#instance-v1beta1); Response: `Operation`
 
 ### `datafusion.projects.locations.instances.delete`
 
@@ -64,7 +64,7 @@ Base URL: `https://datafusion.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datafusion.googleapis.com/v1/{+name}`
 - Gets details of a single Data Fusion instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Instance`
+- Request: —; Response: [`Instance` (v1)](../../rest-schemas/datafusion/datafusion.md#instance), [`Instance` (v1beta1)](../../rest-schemas/datafusion/datafusion.md#instance-v1beta1)
 
 ### `datafusion.projects.locations.instances.getIamPolicy`
 
@@ -80,7 +80,7 @@ Base URL: `https://datafusion.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datafusion.googleapis.com/v1/{+parent}/instances`
 - Lists Data Fusion instances in the specified project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListInstancesResponse`
+- Request: —; Response: [`ListInstancesResponse`](../../rest-schemas/datafusion/datafusion.md#listinstancesresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `datafusion.projects.locations.instances.namespaces.getIamPolicy`
 
@@ -120,7 +120,7 @@ Base URL: `https://datafusion.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://datafusion.googleapis.com/v1/{+name}`
 - Updates a single Data Fusion instance.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Instance`; Response: `Operation`
+- Request: [`Instance` (v1)](../../rest-schemas/datafusion/datafusion.md#instance), [`Instance` (v1beta1)](../../rest-schemas/datafusion/datafusion.md#instance-v1beta1); Response: `Operation`
 
 ### `datafusion.projects.locations.instances.restart`
 

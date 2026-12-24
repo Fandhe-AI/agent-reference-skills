@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://container.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://container.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `container.projects.aggregated.usableSubnetworks.list`
 
@@ -288,7 +288,7 @@ Base URL: `https://container.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://container.googleapis.com/v1/{+name}/serverConfig`
 - Returns configuration info about the Google Kubernetes Engine service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/container`, `https://www.googleapis.com/auth/container.read-only`
-- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-2.md#serverconfig-v1beta1)
+- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-3.md#serverconfig-v1beta1)
 
 ### `container.projects.locations.list`
 
@@ -562,7 +562,7 @@ Base URL: `https://container.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://container.googleapis.com/v1/projects/{projectId}/zones/{zone}/serverconfig`
 - Returns configuration info about the Google Kubernetes Engine service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/container`, `https://www.googleapis.com/auth/container.read-only`
-- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-2.md#serverconfig-v1beta1)
+- Request: —; Response: [`ServerConfig` (v1)](../../rest-schemas/container/container-2.md#serverconfig), [`ServerConfig` (v1beta1)](../../rest-schemas/container/container-3.md#serverconfig-v1beta1)
 
 ### `container.projects.zones.operations.cancel`
 

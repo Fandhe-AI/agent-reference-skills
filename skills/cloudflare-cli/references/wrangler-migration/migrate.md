@@ -46,7 +46,7 @@ The examples migrate `orders-api`, a Worker with a D1 database, a queue, a cron 
 ### Before you begin
 
 - [Install `cf`](../getting-started/get-started.md) and meet its requirements. You do not need to sign in until you deploy.
-- Commit or stash every change, including untracked files. `cf migrate` does not write files when `git status` reports changes anywhere in the repository. Files that `.gitignore` excludes do not count.
+- With `cf` 1.3.0 and earlier, commit or stash every change, including untracked files: `cf migrate` does not write files when `git status` reports changes anywhere in the repository. Files that `.gitignore` excludes do not count. `cf` 1.4.0 and later do not stop on uncommitted changes.
 - Install the project's dependencies. With the Wrangler bundler, the Worker's package needs the latest release of Wrangler installed. `cf migrate` uses it to write `wrangler.config.ts`, and `cf dev`, `cf build`, and `cf deploy` run it.
 - Run `cf migrate --dry-run` before `cf dev`, `cf build`, or `cf deploy` if you want to preview changes first.
 
@@ -413,7 +413,7 @@ npm i -D cf
 | --- | --- |
 | `--wrangler-config` | Path to the Wrangler configuration file. Defaults to the only `wrangler.json`, `wrangler.jsonc`, or `wrangler.toml` in the current directory. |
 | `--dry-run` | Lists the files that would change without writing them. |
-| `--force` | Runs even if the Git worktree is not clean. It does not bypass any other check. |
+| `--force` | Skips setup's questions and uses the detected settings (`cf` 1.4.0 and later). In earlier versions, it runs the migration even if the Git worktree is not clean. |
 
 ### Bundler selection
 
@@ -464,6 +464,8 @@ Resolve the remaining items as follows, then delete each TODO comment:
 - The project needs its own `cf` dependency because `cloudflare.config.ts` imports from `cf/config`. `cf migrate` installs it with the package manager that the project uses, based on the `packageManager` field or the lockfile. With npm, the install also rewrites `package.json` with two-space indentation. If the only `package.json` is in a parent directory, such as a workspace root, `cf migrate` does not change it.
 - `cf migrate` never overwrites files. It stops if `cloudflare.config.ts` exists, or if `wrangler.config.ts` exists and you use the Wrangler bundler. `--force` does not change this.
 - Review the changes with `git status` and `git diff`.
+- Since `cf` 1.4.0, `cf migrate` no longer stops when the Git worktree has uncommitted changes, and `--force` skips setup's questions instead of the worktree check. The official page (0601837) still describes the earlier behavior. Source: https://github.com/cloudflare/cf/releases/tag/cf%401.4.0 (retrieved 2026-12-24)
+- The dry-run output above is the official page's example. The npm package `cf` 1.4.0 no longer contains the text of its first line (`Using the Wrangler bundler because ...`), so the output of 1.4.0 can differ. It was not run for this page.
 - The official page also shows a `wrangler.toml` version of the example and yarn and pnpm variants of the install commands.
 - For `wrangler d1` and other Wrangler commands, see the cloudflare-wrangler skill.
 
@@ -483,7 +485,7 @@ Run `cf migrate` in the directory that contains the Wrangler configuration file,
 Git worktree is not clean. Commit or stash your changes before running a codemod, or rerun with `--force` to bypass this safety check.
 ```
 
-Commit or stash every change, including untracked files, then run the migration again.
+The message is quoted from the official page and applies to `cf` 1.3.0 and earlier. Commit or stash every change, including untracked files, then run the migration again.
 
 #### `cloudflare.config.ts` already exists
 

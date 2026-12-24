@@ -40,12 +40,12 @@ const functions = require("firebase-functions/v1");
 
 exports.yourV1CallableFunction = functions
   .runWith({
-    enforceAppCheck: true, // Reject requests with missing or invalid App Check tokens.
+      enforceAppCheck: true, // Reject requests with missing or invalid App Check tokens.
   })
   .https.onCall((data, context) => {
-    // context.app contains data from App Check, including the app ID.
-    // Your function logic follows.
-    ...
+        // context.app contains data from App Check, including the app ID.
+        // Your function logic follows.
+        ...
   });
 ```
 
@@ -67,7 +67,7 @@ const { onCall, HttpsError } = require("firebase-functions/v2/https");
 exports.yourV2CallableFunction = onCall(
   {
     enforceAppCheck: true, // Reject requests with missing or invalid App Check tokens.
-    consumeAppCheckToken: true // Consume the token after verification.
+    consumeAppCheckToken: true  // Consume the token after verification.
   },
   (request) => {
     if (request.app.alreadyConsumed) {
@@ -91,7 +91,7 @@ const functions = require("firebase-functions/v1");
 exports.yourV1CallableFunction = functions
   .runWith({
       enforceAppCheck: true, // Reject requests with missing or invalid App Check tokens.
-      consumeAppCheckToken: true // Consume the token after verification.
+      consumeAppCheckToken: true  // Consume the token after verification.
   })
   .https.onCall((data, context) => {
       if (context.app.alreadyConsumed) {
@@ -135,7 +135,6 @@ await yourCallableFunction();
 - Adapted: the official replay protection examples do not check `alreadyConsumed`. `firebase-functions` 7.4.1 stores the `verifyToken(token, { consume: true })` result in `request.app` / `context.app` and rejects only invalid or missing tokens (`lib/common/providers/https.js`); its type documentation suggests rejecting the request or requiring additional checks when `alreadyConsumed` is `true` (`lib/common/providers/https.d.ts`).
 - `...` in the examples is a placeholder for your function logic.
 - App Check does not authenticate the user. Check `request.auth` (or `context.auth`) and authorize the operation separately.
-- Adapted: the `enforceAppCheck` examples are reindented; the official indentation is broken.
 
 ## Related
 

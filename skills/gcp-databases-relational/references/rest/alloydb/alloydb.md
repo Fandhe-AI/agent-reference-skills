@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `alloydb.projects.locations.backups.create`
 
@@ -242,7 +242,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - `PATCH https://alloydb.googleapis.com/v1/{+name}:upgrade`
 - Upgrades a single Cluster. Imperative only.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `UpgradeClusterRequest`; Response: `Operation`
+- Request: [`UpgradeClusterRequest` (v1)](../../rest-schemas/alloydb/alloydb-2.md#upgradeclusterrequest), [`UpgradeClusterRequest` (v1beta, v1alpha)](../../rest-schemas/alloydb/alloydb-2.md#upgradeclusterrequest-v1beta); Response: `Operation`
 
 ### `alloydb.projects.locations.clusters.users.create`
 
@@ -379,7 +379,7 @@ Base URL: `https://alloydb.googleapis.com`. Methods are listed by `id`; the `Ver
 - `GET https://alloydb.googleapis.com/v1/{+parent}/supportedDatabaseFlags`
 - Lists SupportedDatabaseFlags for a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListSupportedDatabaseFlagsResponse`
+- Request: —; Response: [`ListSupportedDatabaseFlagsResponse`](../../rest-schemas/alloydb/alloydb-1.md#listsupporteddatabaseflagsresponse) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### Example request
 

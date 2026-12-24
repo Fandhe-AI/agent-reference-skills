@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://datamigration.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `datamigration.projects.locations.connectionProfiles.create`
 
@@ -599,8 +599,8 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The parent which owns this collection of connection profiles. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
 | `connectionProfileId` | query | string | yes | Required. The connection profile identifier. |
 | `requestId` | query | string | no | Optional. A unique ID used to identify the request. If the server receives two requests with the same ID, then the second request is ignored. It is recommended to always set this value to a UUID. The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (\_), and hyphens (-). The maximum length is 40 characters. |
-| `skipValidation` | query | boolean | no | Optional. Create the connection profile without validating it. The default is false. Only supported for Oracle connection profiles. |
-| `validateOnly` | query | boolean | no | Optional. Only validate the connection profile, but don't create any resources. The default is false. Only supported for Oracle connection profiles. |
+| `skipValidation` | query | boolean | no | Optional. Create the connection profile without validating it. The default is false. Only supported for Oracle connection profiles. Only in v1 (not in v1beta1). |
+| `validateOnly` | query | boolean | no | Optional. Only validate the connection profile, but don't create any resources. The default is false. Only supported for Oracle connection profiles. Only in v1 (not in v1beta1). |
 
 ### `datamigration.projects.locations.connectionProfiles.delete` parameters
 
@@ -639,9 +639,9 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `name` | path | string | yes | The name of this connection profile resource in the form of projects/{project}/locations/{location}/connectionProfiles/{connectionProfile}. |
 | `requestId` | query | string | no | Optional. A unique ID used to identify the request. If the server receives two requests with the same ID, then the second request is ignored. It is recommended to always set this value to a UUID. The ID must contain only letters (a-z, A-Z), numbers (0-9), underscores (\_), and hyphens (-). The maximum length is 40 characters. |
-| `skipValidation` | query | boolean | no | Optional. Update the connection profile without validating it. The default is false. Only supported for Oracle connection profiles. |
+| `skipValidation` | query | boolean | no | Optional. Update the connection profile without validating it. The default is false. Only supported for Oracle connection profiles. Only in v1 (not in v1beta1). |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. Field mask is used to specify the fields to be overwritten by the update in the conversion workspace resource. |
-| `validateOnly` | query | boolean | no | Optional. Only validate the connection profile, but don't update any resources. The default is false. Only supported for Oracle connection profiles. |
+| `validateOnly` | query | boolean | no | Optional. Only validate the connection profile, but don't update any resources. The default is false. Only supported for Oracle connection profiles. Only in v1 (not in v1beta1). |
 
 ### `datamigration.projects.locations.connectionProfiles.setIamPolicy` parameters
 

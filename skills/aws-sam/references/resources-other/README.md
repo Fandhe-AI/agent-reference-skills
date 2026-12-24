@@ -4,6 +4,12 @@
 | --- | --- | --- |
 | AWS::Serverless::Application | Embeds a serverless application from the AWS Serverless Application Repository or an Amazon S3 bucket as a nested application. | [sam-resource-application.md](./sam-resource-application.md) |
 | AWS::Serverless::CapacityProvider | Creates a capacity provider for Lambda Managed Instances. | [sam-resource-capacityprovider.md](./sam-resource-capacityprovider.md) |
+| AWS::Serverless::Connector | Configures permissions between two resources. | [sam-resource-connector.md](./sam-resource-connector.md) |
+| AWS::Serverless::LayerVersion | Creates a Lambda layer version that contains library or runtime code needed by a Lambda Event Function. | [sam-resource-layerversion.md](./sam-resource-layerversion.md) |
+| AWS::Serverless::MicrovmImage | Creates a Lambda MicroVM image from a code artifact in Amazon S3 or local source code. | [sam-resource-microvmimage.md](./sam-resource-microvmimage.md) |
+| AWS::Serverless::NetworkConnector | Creates a Lambda network connector that defines network connectivity for MicroVMs or Web Functions. | [sam-resource-networkconnector.md](./sam-resource-networkconnector.md) |
+| AWS::Serverless::SimpleTable | Creates a DynamoDB table with a single attribute primary key. | [sam-resource-simpletable.md](./sam-resource-simpletable.md) |
+| AWS::Serverless::WebFunction | Creates a Lambda Web Function, which serves HTTP requests through a managed endpoint. | [sam-resource-webfunction.md](./sam-resource-webfunction.md) |
 | ApplicationLocationObject | The `Location` of an AWS::Serverless::Application published to the AWS Serverless Application Repository. | [sam-property-application-applicationlocationobject.md](./sam-property-application-applicationlocationobject.md) |
 | InstanceRequirements | Instance requirements of an AWS::Serverless::CapacityProvider. | [sam-property-capacityprovider-instancerequirements.md](./sam-property-capacityprovider-instancerequirements.md) |
 | ManagedResourceTags | Tags for the resources that an AWS::Serverless::CapacityProvider manages. | [sam-property-capacityprovider-managedresourcetags.md](./sam-property-capacityprovider-managedresourcetags.md) |

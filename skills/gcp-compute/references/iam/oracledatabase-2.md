@@ -22,6 +22,7 @@ gcloud iam roles describe roles/oracledatabase.admin
 
 | Permission | Roles |
 |---|---|
+| `oracledatabase.goldenGateConnectionAssignments.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/oracledatabase.admin`, `roles/oracledatabase.goldenGateConnectionAssignmentAdmin` |
 | `oracledatabase.goldenGateConnectionAssignments.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/oracledatabase.admin`, `roles/oracledatabase.viewer`, `roles/iam.supportUser`, `roles/oracledatabase.goldenGateConnectionAssignmentAdmin`, `roles/oracledatabase.goldenGateConnectionAssignmentViewer` |
 | `oracledatabase.goldenGateConnectionAssignments.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/oracledatabase.admin`, `roles/oracledatabase.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/oracledatabase.goldenGateConnectionAssignmentAdmin`, `roles/oracledatabase.goldenGateConnectionAssignmentViewer` |
 | `oracledatabase.goldenGateConnectionAssignments.test` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/oracledatabase.admin`, `roles/oracledatabase.goldenGateConnectionAssignmentAdmin` |
@@ -51,6 +52,7 @@ gcloud iam roles describe roles/oracledatabase.admin
 | `oracledatabase.odbDnsZones.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/oracledatabase.admin`, `roles/oracledatabase.networkAdmin` |
 | `oracledatabase.odbDnsZones.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/oracledatabase.admin`, `roles/oracledatabase.viewer`, `roles/iam.supportUser`, `roles/oracledatabase.networkAdmin` |
 | `oracledatabase.odbDnsZones.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/oracledatabase.admin`, `roles/oracledatabase.viewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser`, `roles/oracledatabase.networkAdmin` |
+| `oracledatabase.odbDnsZones.update` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/oracledatabase.admin`, `roles/oracledatabase.networkAdmin` |
 | `oracledatabase.odbNetworks.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/oracledatabase.admin`, `roles/oracledatabase.networkAdmin`, `roles/oracledatabase.odbNetworkAdmin` (+1 service agent role) |
 | `oracledatabase.odbNetworks.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/oracledatabase.admin`, `roles/oracledatabase.networkAdmin`, `roles/oracledatabase.odbNetworkAdmin` |
 | `oracledatabase.odbNetworks.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/oracledatabase.admin`, `roles/oracledatabase.viewer`, `roles/iam.supportUser`, `roles/oracledatabase.networkAdmin`, `roles/oracledatabase.odbNetworkAdmin`, `roles/oracledatabase.odbNetworkViewer` (+1 service agent role) |
@@ -77,7 +79,7 @@ gcloud iam roles describe roles/oracledatabase.admin
 
 ## Notes
 
-- Roles and permissions of the `oracledatabase` service from the IAM roles and permissions reference (retrieved 2026-11-14); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
+- Roles and permissions of the `oracledatabase` service from the IAM roles and permissions reference (retrieved 2026-12-23); role names, descriptions and permission lists are verbatim, regrouped per role. The `service.resource.*` group headings of the official page are omitted from the per-role lists and counts, because they are collapsible headings, not permissions.
 - The permissions table lists role IDs only (role names and links are on the official page) and gives service agent roles as a count; service agent roles must not be granted to principals other than service agents.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/oracledatabase (CC BY 4.0; https://developers.google.com/site-policies)
 

@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.projects.locations.featureOnlineStores.featureViews.searchNearestEntities`
 
@@ -1243,6 +1243,9 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the Feature resource. Format for entity_type as parent: `projects/{project}/locations/{location}/featurestores/{featurestore}/entityTypes/{entity_type}` Format for feature_group as parent: `projects/{project}/locations/{location}/featureGroups/{feature_group}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/featurestores/{featurestoresId}/entityTypes/{entityTypesId}/features/{featuresId}`. In the text, `projects/{project}/locations/{location}/featureGroups/{feature_group}` (route of `aiplatform.projects.locations.featureGroups.get`) names another route, not this method (see Notes). The `featurestores/{featurestore}/entityTypes/{entity_type}` form in the text also ends before `/features/{feature}`, so it is the parent collection, not the name of this method; neither form in the text ends with `/features/{feature}`. |
+| `featureStatsAndAnomalySpec.latestStatsCount` | query | integer (int32) | no | Optional. If set, returns the most recent count of stats. Valid value is \[0, 100\]. If stats_time_range is set, return most recent count of stats within the stats_time_range. Only in v1beta1 (not in v1). |
+| `featureStatsAndAnomalySpec.statsTimeRange.endTime` | query | string (google-datetime) | no | Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. Only in v1beta1 (not in v1). |
+| `featureStatsAndAnomalySpec.statsTimeRange.startTime` | query | string (google-datetime) | no | Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. Only in v1beta1 (not in v1). |
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.features.list` parameters
 
@@ -1412,7 +1415,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `resource` | path | string | yes | REQUIRED: The resource for which the policy is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/featurestores/{featurestoresId}`. |
-| `options.requestedPolicyVersion` | query | integer (int32) | conditional | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). |
+| `options.requestedPolicyVersion` | query | integer (int32) | conditional | Optional. The maximum policy version that will be used to format the policy. Valid values are 0, 1, and 3. Requests specifying an invalid value will be rejected. Requests for policies with any conditional role bindings must specify version 3. Policies with no conditional role bindings may specify any valid value or leave the field unset. The policy in the response might use the policy version that you specified, or it might use a lower policy version. For example, if you specify version 3, but the policy has no conditional role bindings, the response uses version 1. To learn which resources support conditions in their IAM policies, see the IAM documentation (https://cloud.google.com/iam/help/conditions/resource-policies). Only in v1 (not in v1beta1). |
 
 ### `aiplatform.projects.locations.featurestores.list` parameters
 
@@ -1487,7 +1490,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `resource` | path | string | yes | REQUIRED: The resource for which the policy detail is being requested. See Resource names (https://cloud.google.com/apis/design/resource_names) for the appropriate value for this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/featurestores/{featurestoresId}`. |
-| `permissions` | query | repeated string | no | The set of permissions to check for the `resource`. Permissions with wildcards (such as `*` or `storage.*`) are not allowed. For more information see IAM Overview (https://cloud.google.com/iam/docs/overview#permissions). |
+| `permissions` | query | repeated string | no | The set of permissions to check for the `resource`. Permissions with wildcards (such as `*` or `storage.*`) are not allowed. For more information see IAM Overview (https://cloud.google.com/iam/docs/overview#permissions). Only in v1 (not in v1beta1). |
 
 ### `aiplatform.projects.locations.generateInstanceRubrics` parameters
 
@@ -1828,6 +1831,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Required. The name of the interaction to retrieve. Format: interactions/{interaction} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/interactionsHttp/{interactionsHttpId}`. |
 | `lastEventId` | query | string | no | If set, resumes the interaction stream from the chunk after the event marked by the event id. Can only be used if `stream` is true. |
 | `stream` | query | boolean | no | If true, streams the interaction events as Server-Sent Events. |
+| `includeInput` | query | boolean | no | If true, includes the input in the response. Only in v1beta1 (not in v1). |
 
 ### `aiplatform.projects.locations.learningSets.operations.cancel` parameters
 

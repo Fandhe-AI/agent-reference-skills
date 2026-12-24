@@ -87,7 +87,7 @@ npx skills add Fandhe-AI/agent-reference-skills --skill react-router -g
 
 詳細なディレクトリ構成（`.claude/` の Agent・Rule・ワークフロースキル、`skills/` のスキル構造）は [CLAUDE.md](CLAUDE.md) の「Repository Structure」を参照。
 
-## スキル一覧（全 235 スキル）
+## スキル一覧（全 237 スキル）
 
 `aws-*` と `gcp-*` は下の表に載せていない。全スキルの名前は [docs/skills-list.md](docs/skills-list.md) を参照。
 
@@ -143,7 +143,7 @@ Jetpack Compose 系の 3 スキル（`android-compose-*`）は `androidx.compose
 | [windows-platform-integration](skills/windows-platform-integration/) | OS 統合 — デバイス / センサー, ネットワーク, 入力 / ポインター / インク, グローバリゼーション, 資格情報 / Windows Hello, クリップボード / 共有 / ジャンプリスト |
 | [windows-graphics-media](skills/windows-graphics-media/) | グラフィックス・メディア — Direct2D / DirectWrite, Direct3D 11/12 / DXGI, Composition / Visual, MediaCapture / 画面キャプチャ, MediaPlayer / AudioGraph |
 | [windows-ai](skills/windows-ai/) | Windows AI — Windows AI Foundry (Phi Silica, OCR, Imaging), Windows ML / ONNX Runtime, Foundry Local, MCP / App Actions, DirectML |
-| [windows-packaging-publish](skills/windows-packaging-publish/) | パッケージング・公開 — MSIX, パッケージ ID, App Installer / 配置, SignTool / Trusted Signing, Microsoft Store / Partner Center |
+| [windows-packaging-publish](skills/windows-packaging-publish/) | パッケージング・公開 — MSIX, パッケージ ID, App Installer / 配置, SignTool / Azure Artifact Signing (旧 Trusted Signing), Microsoft Store / Partner Center |
 | [windows-interop-modernize](skills/windows-interop-modernize/) | 相互運用・近代化 — Win32 / COM, C++/WinRT, C#/WinRT, XAML Islands, WPF / WinForms 連携, UWP からの移行 |
 | [windows-testing-performance](skills/windows-testing-performance/) | 品質 — 単体テスト / WinAppDriver / WACK, 起動時間 / 仮想化 / プロファイリング, UI オートメーション, DispatcherQueue / スレッド |
 
@@ -164,7 +164,7 @@ Claude Code 系 6 スキルは code.claude.com、Claude API 系 6 スキルは p
 | [anthropic-managed-agents](skills/anthropic-managed-agents/) | Claude Managed Agents (beta) — agents / sessions, environments / vaults, deployments / webhooks / dreams |
 | [anthropic-admin-platform](skills/anthropic-admin-platform/) | Claude API 管理 — Admin API, Compliance API, organization / workspace / API キー管理 |
 | [anthropic-prompt-eval](skills/anthropic-prompt-eval/) | Claude プロンプト・評価 — prompt engineering, モデル別プロンプティング, evals / grading, guardrails, ユースケース |
-| [anthropic-models-sdks](skills/anthropic-models-sdks/) | Claude モデル・SDK — モデル選択 / model ID, pricing / deprecation, SDK 7 言語, Claude API 用 CLI (ant) |
+| [anthropic-models-sdks](skills/anthropic-models-sdks/) | Claude モデル・SDK — モデル選択 / model ID, pricing / deprecation, SDK 8 言語 (Rust は beta), Claude API 用 CLI (ant) |
 
 ### OpenAI プラットフォーム
 
@@ -175,8 +175,8 @@ openai-agents は MCP を消費する側、openai-apps-sdk は MCP サーバー�
 | [openai-api-core](skills/openai-api-core/) | OpenAI API — Responses API / structured outputs / streaming / webhooks / 公式 SDK |
 | [openai-agents](skills/openai-agents/) | OpenAI Agents SDK — built-in tools / MCP / handoffs / guardrails / tracing |
 | [openai-realtime-audio](skills/openai-realtime-audio/) | OpenAI Realtime API — WebRTC / WebSocket / SIP, STT / TTS |
-| [openai-images-video](skills/openai-images-video/) | OpenAI 画像・動画生成 — gpt-image / vision / Sora |
-| [openai-evals-tuning](skills/openai-evals-tuning/) | OpenAI Evals・Fine-tuning — Evals / graders / SFT・DPO・RFT |
+| [openai-images-video](skills/openai-images-video/) | OpenAI 画像生成 — gpt-image / vision（Sora は 2026-09-24 終了、履歴のみ） |
+| [openai-evals-tuning](skills/openai-evals-tuning/) | OpenAI Evals・Fine-tuning — Evals / graders / SFT・DPO・RFT（Evals は 2026-11-30、セルフサービス fine-tuning は 2026-12-15 に停止、履歴参照） |
 | [openai-platform-ops](skills/openai-platform-ops/) | OpenAI 運用・管理 — Administration API / RBAC / WIF / Terraform / production ガイド |
 | [openai-codex](skills/openai-codex/) | OpenAI Codex — CLI / IDE / cloud / AGENTS.md / sandbox / administration / Codex Security |
 | [openai-apps-sdk](skills/openai-apps-sdk/) | OpenAI Apps SDK — ChatGPT plugins / window.openai / registerAppTool / ui:// リソース / MCP 公開側 |
@@ -188,29 +188,31 @@ opencode-usage は OpenCode 本体の利用（設定・権限・セッション�
 | スキル | 説明 |
 | -------- | ------ |
 | [opencode-usage](skills/opencode-usage/) | OpenCode v2 — opencode.jsonc 設定, AGENTS.md instructions, permissions / policies, snapshots / compaction, V1 移行 |
-| [opencode-build](skills/opencode-build/) | OpenCode v2 拡張開発 — server plugin hooks / transforms / ctx API / RPC, @opencode/client, @opencode/sdk (workerd), TUI / GUI plugin (Desktop / Web), Effect 版, server HTTP API (openapi.json / session / PTY), V1 プラグイン移行 |
+| [opencode-build](skills/opencode-build/) | OpenCode v2 拡張開発 — server plugin hooks / transforms / ctx API / RPC, @opencode/client, @opencode/sdk (workerd), TUI / GUI plugin (Desktop), Effect 版, server HTTP API (openapi.json / session / PTY), V1 プラグイン移行 |
 | [opencode-console](skills/opencode-console/) | OpenCode Console — Inference / Providers API, API keys・service accounts, OpenCode Go, workspace (SSO / SCIM / budgets / billing), harnesses |
 
 ### Google プラットフォーム
 
 | スキル | 説明 |
 | -------- | ------ |
-| [google-gemini-api](skills/google-gemini-api/) | Google Gemini API (ai.google.dev) — Interactions API, generateContent, Google GenAI SDK, Live API, Managed Agents, function calling / grounding, Veo / Nano Banana, Batch API |
-| [google-gemini-cli](skills/google-gemini-cli/) | Google Gemini CLI v0.72.1 — gemini コマンド, settings.json, GEMINI.md, extensions, Agent Skills, MCP, hooks, headless, ACP, sandbox, policy engine |
+| [google-gemini-api](skills/google-gemini-api/) | Google Gemini API (aistudio.google.com/docs) — Interactions API, generateContent, Google GenAI SDK, Live API, Managed Agents, function calling / grounding, Veo / Nano Banana, Batch API |
+| [google-gemini-cli](skills/google-gemini-cli/) | Google Gemini CLI v0.74.1 — gemini コマンド, settings.json, GEMINI.md, extensions, Agent Skills, MCP, hooks, headless, ACP, sandbox, policy engine |
 | [google-antigravity](skills/google-antigravity/) | Google Antigravity (Gemini CLI の後継) — agy CLI, Antigravity App, Python SDK (google-antigravity), IDE 拡張, rules / skills / subagents / hooks / MCP / plugins, Gemini CLI からの移行 |
-| [firebase-auth-ai](skills/firebase-auth-ai/) | Firebase Authentication — Web JS SDK / Admin Node.js SDK, signInWithPopup, onAuthStateChanged, verifyIdToken, custom claims, session cookie, blocking functions, TOTP MFA |
-| [firebase-data](skills/firebase-data/) | Firebase データ系 — Cloud Firestore（Web modular / Admin Node.js / Firebase CLI）, onSnapshot, runTransaction, Security Rules テスト, Cloud Functions トリガー |
-| [firebase-hosting-functions](skills/firebase-hosting-functions/) | Cloud Functions for Firebase (2nd gen, Node.js) — onCall, onDocumentCreated, onObjectFinalized, defineSecret, httpsCallable, firebase deploy, エミュレーター, 1st gen からの移行 |
+| [firebase-auth-ai](skills/firebase-auth-ai/) | Firebase Authentication / App Check / AI Logic / Extensions — Web JS SDK / Admin Node.js SDK, signInWithPopup, onAuthStateChanged, verifyIdToken, custom claims, session cookie, blocking functions, TOTP MFA, getAI |
+| [firebase-data](skills/firebase-data/) | Firebase データ系 — Cloud Firestore / Realtime Database / Cloud Storage / SQL Connect / Security Rules（Web modular / Admin Node.js / REST / CLI）, onSnapshot, runTransaction, onValue, uploadBytes, Security Rules テスト |
+| [firebase-hosting-functions](skills/firebase-hosting-functions/) | Cloud Functions for Firebase (2nd gen, Node.js) / Hosting / App Hosting / Emulator Suite / Firebase CLI — onCall, onDocumentCreated, onObjectFinalized, defineSecret, httpsCallable, firebase.json, firebase deploy, プロジェクト管理, 1st gen からの移行 |
+| [firebase-engage](skills/firebase-engage/) | Firebase の通知・設定・分析・品質（Web / Node.js / REST） — Cloud Messaging (FCM), Remote Config, Crashlytics, Analytics, Performance Monitoring, App Distribution, A/B Testing, In-App Messaging, Test Lab |
 
 ### xAI / Meta プラットフォーム
 
-xai-grok-api はモデル推論 API（api.x.ai）、xai-grok-build は grok コマンドの AI コーディングエージェント（TUI / Agents Window / Cloud Agents）、meta-muse-code は Meta のコーディングエージェント muse CLI を担当。Claude Code / Codex / OpenCode 本体の設定は各スキルが担当。
+xai-grok-api はモデル推論 API（api.x.ai）、xai-grok-build は grok コマンドの AI コーディングエージェント（TUI / Agents Window / Cloud Agents）、meta-muse-code は Meta のコーディングエージェント muse CLI、meta-model-api は Meta のモデル推論 API（api.meta.ai）を担当。Claude Code / Codex / OpenCode 本体の設定は各スキルが担当。
 
 | スキル | 説明 |
 | -------- | ------ |
 | [xai-grok-api](skills/xai-grok-api/) | xAI Grok API — Responses API, grok-4.7, tools, files / collections, @grok/sdk, image / video / voice, REST リファレンス |
 | [xai-grok-build](skills/xai-grok-build/) | xAI Grok Build — grok CLI (TUI / headless / ACP), Agents Window, Cloud Agents API, self-hosted worker, Bugbot, Origin, Agent SDK (@grok/agent-sdk), Grok Build SDK |
 | [meta-muse-code](skills/meta-muse-code/) | Meta Muse Code — muse CLI, headless / CI, agents / subagents, workflows, MCP, permissions / sandbox, skills, changelog |
+| [meta-model-api](skills/meta-model-api/) | Meta Model API (api.meta.ai/v1) — OpenAI SDK の Chat Completions / Responses, Muse Spark / Image / Video / Voice, SAM 3.1, tool calling, 構造化出力, 文字起こし, リアルタイム音声 |
 
 ### Cloudflare プラットフォーム
 
@@ -225,7 +227,7 @@ cloudflare-workers はランタイム API、cloudflare-wrangler は Wrangler CLI
 | [cloudflare-stateful](skills/cloudflare-stateful/) | Durable Objects / Queues / Workflows — ctx.storage SQL, alarms, WebSocket hibernation, DLQ, WorkflowEntrypoint, step.do |
 | [cloudflare-pages](skills/cloudflare-pages/) | Cloudflare Pages — Pages Functions, `_routes.json`, `_headers` / `_redirects`, preview deployments, Direct Upload（新規は Workers 推奨） |
 | [cloudflare-ai](skills/cloudflare-ai/) | Workers AI / AI Gateway / Vectorize / AI Search — env.AI.run, モデルカタログ, caching / fallbacks / BYOK, VectorizeIndex query |
-| [cloudflare-sandbox-containers](skills/cloudflare-sandbox-containers/) | Sandbox SDK 1.0 / Containers — exec / files / preview URLs / code interpreter, Container class, instance types, 0.x → 1.0 移行 |
+| [cloudflare-sandbox-containers](skills/cloudflare-sandbox-containers/) | Sandbox SDK 1.0 / Containers — exec / files / preview URLs / code interpreter, ctx.container (旧 Container class), instance types, 0.x → 1.0 移行 |
 | [cloudflare-agents](skills/cloudflare-agents/) | Cloudflare Agents SDK — Agent class, state / setState, @callable RPC, useAgent, AIChatAgent, McpAgent, MCPClientManager |
 
 ### AI / LLM 横断
@@ -236,7 +238,7 @@ mcp-spec はプロトコル仕様そのもの、mcp-sdk は MCP 公式 SDK、ホ
 | -------- | ------ |
 | [cursor-pstack](skills/cursor-pstack/) | Cursor の pstack プラグイン原典 (commit 6e5454d・v0.15.51) — poteto-mode, playbook 22 本, principle 24 件, swarm / arena / interrogate 等 34 スキル, pstack guide, poteto-agent / comment-sicko, README, Claude Code adapter |
 | [mcp-spec](skills/mcp-spec/) | Model Context Protocol 仕様 (2026-07-28) — JSON-RPC, tools / resources / prompts, Streamable HTTP, authorization, MCP Apps (ui://), MCP Registry |
-| [mcp-sdk](skills/mcp-sdk/) | MCP 公式 TypeScript SDK v2 — @modelcontextprotocol/server / client, McpServer, registerTool / registerResource / registerPrompt, serveStdio, createMcpHandler |
+| [mcp-sdk](skills/mcp-sdk/) | MCP 公式 SDK v2（TypeScript / Python） — @modelcontextprotocol/server / client, McpServer, Python mcp の MCPServer (旧 FastMCP), registerTool / registerResource / registerPrompt, serveStdio, createMcpHandler |
 | [vercel-ai-sdk](skills/vercel-ai-sdk/) | Vercel AI SDK v7 — generateText / streamText, ToolLoopAgent, createMCPClient, useChat, embed, AI Gateway, `@ai-sdk/*` プロバイダー |
 
 ### フレームワーク / ライブラリ
@@ -245,7 +247,7 @@ mcp-spec はプロトコル仕様そのもの、mcp-sdk は MCP 公式 SDK、ホ
 | -------- | ------ |
 | [react](skills/react/) | React 19.3 — Hooks (useState / useEffect / useActionState / useOptimistic), Suspense, Server Components / Server Functions, react-dom, React Compiler |
 | [nextjs-app](skills/nextjs-app/) | Next.js App Router — Server Components, Server Actions, ルーティング, キャッシュ, Metadata |
-| [react-router](skills/react-router/) | React Router v8 Framework Mode (RR8) — loader, action, middleware, routes.ts, hooks, SSR/SPA, type-safe routing |
+| [react-router](skills/react-router/) | React Router v8 (RR8) の Framework / Data / Declarative Mode — loader, action, middleware, routes.ts, hooks, SSR/SPA, type-safe routing |
 | [tanstack-router](skills/tanstack-router/) | TanStack Router — 型安全 React ルーター, createFileRoute, loader / beforeLoad, validateSearch, file-based routing, tsr CLI |
 | [tanstack-start](skills/tanstack-start/) | TanStack Start — TanStack Router ベースのフルスタック React, createServerFn, createMiddleware, server routes, SSR / SPA / prerender |
 | [tanstack-query](skills/tanstack-query/) | TanStack Query (React Query) v5 — useQuery, useMutation, useInfiniteQuery, QueryClient, invalidateQueries, SSR / hydration |
@@ -279,12 +281,12 @@ react-native / expo / flutter / kotlin-multiplatform のネイティブ側 API �
 
 | スキル | 説明 |
 | -------- | ------ |
-| [react-native](skills/react-native/) | React Native 0.87 / 0.88 — View / Text / FlatList / Pressable, Animated, New Architecture (Fabric / TurboModules / Codegen), Hermes, Metro |
+| [react-native](skills/react-native/) | React Native 0.87〜0.89 — View / Text / FlatList / Pressable, Animated, New Architecture (Fabric / TurboModules / Codegen), Hermes, Metro |
 | [expo](skills/expo/) | Expo SDK 58 / EAS — Expo Router, app.json / config plugins, Expo Modules API, `expo-*` SDK, EAS Build / Update / Submit, CNG / prebuild |
-| [flutter](skills/flutter/) | Flutter 3.47 — Widget / BuildContext, Sliver, Material / Cupertino, flutter CLI, pubspec.yaml, platform channels / dart:ffi, Flutter Web |
+| [flutter](skills/flutter/) | Flutter 3.50 — Widget / BuildContext, Sliver, Material / Cupertino, flutter CLI, pubspec.yaml, platform channels / dart:ffi, Flutter Web |
 | [kotlin-multiplatform](skills/kotlin-multiplatform/) | Kotlin Multiplatform / Compose Multiplatform — expect/actual, source set, Compose Resources, Compose for iOS / Desktop / Web, iOS 統合 |
 | [tauri](skills/tauri/) | Tauri v2 — Rust + WebView, tauri.conf.json, command / invoke, capabilities / permissions, @tauri-apps/api, 公式プラグイン, 署名・配布 |
-| [electron](skills/electron/) | Electron v44 — main / renderer / preload, ipcMain / contextBridge, BrowserWindow / WebContentsView, Electron Forge, autoUpdater, code signing |
+| [electron](skills/electron/) | Electron v45 — main / renderer / preload, ipcMain / contextBridge, BrowserWindow / WebContentsView, Electron Forge, autoUpdater, code signing |
 
 ### ビルド / テスト / 品質
 
@@ -342,8 +344,8 @@ react-native / expo / flutter / kotlin-multiplatform のネイティブ側 API �
 | スキル | 説明 |
 | -------- | ------ |
 | [rust](skills/rust/) | Rust — 所有権, ライフタイム, トレイト, async/await, Cargo, 標準ライブラリ |
-| [typescript](skills/typescript/) | TypeScript 6.0 / 7.0 (Go 製 tsc) — tsconfig.json, strict, moduleResolution, project references, generics / conditional / mapped types, utility types |
-| [kotlin](skills/kotlin/) | Kotlin 2.4 — null safety, data / sealed class, 拡張関数, スコープ関数, kotlinx.coroutines (Flow), kotlinx.serialization, KGP / KSP |
+| [typescript](skills/typescript/) | TypeScript 6.0 / 7.0 / 7.1 (Go 製 tsc) — tsconfig.json, strict, moduleResolution, project references, generics / conditional / mapped types, utility types |
+| [kotlin](skills/kotlin/) | Kotlin 2.5 — null safety, data / sealed class, 拡張関数, スコープ関数, kotlinx.coroutines (Flow), kotlinx.serialization, KGP / KSP |
 
 ### ユーティリティ / インフラ
 
@@ -359,7 +361,7 @@ react-native / expo / flutter / kotlin-multiplatform のネイティブ側 API �
 | [stripe](skills/stripe/) | Stripe — 決済, Checkout, Subscriptions, Webhooks, Connect, 全商品 API |
 | [gws](skills/gws/) | Google Workspace CLI (gws) — Rust 製, Gmail / Drive / Calendar 等 19 サービス統一操作 |
 | [upstash](skills/upstash/) | Upstash — サーバーレスデータ, @upstash/redis / ratelimit / QStash / vector / workflow |
-| [vercel](skills/vercel/) | Vercel — CLI, vercel.json, Functions, Blob, Edge Config, デプロイメント管理 |
+| [vercel](skills/vercel/) | Vercel — CLI, vercel.json, Functions, Blob, Global Config (旧 Edge Config), デプロイメント管理 |
 | [proxmox-ve](skills/proxmox-ve/) | Proxmox VE — KVM/LXC ハイパーバイザー, クラスター, Ceph, HA, SDN, CLI, REST API |
 | [docker](skills/docker/) | Docker — Dockerfile, docker CLI, compose.yaml (Compose Specification), BuildKit / Buildx / Bake, マルチプラットフォーム, daemon.json, rootless |
 

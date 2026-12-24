@@ -219,7 +219,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `DatabaseType`
 
 - A message defining the database engine and provider.
-- Version: v1 (same fields in v1beta1)
+- Version: v1
+
+### `DatabaseType` (v1beta1)
+
+- A message defining the database engine and provider.
+- Version: v1beta1
 
 ### `DebugInfo`
 
@@ -537,7 +542,12 @@ Adapted (not in the official docs): the `Policy` example of the Discovery `Audit
 ### `MigrationJobVerificationError`
 
 - Error message of a verification Migration job.
-- Version: v1 (same fields in v1beta1)
+- Version: v1
+
+### `MigrationJobVerificationError` (v1beta1)
+
+- Error message of a verification Migration job.
+- Version: v1beta1
 
 ### `MultiColumnDatatypeChange`
 
@@ -1088,6 +1098,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `engine` | string enum | The database engine. Values: `DATABASE_ENGINE_UNSPECIFIED`, `MYSQL`, `POSTGRESQL`, `SQLSERVER`, `ORACLE`. |
 | `provider` | string enum | The database provider. Values: `DATABASE_PROVIDER_UNSPECIFIED`, `CLOUDSQL`, `RDS`, `AURORA`, `ALLOYDB`, `AZURE_DATABASE`. |
 
+### `DatabaseType` (v1beta1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `engine` | string enum | The database engine. Values: `DATABASE_ENGINE_UNSPECIFIED`, `MYSQL`. |
+| `provider` | string enum | The database provider. Values: `DATABASE_PROVIDER_UNSPECIFIED`, `CLOUDSQL`, `RDS`. |
+
 ### `DebugInfo` fields
 
 | Field | Type | Description |
@@ -1568,7 +1585,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `conversionWorkspace` | ConversionWorkspaceInfo | The conversion workspace used by the migration. |
 | `createTime` | string (google-datetime) | Output only. The timestamp when the migration job resource was created. A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds. Example: "2014-10-02T15:01:23.045123456Z". |
 | `destination` | string | Required. The resource name (URI) of the destination connection profile. |
-| `destinationDatabase` | DatabaseType | The database engine type and provider of the destination. |
+| `destinationDatabase` | DatabaseType (definition for this version: [`DatabaseType` (v1)](#databasetype)) | The database engine type and provider of the destination. |
 | `displayName` | string | The migration job display name. |
 | `dumpFlags` | DumpFlags | The initial dump flags. This field and the "dump_path" field are mutually exclusive. |
 | `dumpPath` | string | The path to the dump file in Google Cloud Storage, in the format: (gs://\[BUCKET_NAME\]/\[OBJECT_NAME\]). This field and the "dump_flags" field are mutually exclusive. |
@@ -1592,7 +1609,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `satisfiesPzi` | boolean | Output only. Reserved for future use. |
 | `satisfiesPzs` | boolean | Output only. Reserved for future use. |
 | `source` | string | Required. The resource name (URI) of the source connection profile. |
-| `sourceDatabase` | DatabaseType | The database engine type and provider of the source. |
+| `sourceDatabase` | DatabaseType (definition for this version: [`DatabaseType` (v1)](#databasetype)) | The database engine type and provider of the source. |
 | `sqlserverHomogeneousMigrationJobConfig` | SqlServerHomogeneousMigrationJobConfig | Optional. Configuration for SQL Server homogeneous migration. |
 | `sqlserverToPostgresConfig` | SqlServerToPostgresConfig | Configuration for heterogeneous \*\*SQL Server to Cloud SQL for PostgreSQL\*\* migrations. |
 | `state` | string enum | The current migration job state. Values: `STATE_UNSPECIFIED`, `MAINTENANCE`, `DRAFT`, `CREATING`, `NOT_STARTED`, `RUNNING`, `FAILED`, `COMPLETED`, `DELETING`, `STOPPING`, `STOPPED`, `DELETED`, `UPDATING`, `STARTING`, `RESTARTING`, `RESUMING`. |
@@ -1607,7 +1624,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `createTime` | string (google-datetime) | Output only. The timestamp when the migration job resource was created. A timestamp in RFC3339 UTC "Zulu" format, accurate to nanoseconds. Example: "2014-10-02T15:01:23.045123456Z". |
 | `destination` | string | Required. The resource name (URI) of the destination connection profile. |
-| `destinationDatabase` | DatabaseType | The database engine type and provider of the destination. |
+| `destinationDatabase` | DatabaseType (definition for this version: [`DatabaseType` (v1beta1)](#databasetype-v1beta1)) | The database engine type and provider of the destination. |
 | `displayName` | string | The migration job display name. |
 | `dumpPath` | string | The path to the dump file in Google Cloud Storage, in the format: (gs://\[BUCKET_NAME\]/\[OBJECT_NAME\]). |
 | `duration` | string (google-duration) | Output only. The duration of the migration job (in seconds). A duration in seconds with up to nine fractional digits, terminated by 's'. Example: "3.5s". |
@@ -1618,7 +1635,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `phase` | string enum | Output only. The current migration job phase. Values: `PHASE_UNSPECIFIED`, `FULL_DUMP`, `CDC`, `PROMOTE_IN_PROGRESS`, `WAITING_FOR_SOURCE_WRITES_TO_STOP`, `PREPARING_THE_DUMP`. |
 | `reverseSshConnectivity` | ReverseSshConnectivity | The details needed to communicate to the source over Reverse SSH tunnel connectivity. |
 | `source` | string | Required. The resource name (URI) of the source connection profile. |
-| `sourceDatabase` | DatabaseType | The database engine type and provider of the source. |
+| `sourceDatabase` | DatabaseType (definition for this version: [`DatabaseType` (v1beta1)](#databasetype-v1beta1)) | The database engine type and provider of the source. |
 | `state` | string enum | The current migration job state. Values: `STATE_UNSPECIFIED`, `MAINTENANCE`, `DRAFT`, `CREATING`, `NOT_STARTED`, `RUNNING`, `FAILED`, `COMPLETED`, `DELETING`, `STOPPING`, `STOPPED`, `DELETED`, `UPDATING`, `STARTING`, `RESTARTING`, `RESUMING`. |
 | `staticIpConnectivity` | StaticIpConnectivity | static ip connectivity data (default, no additional details needed). |
 | `type` | string enum | Required. The migration job type. Values: `TYPE_UNSPECIFIED`, `ONE_TIME`, `CONTINUOUS`. |
@@ -1649,6 +1666,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `errorCode` | string enum | Output only. An instance of ErrorCode specifying the error that occurred. Values: `ERROR_CODE_UNSPECIFIED`, `CONNECTION_FAILURE`, `AUTHENTICATION_FAILURE`, `INVALID_CONNECTION_PROFILE_CONFIG`, `VERSION_INCOMPATIBILITY`, `CONNECTION_PROFILE_TYPES_INCOMPATIBILITY`, `NO_PGLOGICAL_INSTALLED`, `PGLOGICAL_NODE_ALREADY_EXISTS`, `INVALID_WAL_LEVEL`, `INVALID_SHARED_PRELOAD_LIBRARY`, `INSUFFICIENT_MAX_REPLICATION_SLOTS`, `INSUFFICIENT_MAX_WAL_SENDERS`, `INSUFFICIENT_MAX_WORKER_PROCESSES`, `UNSUPPORTED_EXTENSIONS`, `UNSUPPORTED_MIGRATION_TYPE`, `INVALID_RDS_LOGICAL_REPLICATION`, `UNSUPPORTED_GTID_MODE`, `UNSUPPORTED_TABLE_DEFINITION`, `UNSUPPORTED_DEFINER`, `CANT_RESTART_RUNNING_MIGRATION`, `SOURCE_ALREADY_SETUP`, `TABLES_WITH_LIMITED_SUPPORT`, `UNSUPPORTED_DATABASE_LOCALE`, `UNSUPPORTED_DATABASE_FDW_CONFIG`, `ERROR_RDBMS`, `SOURCE_SIZE_EXCEEDS_THRESHOLD`, `EXISTING_CONFLICTING_DATABASES`, `PARALLEL_IMPORT_INSUFFICIENT_PRIVILEGE`, `EXISTING_DATA`, `SOURCE_MAX_SUBSCRIPTIONS`. |
+| `errorDetailMessage` | string | Output only. A specific detailed error message, if supplied by the engine. |
+| `errorMessage` | string | Output only. A formatted message with further details about the error and a CTA. |
+
+### `MigrationJobVerificationError` (v1beta1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `errorCode` | string enum | Output only. An instance of ErrorCode specifying the error that occurred. Values: `ERROR_CODE_UNSPECIFIED`, `CONNECTION_FAILURE`, `AUTHENTICATION_FAILURE`, `INVALID_CONNECTION_PROFILE_CONFIG`, `VERSION_INCOMPATIBILITY`, `CONNECTION_PROFILE_TYPES_INCOMPATIBILITY`, `UNSUPPORTED_GTID_MODE`, `UNSUPPORTED_DEFINER`, `CANT_RESTART_RUNNING_MIGRATION`, `TABLES_WITH_LIMITED_SUPPORT`, `UNSUPPORTED_DATABASE_LOCALE`, `UNSUPPORTED_DATABASE_FDW_CONFIG`, `ERROR_RDBMS`, `SOURCE_SIZE_EXCEEDS_THRESHOLD`, `EXISTING_CONFLICTING_DATABASES`, `PARALLEL_IMPORT_INSUFFICIENT_PRIVILEGE`, `EXISTING_DATA`, `SOURCE_MAX_SUBSCRIPTIONS`. |
 | `errorDetailMessage` | string | Output only. A specific detailed error message, if supplied by the engine. |
 | `errorMessage` | string | Output only. A formatted message with further details about the error and a CTA. |
 

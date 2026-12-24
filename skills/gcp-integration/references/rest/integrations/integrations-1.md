@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://integrations.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://integrations.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `integrations.callback.generateToken`
 
@@ -1226,9 +1226,10 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The integration resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/integrations/{integrationsId}`. |
-| `requestId` | query | string | no | Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. |
-| `triggerId` | query | string | yes | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked. |
+| `parent` | path | string | yes | Required. The integration resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/integrations/{integrationsId}`. Only in v2 (not in v1). |
+| `requestId` | query | string | no | Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. Only in v2 (not in v1). |
+| `triggerId` | query | string | yes | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked. Only in v2 (not in v1). |
+| `name` | path | string | yes | Required. The integration resource name. Only in v1 (not in v2). |
 
 ### `integrations.projects.locations.integrations.executeEvent` parameters
 
@@ -1264,6 +1265,22 @@ Authorization: Bearer ACCESS_TOKEN
 | `pageSize` | query | integer (int32) | no | Optional. The size of entries in the response. |
 | `pageToken` | query | string | no | Optional. The token returned in the previous response. In the REST JSON response the field is `nextPageToken` (`GoogleCloudIntegrationsV2ListExecutionsResponse`); pass its value as `pageToken`. |
 | `readMask` | query | string (google-fieldmask) | no | Optional. View mask for the response data. If set, only the field specified will be returned as part of the result. If not set, all fields in execution info will be filled and returned. |
+| `filterParams.customFilter` | query | string | no | Optional user-provided custom filter. Only in v1 (not in v2). |
+| `filterParams.endTime` | query | string (int64) | no | End timestamp. Only in v1 (not in v2). |
+| `filterParams.eventStatuses` | query | repeated string | no | List of possible event statuses. Only in v1 (not in v2). |
+| `filterParams.executionId` | query | string | no | Execution id. Only in v1 (not in v2). |
+| `filterParams.parameterKey` | query | string | no | Param key. DEPRECATED. Use parameter_pair_key instead. Only in v1 (not in v2). |
+| `filterParams.parameterPairKey` | query | string | no | Param key in the key value pair filter. Only in v1 (not in v2). |
+| `filterParams.parameterPairValue` | query | string | no | Param value in the key value pair filter. Only in v1 (not in v2). |
+| `filterParams.parameterType` | query | string | no | Param type. Only in v1 (not in v2). |
+| `filterParams.parameterValue` | query | string | no | Param value. DEPRECATED. Use parameter_pair_value instead. Only in v1 (not in v2). |
+| `filterParams.startTime` | query | string (int64) | no | Start timestamp. Only in v1 (not in v2). |
+| `filterParams.taskStatuses` | query | repeated string | no | List of possible task statuses. Only in v1 (not in v2). |
+| `filterParams.workflowName` | query | string | no | Workflow name. Only in v1 (not in v2). |
+| `orderBy` | query | string | no | Optional. The results would be returned in order you specified here. Currently supporting "create_time". Only in v1 (not in v2). |
+| `refreshAcl` | query | boolean | no | Optional. If true, the service will use the most recent acl information to list event execution infos and renew the acl cache. Note that fetching the most recent acl is synchronous, so it will increase RPC call latency. Only in v1 (not in v2). |
+| `snapshotMetadataWithoutParams` | query | boolean | no | Optional. If true, the service will provide execution info with snapshot metadata only i.e. without event parameters. Only in v1 (not in v2). |
+| `truncateParams` | query | boolean | no | Optional. If true, the service will truncate the params to only keep the first 1000 characters of string params and empty the executions in order to make response smaller. Only works for UI and when the params fields are not filtered out. Only in v1 (not in v2). |
 
 ### `integrations.projects.locations.integrations.executions.replay` parameters
 
@@ -1343,10 +1360,11 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The integration resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/integrations/{integrationsId}`. |
-| `requestId` | query | string | no | Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. |
-| `scheduleTime` | query | string (google-datetime) | no | Optional. The time that the integration should be executed. If the time is less or equal to the current time, the integration is executed immediately. |
-| `triggerId` | query | string | yes | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked |
+| `parent` | path | string | yes | Required. The integration resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/integrations/{integrationsId}`. Only in v2 (not in v1). |
+| `requestId` | query | string | no | Optional. This is used to de-dup incoming request: if the duplicate request was detected, the response from the previous execution is returned. Only in v2 (not in v1). |
+| `scheduleTime` | query | string (google-datetime) | no | Optional. The time that the integration should be executed. If the time is less or equal to the current time, the integration is executed immediately. Only in v2 (not in v1). |
+| `triggerId` | query | string | yes | Required. The API trigger id associated with the integration. An integration can have multiple trigger_id. This field is required to disambiguate which trigger should be invoked. Only in v2 (not in v1). |
+| `name` | path | string | yes | The integration resource name. Only in v1 (not in v2). |
 
 ### `integrations.projects.locations.integrations.search` parameters
 

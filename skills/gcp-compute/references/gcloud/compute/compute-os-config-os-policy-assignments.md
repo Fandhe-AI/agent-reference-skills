@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute os-config os-policy-assignments create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -26,7 +26,7 @@ DESCRIPTION
     Create an OS policy assignment
 
 EXAMPLES
-    To create an OS policy assignment my-assignment in my-project and location
+    To create an OS policy assignment my-assignment in PROJECT_ID and location
     us-central1-a with config file /path/to/file/config.yaml, run:
 
         $ gcloud compute os-config os-policy-assignments create \
@@ -34,10 +34,15 @@ EXAMPLES
             --file=/path/to/file/config.yaml
 
 POSITIONAL ARGUMENTS
-     OS policy assignment resource - Location to create the OS policy
-     assignment in. The arguments in this group can be used to specify the
-     attributes of this resource. (NOTE) Some attributes are not given
-     arguments in this group but can be set in other ways.
+     OS policy assignment resource - Unique ID or fully qualified resource
+     identifier for the OS policy assignment to create. A short ID consists of
+     lowercase letters, numbers, and hyphens (for example,
+     my-policy-assignment). A fully qualified identifier is structured as a
+     complete resource path (for example,
+     projects/my-project/locations/us-central1-a/osPolicyAssignments/my-policy-assignment).
+     The arguments in this group can be used to specify the attributes of this
+     resource. (NOTE) Some attributes are not given arguments in this group but
+     can be set in other ways.
 
      To set the project attribute:
       * provide the argument os_policy_assignment on the command line with a
@@ -148,8 +153,13 @@ EXAMPLES
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
-     OS policy assignment resource - OS policy assignment to delete. The
-     arguments in this group can be used to specify the attributes of this
+     OS policy assignment resource - Unique ID or fully qualified resource
+     identifier of the OS policy assignment to delete. The identifier can be
+     specified as a simple string representing the short name (for example,
+     policy-assignment-1) or as a complete hierarchical resource path (for
+     example,
+     projects/my-project/locations/us-central1-a/osPolicyAssignments/policy-assignment-1).
+     The arguments in this group can be used to specify the attributes of this
      resource. (NOTE) Some attributes are not given arguments in this group but
      can be set in other ways.
 
@@ -229,7 +239,7 @@ NOTES
 
 ### gcloud compute os-config os-policy-assignments describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -252,8 +262,12 @@ EXAMPLES
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
-     OS policy assignment resource - OS policy assignment to describe. The
-     arguments in this group can be used to specify the attributes of this
+     OS policy assignment resource - ID or fully qualified resource identifier
+     of the OS policy assignment to describe. Acceptable formats include a
+     simple string ID (such as my-policy-assignment) or a complete resource
+     path (such as
+     projects/my-project/locations/us-central1-a/osPolicyAssignments/my-policy-assignment).
+     The arguments in this group can be used to specify the attributes of this
      resource. (NOTE) Some attributes are not given arguments in this group but
      can be set in other ways.
 
@@ -468,10 +482,16 @@ EXAMPLES
             my-assignment --location=us-central1-a
 
 POSITIONAL ARGUMENTS
-     OS policy assignment resource - OS policies assignment data to describe.
-     The arguments in this group can be used to specify the attributes of this
-     resource. (NOTE) Some attributes are not given arguments in this group but
-     can be set in other ways.
+     OS policy assignment resource - Short ID or fully qualified resource
+     identifier of the OS policy assignment for which to list revisions. A
+     fully qualified identifier is structured as a resource path (for example,
+     projects/acme-corp-prod/locations/us-central1-a/osPolicyAssignments/base-security-policy).
+     If only the short ID is provided (for example, base-security-policy), the
+     target project and location are inferred from the active gcloud
+     configuration or must be specified using command-line flags. The arguments
+     in this group can be used to specify the attributes of this resource.
+     (NOTE) Some attributes are not given arguments in this group but can be
+     set in other ways.
 
      To set the project attribute:
       * provide the argument os_policy_assignment on the command line with a
@@ -641,7 +661,11 @@ POSITIONAL ARGUMENTS
           + set the property compute/zone.
 
        --os-policy-assignment=OS_POLICY_ASSIGNMENT
-          OS policy assignment.
+          ID or name of the OS policy assignment associated with the operation
+          to cancel. This flag provides the parent context for the target
+          operation and is required if the operation argument is specified as a
+          short ID rather than a fully specified resource name (for example,
+          my-policy-assignment).
 
           To set the os-policy-assignment attribute:
           + provide the argument operation on the command line with a fully
@@ -694,7 +718,7 @@ NOTES
 
 ### gcloud compute os-config os-policy-assignments operations describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), also in its description, for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -759,7 +783,13 @@ POSITIONAL ARGUMENTS
           + set the property compute/zone.
 
        --os-policy-assignment=OS_POLICY_ASSIGNMENT
-          OS policy assignment.
+          Identifier of the OS policy assignment associated with the
+          long-running operation (for example, my-compliance-assignment). This
+          flag is required when the positional operation argument is provided
+          as a short ID rather than a fully qualified resource URI. If a fully
+          qualified operation name is provided as the positional argument, the
+          OS policy assignment is derived automatically and this flag does not
+          need to be specified.
 
           To set the os-policy-assignment attribute:
           + provide the argument operation on the command line with a fully
@@ -838,8 +868,12 @@ EXAMPLES
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
-     OS policy assignment resource - OS policy assignment to update. The
-     arguments in this group can be used to specify the attributes of this
+     OS policy assignment resource - Unique ID or fully qualified identifier of
+     the OS policy assignment to update. Provide either the short resource name
+     (for example, my-assignment) or the complete hierarchical path structured
+     as
+     projects/my-project/locations/us-central1-a/osPolicyAssignments/my-assignment.
+     The arguments in this group can be used to specify the attributes of this
      resource. (NOTE) Some attributes are not given arguments in this group but
      can be set in other ways.
 
@@ -1074,11 +1108,11 @@ SYNOPSIS
 | `gcloud compute os-config os-policy-assignments list-revisions` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
 | `gcloud compute os-config os-policy-assignments operations cancel` | `OPERATION` | POSITIONAL ARGUMENTS | ID of the OS policy assignment operation or fully qualified identifier for the OS policy assignment operation. |
 | `gcloud compute os-config os-policy-assignments operations cancel` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the OS policy assignment operation. |
-| `gcloud compute os-config os-policy-assignments operations cancel` | `--os-policy-assignment=OS_POLICY_ASSIGNMENT` | POSITIONAL ARGUMENTS | OS policy assignment. |
+| `gcloud compute os-config os-policy-assignments operations cancel` | `--os-policy-assignment=OS_POLICY_ASSIGNMENT` | POSITIONAL ARGUMENTS | ID or name of the OS policy assignment associated with the operation to cancel. |
 | `gcloud compute os-config os-policy-assignments operations cancel` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
 | `gcloud compute os-config os-policy-assignments operations describe` | `OPERATION` | POSITIONAL ARGUMENTS | ID of the OS policy assignment operation or fully qualified identifier for the OS policy assignment operation. |
 | `gcloud compute os-config os-policy-assignments operations describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the OS policy assignment operation. |
-| `gcloud compute os-config os-policy-assignments operations describe` | `--os-policy-assignment=OS_POLICY_ASSIGNMENT` | POSITIONAL ARGUMENTS | OS policy assignment. |
+| `gcloud compute os-config os-policy-assignments operations describe` | `--os-policy-assignment=OS_POLICY_ASSIGNMENT` | POSITIONAL ARGUMENTS | Identifier of the OS policy assignment associated with the long-running operation (for example, my-compliance-assignment). |
 | `gcloud compute os-config os-policy-assignments operations describe` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
 | `gcloud compute os-config os-policy-assignments update` | `OS_POLICY_ASSIGNMENT` | POSITIONAL ARGUMENTS | ID of the OS policy assignment or fully qualified identifier for the OS policy assignment. |
 | `gcloud compute os-config os-policy-assignments update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Location of the OS policy assignment. |
@@ -1089,11 +1123,11 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`OS_POLICY_ASSIGNMENT_ID`), also in their descriptions.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/os-config/os-policy-assignments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

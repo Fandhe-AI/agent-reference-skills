@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.projects.locations.evaluationItems.get`
 
@@ -1184,6 +1184,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the EvaluationSet resource to be deleted. Format: `projects/{project}/locations/{location}/evaluationSets/{evaluation_set}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/evaluationSets/{evaluationSetsId}`. |
+| `force` | query | boolean | no | Optional. If set to true, all revisions of this EvaluationSet (and their unreferenced EvaluationItemRevisions) are deleted too. Otherwise the request fails with FAILED_PRECONDITION if the EvaluationSet has any revisions. Fails with FAILED_PRECONDITION even with force if a revision is being created. Only in v1beta1 (not in v1). |
 
 ### `aiplatform.projects.locations.evaluationSets.get` parameters
 
@@ -1611,6 +1612,9 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The name of the Feature resource. Format for entity_type as parent: `projects/{project}/locations/{location}/featurestores/{featurestore}/entityTypes/{entity_type}` Format for feature_group as parent: `projects/{project}/locations/{location}/featureGroups/{feature_group}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/featureGroups/{featureGroupsId}/features/{featuresId}`. In the text, `projects/{project}/locations/{location}/featurestores/{featurestore}/entityTypes/{entity_type}` (route of `aiplatform.projects.locations.featurestores.entityTypes.get`) names another route, not this method (see Notes). The `featureGroups/{feature_group}` form in the text also ends before `/features/{feature}`, so it is the parent collection, not the name of this method; neither form in the text ends with `/features/{feature}`. |
+| `featureStatsAndAnomalySpec.latestStatsCount` | query | integer (int32) | no | Optional. If set, returns the most recent count of stats. Valid value is \[0, 100\]. If stats_time_range is set, return most recent count of stats within the stats_time_range. Only in v1beta1 (not in v1). |
+| `featureStatsAndAnomalySpec.statsTimeRange.endTime` | query | string (google-datetime) | no | Optional. Exclusive end of the interval. If specified, a Timestamp matching this interval will have to be before the end. Only in v1beta1 (not in v1). |
+| `featureStatsAndAnomalySpec.statsTimeRange.startTime` | query | string (google-datetime) | no | Optional. Inclusive start of the interval. If specified, a Timestamp matching this interval will have to be the same or after the start. Only in v1beta1 (not in v1). |
 
 ### `aiplatform.projects.locations.featureGroups.features.list` parameters
 

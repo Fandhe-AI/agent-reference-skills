@@ -1,5 +1,5 @@
 ---
-source: https://github.com/cloudflare/cf/blob/f1b4d09e2f154cf4b8a9a407091a123bffd1a0e4/packages/cli/src/commands/_generated/_meta/commands.json
+source: https://github.com/cloudflare/cf/blob/5daa0116490ebd7fa6b929a4d2b8ed26b94bfafd/packages/cli/src/commands/_generated/_meta/commands.json
 ---
 
 # Command groups
@@ -177,7 +177,7 @@ cf cache purge --help
 
 ## Notes
 
-- Source: https://github.com/cloudflare/cf/blob/f1b4d09e2f154cf4b8a9a407091a123bffd1a0e4/packages/cli/src/commands/_generated/_meta/commands.json (`cf@1.3.0`, commit `f1b4d09`, retrieved 2026-12-23)
+- Source: https://github.com/cloudflare/cf/blob/5daa0116490ebd7fa6b929a4d2b8ed26b94bfafd/packages/cli/src/commands/_generated/_meta/commands.json (`cf@1.4.0`, commit `5daa011`, retrieved 2026-12-24)
 - 146 groups and 3,140 commands are listed. The groups `ips` and `tools`, whose commands are all marked `hideCommand: true`, are omitted.
 - `—` means that the metadata has no description other than the group name. No description was written for those groups.
 - For the arguments of one command, use `cf <group> --help`. For the API request that a generated command sends, use `cf schema`.

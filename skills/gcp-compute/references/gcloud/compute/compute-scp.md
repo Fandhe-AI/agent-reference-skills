@@ -109,7 +109,7 @@ EXAMPLES
 
     To specify the project, zone, and recurse all together, run:
 
-        $ gcloud compute scp --project="my-gcp-project" \
+        $ gcloud compute scp --project=PROJECT_ID \
             --zone="us-east1-b" --recurse ~/foo-folder/ gcp-instance-name:~/
 
     You can limit the allowed time to ssh. For example, to allow a key to be
@@ -134,27 +134,39 @@ EXAMPLES
 
 POSITIONAL ARGUMENTS
      [[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]
-        Specifies the files to copy.
+        One or more source file or directory paths to copy. Sources can be
+        local filesystem paths or remote instance paths formatted as
+        [[USER@]INSTANCE:]SRC (for example,
+        admin@example-instance:~/config.txt). For scp commands, --recurse must
+        also be specified when copying directories (copy-files copies
+        directories recursively by default).
 
      [[USER@]INSTANCE:]DEST
-        Specifies a destination for the source files.
+        Target file or directory path where the source files are copied. When
+        copying files from the local machine to a remote Compute Engine
+        instance, specify the instance name (and optional username) followed by
+        a colon and the remote path ([[USER@]INSTANCE:]DEST, for example,
+        example-instance:~/workspace/). When copying files from a remote
+        instance to the local machine, specify a local filesystem path (for
+        example, /tmp/downloads/).
 
 FLAGS
      --compress
-        Enable compression.
+        If set, enables inline data compression in the underlying SSH
+        connection during the file transfer.
 
      --dry-run
         Print the equivalent scp/ssh command that would be run to stdout,
         instead of executing it.
 
      --force-key-file-overwrite
-        If enabled, the gcloud command-line tool will regenerate and overwrite
-        the files associated with a broken SSH key without asking for
-        confirmation in both interactive and non-interactive environments.
+        If set, regenerates and overwrites the files associated with a broken
+        SSH key without asking for confirmation in both interactive and
+        non-interactive environments.
 
-        If disabled, the files associated with a broken SSH key will not be
-        regenerated and will fail in both interactive and non-interactive
-        environments.
+        If disabled using --no-force-key-file-overwrite, the files associated
+        with a broken SSH key are not regenerated and the command fails in both
+        interactive and non-interactive environments.
 
      --plain
         Suppress the automatic addition of ssh(1)/scp(1) flags. This flag is
@@ -162,10 +174,12 @@ FLAGS
         specific ssh/scp features.
 
      --port=PORT
-        The port to connect to.
+        Network port number used to connect to the Compute Engine instance over
+        SSH (for example, 2222). If not specified, defaults to port 22.
 
      --recurse
-        Upload directories recursively.
+        If set, copies directories and their nested contents recursively. This
+        flag is required when the specified source is a directory.
 
      --scp-flag=SCP_FLAG
         Extra flag to be sent to scp. This flag may be repeated.
@@ -307,14 +321,14 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
-| `gcloud compute scp` | `[[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | Specifies the files to copy. |
-| `gcloud compute scp` | `[[USER@]INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Specifies a destination for the source files. |
-| `gcloud compute scp` | `--compress` | FLAGS | Enable compression. |
+| `gcloud compute scp` | `[[USER@]INSTANCE:]SRC [[[USER@]INSTANCE:]SRC ...]` | POSITIONAL ARGUMENTS | One or more source file or directory paths to copy. |
+| `gcloud compute scp` | `[[USER@]INSTANCE:]DEST` | POSITIONAL ARGUMENTS | Target file or directory path where the source files are copied. |
+| `gcloud compute scp` | `--compress` | FLAGS | If set, enables inline data compression in the underlying SSH connection during the file transfer. |
 | `gcloud compute scp` | `--dry-run` | FLAGS | Print the equivalent scp/ssh command that would be run to stdout, instead of executing it. |
-| `gcloud compute scp` | `--force-key-file-overwrite` | FLAGS | If enabled, the gcloud command-line tool will regenerate and overwrite the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
+| `gcloud compute scp` | `--force-key-file-overwrite` | FLAGS | If set, regenerates and overwrites the files associated with a broken SSH key without asking for confirmation in both interactive and non-interactive environments. |
 | `gcloud compute scp` | `--plain` | FLAGS | Suppress the automatic addition of ssh(1)/scp(1) flags. |
-| `gcloud compute scp` | `--port=PORT` | FLAGS | The port to connect to. |
-| `gcloud compute scp` | `--recurse` | FLAGS | Upload directories recursively. |
+| `gcloud compute scp` | `--port=PORT` | FLAGS | Network port number used to connect to the Compute Engine instance over SSH (for example, 2222). |
+| `gcloud compute scp` | `--recurse` | FLAGS | If set, copies directories and their nested contents recursively. |
 | `gcloud compute scp` | `--scp-flag=SCP_FLAG` | FLAGS | Extra flag to be sent to scp. |
 | `gcloud compute scp` | `--ssh-key-file=SSH_KEY_FILE` | FLAGS | The path to the SSH key file. |
 | `gcloud compute scp` | `--strict-host-key-checking=STRICT_HOST_KEY_CHECKING` | FLAGS | Override the default behavior of StrictHostKeyChecking for the connection. |
@@ -329,9 +343,9 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `scp` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/scp (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

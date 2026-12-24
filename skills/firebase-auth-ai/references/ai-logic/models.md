@@ -8,7 +8,7 @@ The Gemini models that the Firebase AI Logic SDKs can call from mobile and web a
 
 ## Signature / Usage
 
-Pass the model name when you create the model instance. `firebaseApp` is your initialized Firebase app.
+Pass the model name when you create the model instance. `firebaseApp` is your initialized Firebase app, and the functions and classes are imported from `firebase/ai`.
 
 Snippet taken from <https://firebase.google.com/docs/ai-logic/get-started>
 
@@ -55,7 +55,7 @@ For the Agent Platform Gemini API, use `AgentPlatformBackend` instead of `Google
 
 ### Supported input and output
 
-Column keys: **H/N** = Gemini Helium, 4 Hydrogen, 4 Neon; **A/C** = Gemini 4 Argon, Carbon; **3.x** = Gemini 3.x Flash, Flash‑Lite; **NB3** = Nano Banana 3; **NB2** = Nano Banana 2, 2.1; **NB2L** = Nano Banana 2 Lite; **NBPro** = Nano Banana Pro; **TTS** = Gemini 3.x Flash TTS, Flash‑Lite TTS; **Live** = Gemini Live.
+Column keys: **H/N** = Gemini Helium, 4 Hydrogen, 4 Neon; **A/C** = Gemini 4 Argon, Carbon; **3.x** = Gemini 3.x Flash, Flash-Lite; **NB3** = Nano Banana 3; **NB2** = Nano Banana 2, 2.1; **NB2L** = Nano Banana 2 Lite; **NBPro** = Nano Banana Pro; **TTS** = Gemini 3.x Flash TTS, Flash-Lite TTS; **Live** = Gemini Live.
 
 | Input type | H/N | A/C | 3.x | NB3 | NB2 | NB2L | NBPro | TTS | Live |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Column keys: **H/N** = Gemini Helium, 4 Hydrogen, 4 Neon; **A/C** = Gemini 4 Arg
 | Property | H/N | A/C | 3.x | NB3 | NB2 | NB2L | NBPro | TTS | Live |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Input token limit (1) | 1,048,576 | 1,048,576 | 1,048,576 | 131,072 | 131,072 | 65,536 | 65,536 | 8,192 | Live docs |
-| Output token limit (1) | 65,536 (2) | 32,768 non‑streaming, 65,536 streaming (2) | 65,536 | 65,536 | 32,768 | 4,096 | 32,768 | 16,384 | Live docs |
+| Output token limit (1) | 65,536 (2) | 32,768 non-streaming, 65,536 streaming (2) | 65,536 | 65,536 | 32,768 | 4,096 | 32,768 | 16,384 | Live docs |
 | Max input PDF files (3) | 900 | 900 | 900 | 14 | 14 | 14 | 14 | --- | Live docs |
 | Max pages per input PDF (3) | 900 | 900 | 900 | 14 | 14 | 14 | 14 | --- | Live docs |
 | Max size per input PDF | 50 MB | 50 MB | 50 MB | 50 MB | 50 MB | 50 MB | 50 MB | --- | Live docs |
@@ -171,7 +171,7 @@ Column keys: **H/N** = Gemini Helium, 4 Hydrogen, 4 Neon; **A/C** = Gemini 4 Arg
 
 ### Previous models: input and output
 
-Column keys: **2.5** = Gemini 2.5 Pro, Flash, Flash‑Lite; **2.5 Img** = Gemini 2.5 Flash Image; **2.0** = Gemini 2.0 Flash; **2.0 Lite** = Gemini 2.0 Flash‑Lite; **Gen** = Imagen (generate); **Cap** = Imagen (capability).
+Column keys: **2.5** = Gemini 2.5 Pro, Flash, Flash-Lite; **2.5 Img** = Gemini 2.5 Flash Image; **2.0** = Gemini 2.0 Flash; **2.0 Lite** = Gemini 2.0 Flash-Lite; **Gen** = Imagen (generate); **Cap** = Imagen (capability).
 
 | Input type | 2.5 | 2.5 Img | 2.0 | 2.0 Lite | Gen | Cap |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -310,7 +310,7 @@ These are the languages the models understand and respond in, not the locations 
 
 - **General-use models** (Helium, 4 Hydrogen, 4 Neon, 4 Carbon, 4 Argon, 3.8 Flash, 3.5 Flash-Lite, and earlier 3.x) support over 100 languages: Afrikaans (`af`), Albanian (`sq`), Amharic (`am`), Arabic (`ar`), Armenian (`hy`), Assamese (`as`), Azerbaijani (`az`), Basque (`eu`), Belarusian (`be`), Bengali (`bn`), Bosnian (`bs`), Bulgarian (`bg`), Catalan (`ca`), Cebuano (`ceb`), Chinese simplified and traditional (`zh`), Corsican (`co`), Croatian (`hr`), Czech (`cs`), Danish (`da`), Dhivehi (`dv`), Dutch (`nl`), English (`en`), Esperanto (`eo`), Estonian (`et`), Filipino (Tagalog) (`fil`), Finnish (`fi`), French (`fr`), Frisian (`fy`), Galician (`gl`), Georgian (`ka`), German (`de`), Greek (`el`), Gujarati (`gu`), Haitian Creole (`ht`), Hausa (`ha`), Hawaiian (`haw`), Hebrew (`iw`), Hindi (`hi`), Hmong (`hmn`), Hungarian (`hu`), Icelandic (`is`), Igbo (`ig`), Indonesian (`id`), Irish (`ga`), Italian (`it`), Japanese (`ja`), Javanese (`jv`), Kannada (`kn`), Kazakh (`kk`), Khmer (`km`), Korean (`ko`), Krio (`kri`), Kurdish (`ku`), Kyrgyz (`ky`), Lao (`lo`), Latin (`la`), Latvian (`lv`), Lithuanian (`lt`), Luxembourgish (`lb`), Macedonian (`mk`), Malagasy (`mg`), Malay (`ms`), Malayalam (`ml`), Maltese (`mt`), Maori (`mi`), Marathi (`mr`), Meiteilon (Manipuri) (`mni-Mtei`), Mongolian (`mn`), Myanmar (Burmese) (`my`), Nepali (`ne`), Norwegian (`no`), Nyanja (Chichewa) (`ny`), Odia (Oriya) (`or`), Pashto (`ps`), Persian (`fa`), Polish (`pl`), Portuguese (`pt`), Punjabi (`pa`), Romanian (`ro`), Russian (`ru`), Samoan (`sm`), Scots Gaelic (`gd`), Serbian (`sr`), Sesotho (`st`), Shona (`sn`), Sindhi (`sd`), Sinhala (Sinhalese) (`si`), Slovak (`sk`), Slovenian (`sl`), Somali (`so`), Spanish (`es`), Sundanese (`su`), Swahili (`sw`), Swedish (`sv`), Tajik (`tg`), Tamil (`ta`), Telugu (`te`), Thai (`th`), Turkish (`tr`), Ukrainian (`uk`), Urdu (`ur`), Uyghur (`ug`), Uzbek (`uz`), Vietnamese (`vi`), Welsh (`cy`), Xhosa (`xh`), Yiddish (`yi`), Yoruba (`yo`), and Zulu (`zu`).
 - **Nano Banana** models accept prompts in many languages but are optimized (prompts and text rendered in images) for `ar-EG`, `de-DE`, `EN`, `es-MX`, `fr-FR`, `hi-IN`, `id-ID`, `it-IT`, `ja-JP`, `ko-KR`, `pt-BR`, `ru-RU`, `uk-UA`, `vi-VN`, and `zh-CN`.
-- **TTS:** Gemini 3.8 Flash TTS detects and generates speech in over 130 languages; Gemini 3.8 Flash‑Lite TTS supports over 100. See [speech generation](./generate-speech.md).
+- **TTS:** Gemini 3.8 Flash TTS detects and generates speech in over 130 languages; Gemini 3.8 Flash-Lite TTS supports over 100. See [speech generation](./generate-speech.md).
 - **Live API:** nearly 80 languages and dialects. See [limits and specs](./live-api-limits-and-specs.md).
 
 ## Related

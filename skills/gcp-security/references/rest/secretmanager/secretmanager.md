@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://secretmanager.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://secretmanager.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `secretmanager.projects.locations.get`
 
@@ -465,7 +465,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The resource name of the Secret to delete in the format `projects/*/secrets/*`. Format for this method (from its `flatPath`): `projects/{projectsId}/secrets/{secretsId}`. |
-| `etag` | query | string | no | Optional. Etag of the Secret. The request succeeds if it matches the etag of the currently stored secret object. If the etag is omitted, the request succeeds. |
+| `etag` | query | string | no | Optional. Etag of the Secret. The request succeeds if it matches the etag of the currently stored secret object. If the etag is omitted, the request succeeds. Only in v1, v1beta2 (not in v1beta1). |
 
 ### `secretmanager.projects.secrets.enableManagedRotation` parameters
 
@@ -491,7 +491,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The resource name of the project associated with the Secrets, in the format `projects/*` or `projects/*/locations/*` Format for this method (from its `flatPath`): `projects/{projectsId}`. In the text, `projects/*/locations/*` (route of `secretmanager.projects.locations.secrets.list`) names another route, not this method (see Notes). |
-| `filter` | query | string | no | Optional. Filter string, adhering to the rules in List-operation filtering (https://cloud.google.com/secret-manager/docs/filtering). List only secrets matching the filter. If filter is empty, all secrets are listed. |
+| `filter` | query | string | no | Optional. Filter string, adhering to the rules in List-operation filtering (https://cloud.google.com/secret-manager/docs/filtering). List only secrets matching the filter. If filter is empty, all secrets are listed. Only in v1, v1beta2 (not in v1beta1). |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. |
 | `pageToken` | query | string | no | Optional. Pagination token, returned earlier via ListSecretsResponse.next_page_token. In the REST JSON response the field is `nextPageToken` (`ListSecretsResponse`); pass its value as `pageToken`. |
 
@@ -555,7 +555,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The resource name of the Secret associated with the SecretVersions to list, in the format `projects/*/secrets/*` or `projects/*/locations/*/secrets/*`. Format for this method (from its `flatPath`): `projects/{projectsId}/secrets/{secretsId}`. In the text, `projects/*/locations/*/secrets/*` (route of `secretmanager.projects.locations.secrets.versions.list`) names another route, not this method (see Notes). |
-| `filter` | query | string | no | Optional. Filter string, adhering to the rules in List-operation filtering (https://cloud.google.com/secret-manager/docs/filtering). List only secret versions matching the filter. If filter is empty, all secret versions are listed. |
+| `filter` | query | string | no | Optional. Filter string, adhering to the rules in List-operation filtering (https://cloud.google.com/secret-manager/docs/filtering). List only secret versions matching the filter. If filter is empty, all secret versions are listed. Only in v1, v1beta2 (not in v1beta1). |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of results to be returned in a single page. If set to 0, the server decides the number of results to return. If the number is greater than 25000, it is capped at 25000. |
 | `pageToken` | query | string | no | Optional. Pagination token, returned earlier via ListSecretVersionsResponse.next_page_token\]\[\]. In the REST JSON response the field is `nextPageToken` (`ListSecretVersionsResponse`); pass its value as `pageToken`. |
 

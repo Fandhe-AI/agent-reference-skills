@@ -57,22 +57,22 @@ REQUIRED FLAGS
 
 OPTIONAL FLAGS
      --config=KEY=VALUE,[KEY=VALUE,...]
-        A comma separated key:value list where the key is the extension name
-        and the value is the desired config for the given extension. The
-        extension name must be one of the extensions specified in the
-        --extensions flag.
-
-        E.g. --config=filestore='filestore config',ops-agent='ops agent config'
-
-        Raises: ArgumentTypeError: If the extension name is not specified in
-        the --extensions flag.
+        Comma-separated list of KEY=VALUE pairs defining configuration settings
+        for VM extensions, where each key is the extension name and each value
+        is the configuration string for that extension (for example,
+        --config=filestore='filestore config',ops-agent='ops agent config').
+        Every extension name specified in --config must also be listed in
+        --extensions.
 
      --config-from-file=KEY=FILE_PATH,[...]
-        Same as --config except that the value for the entry will be read from
-        a local file. The extension name must be one of the extensions
-        specified in the --extensions flag.
+        Comma-separated list of KEY=FILE_PATH pairs mapping VM extension names
+        to local file paths containing their configuration settings (for
+        example,
+        --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml).
+        Every extension name specified in --config-from-file must also be
+        listed in --extensions.
 
-        It is an error to specify the same extension in both --config and
+        An extension cannot be specified in both --config and
         --config-from-file.
 
      --description=DESCRIPTION
@@ -156,7 +156,7 @@ NOTES
 
 ### gcloud compute zone-vm-extension-policies delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_VM_EXTENSION_POLICY_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -173,7 +173,7 @@ DESCRIPTION
 EXAMPLES
     To delete a zone VM extension policy, run:
 
-        $ gcloud compute zone-vm-extension-policies delete test-policy-name \
+        $ gcloud compute zone-vm-extension-policies delete ZONE_VM_EXTENSION_POLICY_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -220,7 +220,7 @@ NOTES
 
 ### gcloud compute zone-vm-extension-policies describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_VM_EXTENSION_POLICY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -237,7 +237,7 @@ DESCRIPTION
 EXAMPLES
     To describe a zone VM extension policy, run:
 
-        $ gcloud compute zone-vm-extension-policies describe test-policy-name \
+        $ gcloud compute zone-vm-extension-policies describe ZONE_VM_EXTENSION_POLICY_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -363,7 +363,7 @@ gcloud compute zone-vm-extension-policies list \
 
 ### gcloud compute zone-vm-extension-policies update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ZONE_VM_EXTENSION_POLICY_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -386,7 +386,7 @@ EXAMPLES
     To update a zone VM extension policy, run:
 
         $ gcloud compute zone-vm-extension-policies update \
-            test-policy-name --description="test policy" \
+            ZONE_VM_EXTENSION_POLICY_ID --description="test policy" \
             --extensions=extension1,extension2 \
             --version=extension1=version1,extension2=version2 \
             --config=extension1="config1",extension2="config2" \
@@ -405,22 +405,22 @@ REQUIRED FLAGS
 
 OPTIONAL FLAGS
      --config=KEY=VALUE,[KEY=VALUE,...]
-        A comma separated key:value list where the key is the extension name
-        and the value is the desired config for the given extension. The
-        extension name must be one of the extensions specified in the
-        --extensions flag.
-
-        E.g. --config=filestore='filestore config',ops-agent='ops agent config'
-
-        Raises: ArgumentTypeError: If the extension name is not specified in
-        the --extensions flag.
+        Comma-separated list of KEY=VALUE pairs defining configuration settings
+        for VM extensions, where each key is the extension name and each value
+        is the configuration string for that extension (for example,
+        --config=filestore='filestore config',ops-agent='ops agent config').
+        Every extension name specified in --config must also be listed in
+        --extensions.
 
      --config-from-file=KEY=FILE_PATH,[...]
-        Same as --config except that the value for the entry will be read from
-        a local file. The extension name must be one of the extensions
-        specified in the --extensions flag.
+        Comma-separated list of KEY=FILE_PATH pairs mapping VM extension names
+        to local file paths containing their configuration settings (for
+        example,
+        --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml).
+        Every extension name specified in --config-from-file must also be
+        listed in --extensions.
 
-        It is an error to specify the same extension in both --config and
+        An extension cannot be specified in both --config and
         --config-from-file.
 
      --description=DESCRIPTION
@@ -697,8 +697,8 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud compute zone-vm-extension-policies create` | `NAME` | POSITIONAL ARGUMENTS | Name of the zone vm extension policy to create. |
 | `gcloud compute zone-vm-extension-policies create` | `--extensions=EXTENSION_NAME,[...]` | REQUIRED FLAGS | One or more extensions to be added to the policy. |
-| `gcloud compute zone-vm-extension-policies create` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma separated key:value list where the key is the extension name and the value is the desired config for the given extension. |
-| `gcloud compute zone-vm-extension-policies create` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Same as --config except that the value for the entry will be read from a local file. |
+| `gcloud compute zone-vm-extension-policies create` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of KEY=VALUE pairs defining configuration settings for VM extensions, where each key is the extension name and each value is the configuration string for that extension (for example, --config=filestore='filestore config',ops-agent='ops agent config'). |
+| `gcloud compute zone-vm-extension-policies create` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Comma-separated list of KEY=FILE\_PATH pairs mapping VM extension names to local file paths containing their configuration settings (for example, --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml). |
 | `gcloud compute zone-vm-extension-policies create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional text description for the extension policy. |
 | `gcloud compute zone-vm-extension-policies create` | `--inclusion-labels=INCLUSION_LABELS` | OPTIONAL FLAGS | A list of inclusion labels to select the target VMs. |
 | `gcloud compute zone-vm-extension-policies create` | `--priority=PRIORITY` | OPTIONAL FLAGS | The priority of the policy. Default: 1000. |
@@ -716,8 +716,8 @@ SYNOPSIS
 | `gcloud compute zone-vm-extension-policies list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
 | `gcloud compute zone-vm-extension-policies update` | `NAME` | POSITIONAL ARGUMENTS | Name of the zone vm extension policy to update. |
 | `gcloud compute zone-vm-extension-policies update` | `--extensions=EXTENSION_NAME,[...]` | REQUIRED FLAGS | One or more extensions to be added to the policy. |
-| `gcloud compute zone-vm-extension-policies update` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | A comma separated key:value list where the key is the extension name and the value is the desired config for the given extension. |
-| `gcloud compute zone-vm-extension-policies update` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Same as --config except that the value for the entry will be read from a local file. |
+| `gcloud compute zone-vm-extension-policies update` | `--config=KEY=VALUE,[KEY=VALUE,...]` | OPTIONAL FLAGS | Comma-separated list of KEY=VALUE pairs defining configuration settings for VM extensions, where each key is the extension name and each value is the configuration string for that extension (for example, --config=filestore='filestore config',ops-agent='ops agent config'). |
+| `gcloud compute zone-vm-extension-policies update` | `--config-from-file=KEY=FILE_PATH,[...]` | OPTIONAL FLAGS | Comma-separated list of KEY=FILE\_PATH pairs mapping VM extension names to local file paths containing their configuration settings (for example, --config-from-file=filestore=./filestore.json,ops-agent=./ops-agent.yaml). |
 | `gcloud compute zone-vm-extension-policies update` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional text description for the extension policy. |
 | `gcloud compute zone-vm-extension-policies update` | `--inclusion-labels=INCLUSION_LABELS` | OPTIONAL FLAGS | A list of inclusion labels to select the target VMs. |
 | `gcloud compute zone-vm-extension-policies update` | `--priority=PRIORITY` | OPTIONAL FLAGS | The priority of the policy. Default: 1000. |
@@ -738,13 +738,15 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (runnable form only; the help text above differs only where marked Adapted): angle-bracket placeholders such as `<zone>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`ZONE`).
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23).
+- Existing resources that the `delete` / `describe` / `update` examples name with the fixed name `test-policy-name` are written as the placeholder `ZONE_VM_EXTENSION_POLICY_ID`.
+- Note on `update` (not in the help text): the `--extensions` description says "to be added to the policy", but "When you update a policy by using gcloud, the request acts as a complete replacement. Any optional fields you omit revert to their default values instead of retaining existing values from the modified policy." (https://docs.cloud.google.com/compute/docs/vm-extensions/manage-vm-extensions). Pass every setting to keep: without `--inclusion-labels`, the help says that all VMs in the zone are selected.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/zone-vm-extension-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

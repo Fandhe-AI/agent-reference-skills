@@ -43,7 +43,10 @@ REQUIRED FLAGS
 
      At least one of these must be specified:
 
-       Certificate map resource - The certificate map to attach. This
+       Certificate map resource - Certificate Manager certificate map to attach
+       to the target SSL proxy, specified as a short ID (for example,
+       my-cert-map) or a fully qualified resource identifier (for example,
+       projects/my-project/locations/global/certificateMaps/my-cert-map). This
        represents a Cloud resource. (NOTE) Some attributes are not given
        arguments in this group but can be set in other ways.
 
@@ -87,19 +90,22 @@ OPTIONAL FLAGS
             information.
 
      --ssl-policy=SSL_POLICY
-        A reference to an SSL policy resource that defines the server-side
-        support for SSL features and affects the connections between clients
-        and load balancers that are using the SSL proxy. The SSL policy must
-        exist and cannot be deleted while referenced by a target SSL proxy.
+        Name or URI of an existing SSL policy resource (for example,
+        my-ssl-policy) that defines the server-side support for SSL features
+        and affects the connections between clients and load balancers that are
+        using the SSL proxy. The SSL policy must already exist and cannot be
+        deleted while referenced by a target SSL proxy.
 
      At most one of these can be specified:
 
        --global-ssl-policy
-          If set, the SSL policy is global.
+          If set, the SSL policy specified by --ssl-policy is a global resource
+          rather than a regional one.
 
        --ssl-policy-region=SSL_POLICY_REGION
-          Region of the SSL policy to operate on. Overrides the default
-          compute/region property value for this command invocation.
+          Google Cloud region of the regional SSL policy to operate on (for
+          example, us-central1). Overrides the default compute/region property
+          value for this command invocation.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -410,25 +416,28 @@ FLAGS
      At most one of these can be specified:
 
        --clear-ssl-policy
-          Removes any attached SSL policy from the SSL proxy.
+          If set, removes any attached SSL policy from the target SSL proxy and
+          reverts the proxy to the default Google Cloud SSL policy settings.
 
        Or at least one of these can be specified:
 
          --ssl-policy=SSL_POLICY
-            A reference to an SSL policy resource that defines the server-side
-            support for SSL features and affects the connections between
-            clients and load balancers that are using the SSL proxy. The SSL
-            policy must exist and cannot be deleted while referenced by a
-            target SSL proxy.
+            Name or URI of an existing SSL policy resource (for example,
+            my-ssl-policy) that defines the server-side support for SSL
+            features and affects the connections between clients and load
+            balancers that are using the SSL proxy. The SSL policy must already
+            exist and cannot be deleted while referenced by a target SSL proxy.
 
          At most one of these can be specified:
 
            --global-ssl-policy
-              If set, the SSL policy is global.
+              If set, the SSL policy specified by --ssl-policy is a global
+              resource rather than a regional one.
 
            --ssl-policy-region=SSL_POLICY_REGION
-              Region of the SSL policy to operate on. Overrides the default
-              compute/region property value for this command invocation.
+              Google Cloud region of the regional SSL policy to operate on (for
+              example, us-central1). Overrides the default compute/region
+              property value for this command invocation.
 
      At most one of these can be specified:
 
@@ -444,8 +453,11 @@ FLAGS
 
        Or at least one of these can be specified:
 
-         Certificate map resource - The certificate map to attach. This
-         represents a Cloud resource. (NOTE) Some attributes are not given
+         Certificate map resource - The certificate map to attach to the target
+         SSL proxy. Accepts either the certificate map ID (for example,
+         frontend-cert-map) or the full resource URI (for example,
+         projects/my-project/locations/global/certificateMaps/frontend-cert-map).
+         This represents a Cloud resource. (NOTE) Some attributes are not given
          arguments in this group but can be set in other ways.
 
          To set the project attribute:
@@ -467,7 +479,8 @@ FLAGS
             - provide the argument --certificate-map on the command line.
 
        --clear-certificate-map
-          Removes any attached certificate map from the SSL proxy.
+          If set, removes any attached Certificate Manager certificate map from
+          the target SSL proxy.
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -703,9 +716,9 @@ SYNOPSIS
 | `gcloud compute target-ssl-proxies create` | `--ssl-certificates=SSL_CERTIFICATE,[...]` | REQUIRED FLAGS | References to at most 15 SSL certificate resources that are used for server-side authentication. |
 | `gcloud compute target-ssl-proxies create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | An optional, textual description for the target SSL proxy. |
 | `gcloud compute target-ssl-proxies create` | `--proxy-header=PROXY_HEADER` | OPTIONAL FLAGS | The type of proxy protocol header to be sent to the backend. Default: "NONE". |
-| `gcloud compute target-ssl-proxies create` | `--ssl-policy=SSL_POLICY` | OPTIONAL FLAGS | A reference to an SSL policy resource that defines the server-side support for SSL features and affects the connections between clients and load balancers that are using the SSL proxy. |
-| `gcloud compute target-ssl-proxies create` | `--global-ssl-policy` | OPTIONAL FLAGS | If set, the SSL policy is global. |
-| `gcloud compute target-ssl-proxies create` | `--ssl-policy-region=SSL_POLICY_REGION` | OPTIONAL FLAGS | Region of the SSL policy to operate on. |
+| `gcloud compute target-ssl-proxies create` | `--ssl-policy=SSL_POLICY` | OPTIONAL FLAGS | Name or URI of an existing SSL policy resource (for example, my-ssl-policy) that defines the server-side support for SSL features and affects the connections between clients and load balancers that are using the SSL proxy. |
+| `gcloud compute target-ssl-proxies create` | `--global-ssl-policy` | OPTIONAL FLAGS | If set, the SSL policy specified by --ssl-policy is a global resource rather than a regional one. |
+| `gcloud compute target-ssl-proxies create` | `--ssl-policy-region=SSL_POLICY_REGION` | OPTIONAL FLAGS | Google Cloud region of the regional SSL policy to operate on (for example, us-central1). |
 | `gcloud compute target-ssl-proxies delete` | `NAME [NAME ...]` | POSITIONAL ARGUMENTS | Names of the target SSL proxies to delete. |
 | `gcloud compute target-ssl-proxies describe` | `NAME` | POSITIONAL ARGUMENTS | Name of the target SSL proxy to describe. |
 | `gcloud compute target-ssl-proxies list` | `[NAME ...]` | POSITIONAL ARGUMENTS | (DEPRECATED) If provided, show details for the specified names and/or URIs of resources. |
@@ -720,14 +733,14 @@ SYNOPSIS
 | `gcloud compute target-ssl-proxies update` | `NAME` | POSITIONAL ARGUMENTS | Name of the target SSL proxy to update. |
 | `gcloud compute target-ssl-proxies update` | `--backend-service=BACKEND_SERVICE` | FLAGS | A backend service that will be used for connections to the target SSL proxy. |
 | `gcloud compute target-ssl-proxies update` | `--proxy-header=PROXY_HEADER` | FLAGS | The type of proxy protocol header to be sent to the backend. |
-| `gcloud compute target-ssl-proxies update` | `--clear-ssl-policy` | FLAGS | Removes any attached SSL policy from the SSL proxy. |
-| `gcloud compute target-ssl-proxies update` | `--ssl-policy=SSL_POLICY` | FLAGS | A reference to an SSL policy resource that defines the server-side support for SSL features and affects the connections between clients and load balancers that are using the SSL proxy. |
-| `gcloud compute target-ssl-proxies update` | `--global-ssl-policy` | FLAGS | If set, the SSL policy is global. |
-| `gcloud compute target-ssl-proxies update` | `--ssl-policy-region=SSL_POLICY_REGION` | FLAGS | Region of the SSL policy to operate on. |
+| `gcloud compute target-ssl-proxies update` | `--clear-ssl-policy` | FLAGS | If set, removes any attached SSL policy from the target SSL proxy and reverts the proxy to the default Google Cloud SSL policy settings. |
+| `gcloud compute target-ssl-proxies update` | `--ssl-policy=SSL_POLICY` | FLAGS | Name or URI of an existing SSL policy resource (for example, my-ssl-policy) that defines the server-side support for SSL features and affects the connections between clients and load balancers that are using the SSL proxy. |
+| `gcloud compute target-ssl-proxies update` | `--global-ssl-policy` | FLAGS | If set, the SSL policy specified by --ssl-policy is a global resource rather than a regional one. |
+| `gcloud compute target-ssl-proxies update` | `--ssl-policy-region=SSL_POLICY_REGION` | FLAGS | Google Cloud region of the regional SSL policy to operate on (for example, us-central1). |
 | `gcloud compute target-ssl-proxies update` | `--ssl-certificates=SSL_CERTIFICATE,[...]` | FLAGS | References to at most 15 SSL certificate resources that are used for server-side authentication. |
 | `gcloud compute target-ssl-proxies update` | `--clear-ssl-certificates` | FLAGS | Remove any attached SSL certificates from the SSL proxy. |
 | `gcloud compute target-ssl-proxies update` | `--certificate-map=CERTIFICATE_MAP` | FLAGS | ID of the certificate map or fully qualified identifier for the certificate map. |
-| `gcloud compute target-ssl-proxies update` | `--clear-certificate-map` | FLAGS | Removes any attached certificate map from the SSL proxy. |
+| `gcloud compute target-ssl-proxies update` | `--clear-certificate-map` | FLAGS | If set, removes any attached Certificate Manager certificate map from the target SSL proxy. |
 | `gcloud alpha compute target-ssl-proxies config export` | `TARGET_SSL_PROXY` | POSITIONAL ARGUMENTS | ID of the target SSL proxy or fully qualified identifier for the target SSL proxy. |
 | `gcloud alpha compute target-ssl-proxies config export` | `--all` | POSITIONAL ARGUMENTS | Retrieve all resources within the project. |
 | `gcloud alpha compute target-ssl-proxies config export` | `--path=PATH` | FLAGS | Path of the directory or file to output configuration(s). Default: "-". |
@@ -735,13 +748,13 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Adapted from the official docs: the help of `gcloud compute target-ssl-proxies create` / `gcloud compute target-ssl-proxies delete` / `gcloud compute target-ssl-proxies describe` / `gcloud compute target-ssl-proxies update` have no EXAMPLES in any release track on this page; this page adds a minimal example after each help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values); optional arguments are left out. Before running `gcloud compute target-ssl-proxies create` / `gcloud compute target-ssl-proxies delete` / `gcloud compute target-ssl-proxies update`, which change resources or send a request, check the target with the `describe` command of the same group where it exists, with the same project, location and ID as the change. The minimal example of `gcloud compute target-ssl-proxies update` has no update flag, because the SYNOPSIS marks every update flag as optional: add the flag for the field to change (see the update flags on this page) before running it.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
-- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute target-ssl-proxies list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute target-ssl-proxies list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-12-01), except the examples marked Adapted (see the Corrected lines above).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
+- Deprecated (quoted from the 596.0.1 help; the migration target is the one the help names): `gcloud compute target-ssl-proxies list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute target-ssl-proxies list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23), except the examples marked Adapted (see the Corrected lines above).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/target-ssl-proxies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

@@ -75,7 +75,7 @@ Base URL: `https://websecurityscanner.googleapis.com`. Methods are listed by `id
 - `GET https://websecurityscanner.googleapis.com/v1/{+name}`
 - Gets a Finding.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Finding` (v1, v1beta)](../../rest-schemas/websecurityscanner/websecurityscanner.md#finding), [`Finding` (v1alpha)](../../rest-schemas/websecurityscanner/websecurityscanner.md#finding-v1alpha)
+- Request: —; Response: [`Finding`](../../rest-schemas/websecurityscanner/websecurityscanner.md#finding) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)), [`Finding` (v1alpha)](../../rest-schemas/websecurityscanner/websecurityscanner.md#finding-v1alpha)
 
 ### `websecurityscanner.projects.scanConfigs.scanRuns.findings.list`
 

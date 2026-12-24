@@ -133,7 +133,7 @@ Read-only agents (`skill-coverage-analyzer`, `skill-structure-validator`, `refer
 
 各ルールの対象範囲・目的は `.claude/rules/*.md` の frontmatter と本文を参照（一覧は上の Repository Structure）。`skill-update-pitfalls.md` は `paths:`（`skills/**`、`.claude/skills/update-skill/**`）で限定ロードされるため、skills/ を読まない PR 運用だけの作業では自動ロードされない。必要なら明示的に読むこと。
 
-## Current Skills (235)
+## Current Skills (237)
 
 配布スキル（`skills/<name>/SKILL.md`）の名前一覧は `docs/skills-list.md` に置く（常時ロードを減らすため移した）。スキルを追加・削除したら、この見出しの件数と `docs/skills-list.md` の一覧を同時に更新する（update-docs で更新するときも一覧は `docs/skills-list.md` 側に書き、ここへ戻さない）。
 

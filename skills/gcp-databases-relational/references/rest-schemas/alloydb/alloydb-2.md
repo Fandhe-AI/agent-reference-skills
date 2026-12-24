@@ -134,7 +134,12 @@ Message types referenced by the methods listed under `references/rest/alloydb/`.
 ### `SupportedDatabaseFlag`
 
 - SupportedDatabaseFlag gives general information about a database flag, like type and allowed values. This is a static value that is defined on the server side, and it cannot be modified by callers. To set the Database flags on a particular Instance, a caller should modify the Instance.database_flags field.
-- Version: v1 (same fields in v1beta, v1alpha)
+- Version: v1
+
+### `SupportedDatabaseFlag` (v1beta)
+
+- SupportedDatabaseFlag gives general information about a database flag, like type and allowed values. This is a static value that is defined on the server side, and it cannot be modified by callers. To set the Database flags on a particular Instance, a caller should modify the Instance.database_flags field.
+- Version: v1beta (same fields in v1alpha)
 
 ### `SwitchoverClusterRequest`
 
@@ -159,7 +164,12 @@ Message types referenced by the methods listed under `references/rest/alloydb/`.
 ### `UpgradeClusterRequest`
 
 - Upgrades a cluster.
-- Version: v1 (same fields in v1beta, v1alpha)
+- Version: v1
+
+### `UpgradeClusterRequest` (v1beta)
+
+- Upgrades a cluster.
+- Version: v1beta (same fields in v1alpha)
 
 ### `UpgradeClusterResponse`
 
@@ -169,7 +179,12 @@ Message types referenced by the methods listed under `references/rest/alloydb/`.
 ### `UpgradeClusterStatus`
 
 - Message for current status of the Major Version Upgrade operation.
-- Version: v1 (same fields in v1beta, v1alpha)
+- Version: v1
+
+### `UpgradeClusterStatus` (v1beta)
+
+- Message for current status of the Major Version Upgrade operation.
+- Version: v1beta (same fields in v1alpha)
 
 ### `User`
 
@@ -502,6 +517,22 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `supportedDbVersions` | `array<string enum>` | Major database engine versions for which this flag is supported. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`. |
 | `valueType` | string enum | — Values: `VALUE_TYPE_UNSPECIFIED`, `STRING`, `INTEGER`, `FLOAT`, `NONE`. |
 
+### `SupportedDatabaseFlag` (v1beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `acceptsMultipleValues` | boolean | Whether the database flag accepts multiple values. If true, a comma-separated list of stringified values may be specified. |
+| `flagName` | string | The name of the database flag, e.g. "max_allowed_packets". The is a possibly key for the Instance.database_flags map field. |
+| `integerRestrictions` | IntegerRestrictions | Restriction on INTEGER type value. |
+| `name` | string | The name of the flag resource, following Google Cloud conventions, e.g.: \* projects/{project}/locations/{location}/flags/{flag} This field currently has no semantic meaning. |
+| `recommendedIntegerValue` | string (int64) | The recommended value for an INTEGER flag. |
+| `recommendedStringValue` | string | The recommended value for a STRING flag. |
+| `requiresDbRestart` | boolean | Whether setting or updating this flag on an Instance requires a database restart. If a flag that requires database restart is set, the backend will automatically restart the database (making sure to satisfy any availability SLO's). |
+| `scope` | string enum | The scope of the flag. Values: `SCOPE_UNSPECIFIED`, `DATABASE`, `CONNECTION_POOL`. |
+| `stringRestrictions` | StringRestrictions | Restriction on STRING type value. |
+| `supportedDbVersions` | `array<string enum>` | Major database engine versions for which this flag is supported. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`, `POSTGRES_19`. |
+| `valueType` | string enum | — Values: `VALUE_TYPE_UNSPECIFIED`, `STRING`, `INTEGER`, `FLOAT`, `NONE`. |
+
 ### `SwitchoverClusterRequest` fields
 
 | Field | Type | Description |
@@ -539,11 +570,20 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `validateOnly` | boolean | Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. |
 | `version` | string enum | Required. The version the cluster is going to be upgraded to. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`. |
 
+### `UpgradeClusterRequest` (v1beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `etag` | string | Optional. The current etag of the Cluster. If an etag is provided and does not match the current etag of the Cluster, upgrade will be blocked and an ABORTED error will be returned. |
+| `requestId` | string | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server ignores the request if it has already been completed. The server guarantees that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if the original operation with the same request ID was received, and if so, ignores the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
+| `validateOnly` | boolean | Optional. If set, performs request validation, for example, permission checks and any other type of validation, but does not actually execute the create request. |
+| `version` | string enum | Required. The version the cluster is going to be upgraded to. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`, `POSTGRES_19`. |
+
 ### `UpgradeClusterResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `clusterUpgradeDetails` | `array<ClusterUpgradeDetails>` | Array of upgrade details for the current cluster and all the secondary clusters associated with this cluster. |
+| `clusterUpgradeDetails` | `array<ClusterUpgradeDetails>` (definitions by version: [`ClusterUpgradeDetails` (v1)](./alloydb-1.md#clusterupgradedetails), [`ClusterUpgradeDetails` (v1beta, v1alpha)](./alloydb-1.md#clusterupgradedetails-v1beta)) | Array of upgrade details for the current cluster and all the secondary clusters associated with this cluster. |
 | `message` | string | A user friendly message summarising the upgrade operation details and the next steps for the user if there is any. |
 | `status` | string enum | Status of upgrade operation. Values: `STATUS_UNSPECIFIED`, `NOT_STARTED`, `IN_PROGRESS`, `SUCCESS`, `FAILED`, `PARTIAL_SUCCESS`, `CANCEL_IN_PROGRESS`, `CANCELLED`. |
 
@@ -556,6 +596,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `stages` | `array<StageStatus>` | Status of all upgrade stages. |
 | `state` | string enum | Cluster Major Version Upgrade state. Values: `STATUS_UNSPECIFIED`, `NOT_STARTED`, `IN_PROGRESS`, `SUCCESS`, `FAILED`, `PARTIAL_SUCCESS`, `CANCEL_IN_PROGRESS`, `CANCELLED`. |
 | `targetVersion` | string enum | Target database major version. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`. |
+
+### `UpgradeClusterStatus` (v1beta) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `cancellable` | boolean | Whether the operation is cancellable. |
+| `sourceVersion` | string enum | Source database major version. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`, `POSTGRES_19`. |
+| `stages` | `array<StageStatus>` | Status of all upgrade stages. |
+| `state` | string enum | Cluster Major Version Upgrade state. Values: `STATUS_UNSPECIFIED`, `NOT_STARTED`, `IN_PROGRESS`, `SUCCESS`, `FAILED`, `PARTIAL_SUCCESS`, `CANCEL_IN_PROGRESS`, `CANCELLED`. |
+| `targetVersion` | string enum | Target database major version. Values: `DATABASE_VERSION_UNSPECIFIED`, `POSTGRES_13` (deprecated, see Notes), `POSTGRES_14`, `POSTGRES_15`, `POSTGRES_16`, `POSTGRES_17`, `POSTGRES_18`, `POSTGRES_19`. |
 
 ### `User` fields
 

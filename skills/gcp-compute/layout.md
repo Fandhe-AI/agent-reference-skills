@@ -29,7 +29,7 @@ skills/gcp-compute/
         oracle-database-<group>.md  # 例: oracle-database-db-systems.md / oracle-database-odb-networks-1.md
     iam/                          # 機械生成: IAM roles-permissions reference、取得日は各ページの Notes
       README.md
-      <service>.md                # compute は compute-1.md〜compute-15.md の 15 分割。他に osconfig / batch / tpu / baremetalsolution / hypercomputecluster / oracledatabase-1・2 / confidentialcomputing / autoscaling / oci
+      <service>.md                # compute は compute-1.md〜compute-15.md の 15 分割。他に osconfig / batch / tpu-1・2 / baremetalsolution / hypercomputecluster / oracledatabase-1・2 / confidentialcomputing / autoscaling / oci
     rest/                         # 機械生成: Discovery 由来のメソッド表、取得 2026-11-14 / 2026-12-23
       README.md
       <api>/
@@ -116,4 +116,4 @@ skills/gcp-compute/
 
 `references/rest/` `references/rest-schemas/` の API（7）: `compute`（Compute Engine API）/ `batch` / `baremetalsolution` / `hypercomputecluster`（Cluster Director）/ `oracledatabase` / `osconfig`（VM Manager）/ `tpu`（Cloud TPU API）。
 
-`references/iam/` のサービス: `compute`（15 分割）/ `osconfig` / `batch` / `tpu` / `baremetalsolution` / `hypercomputecluster` / `oracledatabase`（2 分割）/ `confidentialcomputing` / `autoscaling` / `oci`。
+`references/iam/` のサービス: `compute`（15 分割）/ `osconfig` / `batch` / `tpu`（2 分割） / `baremetalsolution` / `hypercomputecluster` / `oracledatabase`（2 分割）/ `confidentialcomputing` / `autoscaling` / `oci`。

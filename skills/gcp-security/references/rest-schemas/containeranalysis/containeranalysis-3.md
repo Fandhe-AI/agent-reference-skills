@@ -168,10 +168,15 @@ Message types referenced by the methods listed under `references/rest/containera
 - Version contains structured information about the version of a package.
 - Version: v1
 
+### `Version` (v1alpha1)
+
+- Version contains structured information about the version of the package. For a discussion of this in Debian/Ubuntu: http://serverfault.com/questions/604541/debian-packages-version-convention For a discussion of this in Redhat/Fedora/Centos: http://blog.jasonantman.com/2014/07/how-yum-and-rpm-compare-versions/
+- Version: v1alpha1
+
 ### `Version` (v1beta1)
 
 - Version contains structured information about the version of a package.
-- Version: v1beta1 (same fields in v1alpha1)
+- Version: v1beta1
 
 ### `VexAssessment`
 
@@ -519,7 +524,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `distributions` | `array<UpgradeDistribution>` | Metadata about the upgrade for each specific operating system. |
 | `package` | string | Required - The package this Upgrade is for. |
-| `version` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](#version-v1beta1)) | Required - The version of the package in machine + human readable form. |
+| `version` | Version (definition for this version: [`Version` (v1alpha1)](#version-v1alpha1)) | Required - The version of the package in machine + human readable form. |
 
 ### `UpgradeOccurrence` fields
 
@@ -536,7 +541,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `distribution` | UpgradeDistribution | Metadata about the upgrade for available for the specific operating system for the resource_url. This allows efficient filtering, as well as making it easier to use the occurrence. |
 | `package` | string | Required - The package this Upgrade is for. |
-| `parsedVersion` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](#version-v1beta1)) | Required - The version of the package in a machine + human readable form. |
+| `parsedVersion` | Version (definition for this version: [`Version` (v1alpha1)](#version-v1alpha1)) | Required - The version of the package in a machine + human readable form. |
 
 ### `Version` fields
 
@@ -547,6 +552,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `inclusive` | boolean | Whether this version is specifying part of an inclusive range. Grafeas does not have the capability to specify version ranges; instead we have fields that specify start version and end versions. At times this is insufficient - we also need to specify whether the version is included in the range or is excluded from the range. This boolean is expected to be set to true when the version is included in a range. |
 | `kind` | string enum | Required. Distinguishes between sentinel MIN/MAX versions and normal versions. Values: `VERSION_KIND_UNSPECIFIED`, `NORMAL`, `MINIMUM`, `MAXIMUM`. |
 | `name` | string | Required only when version kind is NORMAL. The main part of the version name. |
+| `revision` | string | The iteration of the package build from the above version. |
+
+### `Version` (v1alpha1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `epoch` | integer (int32) | Used to correct mistakes in the version numbering scheme. |
+| `inclusive` | boolean | Whether this version is vulnerable, when defining the version bounds. For example, if the minimum version is 2.0, inclusive=true would say 2.0 is vulnerable, while inclusive=false would say it's not |
+| `kind` | string enum | Distinguish between sentinel MIN/MAX versions and normal versions. If kind is not NORMAL, then the other fields are ignored. Values: `NORMAL`, `MINIMUM`, `MAXIMUM`. |
+| `name` | string | The main part of the version name. |
 | `revision` | string | The iteration of the package build from the above version. |
 
 ### `Version` (v1beta1) fields
@@ -651,7 +666,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `cpeUri` | string | Required. The CPE URI in cpe format (https://cpe.mitre.org/specification/) format. Examples include distro or storage location for vulnerable jar. |
 | `package` | string | Required. The package being described. |
-| `version` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](#version-v1beta1)) | Required. The version of the package being described. |
+| `version` | Version (definition for this version: [`Version` (v1beta1)](#version-v1beta1)) | Required. The version of the package being described. |
 
 ### `VulnerabilityLocation` (v1alpha1) fields
 
@@ -660,7 +675,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `cpeUri` | string | The cpe_uri in cpe format (https://cpe.mitre.org/specification/) format. Examples include distro or storage location for vulnerable jar. This field can be used as a filter in list requests. |
 | `fileLocation` | `array<FileLocation>` (definition for this version: [`FileLocation` (v1alpha1)](./containeranalysis-2.md#filelocation-v1alpha1)) | The file location at which this package was found. |
 | `package` | string | The package being described. |
-| `version` | Version (definition for this version: [`Version` (v1beta1, v1alpha1)](#version-v1beta1)) | The version of the package being described. This field can be used as a filter in list requests. |
+| `version` | Version (definition for this version: [`Version` (v1alpha1)](#version-v1alpha1)) | The version of the package being described. This field can be used as a filter in list requests. |
 
 ### `VulnerabilityNote` fields
 

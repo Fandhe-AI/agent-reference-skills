@@ -84,7 +84,8 @@ POSITIONAL ARGUMENTS
 
 REQUIRED FLAGS
      --router=ROUTER
-        Router to use for NAT.
+        Name or URI of the existing Cloud Router that is associated with the
+        Cloud NAT gateway in the specified region.
 
 OPTIONAL FLAGS
      --async
@@ -111,11 +112,11 @@ OPTIONAL FLAGS
         --no-enable-dynamic-port-allocation to disable.
 
      --enable-endpoint-independent-mapping
-        Enable endpoint-independent mapping for the NAT (as defined in RFC
-        5128).
+        If set, enables endpoint-independent mapping for the Cloud NAT gateway
+        (as defined in RFC 5128).
 
-        If not specified, NATs have endpoint-independent mapping disabled by
-        default.
+        When creating a Cloud NAT gateway, endpoint-independent mapping is
+        disabled by default.
 
         Use --no-enable-endpoint-independent-mapping to disable
         endpoint-independent mapping.
@@ -183,7 +184,9 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-icmp-idle-timeout
-          Clear timeout for ICMP connections
+          If set, removes any custom ICMP idle timeout configured on the Cloud
+          NAT gateway, resetting the timeout for ICMP connections to the
+          default of 30 seconds.
 
        --icmp-idle-timeout=ICMP_IDLE_TIMEOUT
           Timeout for ICMP connections. See
@@ -193,7 +196,9 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-max-ports-per-vm
-          Clear maximum ports to be allocated to a VM
+          If set, removes any custom maximum ports per VM configured on the
+          Cloud NAT gateway, resetting the maximum ports to be allocated to a
+          VM to the default of 65536 (when Dynamic Port Allocation is enabled).
 
        --max-ports-per-vm=MAX_PORTS_PER_VM
           Maximum ports to be allocated to a VM.
@@ -205,7 +210,10 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-min-ports-per-vm
-          Clear minimum ports to be allocated to a VM
+          If set, removes any custom minimum ports per VM configured on the
+          Cloud NAT gateway, resetting the minimum ports to be allocated to a
+          VM to the default (64 if Dynamic Port Allocation is disabled, or 32
+          if enabled).
 
        --min-ports-per-vm=MIN_PORTS_PER_VM
           Minimum ports to be allocated to a VM.
@@ -219,7 +227,9 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-nat-external-drain-ip-pool
-          Clear the drained NAT IPs
+          If set, removes all previously configured external drain IP addresses
+          from the Cloud NAT gateway so they are no longer used for connection
+          draining.
 
        --nat-external-drain-ip-pool=NAT_EXTERNAL_DRAIN_IP_POOL,[...]
           External IP Addresses to be drained
@@ -231,7 +241,8 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-nat-subnet-ip-ranges
-          Clear IPv4 subnetwork ranges.
+          If set, removes all configured IPv4 subnetwork IP ranges from the
+          Cloud NAT gateway, stopping the gateway from serving those ranges.
 
        --nat-all-subnet-ip-ranges
           Allow all IP ranges of all subnetworks in the region, including
@@ -258,7 +269,10 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-nat64-subnet-ip-ranges
-          Clear IPv6 subnetwork ranges.
+          If set, clears the NAT64 IPv6 subnet configuration from the Cloud NAT
+          gateway (whether configured for all IPv6 subnets in the region or
+          specific custom IPv6 subnets), disabling IPv6-to-IPv4 network address
+          translation until new ranges are explicitly configured.
 
        --nat64-all-v6-subnet-ip-ranges
           Allow all IPv6 subnetwork ranges in the region to use NAT.
@@ -269,7 +283,10 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-tcp-established-idle-timeout
-          Clear timeout for TCP established connections
+          If set, clears any custom TCP established connection idle timeout
+          configured on the Cloud NAT gateway and reverts the timeout to the
+          default system value of 1200 seconds (20 minutes). Cannot be
+          specified in the same command as --tcp-established-idle-timeout.
 
        --tcp-established-idle-timeout=TCP_ESTABLISHED_IDLE_TIMEOUT
           Timeout for TCP established connections. See
@@ -279,7 +296,11 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-tcp-time-wait-timeout
-          Clear timeout for TCP connections in the TIME_WAIT state
+          If set, clears any custom TCP TIME_WAIT timeout configured on the
+          Cloud NAT gateway and reverts the timeout for TCP connections in the
+          TIME_WAIT state to the gateway's default (30 or 120 seconds,
+          depending on when the gateway was created). Cannot be specified in
+          the same command as --tcp-time-wait-timeout.
 
        --tcp-time-wait-timeout=TCP_TIME_WAIT_TIMEOUT
           Timeout for TCP connections in the TIME_WAIT state. See
@@ -289,7 +310,11 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-tcp-transitory-idle-timeout
-          Clear timeout for TCP transitory connections
+          If set, clears the previously configured idle timeout for TCP
+          transitory connections on the specified NAT gateway and reverts the
+          connection tracking behavior to the system default TCP transitory
+          idle timeout of 30 seconds. Cannot be specified in the same command
+          as --tcp-transitory-idle-timeout.
 
        --tcp-transitory-idle-timeout=TCP_TRANSITORY_IDLE_TIMEOUT
           Timeout for TCP transitory connections. See
@@ -299,7 +324,10 @@ OPTIONAL FLAGS
      At most one of these can be specified:
 
        --clear-udp-idle-timeout
-          Clear timeout for UDP connections
+          If set, clears any custom UDP connection idle timeout configured for
+          the NAT gateway and reverts the NAT gateway to the default Google
+          Cloud UDP idle timeout of 30 seconds. Cannot be used in the same
+          command alongside --udp-idle-timeout.
 
        --udp-idle-timeout=UDP_IDLE_TIMEOUT
           Timeout for UDP connections. See
@@ -409,47 +437,48 @@ SYNOPSIS
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
 | `gcloud compute routers nats update` | `NAME` | POSITIONAL ARGUMENTS | Name of the NAT to create |
-| `gcloud compute routers nats update` | `--router=ROUTER` | REQUIRED FLAGS | Router to use for NAT. |
+| `gcloud compute routers nats update` | `--router=ROUTER` | REQUIRED FLAGS | Name or URI of the existing Cloud Router that is associated with the Cloud NAT gateway in the specified region. |
 | `gcloud compute routers nats update` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud compute routers nats update` | `--auto-network-tier=AUTO_NETWORK_TIER` | OPTIONAL FLAGS | Network tier to use when automatically reserving NAT IP addresses. |
 | `gcloud compute routers nats update` | `--[no-]enable-dynamic-port-allocation` | OPTIONAL FLAGS | Enable dynamic port allocation. |
-| `gcloud compute routers nats update` | `--enable-endpoint-independent-mapping` | OPTIONAL FLAGS | Enable endpoint-independent mapping for the NAT (as defined in RFC 5128). |
+| `gcloud compute routers nats update` | `--enable-endpoint-independent-mapping` | OPTIONAL FLAGS | If set, enables endpoint-independent mapping for the Cloud NAT gateway (as defined in RFC 5128). |
 | `gcloud compute routers nats update` | `--enable-logging` | OPTIONAL FLAGS | Enable logging for the NAT. |
 | `gcloud compute routers nats update` | `--log-filter=LOG_FILTER` | OPTIONAL FLAGS | Filter for logs exported to stackdriver. |
 | `gcloud compute routers nats update` | `--region=REGION` | OPTIONAL FLAGS | Region of the NAT to create. |
 | `gcloud compute routers nats update` | `--rules=RULES` | OPTIONAL FLAGS | Path to YAML file containing NAT Rules applied to the NAT. |
 | `gcloud compute routers nats update` | `--auto-allocate-nat-external-ips` | OPTIONAL FLAGS | Automatically allocate external IP addresses for Cloud NAT |
 | `gcloud compute routers nats update` | `--nat-external-ip-pool=IP_ADDRESS,[IP_ADDRESS,...]` | OPTIONAL FLAGS | External IP Addresses to use for Cloud NAT |
-| `gcloud compute routers nats update` | `--clear-icmp-idle-timeout` | OPTIONAL FLAGS | Clear timeout for ICMP connections |
+| `gcloud compute routers nats update` | `--clear-icmp-idle-timeout` | OPTIONAL FLAGS | If set, removes any custom ICMP idle timeout configured on the Cloud NAT gateway, resetting the timeout for ICMP connections to the default of 30 seconds. |
 | `gcloud compute routers nats update` | `--icmp-idle-timeout=ICMP_IDLE_TIMEOUT` | OPTIONAL FLAGS | Timeout for ICMP connections. |
-| `gcloud compute routers nats update` | `--clear-max-ports-per-vm` | OPTIONAL FLAGS | Clear maximum ports to be allocated to a VM |
+| `gcloud compute routers nats update` | `--clear-max-ports-per-vm` | OPTIONAL FLAGS | If set, removes any custom maximum ports per VM configured on the Cloud NAT gateway, resetting the maximum ports to be allocated to a VM to the default of 65536 (when Dynamic Port Allocation is enabled). |
 | `gcloud compute routers nats update` | `--max-ports-per-vm=MAX_PORTS_PER_VM` | OPTIONAL FLAGS | Maximum ports to be allocated to a VM. |
-| `gcloud compute routers nats update` | `--clear-min-ports-per-vm` | OPTIONAL FLAGS | Clear minimum ports to be allocated to a VM |
+| `gcloud compute routers nats update` | `--clear-min-ports-per-vm` | OPTIONAL FLAGS | If set, removes any custom minimum ports per VM configured on the Cloud NAT gateway, resetting the minimum ports to be allocated to a VM to the default (64 if Dynamic Port Allocation is disabled, or 32 if enabled). |
 | `gcloud compute routers nats update` | `--min-ports-per-vm=MIN_PORTS_PER_VM` | OPTIONAL FLAGS | Minimum ports to be allocated to a VM. |
-| `gcloud compute routers nats update` | `--clear-nat-external-drain-ip-pool` | OPTIONAL FLAGS | Clear the drained NAT IPs |
+| `gcloud compute routers nats update` | `--clear-nat-external-drain-ip-pool` | OPTIONAL FLAGS | If set, removes all previously configured external drain IP addresses from the Cloud NAT gateway so they are no longer used for connection draining. |
 | `gcloud compute routers nats update` | `--nat-external-drain-ip-pool=NAT_EXTERNAL_DRAIN_IP_POOL,[...]` | OPTIONAL FLAGS | External IP Addresses to be drained |
-| `gcloud compute routers nats update` | `--clear-nat-subnet-ip-ranges` | OPTIONAL FLAGS | Clear IPv4 subnetwork ranges. |
+| `gcloud compute routers nats update` | `--clear-nat-subnet-ip-ranges` | OPTIONAL FLAGS | If set, removes all configured IPv4 subnetwork IP ranges from the Cloud NAT gateway, stopping the gateway from serving those ranges. |
 | `gcloud compute routers nats update` | `--nat-all-subnet-ip-ranges` | OPTIONAL FLAGS | Allow all IP ranges of all subnetworks in the region, including primary and secondary ranges, to use NAT. |
 | `gcloud compute routers nats update` | `--nat-custom-subnet-ip-ranges=SUBNETWORK[:RANGE_NAME\|:ALL],[...]` | OPTIONAL FLAGS | List of subnetwork primary and secondary IP ranges to be allowed to use NAT. |
 | `gcloud compute routers nats update` | `--nat-primary-subnet-ip-ranges` | OPTIONAL FLAGS | Allow only primary IP ranges of all subnetworks in the region to use NAT. |
-| `gcloud compute routers nats update` | `--clear-nat64-subnet-ip-ranges` | OPTIONAL FLAGS | Clear IPv6 subnetwork ranges. |
+| `gcloud compute routers nats update` | `--clear-nat64-subnet-ip-ranges` | OPTIONAL FLAGS | If set, clears the NAT64 IPv6 subnet configuration from the Cloud NAT gateway (whether configured for all IPv6 subnets in the region or specific custom IPv6 subnets), disabling IPv6-to-IPv4 network address translation until new ranges are explicitly configured. |
 | `gcloud compute routers nats update` | `--nat64-all-v6-subnet-ip-ranges` | OPTIONAL FLAGS | Allow all IPv6 subnetwork ranges in the region to use NAT. |
 | `gcloud compute routers nats update` | `--nat64-custom-v6-subnet-ip-ranges=SUBNETWORK,[SUBNETWORK,...]` | OPTIONAL FLAGS | List of subnetworks with IPv6 ranges to be allowed to use NAT. |
-| `gcloud compute routers nats update` | `--clear-tcp-established-idle-timeout` | OPTIONAL FLAGS | Clear timeout for TCP established connections |
+| `gcloud compute routers nats update` | `--clear-tcp-established-idle-timeout` | OPTIONAL FLAGS | If set, clears any custom TCP established connection idle timeout configured on the Cloud NAT gateway and reverts the timeout to the default system value of 1200 seconds (20 minutes). |
 | `gcloud compute routers nats update` | `--tcp-established-idle-timeout=TCP_ESTABLISHED_IDLE_TIMEOUT` | OPTIONAL FLAGS | Timeout for TCP established connections. |
-| `gcloud compute routers nats update` | `--clear-tcp-time-wait-timeout` | OPTIONAL FLAGS | Clear timeout for TCP connections in the TIME\_WAIT state |
+| `gcloud compute routers nats update` | `--clear-tcp-time-wait-timeout` | OPTIONAL FLAGS | If set, clears any custom TCP TIME\_WAIT timeout configured on the Cloud NAT gateway and reverts the timeout for TCP connections in the TIME\_WAIT state to the gateway's default (30 or 120 seconds, depending on when the gateway was created). |
 | `gcloud compute routers nats update` | `--tcp-time-wait-timeout=TCP_TIME_WAIT_TIMEOUT` | OPTIONAL FLAGS | Timeout for TCP connections in the TIME\_WAIT state. |
-| `gcloud compute routers nats update` | `--clear-tcp-transitory-idle-timeout` | OPTIONAL FLAGS | Clear timeout for TCP transitory connections |
+| `gcloud compute routers nats update` | `--clear-tcp-transitory-idle-timeout` | OPTIONAL FLAGS | If set, clears the previously configured idle timeout for TCP transitory connections on the specified NAT gateway and reverts the connection tracking behavior to the system default TCP transitory idle timeout of 30 seconds. |
 | `gcloud compute routers nats update` | `--tcp-transitory-idle-timeout=TCP_TRANSITORY_IDLE_TIMEOUT` | OPTIONAL FLAGS | Timeout for TCP transitory connections. |
-| `gcloud compute routers nats update` | `--clear-udp-idle-timeout` | OPTIONAL FLAGS | Clear timeout for UDP connections |
+| `gcloud compute routers nats update` | `--clear-udp-idle-timeout` | OPTIONAL FLAGS | If set, clears any custom UDP connection idle timeout configured for the NAT gateway and reverts the NAT gateway to the default Google Cloud UDP idle timeout of 30 seconds. |
 | `gcloud compute routers nats update` | `--udp-idle-timeout=UDP_IDLE_TIMEOUT` | OPTIONAL FLAGS | Timeout for UDP connections. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-01) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 596.0.1 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-12-23); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-12-23) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Note on `--nat-external-ip-pool` (not in the help text): it sets the whole active pool. "If you remove it from the active pool without adding it to the drain pool in a single command, the IP address is deleted from service and existing connections are terminated immediately." (https://docs.cloud.google.com/nat/docs/set-up-manage-network-address-translation). Pass every address to keep, and move an address to remove to `--nat-external-drain-ip-pool` in the same command.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 596.0.1 (retrieved 2026-12-23). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)

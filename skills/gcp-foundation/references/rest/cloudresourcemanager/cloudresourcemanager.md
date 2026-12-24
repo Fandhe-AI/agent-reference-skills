@@ -11,7 +11,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://cloudresourcemanager.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v3). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://cloudresourcemanager.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v3). The URL and parameters shown for a method come from the first version on its `Versions` line, and a parameter or parameter enum value that not every listed version has is marked with its versions ("Only in ...", "Values only in some versions"; "No enum values in ..." means that the parameter lists no values in those versions); a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and the other parameter details of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `cloudresourcemanager.effectiveTags.list`
 
@@ -1037,6 +1037,12 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `resource` | path | string | yes | Name of the resource for the `Policy` to clear. Format for this method (from its `flatPath`): `folders/{foldersId}`. |
 
+### `cloudresourcemanager.folders.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `parent` | query | string | yes | Required. The resource name of the new Folder's parent. Must be of the form `folders/{folder_id}` or `organizations/{org_id}`. Only in v2, v2beta1 (not in v3). |
+
 ### `cloudresourcemanager.folders.delete` parameters
 
 | Parameter | In | Type | Required | Description |
@@ -1111,9 +1117,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `pageSize` | query | integer (int32) | no | Optional. The maximum number of folders to return in the response. The server can return fewer folders than requested. If unspecified, server picks an appropriate default. |
-| `pageToken` | query | string | no | Optional. A pagination token returned from a previous call to `SearchFolders` that indicates from where search should continue. In the REST JSON response the field is `nextPageToken` (`SearchFoldersResponse`); pass its value as `pageToken`. |
-| `query` | query | string | no | Optional. Search criteria used to select the folders to return. If no search criteria is specified then all accessible folders will be returned. Query expressions can be used to restrict results based upon displayName, state and parent, where the operators `=` (`:`) `NOT`, `AND` and `OR` can be used along with the suffix wildcard symbol `*`. The `displayName` field in a query expression should use escaped quotes for values that include whitespace to prevent unexpected behavior. \| Field \| Description \| \|-------------------------\|----------------------------------------\| \| displayName \| Filters by displayName. \| \| parent \| Filters by parent (for example: folders/123). \| \| state, lifecycleState \| Filters by state. \| Some example queries are: \* Query `displayName=Test*` returns Folder resources whose display name starts with "Test". \* Query `state=ACTIVE` returns Folder resources with `state` set to `ACTIVE`. \* Query `parent=folders/123` returns Folder resources that have `folders/123` as a parent resource. \* Query `parent=folders/123 AND state=ACTIVE` returns active Folder resources that have `folders/123` as a parent resource. \* Query `displayName=\\"Test String\\"` returns Folder resources with display names that include both "Test" and "String". |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of folders to return in the response. The server can return fewer folders than requested. If unspecified, server picks an appropriate default. Only in v3 (not in v2, v2beta1). |
+| `pageToken` | query | string | no | Optional. A pagination token returned from a previous call to `SearchFolders` that indicates from where search should continue. In the REST JSON response the field is `nextPageToken` (`SearchFoldersResponse`); pass its value as `pageToken`. Only in v3 (not in v2, v2beta1). |
+| `query` | query | string | no | Optional. Search criteria used to select the folders to return. If no search criteria is specified then all accessible folders will be returned. Query expressions can be used to restrict results based upon displayName, state and parent, where the operators `=` (`:`) `NOT`, `AND` and `OR` can be used along with the suffix wildcard symbol `*`. The `displayName` field in a query expression should use escaped quotes for values that include whitespace to prevent unexpected behavior. \| Field \| Description \| \|-------------------------\|----------------------------------------\| \| displayName \| Filters by displayName. \| \| parent \| Filters by parent (for example: folders/123). \| \| state, lifecycleState \| Filters by state. \| Some example queries are: \* Query `displayName=Test*` returns Folder resources whose display name starts with "Test". \* Query `state=ACTIVE` returns Folder resources with `state` set to `ACTIVE`. \* Query `parent=folders/123` returns Folder resources that have `folders/123` as a parent resource. \* Query `parent=folders/123 AND state=ACTIVE` returns active Folder resources that have `folders/123` as a parent resource. \* Query `displayName=\\"Test String\\"` returns Folder resources with display names that include both "Test" and "String". Only in v3 (not in v2, v2beta1). |
 
 ### `cloudresourcemanager.folders.setIamPolicy` parameters
 
@@ -1270,6 +1276,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Required. The resource name of the Organization to fetch. This is the organization's relative path in the API, formatted as "organizations/\[organizationId\]". For example, "organizations/1234". Format for this method (from its `flatPath`): `organizations/{organizationsId}`. |
+| `organizationId` | query | string | no | The id of the Organization resource to fetch. This field is deprecated and will be removed in v1. Use name instead. Only in v1beta1 (not in v3, v1). |
 
 ### `cloudresourcemanager.organizations.getBoundaryConfig` parameters
 
@@ -1319,9 +1326,9 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `pageSize` | query | integer (int32) | no | Optional. The maximum number of organizations to return in the response. The server can return fewer organizations than requested. If unspecified, server picks an appropriate default. |
-| `pageToken` | query | string | no | Optional. A pagination token returned from a previous call to `SearchOrganizations` that indicates from where listing should continue. In the REST JSON response the field is `nextPageToken` (`SearchOrganizationsResponse`); pass its value as `pageToken`. |
-| `query` | query | string | no | Optional. An optional query string used to filter the Organizations to return in the response. Query rules are case-insensitive. \| Field \| Description \| \|------------------\|--------------------------------------------\| \| directoryCustomerId, owner.directoryCustomerId \| Filters by directory customer id. \| \| domain \| Filters by domain. \| Organizations may be queried by `directoryCustomerId` or by `domain`, where the domain is a G Suite domain, for example: \* Query `directorycustomerid:123456789` returns Organization resources with `owner.directory_customer_id` equal to `123456789`. \* Query `domain:google.com` returns Organization resources corresponding to the domain `google.com`. |
+| `pageSize` | query | integer (int32) | no | Optional. The maximum number of organizations to return in the response. The server can return fewer organizations than requested. If unspecified, server picks an appropriate default. Only in v3 (not in v1). |
+| `pageToken` | query | string | no | Optional. A pagination token returned from a previous call to `SearchOrganizations` that indicates from where listing should continue. In the REST JSON response the field is `nextPageToken` (`SearchOrganizationsResponse`); pass its value as `pageToken`. Only in v3 (not in v1). |
+| `query` | query | string | no | Optional. An optional query string used to filter the Organizations to return in the response. Query rules are case-insensitive. \| Field \| Description \| \|------------------\|--------------------------------------------\| \| directoryCustomerId, owner.directoryCustomerId \| Filters by directory customer id. \| \| domain \| Filters by domain. \| Organizations may be queried by `directoryCustomerId` or by `domain`, where the domain is a G Suite domain, for example: \* Query `directorycustomerid:123456789` returns Organization resources with `owner.directory_customer_id` equal to `123456789`. \* Query `domain:google.com` returns Organization resources corresponding to the domain `google.com`. Only in v3 (not in v1). |
 
 ### `cloudresourcemanager.organizations.setIamPolicy` parameters
 
@@ -1394,17 +1401,25 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `resource` | path | string | yes | Name of the resource for the `Policy` to clear. Format for this method (from its `flatPath`): `projects/{projectsId}`. |
 
+### `cloudresourcemanager.projects.create` parameters
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `useLegacyStack` | query | boolean | no | A now unused experiment opt-out option. Only in v1beta1 (not in v3, v1). |
+
 ### `cloudresourcemanager.projects.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the Project (for example, `projects/415104041262`). Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `name` | path | string | yes | Required. The name of the Project (for example, `projects/415104041262`). Format for this method (from its `flatPath`): `projects/{projectsId}`. Only in v3 (not in v1, v1beta1). |
+| `projectId` | path | string | yes | The Project ID (for example, `foo-bar-123`). Required. Only in v1, v1beta1 (not in v3). |
 
 ### `cloudresourcemanager.projects.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the project (for example, `projects/415104041262`). Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `name` | path | string | yes | Required. The name of the project (for example, `projects/415104041262`). Format for this method (from its `flatPath`): `projects/{projectsId}`. Only in v3 (not in v1, v1beta1). |
+| `projectId` | path | string | yes | Required. The Project ID (for example, `my-project-123`). Only in v1, v1beta1 (not in v3). |
 
 ### `cloudresourcemanager.projects.getAncestry` parameters
 
@@ -1436,8 +1451,9 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of projects to return in the response. The server can return fewer projects than requested. If unspecified, server picks an appropriate default. |
 | `pageToken` | query | string | no | Optional. A pagination token returned from a previous call to ListProjects that indicates from where listing should continue. In the REST JSON response the field is `nextPageToken` (`ListProjectsResponse`); pass its value as `pageToken`. |
-| `parent` | query | string | yes | Required. The name of the parent resource whose projects are being listed. Only children of this parent resource are listed; descendants are not listed. If the parent is a folder, use the value `folders/{folder_id}`. If the parent is an organization, use the value `organizations/{org_id}`. |
-| `showDeleted` | query | boolean | no | Optional. Indicate that projects in the `DELETE_REQUESTED` state should also be returned. Normally only `ACTIVE` projects are returned. |
+| `parent` | query | string | yes | Required. The name of the parent resource whose projects are being listed. Only children of this parent resource are listed; descendants are not listed. If the parent is a folder, use the value `folders/{folder_id}`. If the parent is an organization, use the value `organizations/{org_id}`. Only in v3 (not in v1, v1beta1). |
+| `showDeleted` | query | boolean | no | Optional. Indicate that projects in the `DELETE_REQUESTED` state should also be returned. Normally only `ACTIVE` projects are returned. Only in v3 (not in v1, v1beta1). |
+| `filter` | query | string | no | Optional. An expression for filtering the results of the request. Filter rules are case insensitive. If multiple fields are included in a filter query, the query will return results that match any of the fields. Some eligible fields for filtering are: + `name` + `id` + `labels.` (where \*key\* is the name of a label) + `parent.type` + `parent.id` + `lifecycleState` Some examples of filter queries: \| Query \| Description \| \|------------------\|-----------------------------------------------------\| \| name:how\* \| The project's name starts with "how". \| \| name:Howl \| The project's name is `Howl` or `howl`. \| \| name:HOWL \| Equivalent to above. \| \| NAME:howl \| Equivalent to above. \| \| labels.color:\* \| The project has the label `color`. \| \| labels.color:red \| The project's label `color` has the value `red`. \| \| labels.color:red labels.size:big \| The project's label `color` has the value `red` or its label `size` has the value `big`. \| \| lifecycleState:DELETE_REQUESTED \| Only show projects that are pending deletion.\| If no filter is specified, the call will return projects for which the user has the `resourcemanager.projects.get` permission. NOTE: To perform a by-parent query (eg., what projects are directly in a Folder), the caller must have the `resourcemanager.projects.list` permission on the parent and the filter must contain both a `parent.type` and a `parent.id` restriction (example: "parent.type:folder parent.id:123"). In this case an alternate search index is used which provides more consistent results. Only in v1, v1beta1 (not in v3). |
 
 ### `cloudresourcemanager.projects.listAvailableOrgPolicyConstraints` parameters
 
@@ -1494,7 +1510,8 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the project (for example, `projects/415104041262`). Required. Format for this method (from its `flatPath`): `projects/{projectsId}`. |
+| `name` | path | string | yes | Required. The name of the project (for example, `projects/415104041262`). Required. Format for this method (from its `flatPath`): `projects/{projectsId}`. Only in v3 (not in v1, v1beta1). |
+| `projectId` | path | string | yes | Required. The project ID (for example, `foo-bar-123`). Only in v1, v1beta1 (not in v3). |
 
 ### `cloudresourcemanager.projects.update` parameters
 

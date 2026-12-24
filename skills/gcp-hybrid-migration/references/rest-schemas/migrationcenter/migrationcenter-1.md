@@ -782,7 +782,12 @@ Message types referenced by the methods listed under `references/rest/migrationc
 ### `ImportDataFile`
 
 - A resource that represents a payload file in an import job.
-- Version: v1 (same fields in v1alpha1)
+- Version: v1
+
+### `ImportDataFile` (v1alpha1)
+
+- A resource that represents a payload file in an import job.
+- Version: v1alpha1
 
 ### `ImportError`
 
@@ -1871,6 +1876,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `state` | string enum | Output only. The state of the import data file. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`. |
 | `uploadFileInfo` | UploadFileInfo | Information about a file that is uploaded to a storage service. |
 
+### `ImportDataFile` (v1alpha1) fields
+
+| Field | Type | Description |
+|---|---|---|
+| `createTime` | string (google-datetime) | Output only. The timestamp when the file was created. |
+| `displayName` | string | Optional. User-friendly display name. Maximum length is 256 characters. |
+| `format` | string enum | Required. The payload format. Values: `IMPORT_JOB_FORMAT_UNSPECIFIED`, `IMPORT_JOB_FORMAT_CMDB` (deprecated, see Notes), `IMPORT_JOB_FORMAT_RVTOOLS_XLSX`, `IMPORT_JOB_FORMAT_RVTOOLS_CSV`, `IMPORT_JOB_FORMAT_EXPORTED_AWS_CSV`, `IMPORT_JOB_FORMAT_EXPORTED_AZURE_CSV`, `IMPORT_JOB_FORMAT_MANUAL_CSV`, `IMPORT_JOB_FORMAT_DATABASE_ZIP`. |
+| `name` | string | Output only. The name of the file. |
+| `state` | string enum | Output only. The state of the import data file. Values: `STATE_UNSPECIFIED`, `CREATING`, `ACTIVE`. |
+| `uploadFileInfo` | UploadFileInfo | Information about a file that is uploaded to a storage service. |
+
 ### `ImportError` fields
 
 | Field | Type | Description |
@@ -1886,7 +1902,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `completeTime` | string (google-datetime) | Output only. The timestamp when the import job was completed. |
 | `createTime` | string (google-datetime) | Output only. The timestamp when the import job was created. |
 | `displayName` | string | Optional. User-friendly display name. Maximum length is 256 characters. |
-| `executionReport` | ExecutionReport (definition for this version: [`ExecutionReport` (v1)](#executionreport)) | Output only. The report with the results of running the import job. |
+| `executionReport` | ExecutionReport (definition for this version: [`ExecutionReport` (v1)](./migrationcenter-1.md#executionreport)) | Output only. The report with the results of running the import job. |
 | `labels` | `map<string, string>` | Labels as key value pairs. |
 | `name` | string | Output only. The full name of the import job. |
 | `state` | string enum | Output only. The state of the import job. Values: `IMPORT_JOB_STATE_UNSPECIFIED`, `IMPORT_JOB_STATE_PENDING`, `IMPORT_JOB_STATE_RUNNING`, `IMPORT_JOB_STATE_COMPLETED`, `IMPORT_JOB_STATE_FAILED`, `IMPORT_JOB_STATE_VALIDATING`, `IMPORT_JOB_STATE_FAILED_VALIDATION`, `IMPORT_JOB_STATE_READY`. |

@@ -1,7 +1,7 @@
 ---
 name: aws-s3
 description: >
-  AWS の S3・S3 Control・S3 Files・S3 Tables・S3 Vectors API(s3-control) 型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・CreateTable・PutVectors、IAM アクション(s3:/s3-object-lambda:/s3-outposts:/s3express:/s3files:/s3files-endpoint:/s3tables:/s3vectors:/sso:/iam:PassRole)、boto3・CLI 名(s3api/s3control)。
+  AWS (Amazon Web Services) のS3・S3 Control・S3 Files・S3 Tables・S3 Vectors API。型(NoSuchBucket・StorageClass・LifecycleRule)。GetObject・PutObject・ListObjectsV2・UploadPart・CreateFileSystem・CreateAccessGrant・CreateJob・PutPublicAccessBlock・CreateTable・PutVectors、IAMアクション(s3:/s3-object-lambda:/s3-outposts:/s3express:/s3files:/s3files-endpoint:/s3tables:/s3vectors:/sso:/iam:PassRole)、boto3・CLI(s3api/s3control)
 user-invocable: false
 ---
 
@@ -70,7 +70,7 @@ skills/aws-s3/
 - `s3files` の `CreateAccessPoint`・`GetAccessPoint`・`ListAccessPoints`・`TagResource` は S3 Control の同名 operation とは別物（`TagResource` は `s3tables`・`s3vectors` にもありモデルごとに別物）
 - `Generated example (not in the official docs)` の要求行はモデル由来。`s3` と `s3tables/operations-1.md` の例は Smithy の `examples`
 - `s3tables` の `*StorageLensConfiguration` は S3 Control の同名 operation とは別物。`IAM actions` 行は Service Authorization Reference 由来（`not listed` は未記載）
-- IAM のアクション・リソース ARN・condition key → `references/iam-actions/`（`s3:` のリソース型以降は `s3-2.md`）
+- IAM のアクション・リソース ARN・condition key → `references/iam-actions/`（`s3:` のアクションは `s3-1.md` と `s3-2.md` に分かれ、`s3:PutBucketCORS` 以降とリソース型・condition key は `s3-2.md`）
 
 ## タスク → カテゴリ マッピング
 
