@@ -18,7 +18,7 @@ OpenAI の音声 API を 2 系統でカバーする。
 
 対象版: developers.openai.com の Markdown twin。2026-10-17 に全ページを取得し、2026-11-14 に changelog（最新 Nov 5, 2026）を再確認して `live/sip.md`（outbound SIP 全 organization 提供・India SIP エンドポイント）・`live/sessions.md`（GPT-Live の新 voice 9 種）・`audio/custom-voices.md`（prompt-to-voice）・`realtime/sip.md` を再取得・更新した。2026-12-10 に changelog（最新 Dec 6, 2026）と deprecations を再確認し、`gpt-live-1.1`・WebRTC standby（`wake_policy` / `idle_timeout_s`）・新 voice 7 種を `live/overview.md` `live/sessions.md` `live/costs.md` `live/events.md` `live/webrtc.md` `live/websocket.md` `live/prompting.md` に反映した。他ページは 2026-10-17 取得のまま（URL に版は無い）。
 2026-12-23 は `gpt-live-1.2`・映像入力・voice 10 種・`include_input_audio`・`speech_eagerness` を `live/overview.md` `sessions.md` `delegation.md` `webrtc.md` `costs.md` に反映し、コード例を公式現行版と突き合わせ、`live/decisions-voice.md`（Decisions API の GA と現行の例）・`live/events.md` の例を現行版にした（全ページの本文は再照合していない）。
-2026-12-26 は WebRTC の Instant Connect（connection ticket、`/v1/live/connections`、`live.transport.connected`、`session.warm`）を `live/webrtc.md` `server-controls.md` `costs.md` `sessions.md` `events.md` `realtime/webrtc-warp.md` に反映した（該当節のみ照合）。
+2026-12-26 は WebRTC の Instant Connect（connection ticket、`/v1/live/connections`、`live.transport.connected`、`session.warm`）を `live/webrtc.md` `server-controls.md` `costs.md` `sessions.md` `events.md` `realtime/webrtc-warp.md` に反映し、sideband の直前 3 秒リプレイの記述を `live/sip.md` `server-controls.md` `events.md` でそろえた（該当節のみ照合）。
 Deprecation の要点: TTS モデルは 2027-01-06、文字起こしモデルと `/v1/audio/translations` は 2027-02-26、legacy realtime / audio は 2027-01-20、`gpt-realtime-2` と `gpt-live-1` は 2027-06-01 に停止予定。
 
 ## ディレクトリ構成
