@@ -44,15 +44,17 @@ Snippet taken from https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli
 | `continuum:CreateCodeScan` | Grants permission to start a code scan of an environment | Write | code-scans\*, environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:CreateCollector` | Grants permission to create a collector | Write | collectors\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `continuum:CreateEnvironment` | Grants permission to create an environment | Write | environments\*, integrations | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `continuum:RepositoryName` |
-| `continuum:CreateIntegration` | Grants permission to create an integration with an external source provider | Write | integrations\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `continuum:S3BucketName` |
+| `continuum:CreateIntegration` | Grants permission to create an integration with an external source provider | Write | integrations\*, private-connections | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys`, `continuum:S3BucketName` |
 | `continuum:CreatePackageDecision` | Grants permission to create a Supply Chain package decision | Write | not listed | not listed |
 | `continuum:CreatePentest` | Grants permission to create a penetration test in an environment | Write | environments\* | `aws:ResourceTag/${TagKey}` |
+| `continuum:CreatePrivateConnection` | Grants permission to create a private connection | Write | private-connections\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `continuum:CreateSupplyChainPolicy` | Grants permission to create a Supply Chain policy | Write | supply-chain-policy\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `continuum:CreateSupplyChainPolicyException` | Grants permission to create a Supply Chain policy exception | Write | supply-chain-policy-exception\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `continuum:CreateTargetDomain` | Grants permission to register a target domain | Write | target-domain\* | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `continuum:DeleteCollector` | Grants permission to delete a collector | Write | collectors\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:DeleteEnvironment` | Grants permission to delete an environment | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:DeleteIntegration` | Grants permission to delete an integration | Write | integrations\* | `aws:ResourceTag/${TagKey}` |
+| `continuum:DeletePrivateConnection` | Grants permission to delete a private connection | Write | private-connections\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:DeleteSupplyChainPolicy` | Grants permission to delete a Supply Chain policy | Write | supply-chain-policy\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:DeleteSupplyChainPolicyException` | Grants permission to delete a Supply Chain policy exception | Write | supply-chain-policy-exception\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:DeleteTargetDomain` | Grants permission to delete a target domain | Write | target-domain\* | `aws:ResourceTag/${TagKey}` |
@@ -67,6 +69,8 @@ Snippet taken from https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli
 | `continuum:GetIntegration` | Grants permission to get an integration | Read | integrations\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:GetPackageDecision` | Grants permission to retrieve a Supply Chain package decision | Read | not listed | not listed |
 | `continuum:GetPentestEstimate` | Grants permission to get the estimate for a penetration test | Read | environments\* | `aws:ResourceTag/${TagKey}` |
+| `continuum:GetPrivateConnection` | Grants permission to get a private connection | Read | private-connections\* | `aws:ResourceTag/${TagKey}` |
+| `continuum:GetProviderRegistrationManifest` | Grants permission to retrieve the provider registration manifest used for browser-based integration registration | Read | integrations\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:GetResourcePolicy` | Grants permission to get the resource policy attached to a resource | Read | collectors\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:GetSupplyChainManagedPolicy` | Grants permission to retrieve a service-managed Supply Chain policy | Read | supply-chain-managed-policy\* | not listed |
 | `continuum:GetSupplyChainPolicy` | Grants permission to retrieve a Supply Chain policy | Read | supply-chain-policy\* | `aws:ResourceTag/${TagKey}` |
@@ -94,23 +98,24 @@ Snippet taken from https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli
 | `continuum:ListPentestThreatModelRuns` | Grants permission to list threat model runs | List | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:ListPentestThreats` | Grants permission to list the threats found by a threat model run | List | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:ListPentests` | Grants permission to list penetration tests | List | environments\* | `aws:ResourceTag/${TagKey}` |
+| `continuum:ListPrivateConnections` | Grants permission to list private connections | List | private-connections\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:ListSupplyChainPolicies` | Grants permission to list Supply Chain policies | List | supply-chain-policy\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:ListSupplyChainPolicyExceptions` | Grants permission to list Supply Chain policy exceptions | List | supply-chain-policy-exception\* | `aws:ResourceTag/${TagKey}` |
-| `continuum:ListTagsForResource` | Grants permission to list tags for a Continuum resource | Read | collectors, environments, integrations, supply-chain-policy, supply-chain-policy-exception, target-domain | `aws:ResourceTag/${TagKey}` |
+| `continuum:ListTagsForResource` | Grants permission to list tags for a Continuum resource | Read | collectors, environments, integrations, private-connections, supply-chain-policy, supply-chain-policy-exception, target-domain | `aws:ResourceTag/${TagKey}` |
 | `continuum:ListTargetDomains` | Grants permission to list target domains | List | target-domain\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:PutResourcePolicy` | Grants permission to attach a resource policy to a resource | Write | collectors\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:ResumePentestJob` | Grants permission to resume a paused or stopped penetration test job | Write | environments\* | `aws:ResourceTag/${TagKey}` |
-| `continuum:StartIntegrationAuthorization` | Grants permission to start an OAuth authorization for a new integration | Write | not listed | not listed |
+| `continuum:StartIntegrationAuthorization` | Grants permission to start an OAuth authorization for a new integration | Write | private-connections | `aws:ResourceTag/${TagKey}` |
 | `continuum:StartPentestCodeRemediation` | Grants permission to start code remediation for penetration test findings | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:StartPentestEstimationRun` | Grants permission to start an estimation run for a penetration test | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:StartPentestJob` | Grants permission to start a penetration test job | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:StartPentestLoginValidationRun` | Grants permission to start a login validation run for a penetration test | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:StartPentestThreatModelRun` | Grants permission to start a threat model run for a penetration test | Write | environments\* | `aws:ResourceTag/${TagKey}` |
-| `continuum:StopPentestEstimationRun` | Grants permission to stop a running estimation run | Write | environments\* | `aws:ResourceTag/${TagKey}` |
+| `continuum:StopPentestEstimationRun` | Grants permission to stop a running estimation run for the penetration test | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:StopPentestJob` | Grants permission to stop a running penetration test job | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:StopPentestThreatModelRun` | Grants permission to stop a running threat model run | Write | environments\* | `aws:ResourceTag/${TagKey}` |
-| `continuum:TagResource` | Grants permission to add tags to a Continuum resource | Tagging, Write | collectors, environments, integrations, supply-chain-policy, supply-chain-policy-exception, target-domain | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
-| `continuum:UntagResource` | Grants permission to remove tags from a Continuum resource | Tagging, Write | collectors, environments, integrations, supply-chain-policy, supply-chain-policy-exception, target-domain | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `continuum:TagResource` | Grants permission to add tags to a Continuum resource | Tagging, Write | collectors, environments, integrations, private-connections, supply-chain-policy, supply-chain-policy-exception, target-domain | `aws:RequestTag/${TagKey}`, `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
+| `continuum:UntagResource` | Grants permission to remove tags from a Continuum resource | Tagging, Write | collectors, environments, integrations, private-connections, supply-chain-policy, supply-chain-policy-exception, target-domain | `aws:ResourceTag/${TagKey}`, `aws:TagKeys` |
 | `continuum:UpdateCollector` | Grants permission to update a collector | Write | collectors\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:UpdateEnvironment` | Grants permission to update an environment | Write | environments\*, integrations | `aws:ResourceTag/${TagKey}`, `continuum:RepositoryName` |
 | `continuum:UpdateIntegration` | Grants permission to update the IAM role of an Amazon S3 integration | Write | integrations\* | `aws:ResourceTag/${TagKey}` |
@@ -118,6 +123,7 @@ Snippet taken from https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli
 | `continuum:UpdatePentestDiscoveredDomains` | Grants permission to update the classification of domains discovered by a penetration test | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:UpdatePentestFinding` | Grants permission to update a penetration test finding | Write | environments\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:UpdatePentestIntegratedResources` | Grants permission to update the integrated resources of an environment | Write | environments\*, integrations\* | `aws:ResourceTag/${TagKey}` |
+| `continuum:UpdatePrivateConnectionCertificate` | Grants permission to update the certificate of a private connection | Write | private-connections\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:UpdateSupplyChainPolicy` | Grants permission to update a Supply Chain policy | Write | supply-chain-policy\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:UpdateSupplyChainPolicyException` | Grants permission to update a Supply Chain policy exception | Write | supply-chain-policy-exception\* | `aws:ResourceTag/${TagKey}` |
 | `continuum:UpdateTargetDomain` | Grants permission to update a target domain | Write | target-domain\* | `aws:ResourceTag/${TagKey}` |
@@ -133,6 +139,7 @@ Snippet taken from https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli
 | `collectors` | `arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId}` | `aws:ResourceTag/${TagKey}` |
 | `environments` | `arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId}` | `aws:ResourceTag/${TagKey}` |
 | `integrations` | `arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId}` | `aws:ResourceTag/${TagKey}` |
+| `private-connections` | `arn:${Partition}:continuum:${Region}:${Account}:private-connections/${PrivateConnectionId}` | `aws:ResourceTag/${TagKey}` |
 | `supply-chain-managed-policy` | `arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId}` | not listed |
 | `supply-chain-policy` | `arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId}` | `aws:ResourceTag/${TagKey}` |
 | `supply-chain-policy-exception` | `arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId}` | `aws:ResourceTag/${TagKey}` |
@@ -235,7 +242,7 @@ Snippet taken from https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_continuum.html (Service Authorization Reference, retrieved 2026-12-26 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli-security.html (retrieved 2026-12-24 as the Markdown twin https://docs.aws.amazon.com/continuum/latest/userguide/sc-cli-security.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 - API operations without an entry: the "API operations defined by" section of the reference has 78 entries for this prefix (the rows of "API operations and the actions they authorize"). For 5 further operations of the service API, the actions table links a same-named action to the operation's API Reference page; the section has no entry for them, so they have no row here. The API reference pages generated from the service models show those actions on the operation's `IAM actions` line.

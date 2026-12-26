@@ -698,11 +698,12 @@ def license_problems(d, name):
     if not t.startswith(f'# License and attribution ({name})\n'):
         out.append('LICENSE.md の 1 行目が "# License and attribution (<skill>)" でない')
     # 新 pin の SHA がどの references ページにも無いスキル（未追従）は、直前の草案と botocore 版の見出しを要求する
+    # SAR の取得日だけが新しいページは、モデルと botocore の版が変わらないので直前の草案のままにする
     gen = [open(f, encoding='utf-8').read() for g_ in ('api', 'iam-actions', 'cli-waiters', 'services')
            for f in glob.glob(os.path.join(d, 'references', g_, '**', '*.md'), recursive=True)]
-    if PREV_LIC_DRAFT is None or any(m_ in t_ for t_ in gen for m_ in (MODEL_PIN, 'botocore 1.45.8', 'retrieved 2026-12-26')):
+    if PREV_LIC_DRAFT is None or any(m_ in t_ for t_ in gen for m_ in (MODEL_PIN, 'botocore 1.45.8')):
         draft, ver = LIC_DRAFT, '1.45.8'
-    elif any(m_ in t_ for t_ in gen for m_ in (PREV_MODEL_PIN, 'botocore 1.45.7', 'retrieved 2026-12-23')):
+    elif any(m_ in t_ for t_ in gen for m_ in (PREV_MODEL_PIN, 'botocore 1.45.7', 'retrieved 2026-12-23', 'retrieved 2026-12-26')):
         draft, ver = PREV_LIC_DRAFT, '1.45.7'
     else:
         # --prev2-license-draft が無ければ直前の草案と比べ、一致しなければ指摘になる
