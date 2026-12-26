@@ -151,12 +151,27 @@ Under ZDR the API ignores `store` and `previous_request_id`. Send the latest ima
 | `background` | `transparent` \| `opaque` \| `auto` | For transparent backgrounds with the GPT-Image-2.6 / GPT-Image-2.5 Sunburst and Flare models, set `background: "transparent"` with `output_format: "png"` or `"webp"` (`jpeg` does not support transparency). Transparent backgrounds for `gpt-image-2` and `gpt-image-2-2026-04-21` are in preview (changelog, Aug 20). |
 | `moderation` | `auto` (default) \| `low` | Moderation strictness for GPT Image generations. |
 
+### Safety identifiers
+
+If your application serves individual end users, include a stable,
+privacy-preserving `safety_identifier` in each [image generation](https://developers.openai.com/api/reference/resources/images/methods/generate)
+or [image edit](https://developers.openai.com/api/reference/resources/images/methods/edit) request. Hash a
+username or email address instead of sending identifying information, and keep
+the identifier to 128 characters or fewer. Safety identifiers are recommended
+but not required.
+
+The Images API `user` parameter is deprecated. Send the same identifier as
+`safety_identifier` instead. Existing requests using `user` remain supported. A
+nonempty `safety_identifier` takes precedence over `user`; when
+`safety_identifier` is omitted, `null`, or an empty string, the API uses `user`
+when available.
+
 ### GPT-Image-2.6 options
 
 Source: https://developers.openai.com/api/docs/guides/image-generation#gpt-image-26 (retrieved 2026-11-14).
 
 - **Complexity**: the `complexity` request field controls how much the image model plans before rendering. Lower complexity can suit focused edits, such as changing a background or a sign; higher complexity can help with dense text, complex layouts, and relationships between objects, but can increase latency and introduce unwanted changes. Supported levels for Sunburst and Flare are `low`, `medium`, and `high`; omitted means `high`. The separate `quality` setting controls rendering quality. Adjusting complexity has no separate fee.
-- **SVG output**: set `output_format: "svg"` on `POST /v1/images/generations`. Set `n` to `1`. SVG output does not support streaming, partial images, or `output_compression`. The image edit endpoint does not support SVG output, and an SVG is not a supported raster input for image edits. The API creates a reference image (controlled by `quality`) and uses it to produce the SVG. Decode `data[0].b64_json` as base64 and save the UTF-8 XML bytes with a `.svg` extension. The document contains static vector content: no scripts, external resources, or embedded raster images.
+- **SVG output**: with a supported image model and project access, set `output_format: "svg"` on `POST /v1/images/generations` or `POST /v1/images/edits`. Edits require raster input: upload a PNG, JPEG, or WebP image, or reference one in a JSON request. Set `n` to `1`. Omit streaming, partial images, and `output_compression`. If your project has SVG model selection enabled, specify the author model with `svg.model` (`svg[model]` for multipart uploads); otherwise omit `svg`. The API creates a reference image (controlled by `quality`) and uses it to produce the SVG. Decode `data[0].b64_json` as base64 and save the UTF-8 XML bytes with a `.svg` extension. The document contains static vector content: no scripts, external resources, or embedded raster images.
 - **Animated GIF output**: set `output_format: "gif"` on `POST /v1/images/generations` or `POST /v1/images/edits`. Describe the subject, motion, and desired loop in the prompt; to guide the animation with still reference images, use the edit endpoint.
 
 | Field | Values | Default |
@@ -173,7 +188,7 @@ Source: https://developers.openai.com/api/docs/guides/image-generation#gpt-image
 - Maximum edge length ≤ `3840px`; both edges must be multiples of `16px`.
 - Long edge : short edge ratio must not exceed `3:1`.
 - Total pixels between `655,360` and `8,294,400` (4K).
-- Outputs over `2560x1440` (`3,686,400` px) are considered experimental.
+- For GPT-Image-2.5, resolutions above `2560x1440` (`3,686,400` px) are experimental.
 - Recommended sizes: `1024x1024` (square), `1536x1024` (landscape), `1024x1536` (portrait).
 
 ## Cost and latency
@@ -198,13 +213,35 @@ Use the response's `usage` to measure token consumption for your prompts, sizes,
 - Cached image generation inputs are reflected in billing, but their cached token counts aren't included in the Responses API output. The response's `usage` can't verify these cache hits.
 - Each partial image (see Streaming) incurs an additional 100 image output tokens.
 
+### Calculating costs
+
+For the Sunburst and Flare models in both GPT-Image-2.6 and GPT-Image-2.5, the quality options are `low`, `medium`, `high`, `xhigh`, and `max`. For `gpt-image-2`, the options are `low`, `medium`, and `high`. The models can use different token counts for the same quality setting and share the same price per image output token. Use explicit quality and size values for an estimate; `auto` depends on the generated image.
+
+Estimated output tokens and Standard cost per image, excluding inputs and partial images.
+
+| Model family | Quality | 1024 × 1024 | 1536 × 1024 or 1024 × 1536 |
+| --- | --- | --- | --- |
+| GPT-Image-2 | low | 196 tokens · $0.00588 | 158 tokens · $0.00474 |
+| GPT-Image-2 | medium | 1,756 tokens · $0.05268 | 1,372 tokens · $0.04116 |
+| GPT-Image-2 | high | 7,024 tokens · $0.21072 | 5,488 tokens · $0.16464 |
+| GPT-Image-2.5 | low | 196 tokens · $0.00588 | 158 tokens · $0.00474 |
+| GPT-Image-2.5 | medium | 439 tokens · $0.01317 | 343 tokens · $0.01029 |
+| GPT-Image-2.5 | high | 1,756 tokens · $0.05268 | 1,372 tokens · $0.04116 |
+| GPT-Image-2.5 | xhigh | 3,122 tokens · $0.09366 | 2,459 tokens · $0.07377 |
+| GPT-Image-2.5 | max | 7,024 tokens · $0.21072 | 5,488 tokens · $0.16464 |
+| GPT-Image-2.6 | low | 824 tokens · $0.02472 | 664 tokens · $0.01992 |
+| GPT-Image-2.6 | medium | 1,449 tokens · $0.04347 | 1,132 tokens · $0.03396 |
+| GPT-Image-2.6 | high | 1,756 tokens · $0.05268 | 1,372 tokens · $0.04116 |
+| GPT-Image-2.6 | xhigh | 3,122 tokens · $0.09366 | 2,459 tokens · $0.07377 |
+| GPT-Image-2.6 | max | 7,024 tokens · $0.21072 | 5,488 tokens · $0.16464 |
+
 ### Earlier GPT Image models
 
 The details below apply to earlier models, not Sunburst or Flare.
 
 `gpt-image-2` accepts any resolution in `size` when it satisfies the size constraints above. Popular sizes: `1024x1024`, `1536x1024`, `1024x1536`, `2048x2048` (2K square), `2048x1152` (2K landscape), `3840x2160` (4K landscape), `2160x3840` (4K portrait), `auto` (default). Quality options: `low`, `medium`, `high`, `auto` (default). For `gpt-image-2`, omit `input_fidelity`; the API doesn't allow changing it because the model processes every image input at high fidelity automatically, so image input tokens can be higher for edit requests with reference images.
 
-Models prior to `gpt-image-2` generate images by first producing image tokens; latency and cost are proportional to the number of tokens:
+GPT Image models prior to `gpt-image-2` have shut down. They generated images by first producing image tokens; the table is kept for historical comparisons:
 
 | Quality | Square (1024×1024) | Portrait (1024×1536) | Landscape (1536×1024) |
 | --- | --- | --- | --- |
@@ -234,10 +271,11 @@ The final cost is the sum of input text tokens, input image tokens (edits endpoi
 ## Notes
 
 - `POST /v1/images/variations` is retired and no longer available (API reference); use the image edits endpoint with a GPT Image model and a prompt instead. `dall-e-2` and `dall-e-3` were removed from the API on May 12, 2026.
-- In the Responses API, `gpt-5` and newer models should support the image generation tool; check the model detail page to confirm.
+- In the Responses API, set the top-level `model` to a supported mainline model such as `gpt-6.3-astra` (list in `image-generation-tool.md`); the tool's `model` field selects the image model.
 - This is distinct from the `image_generation` built-in tool exposed through the Responses API (`image-generation-tool.md`) — the basic Responses API request/response shape itself is covered by the `openai-api-core` skill.
 - Deprecations (official deprecations page, retrieved 2026-11-14): `gpt-image-1` was removed from the API on October 23, 2026 (its listed replacement is `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare`). `gpt-image-1-mini`, `gpt-image-1.5` (and `gpt-image-1.5-2025-12-16`), and `chatgpt-image-latest` had a December 1, 2026 shutdown date, which has passed; `gpt-image-2` and `gpt-image-2-2026-04-21` are scheduled for removal on February 10, 2027 (announced November 10, 2026). The listed replacement for these is `gpt-image-2.6-sunburst` or `gpt-image-2.6-flare`.
 - Source (edit continuation by request ID and with ZDR): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-12-23).
+- Source (safety identifiers, SVG output from edits, `svg.model`, token estimates): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-12-26).
 - Source (GPT-Image-2.6, complexity, SVG / GIF output, markup): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-11-14); release date from https://developers.openai.com/api/docs/changelog (Nov 4).
 - The per-type token rate table below is the guide's GPT-Image-2.5 table; for GPT-Image-2.6 the guide states only the $30 per million image output tokens rate and points to the pricing page for the rest.
 - Complex prompts can take up to 2 minutes to process; text rendering, character/brand consistency, and precise layout placement remain limitations.

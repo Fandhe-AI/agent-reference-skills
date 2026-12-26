@@ -18,7 +18,9 @@ const imageBase64 = response.output
 
 The `image_generation_call` output item's `result` field contains a base64-encoded image. Set `tool_choice: {"type": "image_generation"}` to force a call.
 
-GPT Image models perform the actual generation but are never valid values for the top-level `model` field — use a text-capable mainline model (`gpt-5.5`, `gpt-4o`, `o3`, etc.) that supports the tool. Official guide: `gpt-5` and newer models should support the tool. To pick the image model, set the tool's own `model` field to `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare`, e.g. `{ type: "image_generation", model: "gpt-image-2.5-sunburst" }`.
+GPT Image models perform the actual generation but are never valid values for the top-level `model` field — use a supported mainline model there (see the list under Supported models below). To pick the image model, set the tool's own `model` field to `gpt-image-2.5-sunburst` (precise editing) or `gpt-image-2.5-flare` (fast, high-quality generation), e.g. `{ type: "image_generation", model: "gpt-image-2.5-sunburst" }`.
+
+If your application serves individual end users, include a stable, privacy-preserving `safety_identifier` on each top-level Responses request, including later edits. It is a request parameter, not an `image_generation` tool option. See [image-generation.md](./image-generation.md) for the guidance on both image APIs.
 
 ## Options / Props
 
@@ -78,30 +80,39 @@ Image generation works best when you use terms like `draw` or `edit` in your pro
 
 ## Supported models
 
-The following mainline models support the image generation tool:
+The following non-deprecated models have documented support for the image generation tool in the Responses API. Use these model IDs in the top-level `model` field. See each model's page for availability and access requirements.
 
-- `gpt-5.5`
-- `gpt-5.4-mini`
-- `gpt-5.4-nano`
+- `chat-latest`
 - `gpt-5.2`
-- `gpt-5`
-- `gpt-5-nano`
-- `o3`
-- `gpt-4.1`
-- `gpt-4.1-mini`
-- `gpt-4.1-nano`
-- `gpt-4o`
-- `gpt-4o-mini`
+- `gpt-5.2-pro`
+- `gpt-5.4`
+- `gpt-5.4-mini`
+- `gpt-5.4-pro`
+- `gpt-5.5`
+- `gpt-5.5-pro`
+- `gpt-5.6-cyber`
+- `gpt-5.6-luna`
+- `gpt-5.6-sol`
+- `gpt-5.6-terra`
+- `gpt-6-astra`
+- `gpt-6-cyber`
+- `gpt-6-luna`
+- `gpt-6-sol`
+- `gpt-6.1-sol`
+- `gpt-6.1-terra`
+- `gpt-6.2-astra`
+- `gpt-6.2-sol`
+- `gpt-6.3-astra`
 
-Image models used by the tool (`model` field): `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`, `gpt-image-1.5`, `gpt-image-1`, `gpt-image-1-mini`. Official examples use `gpt-6.3-astra` as the top-level model.
+The official guide names `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, and `gpt-image-2` as image models for the tool's `model` field. Official examples use `gpt-6.3-astra` as the top-level model.
 
 ## Notes
 
-- Updated 2026-12-23: the mainline model in the Responses API examples is `gpt-6.3-astra`, as in the current official guide https://developers.openai.com/api/docs/guides/tools-image-generation (`.md` twin retrieved 2026-12-23).
+- Source: https://developers.openai.com/api/docs/guides/tools-image-generation (`.md` twin retrieved 2026-12-26: supported mainline models, image models, and `safety_identifier`).
 - Distinct from `images.generate` / `images.edit` on the standalone Images API (`image-generation.md`) — the tool adds multi-turn editing and accepts File IDs as input images, but Responses API requests also bill the mainline model's own token usage.
 - For GPT Image 2 and GPT Image 2.5, cached input pricing applies only through this tool in the Responses API (not to direct Images API requests). Cached token counts aren't included in the response's `usage`.
-- GPT-Image-2.6 (`gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`, changelog Nov 4, 2026) is documented for the Images API (`image-generation.md`). As of 2026-11-14 the official tool guide still names only the GPT-Image-2.5 models for this tool (the image generation guide says markup edits through the Responses API should use a mask instead). Source: https://developers.openai.com/api/docs/guides/tools-image-generation (retrieved 2026-11-14).
-- `gpt-image-1` was removed from the API on 2026-10-23, so it is no longer a valid `model` value even though the list above still names it; see `image-generation.md` Notes for the other shutdown dates.
+- GPT-Image-2.6 (`gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`, changelog Nov 4, 2026) is documented for the Images API (`image-generation.md`). As of 2026-12-26 the official tool guide still does not name them for this tool (the image generation guide says regional edits through the Responses API should use a mask instead of markup).
+- Deprecations (https://developers.openai.com/api/docs/deprecations, retrieved 2026-12-26): `gpt-image-1` shut down on October 23, 2026, and `gpt-image-1.5` / `gpt-image-1-mini` had a December 1, 2026 shutdown date; `gpt-image-2` is deprecated with a February 10, 2027 shutdown date. Mainline models `gpt-5` and `o3` had a December 11, 2026 shutdown date (recommended replacement `gpt-6.2-sol`).
 - The base request/response shape of the Responses API (`tools`, `tool_choice`, streaming events unrelated to images) is covered by the `openai-agents` / `openai-api-core` skills, not here.
 
 ## Related
