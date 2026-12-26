@@ -55,4 +55,4 @@ import { SegmentGroup } from "@chakra-ui/react"
 ## Related
 
 - [radio.md](./radio.md)
-- [tabs](../../navigation/tabs.md)
+- [tabs](../disclosure/tabs.md)
