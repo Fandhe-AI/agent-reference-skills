@@ -1,20 +1,14 @@
 ---
 name: openai-api-core
 description: >
-  OpenAI API (developers.openai.com) の Responses API。
-  text generation,embeddings,gpt-6.3-astra/gpt-6.2-astra/gpt-6.2-sol/gpt-6.1-terra/gpt-6-luna,
-  structured outputs,streaming,function calling,
-  conversation state,prompt caching,reasoning(persistent),
-  audio,background mode,WebSocket mode,
-  webhooks,error codes,rate limits,
-  公式SDK(Python/JS/.NET/Java/Go/Ruby),openai CLI,
-  Chat Completions/Assistants 移行。
+  OpenAI API (developers.openai.com) Responses API,Decisions API
+  text generation,embeddings,gpt-6.3-astra/gpt-6.2-astra/gpt-6.2-sol/gpt-6.1-terra/gpt-6-luna,structured outputs,streaming,function calling,conversation state,prompt caching,reasoning(persistent),audio,background mode,WebSocket mode,webhooks,error codes,rate limits,SDK(Python/JS/.NET/Java/Go/Ruby),openai CLI,Chat Completions/Assistants移行
 user-invocable: false
 ---
 
 # openai-api-core
 
-OpenAI API — Responses API を中心としたテキスト生成・構造化出力・ストリーミング・function calling・
+OpenAI API — Decisions API（`POST /v1/decisions`、GA）と、Responses API を中心としたテキスト生成・構造化出力・ストリーミング・function calling・
 会話状態管理をカバーする公式リファレンス。webhooks・エラーコード・レート制限、公式 SDK（Python / JS / .NET / Java / Go / Ruby）、
 Chat Completions / Assistants からの移行ガイドを含む。
 
@@ -46,6 +40,11 @@ skills/openai-api-core/
       compaction.md
       deployment-checklist.md
       keep-prefix-unchanged.md
+    decisions/
+      README.md
+      overview.md
+      question-types.md
+      create-decision.md
     structured-streaming/
       README.md
       structured-outputs.md
@@ -106,11 +105,11 @@ skills/openai-api-core/
 Agents SDK・組み込みツール（web search / file search / code interpreter / computer use）・MCP 連携は `openai-agents` スキル、
 Codex（コーディングエージェント CLI）は `openai-codex` スキルを参照。
 Agents API（managed agent harness、sessions / environments）と Agents API multi-agent は `openai-agents` スキル、
-GPT-Live（`/v1/live/sessions`）は `openai-realtime-audio` スキル、
+GPT-Live（`/v1/live/sessions`）と GPT-Live からの Decisions 連携は `openai-realtime-audio` スキル、
 Fast / Ultrafast mode と misalignment monitoring は `openai-platform-ops` スキルの担当。
-本スキルは Responses API 本体の呼び出し方・構造化出力・ストリーミング・webhooks・公式 SDK・レガシー移行を担当する。
+本スキルは Responses API 本体の呼び出し方・Decisions API・構造化出力・ストリーミング・webhooks・公式 SDK・レガシー移行を担当する。
 
-出典: developers.openai.com/api/docs（Markdown twin、取得日 2026-10-17。models / deprecations / prompt-caching / 関連ページは 2026-11-14、GPT-6.2 対応（models / deprecations / background / prompt-caching / keep-prefix-unchanged / libraries ほか）は 2026-12-10 に更新。GPT-6.3 Astra / persistent reasoning / audio understanding / GPT-6.2 Cyber / 2026-12-11・12-15 の停止は 2026-12-23 に該当箇所だけ更新。changelog は 2026-12-21 まで確認）。2026-12-23 にはコード例のモデル ID を公式現行版へ揃え、Java SDK の版を 5.12.1 に直した（本文は再照合していない）。2026-12-26 に `image.context_compression` と `compaction_model_incompatible` を追加した（prompt-caching / compaction / websocket-mode / error-codes の該当箇所のみ照合）。サイトに版タグなし。
+出典: developers.openai.com/api/docs（Markdown twin、取得日 2026-10-17。models / deprecations / prompt-caching / 関連ページは 2026-11-14、GPT-6.2 対応（models / deprecations / background / prompt-caching / keep-prefix-unchanged / libraries ほか）は 2026-12-10 に更新。GPT-6.3 Astra / persistent reasoning / audio understanding / GPT-6.2 Cyber / 2026-12-11・12-15 の停止は 2026-12-23 に該当箇所だけ更新。changelog は 2026-12-21 まで確認）。`references/decisions/` は 2026-12-26 に取得。2026-12-23 にはコード例のモデル ID を公式現行版へ揃え、Java SDK の版を 5.12.1 に直した（本文は再照合していない）。2026-12-26 に `image.context_compression` と `compaction_model_incompatible` を追加した（prompt-caching / compaction / websocket-mode / error-codes の該当箇所のみ照合）。サイトに版タグなし。
 
 ## タスク → カテゴリ マッピング
 
@@ -125,6 +124,7 @@ Fast / Ultrafast mode と misalignment monitoring は `openai-platform-ops` ス�
 | GPT-6.3 Astra の persistent reasoning（最長 24h）や音声ファイル入力（audio understanding）を使いたい | responses | [references/responses/README.md](references/responses/README.md) |
 | 会話履歴の prefix 変更で reasoning が破棄されるのを避けたい（append-only 設計・`input_transformations`・`prefix_mismatch`） | responses | [references/responses/README.md](references/responses/README.md) |
 | 本番投入前の設計チェックリスト（deployment checklist）を確認したい | responses | [references/responses/README.md](references/responses/README.md) |
+| 条件の確率判定・固定選択肢からの選択・ルーブリック採点（分類・ルーティング・優先度付け）を型付きで得たい（Decisions API） | decisions | [references/decisions/README.md](references/decisions/README.md) |
 | 構造化出力（JSON Schema, strict mode）を得たい | structured-streaming | [references/structured-streaming/README.md](references/structured-streaming/README.md) |
 | SSE ストリーミングでレスポンスを逐次受信したい | structured-streaming | [references/structured-streaming/README.md](references/structured-streaming/README.md) |
 | function calling / programmatic tool calling / async tool calling でツールを呼び出したい | structured-streaming | [references/structured-streaming/README.md](references/structured-streaming/README.md) |
