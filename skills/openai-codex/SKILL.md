@@ -15,6 +15,7 @@ OpenAI Codex — `codex` CLI / IDE 拡張 / ChatGPT desktop app（公式表記�
 対象は learn.chatgpt.com/docs の取得日 2026-11-14 時点を基準とし、2026-12-10 に models / model-selection / speed / CLI slash commands / workspace-model-availability / subagents ほかを再取得した（URL に版なし。対象モデル世代は GPT-6 系: gpt-6.3-astra（2026-12-11 公開）/ gpt-6.2-astra / gpt-6.2-sol（2026-11-17 公開）/ gpt-6-astra / gpt-6.1-sol / gpt-6.1-terra / gpt-6-sol / gpt-6-luna。GPT-6.1 Terra は CLI 0.159.0 以降。2026-12-23 時点の Codex CLI 最新リリースは 0.180.0）。
 2026-12-23 に GPT-6.3 Astra・Persistent mode・Skydive と CLI 0.176.0〜0.180.0 のリリースノートの差分を該当ページへ反映した（該当箇所のみ。全ページの再照合はしていない）。
 同日に Codex Security の CLI / SDK / CI ページと gateway の ChatGPT サインインを公式の現行版へ更新した（CLI は `--max-time`（分）、SDK は `maxTimeMinutes`、CI は公式 GitHub Action）。Security の plugin 系ページは本回未照合。
+2026-12-26 は Codex Security plugin changelog に 0.1.32 を追加した（changelog ページのみ照合）。
 既存ページのうち 2026-12-10 に再取得したのは models / model-selection / speed / cli-slash-commands / workspace-model-availability（GPT-6.2 節）/ subagents（モデル選択）/ browser / computer-use のみで、他は取得日 2026-10〜11 のまま（未追従の差分がありうる。特に config-reference / config-sample / app-server / hooks / enterprise 系は本回未照合）。
 pricing・security-cookbook（enterprise）・dots / sites / space / ChatGPT Work 系は未収録。
 CLI・IDE・desktop app・cloud への導入、CLI / IDE / desktop app のコマンドと設定、AGENTS.md/rules/subagents/memories によるエージェント設定、
