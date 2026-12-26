@@ -1,29 +1,46 @@
 # GitHub Actions
 
-[kubb-labs/action](https://github.com/kubb-labs/action) publishes a Studio build for each pull request. The comment lists the generated files that changed relative to the base branch and the previous run. Requires Kubb 5.6.2 or later; if you add the repository to Kubb Studio, the `KUBB_TOKEN` secret is not needed.
-
 ## Signature / Usage
 
-If you write the workflow yourself, add the repository to Studio first (link the project under Projects › Edit). Then place the following workflow:
+Add kubb-labs/action to publish a Kubb Studio build on each pull request, then download each release build to publish it to npm or copy it to S3.
 
-Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+[kubb-labs/action](https://github.com/kubb-labs/action) publishes a Studio build per pull request, lists the changed files in a comment, and downloads release builds. The [reference](https://kubb.studio/docs/builds/github-action-reference) lists its inputs and outputs.
 
-```yaml
-# .github/workflows/kubb.yml
-name: Kubb build
+Watch [Preview packages for every pull request with GitHub Actions](https://www.youtube.com/watch?v=SKa1R6hxaLQ) on YouTube (2 min).
 
+The action needs Kubb 5.38.0 or later. With Kubb 5.40.0 or later, it installs the matching `@kubb/build` for you. On older releases, add `@kubb/build` as a devDependency.
+
+### How builds move
+
+Builds move in two directions. A pull request or a push publishes a build to Studio. With Send releases to GitHub on, Studio starts the same workflow after each release, and the workflow downloads that build.
+
+### Build on pull requests
+
+#### Add the repository in Studio
+
+You store no token. Each run swaps a GitHub ID token for a token that works for one hour and one repository.
+
+1. In Kubb Studio, open Settings › Organization › Integrations › GitHub and connect the repository's GitHub account.
+1. Choose Add repository, pick the repository, and choose Open pull request.
+1. Merge that pull request. It adds `.github/workflows/kubb.yml`.
+1. Without a `kubb.config.ts`, the first run opens a second pull request, `chore: initialize Kubb`. Merge that one too.
+
+#### Add the workflow by hand
+
+In Studio, open the project, choose Edit, and pick the repository under Repository. Then add this workflow file:
+
+```yaml [.github/workflows/kubb.yml]
 on:
   pull_request:
     # `closed` deletes the pull request's Studio runner. GitHub leaves it out by default.
     types: [opened, synchronize, reopened, closed]
-  # Each pull request compares with a build of its base branch, so list every branch pull requests target.
+  # List every branch that pull requests target. A pull request build is compared with that branch's build.
   push:
     branches: [main, 'release/**']
 
 permissions:
   contents: write
   pull-requests: write
-  # Lets the run prove to Kubb Studio which repository it is, in place of a KUBB_TOKEN secret.
   id-token: write
 
 jobs:
@@ -34,36 +51,19 @@ jobs:
       - uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
 ```
 
-Workflows for pull requests from forks receive neither secrets nor an ID token, so the action skips that build and logs the reason.
-
-## Options / Props
-
 | Permission | Lets the action |
-|------------|-----------------|
-| `pull-requests: write` | Post and update the build comment |
-| `id-token: write` | Obtain a GitHub ID token, which Studio exchanges for a key valid for 1 hour. Not needed when you pass `token` |
-| `contents: write` | Open an initialization pull request when the repository has no Kubb config. Also enable **Allow GitHub Actions to create and approve pull requests** under Settings › Actions › General |
+| --- | --- |
+| `pull-requests: write` | Post the build comment |
+| `id-token: write` | Swap the ID token for a Studio token. Leave the permission out when you pass `token`. |
+| `contents: write` | Open the initialization pull request. Also turn on Allow GitHub Actions to create and approve pull requests under Settings › Actions › General. |
 
-### Add the repository to Studio
+Fork pull requests get no secrets or ID token, so the action skips them.
 
-Have Studio open a pull request that adds the workflow:
+A repository you add with Add repository has a [pinned workflow](https://kubb.studio/docs/integrations/github#trusted-workflow), `.github/workflows/kubb.yml`. Only that workflow file can publish without a stored token. A repository you only pick in a project's Edit dialog lets any workflow publish until you choose Pin workflow on its row. After you rename the pinned file, choose Change workflow on the row.
 
-1. Connect the GitHub account that owns the repository under **Settings › Organization › Integrations › GitHub** in Kubb Studio
-2. Choose the repository with **Add repository** and select **Open pull request**
-3. Merge that pull request (it adds `.github/workflows/kubb.yml`)
-4. If the repository has no `kubb.config.ts`, the first run opens a second pull request, `chore: initialize Kubb`. Merge that too
+#### Use a CI token instead
 
-No token is created or stored. Each run asks GitHub for an ID token and exchanges it in Studio for a key valid for 1 hour and only for that repository.
-
-### Trusted workflow
-
-Studio trusts one workflow file per repository. The pull request from Studio pins `.github/workflows/kubb.yml`. A run from a different workflow file is rejected with a message that shows the trusted file name. If you rename the workflow file or run the action from a different file, change the pin by selecting **Change workflow** on the row in the **Repositories** tab of Studio's GitHub page.
-
-### Use a CI key
-
-Use a stored key when the repository is not added to Studio, or when Studio cannot reach GitHub, as with a self-hosted Studio without a GitHub App. Create a CI key as described in Prerequisites of [ci.md](./ci.md), store it as the Actions secret `KUBB_TOKEN`, and pass it as `token`. The job does not need `id-token: write`:
-
-Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+Without the repository in Studio, or when Studio cannot reach GitHub, store a [CI token](https://kubb.studio/docs/builds/publish-from-ci#prerequisites) as the secret `KUBB_TOKEN` and drop `id-token: write`:
 
 ```yaml
 - uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
@@ -71,74 +71,126 @@ Adapted (not in the official docs): third-party Actions are pinned to the commit
     token: ${{ secrets.KUBB_TOKEN }}
 ```
 
-### Remove the token
+#### Remove the token
 
-A repository published with `KUBB_TOKEN` can be moved off it:
+1. In Studio, open the project, choose Edit, and pick the repository. Its row on the GitHub page shows Uses KUBB_TOKEN.
+1. Add `id-token: write`, remove the `token` input, and merge. The next build shows Connected.
+1. Choose Pin workflow on the row and enter the workflow path.
+1. Delete the `KUBB_TOKEN` secret and revoke the token under Settings › Organization › Integrations › CI.
 
-1. Add the repository to Studio (link the project under Projects › Edit). The row on the GitHub page shows **Uses KUBB_TOKEN**
-2. Add `id-token: write` to the workflow's `permissions` and remove the `token` input of `kubb-labs/action`
-3. Merge. After the next build, the row becomes **Connected**
-4. Select **Pin workflow** on the row and enter the workflow file path
-5. Delete the `KUBB_TOKEN` secret in GitHub and revoke the key under **Settings › Organization › Integrations › CI** in Studio
+#### Install dependencies
 
-### Dependencies
+The action installs from the lockfile when `node_modules` is missing, unless `install: false` ([commands](https://kubb.studio/docs/builds/github-action-reference#dependency-install)).
 
-`kubb.config.ts` imports plugins, so the action installs the project's dependencies before the build. If `dependencies` / `devDependencies` in `package.json` list Kubb and there is no `node_modules`, it installs them. For the command for each lockfile, see Dependency install in [reference/github-actions](../reference/github-actions.md). If a step before the action has already installed dependencies, the action skips its own install. Set `install: false` to disable installing.
+Install scripts run as the action's user and get the job's `env:`, so keep secrets out of it. With `id-token: write`, any `run` step can request an ID token. Run install scripts you do not trust through the action, or in a job without `id-token: write`.
 
-> [!WARNING]
-> Install scripts run as the same user as the action. The action removes inputs such as `token` and the runtime token from the environment, but the rest (such as a `GITHUB_TOKEN` set in `env:`) is passed through. Do not put secrets in the job's `env:`.
->
-> An earlier install step does not protect the ID token. If the job has `id-token: write`, every `run` step can ask GitHub for an ID token and exchange it for the repository's key. If you cannot trust the dependencies' install scripts, let the action do the install, or install in a separate job without `id-token: write`.
-
-To install with caching and speed up runs, add a step before the action. The example is for npm. For pnpm / Yarn / Bun, use that manager's setup step and install command:
-
-Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+To cache the install, run these before the action:
 
 ```yaml
-- uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-  with:
-    node-version: 24
-    cache: npm
+  with: { node-version: 24, cache: npm }
 - run: npm ci
-- uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
 ```
 
-### Supply-chain protection
+##### Scan installs with Safe Chain
 
-The action runs `npm` / `npx` / `pnpm` / `yarn` / `bun` by name from `PATH`, so scanners that shim them, such as [Aikido Safe Chain](https://github.com/AikidoSec/safe-chain), inspect the packages that get installed. The pnpm / Yarn releases that corepack downloads are not inspected. To inspect those too, install pnpm / Yarn in a setup step.
-
-Install Safe Chain in a step before the action, and verify the shim for each package manager the action runs (npm, npx as the fallback when there is no local `kubb`, and the one your lockfile uses). Safe Chain shims per manager, so a working npm shim does not guarantee a working pnpm shim. For pnpm / Yarn, install them in a setup step before this verification.
-
-Adapted (not in the official docs): third-party Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
+The action runs package managers from `PATH`, so a shim such as [Aikido Safe Chain](https://github.com/AikidoSec/safe-chain) checks what they install. Safe Chain does not check the pnpm or Yarn release that corepack downloads, so install pnpm or Yarn with a setup step. Verify each manager's shim:
 
 ```yaml
-- uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-- name: Install Safe Chain
-  run: |
-    curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.20/install-safe-chain.sh -o /tmp/install-safe-chain.sh
-    echo "0ad25efe15d1fa56105157a454d647223e78eb0c53d1f85e3d10afcd722e7bfd  /tmp/install-safe-chain.sh" | sha256sum -c -
+- run: |
+    curl -fsSL https://github.com/AikidoSec/safe-chain/releases/download/1.5.31/install-safe-chain.sh -o /tmp/install-safe-chain.sh
+    echo "ab26b19f236e475fcde7d0c5ece39d981061c46babd02a31eb20ad016c86fb0b  /tmp/install-safe-chain.sh" | sha256sum -c -
     sh /tmp/install-safe-chain.sh --ci
-- name: Verify Safe Chain
-  # Each line fails unless that manager's shim reports success. Keep npm, and add the manager your
-  # lockfile uses, such as pnpm.
-  run: |
+- run: |
     npm safe-chain-verify | grep -F 'OK: Safe-chain works!'
-    # Check that npx is the shim before running it, or npx would fetch a registry package.
+    # Check npx is the shim first, or npx fetches a registry package.
     test "$(command -v npx)" = "$(dirname "$(command -v npm)")/npx"
     npx safe-chain-verify | grep -F 'OK: Safe-chain works!'
     pnpm safe-chain-verify | grep -F 'OK: Safe-chain works!'
 - uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
 ```
 
+### Download release builds
+
+After each release, Studio can start the pinned workflow, or `.github/workflows/kubb.yml` when none is pinned, with the inputs `build-id`, `version`, and `package-name`. The action downloads that build and sets the `tarball` output to its path for the template steps below.
+
+1. Declare the inputs, since GitHub refuses undeclared ones. Optional inputs keep manual runs working:
+
+```yaml [.github/workflows/kubb.yml]
+on:
+  workflow_dispatch:
+    inputs:
+      build-id: { required: false }
+      version: { required: false }
+      package-name: { required: false }
+```
+
+1. Add `id: kubb` to the `kubb-labs/action` step. After that step, add one of the templates below.
+1. Merge the workflow to the default branch.
+1. In Studio, turn on Send releases to GitHub in the project's Edit dialog. A GitHub account owner must accept the App's actions: write permission.
+
+```shell
+# NPM_TOKEN holds an npm token with publish rights.
+- if: inputs.build-id != ''
+  uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+  with: { node-version: 24, registry-url: https://registry.npmjs.org }
+- if: inputs.build-id != ''
+  run: npm publish "$TARBALL" --provenance --access public
+  env:
+    TARBALL: ${{ steps.kubb.outputs.tarball }}
+    NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+```
+
+```shell
+# AWS_ROLE_ARN trusts GitHub OIDC and can write to the bucket.
+- if: inputs.build-id != ''
+  uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5
+  with: { role-to-assume: '${{ vars.AWS_ROLE_ARN }}', aws-region: eu-west-1 }
+- if: inputs.build-id != ''
+  run: aws s3 cp "$TARBALL" "s3://acme-packages/$(basename "$TARBALL")"
+  env:
+    TARBALL: ${{ steps.kubb.outputs.tarball }}
+```
+
+```yaml
+- if: inputs.build-id != ''
+  run: |
+    rm -rf generated && mkdir generated
+    tar -xzf "$TARBALL" -C generated --strip-components=1
+    git switch -c "kubb/$VERSION" && git add generated
+    git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+      commit -m "chore: update $PACKAGE to $VERSION"
+    git push origin "kubb/$VERSION"
+    gh pr create --title "chore: update $PACKAGE to $VERSION" --body "Kubb Studio build $BUILD_ID."
+  env:
+    TARBALL: ${{ steps.kubb.outputs.tarball }}
+    GH_TOKEN: ${{ github.token }}
+    VERSION: ${{ inputs.version }}
+    PACKAGE: ${{ inputs.package-name }}
+    BUILD_ID: ${{ inputs.build-id }}
+```
+
+Studio sends releases only, never a preview, and does not track the workflow run. The build's page shows whether Studio started it:
+
+| The build page shows | Do this |
+| --- | --- |
+| Sent to owner/repo | Nothing |
+| No connected GitHub account covers owner/repo | Check that the Kubb GitHub App covers the repository |
+| The Kubb app may not start workflows on owner/repo | Ask an owner of the GitHub account to accept actions: write |
+| .github/workflows/kubb.yml is not on the branch | Merge the workflow to the default branch |
+| GitHub refused to start kubb.yml | Declare the three inputs under `workflow_dispatch` |
+| GitHub did not let the Kubb app start kubb.yml | Run the workflow by hand with the ID of the build |
+| GitHub did not answer | Run the workflow by hand with the ID of the build |
+
+The templates pass the inputs through `env`, so an input value cannot run as a shell command. The pull request template also needs Allow GitHub Actions to create and approve pull requests.
+
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/integrations/github-actions (docs/5.x/integrations/github-actions.md of kubb@5.40.0, retrieved 2026-12-10)
+- The official page moved from kubb.dev to kubb.studio (#5040). This page follows the kubb.studio page, which has no version pin.
 - Migration (5.20 → 5.40): `snapshot` became `build` (workflow name `Kubb build`, step id and outputs such as `build-id`, rename to `runner`, 5.34.0, #4918). `token` / `KUBB_TOKEN` is no longer required, and OIDC exchange via `id-token: write` is now the standard. The Trusted workflow, Remove the token, Dependencies, and Supply-chain protection sections come from the docs diff 5.20 → 5.40 (not recorded individually in the changelog)
-- The official 5.40.0 examples use mutable tags (`@v5` / `@v0` / `setup-node@v5` / `pnpm/action-setup@v4`). The examples on this page are pinned to the commit SHA each tag points to (resolved 2026-12-10, see the Adapted line above). The sha256 `0ad25efe…` of the Safe Chain install script is the value from the official page and was not recomputed here
-- To pass the tarball URL to another step, give the action an `id` and read `steps.<id>.outputs.tarball-url`. For inputs, outputs, and runtime behavior, see [reference/github-actions](../reference/github-actions.md)
-- A build expires after 7 days. Consider a scheduled run on the default branch ([ci.md](./ci.md))
+- Adapted (not in the official docs): Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10, `aws-actions` 2026-12-26) instead of a mutable tag.
+- Source: https://kubb.studio/docs/builds/github-actions (unversioned product docs, retrieved 2026-12-26)
 
 ## Related
 

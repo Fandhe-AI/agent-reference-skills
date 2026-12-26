@@ -33,6 +33,5 @@ import { createKubb } from '@kubb/core'
 
 ## Related
 
-- [overview.md](./overview.md)
 - [../reference/kit-api.md](../reference/kit-api.md)
 - [../getting-started/quick-start.md](../getting-started/quick-start.md)

@@ -3,7 +3,6 @@
 | Name | Description | Path |
 |------|-------------|------|
 | @kubb/core | Kubb's core engine (plugin driver, file manager and build control layer), based on Kubb 5.40.0 | [core.md](./core.md) |
-| Plugin overview | Kubb's extension model (adapter / plugin / macro / resolver / printer / parser / storage) and the plugin list | [overview.md](./overview.md) |
 | @kubb/plugin-axios | Plugin that generates a type-safe Axios client from an OpenAPI specification, one async function per operation | [plugin-axios.md](./plugin-axios.md) |
 | @kubb/plugin-barrel | Plugin that writes `index.ts` barrel files for generated code, bundled with Kubb (the `kubb` package) | [plugin-barrel.md](./plugin-barrel.md) |
 | @kubb/plugin-client | Plugin that turns each operation into a typed function calling a client module you write, independent of Fetch / axios | [plugin-client.md](./plugin-client.md) |

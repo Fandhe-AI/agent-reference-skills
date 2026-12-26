@@ -1,70 +1,98 @@
 # Kubb Studio
 
-Connects a local project that has a `kubb.config.ts` to Kubb Studio (https://kubb.studio) so generated code can be reviewed from the browser. `kubb studio start` connects the project as a runner and pairs it if needed. Studio sends jobs, and Kubb runs on your own machine.
-
 ## Signature / Usage
 
-Run in the project folder:
+Pair a local Kubb project with Kubb Studio, choose what Studio may read and write, review generated code in the browser, and keep a runner connected.
+
+In [Kubb Studio](https://kubb.studio) you generate and review code in the browser. Kubb itself runs on a runner, a process on your machine or server. `kubb studio` needs Kubb 5.31.0 or later, and Studio refuses older runners.
+
+Watch [Connect your local Kubb project to Kubb Studio](https://www.youtube.com/watch?v=xIOeUzN2c4E) on YouTube.
+
+| Start with | Runs on | Use it for |
+| --- | --- | --- |
+| `kubb studio start` | Your machine | A local runner for your own project |
+| [Docker image](https://kubb.studio/docs/runners/self-host-a-runner) | Your infrastructure | A self-hosted runner for your team. An owner or admin approves its pairing. |
+| [Cloud Runner](https://kubb.studio/docs/runners/runner-types#types) | A container that Kubb hosts | A runner without a machine of your own, on Pro and Enterprise |
+| Browser sandbox | Your browser | An account-free trial. The spec stays on your device. |
+| `kubb studio build` | CI | A package per pull request: [CI builds](https://kubb.studio/docs/builds/publish-from-ci) |
+
+The Docker image starts with no plugins. [Self-host a runner](https://kubb.studio/docs/runners/self-host-a-runner#pair) shows how to add them. For MCP clients such as Claude, see [Connect Claude to Kubb Studio](https://kubb.studio/docs/integrations/mcp).
+
+### Connect your project
+
+#### Start the runner
+
+Run `kubb studio start` in the project folder. Add a flag for each [permission](#choose-permissions) you grant, or let the CLI ask you. Each folder pairs as its own runner.
 
 ```shell
-kubb studio start
+npx kubb studio start --allow-read --allow-write
 ```
 
-Approve the pairing code in Studio and answer the permission prompts. The connection runs in the background, so select the runner in Studio and generate. Each project folder is paired as a separate runner. `kubb studio stop` ends the connection, and `kubb studio run` keeps the connection in the terminal.
+The CLI prints a pairing code and the address of the pairing page. The code expires after five minutes.
 
-生成ファイルの内容・差分の表示とディスクへの書き込み:
+#### Enter the pairing code
 
-```shell
-kubb studio --allow-read --allow-write
-```
+Open the pairing page in a browser where you are signed in to Studio, and type the code. When you type the last character, the pairing request opens.
 
-バックグラウンド接続:
+#### Review and approve
 
-```shell
-kubb studio start --allow-read   # pair if needed, then connect in the background
-kubb studio list                 # check that the worker is connected
-kubb studio stop                 # end the background connection
-```
+Check that the request names your project folder and your machine. Pick the [Studio project](https://kubb.studio/docs/projects/create-a-project) the runner joins, or keep default, then choose Approve. Deny refuses the request.
 
-## Options / Props
+#### Open the editor
 
-`kubb studio` requires Kubb 5.30.1 or later, and Studio rejects older runners. Choosing a runner:
+Studio opens the Runners page, where the runner shows as Connected. Choose Open editor, then Generate. [Generate in the editor](https://kubb.studio/docs/editor/generate) covers what comes next.
 
-| Runner | Runs on | Use it for |
-|--------|---------|------------|
-| `kubb studio start` | Your own machine | Your own project |
-| Docker runner (https://hub.docker.com/r/kubblabs/kubb-runner) | Your own infrastructure | Permanent team connection. An organization admin approves the pairing code |
-| Browser sandbox | Browser | Quick trial without an account. The spec stays on your device |
-| `kubb studio build` | CI | Package per pull request ([ci.md](./ci.md)) |
+The connection runs in the background. `kubb studio list` shows it, and `kubb studio stop` ends it. To keep the connection in your terminal instead, use `kubb studio run`. See [Background connection](../commands/studio.md#background-connection) for worker states, logs, and restarts.
 
-The Docker image starts with an empty plugin list, so install the extensions the project needs before generating (Docker runner setup: https://github.com/kubb-labs/kubb/tree/main/docker/runner). To drive Kubb from an MCP client such as Claude with a paired runner, see [studio (ai)](../ai/studio.md).
+Outside an interactive terminal, such as in a script, the CLI does not ask for permissions. Pass a flag for each permission you need. The CLI cannot pair in CI. There, use [`kubb studio build`](https://kubb.studio/docs/builds/publish-from-ci) with a CI token.
 
-All permissions are off by default. Without permissions, Studio sees only file paths, progress, and per-file hashes of generated files, and the runner does not upload the local spec. The CLI remembers the answers per project.
+### Choose permissions
+
+Every permission is off by default, so Studio sees only file paths, progress, and file hashes, and never a local spec. The CLI asks once for each permission you pass no flag for, and remembers your answers per project folder. [Permissions](https://kubb.studio/docs/runners/permissions) lists every flag, such as `--allow-config-edit`.
 
 | Flag | Lets Studio |
-|------|-------------|
-| `--allow-read` | Read the contents and diffs of generated files |
-| `--allow-read-input` | Read the input spec parsed by Kubb |
-| `--allow-write` | Write generated files to the output folder |
-| `--allow-exec` | Run the formatter, linter, and `output.postGenerate`. `--allow-write` is also required |
+| --- | --- |
+| `--allow-read` | Read generated contents and diffs. |
+| `--allow-read-input` | Read the input spec as Kubb parsed it. |
+| `--allow-write` | Write to your output folder. |
+| `--allow-exec` | Run the formatter, linter, and `output.postGenerate`. Needs `--allow-write`. |
 
-See [permissions](../reference/permissions.md) for all flags, including `--allow-config-edit`.
+### Review and save generated files
+
+Connect with `--allow-read --allow-write` to view diffs and save files.
+
+- Without `--allow-write`, Kubb stages files in a temporary folder and leaves your output unchanged.
+- With `--allow-read`, Studio opens your existing output before you generate, and compares each generation with the previous one.
+- The runner keeps recent generations in `node_modules/.cache/kubb`, within the [limits](../helpers/cli.md#environment-variables) you set.
+
+### Build from Studio
+
+A connected runner builds packages like `kubb studio build` in CI. [Build from Studio](https://kubb.studio/docs/builds/build-from-studio) shows each step. A build needs:
+
+- `--allow-write`.
+- `--allow-exec`, if the build must run the formatter, the linter, and `output.postGenerate`.
+- `@kubb/build` at the same version as `kubb`. Install it in your project with `npm i -D @kubb/build`, or add it to the Docker image. Without it, the build fails with `Missing dependency: @kubb/build`.
+
+You do not create a token for these builds. Studio gives the runner a CI token that works for this run only, and revokes it when the run ends.
+
+### Keep packages in your own bucket
+
+On the Pro and Enterprise plans, Studio can keep a project's build packages in your own S3-compatible bucket, such as Amazon S3, Cloudflare R2, DigitalOcean Spaces, or MinIO. Studio does not store your OpenAPI documents.
+
+1. At your storage provider, create an access key that can only put, get, list, and delete objects in that bucket. If you keep packages in one folder, limit the key to that folder.
+1. In Studio, open Settings › Organization › Integrations › S3 storage and choose Add bucket. The endpoint must use https and point to a public address. Studio writes, reads, lists, and deletes one small test file before it saves the bucket.
+1. On the project, choose Edit, and under Package storage pick the bucket.
+
+New builds go to that bucket. Studio stores the secret key encrypted and never shows it again.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/integrations/studio (kubb@5.40.0 docs/5.x/integrations/studio.md, retrieved 2026-12-10)
-- Migration (5.20 → 5.40): Studio terminology changed from agent to runner and from `snapshot` to `build` (`kubb studio build`) (5.34.0, #4918). `kubb studio login` / `logout` became `pair` / `unpair`, `connect` became `run` / `start`, and `status` became `list` (official pages from 5.34.0; the handling of the old names is not confirmed officially). `--allow-read-ast` was renamed to `--allow-read-input`, `--allow-install` to `--allow-add`, and `--allow-save-input` to `--allow-input-edit` (confirmed in `renamedStudioPermissions` of `@kubb/cli` 5.40.0; the old flags still work, are hidden from help, and print a deprecation warning). `--allow-file-refs` was removed in 5.29.0 and replaced by `security` (#4842). The minimum version for `kubb studio` rose from 5.11.6 to 5.30.1 (docs diff). The Docker image changed from `kubblabs/kubb-agent` to `kubblabs/kubb-runner`
-- `--allow-add` / `--allow-update` / `--allow-remove` (extension `kubb add` / `kubb update` / `kubb remove`) and `--allow-config-edit` / `--allow-input-edit` are not in this page's table; they are in the table of [permissions](../reference/permissions.md)
-- Removed upstream (5.20 → 5.40): the "Publishing an AI plugin (Pro plan)" section in the 5.20 page (steps to turn an Agent's OpenAPI spec into a plugin for Claude Code / Cursor / Codex and distribute it through Studio's plugin marketplace) is absent from `integrations/studio.md` in 5.40.0, and the word `marketplace` does not appear anywhere in the 5.40.0 docs. The changelog has no record either, and it is not confirmed officially in which version it was removed or whether the feature still exists on the Studio side. The section is not kept in this page (see the 5.20.0 docs for the old content). The changelog's removal of `kubb mcp` / the Claude Code plugin (#4895) is a separate matter
-- Generation runs in your own environment. What Studio receives is the plugin configuration, project paths, progress, paths of generated files, and the hash of each file. The local spec is not uploaded
-- Without `--allow-write`, Kubb stages generated files in a temporary folder and does not change the output folder. With `--allow-read`, Studio opens the existing output before generation, so line comments and the HTML preview are usable right away. Later generations are compared against the previous one. The runner keeps the most recent generations in `node_modules/.cache/kubb`; for the limits see [Environment variables](https://kubb.dev/docs/5.x/reference/commands#environment-variables)
-- In environments without a TTY, permission prompts are skipped, so pass the needed flags. CI does not pair either, so use `kubb studio build` with a CI API key
-- Build from Studio: you can have a connected runner build a package. The runner builds the same way as `kubb studio build` in CI. `--allow-write` and `@kubb/build` are required, and the formatter, linter, and `output.postGenerate` run only with `--allow-exec`. `kubb studio` loads `@kubb/build` from the project, so add it with `npm i -D @kubb/build` as a devDependency of the same version as `kubb` (without it, it fails with `Missing dependency: @kubb/build`). A Docker runner builds only if the image contains `@kubb/build`; otherwise it refuses with the same message. The runner holds no long-lived key; as with OIDC in GitHub Actions, Studio sends a short-lived per-run ID token, the runner exchanges it for a CI key valid only for that run, and Studio revokes it when the run ends
-- 本ページは Studio へ接続する CLI 連携。Claude Code 側の Kubb プラグイン（`/kubb:*` コマンド）は [claude.md](../ai/claude.md)
+- The official page moved from kubb.dev to kubb.studio (#5040). This page follows the kubb.studio page, which has no version pin.
+- Migration (5.20 → 5.40): Studio terminology changed from agent to runner and from `snapshot` to `build` (`kubb studio build`) (5.34.0, #4918). `kubb studio login` / `logout` became `pair` / `unpair`, `connect` became `run` / `start`, and `status` became `list` (official pages from 5.34.0; the handling of the old names is not confirmed officially). `--allow-read-ast` was renamed to `--allow-read-input`, `--allow-install` to `--allow-add`, and `--allow-save-input` to `--allow-input-edit` (confirmed in `renamedStudioPermissions` of `@kubb/cli` 5.40.0; the old flags were later removed (#5010)). `--allow-file-refs` was removed in 5.29.0 and replaced by `security` (#4842). The minimum version for `kubb studio` rose from 5.11.6 to 5.30.1 (docs diff). The Docker image changed from `kubblabs/kubb-agent` to `kubblabs/kubb-runner`
+- Source: https://kubb.studio/docs/runners/connect-a-project (unversioned product docs, retrieved 2026-12-26)
 
 ## Related
 
 - [overview.md](./overview.md)
 - [ci.md](./ci.md)
-- [claude.md](../ai/claude.md)
 - [permissions](../reference/permissions.md)

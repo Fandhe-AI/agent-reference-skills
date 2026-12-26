@@ -1,33 +1,38 @@
 # Context7
 
-Kubb のドキュメントは [Context7](https://context7.com) にライブラリ ID `/kubb-labs/kubb` で索引化されており、AI アシスタントが最新の Kubb ドキュメントを参照できる。
+## Signature / Usage
 
-## セットアップ
+[Context7](https://context7.com) loads the pages that match your prompt from two libraries:
 
-対話式セットアップを実行し、使う AI アシスタントを選択する。
+| Library ID           | Holds                                     |
+| -------------------- | ----------------------------------------- |
+| `/kubb-labs/kubb`    | Core docs: configuration, CLI, `kubb/kit` |
+| `/kubb-labs/plugins` | Each official plugin's options and guides |
 
-```shell
+### Set up Context7
+
+Run the setup, pick your assistant, and choose MCP or the docs skill:
+
+```shell [Terminal]
 npx ctx7 setup
 ```
 
-選択したオプションに応じて、Context7 を MCP で接続するか、ドキュメント用スキルをインストールする。
+### Ask with Context7
 
-## Kubb ドキュメントの利用
+Include `use context7` in your prompt. Naming the library IDs skips the search:
 
-プロンプトに `use context7` を含める。ライブラリの探索を省略したい場合は Kubb のライブラリ ID も添える。
-
-```text
+```text [Prompt]
 Create a kubb.config.ts that generates TypeScript types, a Fetch client, and React Query hooks
-from ./petStore.yaml. Use Context7 library /kubb-labs/kubb.
+from ./petStore.yaml. Use Context7 libraries /kubb-labs/kubb and /kubb-labs/plugins.
 ```
+
+> [!TIP]
+> Add a rule to your assistant's instructions to use Context7 for Kubb questions.
 
 ## Notes
 
-- アシスタントの指示にルールを書けば、Kubb に関する質問すべてで Context7 を使わせられる
-- Moved upstream (5.40.0): `ai/context7.md` and `ai/llmstxt.md` were merged into a single page, `ai/docs.md` ("Give an assistant the Kubb docs"). The content is the same, and Context7 is in the `#context7` section (see [docs.md](./docs.md))
-- Source: https://kubb.dev/docs/5.x/ai/docs#context7 (kubb@5.40.0, docs/5.x/ai/docs.md, retrieved 2026-12-10; the old path ai/context7 is from kubb@5.20.0)
+- Source: https://kubb.dev/docs/5.x/ai/docs#context7 (`docs/5.x/ai/docs.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 
 - [llmstxt.md](./llmstxt.md)
-- [mcp.md](./mcp.md)
