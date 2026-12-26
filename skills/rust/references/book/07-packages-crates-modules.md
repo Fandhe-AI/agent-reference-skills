@@ -56,15 +56,23 @@ let mut map = HashMap::new(); // idiomatic for types
 // Rename with as
 use std::io::Result as IoResult;
 
-// Re-export with pub use (instead of the plain `use` above)
-// pub use crate::front_of_house::hosting;
-
-// Nested paths (two separate examples; using both would import `io` twice)
+// Nested paths
 use std::{cmp::Ordering, io};
-// use std::io::{self, Write};
 
 // Glob (use sparingly)
 use std::collections::*;
+```
+
+Nested path that includes the parent itself (`self`):
+
+```rust
+use std::io::{self, Write};
+```
+
+Re-exporting with `pub use`, used in place of a plain `use`:
+
+```rust
+pub use crate::front_of_house::hosting;
 ```
 
 ## Splitting Modules Across Files
