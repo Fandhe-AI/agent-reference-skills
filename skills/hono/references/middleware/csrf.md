@@ -17,8 +17,8 @@ app.use(csrf({ origin: 'https://example.com' }))
 
 | Name | Type | Description |
 |------|------|-------------|
-| `origin` | `string \| string[] \| (origin, c) => boolean \| Promise<boolean>` | Allowed origin(s). Defaults to same origin as request URL. |
-| `secFetchSite` | `string \| string[] \| (secFetchSite, c) => boolean \| Promise<boolean>` | Allowed `Sec-Fetch-Site` values. Defaults to `'same-origin'` only. |
+| `origin` | `string \| string[] \| ((origin, c) => boolean \| Promise<boolean>)` | Allowed origin(s). Defaults to same origin as request URL. |
+| `secFetchSite` | `string \| string[] \| ((secFetchSite, c) => boolean \| Promise<boolean>)` | Allowed `Sec-Fetch-Site` values. Defaults to `'same-origin'` only. |
 
 ## Notes
 
