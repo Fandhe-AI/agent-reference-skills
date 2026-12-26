@@ -272,7 +272,7 @@ See [Namespaces for tag groups](#namespaces-for-tag-groups).
 ## Notes
 
 - Migration (5.11 → 5.20): `output.barrel.namespace` was added in 5.15.0 (changelog v5.15.0)
-- Migration (5.20 → 5.40): a new guide `guides/barrel-rules` documents which setting applies per plugin (table above). The 5.40.0 docs no longer state that namespace names starting with a digit get an `_` prefix; they say a name that does not start with a letter gets one. Export-name collisions: the 5.40.0 docs no longer describe the diagnostic or the `named`-keeps-first behavior (the notes above on collisions come from 5.20.0)
+- Migration (5.20 → 5.40): a new guide `guides/barrel-rules` documents which setting applies per plugin (table above). The 5.40.0 docs no longer state that namespace names starting with a digit get an `_` prefix; they say a name that does not start with a letter gets one. Export-name collisions: the 5.40.0 docs no longer describe the diagnostic or the `named`-keeps-first behavior (5.20.0 reported a diagnostic on a name collision, and a `named` barrel kept the first one)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-barrel/overview (`packages/plugin-barrel/docs/overview.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-barrel/options (`packages/plugin-barrel/docs/options.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-barrel/guides/barrel-rules (`packages/plugin-barrel/docs/guides/barrel-rules.md` of `kubb@5.43.0`, retrieved 2026-12-26)
