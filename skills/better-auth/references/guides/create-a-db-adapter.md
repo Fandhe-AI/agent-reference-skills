@@ -73,11 +73,11 @@ Updates multiple records; must return the count of updated records.
 
 #### `delete`
 
-Removes a single record matching the where clause.
+Removes a single record matching the where clause. Better Auth does not call `delete` with an empty `where`. You do not need to handle that case.
 
 #### `deleteMany`
 
-"The `deleteMany` method is used to delete multiple records from the database." Returns the deletion count.
+"The `deleteMany` method is used to delete multiple records from the database." Returns the deletion count. Its `where` clause selects the records to delete; if it is empty, delete every row.
 
 #### `findOne`
 
@@ -259,4 +259,5 @@ Return custom configuration passed to your adapter for later use.
 - Fallback counters (when `incrementOne` is not implemented) must be finite numbers, with null or missing values starting at zero. Use native methods for `bigint` counters, OR predicates on structured values, or trigger-generated return values. Fields not updated by the increment fallback reflect the initial read.
 - The `select` parameter optimizes queries but doesn't restrict returned data — the framework handles filtering
 - This architecture minimizes boilerplate while maintaining flexibility for diverse database systems and custom requirements
-- Source: https://www.better-auth.com/docs/guides/create-a-db-adapter (better-auth v1.7.31 docs)
+- Changed in 1.7.32: `adapter.delete` with an empty `where` leaves every row unchanged; code that calls it that way to remove rows must use `deleteMany` (https://github.com/better-auth/better-auth/releases/tag/v1.7.32).
+- Source: https://www.better-auth.com/docs/guides/create-a-db-adapter (better-auth v1.7.32 docs)

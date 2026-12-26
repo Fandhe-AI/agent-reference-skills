@@ -45,6 +45,12 @@ export const auth = betterAuth({
 });
 ```
 
+### Transactions
+
+A transaction groups multiple writes into a single atomic operation, so either all of them are saved or none are. When transactions are enabled, Better Auth uses them to keep related data consistent, for example when creating a user together with their account.
+
+Support and defaults vary by database adapter. See your adapter's documentation for how to enable them.
+
 ### Secondary storage
 
 ```typescript
@@ -206,7 +212,7 @@ For database adapters maintained by the community, see [Community Adapters](../a
 - Additional configuration is required for client-side type inference of custom fields
 - The additional-field `role` example sets `input: false` so users cannot set their own role at sign-up (security) (Adapted from the official docs)
 - Schema Validation (condensed in v1.7.23 docs): the check runs when the auth instance is first used and requests fail with a fix-it error on mismatch; the longer v1.7.10 text on caching, logger output, and warnings for adapters without validation was dropped from the official page
-- Source: https://www.better-auth.com/docs/concepts/database (better-auth v1.7.31 docs)
+- Source: https://www.better-auth.com/docs/concepts/database (better-auth v1.7.32 docs)
 
 ## Related
 

@@ -17,59 +17,113 @@ await authClient.updateUser({
 
 ### Changing email
 
-Server setup:
+By default, Better Auth sends one verification link to the **new email address**. Signed-in users can complete the change even if they no longer have access to their current inbox.
 
-```typescript
+| Flow                                                   | Current email status   | When the address changes                                                  |
+| ------------------------------------------------------ | ---------------------- | ------------------------------------------------------------------------- |
+| Verify the new address (default)                       | Verified or unverified | After the user verifies the new address                                   |
+| [Require confirmation](#confirming-with-current-email) | Verified               | After the user confirms at the current address, then verifies the new one |
+| [Update immediately](#updating-without-verification)   | Unverified             | As soon as the user requests the change                                   |
+
+#### Enable email changes
+
+Email changes are disabled by default. Set `user.changeEmail.enabled` to `true` to enable them.
+
+For the default verification flow, configure `emailVerification.sendVerificationEmail` and omit `user.changeEmail.sendChangeEmailConfirmation`.
+
+```ts
+import { betterAuth } from "better-auth";
+import { sendEmail } from "./email";
+
 export const auth = betterAuth({
-  user: {
-    changeEmail: {
-      enabled: true,
+    user: {
+        changeEmail: {
+            enabled: true,
+        },
     },
-  },
-  emailVerification: {
-    sendVerificationEmail: async ({ user, url, token }) => {
-      void sendEmail({
-        to: user.email,
-        subject: "Verify your new email address",
-        text: `Click the link to verify your new email: ${url}`,
-      });
+    emailVerification: {
+        sendVerificationEmail: async ({ user, url }) => {
+            void sendEmail({
+                to: user.email,
+                subject: "Verify your email address",
+                text: `Verify your email address: ${url}`,
+            });
+        },
     },
-  },
 });
 ```
 
-Confirmation via current email (optional). Require confirmation via the current email before sending verification to the new address:
+> Avoid awaiting the email sending to prevent timing attacks. On serverless platforms, use `waitUntil` or similar to ensure the email is sent.
 
-```typescript
-user: {
-  changeEmail: {
-    enabled: true,
-    sendChangeEmailConfirmation: async ({ user, newEmail, url, token }, request) => {
-      void sendEmail({
-        to: user.email, // Current email
-        subject: "Approve email change",
-        text: `Click the link to approve the change to ${newEmail}: ${url}`,
-      });
+A change email link only works for the account that requested it and does not sign the user in. The new email is marked as verified only if the current email was verified.
+
+#### Confirming with current email
+
+For users with a verified email address, you can require access to both inboxes. Add `sendChangeEmailConfirmation` to `user.changeEmail` and keep `emailVerification.sendVerificationEmail` configured.
+
+1. `sendChangeEmailConfirmation` sends a confirmation link to the **current** address.
+2. Once the user confirms, `sendVerificationEmail` sends a verification link to the **new** address.
+
+Better Auth skips the first step if the current address is unverified.
+
+```ts
+import { betterAuth } from "better-auth";
+import { sendEmail } from "./email";
+
+export const auth = betterAuth({
+    user: {
+        changeEmail: {
+            enabled: true,
+            sendChangeEmailConfirmation: async ({ user, newEmail, url }) => {
+                void sendEmail({
+                    to: user.email,
+                    subject: "Approve email change",
+                    text: `Approve the change to ${newEmail}: ${url}`,
+                });
+            },
+        },
     },
-  },
-}
+    emailVerification: {
+        sendVerificationEmail: async ({ user, url }) => {
+            void sendEmail({
+                to: user.email,
+                subject: "Verify your email address",
+                text: `Verify your email address: ${url}`,
+            });
+        },
+    },
+});
 ```
 
-Updating without verification. Allow immediate updates when the current email is unverified:
+#### Updating without verification
 
-```typescript
-changeEmail: {
-  enabled: true,
-  updateEmailWithoutVerification: true,
-}
+When the current address is **unverified**, setting `user.changeEmail.updateEmailWithoutVerification` to `true` changes the address immediately. If `sendVerificationEmail` is configured, Better Auth still sends a verification link to the new address after the update.
+
+```ts
+import { betterAuth } from "better-auth";
+
+export const auth = betterAuth({
+    user: {
+        changeEmail: {
+            enabled: true,
+            updateEmailWithoutVerification: true
+        }
+    }
+})
 ```
 
-Client usage:
+This option defaults to `false` and has no effect on users whose current email is verified.
 
-```typescript
+#### Client usage
+
+Use the `changeEmail` function on the client to initiate the process.
+
+```ts
+import { authClient } from "@/lib/auth-client"
+
 await authClient.changeEmail({
-  newEmail: "new-email@email.com",
-  callbackURL: "/dashboard",
+    newEmail: "new-email@email.com",
+    callbackURL: "/dashboard", // to redirect after verification
 });
 ```
 
@@ -337,8 +391,7 @@ A user must satisfy one of the following:
 - `unlinkAccount` in 1.7 takes the local account row `id` from `listAccounts` as `accountId` and no `providerId`; the official sample passes `providerId` plus a made-up `accountId` (Adapted from the official docs)
 - A change-email link only works for the account that requested it and does not sign the user in; the new email is marked verified only if the current email was verified
 - When sessions are stored server-side, the session must still be active when social account linking starts and when the provider redirects back
-- Source: https://www.better-auth.com/docs/concepts/users-accounts (better-auth v1.7.30 docs)
-- The change-email verification sample includes the verification `url` in the email body; without it the user cannot complete verification (Adapted from the official docs)
+- Source: https://www.better-auth.com/docs/concepts/users-accounts (better-auth v1.7.32 docs)
 
 ## Related
 

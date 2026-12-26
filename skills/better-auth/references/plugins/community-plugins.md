@@ -6,7 +6,7 @@ A list of Better Auth extension plugins built by the community. **Not vetted or 
 
 - Community plugins are not official or verified by the Better Auth team. Use them at your own discretion and review their source code before integrating them into your application
 - If you build your own plugin, contributing it to the official documentation list is encouraged
-- Source: https://www.better-auth.com/docs/plugins/community-plugins (better-auth v1.7.31 docs); list data: https://github.com/better-auth/better-auth/blob/v1.7.31/docs/lib/community-plugins-data.ts
+- Source: https://www.better-auth.com/docs/plugins/community-plugins (better-auth v1.7.32 docs); list data: https://github.com/better-auth/better-auth/blob/v1.7.32/docs/lib/community-plugins-data.ts
 
 ### List
 
@@ -16,6 +16,8 @@ A list of Better Auth extension plugins built by the community. **Not vetted or 
 | `better-auth-harmony` | Email/phone number normalization. Blocks over 55,000 temporary domains |
 | `validation-better-auth` | API request validation compatible with Zod / Yup, etc. |
 | `better-auth-localization` | Message localization and translation customization |
+| `@evensurface/better-auth-referral` | User referral system plugin |
+| `@evensurface/better-auth-context-dev` | Context.dev OAuth plugin with sign-in, account linking, and access to web search, scraping, and other Context.dev features using the user's authorized workspace credits |
 | `better-auth-attio-plugin` | User/workspace sync with Attio CRM |
 | `better-auth-cloudflare` | Integration with Cloudflare Workers / D1 / KV / R2 |
 | `expo-better-auth-passkey` | Mobile passkey authentication for Expo apps |
@@ -42,7 +44,6 @@ A list of Better Auth extension plugins built by the community. **Not vetted or 
 | `better-near-auth` | NEAR blockchain sign-in (with gasless relay support) |
 | `ton-better-auth` | Ton Connect blockchain authentication |
 | `@dbsc-toolkit/better-auth` | Device-bound session credentials to prevent cookie replay attacks |
-| `@marinedotsh/better-auth-referral` | User referral system plugin |
 | `better-auth-instagram` | Instagram OAuth provider |
 | `better-auth-zoho` | Zoho CRM OAuth provider |
 | `better-auth-snapchat` | Snapchat OAuth provider |
@@ -72,3 +73,4 @@ A list of Better Auth extension plugins built by the community. **Not vetted or 
 | `internetdata-better-auth` | Refuses sign-ups whose address matches your rule; fails open if the API is unavailable |
 | `@rolebook/better-auth` | Role-based and attribute-based permissions, resource sharing, and invitations |
 | `better-nudge` | Reminder email sequences in code, with dry run, one-click unsubscribe, and an admin |
+| `@studid/better-auth-studid` | Sign in with a university account (SAML, eduGAIN); the user record gets the institution, roles, and a stable anonymous ID |

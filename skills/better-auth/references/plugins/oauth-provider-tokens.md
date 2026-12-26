@@ -113,6 +113,7 @@ All values are in seconds.
 | `idTokenExpiresIn` | `36000` (10 hours) | ID tokens |
 | `refreshTokenExpiresIn` | `2592000` (30 days) | Refresh tokens |
 | `codeExpiresIn` | `600` (10 minutes) | Authorization codes |
+| `signedQueryExpiresIn` | `codeExpiresIn` | Signed queries sent to your pages |
 | `assertionMaxLifetime` | `300` (5 minutes) | `private_key_jwt` client assertions |
 
 A refresh token's lifetime restarts at each refresh: the replacement token gets a new `refreshTokenExpiresIn` window. A client that refreshes regularly therefore keeps its grant indefinitely. To end a grant, revoke the refresh token. Deleting the user's consent does not revoke tokens already issued.
@@ -310,6 +311,7 @@ To enable the device code grant (RFC 8628 §3.4) at `/oauth2/token`, add `oauthD
 | `idTokenExpiresIn` | `number` | `36000` | ID token lifetime (seconds). |
 | `refreshTokenExpiresIn` | `number` | `2592000` | Refresh token lifetime (seconds). |
 | `codeExpiresIn` | `number` | `600` | Authorization code lifetime (seconds). |
+| `signedQueryExpiresIn` | `number` | `codeExpiresIn` | Signed query lifetime (seconds). |
 | `scopeExpirations` | `Record<scope, number \| string \| Date>` | — | Shorter access token lifetimes per scope. Earliest expiry wins. |
 | `refreshTokenReuseInterval` | `number` | `0` | Seconds a rotated refresh token can replay the same response. |
 | `formatRefreshToken` | `{ encrypt, decrypt }` | — | Custom refresh token encoding sent to clients. |
@@ -328,7 +330,7 @@ To enable the device code grant (RFC 8628 §3.4) at `/oauth2/token`, add `oauthD
 - Each instance reads the table once per configured resource to seed it. If you build Better Auth per request (for example on Cloudflare Workers with a database client per request), those reads run on every request; set `resourceSeedScope: "process"` to remember each seeded entry for the life of the process, as long as every instance in the process uses the same database.
 - Refresh tokens (v1.7.30 docs): a refresh that narrows the scope to drop `offline_access` still returns a new refresh token, but that token lacks `offline_access`; refreshing it later returns no new refresh token, so the client keeps the one it has. A refresh keeps the `sid` of the session that authorized the grant while that session is live. Once the session has expired or been deleted: with `offline_access` the refresh still succeeds and the new access and ID tokens omit `sid` (so introspection and UserInfo accept them), and a refresh that would drop `offline_access` (through a narrower `scope` or a resource's allowed scopes) fails with `invalid_grant` while the presented refresh token keeps working; without `offline_access` the refresh token ends with its session, the refresh fails with `invalid_grant`, and introspection reports it inactive. Device authorization grant tokens are not tied to a session.
 - `formatRefreshToken.decrypt` also receives values that are not refresh tokens during introspection and revocation, such as an access token or an unknown string. For a value your format cannot decode, throw a JOSE error as `compactDecrypt` does; the endpoint then treats the value as an unknown token. A key set failure (`JWKSTimeout`, `JWKSInvalid`, or `JWKSMultipleMatchingKeys`) and any other error are treated as a failure of `decrypt` and return a server error.
-- Source: https://www.better-auth.com/docs/plugins/oauth-provider/tokens (better-auth v1.7.30 docs)
+- Source: https://www.better-auth.com/docs/plugins/oauth-provider/tokens (better-auth v1.7.32 docs)
 - Supported grants: `authorization_code` (S256 PKCE), `refresh_token` (`offline_access` scope), `client_credentials` (machine-to-machine), `device_code` (optional, via `oauthDeviceAuthorization()`). Device code: the device requests codes at `/device/code`, the user approves, and the client polls `/oauth2/token`; the standalone fallback for a client ID unknown to OAuth Provider applies only when `oauthDeviceAuthorization({ validateClient })` accepts it (from the 1.7.10 page; consistent with [device-authorization.md](./device-authorization.md)).
 - Failed `client_secret_post` returns `400`; failed `client_secret_basic` returns `401` with a Basic `WWW-Authenticate` challenge. The client is authenticated before the grant is looked up, so an unknown `client_id` returns `invalid_client`.
 - Changed in 1.7: protected resources replace the audience list. `validAudiences` is removed; move entries into `resources`; the shortest applicable refresh-token lifetime wins. The token target is locked to the login (later requests can narrow but not widen); custom-claims callbacks receive a list of resources.

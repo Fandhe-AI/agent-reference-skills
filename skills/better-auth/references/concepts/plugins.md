@@ -400,7 +400,8 @@ const myPluginClient = {
 - Use only POST or GET methods
 - POST for data mutation, GET for data retrieval
 - Use the `createAuthEndpoint` function
-- Ensure unique paths — prefix with the plugin name to avoid conflicts
+- Give each endpoint a unique key, such as `getHelloWorld`. If two plugins use the same key, the later plugin replaces the earlier endpoint. Better Auth logs a warning when the replacement changes the HTTP route the endpoint serves.
+- Endpoints with different keys must not share a path and HTTP method. Better Auth logs an error when they do. Prefix common paths with your plugin name, for example `/my-plugin/hello-world`.
 
 ### Available context properties
 
@@ -438,6 +439,7 @@ const myPluginClient = {
 
 - You can pass Better Fetch plugins via the `fetchPlugins` array for advanced request/response handling (Fetch Plugins)
 - Listen to atom changes and re-evaluate dynamically (see built-in plugin examples, Atom Listeners)
+- Source: https://www.better-auth.com/docs/concepts/plugins (better-auth v1.7.32 docs)
 
 ## Related
 

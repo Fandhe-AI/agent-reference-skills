@@ -6,7 +6,7 @@ Build the login, consent, and account screens that the authorize endpoint redire
 
 ### How the redirect works
 
-To stop anyone from changing the authorize parameters while the user moves through your pages, each redirect carries the original parameters as a signed query. Your pages pass it back as `oauth_query`, and Better Auth verifies it before resuming. A query that was changed or has expired fails with an `invalid_signature` error. For example, a query with a different `redirect_uri` fails. The signature covers every authorize parameter, including custom ones, and expires after `codeExpiresIn` (10 minutes by default).
+To stop anyone from changing the authorize parameters while the user moves through your pages, each redirect carries the original parameters as a signed query. Your pages pass it back as `oauth_query`, and Better Auth verifies it before resuming. A query that was changed or has expired fails with an `invalid_signature` error. For example, a query with a different `redirect_uri` fails. The signature covers every authorize parameter, including custom ones, and expires after `signedQueryExpiresIn`, which defaults to `codeExpiresIn` (10 minutes).
 
 The `oauthProviderClient` plugin adds `oauth_query` to a request, other than GET and DELETE, only when the page URL carries a signed OAuth query. It handles JSON object and form-encoded bodies and leaves every other body, such as `FormData`, as written. If you call the endpoints another way, or send another kind of body, send the signed query yourself. Your own page parameters can sit in the same URL, but keep them out of `oauth_query`.
 
@@ -263,7 +263,7 @@ if (error) {
 
 ## Notes
 
-- Source: https://www.better-auth.com/docs/plugins/oauth-provider/sign-in-flow (better-auth v1.7.30 docs)
+- Source: https://www.better-auth.com/docs/plugins/oauth-provider/sign-in-flow (better-auth v1.7.32 docs)
 - The option is `signup` (lowercase) in the 1.7.23 docs. The 1.7.10 docs example showed `signUp:`; use `signup` per the 1.7.23 reference page.
 - Without `selectAccount.page`, `prompt=select_account` returns an error, and a `true` from `shouldRedirect` sends the user to `loginPage`.
 - `postLogin.shouldRedirect` runs with `isContinuation: true` when the user returns through `/oauth2/continue` with `postLogin: true`. The client chooses to send that request, so validate the session before returning `false`.

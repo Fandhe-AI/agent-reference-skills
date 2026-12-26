@@ -66,6 +66,10 @@ const result = await auth.api.dubLink({ headers: req.headers })
 | `oauth.clientSecret?` | string | OAuth client secret |
 | `oauth.pkce?` | boolean | Enable the PKCE security flow |
 
+## Notes
+
+- Source: https://www.better-auth.com/docs/plugins/dub (better-auth v1.7.32 docs)
+
 ## Related
 
 - [generic-oauth.md](./generic-oauth.md)
