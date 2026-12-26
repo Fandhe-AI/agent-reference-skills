@@ -26,6 +26,39 @@ For an operation or path with its own `servers`, the [`server.index`](../adapter
 
 When an OpenAPI 3.2 server has a `name`, `.kubb/client.ts` exports its URL in `servers`, so `client.setConfig({ baseURL: servers.staging })` picks the one named `staging`.
 
+### Where settings apply
+
+Generated functions send through the shared `client` from `.kubb/client.ts`, unless a call passes its own:
+
+| Scope               | How                         | Effect                                                                                                                                                      |
+| ------------------- | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Every call          | `client.setConfig({ ... })` | Merges into the shared config. `headers`, `mediaTypes`, and `serializer` merge per key. Header names match case-insensitively, and the later spelling wins. |
+| A separate client   | `createClient({ ... })`     | Copies the shared config, without its interceptors.                                                                                                         |
+| A standalone client | `createAxios({ ... })`      | Starts from `.kubb/config.ts` only, with its own axios instance, not `getAxiosInstance()`.                                                                  |
+| A child client      | `client.extend({ ... })`    | Follows the shared config and runs the parent's interceptors first.                                                                                         |
+| One call            | The same key on the call    | Wins over the client.                                                                                                                                       |
+
+The client takes `baseURL`, `headers`, `auth`, `credentials`, `options`, `transport`, `serializer`, `mediaTypes`, `validate`, `onValidationError`, and `retry`. `headers` is a record, an array of pairs, or a `Headers` instance:
+
+```typescript
+client.setConfig({ baseURL: import.meta.env.VITE_API_URL, headers: { 'X-Client': 'web' } })
+
+const tenant = createClient({ baseURL: 'https://tenant.example.com', auth: () => tenantToken })
+await getPetById({ path: { petId: 1 }, client: tenant })
+```
+
+A child client keeps only its own settings and reads the rest from the parent on each call. A child made at module load still gets the base URL and auth that the app sets later. Its own `setConfig` changes only the child:
+
+```typescript
+export const uploads = client.extend({ validate: { response: false } })
+
+// Later, at app startup or after login
+client.setConfig({ baseURL: 'https://api.example.com', auth: () => getAccessToken() })
+
+uploads.getConfig().baseURL // 'https://api.example.com'
+uploads.setConfig({ headers: { 'X-Upload': '1' } }) // client keeps its own headers
+```
+
 ## Notes
 
 - A `${...}` interpolation in the plugin `baseURL` option becomes a template literal in the generated code, so it reads the environment at runtime ([plugin options](../plugins/plugin-axios.md#baseurl)).
@@ -33,6 +66,7 @@ When an OpenAPI 3.2 server has a `name`, `.kubb/client.ts` exports its URL in `s
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#set-the-base-url (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#which-server-a-call-picks (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#named-servers (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#where-settings-apply (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 
