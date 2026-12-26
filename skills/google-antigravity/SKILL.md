@@ -1,12 +1,12 @@
 ---
 name: google-antigravity
 description: >
-  Google Antigravity (agy CLI / Antigravity App / SDK / IDE 拡張、Gemini CLI の後継) の
-  利用・拡張。Agent Skills (Antigravity), MCP サーバー連携,
-  Python SDK (google-antigravity), rules (AGENTS.md), Antigravity hook,
-  Antigravity Apps, plugin / marketplace, subagent, headless mode, ACP, sandbox / permissions,
-  企業向け SSO・VPC-SC, themes, Knowledge Work, Gemini CLI / Claude Code / Codex からの移行。
-  Gemini CLI 自体・Gemini API とは別。
+  Google Antigravity (agy CLI/Antigravity App/SDK/IDE 拡張、Gemini CLI の後継) の
+  利用・拡張リファレンス。Agent Skills (Antigravity), MCP サーバー連携,
+  Python SDK (google-antigravity), rules (AGENTS.md), Antigravity hook 設定,
+  Antigravity Apps, plugin/marketplace, subagent, headless mode, ACP, sandbox/permissions,
+  企業 SSO・VPC-SC, themes, Knowledge Work, Gemini CLI/Claude Code/Codex からの移行。
+  Gemini CLI (gemini) 自体・Gemini API とは別。
 user-invocable: false
 ---
 
