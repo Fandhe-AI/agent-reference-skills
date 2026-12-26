@@ -36,15 +36,9 @@ Built-in tools (name — description — permission required by default inside t
 | `Grep` | Searches file contents (ripgrep-backed). Absent by default on macOS, Linux, WSL | No |
 | `ListAgents` | Lists the agents `SendMessage` can reach: subagents, agent-team teammates, your other local sessions, and (while connected to Remote Control) cloud and other-machine sessions. Backs `/list-agents`. v2.1.224+; only where cross-session messaging is enabled | No |
 | `ListConnectors` | Lists installed claude.ai connectors; cloud sessions only | Not stated in the official docs |
+| `ListMcpResourcesTool` / `ReadMcpResourceTool` | List / read MCP server resources | No |
 | `ListPlugins` | Lists plugins enabled for your claude.ai account; cloud sessions or the desktop app, not third-party providers | Not stated in the official docs |
 | `ListSkills` | Lists skills enabled for your claude.ai account; same sessions as `ListPlugins` | Not stated in the official docs |
-| `SearchMcpRegistry` | Searches claude.ai connectors by keyword; cloud sessions only | Not stated in the official docs |
-| `SearchPlugins` | Searches your claude.ai plugin catalog; same sessions as `ListPlugins` | Not stated in the official docs |
-| `SearchSkills` | Searches claude.ai skills; same sessions as `ListPlugins` | Not stated in the official docs |
-| `SuggestConnectors` | Suggests connectors from `SearchMcpRegistry` results; cloud sessions only | Not stated in the official docs |
-| `SuggestPluginInstall` | Shows a card of suggested plugins you can add; same sessions as `ListPlugins` | Not stated in the official docs |
-| `SuggestSkills` | Shows a card of claude.ai skills you can add; same sessions as `ListPlugins` | Not stated in the official docs |
-| `ListMcpResourcesTool` / `ReadMcpResourceTool` | List / read MCP server resources | No |
 | `LSP` | Code intelligence via language servers | No |
 | `McpEvents` | Lists the events that connected MCP servers offer and subscribes to one (see `mcp.md`) | Subscribing asks for approval (see `mcp.md`) |
 | `Monitor` | Watches a background command or WebSocket, feeding events back | Yes |
@@ -58,12 +52,18 @@ Built-in tools (name — description — permission required by default inside t
 | `REPL` | Runs the JavaScript that Claude writes in Code Mode; available only when Code Mode is on (see `code-mode.md`) | Depends on the permission mode and rules (see `code-mode.md`) |
 | `ReportFindings` | Structured code-review findings list | No |
 | `ScheduleWakeup` | Reschedules the next self-paced `/loop` iteration | No |
+| `SearchMcpRegistry` | Searches claude.ai connectors by keyword; cloud sessions only | Not stated in the official docs |
+| `SearchPlugins` | Searches your claude.ai plugin catalog; same sessions as `ListPlugins` | Not stated in the official docs |
+| `SearchSkills` | Searches claude.ai skills; same sessions as `ListPlugins` | Not stated in the official docs |
 | `SendFeedback` | Removed on December 7, 2026. Previously drafted feedback reports for you to review and send | Not applicable (removed) |
 | `SendMessage` | Message an agent-team teammate, resume a subagent by agent ID or name, or message one of your other Claude Code sessions (cross-session; v2.1.224+) | No |
 | `SendUserFile` | Sends a generated file to the user's device | No |
 | `ShareOnboardingGuide` | Uploads `ONBOARDING.md`, returns a share link | Yes |
 | `Skill` | Executes a skill in the main conversation | Yes |
 | `SubagentHandback` | Delivers a subagent's final report to the conversation receiving its result. Provided only in auto mode, to locally-run non-fork subagents; the classifier reviews the report first. v2.1.271+ | No |
+| `SuggestConnectors` | Suggests connectors from `SearchMcpRegistry` results; cloud sessions only | Not stated in the official docs |
+| `SuggestPluginInstall` | Shows a card of suggested plugins you can add; same sessions as `ListPlugins` | Not stated in the official docs |
+| `SuggestSkills` | Shows a card of claude.ai skills you can add; same sessions as `ListPlugins` | Not stated in the official docs |
 | `TaskCreate` / `TaskGet` / `TaskList` / `TaskStop` / `TaskUpdate` | Task list management (Create/Get/List/Update provided by default only on certain models; see Notes) | No |
 | `TaskOutput` | Removed in v2.1.277 (read the background task's output file with `Read`) | No |
 | `TodoWrite` | Session checklist. Disabled by default in favor of the Task tools; `CLAUDE_CODE_ENABLE_TASKS=0` re-enables it in sessions that have the task-tracking tools | No |
