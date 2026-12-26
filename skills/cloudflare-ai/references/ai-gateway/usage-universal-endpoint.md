@@ -64,7 +64,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id} \
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
 | provider | string | — | Provider name (OpenAI, workers-ai, or any supported provider) |
-| endpoint | string | — | Pathname of the provider API, e.g. `chat/completions` or `@cf/zai-org/glm-4.7-flash` |
+| endpoint | string | — | Pathname of the provider API, e.g. `chat/completions` or `@cf/google/gemma-4-26b-a4b-it` |
 | headers | object | — | HTTP headers sent to this provider, including `Authorization` (usually starts with `Token` or `Bearer`) and provider-specific headers, as in the examples above |
 | query | object | — | Payload as the provider's official API expects it |
 | config | object | — | Per-provider retry / timeout settings (below) |
