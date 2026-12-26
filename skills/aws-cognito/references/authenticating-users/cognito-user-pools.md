@@ -81,7 +81,7 @@ To set up managed login, complete these prerequisites in order:
 
 1. Add a user pool domain (a prefix domain or a custom domain). See [Configuring a user pool domain](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-assign-domain.html).
 
-1. Create an app client and set its return URL. See [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html).
+1. Create an app client and set its return URL, and set the branding version on your user pool domain. See [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html).
 
 **Related topics**
 - [User pool managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html)
@@ -123,7 +123,7 @@ https://{{<your domain>}}/oauth2/authorize?response_type={{code}}&client_id={{<y
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) Text that changed on the source page was updated from it, retrieved 2026-12-26.
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html (retrieved 2026-12-11): the source page has no code, so the managed login authorization request URL, which corresponds to the "Managed login" sign-in path described on this page is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; definition lists are written as a table under Options / Props (the term in the first column, its definition in the second); callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.

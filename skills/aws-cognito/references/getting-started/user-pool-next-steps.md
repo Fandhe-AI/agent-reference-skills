@@ -13,11 +13,10 @@ If your next priority is to examine and apply application security options in yo
 Amazon Cognito has feature plans that add functional and security options when you opt in to higher tiers. You can start with the *Lite* plan, add advanced authentication and authorization options with the *Essentials* plan, and add automated-reasoning security guardrails with the *Plus* plan. For more information, see [User pool feature plans](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html).
 
 The following are some additional Amazon Cognito user pools features:
-- [Apply branding to managed login pages](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-branding.html)
+- [Branding editor](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.html)
 - [Adding MFA to a user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-mfa.html)
 - [Advanced security with threat protection](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-settings-threat-protection.html)
 - [Customizing user pool workflows with Lambda triggers](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html)
-- [Using Amazon Pinpoint for user pool analytics](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html)
 
 For an overview of Amazon Cognito authentication and authorization models, see [How authentication works with Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-how-to-authenticate.html).
 
@@ -33,7 +32,7 @@ https://{{<your-user-pool-domain>}}/oauth2/idpresponse
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-next-steps.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-next-steps.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-next-steps.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-next-steps.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) Text that changed on the source page was updated from it, retrieved 2026-12-26.
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/tutorial-create-user-pool-social-idp.html (retrieved 2026-12-11): the source page has no code, so the identity provider response URL that the social and SAML 2.0 sign-in tutorials listed on this page configure is borrowed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; list markers `+` are written as `-`; the wording is unchanged.

@@ -253,9 +253,6 @@ Amazon Cognito might deny your request. Negative requests come with an HTTP erro
 
 ### Example: Step-up authentication request
 
-> [!NOTE]
-> Authentication levels with ACR and AMR claims is rolling out gradually. This feature might not yet be available to your user pool. If the behavior described here isn't available, check back later as the rollout continues.
-
 Amazon Cognito supports step-up authentication with managed login. It isn't supported in the hosted UI (classic). With the hosted UI (classic), Amazon Cognito silently ignores `acr_values` and `max_age`, and tokens contain default `acr` and `amr` values. For example, local users receive level 1 even if they completed MFA. If your application relies on ACR and AMR, use managed login. For more information, see [Hosted UI (classic) behavior](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html#cognito-user-pools-step-up-hosted-ui-classic).
 
 For more information about ACR levels and AMR values, see [Authentication levels with ACR and AMR claims](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html).
@@ -277,8 +274,7 @@ The behavior on an insufficient feature plan differs from the API. The managed l
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Availability: the page states "Authentication levels with ACR and AMR claims is rolling out gradually. This feature might not yet be available to your user pool."
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) The "rolling out gradually" callout is no longer on the source pages (checked 2026-12-26) and was removed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the callout is written as a GitHub alert; list markers `+` are written as `-` and the two empty list markers of the last negative-response item are omitted; definition lists are written as tables; the step-up example is written under **Options / Props** after the request parameters; the wording is unchanged.
 - Omitted: the response example of "Example: Token (implicit) grant without `openid` scope" (the `HTTP/1.1 302 Found` block), because its `Location` uses `https://example.com/callback` and `state=STATE` while the request of the same example uses `redirect_uri={{https://www.example.com}}` and `state={{abcdefg}}`; the sentence that explains the response is kept.

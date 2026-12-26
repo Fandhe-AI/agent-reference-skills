@@ -178,7 +178,7 @@ While dynamic client registration is on, every domain of your user pool must use
 - `CreateUserPoolDomain` requests that set `ManagedLoginVersion` to 1 or omit it.
 - `UpdateUserPoolDomain` requests that change a domain to the classic hosted UI.
 
-A registered client that doesn't have a style of its own uses the default managed login style, the same as a style that you create with `UseCognitoProvidedValues`. The default style doesn't count toward the quota of styles in your user pool. To brand the sign-in pages of a registered client, create a style for it. For more information, see [Apply branding to managed login pages](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-branding.html).
+A registered client that doesn't have a style of its own uses the default managed login style, the same as a style that you create with `UseCognitoProvidedValues`. The default style doesn't count toward the quota of styles in your user pool. To brand the sign-in pages of a registered client, create a style for it. For more information, see [Assign, update, and delete styles](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-branding-update).
 
 To change the identity providers or other settings of a registered client, call [DescribeUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeUserPoolClient.html), and then call [UpdateUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolClient.html) with the returned settings that it accepts and your changes. `UpdateUserPoolClient` resets settings that you omit, such as `SupportedIdentityProviders`, `CallbackURLs`, `LogoutURLs`, `AllowedOAuthFlows`, `AllowedOAuthScopes`, `AllowedOAuthFlowsUserPoolClient`, and `ExplicitAuthFlows`. Don't include `PublishSecretsInAWSSecretsManager` or the `aws.cognito/dcr/register` scope, because Amazon Cognito rejects both for these clients. For more information, see [Updating a user pool with an AWS SDK, AWS CDK, or REST API](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-updating.html#cognito-user-pool-updating-api-cli). In the AWS Management Console, you can change identity providers on the **Login pages** tab of the app client, and the console keeps the other settings of the client.
 
@@ -195,6 +195,18 @@ Dynamically registered clients don't support client secret operations such as `A
 ### Deleting dynamically registered clients
 
 You delete a dynamically registered client the same way as any other app client.
+
+**To delete a dynamically registered client (console)**
+
+1. Sign in to the [Amazon Cognito console](https://console.aws.amazon.com/cognito/home).
+
+1. In the navigation pane, choose **User pools**, and choose your user pool.
+
+1. From the **App clients** menu, choose the app client.
+
+1. Choose **Delete**, and confirm.
+
+To delete registered clients with the API, call [ListUserPoolClients](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListUserPoolClients.html) with `ClientType` set to `DCR` to find registered clients, and then call [DeleteUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUserPoolClient.html) for each client that you want to remove. Each deleted client frees one place in the app client quota of your user pool.
 
 Applications can't update or delete their own registrations. The registration endpoint accepts only `POST` requests that create clients, and Amazon Cognito doesn't support the client configuration endpoint of RFC 7592. Turning off dynamic client registration doesn't delete clients that applications already registered.
 
@@ -219,7 +231,7 @@ Regular and dynamically registered app clients share one quota for each user poo
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-dynamic-client-registration.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-dynamic-client-registration.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-dynamic-client-registration.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-dynamic-client-registration.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) Text that changed on the source page was updated from it, retrieved 2026-12-26.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the console procedure and the API paragraph of "Deleting dynamically registered clients", because they delete app clients; the sentences that state that a dynamically registered client is deleted like any other app client and that applications can't update or delete their own registrations are kept.

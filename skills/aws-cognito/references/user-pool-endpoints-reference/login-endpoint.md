@@ -44,9 +44,6 @@ After your user loads the `/login` endpoint, they can enter a user name and pass
 
 ### Step-up authentication request
 
-> [!NOTE]
-> Authentication levels with ACR and AMR claims is rolling out gradually. This feature might not yet be available to your user pool. If the behavior described here isn't available, check back later as the rollout continues.
-
 The `/login` endpoint accepts the following URL parameters for step-up authentication. These parameters have the same behavior as on the [authorize endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html#authorization-endpoint-step-up). For more information about ACR levels and AMR values, see [Authentication levels with ACR and AMR claims](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html).
 
 | Step-up authentication request | Details |
@@ -62,8 +59,7 @@ The behavior on an insufficient feature plan differs from the API. The managed l
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/login-endpoint.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/login-endpoint.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
-- Availability: the page states "Authentication levels with ACR and AMR claims is rolling out gradually. This feature might not yet be available to your user pool."
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/login-endpoint.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/login-endpoint.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) The "rolling out gradually" callout is no longer on the source pages (checked 2026-12-26) and was removed.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; definition lists are written as tables; the wording is unchanged.
 - Distinction: this page describes the OAuth 2.0 / OpenID Connect endpoints of an Amazon Cognito user pool. For other authentication libraries and services see the `better-auth` skill, the `supabase` skill (Auth) and the `gcp-security` skill (Identity Platform).
 
