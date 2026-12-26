@@ -20,7 +20,7 @@ val pickMultipleMedia = registerForActivityResult(PickMultipleVisualMedia(5)) { 
 pickMultipleMedia.launch(PickVisualMediaRequest(PickVisualMedia.ImageAndVideo))
 ```
 
-Preselect previously granted items in the multi-select picker by overriding `createIntent`:
+Preselect previously granted items in the multi-select picker by overriding `createIntent`. Preselection needs API level 36 or higher, or Android 11 (API level 30) with SDK Extensions 15; this example imports from the beta `androidx.photopicker:photopicker-activity` artifact:
 
 ```kotlin
 import android.content.Context
