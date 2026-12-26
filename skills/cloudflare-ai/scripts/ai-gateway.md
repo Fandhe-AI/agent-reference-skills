@@ -73,6 +73,7 @@ The official pages describe these operations without curl examples, so no comman
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Source: https://developers.cloudflare.com/ai-gateway/get-started/, https://developers.cloudflare.com/ai-gateway/configuration/manage-gateway/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Adapted from the official docs: `$VAR` references are wrapped in `${...}` in both REST API examples, and the third-party example omits the credential-hint comments that the "Get credentials" block already shows. Do not forward `cf-aig-authorization` or provider API keys to hosts other than `gateway.ai.cloudflare.com`.
 

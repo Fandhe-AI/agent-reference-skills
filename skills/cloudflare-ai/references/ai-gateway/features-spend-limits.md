@@ -12,6 +12,8 @@ The official page has no code; rules are configured in the dashboard (gateway > 
 
 Snippet taken from https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/
 
+The snippet names no gateway, so the request uses the `default` gateway. Rules configured on another gateway apply only when the request goes through that gateway (name it with the `cf-aig-gateway-id` header).
+
 ```bash
 # Run `wrangler whoami` to get your account ID to replace $CLOUDFLARE_ACCOUNT_ID,
 # and `wrangler auth token` to get an auth token to replace $CLOUDFLARE_API_TOKEN.

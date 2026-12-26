@@ -30,6 +30,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Source: https://developers.cloudflare.com/ai-gateway/tutorials/create-first-aig-workers/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - To create the gateway through the API instead of the dashboard, use an API token with `AI Gateway - Read` and `AI Gateway - Edit` permissions.
 - The Workers AI billing mode (Standard or Unified) is chosen when the gateway is created.

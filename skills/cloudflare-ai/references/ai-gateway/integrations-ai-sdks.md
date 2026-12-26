@@ -114,7 +114,7 @@ const ai = createAI({
 
 ## Notes
 
-- Model ids use the catalog spelling (`anthropic/claude-opus-5.5`, `openai/gpt-6.3-astra`); dynamic routes are `dynamic/<route>`, e.g. `ai("dynamic/support")`. A vendor model object keeps the vendor's own id (e.g. `claude-opus-5-5`) and goes to the provider-native endpoint; the vendor `apiKey` is a placeholder because AI Gateway holds the credential.
+- Model ids use the catalog spelling (`anthropic/claude-opus-5.5`, `openai/gpt-6.3-astra`); dynamic routes are `dynamic/<route>`, e.g. `ai("dynamic/support")`. A vendor model object keeps the vendor's own id (e.g. `claude-opus-5-6`) and goes to the provider-native endpoint; the vendor `apiKey` is a placeholder because AI Gateway holds the credential.
 - Catalog models are billed through Unified Billing or use a key stored on the gateway; no vendor key is needed.
 - Pi AI sends the model's own format (Anthropic Messages or OpenAI Responses). It has no `fallback`-specific differences beyond the AI SDK form.
 - Source: https://developers.cloudflare.com/ai-gateway/integrations/pi-ai/ (pin 41582ade / fetched 2026-12-23). Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.

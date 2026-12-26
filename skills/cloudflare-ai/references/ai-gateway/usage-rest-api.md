@@ -153,6 +153,7 @@ Webhook payload: `id`, `state`, `result`, `error`, `provider`, `model`, `usage`.
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Model naming: third-party `author/model` (e.g. `openai/gpt-6.2-sol`, `anthropic/claude-sonnet-5.6`, `xai/grok-3`); Workers AI `@cf/author/model` (e.g. `@cf/deepseek-ai/deepseek-v4.1-flash-1214`). Catalog: https://developers.cloudflare.com/ai/models/.
 - `xai/grok-3` is kept as the official docs publish it, but it is not in the model catalog (pin 41582ade). A listed ID from the same author is `xai/grok-4.7`.
 - Authentication: pass a Cloudflare API token as `Authorization`, with one of: **Workers AI Read** (every `/accounts/{account_id}/ai/*` endpoint, with or without a gateway), or **AI Gateway Run** / **Individual AI Gateway Run** on the gateway (`/ai/run`, `/ai/run/{model}`, and `/ai/v1/*`, only when the request names a gateway in the `cf-aig-gateway-id` header). This applies to third-party and Workers AI models. A token with only an AI Gateway permission returns `401` (code `10000`) if the request does not name a gateway, or on `/ai/run/proxy` and web search. The other AI Gateway permissions apply to `/accounts/{account_id}/ai-gateway/*` management endpoints.

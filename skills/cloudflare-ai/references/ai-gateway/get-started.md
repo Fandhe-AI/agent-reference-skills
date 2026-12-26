@@ -58,6 +58,7 @@ cf ai run openai/gpt-6-luna --body '{ "messages": [{ "role": "user", "content": 
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Source: https://developers.cloudflare.com/ai-gateway/get-started/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - `cf-aig-gateway-id: default` routes the Workers AI request through the account's default gateway. If the gateway does not exist, AI Gateway creates it on the first authenticated request. It uses Standard billing by default; switch to Unified billing in gateway settings.
 - Workers AI requests always require the `cf-aig-gateway-id` header and the `@cf/` model prefix. For third-party models, no gateway needs to be specified: `default` is used and auto-created on the first authenticated request.

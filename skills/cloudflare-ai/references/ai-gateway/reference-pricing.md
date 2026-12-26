@@ -52,6 +52,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Enterprise customers can negotiate custom volume discounts, invoiced billing, and higher rate limits; contact your Cloudflare account team or Cloudflare Sales.
 - Volume discounts apply to committed inference spend through Unified Billing and Workers AI, across supported third-party providers in the model catalog and Workers AI inference billed alongside third-party model spend; rates and terms are defined in the Enterprise agreement.
 - Source: https://developers.cloudflare.com/ai-gateway/reference/pricing/ and https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/ (pin 41582ade / fetched 2026-12-23). Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.

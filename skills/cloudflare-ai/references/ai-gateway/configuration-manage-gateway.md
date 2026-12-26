@@ -61,6 +61,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Source: https://developers.cloudflare.com/ai-gateway/configuration/manage-gateway/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Auto-creation applies only to gateway ID `default`; any other ID requires creating the gateway first. The triggering request must be authenticated (REST: `Authorization`; `gateway.ai.cloudflare.com`: `cf-aig-authorization`; Workers AI binding: account identity). If you delete the default gateway, a new authenticated request re-creates it.
 - Manual creation: AI > AI Gateway > Create Gateway; name limit 64 characters; choose Workers AI Billing (Standard charges at cycle end; Unified deducts prepaid credits in real time). API creation needs a token with `AI Gateway - Read` and `AI Gateway - Edit`.
