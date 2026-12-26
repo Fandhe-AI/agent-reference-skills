@@ -73,7 +73,7 @@ export class ChatAgent extends DurableObject<Env> {
 		const ai = createAI({ binding: this.env.AI });
 
 		const result = streamText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			prompt,
 		});
 
@@ -114,6 +114,7 @@ WebSockets or SSE:
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/agents/runtime/routing/http-sse/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - The object receives the full URL, so match on the end of the path. Without `onRequest()`, a request no capability handles returns `404`.
 - To write SSE yourself, return a `ReadableStream` with the `text/event-stream` content type. Each event is one or more `field: value` lines followed by a blank line (for example `event: update`, `id: 42`, `data: {"count": 42}`).
 - A stream from `onRequest()` ends when the client disconnects and the client loses what it missed. `Streams` stores each chunk and `sseResponse()` serves it as SSE; a reconnecting browser `EventSource` sends `Last-Event-ID` and the response continues from the next chunk. `Streams` is experimental.

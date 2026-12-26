@@ -11,10 +11,10 @@ The Agents SDK ships model providers for Workers AI and AI Gateway: one `createA
 Model naming:
 
 ```ts
-ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"); // Workers AI
-ai("anthropic/claude-opus-5.5"); // AI Gateway catalog
+ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"); // Workers AI
+ai("anthropic/claude-opus-5.6"); // AI Gateway catalog
 ai("dynamic/support"); // AI Gateway dynamic route
-ai(anthropic("claude-opus-5-5")); // the vendor's own model object
+ai(anthropic("claude-opus-5-6")); // the vendor's own model object
 ```
 
 Binding and account-id connection:
@@ -53,7 +53,7 @@ export class MyAgent extends DurableObject<Env> {
 	async onRequest(request: Request): Promise<Response> {
 		const ai = createAI({ binding: this.env.AI });
 		const { text } = await generateText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			prompt: "Build me an AI agent on Cloudflare Workers",
 		});
 
@@ -114,7 +114,7 @@ export class MyAgent extends DurableObject<Env> {
 
 			const ai = createAI({ binding: this.env.AI });
 			const result = streamText({
-				model: ai("anthropic/claude-opus-5.5"),
+				model: ai("anthropic/claude-opus-5.6"),
 				prompt,
 			});
 
@@ -146,7 +146,7 @@ export class MyAgent extends DurableObject<Env> {
 	readonly lifecycle = Lifecycle.install(this);
 
 	async onRequest(request: Request): Promise<Response> {
-		const stream = await this.env.AI.run("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
+		const stream = await this.env.AI.run("@cf/deepseek-ai/deepseek-v4.1-flash-1214", {
 			messages: [
 				{
 					role: "user",
@@ -167,7 +167,7 @@ Through AI Gateway from the binding:
 
 ```ts
 const response = await this.env.AI.run(
-	"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+	"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 	{
 		messages: [
 			{
@@ -196,7 +196,7 @@ const response = await this.env.AI.run(
 | `createAI({ binding })` | factory | — | Inside a Worker, over the `AI` binding. |
 | `createAI({ accountId, apiToken, gateway })` | factory | gateway `default` | For a gateway in another account or from outside a Worker. Token needs **Workers AI Read** and **AI Gateway Run**. |
 
-Model kinds: `@cf/` ids (Workers AI via `env.AI.run()` with a compatibility layer to chat completions), `<author>/<model>` catalog ids (use the catalog's spelling, e.g. `anthropic/claude-opus-5.5`), `dynamic/<route>`, or a vendor model object (sent unchanged through the binding to AI Gateway's provider-native endpoint).
+Model kinds: `@cf/` ids (Workers AI via `env.AI.run()` with a compatibility layer to chat completions), `<author>/<model>` catalog ids (use the catalog's spelling, e.g. `anthropic/claude-opus-5.6`), `dynamic/<route>`, or a vendor model object (sent unchanged through the binding to AI Gateway's provider-native endpoint).
 
 ## Notes
 
@@ -208,7 +208,7 @@ Model kinds: `@cf/` ids (Workers AI via `env.AI.run()` with a compatibility laye
 - Binding setup for the Durable Object: cloudflare-stateful skill (durable-objects; https://developers.cloudflare.com/durable-objects/); AI Gateway docs: cloudflare-ai skill (ai-gateway; https://developers.cloudflare.com/ai-gateway/); model catalog: cloudflare-ai skill (workers-ai-models; https://developers.cloudflare.com/workers-ai/).
 - AI SDK concepts (`generateText`, `streamText`) are in the vercel-ai-sdk skill.
 - Other AI SDK providers can be used directly, without `createAI`: the call goes straight to the vendor with your own API key and skips AI Gateway. For direct calls to Anthropic, OpenAI, Amazon Bedrock, or Google Vertex AI without storing static API keys, pass a federated credential binding (`env.<BINDING>.fetch`) to the vendor SDK instead: https://developers.cloudflare.com/workers/configuration/federated-credentials/
-- Source: https://developers.cloudflare.com/agents/models/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/models/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

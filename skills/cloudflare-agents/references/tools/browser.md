@@ -41,7 +41,7 @@ export class BrowserAssistant extends DurableObject<Env> {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	lifecycle = Lifecycle.install(this).use(this.browser).use(this.harness);
@@ -238,7 +238,7 @@ Application-side APIs (Agents SDK v0.35.0 or later):
 - Page dialogs: an unanswered `alert()`, `confirm()`, or `prompt()` blocks every later command in its tab, so the SDK always answers JavaScript dialogs on the host connection (no option to turn it off): it accepts `alert` and `beforeunload` and dismisses `confirm` and `prompt`, so the host never says yes for the model. The model gets a notice for each dialog (up to five, then a count). To answer yes, model code overrides the dialog in the page first (`window.confirm = () => true`). A dialog that opened before the host could answer leaves its tab blocked; the model is told to reload or navigate that tab.
 - `hostObserver` rules: `tab.send()` / `tab.on()` / `tab.waitFor()` are bound to the host's CDP session on that tab (no other `sessionId`); enable the domains you listen to yourself; `tab.sessionId` is the host's CDP session ID, not `tab.cdp.sessionId`. The hook returns nothing or a cleanup function; a one-line arrow that returns a command's promise is a type error, so make it `async` and `await` the command. It runs again on the same tab in every session (with `browserTool`, one session is one tool call) and on the scope's tab at session start. The model's first command waits for the SDK's setup and your hook for at most about 250 ms, then proceeds (a warning is logged). A hook or cleanup that throws is logged and never fails the run. On close, cleanups run with the connection open for at most about one second in all. `tab.notify(sentence)` adds a sentence to the notices the model gets when the session closes (a session keeps up to 10, each cut to 500 characters); the model reads them as the host speaking, so quote any text the page controls. Do not answer dialogs from the hook (`Page.handleJavaScriptDialog` fails with `"No dialog is showing"`) and do not send `Page.disable` on the tab. A hook that enables Network makes your Durable Object parse an event for every request, and `Fetch.enable` without answering each `Fetch.requestPaused` hangs every request in the tab.
 - Caution (official): `hostObserver` is advice, not enforcement. If the host connection does not open the hook is not called and the session runs without it, and model code can still close a tab or block requests. Do not build an allowlist or any other control on it.
-- Source: https://developers.cloudflare.com/agents/tools/browser/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/tools/browser/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

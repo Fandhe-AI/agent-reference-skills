@@ -93,7 +93,7 @@ export class MyAgent extends Think<Env> {
 - Per-turn tool overrides: tools returned in `tools` from `beforeTurn` reach the model in `@cloudflare/think` 0.25.1 and later (Agents SDK v0.35.1; 0.25.1 requires `agents` `>=0.35.1`); in 0.25.0 they are listed in the system prompt but not offered to the model. Not advised: keep the model's tools the same on every turn, because providers cache a prompt by its prefix and the tool definitions are part of that prefix, so a changing tool list misses the cache. To reach tools that change, give the model one fixed tool-search tool and have `beforeTurn` supply the catalog it searches, or let the model call the tools from code with `exec` on a codemode backend. For the tool-search pattern see the `think-tool-search` example (https://github.com/cloudflare/agents/tree/main/examples/think-tool-search): the model always receives the same two tools (`search_tools`, `call_tool`) while `beforeTurn` replaces the catalog they search and returns `{ activeTools: ["search_tools", "call_tool"] }`; because it uses only `activeTools`, it does not depend on the 0.25.1 fix.
 - Browser tool (experimental): built on the `Browser` capability from `agents/browser`, whose API may change in any release. It needs a Browser Run binding, a Worker Loader binding, and `@cloudflare/codemode` installed. `createBrowserTools()` and `createQuickActionTools()` from `@cloudflare/think/tools/browser` are deprecated: they keep working but will not change. To read a page without a browser, use the fetch tool. For browser behavior, internal hostnames, Live View, and recording see the "Browse the web" page in the tools category.
 - Extension network permissions: `permissions.network` lists the hosts an extension may fetch (`api.example.com` matches that host only, `*.example.com` its subdomains; an empty list, or none, means no network access). To enforce the list, re-export `HostBridgeLoopback` from your Worker entry with `export { HostBridgeLoopback } from "@cloudflare/think/extensions";`; every request the extension makes then goes through it, and a request to an unlisted host or a private or local address gets a `403`. Without the re-export, the list is not enforced: an extension with any host listed can reach every host, and Think logs a warning.
-- Source: https://developers.cloudflare.com/agents/harnesses/think/tools/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/harnesses/think/tools/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - Paths are absolute; Computer's tools treat `/workspace` as working root. Return a tool with the same name from `getTools()` to replace a built-in; hide tools for a turn with `activeTools` from `beforeTurn`.
 - Adapted from the official docs: the weather example interpolated `city` directly into the URL query string, allowing a model-supplied value to inject query parameters; it now uses `URL.searchParams` and throws when `WEATHER_KEY` is unset instead of sending `key=undefined` (matching think-getting-started.md). Placeholder `getModel() { /* ... */ }` bodies are omitted in the snippets below and assume the model is defined as in the quick start.
 - Upgrade from `@cloudflare/shell` (deprecated on npm, last release 0.5.0, and removed from the `cloudflare/agents` repository): `list` is now `ls`; the in-process `bash` tool is gone (add a backend to get `exec`); `workspaceBash`, `createWorkspaceTools`, and `@cloudflare/think/tools/workspace` are removed. Think does not move your data: copy files with the script at https://github.com/cloudflare/agents/blob/main/docs/shell/migrating-to-computer.md.
@@ -277,7 +277,7 @@ import { createAI } from "agents/models/ai-sdk";
 export class DocsAgent extends Think<Env> {
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 		);
 	}
 
@@ -330,7 +330,7 @@ export class MyAgent extends Think<Env> {
 
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 		);
 	}
 

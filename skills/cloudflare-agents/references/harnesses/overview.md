@@ -21,7 +21,7 @@ harness = new PiHarness({
 			context,
 		);
 	},
-	defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+	defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 });
 
 lifecycle = Lifecycle.install(this).use(this.harness);
@@ -77,7 +77,7 @@ Explore the experimental [self-modifying](./self-modifying.md) example for an ag
 - Conversation storage depends on the harness: Pi and OpenCode manage their own transcripts; Claude Code and Codex keep their records in a SQLite-backed `HarnessStore`; Think and `AIChatAgent` install the SDK's `Sessions` capability.
 - Distinction: the underlying `Agent` base class and its APIs belong to the sibling agent-class category of this skill. Model providers: Workers AI belongs to the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); OpenAI / Anthropic / Gemini SDKs belong to their provider skills (by name, e.g. `openai-api-core`, `anthropic-api-core`, `google-gemini-api`). Code-execution isolation through Sandbox belongs to the cloudflare-sandbox-containers skill (sandbox; https://developers.cloudflare.com/sandbox/).
 
-- Source (snippet): https://developers.cloudflare.com/agents/harnesses/pi/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
+- Source (snippet): https://developers.cloudflare.com/agents/harnesses/pi/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

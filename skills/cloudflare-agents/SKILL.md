@@ -15,6 +15,7 @@ Cloudflare Agents SDK（npm `agents`）を扱う。Durable Objects 上で動く�
 
 ## 対象バージョン
 
+- 2026-12-26 追従: `cloudflare-docs` production `f49b5fc508f04a2397764b2a5e27b3d723f01464` との差分（`548ef49a0` 起点）を反映。tracing の「MCP tool calls」節、例のモデル ID の刷新。該当ページの Notes に記載し、他のページは再取得していない
 - agents 0.38.1、@cloudflare/ai-chat 0.13.0、@cloudflare/think 0.26.1
 - 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `548ef49a0`、取得日 2026-12-23 で pin（旧 pin は `9849621` / 2026-12-09、`34d908a` / 2026-11-14、初回 `d0995b9` / 2026-11-03）
 - 反映範囲: `9849621` からの差分があるページだけを更新した。他のページは再取得しておらず、`Source:` の pin は `9849621` 以前のまま。`references/harnesses/{build-your-own,codex,exo,nanocode,self-modifying}.md` と `references/concepts/harness.md` は `34d908a` から `548ef49a0` まで原文に変更なし（旧版 0.31.0 / 0.32.0 への言及は履歴として原文どおり）

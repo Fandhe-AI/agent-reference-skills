@@ -30,7 +30,7 @@ export class MyAgent extends DurableObject<Env> {
 		},
 	});
 	readonly settings: State<Settings> = new State<Settings>({
-		initialState: { model: "anthropic/claude-opus-5.5" },
+		initialState: { model: "anthropic/claude-opus-5.6" },
 		onChanged: (_state, source) => this.webSockets.broadcastState(source),
 	});
 	readonly webSockets: WebSockets = new WebSockets({ state: this.settings });
@@ -85,7 +85,7 @@ What a starting point already provides:
 - Native Durable Object RPC bypasses `fetch()` and does not start the Lifecycle. Call `await this.lifecycle.start()` at the top of an RPC method that uses a capability.
 - On the `Agent` class, `this.schedule()`, `this.setState()`, and `this.addMcpServer()` call these capabilities. To add another capability to an `Agent`, call `this.lifecycle.use()` in its constructor; do not install a duplicate.
 - Cloudflare `agents` package; Durable Object internals are in cloudflare-stateful.
-- Source: https://developers.cloudflare.com/agents/runtime/capabilities/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

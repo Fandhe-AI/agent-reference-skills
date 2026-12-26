@@ -18,7 +18,7 @@ export default {
 		const ai = createAI({ binding: env.AI });
 
 		const reply = await ai.complete(
-			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+			ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
 			{
 				messages: [{ role: "user", content: "Hello", timestamp: Date.now() }],
 			},
@@ -44,18 +44,18 @@ import { getBuiltinModel } from "@earendil-works/pi-ai/providers/all";
 const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
 // 1. A Workers AI model, by its @cf/ id.
-ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017");
+ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214");
 
 // 2. An AI Gateway dynamic route, by dynamic/<route>.
 ai("dynamic/support");
 
 // 3. A model from the AI Gateway catalog, by <provider>/<id>.
 ai("anthropic/claude-opus-5.5");
-ai("openai/gpt-5.4");
+ai("openai/gpt-6.3-astra");
 ai("google/gemini-4-neon"); // From Agents SDK v0.35.1.
 
 // 4. Any Pi AI model object, from any Pi AI registry.
-ai(getBuiltinModel("anthropic", "claude-opus-5-5"));
+ai(getBuiltinModel("anthropic", "claude-opus-5-6"));
 ```
 
 Claude Opus 5.6 and Claude Sonnet 5.6 are in Pi AI 1.11's Anthropic registry but not in its AI Gateway catalog, so `ai("anthropic/claude-opus-5.6")` throws. Pass the model object, with Anthropic's spelling of the id:
@@ -91,7 +91,7 @@ const models = createModels();
 models.setProvider(ai.provider);
 
 // In PiHarness options:
-// defaults: { model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") }
+// defaults: { model: ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") }
 
 // For one session:
 await session.setModel(ai("anthropic/claude-opus-5.5"));
@@ -114,8 +114,8 @@ const model = ai("anthropic/claude-opus-5.5", {
 ```
 
 ```ts
-ai(getBuiltinModel("anthropic", "claude-opus-5-5"), {
-	fallback: ["@cf/deepseek-ai/deepseek-v4.1-flash-1017"],
+ai(getBuiltinModel("anthropic", "claude-opus-5-6"), {
+	fallback: ["@cf/deepseek-ai/deepseek-v4.1-flash-1214"],
 });
 ```
 
@@ -163,7 +163,7 @@ Same options as the AI SDK provider: `id`, `skipCache`, `cacheTtl`, `cacheKey`, 
 - Fallback: tried in order only before any output; the answer has a `cloudflare-fallback` diagnostic and `message.model` names the answering model. Failed requests produce a `cloudflare-error` diagnostic (`status`, `code`, `logId`); gateway failures become `CloudflareAIError`.
 - Account-id mode needs a token with **Workers AI Read** and **AI Gateway Run**; it is sent only to the AI Gateway REST API and `gateway.ai.cloudflare.com`. Keep it a secret. Third-party models use Unified Billing or a key stored on the gateway; the Worker holds no provider key. `flux-1-schnell` drops `width`, `height`, `seed`, `guidance`, `negativePrompt` (listed in `cloudflare-compat`). The FLUX.2 models (`@cf/black-forest-labs/flux-2-klein-9b`, `flux-2-klein-4b`, `flux-2-dev`) take `width`, `height`, `seed`, `guidance` (`steps` on `flux-2-dev` only) and up to four reference image input parts, as multipart form data sent straight to Workers AI (gateway options do not apply). Image sizes are in pixels; Pi AI's `aspectRatio` and `size` options have no Workers AI equivalent and are dropped (listed in `cloudflare-compat`).
 - Pi AI is the third-party `earendil-works/pi` library; Pi harness: [pi.md](../harnesses/pi.md). Workers AI / AI Gateway products are in the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/).
-- Source: https://developers.cloudflare.com/agents/models/pi-ai/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/models/pi-ai/ (cloudflare-docs commit 548ef49a0, retrieved 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

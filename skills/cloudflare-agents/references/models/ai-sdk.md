@@ -49,12 +49,12 @@ export default {
 		const openai = createOpenAI({ apiKey: "cloudflare" });
 
 		const claude = await generateText({
-			model: ai(anthropic("claude-opus-5-5")),
+			model: ai(anthropic("claude-opus-5-6")),
 			prompt: "Say hello in three words",
 		});
 
 		const gpt = await generateText({
-			model: ai(openai.responses("gpt-5-mini")),
+			model: ai(openai.responses("gpt-6-luna")),
 			prompt: "Say hello in three words",
 		});
 
@@ -67,11 +67,11 @@ Bring your own vendor key and options:
 
 ```ts
 const anthropic = createAnthropic({ apiKey: env.ANTHROPIC_API_KEY });
-const model = ai(anthropic("claude-opus-5-5"), { vendorKey: "request" });
+const model = ai(anthropic("claude-opus-5-6"), { vendorKey: "request" });
 ```
 
 ```ts
-const model = ai(anthropic("claude-opus-5-5"), {
+const model = ai(anthropic("claude-opus-5-6"), {
 	byokAlias: "production",
 	zdr: true,
 });
@@ -86,15 +86,15 @@ import { createAI } from "agents/models/ai-sdk";
 export class Assistant extends Think<Env> {
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 		);
 	}
 }
 ```
 
 ```ts
-const model = ai(anthropic("claude-opus-5-5"), {
-	fallback: ["openai/gpt-5.5", "dynamic/support", "@cf/zai-org/glm-4.7-flash"],
+const model = ai(anthropic("claude-opus-5-6"), {
+	fallback: ["openai/gpt-6.3-astra", "dynamic/support", "@cf/zai-org/glm-4.7-flash"],
 });
 ```
 
@@ -103,7 +103,7 @@ const model = ai(anthropic("claude-opus-5-5"), {
 const ai = createAI({ binding: env.AI, id: "prod", metadata: { app: "demo" } });
 
 // Model
-const model = ai("anthropic/claude-opus-5.5", { cacheTtl: 3600 });
+const model = ai("anthropic/claude-opus-5.6", { cacheTtl: 3600 });
 
 // Call
 await generateText({
@@ -216,16 +216,16 @@ Modality options (`providerOptions.cloudflare`): image `steps`, `guidance`, `neg
 ## Notes
 
 - Routing: strings run on `env.AI.run()`; catalog and dynamic calls use the OpenAI chat completions format. Model objects are sent unchanged to `https://workers-binding.ai/ai-gateway/gateways/{gateway}/{provider}/{endpoint}` through the binding; the gateway provider comes from the request host and unknown hosts throw `TypeError`. A string that is not a `@cf/` id, catalog id, or dynamic route throws `TypeError`. A dynamic route is language-model only and belongs to one gateway.
-- Catalog ids use the catalog spelling (`anthropic/claude-opus-5.5`, not `anthropic/claude-opus-5-5`); vendor model objects use the vendor id.
+- Catalog ids use the catalog spelling (`anthropic/claude-opus-5.6`, not `anthropic/claude-opus-5-6`); vendor model objects use the vendor id.
 - Unified Billing needs gateway authentication, otherwise error `2049`. In account-id mode the token goes only to the AI Gateway REST API (strings) and `gateway.ai.cloudflare.com` via the `cf-aig-authorization` header (objects). Keep tokens and vendor keys in secrets; `apiKey: "cloudflare"` is a placeholder, not a credential.
-- `ai()` clones the model and rejects models already wrapped in middleware: wrap with `ai()` first (`wrapLanguageModel({ model: ai(anthropic("claude-opus-5-5")), middleware })`). `providerOptions.cloudflare` is stripped before reaching a vendor model.
+- `ai()` clones the model and rejects models already wrapped in middleware: wrap with `ai()` first (`wrapLanguageModel({ model: ai(anthropic("claude-opus-5-6")), middleware })`). `providerOptions.cloudflare` is stripped before reaching a vendor model.
 - Resume: through the binding, catalog and dynamic-route streams reconnect and replay from the last complete event using `cf-aig-run-id`; the provider reconnects up to five times in one stream, and the stream fails if the connection drops again after the fifth reconnect or if a reconnect request fails (for example when the gateway no longer holds the run, kept a few minutes); aborting never resumes. Failed stream resumes are no longer listed among the `CloudflareAIError` causes: it covers Workers AI and AI Gateway request failures and a fallback chain where every model failed. `@cf/` streams and model objects do not resume.
 - Fallback runs in your Worker across models; each fallback uses the chain's gateway options (`headers`, Workers AI options, `vendorKey` stay its own); once output has been produced the answer is final.
 - Limitations: `@cf/deepgram/flux` (websocket only) throws `CloudflareAIError` (use `nova-3` or `whisper-large-v3-turbo`); the non-chat methods accept `@cf/` ids only (use `ai.routed(model)` for vendor media models); `flux-1-schnell` takes only prompt and `steps`; `generateImage` with `n > 1` sends parallel requests; the FLUX.2 models (`@cf/black-forest-labs/flux-2-klein-9b`, `flux-2-klein-4b`, `flux-2-dev`) take `size`, `seed`, `guidance` (and `steps` on `flux-2-dev` only; the klein models always run four steps) plus up to four reference images (image 0 to image 3), and are sent straight to Workers AI as multipart form data, so gateway options do not apply and a `warnings` entry says so. An option a model does not take is listed in `warnings`; the `language` option for MeloTTS speech is no longer listed.
 - Decision models (Agents SDK v0.35.1 and later, experimental, may change in a minor release): `ai.decision(modelId, options?)` (alias `ai.decisionModel()`) answers typed questions (`boolean`, `choice`, `score`) about one shared state through `experimental_decide`; it requires `ai@7.0.133` or later (`experimental_evaluate`, the older name, calls the same model). Known ids (`CloudflareDecisionModelId`): `@cf/cloudflare/clef` and `@cf/cloudflare/clef-flash`. Every question requires non-empty `instructions`, or `ai.decision()` throws a `TypeError` before any request. State may be text, JSON, or a list of parts, with up to four PNG, JPEG, or WebP images; from `ai@7.0.172` an image given by URL is fetched only when you pass `experimental_download`. A part Clef cannot read (non-image file, GIF, more than four images, an undownloaded URL image) throws before any request. Probabilities and scores are rounded to four decimals; each answer's `confidence` (and a score's `legend`) is in `providerMetadata.cloudflare.answers`; `maxOutputTokens` and `reasoning` are not sent and come back in `warnings`. A `fallback` leg is a Workers AI id, for example `ai.decision("@cf/cloudflare/clef", { fallback: ["@cf/cloudflare/clef-flash"] })`.
 - Provider registry: `createProviderRegistry({ cloudflare: ai })`, or set `globalThis.AI_SDK_DEFAULT_PROVIDER` so bare strings resolve through it.
 - Workers AI and AI Gateway products are in the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); AI SDK core APIs (`generateText`, `tool()`, `embedMany`) are in vercel-ai-sdk; vendor APIs are in openai-api-core / anthropic-api-core. Dynamic routing and provider-native endpoints: cloudflare-ai skill (ai-gateway; https://developers.cloudflare.com/ai-gateway/).
-- Source: https://developers.cloudflare.com/agents/models/ai-sdk/ (cloudflare-docs commit 9849621, retrieved 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/models/ai-sdk/ (cloudflare-docs commit 9849621, retrieved 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

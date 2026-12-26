@@ -184,7 +184,7 @@ export class ConversationAgent extends DurableObject<Env> {
 			createCompactFunction({
 				summarize: async (prompt) => {
 					const { text } = await generateText({
-						model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017"),
+						model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214"),
 						prompt,
 					});
 					return text;
@@ -266,7 +266,7 @@ Compaction and observation:
 - A second `Sessions` can be installed in the same object with an experimental `name` option (`new Sessions({ name: "drafts" })`), with its own tables, transcripts, compactions, search and attachments. A name must start with a lowercase letter followed by up to 31 lowercase letters, digits or hyphens; two instances with the same name in one object throw at install. The unnamed `Sessions` keeps its tables.
 - The change feed is local to the isolate, not an event log across objects.
 - For user-facing chat, prefer one Durable Object per conversation. Tables start with `cf_agents_session_`. A message that cannot be JSON-serialized throws the `TypeError` from `JSON.stringify`; there is no error for oversize messages.
-- Source: https://developers.cloudflare.com/agents/runtime/capabilities/sessions/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/sessions/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

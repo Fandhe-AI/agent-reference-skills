@@ -108,7 +108,7 @@ Be brief, specific, and actionable. If you're unsure, ask a single clarifying qu
 			baseURL: env.OPENAI_BASE_URL,
 		});
 		const response = await openai.chat.completions.create({
-			model: "gpt-4o-mini",
+			model: "gpt-6-luna",
 			messages: input,
 		});
 
@@ -188,6 +188,7 @@ npx wrangler deploy
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/agents/examples/slack-agent/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Incomplete by design: the official page links the base `SlackAgent` class (OAuth, request-signature verification, event routing) at `https://github.com/cloudflare/awesome-agents/blob/69963298b359ddd66331e8b3b378bb9ae666629f/agents/slack/src/slack.ts` instead of inlining it. This sample does not run until `src/slack.ts` is taken from that repository.
 - Corrected from the official docs: the page's migration declares `new_classes` (a legacy key-value-backed Durable Object), but Agents SDK classes need SQLite storage (`new_sqlite_classes`), which the page's own "Add conversation memory" snippet (`ctx.storage.kv`) also requires.
 - Corrected from the official docs: `normalizeForLLM` returned `role` as a plain `string`, which does not satisfy the OpenAI client's message type; return and input types are now `ChatCompletionMessageParam[]`.

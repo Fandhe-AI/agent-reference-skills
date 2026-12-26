@@ -30,7 +30,7 @@ export class Assistant extends DurableObject<Env> {
 				context,
 			);
 		},
-		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+		defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 	});
 
 	lifecycle = Lifecycle.install(this).use(this.harness);
@@ -154,7 +154,7 @@ Without a model, a session's prompts end unanswered until you set one. A run tha
 - Skills: `skills(sources)` from `agents/harness/pi` turns Agent Skills sources from `agents/skills` (Computer Workspace, R2, or manifest) into a Pi extension named `agents.skills` with `activate_skill`, `read_skill_resource`, and a `skills` section. It reads sources once when the factory builds it, so install it in an `async` factory. Tools match Think's, so a skill works in both, and in code mode a script's calls to them record the skill and file they read (see "Read what a code mode script called"). To run skill scripts give the model a shell or Workspace tool.
 - Waiting: a tool that waits for a person, a webhook, or another session can park instead of returning a result, and the Durable Object can hibernate while it waits (see "Tools that wait" below). A `beforeTool` hook can park a call until it is approved; an extension can group its tools in Pi's code mode with `namespace: { name, description, instructions }`.
 - More of Pi Durable (hooks like `hook(ToolTask, { beforeTool })`, durable custom tasks, wrapping extensions, per-conversation extensions, typed-document state): see the Pi Durable README at https://github.com/earendil-works/pi/tree/main/packages/durable.
-- Source: https://developers.cloudflare.com/agents/harnesses/pi/ and https://developers.cloudflare.com/agents/harnesses/pi/extensions/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/harnesses/pi/ and https://developers.cloudflare.com/agents/harnesses/pi/extensions/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - Placeholders: in the official "Trace runs" snippets, `models`, `model`, `sessionIdFor()` and `userId` are your own code.
 - Upgrading to Agents SDK 0.38: `ai()` throws a `TypeError` for model ids Pi AI 1.11 no longer lists (see [pi-ai.md](../models/pi-ai.md)). If you name a dropped model in a class field, the Durable Object fails to start. A Pi session keeps its model: a session set to a dropped model ends its next run with the reason `no_model` and its inputs settle `unanswered`, so call `session.setModel()` with a listed model.
 - Source: https://developers.cloudflare.com/changelog/post/2026-12-22-pi-harness-pi-1-11/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
@@ -531,7 +531,7 @@ function history(model: Model<Api>): ConversationInit {
 // In the Durable Object:
 const { session, created } = await this.harness.root({
 	agent: { instructions: "You are an editor." },
-	init: history(this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")),
+	init: history(this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214")),
 });
 if (!created) {
 	// The root already existed, so the history was not written.
@@ -659,7 +659,7 @@ harness = new PiHarness({
 			context,
 		);
 	},
-	defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017") },
+	defaults: { model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214") },
 });
 ```
 

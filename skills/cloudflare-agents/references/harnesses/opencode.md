@@ -29,7 +29,7 @@ export class Assistant extends DurableObject<Env> {
 				plugins: [this.ai.plugin, workerTools],
 			}),
 		defaults: {
-			model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017", {
+			model: this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214", {
 				reasoningEffort: "low",
 			}),
 			agent: "build",
@@ -89,8 +89,8 @@ npm i agents@latest @opencode/sdk@2 @opencode/plugin@2
 
 | Name | Type | Default | Description |
 |------|------|---------|-------------|
-| `@cf/...` | Workers AI | — | e.g. `this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1017")`. |
-| `<vendor>/<model>` | AI Gateway catalog | — | e.g. `this.ai("anthropic/claude-opus-5.5")`, spelled as in the model catalog. |
+| `@cf/...` | Workers AI | — | e.g. `this.ai("@cf/deepseek-ai/deepseek-v4.1-flash-1214")`. |
+| `<vendor>/<model>` | AI Gateway catalog | — | e.g. `this.ai("anthropic/claude-opus-5.6")`, spelled as in the model catalog. |
 | `dynamic/<route>` | AI Gateway dynamic route | — | e.g. `this.ai("dynamic/support")`; a route belongs to one gateway, so pass that gateway's `id` to `createAI`. |
 
 Any other id throws a `TypeError` on the line that names it. Model options include `reasoningEffort` and `limit: { context, output }` (defaults 128,000 context tokens and 8,192 output tokens).
@@ -123,7 +123,7 @@ Any other id throws a `TypeError` on the line that names it. Model options inclu
 - The `"demo"` object name is for illustration; choose an object name from an authenticated user or conversation. The example removes OpenCode's local tools (read, write, edit, patch, glob, grep, shell) because they are unsupported in a Worker; the harness does not run a shell on a host.
 - Remote MCP servers are registered through a plugin (`ctx.mcp.transform`). Only register MCP servers you trust: their tools become available to the model.
 - Distinction: this is a harness over a plain Durable Object, not the `Agent` base class (sibling agent-class category). Workers AI models come from the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); for a sandboxed execution environment use the cloudflare-sandbox-containers skill (sandbox; https://developers.cloudflare.com/sandbox/).
-- Source: https://developers.cloudflare.com/agents/harnesses/opencode/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/harnesses/opencode/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - OpenCode itself (CLI, configuration, plugins, `@opencode/sdk/workerd`, HTTP API) is covered by the opencode and opencode-build skills; this page only covers the Cloudflare Agents harness integration.
 
 ### Worker-safe tool plugin (src/worker-tools.ts)

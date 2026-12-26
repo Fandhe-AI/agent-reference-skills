@@ -353,6 +353,32 @@ export default {
 
 `ingest()` rejects the call if any span is not an agent span or if agent tracing is not turned on for your account.
 
+### MCP tool calls
+
+Agent traces can show a product logo or the MCP icon on a tool call, along with the MCP server's host and why the call failed.
+
+With `agents` 0.38.1 or later, tools that call a server through [`MCPClientManager`](https://developers.cloudflare.com/agents/runtime/capabilities/mcp-client-manager/) record this automatically when you use the AI SDK, Think, or Pi.
+
+For a custom harness, add these [OpenTelemetry MCP attributes](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/mcp/README.md) to the `execute_tool` span. Do not create a separate span for the MCP request, because it appears as a second tool call.
+
+| Attribute         | Value                                           |
+| ----------------- | ----------------------------------------------- |
+| `mcp.method.name` | `tools/call`                                    |
+| `server.address`  | The MCP server's host, such as `mcp.linear.app` |
+
+Set both. Without an MCP attribute such as `mcp.method.name`, the dashboard ignores `server.address`. Hosts it does not recognize show the MCP icon.
+
+If the call fails, set the span status to error and add `error.type`:
+
+| Failure                              | Attributes                                                           |
+| ------------------------------------ | -------------------------------------------------------------------- |
+| The tool returned `isError: true`    | `error.type` set to `tool_error`                                     |
+| The server returned a JSON-RPC error | `error.type` and `rpc.status_code` set to the code, such as `-32602` |
+| The call was cancelled               | `error.type` set to `cancelled`                                      |
+| Authentication failed                | `error.type`, and `cloudflare.mcp.outcome` set to `auth_failed`      |
+
+If your harness renames tools before giving them to the model, keep the renamed tool in `gen_ai.tool.name` and set `cloudflare.mcp.tool.name` to the server's own name for it. The dashboard shows the server's name.
+
 ### View, sample, and export
 
 - Open the Agents tab in the Cloudflare dashboard. The overview shows each agent's model, session count, runs, and total token usage. A trace can be inspected as Activity (session replay; what appears depends on content recording settings) or Timeline (trace waterfall). Session replay does not display images.
@@ -448,7 +474,7 @@ Add these to the `invoke_agent` and `chat` spans. Add `gen_ai.request.model`, `g
 - Pricing: agent traces are billed under Cloudflare Observability pricing and count toward your account's shared ingestion and storage allowances. Traces have seven-day retention.
 - Limitations: use agent traces for debugging and observability; they are not a complete or lossless record of a conversation. Payload data is subject to span size limits (long messages, reasoning, tool definitions, arguments, and results may be truncated; limits may change). The `otlp` binding accepts agent spans only; send other custom spans with the Workers custom spans API.
 - Workers traces and observability configuration themselves: cloudflare-workers / cloudflare-wrangler.
-- Source: https://developers.cloudflare.com/agents/runtime/observability/tracing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/runtime/observability/tracing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - Source: https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
 - Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.0 (release notes, fetched 2026-12-23)
 

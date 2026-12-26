@@ -64,7 +64,7 @@ export class ReportAgent extends DurableObject<Env> {
 		try {
 			const ai = createAI({ binding: this.env.AI });
 			const result = streamText({
-				model: ai("anthropic/claude-opus-5.5"),
+				model: ai("anthropic/claude-opus-5.6"),
 				prompt,
 			});
 			for await (const text of result.textStream) {
@@ -201,7 +201,7 @@ Read and manage:
 - Adapted from the official docs: the example no longer uses a fixed `report` stream ID. With a fixed ID, a POST after completion would get 202 but `open()` would throw `StreamClosedError` (GET would keep returning the old result), and a second POST during generation would share one stream between two generators. `open()` now runs before the 202 so a failure is reported (409), and GET requires and checks the `id` via `status(id)`.
 - A second `Streams` takes an experimental `name` (`new Streams({ name: "audit" })`) to keep its streams apart: each instance has its own streams, stream IDs and tags, and `open()`, `read()`, `status()`, `list()` and `delete()` see only their own. A name must start with a lowercase letter followed by up to 31 lowercase letters, digits or hyphens; two instances with the same name in one object throw at install. The unnamed `Streams` keeps its tables.
 - `AIChatAgent` and Think store each in-progress reply in `Streams`. To add it to an `Agent`, construct it as a field and `this.lifecycle.use()` it in the constructor.
-- Source: https://developers.cloudflare.com/agents/runtime/capabilities/streams/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/runtime/capabilities/streams/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

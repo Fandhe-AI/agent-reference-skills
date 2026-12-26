@@ -180,13 +180,13 @@ const workersAi = streamText({
 
 const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
 const viaOpenAI = streamText({
-	model: openai.chat("gpt-4o"),
+	model: openai.chat("gpt-6.2-sol"),
 	messages: await convertToModelMessages(this.messages),
 });
 
 const anthropic = createAnthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
 const viaAnthropic = streamText({
-	model: anthropic("claude-sonnet-4-20250514"),
+	model: anthropic("claude-sonnet-5-6"),
 	messages: await convertToModelMessages(this.messages),
 });
 ```
@@ -439,14 +439,14 @@ Streaming and storage controls:
 - Large messages: a message larger than one SQLite row value (7.9 MB of serialized JSON) is split across rows and read back byte for byte, so a large tool output is kept whole; nothing is compacted or truncated and there is no `metadata.compactedToolOutputs`. A single streamed chunk larger than 1.9 MB of serialized JSON still reaches connected clients live but is left out of stream replay, so a client that reconnects mid-stream gets the finished message instead of that chunk. Earlier versions compacted rows at roughly 1.8 MB (tool output summary, then text truncation).
 - `maxPersistedMessages` and `pruneMessages()` are independent controls for storage and LLM context; large messages are split across rows automatically.
 - Reconcile tool calls across transcript updates: when a client resubmits a transcript, `AIChatAgent` reconciles assistant messages against server state before storing them, which keeps tool results attached to the right turn when a provider reuses a `toolCallId`. Custom chat hosts can use `reconcileMessages()` from `agents/chat`, which matches messages against server rows one-to-one and checks the tool name and input as well as the call ID. It replaces `resolveToolMergeId()`, which is removed because its conversation-wide lookup could match the wrong turn when call IDs repeat. `agents/chat` exports are not kept between releases (see [chat-agents.md](./chat-agents.md)).
-- Providers: the server decides the model, the client need not change. Keys come from `this.env` secrets (`wrangler secret put OPENAI_API_KEY`), never from code. Model IDs (`gpt-4o`, `claude-sonnet-4-20250514`, `@cf/zai-org/glm-4.7-flash`) are verbatim from the source.
+- Providers: the server decides the model, the client need not change. Keys come from `this.env` secrets (`wrangler secret put OPENAI_API_KEY`), never from code. Model IDs (`gpt-6.2-sol`, `claude-sonnet-5-6`, `@cf/zai-org/glm-4.7-flash`) are verbatim from the source.
 - Multiple middlewares compose in order: `[first, second]` applies as `first(second(model))`. The guardrail example's `wrapGenerate` only intercepts non-streaming generation (e.g. `generateObject`/`generateText`); `streamText` uses `wrapStream`, so that middleware as written would not redact streamed output. This is a caveat on the source example, not a change to it.
 - `ToolLoopAgent` is for in-process subagents, not a replacement for `streamText` in `onChatMessage` (which needs `this.env`, `this.messages`, `options.body`). The research agent has its own token budget; only the summary returns to the parent. Durable Object sub-agents are in [sub-agents.md](./sub-agents.md) and retained streaming tools in [agent-tools.md](./agent-tools.md).
 - Each `yield` from an async-generator `execute` updates the client tool part with `preliminary: true`; the last yielded value is the final output.
 - AI SDK concepts (`prepareStep`, `wrapLanguageModel`, `generateObject`, `ToolLoopAgent`, preliminary tool results) belong to the vercel-ai-sdk skill.
 - Placeholders (defined elsewhere in an application): `pruneMessages` (exported by `ai`), `agent`, `getToken`, `ai`, `cheapModel`, `expensiveModel`, `searchTool`, `analyzeTool`, `summarizeTool`, `baseModel`, `myModel`, `researchModel`, `orchestratorModel`, `webSearchTool`.
 - The snippets are consecutive excerpts, not one file; JS variants from the source are omitted.
-- Source: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

@@ -15,7 +15,7 @@ type MyConfig = { modelTier: "fast" | "capable"; theme: string };
 
 const MODELS = {
 	fast: "@cf/qwen/qwen3.8-27b",
-	capable: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+	capable: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 } as const;
 
 export class MyAgent extends Think<Env> {
@@ -121,7 +121,7 @@ export class MyAgent extends Think<Env> {
 - Source inconsistency: the `contextOverflow` row above does not mention `classifyChatError`, while think-recovery.md (official recovery page) states that both overflow layers require `classifyChatError` because Think ships no provider-specific matching in core. `@cloudflare/think` 0.25.1 types (`ContextOverflowConfig`) say the same: the app maps the error through `classifyChatError()`, with `defaultContextOverflowClassifier` as the opt-in default. Treat `classifyChatError` as required for overflow recovery.
 - Source inconsistency: `fetchTools` is typed `false | Omit<CreateFetchToolsOptions, "workspace" | "onEvent">` in `@cloudflare/think` 0.25.1, so the row above shows `false \| object`; the official table lists only the `false` default, and think-tools.md passes `{ allowlist, bindings }`.
 - Source inconsistency: this page lists `getScheduledTasksScope()` as `"root"` by default (top-level agent only), while the official scheduled-tasks page (think-scheduled-tasks-workflows.md) says a declaring sub-agent arms its own tasks. Both are kept verbatim; a sub-agent arms its own tasks only when `getScheduledTasksScope()` returns `"all"`, per this page.
-- Source: https://developers.cloudflare.com/agents/harnesses/think/configuration/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/harnesses/think/configuration/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - Distinction: `Agent` state and `@callable` are documented in the sibling agent-class category; model selection for Workers AI is in the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/).
 
 ## Related

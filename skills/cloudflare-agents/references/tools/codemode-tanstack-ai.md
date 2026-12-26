@@ -68,7 +68,7 @@ function startChat(env: Env, prompt: string) {
 	});
 
 	return chat({
-		adapter: openaiText("gpt-4o"),
+		adapter: openaiText("gpt-6.2-sol"),
 		messages: [{ role: "user", content: prompt }],
 		tools: [codeTool],
 	});
@@ -101,6 +101,7 @@ async () => {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/agents/tools/codemode/tanstack-ai/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Use distinct namespace names when combining tool groups. Without a name, tools appear as `codemode.get_weather()`.
 - Approvals: this integration does not pause for TanStack AI approvals. `tanstackTools()` excludes any tool whose `needsApproval` is `true` or a function (not in types, cannot run); `needsApproval: false` stays available. The durable runtime's `requiresApproval` flow is not used here.
 - Generated code runs in the isolated executor sandbox (see [How Code Mode works](./codemode-how-it-works.md)). TanStack AI itself is covered by other skills where present (`toolDefinition` semantics are TanStack AI's, not this SDK's). The example hard-codes the OpenAI adapter and the model name; supply provider keys via secrets.

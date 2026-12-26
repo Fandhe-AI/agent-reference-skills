@@ -60,7 +60,7 @@ export class WriterAgent extends Agent<Env> {
 	async write(stream: StreamingResponse, prompt: string) {
 		const ai = createAI({ binding: this.env.AI });
 		const result = streamText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			prompt,
 		});
 		for await (const text of result.textStream) {
@@ -114,6 +114,7 @@ export default defineConfig({
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/agents/agent-class/callable-methods/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Any connected client can call a callable method; treat arguments as untrusted input.
 - `agent.call("increment", [1])` is the untyped equivalent; a throwing method rejects the client promise with the error message.
 - Callables are for clients outside your Worker. From a Worker or another Agent, use Durable Object RPC through a `getAgentByName()` stub (no decorator).
