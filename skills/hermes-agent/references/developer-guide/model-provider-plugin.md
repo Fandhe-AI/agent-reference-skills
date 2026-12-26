@@ -94,7 +94,7 @@ Declarative PKCE: `OAuthPKCEConfig(client_id, authorize_url, token_url, scopes, 
 - A user override of a built-in name also rewrites the `PROVIDER_REGISTRY` row (`base_url` to `inference_base_url`, non-URL `env_vars` to `api_key_env_vars`, final `*_BASE_URL` to `base_url_env_var`); `kimi-coding`, `kimi-coding-cn`, `zai` keep bespoke resolution (`copilot` removed from this list in v0.23.1).
 - `model_capabilities` precedence: user `model_overrides.<provider>.<model>` > plugin declaration > catalog > `_default`; restart Hermes after editing.
 - `api_mode` selection order: user `model.api_mode`, OpenCode per-model dispatch, URL auto-detection, profile `api_mode`, default `chat_completions`. Register your own dialect with `agent.transports.register_transport("mydialect", MyDialectTransport)`.
-- `fetch_account_usage` runs under a 10 s deadline (`PLUGIN_USAGE_HOOK_DEADLINE_S`); built-in usage fetchers always take precedence. Return `agent.account_usage.AccountUsageSnapshot`.
+- `fetch_account_usage` runs under a 10 s deadline (`PLUGIN_USAGE_HOOK_DEADLINE_S`); built-in usage fetchers always take precedence. Return a `hermes_sdk.models.AccountUsage` or the shared `agent.account_usage.AccountUsageSnapshot`.
 - `auth_handler(action, args)` with actions `add` / `status` / `logout` / `refresh`: truthy = handled, falsy = built-in path; a non-api-key profile without `auth_handler` makes `hermes auth add <name>` fail with "ships no auth_handler". `refresh_credential(entry)` returns rotated values or `None`; raise `AuthError(..., relogin_required=True)` for a dead grant (row marked DEAD); other exceptions are transient. It runs under the shared `auth.json` lock and a peer's rotation is adopted first.
 - `classify_api_error(error, *, status_code, error_code, message, body, model)` returns `{"reason": ..., "retryable", "should_compress", "should_rotate_credential", "should_fallback", "error_context"}` or `None`.
 - `model-providers` is the folder from step 2, so `hermes plugins install` refuses a plugin whose own name is `model-providers` (any letter case), except a re-install of an existing install of that name from its recorded source.
@@ -105,7 +105,9 @@ Declarative PKCE: `OAuthPKCEConfig(client_id, authorize_url, token_url, scopes, 
 - Pip distribution: entry point group `hermes_agent.plugins`; opt-in via `plugins.enabled`; lowest precedence (bundled and `$HERMES_HOME` profiles of the same name win).
 - Testing: point `HERMES_HOME` at a scratch directory, then `hermes -z "hello" --provider my-provider -m some-model`; verify via `hermes doctor`.
 - Reference plugins: `openrouter`, `gemini`, `kimi-coding`, `qwen-oauth`, `nous`, `custom`, `bedrock`.
-- Source: https://hermesagent.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: `register_provider` is deprecated for new Python plugins; use `plugin.provider(...)` or `plugin.model_provider(factory)` with `ModelProvider` or `ProviderProfile` (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API.
+- v1.1.1 profile fields: `request_timeout_seconds` / `stale_timeout_seconds` (default `None`) give defaults for `providers.<name>.request_timeout_seconds` / `stale_timeout_seconds`; the user's setting wins (and a run budget caps the stale timeout).
+- Source: https://hermesagent.com/docs/developer-guide/model-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 
@@ -253,7 +255,7 @@ The fields and hooks that the official page lists, in declaration order. The pag
 | `build_client_kwargs_extras()` | OpenAI-client kwargs defaults (explicit settings win; no I/O) | `{}` |
 | `default_vision_model()` | Provider's default vision model id | `None` |
 | `get_model_context_length()` | Provider-qualified context bound; explicit user overrides win | `None` |
-| `get_usage_cost()` | `CostResult` from canonical usage (estimates are never `actual`) | `None` |
+| `get_usage_cost()` | `hermes_sdk.models.UsageCost` (or `CostResult`) from canonical usage (estimates are never `actual`) | `None` |
 | `get_max_tokens()` | Per-model max_tokens cap when the user set none | `default_max_tokens` |
 | `supported_reasoning_efforts()` | Effort vocabulary for a model: `None` unknown, `()` none, tuple = clamp; no I/O | `None` |
 | `api_mode_for_model()` | Wire this provider serves a model on; `api_key` given only at resolution time | `None` (static `api_mode`) |

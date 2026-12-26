@@ -92,7 +92,8 @@ Response helpers:
 - Base64 output: `save_b64_image(b64, prefix=..., extension="png")` writes to `$HERMES_HOME/cache/images/` and returns an absolute `Path`; pass `str(path)` as `image=`. URLs and absolute paths are both delivered by the gateway.
 - User plugins with the same `name` as a bundled one override it (last-writer-wins).
 - Reference implementations: `plugins/image_gen/openai/` (gpt-image-2 tiers as virtual model IDs), `xai/` (Grok Imagine, URL output), `openai-codex/` (Codex OAuth token, plain `httpx`).
-- Source: https://hermesagent.com/docs/developer-guide/image-gen-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; `thinking` and `resolution` creative controls added since v0.22.2)
+- v1.1.1: `ctx.register_image_gen_provider` is deprecated for new Python plugins; use `plugin.provider(...)` with `ImageGenProvider` (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API.
+- Source: https://hermesagent.com/docs/developer-guide/image-gen-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; `thinking` and `resolution` creative controls added since v0.22.2; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 

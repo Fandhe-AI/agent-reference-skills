@@ -47,7 +47,8 @@ Status codes: 202 accepted / deduped, 200 validation handshake (echoes token), 4
 - Needs Microsoft Graph application credentials and a public HTTPS URL (Graph does not call private endpoints); terminate TLS at a reverse proxy since the listener speaks plain HTTP.
 - Binding `0.0.0.0`, `::` or a LAN IP without `allowed_source_cidrs` is refused at startup; review Microsoft's published IP ranges quarterly.
 - Distinct from the `teams` platform (a chat bot users type to).
-- Source: https://hermesagent.com/docs/user-guide/messaging/msgraph-webhook (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1 `platforms.msgraph_webhook.extra.prompt` (unset: the whole notification as JSON): template with `{resource}`, `{change_type}`, `{subscription_id}` and dotted `{notification.resourceData}` placeholders; the JSON arrives whole up to 100,000 characters, then is cut with a visible marker.
+- Source: https://hermesagent.com/docs/user-guide/messaging/msgraph-webhook (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 

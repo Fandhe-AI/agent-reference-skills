@@ -80,7 +80,8 @@ browser:
 - `name` must be lowercase and stable (it is a user-written config value). `is_available()` runs at tool registration and on every `hermes tools` paint.
 - A backend that cannot be selected and configured through `hermes tools` is not done.
 - Reference implementations under `plugins/browser/`: `firecrawl` (simplest), `browser_use`, `browserbase` (stealth/proxy/keep-alive flags).
-- Source: https://hermesagent.com/docs/developer-guide/browser-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1: `ctx.register_browser_provider` is deprecated for new Python plugins; use `plugin.provider(...)` with `BrowserProvider` (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API.
+- Source: https://hermesagent.com/docs/developer-guide/browser-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 

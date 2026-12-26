@@ -111,9 +111,10 @@ Trust levels: `builtin`, `official` (`optional-skills/`), `trusted` (openai/skil
 - Inline shell snippets (`` !`cmd` ``) are off by default; enable with `skills.inline_shell: true` and `skills.inline_shell_timeout`. Output is capped at 4000 characters, snippets run without approval, and community hub installs never auto-execute them. Disable token substitution with `skills.template_vars: false`.
 - Placement: `skills/` for broadly useful, `optional-skills/` for official but niche, Skills Hub / tap for community.
 - Installing a skill with a `blueprint:` block registers a suggested cron job (opt-in) reviewed via `/suggestions` (`accept N`, `dismiss N`, `catalog`). Sources: `catalog`, `blueprint`, `usage`, `integration`. Accepting calls `cron.jobs.create_job`; suggestions never auto-create jobs.
-- The hub scanner checks data exfiltration, prompt injection, destructive commands and shell injection. External sources: GitHub identifiers, `skills.sh` identifiers, `/.well-known/skills/index.json` endpoints.
+- The hub scanner checks data exfiltration, prompt injection, destructive commands and shell injection. External sources: GitHub identifiers and `/.well-known/skills/index.json` endpoints.
 - `fallback_for_*` use case: a skill that works around a missing primary tool, e.g. a curl-based search skill with `fallback_for_tools: [web_search]` shows only when the `web_search` tool is disabled (v0.22.2 used a `duckduckgo-search` example tied to an unconfigured API key).
-- Source: https://hermesagent.com/docs/developer-guide/creating-skills (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1: the `skills.sh` directory and ClawHub are excluded. Hermes refuses to search, browse, install, inspect or update from them, so skills.sh identifiers (`skills-sh/...`) no longer install. Publish to a GitHub repository instead; a plain `owner/repo/skill` identifier resolves via GitHub.
+- Source: https://hermesagent.com/docs/developer-guide/creating-skills (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

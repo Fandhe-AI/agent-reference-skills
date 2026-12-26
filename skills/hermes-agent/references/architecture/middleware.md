@@ -50,7 +50,8 @@ Execution order:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/middleware (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1: `ctx.register_middleware` is deprecated for new Python plugins; use `@plugin.middleware(...)` with the middleware targets (see the [Python SDK guide](../developer-guide/python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API.
+- Source: https://hermesagent.com/docs/developer-guide/middleware (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - As with hooks, a middleware callback without `**kwargs` receives only the fields its signature names, so a field added to the payload later does not break it.
 - Middleware only runs for enabled plugins: `hermes plugins enable <plugin-name>`. For isolated testing use one `HERMES_HOME` for enablement and the run:
 

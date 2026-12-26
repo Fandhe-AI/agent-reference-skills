@@ -86,7 +86,8 @@ Trust gate (config under `plugins.entries.<plugin-id>.llm`):
 - `inherit_from` names a built-in auxiliary task the model picker lists (`compression`, `mcp`, `vision`, `curator`, ...), `background_review`, or a task your plugin (or one loaded before it) already registered; other core `auxiliary.*` blocks are not bases. The slot's route (`provider`, `model`, `base_url`, `api_key`, `api_mode`, the key env, `reasoning_effort`, `extra_body`, `fallback_chain`) carries over only when the operator sets `allow_task_override` for your plugin (`plugins.entries.<plugin>.llm.allow_task_override: true`); without it the task inherits the slot's other settings (such as `timeout`) and runs on its own route (your `defaults`, else the active main model). A chain counts as its root: inheriting another plugin's task that inherits a built-in slot carries the route only when your plugin holds the grant too.
 - Every call runs against the user's paid provider; avoid unbounded loops.
 - Plugin id is the manifest `name:` for flat plugins, or the path-derived key for nested plugins (`image_gen/openai`).
-- Source: https://hermesagent.com/docs/developer-guide/plugin-llm-access (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1: `ctx.llm` is deprecated for new Python plugins; use `services.llm` (`LlmService`) (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API. `ctx.side_question` and `ctx.fork_session` have no SDK equivalent; a plugin that needs them stays on this API.
+- Source: https://hermesagent.com/docs/developer-guide/plugin-llm-access (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### From the plugin's frontend: a plugin RPC method (new since v0.22.2)
 
