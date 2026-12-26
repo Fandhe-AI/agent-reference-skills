@@ -80,7 +80,7 @@ Cargo profile options highlighted by the page (not a complete reference):
 - It does not account for ACLs added dynamically at runtime.
 - Under the hood, `tauri-cli` communicates with `tauri-build` and the build scripts of `tauri` and `tauri-plugin` through the environment variable `REMOVE_UNUSED_COMMANDS` (set to the project directory, usually `src-tauri`) so they generate a list of allowed commands from the ACL, which the `generate_handler` macro uses. This is an implementation detail with no stability guarantee.
 - The source omits the `cargo-features` declaration that nightly Cargo requires for `rustflags` in a profile (`profile-rustflags`). `profile.trim-paths` was stabilized in Rust 1.101.0 (https://github.com/rust-lang/rust/releases/tag/1.101.0); older toolchains do not accept it without `cargo-features = ["trim-paths"]` on nightly.
-- Source: https://v2.tauri.app/concept/size/ (tauri-docs `dd740a7`, fetched 2026-12-26).
+- Source (the `trim-paths` line): https://v2.tauri.app/concept/size/ (tauri-docs `dd740a7`, fetched 2026-12-26).
 - Tauri capabilities / permissions (ACL) are Tauri's own system, unrelated to Claude Code permissions (anthropic-claude-code-admin) or MCP capabilities (mcp-spec). Cargo profiles themselves are covered by the rust skill.
 
 ## Related

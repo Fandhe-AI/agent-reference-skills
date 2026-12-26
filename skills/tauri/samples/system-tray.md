@@ -167,24 +167,24 @@ or bytes to it needs the `image-png` or `image-ico` feature of the `tauri` crate
 
 Rust
 
-Adapted (not in the official docs): the `# ` prefix of the hidden wrapper lines in the source block is removed so the `fn setup` wrapper is visible.
+Adapted (not in the official docs): the `# ` prefix of the hidden wrapper lines in the source block is removed so the `fn setup` wrapper is visible, and the function body is indented.
 
 ```rust
 use tauri::tray::TrayIconBuilder;
 
 fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
-// when creating the tray
-TrayIconBuilder::with_id("main-tray")
-  .icon(app.default_window_icon().unwrap().clone())
-  .build(app)?;
+  // when creating the tray
+  TrayIconBuilder::with_id("main-tray")
+    .icon(app.default_window_icon().unwrap().clone())
+    .build(app)?;
 
-// later, anywhere you have access to the app or an `AppHandle`
-if let Some(tray) = app.tray_by_id("main-tray") {
-  tray.set_icon(Some(tauri::include_image!("./icons/icon.png")))?;
-  tray.set_tooltip(Some("3 unread messages"))?; // not supported on Linux
-  tray.set_title(Some("3"))?; // not supported on Windows
-}
-Ok(())
+  // later, anywhere you have access to the app or an `AppHandle`
+  if let Some(tray) = app.tray_by_id("main-tray") {
+    tray.set_icon(Some(tauri::include_image!("./icons/icon.png")))?;
+    tray.set_tooltip(Some("3 unread messages"))?; // not supported on Linux
+    tray.set_title(Some("3"))?; // not supported on Windows
+  }
+  Ok(())
 }
 ```
 
@@ -201,6 +201,6 @@ reference to the item and update it, as shown in
 - Linux: tray mouse events (click, double click, enter, move, leave) are not emitted, although the icon is shown and a right click still shows the context menu.
 - The official page uses `menuOnLeftClick`, which is deprecated in @tauri-apps/api 2.2.0 in favor of `showMenuOnLeftClick`.
 - The Rust and JavaScript blocks above are the official page's separate snippets combined into one per language for the menu case; the tray-event snippets are verbatim.
-- Adapted: in the Rust block of "Update the Tray at Runtime", the `# ` prefix of the source's hidden wrapper lines is removed.
+- Adapted: in the Rust block of "Update the Tray at Runtime", the `# ` prefix of the source's hidden wrapper lines is removed and the function body is indented.
 - `setTooltip` is not supported on Linux and `setTitle` is not supported on Windows (see "Update the Tray at Runtime").
 - Source (Update the Tray at Runtime): https://v2.tauri.app/learn/system-tray/ (tauri-docs `dd740a7`, fetched 2026-12-26).
