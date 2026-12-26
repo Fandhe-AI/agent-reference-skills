@@ -9,7 +9,7 @@
 | Elysia Integration | Mount the Better Auth handler on Elysia (Bun server) and expose `user`/`session` via `macro` + `resolve`. | [elysia.md](./elysia.md) |
 | Email & Password Authentication | Sign up and sign in users with email and password credentials. | [email-password-auth.md](./email-password-auth.md) |
 | Email Verification | Send and verify email confirmation links for new user accounts. | [email-verification.md](./email-verification.md) |
-| Encore Integration | Mount Better Auth on an Encore.ts raw endpoint and validate sessions inside an Encore auth handler/gateway. | [encore.md](./encore.md) |
+| Encore Integration | Route Better Auth requests through an Express 5 app on the Encore Cloud SDK and protect a route with the session. | [encore.md](./encore.md) |
 | Expo Integration | Add the Expo server plugin and the matching client plugin so React Native apps get secure-storage sessions and deep-link OAuth. | [expo.md](./expo.md) |
 | Express Integration | Mount the handler with `toNodeHandler` on a catch-all route, and retrieve sessions with `fromNodeHeaders`. | [express.md](./express.md) |
 | Fastify Integration | Bridge Fastify's request/reply to the Fetch API `Request`/`Response` that `auth.handler` expects. | [fastify.md](./fastify.md) |

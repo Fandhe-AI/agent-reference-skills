@@ -1,48 +1,91 @@
 # Encore Integration
 
-Mount Better Auth on an Encore.ts raw endpoint and validate sessions inside an Encore auth handler/gateway.
+Route `/api/auth/*` through an Express 5 app on the Encore Cloud SDK and protect a `/profile` route with the session cookie.
 
-```ts
-// auth/handler.ts — catch-all raw endpoint
-import { api } from "encore.dev/api";
-import { toNodeHandler } from "better-auth/node";
-import { auth } from "./auth";
-
-export const authHandler = api.raw(
-  { expose: true, path: "/api/auth/*path", method: "*" },
-  toNodeHandler(auth),
-);
+```bash
+mkdir encore-auth && cd encore-auth
+npm init -y
+npm pkg set type=module
+npm install better-auth express@5
+npm install -D @types/express@5 @types/node
 ```
 
+```bash
+npm install @encore.dev/sdk
+encore app init
+```
+
+`auth.ts`:
+
 ```ts
-// auth/gateway.ts — validate sessions for Encore's built-in auth handler pattern
-import { APIError, Gateway, Header } from "encore.dev/api";
-import { authHandler } from "encore.dev/auth";
-import { auth } from "./auth";
+import { DatabaseSync } from "node:sqlite";
+import { betterAuth } from "better-auth";
 
-interface AuthParams {
-  authorization: Header<"Authorization">;
-  cookie: Header<"Cookie">;
+export const auth = betterAuth({
+  baseURL: "http://api.localhost:4000",
+  database: new DatabaseSync("auth.sqlite"),
+  emailAndPassword: { enabled: true },
+});
+```
+
+`encore.gateway.json`:
+
+```json
+{
+  "name": "api"
 }
+```
 
-const handler = authHandler(async (params: AuthParams) => {
-  const headers = new Headers();
-  if (params.authorization) headers.set("Authorization", params.authorization);
-  if (params.cookie) headers.set("Cookie", params.cookie);
+`encore.service.json`:
 
-  const session = await auth.api.getSession({ headers });
-  if (!session?.user) throw APIError.unauthenticated("invalid session");
+```json
+{
+  "name": "accounts",
+  "lang": "typescript",
+  "entry": "server.ts",
+  "api": {
+    "specs": [{ "name": "accounts", "type": "http", "prefix": "/" }],
+    "expose": [
+      { "gateway": "api", "path": "/api/auth/{*rest}" },
+      { "gateway": "api", "path": "/profile" }
+    ]
+  }
+}
+```
 
-  return { userID: session.user.id, email: session.user.email, name: session.user.name };
+`server.ts`:
+
+```ts
+import { run } from "@encore.dev/sdk";
+import { fromNodeHeaders, toNodeHandler } from "better-auth/node";
+import express from "express";
+import { auth } from "./auth.ts";
+
+const app = express();
+
+app.all("/api/auth/*splat", toNodeHandler(auth));
+app.use(express.json());
+
+app.get("/profile", async (req, res) => {
+  const session = await auth.api.getSession({
+    headers: fromNodeHeaders(req.headers),
+  });
+
+  if (!session?.user) {
+    res.sendStatus(401);
+    return;
+  }
+
+  res.json({ id: session.user.id, email: session.user.email });
 });
 
-export const gateway = new Gateway({ authHandler: handler });
+await run(app);
 ```
 
 ## Notes
 
-- Not yet updated: the official page was rewritten in 1.7.32 around Express 5 on the Encore Cloud SDK; this page shows the earlier approach. See https://www.better-auth.com/docs/integrations/encore
-- `api.raw()` gives Node.js request/response types; `toNodeHandler` from `better-auth/node` bridges them to Better Auth's Web API handler
-- Configure `global_cors.allow_origins_with_credentials` in `encore.app` so cross-origin cookies are accepted
-- Add cross-origin frontends to `trustedOrigins` in the Better Auth config
-- Protect any endpoint by adding `auth: true` and reading `getAuthData()` from `~encore/auth`
+- Source: https://www.better-auth.com/docs/integrations/encore (better-auth v1.7.32 docs)
+- The two JSON files are `encore.gateway.json` and `encore.service.json`, placed next to `encore.app.json`; the gateway is named `api`, so the default local URL is `http://api.localhost:4000`
+- Mount `toNodeHandler(auth)` before `express.json()` so Better Auth can read the request body
+- For the SQLite example, set `BETTER_AUTH_SECRET`, create the tables with `npx auth@latest migrate`, then start with `encore run` in the same shell (see references/integrations/encore.md)
+- For a frontend on another origin, add it to `trustedOrigins` and allow credentials in the gateway CORS policy
