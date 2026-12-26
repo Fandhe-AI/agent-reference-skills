@@ -29,6 +29,22 @@ let request = new Request(input, options)
 - `input` string | Request: either a string that contains a URL, or an existing `Request` object.
 - `options` options (optional): settings to apply to the `Request`.
 
+To change the URL or headers of an incoming request (calling `request.headers.set()` on it throws a `TypeError`), use `new Request(request)` to keep the URL, `new Request(url, request)` to change the URL and keep the method, headers, redirect mode, `cache` mode and `cf` properties (both share the body stream), or a URL string with a plain `RequestInit` to choose what to forward (`cf` and `cache` are not inherited). Construct the new request before reading the original body:
+
+```ts
+export default {
+	async fetch(request): Promise<Response> {
+		const originalUrl = new URL(request.url);
+		const targetUrl = new URL(originalUrl);
+		targetUrl.hostname = "api.example.com";
+
+		const forwardedRequest = new Request(targetUrl.toString(), request);
+		forwardedRequest.headers.set("X-Forwarded-Host", originalUrl.host);
+		return fetch(forwardedRequest);
+	},
+} satisfies ExportedHandler;
+```
+
 ## Options / Props
 
 ### Constructor `options`
@@ -66,6 +82,7 @@ Invalid or incorrectly-named keys in the `cf` object will be silently ignored. C
 | `cacheTtlByStatus` | `{ [key: string]: number }` | A version of `cacheTtl` which chooses a TTL based on the response's status code. If the response to this request has a status code that matches, Cloudflare will cache for the instructed time and override cache instructives sent by the origin. For example: `{ "200-299": 86400, "404": 1, "500-599": 0 }`. The value can be any integer, including zero and negative integers. A value of `0` indicates that the cache asset expires immediately. Any negative value instructs Cloudflare not to cache at all. This option applies to `GET` and `HEAD` request methods only. |
 | `originRangeRequests` | `string` | Turns Origin Range Requests `on` or `off` for a single `fetch()` request; takes precedence over a Cache Rule. On Enterprise plans such requests have a default cacheable size limit of 200 GB. Ignored when you fetch a hostname on another Cloudflare zone. |
 | `vary` | `RequestInitCfPropertiesVary` | Controls how Cloudflare caches origin responses with a `Vary` header for a single `fetch()` request. If both `cf.vary` and Cache Rules Vary apply, `cf.vary` takes precedence for this subrequest. |
+| `grpcWeb` | `"passthrough"` \| `"convert"` | Controls whether Cloudflare converts an outbound gRPC-Web request to native gRPC. Default `"passthrough"` for a Worker handling an ordinary HTTP request; the `auto_grpc_convert` compatibility flag changes it to `"convert"`. See [grpc.md](./grpc.md). |
 | `image` | Object \| null | Enables Image Resizing for this request. The possible values are described in "Transform images via Workers" documentation. |
 | `polish` | `string` | Sets Polish mode. The possible values are `lossy`, `lossless` or `off`. |
 | `resolveOverride` | `string` | Directs the request to an alternate origin server by overriding the DNS lookup. The value specifies an alternate hostname which will be used when determining the origin IP address, instead of using the hostname specified in the URL. The `Host` header of the request will still match what is in the URL. `resolveOverride` will only take effect if both the URL host and the host specified by `resolveOverride` are within your zone; otherwise the option will be ignored for security reasons. To direct a request to a host outside your zone (while keeping the `Host` header pointing within your zone), first create a CNAME record within your zone pointing to the outside host, and then set `resolveOverride` to point at the CNAME record. For security reasons, it is not possible to set the `Host` header to specify a host outside of your zone unless the request is actually being sent to that host. |
@@ -253,7 +270,7 @@ Adapted (not in the official docs): `writer.end()` replaced with `writer.close()
 ```
 
 - Corrected from the official docs: the official `FixedLengthStream` example calls `writer.end()`, but `WritableStreamDefaultWriter` has no `end()` method (it would throw a TypeError); changed to `writer.close()`.
-- Source: https://developers.cloudflare.com/workers/runtime-apis/request/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/request/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

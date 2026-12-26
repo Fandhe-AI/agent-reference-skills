@@ -106,10 +106,11 @@ export default {
 - The cache belongs to the Worker, not a domain: `api.example.com`, `api.example.net`, `workers.dev`, and service bindings share one cache. For per-hostname/tenant content, pass the tenant identifier via `ctx.props` from a gateway.
 - Service binding `fetch()` URLs: the hostname is a placeholder and ignored; only path and query string (plus entrypoint and `ctx.props`) count.
 - Multi-tenant caution: authentication via a custom header is not part of the key, so callers can receive each other's responses; move it into `ctx.props` (or rely on automatic bypass for `Set-Cookie` / `Authorization`).
+- While a deployment reaches every location, a cache miss can run a different version from the one the request was for; Cloudflare returns that response with `Cf-Cache-Status: BYPASS` and does not store it (see workers-cache-debugging.md).
 - Deployments: a new version starts cold (default). Hit rate resets on deploy. With `cross_version_cache`, either tag responses with the version ID and purge the tag on rollback, or call `ctx.cache.purge({ purgeEverything: true })` after deploy.
 - A custom `cf.cacheKey` replaces only the path and query string; entrypoint and `ctx.props` remain. Same URL with different `cacheKey` gives separate entries; different URLs with the same `cacheKey` share one. Empty or omitted falls back to the URL. Honored only for same-account calls and ignored for eyeball requests.
 - The computed key cannot be inspected. Use `Cf-Cache-Status`, cache-hit information in Workers observability, and the cache analytics on your Worker's Metrics page (see workers-cache-debugging.md).
-- Source: https://developers.cloudflare.com/workers/cache/cache-keys/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/cache/cache-keys/ (cloudflare-docs production 9849621, fetched 2026-12-10); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

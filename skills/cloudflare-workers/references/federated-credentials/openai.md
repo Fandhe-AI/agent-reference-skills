@@ -95,7 +95,7 @@ export default {
 		});
 
 		const response = await client.responses.create({
-			model: "gpt-4.1-mini",
+			model: "gpt-6-luna",
 			input: "Summarize Cloudflare Workers in one sentence.",
 		});
 
@@ -138,7 +138,7 @@ When the binding refuses a request, the SDK throws an `APIConnectionError` with 
 - Public beta.
 - The official page also shows a raw `fetch()` call to `/v1/responses`; it is omitted here.
 - The OpenAI API itself is covered by the openai-api-core skill.
-- Source: https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/workers/configuration/federated-credentials/openai/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 
