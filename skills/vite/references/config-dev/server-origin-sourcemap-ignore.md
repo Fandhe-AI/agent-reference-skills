@@ -32,8 +32,8 @@ export default defineConfig({
 
 - `server.sourcemapIgnoreList` is the dev-server equivalent of `build.rolldownOptions.output.sourcemapIgnoreList`. The Rolldown function receives a relative `sourcePath`; `server.sourcemapIgnoreList` receives an absolute path (during dev most modules have the map and source in the same folder, so the relative path would just be the file name).
 - The two options must be set independently: `server.sourcemapIgnoreList` is server-only and does not get its default from the Rolldown options.
-- Since Vite 8.4.4, `server.sourcemapIgnoreList` is also applied to `ignoreList` (#24444; source: https://github.com/vitejs/vite/blob/v8.4.5/packages/vite/CHANGELOG.md).
-- Source: https://vite.dev/config/server-options#server-sourcemapignorelist (docs at tag `v8.4.5`, fetched 2026-12-23)
+- Since Vite 8.4.4, `server.sourcemapIgnoreList` is also applied to `ignoreList` (#24444; source: https://github.com/vitejs/vite/blob/v8.4.6/packages/vite/CHANGELOG.md).
+- Source: https://vite.dev/config/server-options#server-sourcemapignorelist (docs at tag `v8.4.6`, fetched 2026-12-26)
 
 ## Related
 

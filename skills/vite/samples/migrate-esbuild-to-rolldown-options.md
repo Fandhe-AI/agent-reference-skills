@@ -63,5 +63,7 @@ esbuild.banner / footer  -> custom plugin using transform hook
 - The migration guide gives the mappings as lists, not before/after config files; the two `configResolved` snippets are the docs' way to view what the compatibility layer produced.
 - The official migration guide ends both snippets with a trailing `},` (a fragment from a plugins array); it is written here as `}` so the standalone `const` declaration is valid.
 - `optimizeDeps.esbuildOptions`, `esbuild`, `transformWithEsbuild` and `build.minify: 'esbuild'` are deprecated and planned for removal; `esbuild` is now an optional dependency (install it as a devDependency if a plugin still needs it).
-- `esbuild.supported` is not supported by Oxc, and the Oxc transformer does not lower native decorators; the docs show Babel and SWC workarounds.
+- `esbuild.supported` is not supported by Oxc.
+- Standard Decorators are supported since Vite 8.4.6 (Oxc 0.164.0 / Rolldown 1.6.0), so Babel or SWC plugins added for them can be removed. To transform them in dev in JS files, set `oxc.exclude: []`.
+- Source: https://vite.dev/guide/migration#javascript-transforms-by-oxc (docs at tag `v8.4.6`, fetched 2026-12-26)
 - Replacement for `esbuild.minify*` is `build.rolldownOptions.output.minify`; for `esbuild.drop` use `build.rolldownOptions.output.minify.compress.drop*`.

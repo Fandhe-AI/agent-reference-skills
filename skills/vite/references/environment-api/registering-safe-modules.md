@@ -40,8 +40,8 @@ function runtimePlugin(runtimeId: string, runtimeUrl: string): Plugin {
 - For filesystem modules, pass a normalized absolute path, optionally with a query. Use Vite's `normalizePath` utility to normalize filesystem paths.
 - The method registers both the full ID and the path with its query and hash removed. Other query variants must be registered separately.
 - When a plugin adds a reference that Vite cannot discover through import analysis, register the referenced ID in the same `transform` hook so that the referenced module passes the access check when it is requested later.
-- Added in Vite 8.4 (announced with the allow-list based file serve check, `server.fs.strict: 'extended'`); the 8.4.5 `vite` package declares `addSafeModule(id: string): void` on `DevEnvironment` (`dist/node/index.d.ts`).
-- Source: https://vite.dev/guide/api-environment-plugins#registering-safe-modules (docs at tag `v8.4.5`, fetched 2026-12-23)
+- Added in Vite 8.4 (announced with the allow-list based file serve check, `server.fs.strict: 'extended'`); the 8.4.6 `vite` package declares `addSafeModule(id: string): void` on `DevEnvironment` (`dist/node/index.d.ts`).
+- Source: https://vite.dev/guide/api-environment-plugins#registering-safe-modules (docs at tag `v8.4.6`, fetched 2026-12-26)
 
 ## Related
 

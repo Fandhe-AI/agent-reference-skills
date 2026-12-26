@@ -72,4 +72,4 @@ jobs:
 
 - For `https://<USERNAME>.github.io/` or a custom domain, `base` is `'/'` (the default, so it can be omitted).
 - In the repository, set Settings -> Pages -> Build and deployment -> Source to GitHub Actions.
-- The workflow is the docs' file `static-deploy-github-pages.yaml` at the v8.4.5 tag; action versions are pinned by commit SHA there.
+- The workflow is the docs' file `static-deploy-github-pages.yaml` at the v8.4.6 tag; action versions are pinned by commit SHA there.

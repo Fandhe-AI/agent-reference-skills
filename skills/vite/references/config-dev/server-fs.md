@@ -44,7 +44,7 @@ export default defineConfig({
 - The deny filter is applied against the module id and the id with query parameters stripped. A plugin can read any file in its load hook (including resolving symlinks to denied paths), so Vite cannot guarantee a denied file is inaccessible through an alternative path; add alternative paths to the deny list as well.
 
 - Vite 8.4 added an allow-list based file serve check: `server.fs.strict: 'extended'` also applies the checks to modules loaded by plugins, and Vite registers referenced modules in the allow list not only via `import` but also via other ways such as `url()` in CSS. Combining `server.fs.strict: 'extended'` with `server.fs.allow: []` opts in to the allow-list approach, which only allows files referenced from the entrypoint, including transitive references. The announcement states the intent to switch to this approach by default in the next major. A plugin that generates a module referencing an asset not by `import` can call `this.environment.addSafeModule` (see registering-safe-modules.md in `environment-api`).
-- Source: https://vite.dev/config/server-options#server-fs-strict and https://vite.dev/blog/announcing-vite8-4 (docs at tag `v8.4.5`, fetched 2026-12-23). The 8.4.5 `vite` package declares `strict?: boolean | "extended"` on `FileSystemServeOptions` (`dist/node/index.d.ts`).
+- Source: https://vite.dev/config/server-options#server-fs-strict and https://vite.dev/blog/announcing-vite8-4 (docs at tag `v8.4.6`, fetched 2026-12-26). The 8.4.6 `vite` package declares `strict?: boolean | "extended"` on `FileSystemServeOptions` (`dist/node/index.d.ts`).
 
 ## Related
 

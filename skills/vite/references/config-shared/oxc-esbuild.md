@@ -43,7 +43,9 @@ export default defineConfig({
 
 - `esbuild` is Deprecated: use `oxc` instead.
 - Migration (v7 → v8): Oxc is now used for JavaScript transformation instead of esbuild. Mappings: `esbuild.jsxInject` / `include` / `exclude` -> `oxc.*`; `esbuild.jsx: 'preserve'` -> `oxc.jsx: 'preserve'`; `'automatic'` -> `oxc.jsx: { runtime: 'automatic' }` (`jsxImportSource` -> `oxc.jsx.importSource`); `'transform'` -> `oxc.jsx: { runtime: 'classic' }` (`jsxFactory` -> `oxc.jsx.pragma`, `jsxFragment` -> `oxc.jsx.pragmaFrag`); `esbuild.jsxDev` -> `oxc.jsx.development`; `esbuild.jsxSideEffects` -> `oxc.jsx.pure`; `esbuild.define` -> `oxc.define`; `esbuild.banner` / `footer` -> custom plugin using the transform hook.
-- `esbuild.supported` is not supported by Oxc (oxc-project/oxc#15373). The Oxc transformer does not support lowering native decorators (oxc-project/oxc#9170).
+- `esbuild.supported` is not supported by Oxc (oxc-project/oxc#15373).
+- Standard Decorators are supported since Vite 8.4.6 (Oxc 0.164.0 / Rolldown 1.6.0). To transform them in dev in JS files, set `oxc.exclude: []`.
+- Source: https://vite.dev/guide/migration#javascript-transforms-by-oxc (docs at tag `v8.4.6`, fetched 2026-12-26)
 
 ## Related
 

@@ -62,59 +62,11 @@ const plugin = {
 - `optimizeDeps.esbuildOptions` is deprecated and will be removed in the future. Migrate to `optimizeDeps.rolldownOptions`.
 - `esbuild` option is deprecated and will be removed in the future. Migrate to `oxc`.
 - `esbuild.supported` is not supported by Oxc (see oxc-project/oxc#15373).
-- The Oxc transformer does not support lowering native decorators yet (oxc-project/oxc#9170). Workaround: use Babel or SWC for the time being. The source gives these examples.
+- Standard Decorators: before Oxc 0.164.0 / Rolldown 1.6.0 / Vite 8.4.6, standard decorators were not supported and Babel or SWC plugins were the suggested workaround. They are now supported and those plugins can be removed.
+- To transform standard decorators in dev in JS files, set `oxc.exclude: []` (see `config-shared/oxc-esbuild.md`).
 - esbuild fallbacks: `esbuild` is no longer directly used by Vite and is now an optional dependency. A plugin that uses `transformWithEsbuild` requires `esbuild` installed as a `devDependency`. `transformWithEsbuild` is deprecated and will be removed; migrate to `transformWithOxc`.
 - Migration (v7 -> v8): see also `config-dev/optimize-deps-rolldown-esbuild-options.md`, `config-shared/oxc-esbuild.md` and `javascript-api/transform-with-oxc-esbuild.md`.
-
-Workaround for lowering native decorators with Babel:
-
-```ts
-import babel from '@rolldown/plugin-babel'
-import { defineConfig } from 'vite'
-
-function decoratorPreset(options: Record<string, unknown>) {
-  return {
-    preset: () => ({
-      plugins: [['@babel/plugin-proposal-decorators', options]],
-    }),
-    rolldown: {
-      // Only run this transform if the file contains a decorator.
-      filter: {
-        code: '@',
-      },
-    },
-  }
-}
-
-export default defineConfig({
-  plugins: [babel({ presets: [decoratorPreset({ version: '2023-11' })] })],
-})
-```
-
-Workaround with SWC (`npm install -D @rollup/plugin-swc @swc/core`):
-
-```js
-import swc from '@rollup/plugin-swc'
-import { defineConfig, withFilter } from 'vite'
-
-export default defineConfig({
-  // ...
-  plugins: [
-    withFilter(
-      swc({
-        swc: {
-          jsc: {
-            parser: { decorators: true, decoratorsBeforeExport: true },
-            transform: { decoratorVersion: '2023-11' },
-          },
-        },
-      }),
-      // Only run this transform if the file contains a decorator.
-      { transform: { code: '@' } },
-    ),
-  ],
-})
-```
+- Source: https://vite.dev/guide/migration#javascript-transforms-by-oxc (docs at tag `v8.4.6`, fetched 2026-12-26)
 
 ## Related
 
