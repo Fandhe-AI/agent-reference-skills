@@ -196,18 +196,6 @@ Dynamically registered clients don't support client secret operations such as `A
 
 You delete a dynamically registered client the same way as any other app client.
 
-**To delete a dynamically registered client (console)**
-
-1. Sign in to the [Amazon Cognito console](https://console.aws.amazon.com/cognito/home).
-
-1. In the navigation pane, choose **User pools**, and choose your user pool.
-
-1. From the **App clients** menu, choose the app client.
-
-1. Choose **Delete**, and confirm.
-
-To delete registered clients with the API, call [ListUserPoolClients](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListUserPoolClients.html) with `ClientType` set to `DCR` to find registered clients, and then call [DeleteUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUserPoolClient.html) for each client that you want to remove. Each deleted client frees one place in the app client quota of your user pool.
-
 Applications can't update or delete their own registrations. The registration endpoint accepts only `POST` requests that create clients, and Amazon Cognito doesn't support the client configuration endpoint of RFC 7592. Turning off dynamic client registration doesn't delete clients that applications already registered.
 
 ### Security considerations for dynamic client registration

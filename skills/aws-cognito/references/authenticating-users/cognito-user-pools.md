@@ -131,7 +131,6 @@ https://{{<your domain>}}/oauth2/authorize?response_type={{code}}&client_id={{<y
 - Distinction: this page describes Amazon Cognito user pools as an AWS service. For a TypeScript authentication library see the `better-auth` skill, for Supabase Auth the `supabase` skill, and for Google Cloud Identity Platform the `gcp-security` skill.
 - Distinction: IAM, IAM Identity Center and AWS STS are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
 - Distinction: AWS Lambda itself is covered by the `aws-lambda` skill; this page covers only how Amazon Cognito uses it.
-- Corrected from the official docs: the source says "set its branding version and return URL"; https://docs.aws.amazon.com/cognito/latest/developerguide/get-started-first-sign-in.html (retrieved 2026-12-11) states "The branding version (managed login or classic hosted UI) is set on the domain, not the app client.", so the step reads "set its return URL".
 
 ## Related
 

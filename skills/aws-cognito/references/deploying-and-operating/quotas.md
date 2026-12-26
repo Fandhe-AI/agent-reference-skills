@@ -249,7 +249,7 @@ The following workflow describes how to increase your provisioned limit.
 
 1. After your account-level max limit is approved, call `UpdateProvisionedLimit` with your desired rate.
 
-1. To reduce your provisioned rate and stop additional billing, call `UpdateProvisionedLimit` with the default limit value or a lower value.
+1. To reduce your provisioned rate and stop additional billing, call `UpdateProvisionedLimit` with the default limit value (the lowest value that you can set).
 
 ##### Considerations
 - Provisioned limits are account-level resources. They apply to the aggregate rate of all requests from all user pools in one AWS Region in your AWS account.

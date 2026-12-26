@@ -23,11 +23,11 @@ To begin, create a style that you can apply to your user pool or an app client.
 1. The Amazon Cognito console launches the branding editor. When your style has more than one app client, choose the app client that the preview and the editor represent. Your edits apply to the style itself, so they affect every app client that displays it.
 
 1. Choose a tab where you want to start editing, or select **Launch editor** and enter [quick setup](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.html#branding-designer-quick-setup). The following tabs are available:
-**Preview**
-See how your current selections look in your managed login pages.
-**Foundation**
-Set an overall theme, configure links to external identity providers, and style form fields.
-**Components**
+**Preview**  
+See how your current selections look in your managed login pages.  
+**Foundation**  
+Set an overall theme, configure links to external identity providers, and style form fields.  
+**Components**  
 Configure styles for headers, footers, and individual UI elements.
 
 1. To make choices about initial settings, enter quick setup. Select **Change settings category** and choose **Quick setup**. When you select **Proceed**, the branding editor launches with a set of basic options for you to configure.
@@ -106,11 +106,6 @@ svg, a, altglyph, altglyphdef, altglyphitem, animatecolor, animatemotion, animat
 ```
 
 ## Options / Props
-
-| Term | Description |
-| --- | --- |
-| Preview | See how your current selections look in your managed login pages. |
-| Foundation | Set an overall theme, configure links to external identity providers, and style form fields. |
 
 ### Quick setup
 
