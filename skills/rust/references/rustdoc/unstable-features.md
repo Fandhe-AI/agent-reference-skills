@@ -47,6 +47,8 @@ Marks a trait to appear in the "Notable traits" dialog in generated docs (used b
 pub trait MyTrait {}
 ```
 
+Types implementing the trait also get a badge at the top of their page. Set its color with `#[doc(notable_trait(color="red"))]` using one of: grey, red, green, yellow, blue, magenta, cyan, transparent.
+
 Tracking issue: [#45040](https://github.com/rust-lang/rust/issues/45040)
 
 ### `#[doc(masked)]`

@@ -127,7 +127,7 @@ By default, Rust symbols are mangled and not exported to C. To export:
 
 For a field-less enum with the `C` representation, the discriminant values must either all be representable by the `int` type in the target platform's C ABI or all by its `unsigned int` type; it has the same size and alignment as a C enum with the same discriminant values and no fixed underlying type. `rustc` accepts enums that do not meet this requirement but lints against them (this will become an error in the future). For maximum portability, prefer a primitive representation (such as `repr(u8)`) on the Rust side and a fixed underlying type (introduced in C23) on the C side. A field-less enum with a primitive representation has the same size and alignment as that primitive type. `repr(Rust)` enums with no variants are zero sized (and uninhabited).
 
-- Source: https://doc.rust-lang.org/reference/type-layout.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/type-layout.md, reference@e24eecf, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/reference/type-layout.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/type-layout.md, reference@3989fe9, retrieved 2026-12-26)
 
 ### `extern "custom"` (stable in 1.100)
 
@@ -149,8 +149,15 @@ unsafe extern "custom" fn increment() {
 ```
 
 - The example above is shortened from the official one (calling `asm!` block and doc comment omitted).
-- Source: https://doc.rust-lang.org/reference/items/functions.html#extern-custom (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/items/functions.md, reference@e24eecf, retrieved 2026-11-14)
-- Source: https://doc.rust-lang.org/reference/items/external-blocks.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/items/external-blocks.md)
+- Source: https://doc.rust-lang.org/reference/items/functions.html#extern-custom (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/items/functions.md, reference@3989fe9, retrieved 2026-12-26)
+- Source: https://doc.rust-lang.org/reference/items/external-blocks.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/items/external-blocks.md)
+
+### ABI Compatibility (1.101)
+
+- `extern "C"` and `extern "C-unwind"` functions are guaranteed to be mutually ABI-compatible. Unwinding is still undefined behavior unless both caller and callee use a signature that permits it.
+- Zero-sized types with a C ABI (`repr(C)` and arrays) are no longer considered ABI-compatible with other zero-sized types. A type has "trivial ABI" (and is compatible with other such types) only when it has size 0, alignment 1, and is one of the kinds listed in the standard library documentation.
+
+- Source: https://doc.rust-lang.org/stable/std/primitive.fn.html#abi-compatibility (pinned: https://github.com/rust-lang/rust/blob/1.101.0/library/core/src/primitive_docs.rs); https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md
 
 ## Related
 

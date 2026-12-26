@@ -93,6 +93,41 @@ pub trait Trait { fn foo(&self); }  // added non-defaulted method
 | Adding `#[repr(C)]` (was default repr) | Minor |
 | Adding `#[repr(<int>)]` to enum | Minor |
 
+`repr(align)`: raising a type's alignment above `N` of a `repr(packed(N))` type containing it would make references to that field unaligned, which is not allowed.
+
+```rust,ignore
+// MAJOR CHANGE
+
+///////////////////////////////////////////////////////////
+// Before
+pub struct Aligned {
+    pub a: i32,
+}
+
+///////////////////////////////////////////////////////////
+// After
+#[repr(align(8))] // added
+pub struct Aligned {
+    pub a: i32,
+}
+
+///////////////////////////////////////////////////////////
+// Example usage that will break.
+use updated_crate::Aligned;
+
+#[repr(packed(4))]
+pub struct Packed {
+    f1: Aligned,
+}
+
+fn main() {
+    let p = Packed {
+        f1: Aligned { a: 123 },
+    };
+    let f1 = &p.f1; // Error: reference to field of packed struct is unaligned
+}
+```
+
 ## Functions
 
 | Change | Classification |

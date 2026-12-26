@@ -32,9 +32,15 @@ Certain types and traits receive special compiler treatment beyond ordinary libr
 - Prevents `static` items with interior mutability from being placed in read-only memory.
 - `&mut UnsafeCell<T>` aliasing is still undefined behavior.
 
+### `MaybeUninit<T>`
+
+- A type for values that are laid out like a `T` but need not be a valid `T`, for example when initializing values in place.
+- A value of type `MaybeUninit<T>` is always valid, regardless of any validity requirements of `T`.
+- Guaranteed to have the same size, alignment, and ABI as `T`.
+
 ### `PhantomData<T>`
 
-- Zero-sized, minimum-alignment type.
+- Zero-sized, 1-aligned type.
 - Treated as logically owning a `T` for variance, drop check, and auto trait purposes.
 
 ```rust
@@ -150,6 +156,8 @@ Box<dyn Debug + Send + UnwindSafe>
 - `UnsafeCell<T>` is the only permitted way to achieve interior mutability; other approaches are undefined behavior.
 - `PhantomData<T>` is essential for correct variance in raw-pointer-based data structures.
 - `Deref` coercions apply transitively (e.g., `Box<String>` coerces to `&str`).
+
+- Source: https://doc.rust-lang.org/reference/special-types-and-traits.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/special-types-and-traits.md, reference@3989fe9, retrieved 2026-12-26)
 
 ## Related
 

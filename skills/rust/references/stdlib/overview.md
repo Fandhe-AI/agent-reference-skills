@@ -128,6 +128,22 @@ The standard library docs at https://doc.rust-lang.org/std/ are organized into t
 
 ## Notes
 
+### Stabilized in Rust 1.101 (highlights)
+
+- `String::into_chars` / `string::IntoChars`, `Vec::try_remove`, `vec::IntoIter::allocator`.
+- Slices: `split_once`, `rsplit_once`.
+- Raw pointers and `NonNull`: `try_cast_aligned`, `cast_slice`.
+- Unsigned integers: `funnel_shl`, `funnel_shr`, `unchecked_funnel_shl`, `unchecked_funnel_shr`.
+- `sync::SyncView`, `ffi::c_str::Display` / `CStr::display`, `fmt::Debug*` builder `*_with` methods, `impl Default for NumBuffer`.
+- `NonZero` conversions such as `TryFrom<&[T]> for &[NonZero<T>]`.
+- Windows: `os::windows::process::CommandExt::inherit_handles`, `os::windows::process::ExitCodeExt`.
+- `len` / `is_empty` of `BinaryHeap`, `BTreeMap`, `BTreeSet`, `LinkedList`, `VecDeque` are now usable in const contexts.
+- `'static` lifetimes in `thread_local!` are elided as in ordinary `static` variables; `Vec::into_boxed_slice` is guaranteed in-place if `len() == capacity()`.
+
+Compatibility: `std::vec::from_elem` is deprecated (replace with `vec![x; n]`); `*-windows-gnu` targets now use native thread-local storage.
+
+- Source: https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md ("Libraries", "Stabilized APIs" and "Compatibility Notes" of Version 1.101.0, 2026-12-24)
+
 ### Stabilized in Rust 1.100 (highlights)
 
 - Custom allocators: `std::alloc::Allocator`, `Global`, `System`, and the `_in` / `allocator` methods such as `Box::new_in`, `Vec::new_in`, `Vec::with_capacity_in`, `Box::allocator`, `Vec::allocator`.

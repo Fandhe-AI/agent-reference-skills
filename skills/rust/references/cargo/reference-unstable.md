@@ -83,7 +83,6 @@ cargo -Z help
 
 | Feature | Description |
 |---------|-------------|
-| `trim-paths` | Sanitize file paths embedded in binaries and diagnostics |
 | `per-package-target` | Set `--target` per package via `forced-target` in `Cargo.toml` |
 
 ### Advanced
@@ -93,6 +92,29 @@ cargo -Z help
 | `gitoxide` | Use the `gitoxide` library instead of `git2` for git operations |
 | `script` | Run single-file `.rs` packages directly (`cargo +nightly script my-script.rs`) |
 | `gc` | Global cache garbage collection with configurable frequency |
+| `mem-stats` | `-Zmem-stats` adds a peak memory usage per build unit table to the `--timings` report (Unix and Windows) |
+| `hint-min-opt-level` | `-Zhint-min-opt-level` enables `[hints] min-opt-level = 0..3`, the lowest `opt-level` Cargo uses to build that package |
+
+```bash
+cargo +nightly -Zmem-stats build --timings
+```
+
+```toml
+[hints]
+min-opt-level = 2
+```
+
+Other additions in the 1.101 reference:
+
+- `build-std=always`: build-std is migrating to configuration keys that will replace `-Zbuild-std`.
+- `feature-metadata`: `cargo metadata --format-version 1` also includes a `features_v2` field.
+- Builtin dependencies can be referred to in a Package ID spec as `builtin://.#<name>` (for example `builtin://.#core`).
+- Pre-release matching also applies when matching `[patch]` entries against dependency requirements.
+
+```toml
+[build]
+build-std = { when = "always", crates = "std" }
+```
 
 ## Example: artifact-dir
 
@@ -123,7 +145,7 @@ cargo +nightly build -Z build-std
 - Check the official [Unstable Features page](https://doc.rust-lang.org/cargo/reference/unstable.html) for the current status of each feature and links to tracking issues.
 - Some unstable features eventually become default behavior without explicit opt-in after stabilization.
 
-### Stabilized or removed (as of Rust 1.100)
+### Stabilized or removed (as of Rust 1.101)
 
 - `lockfile-path` (`resolver.lockfile-path`): stabilized in 1.97.0.
 - `build.warnings` config field: stabilized in 1.97.
@@ -131,9 +153,10 @@ cargo +nightly build -Z build-std
 - `build-dir-new-layout`: stabilized in 1.100.0.
 - `[lints.cargo]` (Cargo's linting system): stabilized in 1.100.
 - `min-publish-age`: stabilized in 1.100.
+- `trim-paths` profile option: stabilized in 1.101; see [reference-profiles.md](./reference-profiles.md).
 - The unstable feature previously listed as `precise-pre-release` appears as `prerelease` in the Cargo reference at 1.100.0.
 
-- Source: https://doc.rust-lang.org/cargo/reference/unstable.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/3acc79c0c841844675bc53a605922dbfc441e750/doc/book/src/reference/unstable.md, cargo@3acc79c, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/cargo/reference/unstable.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/unstable.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ## Related
 

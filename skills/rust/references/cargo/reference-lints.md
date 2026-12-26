@@ -143,7 +143,7 @@ must_use_candidate = "allow"   # too noisy for this project
 - Cargo's own lint system is stable as of 1.100 (the release notes introduce it together with the `cargo::unused_dependencies` lint); it was nightly-only before.
 - The Cargo lint lists above were replaced with the Cargo reference at the cargo commit shipped with Rust 1.100.0; lint names in earlier versions of this page (for example `redundant_readme`, `implicit_minimum_version_req`) are not in that reference.
 - The `unused_dependencies` snippet is the official "Example" (the official page then shows the corrected manifest without the dependency).
-- Source: https://doc.rust-lang.org/cargo/reference/lints.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/3acc79c0c841844675bc53a605922dbfc441e750/doc/book/src/reference/lints.md, cargo@3acc79c, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/cargo/reference/lints.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/lints.md, cargo@6b5fa47, retrieved 2026-12-26)
 - `workspace = true` and individual lint settings cannot be combined in the same `[lints]` table.
 
 ## Related

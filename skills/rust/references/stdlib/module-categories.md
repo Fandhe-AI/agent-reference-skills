@@ -40,7 +40,7 @@ Types and utilities for memory layout, pointer manipulation, and smart pointers.
 | `std::ptr` | Raw pointer operations (`read`, `write`, `copy`, …) | https://doc.rust-lang.org/std/ptr/ |
 | `std::pin` | `Pin<P>` — prevents moving a value in memory (required for async) | https://doc.rust-lang.org/std/pin/ |
 | `std::rc` | `Rc<T>` — single-threaded reference-counted smart pointer | https://doc.rust-lang.org/std/rc/ |
-| `std::sync` | `Arc<T>`, `Mutex<T>`, `RwLock<T>`, and other thread-safe primitives | https://doc.rust-lang.org/std/sync/ |
+| `std::sync` | `Arc<T>`, `Mutex<T>`, `RwLock<T>`, `SyncView<T>` (1.101+), and other thread-safe primitives | https://doc.rust-lang.org/std/sync/ |
 | `std::cell` | `Cell<T>` / `RefCell<T>` — interior mutability without `unsafe` | https://doc.rust-lang.org/std/cell/ |
 | `std::borrow` | `Borrow` / `ToOwned` traits for borrowing and ownership conversion | https://doc.rust-lang.org/std/borrow/ |
 
@@ -93,7 +93,7 @@ Utilities for interoperating with C and other native code.
 
 | Module | Description | Docs |
 |--------|-------------|------|
-| `std::ffi` | `CStr` / `CString` for C strings; `OsStr` / `OsString` for OS strings | https://doc.rust-lang.org/std/ffi/ |
+| `std::ffi` | `CStr` / `CString` for C strings (`CStr::display`, 1.101+); `OsStr` / `OsString` for OS strings | https://doc.rust-lang.org/std/ffi/ |
 | `std::os::raw` | C-compatible primitive type aliases (`c_int`, `c_char`, `c_void`, …) | https://doc.rust-lang.org/std/os/raw/ |
 
 ## Related

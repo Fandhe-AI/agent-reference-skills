@@ -116,6 +116,12 @@ Cargo sets `feature = "..."` options for each enabled feature.
 - Items excluded by `#[cfg]` are not parsed for name resolution, so references inside them may be invalid.
 - `#[cfg_attr]` can be nested: the inner attributes are themselves processed for `cfg`.
 
+### Expressions (1.101)
+
+`#[cfg]` on an expression is rejected when removing the expression would leave invalid syntax, even if the predicate currently evaluates to `true`.
+
+- Source: https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (Compatibility Notes)
+
 ## Related
 
 - [attributes.md](./attributes.md)
