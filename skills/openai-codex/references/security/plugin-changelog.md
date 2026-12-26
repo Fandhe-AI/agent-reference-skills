@@ -1,6 +1,6 @@
 # Codex Security plugin changelog
 
-Notable user-facing changes to the Codex Security plugin, by version. Newest release notes: `0.1.30`.
+Notable user-facing changes to the Codex Security plugin, by version. Newest release notes: `0.1.32`.
 
 ## Signature / Usage
 
@@ -14,6 +14,7 @@ npx @openai/codex-security info --json
 
 | Version | Date | Highlights |
 |---------|------|-----------|
+| 0.1.32 | — | Deep scans complete more reliably: the plugin keeps the scan identity and completion instructions with aggregated results so Codex can finish the scan and generate `report.md`; large sets of worker results are read in smaller pages to avoid response-size errors during aggregation; recoverable worker errors, including parsing errors, are retried before the scan stops |
 | 0.1.30 | September 24, 2026 | Updates the plugin version; same behavior as `0.1.25` |
 | 0.1.25 | September 23, 2026 | Scan evidence and supplemental documents kept with saved results; phase-by-phase standard scan progress; changed GitHub Actions workflow files included in change scans, `.cjs` / `.cts` / `.mts` / `.tf` recognized; scans continue when the Daybreak check is unavailable or inconclusive; `OPENAI_API_KEY` for deep-scan workers when the provider requires OpenAI authentication |
 | 0.1.24 | September 9, 2026 | Daybreak access check from the plugin in ChatGPT-signed-in desktop and CLI sessions (enrollment link when not granted; advisory only); `$codex-security:verify-fix` runs only when explicitly requested |
@@ -37,6 +38,7 @@ npx @openai/codex-security info --json
 ## Notes
 
 - This changelog covers the plugin only, distinct from the CLI/SDK package version (`@openai/codex-security`); the Codex app, Codex CLI, TypeScript SDK, and plugin app have separate version numbers.
+- The official page gives no date for `0.1.32`. Source: https://learn.chatgpt.com/docs/security/plugin/changelog (retrieved 2026-12-26).
 - Dates follow the official page's notation (earlier revisions of this page used ISO dates for 0.1.7–0.1.17).
 - The public CLI and SDK packages don't run the Trusted Access for Cyber advisory introduced in `0.1.20`.
 
