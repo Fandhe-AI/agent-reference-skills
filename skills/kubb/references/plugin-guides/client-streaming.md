@@ -75,6 +75,7 @@ With [`returnType`](../plugins/plugin-client.md#returntype) `'full'` or `'data'`
 
 ## Notes
 
+- Source inconsistency: the page says a custom client gets no typed response headers and lists "None" to export for a payload-only stream, but when a response declares headers the 6.9.2 generator (`packages/plugin-client/src/builders/returnStatement.ts`) imports `StreamResultWithHeaders` (`UnwrappedStreamResultWithHeaders` with `returnType: 'data'`) from the client, plus `SuccessOf` and `ServerSentEvent` for a payload-only stream. Export these from a custom client that serves such operations.
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/streaming (`packages/plugin-client/docs/guides/streaming.md` of `@kubb/plugin-client@6.9.2`, retrieved 2026-12-26)
 
 ## Related
