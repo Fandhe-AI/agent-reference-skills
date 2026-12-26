@@ -15,7 +15,7 @@ user-invocable: false
 TanStack Router (`@tanstack/react-router`) の公式ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 `@tanstack/react-router` 1.171.0（TanStack/router のリリースタグ release-2026-12-05-1858 で docs を pin、取得日 2026-12-10）。
+対象 `@tanstack/react-router` 1.172.1（TanStack/router のリリースタグ release-2026-12-23-1819 で docs を pin、取得日 2026-12-26）。旧 pin `release-2026-12-05-1858` 比の `docs/router` の差分のうち、本スキルの記述に関わるページのみ更新した。ほかのページは旧 pin 以前の取得内容のままで、Source 行は取得時のタグを指す。
 
 ## ディレクトリ構成
 

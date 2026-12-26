@@ -70,6 +70,7 @@ const data = routeApi.useLoaderData()
 - By default `staleTime` is `0`: reusable successful data is immediately considered stale and revalidates in the background on reuse (`'background'` `staleReloadMode`).
 - Do not access `search` params directly in `loader` — use `loaderDeps` to select only the params actually used, otherwise unrelated search-param changes trigger unnecessary reloads.
 - `router.invalidate()` invalidates committed/cached/in-flight loader generations and retires matching preload lanes; pass `{ sync: true }` to await it.
+- Since `@tanstack/react-router` 1.172.0, layouts and error boundaries stay stable while an asynchronous `beforeLoad` or loader is fetching. `useMatch`, `useMatches` and router state still expose progress. Synchronous guards no longer publish a transient fetching phase. Source: https://github.com/TanStack/router/blob/release-2026-12-23-1819/packages/react-router/CHANGELOG.md (1.172.0)
 
 ## Related
 
