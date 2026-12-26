@@ -150,5 +150,5 @@ vercel connect requests withdraw cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718
 - `vercel@68.7.0` 以降、`connect delete` / `detach` / `revoke-tokens` の `--yes` は非推奨。承認は `--confirm-name`（`delete` / `revoke-tokens` はコネクタ ID、`detach` はプロジェクト名）で指定し、エージェントは人の承認後にのみ渡す。プレビューに effects digest があれば `--effects-digest` も必要（`delete --disconnect-all` と `revoke-tokens --all-tokens`）
 - Adapted: the `--effects-digest` example extends the official `--disconnect-all` example
 - Source: https://vercel.com/docs/cli/release-notes (vercel@68.7.0, fetched 2026-12-24)
-- `vercel@68.3.0` で `vercel connect requests`（list / inspect / create / approve / reject / withdraw）が追加された。公式ページには未掲載で、引数はリリースノートに記載がないため例は載せない
+- `vercel@68.3.0` で `vercel connect requests`（list / inspect / create / approve / reject / withdraw）が追加された。引数と例は公式ページ（https://vercel.com/docs/cli/connect、2026-12-26 取得）に掲載
 - Source: https://vercel.com/docs/cli/connect (fetched 2026-12-26)

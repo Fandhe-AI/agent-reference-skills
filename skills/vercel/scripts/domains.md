@@ -265,4 +265,4 @@ vercel certs delete [certificate-id]
 
 ## Notes
 
-- Source: https://vercel.com/docs/cli/domains , https://vercel.com/docs/cli/alias , https://vercel.com/docs/cli/dns (approval options last verified 2026-12-24)
+- Source: https://vercel.com/docs/cli/domains , https://vercel.com/docs/cli/alias , https://vercel.com/docs/cli/dns (approval options last verified 2026-12-24; domains page fetched 2026-12-26)
