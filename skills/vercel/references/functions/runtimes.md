@@ -90,7 +90,7 @@ Archived functions incur at least 1 second additional cold start on next invocat
 - Environment variables: 64 KB total per deployment (no single variable can be larger than 64 KB)
 - Secure Compute offers dedicated IP addresses and VPN options; Tracing sends OpenTelemetry traces from functions to APM vendors; Vercel Storage data stores should be located close to the functions
 - Source: https://vercel.com/docs/functions/runtimes (fetched 2026-12-26)
-- Streaming is supported by the Node.js runtime (default) and the Python runtime
+- Streaming is supported by the Node.js runtime (default) and the Python runtime; the Edge runtime (deprecated for standalone functions) also streams, see [streaming.md](./streaming.md)
 - `waitUntil()` available for Node.js and Edge runtimes
 - Cron jobs call a Vercel Function when triggered
 - Global Config (formerly Edge Config) allows low-latency reads at the edge without querying a database

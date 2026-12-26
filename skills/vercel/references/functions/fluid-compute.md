@@ -53,7 +53,6 @@ Node.js, Python, Bun, Rust. Fluid compute still supports the Edge runtime, but r
 
 - Enabled by default for new projects created after April 23, 2025
 - Optimized concurrency (in-function concurrency) is only available for Node.js and Python runtimes
-
 - The 30 minute extended maximum duration is in beta for supported Node.js, Bun and Python runtime versions; values above 800s are set per function (see max-duration.md)
 - Large functions (Beta, up to 5 GB) require fluid compute with Active CPU (see limitations.md)
 - Bytecode caching only applies to production environments; for frameworks that output ESM, all CommonJS dependencies (for example `react`, `node-fetch`) are opted into it

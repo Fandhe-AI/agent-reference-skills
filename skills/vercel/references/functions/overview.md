@@ -67,7 +67,6 @@ export default {
 - Fluid compute is enabled by default for new projects (as of April 23, 2025)
 - Deploy a Node.js server via a `server.{js,ts}` entrypoint; individual functions go in `/api`
 - Static assets are always served from the nearest CDN region regardless of function region
-
 - Use `waitUntil` for short tasks that continue after the response, within the function's maximum duration; for retries, durable waits or a continuous worker, compare the background worker options (https://vercel.com/docs/background-workers)
 - Use Vercel Workflows or eve when an agent must preserve progress across pauses or deployments
 - To stream responses with Next.js you must use Route Handlers in the App Router, even if the rest of the app uses the Pages Router

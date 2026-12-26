@@ -51,7 +51,6 @@ One request: 4s active CPU, 10s instance lifetime:
 | Osaka, Japan (`kix1`) | $0.202 | $0.0167 |
 | Sydney, Australia (`syd1`) | $0.180 | $0.0149 |
 | São Paulo, Brazil (`gru1`) | $0.221 | $0.0183 |
-
 | Cape Town, South Africa (`cpt1`) | $0.200 | $0.0166 |
 
 ## Exceeding the Hobby Allowance
@@ -70,7 +69,6 @@ When Vercel pauses a production deployment for exceeding a usage limit, visitors
 - Hobby includes monthly allowances (4 hours Active CPU, 360 GB-hrs Provisioned Memory, 1 million invocations); Pro usage is billed on demand and the monthly Pro usage credit can offset those charges
 - Invocations count regardless of request success or failure; example Pro rate on the page: $0.60 per million invocations, subject to the monthly Pro usage credit
 - Active CPU is measured in milliseconds and billed per CPU-hour; after all requests complete the instance is paused with no CPU or memory charges until the next invocation
-
 - I/O wait (AI model calls, database queries) does not count toward Active CPU time
 - Provisioned Memory billing continues even during I/O, as the instance is kept alive
 - Memory billing stops after the last in-flight request completes; no charge during idle
