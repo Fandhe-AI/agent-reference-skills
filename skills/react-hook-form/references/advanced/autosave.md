@@ -239,6 +239,8 @@ A field that was not changed, or that fails validation, is not saved. If the use
 
 To protect work against a closed tab without a server request, save the values to `localStorage` and restore them as the default values. Use the same hook with a different save function. The draft then becomes the baseline: `isDirty` means "differs from the saved draft", and `reset()` returns to the draft, not to the server's data.
 
+Adapted (not in the official docs): the submitted values are remembered, so a save that was still waiting when the form was submitted does not write the draft again, and a draft edited during the submission is kept.
+
 ```tsx
 const DRAFT_KEY = "application-draft"
 
@@ -250,15 +252,25 @@ function readDraft(): Application {
 // Read the draft once, on the first render.
 const [draft] = useState(readDraft)
 const form = useForm<Application>({ defaultValues: draft })
+const submitted = useRef("")
 useAutosave(
   form,
-  async (values) => localStorage.setItem(DRAFT_KEY, JSON.stringify(values)),
+  async (values) => {
+    const json = JSON.stringify(values)
+    // These values are already submitted, so there is no draft to keep.
+    if (json === submitted.current) localStorage.removeItem(DRAFT_KEY)
+    else localStorage.setItem(DRAFT_KEY, json)
+  },
   500
 )
 
 const onSubmit = async (values: Application) => {
   await submitApplication(values)
-  localStorage.removeItem(DRAFT_KEY)
+  submitted.current = JSON.stringify(values)
+  // Keep the draft if the form changed while it was being submitted.
+  if (JSON.stringify(form.getValues()) === submitted.current) {
+    localStorage.removeItem(DRAFT_KEY)
+  }
 }
 ```
 
@@ -267,7 +279,7 @@ const onSubmit = async (values: Application) => {
 ## Notes
 
 - Source: https://react-hook-form.com/advanced-usage/autosave (documentation master 13edd13, fetched 2026-12-26)
-- Adapted from the official examples: `useAutosave` does not start a queued save after cleanup, and the per-field example queues saves for each field and builds the new defaults from a ref.
+- Adapted from the official examples: `useAutosave` does not start a queued save after cleanup, and the per-field example queues saves for each field and builds the new defaults from a ref. The browser draft example does not write back values that are already submitted.
 
 ## Related
 
