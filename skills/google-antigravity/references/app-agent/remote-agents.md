@@ -32,7 +32,7 @@ agy --remote-agent --conversation=<conversation_id>
 | **Automate setup and store secrets** | Environment and credentials: setup scripts, `/env-setup`, Network secrets, and Environment variables. |
 | **Load rules, skills, and plugins** | Rules and skills, and Plugins: `AGENTS.md`, repo or uploaded skills, and Marketplace integrations. |
 | **Review code, run terminal commands, preview, and browse** | Source control, terminal, previews, and browser: commit Git changes, open an interactive terminal, preview web apps, and run browser automation. |
-| **Deploy and host live web apps** | Antigravity Apps (https://antigravity.google/docs/apps): publish up to 10 no-cost live full-stack apps on Google Cloud Run with `.cloud.run` domains, Firestore, and Google Sign-In. Requires a personal Google Account on Google AI Pro or Google AI Ultra. |
+| **Deploy and host live web apps** | [Antigravity Apps](../apps/overview.md): publish up to 10 no-cost live full-stack apps on Google Cloud Run with `.cloud.run` domains, Firestore, and Google Sign-In. Requires a personal Google Account on Google AI Pro or Google AI Ultra. |
 | **Schedule tasks and run agent swarms** | Automations and Swarm: run recurring scheduled automations and parallel `/swarm` teams in the background. |
 
 Remote Agents vs. Remote Control:
