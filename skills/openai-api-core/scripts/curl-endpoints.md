@@ -11,6 +11,27 @@ curl "https://api.openai.com/v1/responses" \
     -d '{"model": "gpt-6.3-astra","input": "Write a one-sentence bedtime story about a unicorn."}'
 ```
 
+## Decision の作成（Decisions API）
+
+```bash
+curl https://api.openai.com/v1/decisions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -d '{
+    "model": "gpt-6-luna",
+    "input": "The package arrived with a broken screen.",
+    "questions": [
+      {
+        "type": "predicate",
+        "name": "damaged",
+        "instructions": "Does the customer report a damaged item?"
+      }
+    ]
+  }'
+```
+
+last verified 2026-12-26（https://developers.openai.com/api/reference/resources/decisions/methods/create.md）。
+
 ## Chat Completions の作成（レガシー互換 API）
 
 ```bash
