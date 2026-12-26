@@ -43,6 +43,7 @@ vercel project protection status my-app --json
 vercel project protection enable my-app --customer-support-code-visibility
 vercel project protection enable my-app --skew --skew-max-age 604800
 vercel project protection enable my-app --vercel-authentication
+# paid: starts immediately with no confirmation; get approval first
 vercel project buy password-protection my-app --protection-password your_password_here
 vercel project cancel password-protection my-app --scope my-team
 vercel project buy speed-insights-plus my-project
@@ -215,7 +216,7 @@ At least one setting option is required; omitted settings are unchanged. Default
 - `checks`: `vercel project checks [name]` lists; `checks add [name]` (e.g. `--file ./check.json`, or flags such as `--check-name`, `--requires`, `--blocks deployment-alias`); `checks remove <id> [name]`; `--blocks deployment-alias` filters the list
 - `dangerously-delete-immutable-static-asset`: permanently deletes an immutable static asset for production and preview (URL serves 410 Gone for seven days, then 404; build hash salt rotates). Cannot be undone; interactive only, asks you to type the asset path, which must start with `_vercel/immutable/` or `_next/static/immutable/` with no leading slash
 - `web-analytics` accepts `enable` or `disable` (default: enable). `enable` runs without a prompt (charges on Pro and Enterprise); `disable` asks for confirmation
-- `buy speed-insights-plus` (Pro or Enterprise) and `buy password-protection` start the purchase immediately with no confirmation; `cancel` of either also asks nothing. Speed Insights data collection continues on the free tier after cancel. `buy` / `cancel` need the project name or ID and never use the linked directory
+- `buy speed-insights-plus` (Pro or Enterprise) and `buy password-protection` start the purchase immediately with no confirmation (review the pricing first; an agent should run them only after a person approves the charge); `cancel` of either also asks nothing. Speed Insights data collection continues on the free tier after cancel. `buy` / `cancel` need the project name or ID and never use the linked directory
 - `observability` requires an explicit `enable`/`disable`, Pro or Enterprise, and incurs charges; `enable` runs without a prompt, `disable` asks for confirmation
 - `pause` stops serving production traffic (visitors see an error page) and always requires typing the project name; run interactively. `resume` of a single project asks no confirmation; with `--all` or several paused projects it asks once. Projects that are not paused are skipped. Find paused projects with `vercel project list --paused`
 - `protection`: omit the action (or `status`) to show current settings
