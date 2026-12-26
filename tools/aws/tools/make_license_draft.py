@@ -3,7 +3,7 @@
 使い方: python3 -I make_license_draft.py <lic dir（$A/lic）> <api-models-aws dir> <out（$A/LICENSE.draft.md）> [--skills <root>]
 --skills <root> を渡すと <root>/aws-*/LICENSE.md に {{SKILL}} を置き換えて書く（既存の LICENSE.md は上書きする）。
 2026-12-01 改訂（ユーザー決定 6）: SAR JSON は使わない（4 節を「使っていない」に）。SAR の Markdown（docs、CC BY-SA）
-と botocore 1.45.7（Apache-2.0、NOTICE を verbatim）を足した。botocore の LICENSE.txt は 3 節の Apache License 2.0 と
+と botocore（Apache-2.0、NOTICE を verbatim。現在の版は 1.45.8 で、1.45.7・1.44.15 のページも残る）を足した。botocore の LICENSE.txt は 3 節の Apache License 2.0 と
 空白と末尾の "END OF TERMS AND CONDITIONS" 行だけが違う（diff -w で確認）ので、本文は 3 節の 1 回だけ載せる。
 ライセンス本文は取得したファイルからそのまま写す（MIT-0 は github.com/aws/mit-0 の MIT-0、Apache-2.0 は
 api-models-aws の LICENSE、NOTICE は api-models-aws の NOTICE）。{{SKILL}} はスキル名に置き換えて使う。"""
