@@ -23,10 +23,10 @@ flutter run lib/main.dart
 Source: https://docs.flutter.dev/reference/create-new-app
 
 ```sh
-flutter create --empty my_app
+flutter create my_app --empty
 ```
 
-The only non-option argument is the directory and default project name, which should follow `lowercase_with_underscores`. The official page shows `flutter create --empty` and the project name in separate steps; they are combined here because `flutter create` requires the output directory argument. List all options with:
+The only non-option argument is the directory and default project name, which should follow `lowercase_with_underscores`. List all options with:
 
 ```sh
 flutter create --help

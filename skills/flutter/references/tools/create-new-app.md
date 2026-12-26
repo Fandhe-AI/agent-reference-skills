@@ -9,7 +9,7 @@ Step-by-step instructions to bootstrap a new Flutter app from VS Code, Android S
 ## Signature / Usage
 
 ```console
-$ flutter create --empty my_app
+$ flutter create my_app --empty
 $ cd my_app
 $ flutter run
 ```
@@ -28,9 +28,8 @@ $ flutter run
 
 ## Notes
 
-- The official page shows `flutter create --empty` and the project name in separate steps; they are combined here into one runnable command (`flutter create` requires the output directory argument).
 - Next steps (added to the page in the 2026-12 docs): to add data, follow the "Persist data with Cloud Firestore" recipe (`/cookbook/persistence/firestore`; see samples/firestore-persistence.md) for cloud storage with realtime sync, or browse the persistence cookbook for other options, including on-device storage.
-- Source: https://docs.flutter.dev/reference/create-new-app (flutter/website `0a81940`, fetched 2026-12-10).
+- Source: https://docs.flutter.dev/reference/create-new-app (flutter/website `a7db6b4`, fetched 2026-12-26).
 - Name the app using the `lowercase_with_underscores` convention, following the Effective Dart guidelines.
 - To create a Flutter module to embed in an existing app, use the Add to app flow instead.
 - Antigravity: the agent asks for permission before running terminal commands or accessing the browser/emulator. The agent here is Antigravity's coding agent, unrelated to Claude Code Agent Skills.
