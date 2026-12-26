@@ -678,6 +678,7 @@ if (s3ApiCall instanceof AwsApiCall && s3ApiCall.waiterProvider) {
   });
 }
 
+app.synth();
 ```
 
 See: [Data Transformation](https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html)
@@ -913,7 +914,7 @@ fn.grantInvoke(deliveryStream);
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kinesisfirehose-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.278.0, tarball SHA-256 a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec; https://github.com/aws/aws-cdk tag v2.278.0; retrieved 2026-12-02)
+- Source: https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_kinesisfirehose-readme.html (module README in the jsii assembly of the npm package aws-cdk-lib 2.279.0, tarball SHA-256 cf72720f30a837c4b0ab5ca59ca36ca7157dc6ecf9d8ad9c2d6c1538346559ca; https://github.com/aws/aws-cdk tag v2.279.0; retrieved 2026-12-26)
 - Source inconsistency: the section "Data Processing/Transformation" says the construct library "currently only supports data" transformation with AWS Lambda and some built-in processors and links issue #15501 for record format conversion; the "Data Format Conversion" section of the same README documents `dataFormatConversion` (JSON to Parquet or ORC) for S3 destinations. Both are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; `*` list markers are written as `-` (MD004); consecutive blank lines outside code blocks are collapsed to one (MD012); the wording is unchanged.
 - Corrected from the official docs: the official Lambda processor example sets `bufferSize: Size.mebibytes(5)`, but the Amazon Data Firehose `BufferSizeInMBs` processor parameter for Lambda accepts 0.2 to 3 MiB (https://docs.aws.amazon.com/firehose/latest/APIReference/API_ProcessorParameter.html, retrieved 2026-12-06); the example uses 3 MiB.

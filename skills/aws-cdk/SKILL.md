@@ -89,7 +89,7 @@ skills/aws-cdk/
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日を記載）:
 
 - 手書きガイド: AWS CDK v2 Developer Guide (https://docs.aws.amazon.com/cdk/v2/guide/) の Markdown twin、取得 2026-12-02、Document history の最新エントリ 2026-10-10（ドキュメント本文は CC BY-SA 4.0、コードは MIT-0）
-- AWS Construct Library のモジュール README: npm aws-cdk-lib の jsii アセンブリ（Apache-2.0、LICENSE.md の 6 章）。2.279.0 で更新したページは 2.279.0（取得 2026-12-24）、他は 2.278.0（取得 2026-12-02）。版は各ページの `## Notes` の `- Source:` 行
+- AWS Construct Library のモジュール README: npm aws-cdk-lib の jsii アセンブリ（Apache-2.0、LICENSE.md の 6 章）。2.279.0 で更新したページは 2.279.0（取得 2026-12-24 / 2026-12-26）、他は 2.278.0（取得 2026-12-02）。版は各ページの `## Notes` の `- Source:` 行
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
