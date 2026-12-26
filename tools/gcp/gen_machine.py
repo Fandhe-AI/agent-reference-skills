@@ -51,9 +51,15 @@ def fence(body, lang='text'):
 def esc(s, raw=True):
     """散文の Markdown 記号を無害化（コードスパス内は触らない）。MD037/MD049/MD051 対策。"""
     out = []
+    # URL の後ろに空白のあるリンク（[project](https://…#x )）は下のどの平文化にも一致せず、`\[project\](…)` がそのまま表示される。先に空白を除く
+    s = re.sub(r'(\[[^\[\]]*\]\(https?://[^)\s]*)[ \t]+\)', r'\1)', s)
     # リンク文字列にコードスパスを含むリンク（[`gcloud x`](/sdk/...)）は下のコードスパス分割で [ と ]( が別パートに割れ、
     # 平文化されずにサイト相対パスが残る（スキルルート外リンクになる）。分割前に平文 + 絶対 URL へ畳む。
     s = re.sub(r'\[([^\[\]]*`[^\[\]]*)\]\(((?:https?://|/)[^)\s]*)\)',
+               lambda m: f"{m.group(1)} ({'https://cloud.google.com' + m.group(2) if m.group(2).startswith('/') else m.group(2)})", s)
+    # ラベルのコードスパンの中に角括弧があるリンク（[`DROP [ALL] ROW ACCESS POLICY`](https://…)）は上の規則に一致しないため、
+    # コードスパンを 1 つのまとまりとして読んで畳む
+    s = re.sub(r'\[((?:[^\[\]`]|`[^`]*`)*`[^`]*`(?:[^\[\]`]|`[^`]*`)*)\]\(((?:https?://|/)[^)\s]*)\)',
                lambda m: f"{m.group(1)} ({'https://cloud.google.com' + m.group(2) if m.group(2).startswith('/') else m.group(2)})", s)
     # ラベルにコードスパンを含むページ内アンカーリンク（[`x`](#Type.FIELDS.x)、[`x` field](#…)）も同じ理由で下の平文化に届かず、
     # `\[`x`\](#…)` がそのまま表示される。アンカーは公式リファレンスのページ用でこのページには無いため、ラベルだけにする
