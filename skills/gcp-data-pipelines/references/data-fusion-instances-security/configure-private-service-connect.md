@@ -61,7 +61,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 
 ### Create the instance with Private Service Connect (REST API)
 
-Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` instead of the string `"true"`, the `/` before `?instanceId=` is removed, the `authtoken` alias is replaced with `$(gcloud auth print-access-token)`, `"version"` is the supported `6.11.1` instead of `6.10`, and `networkAttachment` is the full `projects/.../regions/.../networkAttachments/...` name (see Notes).
+Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` instead of the string `"true"`, the `/` before `?instanceId=` is removed, the `authtoken` alias is replaced with `$(gcloud auth print-access-token)`, `"version"` is the latest `6.11.2` instead of `6.10`, and `networkAttachment` is the full `projects/.../regions/.../networkAttachments/...` name (see Notes).
 
 ```bash
 EDITION=EDITION
@@ -73,7 +73,7 @@ NETWORK_ATTACHMENT_ID=NETWORK_ATTACHMENT_ID
 read -r -d '' BODY << EOM
 {
   "description": "PSC enabled instance",
-  "version": "6.11.1",
+  "version": "6.11.2",
   "type": "$EDITION",
   "privateInstance": true,
   "networkConfig": {
@@ -96,7 +96,7 @@ Replace `EDITION` with the Cloud Data Fusion edition (`BASIC`, `DEVELOPER` or `E
 
 Specify `unreachableCidrBlock` at creation (the page's block sets `UNREACHABLE_RANGE`, for example `10.0.0.0/25`, and uses the full network attachment path):
 
-Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` instead of the string `"true"`, the `/` before `?instanceId=` is removed, the `authtoken` alias is replaced with `$(gcloud auth print-access-token)`, and `"version"` is the supported `6.11.1` instead of `6.10` (see Notes).
+Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` instead of the string `"true"`, the `/` before `?instanceId=` is removed, the `authtoken` alias is replaced with `$(gcloud auth print-access-token)`, and `"version"` is the latest `6.11.2` instead of `6.10` (see Notes).
 
 ```bash
 EDITION=EDITION
@@ -109,7 +109,7 @@ UNREACHABLE_RANGE=UNREACHABLE_RANGE
 read -r -d '' BODY << EOM
 {
   "description": "PSC enabled instance",
-  "version": "6.11.1",
+  "version": "6.11.2",
   "type": "$EDITION",
   "privateInstance": true,
   "networkConfig": {
@@ -141,10 +141,11 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 - Corrected from the official docs: both instance-creation blocks send `"privateInstance": "true",` (a string) and post to `.../instances/?instanceId=$CDF_ID`; the Discovery document types `privateInstance` as a boolean (the create-private-ip page sends `"privateInstance": true`) and its path is `v1/{+parent}/instances`.
 - Instance creation takes up to 30 minutes; try it in a disposable project first.
 - The source also shows Console steps and diagrams. Managed Service for Apache Spark is the name used in the source for what was formerly called Dataproc.
-- Source: https://docs.cloud.google.com/data-fusion/docs/how-to/configure-private-service-connect (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/data-fusion/docs/how-to/configure-private-service-connect (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/data-fusion/docs/release-notes (6.11.2, 2026-12-23; retrieved 2026-12-26)
 - Corrected from the official docs: the three REST blocks start with `alias authtoken="gcloud auth print-access-token"` and send `-H "Authorization: Bearer $(authtoken)"`. The `authtoken` alias in the source is not expanded in a non-interactive bash shell (aliases are expanded only in interactive shells unless `expand_aliases` is set), so `$(authtoken)` fails in a script; the commands call `gcloud auth print-access-token` directly.
 - Corrected from the official docs: the first instance-creation block sends `"networkAttachment": "$NETWORK_ATTACHMENT_ID"`, and the page says the network attachment URL has the form `projects/PROJECT/locations/REGION/network-attachments/NETWORK_ATTACHMENT_ID`; the `datafusion` v1 Discovery document describes `PrivateServiceConnectConfig.networkAttachment` as "Required. The reference to the network attachment used to establish private connectivity. It will be of the form projects/{project-id}/regions/{region}/networkAttachments/{network-attachment-id}." The block now sends `projects/$PROJECT_ID/regions/$REGION/networkAttachments/$NETWORK_ATTACHMENT_ID`, as the source's unreachable-range block does.
-- Corrected from the official docs: both instance-creation blocks send `"version": "6.10"`. The version support policy lists 6.10 with the last day of support March 31, 2026 and 6.11.1 with February 28, 2027 (https://docs.cloud.google.com/data-fusion/docs/version-support-policy, retrieved 2026-11-28). The blocks send `"version": "6.11.1"`; Private Service Connect needs 6.10.0 or later.
+- Corrected from the official docs: both instance-creation blocks send `"version": "6.10"`. The version support policy lists 6.10 with the last day of support March 31, 2026 and 6.11.1 with February 28, 2027 (https://docs.cloud.google.com/data-fusion/docs/version-support-policy, retrieved 2026-11-28). The blocks send `"version": "6.11.2"`, the latest release (release notes of 2026-12-23; the version support policy retrieved 2026-12-26 does not list it yet); Private Service Connect needs 6.10.0 or later. In 6.11.2 and later RBAC is enabled by default and can't be disabled, so grant users RBAC roles.
 - Source inconsistency: the `datafusion` v1 Discovery document describes `Instance.version` as "Optional. Current version of the Data Fusion. Only specifiable in Update.", while the source's create requests and the `gcloud beta data-fusion instances create --version` flag ("The version of Cloud Data Fusion to use when creating the instance") set it at creation.
 
 ## Related

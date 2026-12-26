@@ -74,12 +74,14 @@ gcloud projects add-iam-policy-binding CLUSTER_PROJECT_ID \
 
 ## Notes
 
-- If RBAC isn't enabled, or the edition doesn't support RBAC, users with any Cloud Data Fusion IAM role have full access to the web interface; Admin only allows managing the instance (`Create`, `Update`, `Upgrade`, `Delete`). RBAC-enabled instances support access at namespace level; RBAC-disabled instances only at instance level.
+- In version 6.11.2 and later, RBAC is enabled by default in all editions and can't be disabled; what you can do in the web interface and with the REST API depends on the RBAC roles granted to you.
+- In versions earlier than 6.11.2, if RBAC isn't enabled, or the edition doesn't support RBAC, users with any Cloud Data Fusion IAM role have full access to the web interface; Admin only allows managing the instance (`Create`, `Update`, `Upgrade`, `Delete`).
+- When RBAC is enabled, `roles/datafusion.admin` gives full access to all namespaces and `roles/datafusion.viewer` gives read-only access inside the instance. For the roles that control what users can do inside an instance, see RBAC roles and permissions (https://docs.cloud.google.com/data-fusion/docs/concepts/rbac-roles-and-permissions).
 - If the instance uses the Compute Engine default service account, don't remove roles; doing so might cause problems with other Google Cloud services.
 - In the borrowed block, `CLUSTER_PROJECT_ID` is the project where clusters run, and the member is the pipeline's user-managed VM service account.
 - Managed Service for Apache Spark is the name used in the source for what was formerly called Dataproc.
 - Snippet taken from https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/service-accounts
-- Source: https://docs.cloud.google.com/data-fusion/docs/access-control (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/data-fusion/docs/access-control (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
