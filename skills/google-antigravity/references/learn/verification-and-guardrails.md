@@ -46,7 +46,7 @@ Run the unit tests, start the local dev server, and use /browser to verify the m
 
 ## Notes
 
-- Source: https://antigravity.google/docs/learn/verification-and-guardrails (retrieved 2026-12-23). The Permissions page is more specific on where **Auto** is available beyond personal accounts; see the permissions reference in this skill
+- Source: https://antigravity.google/docs/learn/verification-and-guardrails (retrieved 2026-12-26). The Permissions page is more specific on where **Auto** is available beyond personal accounts; see the permissions reference in this skill
 - Antigravity permissions, sandbox, and hooks are separate from the same-named concepts in Claude Code, OpenAI Codex, and OpenCode (see the anthropic-claude-code-admin, anthropic-claude-code-extend, openai-codex, and opencode-usage skills).
 
 ### Guardrails that protect your machine
@@ -60,7 +60,7 @@ Run the unit tests, start the local dev server, and use /browser to verify the m
 ### Guardrails by surface: Antigravity App
 
 - **Permission presets**: choose **Request Review**, **Auto**, or **Turbo** (`v2.39.0+`; earlier versions had a separate **Default** row). **Request Review** runs commands in the sandbox when available and asks outside (or asks before every command if the sandbox isn't available). **Auto** checks safe host commands automatically (`v2.23.0+` macOS/Linux, `v2.26.0+` Windows, personal accounts). Switch presets in **Settings**, per project, or from the message box.
-- **Built-in browser guardrails**: on personal Google Accounts (`v2.30.0+`), the built-in browser isolates `localhost` by port and masks sign-in or payment frames. File uploads (and `data:`/`blob:` downloads) require one-time approval, while standard file downloads (`v2.31.0+`) prompt per domain unless allowed by **Browser Actuation Rules** or **Turbo**. Business and enterprise accounts use `/browser` with local Chrome (`v144+`).
+- **Built-in browser guardrails**: on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects, the built-in browser isolates `localhost` by port and masks sign-in or payment frames. File uploads (and `data:`/`blob:` downloads) require one-time approval, while standard file downloads (`v2.31.0+`) prompt per domain unless allowed by **Browser Actuation Rules** or **Turbo**. Free-tier or unmanaged Google Workspace accounts use `/browser` with local Chrome (`v144+`).
 - **Review pane**: open **Review** from **Overview** (Cmd + Option + O or Ctrl + Alt + O). Inspect **Uncommitted**, **Branch**, or **Agent Edits** diffs and send inline comments.
 
 ### Guardrails by surface: Antigravity CLI

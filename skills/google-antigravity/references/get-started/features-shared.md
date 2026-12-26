@@ -49,7 +49,7 @@ Run `/run-workflow <task>` to have the agent write a short Python script that or
 
 Let the `browser` subagent open pages, click through flows, inspect console and network errors, take screenshots, and verify visual fixes before completing a task.
 
-- **App**: Built-in browser automation (`v2.30.0+`, personal Google Accounts): ask in plain language or run `/browser` to launch browser subagents directly inside the built-in browser, with no Chrome install or setup required. Run multiple `browser` subagents simultaneously in isolated tabs with an animated live cursor, zero focus theft, a one-click **Stop** takeover button, and pause-and-resume sign-in handoff. On business and enterprise accounts, run `/browser` to drive your local Google Chrome (`v144+`) through Chrome DevTools MCP.
+- **App**: Built-in browser automation (personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects): ask in plain language or run `/browser` to launch browser subagents directly inside the built-in browser, with no Chrome install or setup required. Run multiple `browser` subagents simultaneously in isolated tabs with an animated live cursor, zero focus theft, a one-click **Stop** takeover button, and pause-and-resume sign-in handoff. On free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, or Gemini Enterprise) and older App builds, run `/browser` to drive your local Google Chrome (`v144+`) through Chrome DevTools MCP.
 - **CLI**: Run `/browser` to drive local Google Chrome (`v144+`) through Chrome DevTools MCP in an isolated subagent context. Capture screenshots, console and network logs, performance traces, Lighthouse audits, and optional MP4 session recordings.
 
 ### Slash commands
@@ -108,7 +108,7 @@ Plugins are namespaced bundles that can contain skills, agents, rules, MCP serve
 - The `.agents/skills` path used for Antigravity skills is the same directory that `npx skills add` uses for Codex / OpenCode installs; skills placed there are visible to Antigravity.
 - The source also has an Antigravity Mobile tab for each feature, a **Deploy and host apps** section, and Mobile-only features; they aren't covered here.
 - Source contradiction: the features page still says CLI voice dictation isn't available for business or enterprise accounts. The availability above follows the `/voice` command page (https://antigravity.google/docs/cli/commands/voice), which also names Gemini Team plans, Google Workspace pay-as-you-go, and Google Cloud console–managed Gemini Enterprise accounts as unsupported.
-- Source: https://antigravity.google/docs/features (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/features (retrieved 2026-12-26)
 
 ## Related
 

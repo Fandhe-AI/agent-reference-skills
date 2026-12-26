@@ -16,13 +16,13 @@ In the Antigravity CLI, start your prompt with `@` followed by the subagent's na
 
 ## Options / Props
 
-| Context | Antigravity App | Antigravity CLI |
-| --- | --- | --- |
-| Files and folders | Type `@` and part of the name | Type `@` and part of the path |
-| Rules | Type `@`, then choose **Rules** | Not available |
-| Past conversations | Type `@`, then choose **Conversation** | Not available |
-| Selected text | Select the text, then click **Quote** | Not available |
-| Subagent messages | Open the subagent and use its message box | Start your prompt with `@` and the subagent's name |
+| Context | Antigravity App | Antigravity Mobile | Antigravity CLI |
+| --- | --- | --- | --- |
+| Files and folders | Type `@` and part of the name | Type `@` on Android and iOS | Type `@` and part of the path |
+| Rules | Type `@`, then choose **Rules** | Type `@` on Android and iOS | Not available |
+| Past conversations | Type `@`, then choose **Conversation** | Type `@` on Android and iOS | Not available |
+| Selected text | Select the text, then click **Quote** | Select response text, then tap **Quote** | Not available |
+| Subagent messages | Open the subagent and use its message box | Read-only subagent transcript and **Stop** control | Start your prompt with `@` and the subagent’s name |
 
 What the agent receives (in the Antigravity CLI you can add only files and directories):
 
@@ -60,6 +60,11 @@ CLI suggestion-list keys:
 - Quote terminal output: select output in the integrated terminal and click **Quote** to add it as a terminal chip, such as `terminal:bash`.
 - Message a subagent: select the subagent in the conversation to open it in the side panel, then type in the subagent's own message box. Your message goes to that subagent instead of the parent agent. Subagents don't appear in the `@` menu, and you can't message a subagent that was killed.
 
+### Antigravity Mobile
+
+- On both Android and iOS / iPadOS, type `@` in the composer to reference files, folders, rules, and past conversations.
+- Quote a selection: select any passage in an agent response and tap **Quote** to stage the quoted snippet above your composer.
+
 ### Antigravity CLI
 
 - Mention files and directories: type `@` in the prompt box and keep typing to filter. Matching is fuzzy, so `@bkjs` finds `src/routes/bookmarks.js`. Each suggestion shows its path relative to the workspace, whether it's a **File** or a **Directory**, and its full path. If the conversation has subagents, they're listed first when `@` starts your prompt.
@@ -67,7 +72,7 @@ CLI suggestion-list keys:
 - To mention a path outside your workspace, start the query with `~/` or `/`, for example `@~/Develop/`. Mentioning a path doesn't grant access to it: your permission settings still decide whether the agent can read files outside your workspace.
 - Message a subagent: the suggestions list shows each running or finished subagent by its `<type>:<role>` name, followed by its status, such as `[running]` or `[done]`, and the start of its task. Press Enter to send. The CLI confirms with **Sent message to** followed by the subagent's name and your message. A subagent that already finished picks up the message and continues with the context from its earlier work. The name must match a listed subagent exactly (case doesn't matter); otherwise, the CLI sends the prompt to the parent agent. If you send only the name, the CLI asks you to enter a message.
 
-- Source: https://antigravity.google/docs/at-mentions (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/at-mentions (retrieved 2026-12-26)
 
 ## Related
 

@@ -68,7 +68,7 @@ Use the built-in browser to check your running app or read documentation in the 
 - **Navigate and capture**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Click the connection security icon in the address bar to check certificate details or delete cookies and site data for that site (`v2.30.0+`).
 - **Keep sign-ins separate**: The built-in browser keeps its own cookies and sign-ins per Antigravity account, separate from your Chrome profile. Configure link behavior, download folder, browsing history, and actuation rules in **Settings** > **Browser** (`v2.30.0+`).
 
-To point the agent to part of a page (`v2.30.0+`), select text and right-click to choose **Comment** (or press C) to leave anchored feedback, or **Quote** (or press Cmd + L on macOS, Ctrl + L on Windows and Linux) to insert the selected passage and page URL into your message box. On personal Google Accounts (`v2.30.0+`), the agent can also drive the built-in browser directly across single or parallel tabs. On business and enterprise accounts, `/browser` connects to Google Chrome.
+To point the agent to part of a page (`v2.30.0+`), select text and right-click to choose **Comment** (or press C) to leave anchored feedback, or **Quote** (or press Cmd + L on macOS, Ctrl + L on Windows and Linux) to insert the selected passage and page URL into your message box. On personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects, the agent can also drive the built-in browser directly across single or parallel tabs: ask in plain language or run `/browser`. Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) don't include the built-in browser and connect `/browser` to local Google Chrome instead.
 
 ### PDF viewer
 
@@ -94,7 +94,7 @@ The Antigravity App provides a Git-native **Review** pane for the changes in you
 ## Notes
 
 - Antigravity App automations, MCP Apps and plugins are Antigravity's own mechanisms; they are separate from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex) and OpenCode (opencode-usage) features of similar names.
-- Source: https://antigravity.google/docs/features#antigravity-app-features (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/features#antigravity-app-features (retrieved 2026-12-26)
 
 ## Related
 

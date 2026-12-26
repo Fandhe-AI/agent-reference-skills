@@ -30,6 +30,8 @@ Google plugins (`antigravity-plugins-official`):
 | Google Docs | `gdocs` | Google Workspace | Read, draft, and edit docs. |
 | Science Overview | `science-overview` | Science | Antigravity for science highlights, and an overview of the main science plugins. |
 | Android CLI | `android-cli-plugin` | Build with Google | Core tools and knowledge required to develop for Android. |
+| Blender | `blender` | Build with Google | Connect to the official Blender Lab MCP server to inspect, create, and edit 3D scenes in Blender. |
+| Boost | `boost` | Build with Google | High-rigor Solve-Verify Loop (SVL) for complex engineering, scientific computing, data analysis, and document deliverables. |
 | Chemistry | `chemistry` | Science | Tools to work with molecules, their properties, and the data associated with them. |
 | Data Agent Kit | `data-agent-kit-plugin` | Build with Google | This plugin provides a specialized suite of skills for data engineers and database practitioners working on Google Cloud. |
 | Elephant-Goldfish Model | `egm` | Build with Google | Develop ideas with context and review documents with fresh eyes. |
@@ -81,6 +83,7 @@ Partner plugins (`antigravity-plugins-partners`):
 | Bigin | `zoho-bigin` | Business | Manage your Bigin CRM from Antigravity: review pipelines, find contacts and deals, log calls, plan follow-ups, and email customers. |
 | Browserbase | `browse` | Developer Tools | Give your agent a real browser: navigate, click, type, screenshot, and extract data from any site, locally or on Browserbase cloud browsers. |
 | Canva | `canva` | Design, Creative & Media | Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server. |
+| Clarivate IPOne | `ipone` | Developer Tools | Search global trademark registers, patent databases, and IP litigation records with Clarivate IPOne (CompuMark, Derwent, and Darts-IP). |
 | Clerk | `clerk` | Business | Add authentication and user management with Clerk. Skills for setup, frameworks, organizations, billing, webhooks, and testing, plus the Clerk MCP server. |
 | ClickUp | `clickup` | Productivity & Project Management | Connect Antigravity to your ClickUp workspace — manage tasks, track time, and collaborate with your team without switching context. |
 | Cloudflare | `cloudflare` | Cloud Hosting & Deployment | Build, deploy and manage apps on Cloudflare Workers, storage and AI, with platform skills and the Cloudflare API through one MCP server. |
@@ -167,6 +170,7 @@ Partner plugins (`antigravity-plugins-partners`):
 | comethru | `comethru` | Developer Tools | Run your comethru workspace: events, tickets, guests, parties, contacts, messages, conferences, door, venues, promoters and sales reports, within your role. |
 | Cortex AppSec | `cortex-appsec` | Developer Tools | Real-time SAST guardrails, supply chain package risk enrichment, and secrets/SCA scanning of agent file edits, powered by Palo Alto Networks Cortex AppSec. |
 | Datasite | `datasite` | Business | Connect Antigravity to Datasite to discover deal rooms, search permitted content, review Q&A, and manage supported M&A workflows under existing access controls. |
+| DeepJudge | `deepjudge` | Developer Tools | Search your firm's documents, read source material, and run legal research tasks with DeepJudge. |
 | Designkit | `designkit` | Design, Creative & Media | Create product images, marketing visuals, videos and presentations with Designkit. Revise existing designs and export presentation files. |
 | DirectCase Legal Search | `directcase-legal-search` | Business | Legal research over national and EU law for lawyers: legislation, case law and regulatory decisions, every result linked to its source. |
 | Expo | `expo` | Developer Tools | Develop, verify, deploy, and monitor mobile apps with Expo and React Native, from Expo docs to EAS builds, TestFlight, and app stores. |
@@ -204,9 +208,9 @@ Partner plugins (`antigravity-plugins-partners`):
 ## Notes
 
 - The catalog on the source page is an interactive, filterable list (by publisher, shelf, or keyword) with **Open in Antigravity** and **Copy CLI** buttons per card; this page flattens it into tables. IDs are the `<plugin-name>` segment of each card's `antigravity://customizations/marketplaces/<marketplace>/plugins/<id>` link. Descriptions are reproduced as shown on the source page, including truncations (`…`).
-- The catalog changes over time; the list reflects the page as retrieved on 2026-12-23.
+- The catalog changes over time; the list reflects the page as retrieved on 2026-12-26.
 - Some entries (Gemini API, Google Docs, and others) are also described in build-with-google.md; a listing's description there may differ from the card text here.
-- Source: https://antigravity.google/docs/marketplace (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/marketplace (retrieved 2026-12-26)
 
 ## Related
 

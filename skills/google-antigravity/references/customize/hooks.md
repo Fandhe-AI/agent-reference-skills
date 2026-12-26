@@ -79,7 +79,7 @@ Hook handler fields (each item in the `hooks` array):
 | Field | Type | Description |
 | --- | --- | --- |
 | `type` | string | Optional. Currently only `"command"` is supported. Defaults to `"command"`. |
-| `command` | string | Required. The shell command to execute. |
+| `command` | string | Required. The shell command to execute. Antigravity runs it through `sh` on macOS and Linux and through `cmd.exe` on Windows. |
 | `timeout` | integer | Optional. Timeout in seconds. Defaults to `30`. |
 
 Supported events:
@@ -110,7 +110,7 @@ Locations:
 - Failure behavior: user and workspace hooks fail open for every event, including `PreToolUse`. A missing binary, non-zero exit code, timeout, invalid JSON, or unrecognized `decision` is logged and ignored, so the tool call isn't blocked. A safety gate must exit `0` and print `{"decision": "deny", "reason": "..."}` even when it hits an internal error. Organization-required `PreToolUse` hooks stay fail-closed.
 - Source contradiction (kept verbatim): the plugins page describes lifecycle hooks as "Synchronous shell commands or prompt evaluations" and lists `PreToolUse`, `PostToolUse`, `SessionStart`, and `Stop`; this page says only `"command"` handlers are supported and lists six events. Plugin-specific hook behavior is in plugin-component-agents-rules-hooks.md.
 - Antigravity hooks use their own `hooks.json` schema and event names; they are distinct from Claude Code hooks (anthropic-claude-code-extend), OpenAI Codex hooks (openai-codex), OpenCode plugins (opencode-usage), and Gemini CLI hooks (google-gemini-cli).
-- Source: https://antigravity.google/docs/hooks (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/hooks (retrieved 2026-12-26)
 
 ## Related
 

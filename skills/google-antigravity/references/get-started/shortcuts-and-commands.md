@@ -37,7 +37,7 @@ agy -p "prompt"
 | `/goal` | Runs the task autonomously until completion without pausing for intermediate input. |
 | `/grill-me` | Prompts the agent to interview you about requirements before beginning implementation. |
 | `/schedule` | Runs an instruction as a one-time delayed task or recurring cron schedule. |
-| `/browser` | Delegates live UI testing, screenshots, and web inspection to the browser subagent (built-in browser on personal accounts `v2.30.0+`, or Google Chrome). |
+| `/browser` | Delegates live UI testing, screenshots, and web inspection to the browser subagent (built-in browser on eligible App accounts, or Google Chrome). |
 | `/plugin` | Manages installed Marketplace plugins or creates and configures custom plugin bundles. |
 
 ### Common CLI commands

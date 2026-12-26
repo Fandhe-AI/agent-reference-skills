@@ -42,9 +42,9 @@ Run a visual check anytime you edit the scene:
 | Requirement | Details |
 | --- | --- |
 | **Format** | Single starter prompt + live visual check |
-| **Antigravity surface** | Antigravity App (`v2.30.0+` for the built-in browser; `v2.31.0+` for download prompts) or Antigravity CLI (`agy`) |
+| **Antigravity surface** | Antigravity App or Antigravity CLI (`agy`) |
 | **Local tools** | Node.js `22+` (for `node --test`, plus `npx` for CLI `/browser`) and Python 3 (to serve static files). Internet access is required for the Three.js CDN module. |
-| **Browser backend** | Built-in browser on personal App accounts (`v2.30.0+`). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and business or enterprise accounts. |
+| **Browser backend** | Built-in browser on eligible App accounts (personal, Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, and Google Cloud pay-as-you-go). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and free-tier or unmanaged Workspace accounts. |
 | **MCP or plugins** | None. No Blender, Unity, or external texture packs required. |
 
 ### Workers
@@ -58,9 +58,9 @@ Run a visual check anytime you edit the scene:
 
 ## Notes
 
-- Source: https://antigravity.google/docs/learn/build-3d-browser-world (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/learn/build-3d-browser-world (retrieved 2026-12-26)
 - `/swarm` (Preview) is available on all plans in the Antigravity App and CLI (when admin settings allow it on business and enterprise accounts). Parallel workers use quota faster than a single thread.
-- Built-in browser checks require Antigravity App `v2.30.0+` (`v2.31.0+` for download prompts) on a personal Google Account. In the CLI and on business or enterprise accounts, `/browser` uses local Google Chrome `v144+`; turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
+- Built-in browser checks run in the Antigravity App on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects. In the CLI and on free-tier or unmanaged Google Workspace accounts, `/browser` uses local Google Chrome `v144+`; turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
 - The guide draws inspiration from Google's Three-Live project (https://github.com/google/three-live).
 - Antigravity `/swarm` and subagents are separate from Claude Code, OpenAI Codex, and OpenCode multi-agent features (see the anthropic-claude-code-extend, openai-codex, and opencode-usage skills).
 
@@ -107,7 +107,7 @@ In the Antigravity App built-in browser (`v2.31.0+`), `blob:` file downloads pau
 
 - **Site approval prompt for `localhost:4173`**: under **Request Review** or **Auto**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `localhost:4173` in this conversation**.
 - **Port `4173` is already in use**: `@verifier` may still be serving the folder. Open `http://localhost:4173` directly, or start Python on another port such as `python3 -m http.server 4174`.
-- **CLI or enterprise `/browser` cannot connect**: open local Google Chrome (`v144+`), go to `chrome://inspect/#remote-debugging`, turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
+- **CLI or Chrome `/browser` cannot connect**: open local Google Chrome (`v144+`), go to `chrome://inspect/#remote-debugging`, turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
 - **Alt + S does not open the CLI board on macOS**: set your terminal to send Option as Alt (Meta), or run `/swarm board`. (The CLI commands page says that Alt shortcuts use the Option key out of the box unless `AGY_CLI_MAC_OPTION_AS_ALT=0` is set, so treat the terminal setting as a fallback.)
 
 ## Related
