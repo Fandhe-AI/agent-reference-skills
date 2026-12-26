@@ -6,6 +6,32 @@ Reference for kubb-labs/action. Its build and download runs, inputs, outputs, th
 
 `kubb-labs/action@v0` has two kinds of run. A build run publishes a Studio build with `kubb studio build` and comments on the pull request. A download run, which is a `workflow_dispatch` run with a `build-id` input, downloads that release build. [Publish Kubb builds with GitHub Actions](https://kubb.studio/docs/builds/github-actions) has the workflow and permissions.
 
+Snippet taken from https://kubb.studio/docs/builds/github-actions:
+
+```yaml [.github/workflows/kubb.yml]
+on:
+  pull_request:
+    # `closed` deletes the pull request's Studio runner. GitHub leaves it out by default.
+    types: [opened, synchronize, reopened, closed]
+  # List every branch that pull requests target. A pull request build is compared with that branch's build.
+  push:
+    branches: [main, 'release/**']
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
+```
+
+## Options / Props
+
 ### Build
 
 On a build run, the action:
@@ -113,30 +139,6 @@ The step fails when:
 ### Environment variables
 
 `KUBB_STUDIO_URL` sets the Studio URL for a self-hosted deployment. Default: `https://kubb.studio`.
-
-Snippet taken from https://kubb.studio/docs/builds/github-actions:
-
-```yaml [.github/workflows/kubb.yml]
-on:
-  pull_request:
-    # `closed` deletes the pull request's Studio runner. GitHub leaves it out by default.
-    types: [opened, synchronize, reopened, closed]
-  # List every branch that pull requests target. A pull request build is compared with that branch's build.
-  push:
-    branches: [main, 'release/**']
-
-permissions:
-  contents: write
-  pull-requests: write
-  id-token: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-      - uses: kubb-labs/action@40d1558c0f8ad1cfe42af0842146f7867bbaa0e0 # v0
-```
 
 ## Notes
 
