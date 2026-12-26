@@ -1,36 +1,62 @@
 # Kit: Extension docs
 
-An extension ships its docs in a `docs/` folder at the package root, next to `kubb-extension.json`. The registry reads the folder from the npm tarball or the GitHub release of the pinned version, and kubb.dev renders it under `/extensions/<owner>/<slug>`.
-
 ## Signature / Usage
 
-```text
-docs/
-  overview.md          -> /extensions/<owner>/<slug>   (required)
-  options.md           -> /extensions/<owner>/<slug>/options
-  guides/<id>.md       -> /extensions/<owner>/<slug>/guides/<id>
-```
+An extension's `docs/` folder, next to the [extension manifest](./manifest.md), becomes its pages on kubb.dev. The registry reads it from the pinned version's npm tarball or GitHub release, so list `docs` in `package.json` `files`.
 
-List `docs` in `files` in `package.json` so npm ships it.
+### Files
 
-| File | Page on kubb.dev | Required |
-| --- | --- | --- |
-| `docs/overview.md` | `/extensions/<owner>/<slug>` | Yes |
-| `docs/options.md` | `/extensions/<owner>/<slug>/options` | No |
-| `docs/guides/<id>.md` | `/extensions/<owner>/<slug>/guides/<id>` | No |
+| File                  | Page under `/extensions/<owner>/<slug>` | Required |
+| --------------------- | --------------------------------------- | -------- |
+| `docs/overview.md`    | `/`                                     | Yes      |
+| `docs/options.md`     | `/options`                              | No       |
+| `docs/guides/<id>.md` | `/guides/<id>`                          | No       |
+
+Other files are ignored, and a file over 256 KiB is skipped and reported.
+
+### Title and description
+
+Start each file with a `#` title line, no frontmatter, then the description paragraph. Guides show it on their card, in the filter, and as meta description, while the overview uses the manifest's `description`. Any other block first (heading, list, table, quote, fence, component, rule, or `<` line) leaves none.
+
+### Guides
+
+| Rule      | Detail                                                 |
+| --------- | ------------------------------------------------------ |
+| File name | Kebab case, such as `base-url.md`. The id drops `.md`. |
+| Order     | By file name.                                          |
+| Limit     | 50 per version. Validation reports the rest.           |
+| Listing   | Needs a title, description, and kebab-case id.         |
+
+### Markdown
+
+Use absolute `https://` link and image URLs. A fence can carry a title, such as ` ```ts [kubb.config.ts] `. A ` ```tree ` fence renders a file structure as a file tree. Validation reports what does not render.
+
+| Renders                                                                                                     | Does not render                                                        |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| The callouts `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, and `> [!CAUTION]`                  | Raw HTML outside code, except an autolink such as `<https://kubb.dev>` |
+| `::code-group`, `::field-group` with `:::field`, `::steps`, `::code-collapse`, `::tabs` with `:::tabs-item` | `<!--@include-->` lines, twoslash code fences, and any other component |
+
+### What the overview covers
+
+Cover, in sentence case and plain language ([example](../guides/publish-a-plugin.md#write-the-docs)):
+
+1. What the extension does, in one or two paragraphs.
+2. How it works, if not obvious.
+3. The setup it needs, such as other plugins.
+4. Options worth explaining, and known limits.
+
+Skip em dashes, badges, changelogs, license text, and marketing.
+
+> [!IMPORTANT]
+> Say so when the package runs an install script, uses the network, or touches files outside its output path.
+
+> [!WARNING]
+> Validation fails for an overview containing `kubb add`, `npm install`, `npm i`, `pnpm add`, or `yarn add` anywhere, code blocks included. The page already shows how to install.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/extension-docs (kubb@5.40.0 docs/5.x/reference/kit/extension-docs.md, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the 5.40 page states that the first paragraph is the description only when nothing else precedes it: a heading, list, table, quote, code fence, component, horizontal rule, or a line that starts with `<` before that paragraph leaves the file without a description. The overview page uses the `description` from `kubb-extension.json` instead of its first paragraph; kubb.dev uses a guide's description as its meta description. The 5.40 callout list also includes `> [!CAUTION]`, and "not rendered" now reads raw HTML outside code, except an autolink such as `<https://kubb.dev>`. Validation fails for an overview that contains an install command anywhere, code blocks included. A version that ships more than 50 guides lists the first 50 by file name, and validation reports it.
-- The registry ignores other files in `docs/`. It skips a file larger than 256 KiB and reports it.
-- Start each file with a `#` title on its first line. The first paragraph after the title is the description. For a guide, kubb.dev shows it on the guide's card, in the guide filter, and as the meta description. Files have no frontmatter.
-- Name each guide file in kebab case, such as `base-url.md`; the id is the file name without `.md`. Guides appear in file name order, at most 50. A guide without a title, a description, or a kebab-case id is not listed.
-- Write plain Markdown with absolute `https://` URLs for links and images. A code fence can carry a title, such as ` ```typescript [kubb.config.ts] `.
-- Rendered extras: callouts `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`; components `::code-group`, `::field-group` with `:::field`, `::steps`, `::code-collapse`, `::tabs` with `:::tabs-item`.
-- Not rendered: raw HTML, `<!--@include-->` lines, twoslash code fences, other components. Validation reports each one before a version is approved.
-- `overview.md` covers, in order: what the extension is and does (one or two short paragraphs); how it works, only when not obvious; the setup it needs (other plugins or peer packages); options worth explaining and known limits. Say so when the package runs an install script, uses the network, or touches files outside its output path.
-- Use sentence case, plain language, and no em dashes. Leave out install commands, badges, a changelog, license text, and marketing. Validation fails for an overview that contains `kubb add`, `npm install`, `npm i`, `pnpm add`, or `yarn add`.
+- Source: https://kubb.dev/docs/5.x/reference/kit/extension-docs (`docs/5.x/reference/kit/extension-docs.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 
