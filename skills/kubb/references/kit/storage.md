@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-A storage backend decides where Kubb writes generated files. Set it with the config's [`storage`](../reference/configuration.md) field.
+A storage backend decides where Kubb writes generated files. Set it with the config's [`storage`](../reference/configuration.md#storage) field.
 
 ### Built-in backends
 
@@ -12,7 +12,7 @@ A storage backend decides where Kubb writes generated files. Set it with the con
 | `memoryStorage()`       | `'memory'` | A `Map`, for tests, CI checks, and dry runs.                           |
 
 > [!WARNING]
-> `output.format`, `output.lint`, and `output.postGenerate` run only for a backend named `'fs'`. Other backends, such as S3, skip them and report [`KUBB_OUTPUT_PASSES_SKIPPED`](../reference/diagnostics.md).
+> `output.format`, `output.lint`, and `output.postGenerate` run only for a backend named `'fs'`. Other backends, such as S3, skip them and report [`KUBB_OUTPUT_PASSES_SKIPPED`](../reference/diagnostics.md#kubb_output_passes_skipped).
 
 ### `createStorage`
 

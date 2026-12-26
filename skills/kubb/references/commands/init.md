@@ -33,7 +33,7 @@ The spec question shows the first spec's version and operation count.
 
 #### Review the config
 
-When a picked plugin needs another, such as a client plugin for `plugin-react-query`, or a [`requires`](../kit/manifest.md) capability no picked plugin provides with default options, the wizard names it and asks again. It then shows `kubb.config.ts`, the packages to install, and the missing runtime libraries. **Change a choice** answers the prompts again.
+When a picked plugin needs another, such as a client plugin for `plugin-react-query`, or a [`requires`](../kit/manifest.md#requires) capability no picked plugin provides with default options, the wizard names it and asks again. It then shows `kubb.config.ts`, the packages to install, and the missing runtime libraries. **Change a choice** answers the prompts again.
 
 #### Install, write, and generate
 

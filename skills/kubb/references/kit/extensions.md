@@ -37,9 +37,9 @@ Kubb checks the record before any plugin runs:
 
 | Problem                                       | Result                                                                                                    |
 | --------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| A required entry is missing from the config   | Fails with [`KUBB_MISSING_DEPENDENCY`](../reference/diagnostics.md)           |
-| A `meta.version` is outside the entry's range | Fails with [`KUBB_INCOMPATIBLE_DEPENDENCY`](../reference/diagnostics.md) |
-| The dependencies form a cycle                 | Fails with [`KUBB_INVALID_PLUGIN_OPTIONS`](../reference/diagnostics.md)   |
+| A required entry is missing from the config   | Fails with [`KUBB_MISSING_DEPENDENCY`](../reference/diagnostics.md#kubb_missing_dependency)           |
+| A `meta.version` is outside the entry's range | Fails with [`KUBB_INCOMPATIBLE_DEPENDENCY`](../reference/diagnostics.md#kubb_incompatible_dependency) |
+| The dependencies form a cycle                 | Fails with [`KUBB_INVALID_PLUGIN_OPTIONS`](../reference/diagnostics.md#kubb_invalid_plugin_options)   |
 
 To pick dependencies from the user's options, pass a function. It receives the options and `{ config }`:
 
@@ -63,7 +63,7 @@ A plugin can still declare [`dependencies`](#dependencies) as an array, such as 
 
 A plugin or parser object written by hand, not returned by a factory, needs a `meta`. Kubb checks `meta.compatibility` only when `meta` is set.
 
-- A plugin object with neither `meta` nor `name` fails with [`KUBB_INVALID_PLUGIN_OPTIONS`](../reference/diagnostics.md). With only `name`, Kubb uses `{ name }` as its `meta`.
+- A plugin object with neither `meta` nor `name` fails with [`KUBB_INVALID_PLUGIN_OPTIONS`](../reference/diagnostics.md#kubb_invalid_plugin_options). With only `name`, Kubb uses `{ name }` as its `meta`.
 
 ## Options / Props
 
@@ -86,7 +86,7 @@ meta: { name: 'plugin-example', version: '1.0.0', compatibility: { kubb: '>=5.7.
 
 #### Compatibility checks
 
-Before any plugin runs, Kubb checks each extension's `meta.compatibility` against the running `@kubb/core` and Node.js. A mismatch fails with [`KUBB_INCOMPATIBLE_EXTENSION`](../reference/diagnostics.md). `kubb add` checks the ranges before it installs. Prereleases compare like releases, and a canary build (`0.0.0-canary-*`) skips the `kubb` range.
+Before any plugin runs, Kubb checks each extension's `meta.compatibility` against the running `@kubb/core` and Node.js. A mismatch fails with [`KUBB_INCOMPATIBLE_EXTENSION`](../reference/diagnostics.md#kubb_incompatible_extension). `kubb add` checks the ranges before it installs. Prereleases compare like releases, and a canary build (`0.0.0-canary-*`) skips the `kubb` range.
 
 ## Notes
 

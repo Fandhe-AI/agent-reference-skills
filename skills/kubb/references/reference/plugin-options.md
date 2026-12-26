@@ -1,231 +1,224 @@
 # Shared plugin options
 
-全 generator plugin が受け付ける共通オプション（`output` / `group` / `include` / `exclude` / `override` / `resolver` / `macros`）。
-
 ## Signature / Usage
 
-```typescript
-import { pluginTs } from '@kubb/plugin-ts'
+Every plugin that writes files takes these options, and its options page lists only its defaults for them. `@kubb/plugin-barrel` takes none and reads [`output.barrel`](#outputbarrel). `@kubb/plugin-redoc` takes only `output.path`.
 
-pluginTs({
-  output: {
-    path: 'models',
-    barrel: { type: 'named' },
-    banner: '/* eslint-disable */',
-  },
-})
-```
+### Less common cases
+
+#### Filters
+
+Schemas follow these rules when filters mix operation and `schemaName` entries:
+
+- Only `schemaName` entries filter schemas by name.
+- A `schemaName` entry in `include` also keeps every schema the matched schemas reference, directly or indirectly, so the imports resolve. Add a schema to `exclude` to leave it out.
+- A `schemaName` entry in `exclude` also drops the schemas only the excluded schemas reference.
+- A `schemaName` entry in `override` also applies to the schemas the matched schemas reference, unless they match an `override` entry themselves.
+- An `include` with operation entries and no `schemaName` entry keeps only the schemas those operations use.
+- An `include` with only `schemaName` entries generates no operations.
+
+#### Group folders
+
+The resolver's `groupDir(group, value)` picks each file's folder. See [Built-in members](../kit/resolvers.md#built-in-members).
+
+| Group                 | Folder                                                                                           |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| A custom `group.name` | What `group.name` returns. It wins over `type`.                                                  |
+| `type: 'tag'`         | The camelCased tag, inside the folders of its OpenAPI 3.2 `parent` tags, such as `animals/cats/` |
+| `type: 'path'`        | The first path segment                                                                           |
 
 ## Options / Props
 
-| Name | Type | Default | Description |
-|------|------|---------|-------------|
-| `output` | `Output` | plugin ごとに設定（例: `@kubb/plugin-ts` は `{ path: 'types', barrel: { type: 'named' } }`） | ファイルの出力先とエクスポート方法。渡した `output` は plugin 既定を丸ごと置換 |
-| `output.path` | `string` | plugin ごと | 出力フォルダ（global の `output.path` 基準）。`output` 設定時は必須。単一ファイルは拡張子付き名（`'types.ts'`） |
-| `output.mode` | `'directory' \| 'file'` | `output.path` に拡張子があれば `'file'`、なければ `'directory'` | ファイルへの集約方法 |
-| `output.barrel` | `{ type: 'all' \| 'named', nested?: boolean, namespace?: boolean } \| false` | plugin 既定の `{ type: 'named' }`、`barrel` なしで独自 `output` を渡すと `false` | `index.ts` の re-export 方式 |
-| `output.banner` | `string \| ((meta: BannerMeta) => string)` | root `output.defaultBanner` | Text at the top of each generated file (such as a license header or `'use server'`). A string is added to all files, including barrels. A function runs per file; return `''` for no banner |
-| `output.footer` | `string \| ((meta: BannerMeta) => string)` | — | 各生成ファイルの末尾テキスト |
-| `group` | `{ type: 'tag' \| 'path', name?: (context: { group: string }) => string }` | グルーピングなし | `{output.path}/{groupName}/` のサブフォルダに分割 |
-| `group.type` | `'tag' \| 'path'` | — (required when `group` is set) | `'tag'` is the operation's first tag; `'path'` is the first URL segment (`pet` for `/pet/{petId}`). Operations without a tag go in the `default` group. For the OpenAPI 3.2 `parent` tag, see Group folders below |
-| `group.name` | `(context: { group: string }) => string` | `'tag'` は camelCase 化（`pet store` → `petStore`）、`'path'` は生のセグメント | グループキーをサブフォルダ名（と集約ファイルの接尾辞）に変換。指定すれば常に優先 |
-| `include` | `Array<Include>` | 全て生成 | 少なくとも 1 件に一致する operation / schema のみ生成 |
-| `exclude` | `Array<Exclude>` | `[]` | 一致するものをスキップ。`include` と両方一致なら `exclude` 優先 |
-| `override` | `Array<Override>` | `[]` | 一致した operation に別のオプションを適用 |
-| `resolver` | `ResolverPatch<Resolver>` | — | ファイル名・シンボル名の決定を上書き。省略メンバーは plugin 既定を維持 |
-| `macros` | `Array<Macro>` | `[]` | 出力前に AST ノードを書き換える |
+### output
 
-### output.mode
+Type: `Output`
 
-- `'directory'`: operation / schema ごとに 1 ファイルを `output.path` 配下に書く。`group` でサブフォルダに分割可
-- `'file'`: 全てを単一ファイルに書く。`output.path` に拡張子が必要
-- `'directory'` を明示するのは推論を上書きしたい場合のみ（例: `'clients.v2'` のようにドットを含むディレクトリ名）
+Where and how the plugin writes files, such as `output: { path: 'models', barrel: { type: 'named' }, banner: '/* eslint-disable */' }`. Default: set by each plugin, such as `{ path: 'types', barrel: { type: 'named' } }` on `@kubb/plugin-ts`.
 
-### output.barrel
+**`output.path`** — Type: `string` (required)
 
-- `'named'`: シンボルを名前で re-export（明示的 import・tree-shaking 向け）
-- `'all'`: `export *`
-- `false`: この plugin の barrel 生成をスキップし、root barrel からも除外
-- `nested: true`（例 `{ type: 'named', nested: true }`）: 各サブディレクトリに直下のみ re-export する `index.ts` を書く。`defineConfig` の root `output.barrel` に `nested` はない
-- `namespace: true`: 直下の各 group を名前付き namespace として、個別の export に加えて公開する（nested barrel を有効にする）。tag で group 化した fetch client は `group.name` で `PetService` のような名前を作り、client barrel から `import { PetService }` できる。query hooks / options を生成するときは fetch の `sdk` を未設定にする。詳細は `@kubb/plugin-barrel` の options ページ（`plugin-barrel.md`）
-- 解決順: plugin の `output.barrel` → `config.output.barrel` → `false`
+The plugin's folder or file, resolved inside the root `output.path`. Default: set by each plugin.
+
+**`output.mode`** — Type: `'directory' | 'file'`
+
+How the plugin lays out its files. Default: `'file'` when `output.path` has an extension, `'directory'` otherwise, so set `'directory'` only for a folder name with a dot, such as `'clients.v2'`.
+
+**`output.footer`** — Type: `string | ((meta: BannerMeta) => string)`
+
+Text at the bottom of every generated file, with the same values as [`output.banner`](#outputbanner). Pair `banner: '/* eslint-disable */'` with `footer: '/* eslint-enable */'` to scope a lint disable to each file. Default: none.
+
+#### output.mode
+
+Value `'directory'`:
+
+One file per operation or schema under `output.path`, which [`group`](#group) can split into subfolders.
+
+Value `'file'`:
+
+Everything in one file, so `output.path` needs an extension, such as `'types.ts'`.
+
+> [!WARNING]
+> A passed `output` replaces the plugin default whole. Repeat `barrel` in it, or the plugin falls back to the root `output.barrel`, which defaults to `false`.
+
+#### output.barrel
+
+Type: `{ type: 'all' | 'named', nested?: boolean, namespace?: boolean } | false`
+
+How the plugin's `index.ts` files re-export its output. Default: `{ type: 'named' }` in the plugin's default `output`.
+
+Value `'named'`:
+
+Re-exports each symbol by name, for explicit imports and tree-shaking.
+
+Value `'all'`:
+
+Re-exports every file with `export *`.
+
+Value `false`:
+
+Writes no barrel for this plugin and leaves its files out of the root barrel.
+
+See [`@kubb/plugin-barrel` options](../plugins/plugin-barrel.md) for `nested` and `namespace`, and [Barrel rules](../plugins/plugin-barrel.md) for the fallback to the root `output.barrel`.
+
+#### output.banner
+
+Type: `string | ((meta: BannerMeta) => string)`
+
+Text at the top of every generated file, barrels included, such as a license header or `'use server'`. A function returns each file's banner, or `''` for none. Default: the root [`output.defaultBanner`](./configuration.md#outputdefaultbanner).
+
+`BannerMeta` holds the `InputMeta` fields, such as `title` and `version`, plus:
+
+| Field           | Value                                    |
+| --------------- | ---------------------------------------- |
+| `filePath`      | The full output path                     |
+| `baseName`      | The file name, such as `pet.ts`          |
+| `isBarrel`      | `true` for an `index.ts` barrel          |
+| `isAggregation` | `true` for a group `[dir]/[dir].ts` file |
 
 ```typescript
-pluginZod({ output: { path: 'zod', barrel: { type: 'all', nested: true } } })
+banner: (meta) => (meta.isBarrel || meta.isAggregation ? '' : "'use server'")
 ```
-
-### output.banner
-
-関数は document 情報（`title` / `description` / `version` / `baseURL`）と per-file の文脈（`filePath` / `baseName` / `isBarrel` / `isAggregation`）を受け取る。
-
-```typescript
-pluginFetch({
-  output: {
-    path: 'clients',
-    banner: (meta) => (meta.isBarrel || meta.isAggregation ? '' : "'use server'"),
-  },
-})
-```
-
-`banner: '/* eslint-disable */'` と `footer: '/* eslint-enable */'` の組で lint disable を生成ファイルに限定できる。
 
 ### group
 
-tag の group 化は `output.barrel.namespace` と組み合わせると、各 group を名前付き service として公開しつつ個別の operation import も残せる。
+Type: `{ type: 'tag' | 'path', name?: (context: { group: string }) => string }`
 
-```typescript
-pluginTs({ group: { type: 'tag' } }) // src/gen/types/pet/, src/gen/types/store/, ...
+Puts each operation's files in a `{output.path}/{groupName}/` subfolder, such as `src/gen/types/pet/` for `group: { type: 'tag' }`. Default: no grouping.
+
+**`group.type`** — Type: `'tag' | 'path'` (required)
+
+What sets each operation's group.
+
+**`group.name`** — Type: `(context: { group: string }) => string`
+
+Turns the group value into the folder name, also the aggregation file suffix. ``({ group }) => `${group}Api` `` writes `petApi/`. Default: the value in camelCase, so `pet store` becomes `petStore`.
+
+#### group.type
+
+Value `'tag'`:
+
+The operation's first tag, or `default` without tags. See [Group folders](#group-folders) for OpenAPI 3.2 `parent` tags.
+
+Value `'path'`:
+
+The first URL path segment, such as `pet` for `/pet/{petId}`.
+
+> [!IMPORTANT]
+> `group` needs [directory output](#outputmode), or the build stops with [`KUBB_INVALID_PLUGIN_OPTIONS`](./diagnostics.md#kubb_invalid_plugin_options).
+
+### include
+
+Type: `Array<Filter>`
+
+Generates only the operations and schemas that match an entry, such as `include: [{ type: 'tag', pattern: 'pet' }]`. Default: everything.
+
+#### How filters match
+
+`include`, [`exclude`](#exclude), and [`override`](#override) entries share one shape: a `type`, and usually a `pattern`. Every type except `schemaName` matches operations.
+
+| `type`        | Tests `pattern` against                                                                      |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `tag`         | Each operation tag                                                                           |
+| `operationId` | The `operationId`                                                                            |
+| `path`        | The full URL path, such as `/pet/{petId}`                                                    |
+| `method`      | The HTTP method, ignoring case                                                               |
+| `contentType` | Each request body content type                                                               |
+| `schemaName`  | The `#/components/schemas` name                                                              |
+| `extension`   | No pattern. Matches an `x-*` `key` on the operation, and `value` by strict equality when set |
+
+> [!WARNING]
+> A string `pattern` becomes `new RegExp(pattern)`, so `'pet'` also matches `'petType'`. Write `'^pet$'` for an exact match. An invalid regular expression, such as `'('`, fails the run with [`KUBB_INVALID_PLUGIN_OPTIONS`](./diagnostics.md#kubb_invalid_plugin_options) before generation.
+
+`exclude` wins over `include`, and the first matching `override` entry merges its `options` over the plugin options. A `schemaName` entry also affects the schemas the matched ones reference, as [Filters](#filters) lists. `Include` and `Exclude` are deprecated aliases of `Filter`.
+
+```typescript [Type definition]
+export type Filter =
+  | { type: 'tag' | 'operationId' | 'path' | 'contentType' | 'schemaName'; pattern: string | RegExp }
+  | { type: 'method'; pattern: HttpMethod | RegExp }
+  | { type: 'extension'; key: `x-${string}`; value?: unknown }
 ```
 
-```typescript
-pluginTs({
-  group: {
-    type: 'tag',
-    name: ({ group }) => `${group}Api`, // src/gen/types/petApi/
-  },
-})
-```
+### exclude
 
-### include / exclude
+Type: `Array<Filter>`
 
-Each entry narrows by `tag` / `operationId` / `path` / `method` / `contentType` / `schemaName` with a `pattern` (string or `RegExp`). A string is compiled with `new RegExp(pattern)` and is not an exact match (`'pet'` also matches `'petType'` / `'superpet'`; use `'^pet$'` for an exact match). `type: 'method'` can be written in either case, and Kubb matches against both forms (`'GET'` / `'get'` / `/GET/` / `/get/` all match a GET operation). An `extension` entry selects operations by a vendor extension of the source operation (an `x-*` key, with an optional `value` compared by strict equality). It does not apply to schemas. An invalid regular expression (such as `'('`) fails before generation with `KUBB_INVALID_PLUGIN_OPTIONS`. `include` / `exclude` / `override` entries have the same shape (`type` and usually `pattern`), and every type except `schemaName` matches operations. `path` is matched against the full URL path such as `/pet/{petId}`, `contentType` against each request body's content type, and `schemaName` against names under `#/components/schemas`.
-
-Precedence: if an operation / schema first matches `exclude`, it is skipped; next, if `include` is set and it does not match, it is skipped; next, if `override` matches, the first match is merged into the plugin options; otherwise the plugin options are used as is.
-
-When `schemaName` entries and operation entries are mixed, schemas follow these rules:
-
-- Only `schemaName` entries filter schemas by name
-- A `schemaName` entry in `include` also keeps the schemas that the matched schema references directly or indirectly (to resolve the generated imports). Add schemas you want removed to `exclude`
-- A `schemaName` entry in `exclude` also drops schemas referenced only from the excluded schema. Schemas still used by remaining schemas or operations are kept
-- A `schemaName` entry in `override` also applies to the schemas the matched schema references (unless a schema itself matches an `override` entry)
-- An `include` with only operation entries and no `schemaName` entries keeps only the schemas those operations use directly or indirectly
-- An `include` with only `schemaName` entries generates no operations
-
-```typescript
-export type Include =
-  | {
-      type: 'tag' | 'operationId' | 'path' | 'contentType' | 'schemaName'
-      pattern: string | RegExp
-    }
-  | {
-      type: 'method'
-      pattern: HttpMethod | RegExp
-    }
-  | {
-      type: 'extension'
-      key: `x-${string}`
-      value?: unknown
-    }
-```
-
-```typescript
-pluginTs({
-  include: [
-    { type: 'tag', pattern: 'pet' },
-    { type: 'path', pattern: /^\/store/ },
-  ],
-})
-```
-
-```typescript
-pluginTs({
-  exclude: [
-    { type: 'tag', pattern: 'internal' },
-    { type: 'operationId', pattern: /^deprecated_/ },
-    { type: 'extension', key: 'x-internal', value: true },
-  ],
-})
-```
+Skips every operation or schema that matches an [entry](#how-filters-match), such as `{ type: 'extension', key: 'x-internal', value: true }`. Default: `[]`.
 
 ### override
 
-各エントリは `include` と同じフィールドに加え、`override` 以外の任意の plugin オプションを受ける `options` を持つ（ネスト不可）。上から順に評価し、最初の一致が plugin 既定にマージされる。後続は積み重ならない。マージは浅く、`options` は解決済みの値を持つため、オブジェクト型オプションは plugin の値を丸ごと置換する。`mode` なしの `output` は plugin 自身の `output` と同様に `output.path` から決まる。`enum` など他のオブジェクトは全フィールドを指定する。
+Type: `Array<Override>`
 
-```typescript
-export type Override = Include & {
-  options: Omit<Partial<ResolvedOptions>, 'override'>
-}
-```
+Gives matching operations or schemas other plugin options. Entries match as in [How filters match](#how-filters-match), and only the first match applies. Default: `[]`.
 
-```typescript
+> [!WARNING]
+> `options` merges shallowly over the plugin options, so an object option such as `enum` replaces the plugin's value whole. Give it every field.
+
+```typescript [kubb.config.ts]
+import { pluginTs } from '@kubb/plugin-ts'
+
 pluginTs({
-  override: [
-    {
-      type: 'tag',
-      pattern: 'admin',
-      options: {
-        output: { path: 'admin' },
-        enum: { type: 'enum', constCasing: 'camelCase', typeSuffix: 'Key', keyCasing: 'none' },
-      },
-    },
-  ],
+  override: [{ type: 'tag', pattern: 'admin', options: { output: { path: 'admin' } } }],
 })
 ```
 
+`Override` is `Filter & { options }`, and `options` takes any plugin option except `override`. An `output` there without `mode` reads it from `output.path`.
+
 ### resolver
 
-全 resolver が共有するメンバー。plugin ごとに独自の名前空間が追加される（`@kubb/plugin-ts` の `param` / `response`、`@kubb/plugin-react-query` の `query` / `mutation` 等）。メソッド内の `this` は完全な resolver で、`this.default.name(name)` で組み込みのケーシングを再利用できる。
+Type: `ResolverInput<Resolver>`
 
-```typescript
+Changes how the plugin names generated files and symbols. Pass a patch, a full resolver, or an array of them, which Kubb merges left to right. Omitted members keep the plugin's behavior. Default: the plugin's resolver.
+
+Every resolver has these members, and a plugin's options page lists its own, such as `param` on `@kubb/plugin-ts`. In a method, `this` is the full resolver, so `this.default.name(name)` reuses the built-in casing. See [Resolvers](../guides/resolver-customization.md) for how a patch layers over the default.
+
+```typescript [Shared members]
 type ResolverPatch = {
   name?(name: string): string // the identifier for a name
   file?: {
+    name?(node: SchemaNode | OperationNode, exportName?: string): string | undefined // the file name before casing, undefined keeps the default
     baseName?(params: { name: string; extname: string }): string // the file name, extension included
-    path?(params: { baseName: string; output: Output }): string // the full path, which skips output.path and group
+    path?(params: { baseName: string; output: Output }): string // the full path, resolved against the root output.path, which skips the plugin's output.path and group
   }
   imports?(options: ResolveImportsOptions): Array<ImportNode> // the imports for the $ref schemas a node uses
 }
 ```
 
-```typescript
-pluginTs({
-  resolver: {
-    name(name) {
-      return `${this.default.name(name)}Model` // Pet becomes petModel
-    },
-  },
-})
-```
-
 ### macros
 
-各 macro のコールバック（`schema` / `operation` 等）はノードとコンテキストを受け取り、置換ノードか、そのままにする `undefined` を返す。macro は順に実行され後続は先行の出力を見る。client plugin（`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`）は組み込み macro を先に、ユーザー macro を後に実行する。組み込み `macroDedupeUnion` / `macroDiscriminatorEnum` / `macroEnumName` は `kubb/kit` から export される。
+Type: `Array<Macro>`
 
-Macros run before `include` / `exclude` / `override` matching, so filters see the rewritten nodes. The `include` in the example below keeps the operations that had no tag and the schemas they use.
+Rewrite AST nodes before the plugin prints them, without forking its templates. Default: `[]`.
 
-```typescript
-import { defineMacro } from 'kubb/kit'
-import { pluginTs } from '@kubb/plugin-ts'
+Macros run in order, each on the previous output, after the [adapter's `macros`](../adapters/adapter-oas.md). `@kubb/plugin-fetch`, `@kubb/plugin-axios`, and `@kubb/plugin-client` run their built-in macros first. Filters match the rewritten node, so `include` can keep operations a macro tagged.
 
-const macroUntagged = defineMacro({
-  name: 'untagged',
-  operation(node) {
-    return node.tags?.length ? undefined : { ...node, tags: ['untagged'] }
-  },
-})
-
-pluginTs({ macros: [macroUntagged], include: [{ type: 'tag', pattern: '^untagged$' }] })
-```
+See [Macros](../guides/macros.md) for a walkthrough, and [`ast.macro`](../kit/ast.md#astmacro) for callbacks and built-in macros.
 
 ## Notes
 
-- `@kubb/plugin-barrel` は例外で引数を取らず、`output.barrel` で設定する。`@kubb/plugin-redoc` は `output.path` のみ受け付ける
-- `output` を自前で渡すときは `barrel` も再指定する。省略すると `config.output.barrel` にフォールバックする
-- `group` はディレクトリ出力が前提。`output.mode: 'file'` との併用は `KUBB_INVALID_PLUGIN_OPTIONS` でビルド停止
-- client plugin（`@kubb/plugin-fetch` / `@kubb/plugin-axios` / `@kubb/plugin-client`）が operation を `exclude` すると、それを土台とする plugin（`@kubb/plugin-react-query` / `@kubb/plugin-vue-query` / `@kubb/plugin-swr` / `@kubb/plugin-mcp`）も同じ operation をスキップする。`returnType` / `output` / `group` の `override` も同様に追従する
-- Source: https://kubb.dev/docs/5.x/reference/plugin-options (docs/5.x/reference/plugin-options.md of kubb@5.40.0, retrieved 2026-12-10)
+- Migration (5.42 → 5.43): a plugin's `macros` run after the macros set with `adapterOas({ macros })` (5.43.0, #5051).
 - Migration (5.20 → 5.40): Operation-based `include` runs after macros, so the schemas of operations whose tags a macro changed are kept (5.29.0, #4833). Invalid `include` / `exclude` / `override` filters fail with `KUBB_INVALID_PLUGIN_OPTIONS` (5.29.0, #4832). A sticky `RegExp` (such as `/pets/y`) now matches every time (5.32.0, #4867). The rules for filters that include `schemaName`, Group folders, and the description of the `output.banner` default come from the docs diff 5.20 → 5.40 (not recorded individually in the changelog). Import `resolver` / `defineMacro` and similar from `kubb/kit` (the old exports from `@kubb/core` are deprecated, see [deprecations](./deprecations.md))
 - Migration (5.11 → 5.20): `macroSimplifyUnion` was renamed to `macroDedupeUnion` in 5.16.0 and the old name stays as a deprecated alias until the next major (changelog v5.16.0 / v5.16.1); `macroRenameSchema` was removed from `kubb/kit` in 5.15.2 (copy its source from the macros guide); `ast.defineMacro` is deprecated in 5.18.6 in favor of `defineMacro` from `kubb/kit` (changelog v5.18.6); `output.barrel.namespace` was added in 5.15.0 (changelog v5.15.0)
-
-### Group folders
-
-When `group` is set, the resolver's `groupDir(group, value)` decides each file's folder (the built-in members are in the official `reference/kit/resolvers`).
-
-| Group | Folder |
-|-------|--------|
-| Custom `group.name` | The return value of `group.name`. Takes precedence over `type` |
-| `type: 'tag'` | The tag in camelCase. Inside the folder of the OpenAPI 3.2 `parent` tag (for example `animals/cats/`) |
-| `type: 'path'` | The first path segment |
+- Source: https://kubb.dev/docs/5.x/reference/plugin-options (`docs/5.x/reference/plugin-options.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

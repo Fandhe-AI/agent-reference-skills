@@ -1,10 +1,10 @@
 # Configuration (kubb.config.ts)
 
-`kubb.config.ts` controls how Kubb runs (which spec to read, where to write, which plugins to run). Default-export a call to `defineConfig`. The argument is an object, a Promise of one, an array, or a function that returns any of these.
-
 ## Signature / Usage
 
-```typescript
+`kubb.config.ts` tells Kubb which spec to read, where to write, and which plugins to run. Its default export is a `defineConfig` call:
+
+```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
 import { pluginTs } from '@kubb/plugin-ts'
 
@@ -16,14 +16,77 @@ export default defineConfig({
 })
 ```
 
-Kubb loads the file given by `--config`; otherwise it loads the first `kubb.config.ts` (or a variant such as `.kubbrc.ts`) in the working folder or a parent. See Config loading below.
+### How Kubb loads a config
 
-## Config formats
+Kubb loads the `--config` file, or else the first match in the working folder or a parent.
 
-- 単一オブジェクト: 上記の形。`defineConfig` は config の Promise も受け付ける
-- Function: when the config depends on how Kubb is run (watch mode, etc.)
+#### Search order
 
-```typescript
+- In each folder, `.kubbrc.*` comes before `kubb.config.*`, and the folder before its `.config/` and `configs/` subfolders.
+- Extensions are tried in the order `.ts`, `.mts`, `.cts`, `.js`, `.mjs`, `.cjs`.
+- When nothing matches, the CLI stops and suggests `kubb init`.
+
+The extension commands, such as `kubb add`, search the same way. See [Project files](../helpers/cli.md#project-files).
+
+### Config formats
+
+`defineConfig` takes an object, a Promise of one, an array, or a function that returns any of these. Each entry becomes one config with the [defaults](#defaults) filled in.
+
+#### Multiple configurations (array)
+
+An array, or a function that returns one, generates from several specs in one run, and [`shared`](#shared) generates their common schemas once. Kubb stops with `KUBB_INVALID_CONFIG` when the export, or what its function returns, is not a config object or a non-empty array.
+
+```typescript twoslash [kubb.config.ts]
+import { defineConfig } from 'kubb/config'
+import { pluginTs } from '@kubb/plugin-ts'
+
+const shared = { path: './src/gen/common' }
+
+export default defineConfig([
+  { input: './animals.json', output: { path: './src/gen/animals' }, shared, plugins: [pluginTs()] },
+  { input: './fruits.json', output: { path: './src/gen/fruits' }, shared, plugins: [pluginTs()] },
+])
+```
+
+### Less common cases
+
+#### External `$ref` files
+
+- A relative `$ref` resolves from the folder of the input file.
+- An object or inline input has no file, so its refs resolve from `root`.
+- An OpenAPI 3.2 `$self` changes the base.
+- Every request for a URL input or a `$ref` URL stops after 30 seconds.
+
+What a `$ref` may read depends on where Kubb runs:
+
+| Run                                                 | Local `$ref` files                              | `$ref` URLs          |
+| --------------------------------------------------- | ----------------------------------------------- | -------------------- |
+| `kubb generate` without [`security`](#security)     | Any file                                        | Any host             |
+| `kubb generate` with `security`                     | What the rules allow                            | What the rules allow |
+| A URL input                                         | None, so a fetched spec cannot read local files | As above             |
+| A self-hosted Kubb Studio runner without `security` | Files inside the project or the input's folder  | Public hosts only    |
+| A hosted (managed) Kubb Studio runner               | Files in the repository of a git input          | Public hosts only    |
+
+[Security](./security.md#net) defines a public host. Kubb checks each redirect against the same rules.
+
+To fix a refused `$ref`, move the file into the project, inline the schema, or, except on a hosted runner, allow its folder with `read` or its host with `net.allow` in [`security`](#security).
+
+#### kubb validate
+
+Beyond [Which adapter runs](../commands/validate.md#which-adapter-runs), `kubb validate`:
+
+- Fails when a config entry has no adapter.
+- Resolves a local path from the entry's `root`, or the current folder.
+- Validates an adapter and input pair once when an array config repeats it.
+- Passes a URL or git input unchanged. A git input is fetched into a temporary folder, validated, and deleted.
+
+## Options / Props
+
+### Config function
+
+A function can read how Kubb runs, such as watch mode:
+
+```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
 
 export default defineConfig(({ watch }) => ({
@@ -32,203 +95,193 @@ export default defineConfig(({ watch }) => ({
 }))
 ```
 
-CLI context the function receives:
+| Field       | Type                                           | Value                                                                                                                             |
+| ----------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `input`     | `string \| undefined`                          | The [`kubb generate <input>`](../commands/generate.md#arguments) argument, which overrides [`config.input`](#input) |
+| `watch`     | `boolean \| undefined`                         | `true` in [watch mode](../commands/generate.md#watch-mode)                                                          |
+| `logLevel`  | `'silent' \| 'info' \| 'verbose' \| undefined` | The current [`--log-level`](../commands/generate.md#options)                                                        |
+| `config`    | `string \| undefined`                          | The [`--config`](../commands/generate.md#options) value, or `undefined`                                             |
 
-| Name | Type | Description |
-|------|------|-------------|
-| `input` | `string \| undefined` | `kubb generate <input>` の位置引数。指定時は `config.input` を上書き |
-| `watch` | `boolean \| undefined` | `true` in watch mode |
-| `logLevel` | `'silent' \| 'info' \| 'verbose' \| undefined` | The current `--log-level` |
-| `config` | `string \| undefined` | The value of the `--config` flag, or `undefined` (when the CLI auto-detected the config file) |
+### Defaults
 
-- Array: generate multiple specs with one command. A function may also return an array. Kubb stops with `KUBB_INVALID_CONFIG` if the export (or the function's return value) is neither a config object nor a non-empty array. When the specs define the same schemas, set `shared` to generate them only once
+`defineConfig` from `kubb/config` and `createKubb` from `kubb` fill these in. `createKubb` from `@kubb/core` applies only the rows marked core, with `root` as `process.cwd()` without a config file. [Build tool integrations](../helpers/unplugin.md) apply all, and print only the run summary.
 
-```typescript
-import { defineConfig } from 'kubb/config'
-import { pluginTs } from '@kubb/plugin-ts'
+| Option                          | Default                                                                | Core |
+| ------------------------------- | ---------------------------------------------------------------------- | ---- |
+| `input`, `output.path`          | None. Required (`input` only with an adapter).                         |      |
+| `output.clean`, `output.barrel` | `false`                                                                |      |
+| `output.format`, `output.lint`  | `false`                                                                | Yes  |
+| `output.defaultBanner`          | `'simple'`                                                             | Yes  |
+| `plugins`                       | `pluginBarrel()`, appended when missing                                |      |
+| `adapter`                       | `adapterOas()`                                                         |      |
+| `parsers`                       | `[parserTs(), parserTsx(), parserMd()]`                                |      |
+| `storage`                       | `fsStorage()`                                                          | Yes  |
+| `root`                          | The config file's folder, or the folder above `.config/` or `configs/` | Yes  |
 
-export default defineConfig([
-  { name: 'petStore', input: './petStore.yaml', output: { path: './src/gen/petStore' }, plugins: [pluginTs()] },
-  { name: 'stripe', input: './stripe.yaml', output: { path: './src/gen/stripe' }, plugins: [pluginTs()] },
-])
-```
+### Top-level options
 
-## Defaults
+#### `name`
 
-`kubb/config` の `defineConfig` と `kubb` の `createKubb` が省略時に補う値。素の `@kubb/core` エンジンが補うのは `root` / `storage` / `output.format` / `output.lint` / `output.defaultBanner` のみ。
+Type: `string`
 
-| Field | Default |
-|-------|---------|
-| `input` | None. Required when there is an adapter |
-| `output.path` | None. Required |
-| `output.clean` | `false` |
-| `root` | The folder of the config file (one level up for a config inside `.config/` / `configs/`). `process.cwd()` when you call `createKubb` yourself |
-| `adapter` | `adapterOas()`（同梱 OpenAPI adapter） |
-| `parsers` | `[parserTs(), parserTsx(), parserMd()]` |
-| `plugins` | 未指定時に `pluginBarrel()` を末尾に追加 |
-| `storage` | `fsStorage()` |
-| `output.barrel` | `false`（root の `index.ts` は書かれない。各 plugin は自身の既定 `output.barrel` で自前の barrel を書く） |
-| `output.format` | `false` |
-| `output.lint` | `false` |
-| `output.defaultBanner` | `'simple'` |
+The run heading before the input, such as `petStore ./petStore.yaml`. Default: none, shown as `kubb`.
 
-bundler 連携は `defineConfig` と同じ既定を適用する。実行サマリーは出力する。
+#### `input`
 
-## Options / Props
+Type: `string | Record<string, unknown>`
 
-### Top-level
+The spec to read. Required when an adapter is set, which `defineConfig` does by default. Default: none. Kubb detects the kind:
 
-| Name | Type | Description |
-|------|------|-------------|
-| `name` | `string` | この config の名前。CLI が実行の見出しとして入力とともに表示（例 `petStore ./petStore.yaml`）。未指定は `kubb` と表示 |
-| `input` | `string \| Record<string, unknown>` | spec の場所: ローカルパス / URL / git リポジトリ内のファイル / インライン OpenAPI（JSON・YAML 文字列）/ パース済みオブジェクト。adapter 設定時は必須。`defineConfig` は常に adapter を設定するため `input` なしは `KUBB_INPUT_REQUIRED` で停止。`adapter` なしの plugin-only モードは `@kubb/core` の `createKubb` のみ |
-| `output` | `object` | 出力先と書き込み方法（下表） |
-| `plugins` | `Array<Plugin>` | プラグイン配列。依存先が先に実行される。必須の依存が欠けると `KUBB_MISSING_DEPENDENCY` で失敗 |
-| `shared` | `{ path: string }` | Output directory for schemas that multiple configs in `defineConfig([...])` define identically. Each schema is written once under `path` (relative to `root`), and the other generated files import it from there. Pass the same value to every config that shares (see shared below) |
-| `adapter` | `Adapter` | Converts the input into the universal AST (e.g. `adapterOas()`). The `defineConfig` default is the `adapterOas()` bundled with `kubb`. To pass options such as `adapterOas({ validate: true })`, install and import `@kubb/adapter-oas`, which `kubb` does not re-export |
-| `parsers` | `Array<Parser>` | Convert file nodes into source text. Each parser declares the extensions it handles with `extNames`. The list you pass replaces the default |
-| `storage` | `Storage` | Where generated files are persisted. Default `fsStorage()` (disk). `memoryStorage()` from `kubb/kit` keeps them in memory |
-| `root` | `string` | プロジェクトルート（絶対、または config ファイル基準の相対）。`input` と `output.path` はこれを基準に解決。既定は config ファイルのフォルダー（`.config/` や `configs/` 内の config ならその 1 つ上） |
-| `diagnostics` | `{ ignore?: Array<string> }` | Diagnostic codes to hide. Warnings / infos with a code listed in `ignore` are dropped from the terminal output and `safeBuild().diagnostics`. Errors are still shown and still fail the run |
-| `security` | `{ read?: boolean \| { allow?: string[]; deny?: string[] }; net?: boolean \| { allow?: string[]; deny?: string[] } }` | Restricts the local files (`read`) and hosts (`net`) that `$ref` can read. When unset, `kubb generate` reads all files and all hosts. When set, it starts from the built-in rules (only files inside `root`, only public hosts, and secrets such as `.env` are always denied). A refusal fails with `KUBB_ACCESS_REFUSED` ([security](./security.md)) |
+| Value                                                                                       | Read as                                  |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------- |
+| An object                                                                                   | A parsed spec                            |
+| A string starting with `{` or `[`, spanning lines, or opening with `openapi:` or `swagger:` | Inline JSON or YAML                      |
+| A string starting with `git+`                                                               | A file in a git repository               |
+| A URL string                                                                                | A remote spec                            |
+| Any other string                                                                            | A file path, relative to [`root`](#root) |
 
-入力文字列が `{` / `[` で始まる、複数行、または YAML の `openapi:` / `swagger:` で始まる場合はインライン内容として扱う。`git+` で始まる文字列は git 入力。それ以外はファイルパスまたは URL（相対パスは `root` 基準で、インライン内容・パース済みオブジェクト内の相対 `$ref` ファイルも `root` 基準。URL 入力の `$ref` はローカルファイルを読まない）。
+A git input has the form `git+<repo>#<ref>:<path>`:
 
-git 入力は `git+<repo>#<ref>:<path>` 形式。`<ref>` はブランチ・タグ、またはホストが SHA 指定 fetch を許す場合は完全なコミット SHA（GitHub / GitLab は可）。`<ref>:` を省略すると既定ブランチ。Kubb は一時フォルダーへ shallow `git fetch` するため `PATH` 上の `git` が必要で、private リポジトリは自身の git 認証情報を使う。
+- `<ref>` is a branch, a tag, or a full commit SHA on hosts that fetch by SHA, such as GitHub and GitLab. Leave out `<ref>:` to use the default branch.
+- Kubb runs a shallow `git fetch` into a temporary folder, so it needs `git` on the `PATH`. A private repository uses the local git credentials.
 
-```typescript
-import { defineConfig } from 'kubb/config'
+See [Read the spec from a git repository](../guides/recipes.md#read-the-spec-from-a-git-repository), and [External `$ref` files](#external-ref-files).
 
-export default defineConfig({
-  input: 'git+https://github.com/org/api.git#v2:specs/openapi.yaml',
-  output: { path: './src/gen' },
-})
-```
+#### `output`
 
-### output
+Where and how Kubb writes files. `output.mode`, `output.banner`, and `output.footer` exist only as [plugin options](./plugin-options.md#output).
 
-| Name | Type | Default | Description |
-|------|------|---------|-------------|
-| `output.path` | `string` | — (required) | 生成ファイルのディレクトリ。絶対または `root` 基準 |
-| `output.mode` | `'file' \| 'directory'` | `output.path` の形に従う | plugin の `output` に設定する（root の `output` ではない）。`'file'` は単一ファイル（`output.path` に拡張子が必要）、`'directory'` は operation / schema ごとに 1 ファイル |
-| `output.clean` | `boolean` | `false` | Empties `output.path` (and the shared directory too when `shared` is set) before regenerating. Stops with `KUBB_CLEAN_ROOT` if `output.path` is the project root or its parent |
-| `output.format` | `'auto' \| 'prettier' \| 'biome' \| 'oxfmt' \| false` | `false` | 各生成ファイルに適用する formatter。`'auto'` は oxfmt → Biome → Prettier の順に検出 |
-| `output.lint` | `'auto' \| 'eslint' \| 'biome' \| 'oxlint' \| false` | `false` | 生成後の linter。`'auto'` は oxlint → Biome → ESLint の順に検出 |
-| `output.postGenerate` | `Array<string \| { name?: string; command: string }>` | — | Commands run in order from `root` after format / lint (type checks, etc.). `{ name, command }` labels the step in the CLI output. Commands run without a shell; quotes are kept as one argument, as in `--config="my config.json"`, but `&&`, pipes, `VAR=1 cmd`, and globs are treated as plain text. Use `npm run <script>` to chain steps. Format, lint, and `postGenerate` run only after an error-free build, and failures are `KUBB_FORMAT_FAILED` / `KUBB_LINT_FAILED` / `KUBB_POST_GENERATE_FAILED` |
-| `output.barrel` | `{ type: 'all' \| 'named' } \| false` | `false` | `output.path` の root `index.ts`。plugin は自身の `output` に `barrel` が無いときのみこの値を継承 |
-| `output.defaultBanner` | `'simple' \| 'full' \| false` | `'simple'` | 各ファイル先頭の自動生成バナー。`'full'` は `Source` / `Title` / `OpenAPI spec version` を追加 |
-| `output.banner` | `string \| ((meta: BannerMeta) => string)` | — | 個別 plugin に設定。root の `output` は `defaultBanner` のみ |
-| `output.footer` | `string \| ((meta: BannerMeta) => string)` | — | `banner` と同型で末尾に追加 |
+##### `output.path`
 
-`BannerMeta` は document の `InputMeta`（`title` / `description` / `version` 等）を拡張し、次を持つ:
+Type: `string` (required)
 
-| Name | Type | Description |
-|------|------|-------------|
-| `filePath` | `string` | 生成中ファイルの完全な出力パス |
-| `baseName` | `string` | ファイル名のみ（例 `stocks.ts`） |
-| `isBarrel` | `boolean` | `index.ts` barrel なら `true` |
-| `isAggregation` | `boolean` | group の `[dir]/[dir].ts` 集約ファイルなら `true` |
+The folder for generated files, absolute or relative to `root`. Plugin output paths resolve inside it.
+
+##### `output.clean`
+
+Type: `boolean`
+
+Empties `output.path`, and the [`shared`](#shared) directory when set, before generating. Default: `false`.
+
+> [!WARNING]
+> Use `clean: true` only on a generated-code folder. Kubb stops with [`KUBB_CLEAN_ROOT`](./diagnostics.md#kubb_clean_root) when `output.path` is the project root or a parent of it.
+
+##### `output.format`
+
+Type: `'auto' | 'prettier' | 'biome' | 'oxfmt' | 'bun' | false`
+
+The formatter for the generated files. `'auto'` runs the first installed of oxfmt, Biome, and Prettier. A tool name forces that tool, which reads its own config. `'bun'` runs [`bun fmt`](https://bun.com/docs/format), needs Bun 1.4.4 or later, and is never picked by `'auto'`. Default: `false`.
+
+##### `output.lint`
+
+Type: `'auto' | 'eslint' | 'biome' | 'oxlint' | 'bun' | false`
+
+The linter for the generated files. `'auto'` runs the first installed of oxlint, Biome, and ESLint. A tool name forces that tool. `'bun'` runs [`bun lint --fix`](https://bun.com/docs/lint), needs Bun 1.5 or later, and is never picked by `'auto'`. Default: `false`.
+
+##### `output.postGenerate`
+
+Type: `Array<string | { name?: string; command: string }>`
+
+Commands to run in order from `root` after formatting and linting, such as a type check. `{ name, command }` labels a step in the CLI output. Default: none.
 
 ```typescript
-pluginTs({ output: { path: 'types.ts' } }),
-pluginAxios({ output: { path: 'clients', mode: 'directory' }, group: { type: 'tag' } }),
+postGenerate: [{ name: 'types', command: 'npm run typecheck' }, 'biome check --write ./src/gen']
 ```
 
-```typescript
-output: {
-  path: './src/gen',
-  postGenerate: [{ name: 'types', command: 'npm run typecheck' }, 'biome check --write ./src/gen'],
-},
-```
+Kubb runs each command without a shell. Quotes group an argument, as in `--config="my config.json"`, but `&&`, pipes, `VAR=1 cmd`, and globs are plain text. To chain steps, run a package script with `npm run <script>`.
+
+Format, lint, and `postGenerate` run only after a build without errors. A failing step reports [`KUBB_FORMAT_FAILED`](./diagnostics.md#kubb_format_failed), [`KUBB_LINT_FAILED`](./diagnostics.md#kubb_lint_failed), or [`KUBB_POST_GENERATE_FAILED`](./diagnostics.md#kubb_post_generate_failed).
+
+##### `output.barrel`
+
+Type: `{ type: 'all' | 'named' } | false`
+
+The root `index.ts` at `output.path`, with the values of the plugin-level [`output.barrel`](./plugin-options.md#outputbarrel). A plugin without its own `output.barrel` inherits it. Default: `false`, so no root `index.ts`. See [Add barrel files](../guides/barrel-files.md).
+
+##### `output.defaultBanner`
+
+Type: `'simple' | 'full' | false`
+
+The notice at the top of each generated file. A plugin's [`output.banner`](./plugin-options.md#outputbanner) replaces it. Default: `'simple'`.
+
+Value `'simple'`:
+
+A comment with `Generated by Kubb (https://kubb.dev/).` and `Do not edit manually.`
+
+Value `'full'`:
+
+Adds the `Source`, `Title`, and `OpenAPI spec version` lines, such as `Source: petStore.yaml`.
+
+Value `false`:
+
+Writes no banner.
+
+#### `shared`
+
+Type: `{ path: string }`
+
+Directory for schemas that several configs of an [array](#multiple-configurations-array) define identically. Kubb writes each one once under `path`, resolved against [`root`](#root), and other generated files import it from there. Give every config the same value. Default: none.
+
+When `animals.json` and `fruits.json` in the [array example](#multiple-configurations-array) both define `Name`, Kubb writes `src/gen/common/types/Name.ts` once, and `src/gen/animals/types/Animal.ts` imports it.
+
+- A schema defined differently is shared by the largest matching group. The others keep a copy, and Kubb warns with its name.
+- A plugin with `output.mode: 'file'` or a custom `file.path` shares nothing. Neither does a managed Studio runner.
+- Barrels re-export the shared schemas a config defines. The shared directory gets no barrels.
+- [`output.format`](#outputformat), [`output.lint`](#outputlint) and [`output.clean`](#outputclean) apply to the shared directory too.
+- Keep `path` outside every `output.path`, and give the configs the same plugin options, or the last write of a shared file wins, with a warning.
+
+#### `plugins`
+
+Type: `Array<Plugin>`
+
+The plugins to run, in dependency order. A missing required dependency fails with [`KUBB_MISSING_DEPENDENCY`](./diagnostics.md#kubb_missing_dependency). See [Shared plugin options](./plugin-options.md). Default: `[]`, with `pluginBarrel()` appended when missing.
+
+#### `adapter`
+
+Type: `Adapter`
+
+Turns the input into Kubb's AST. For options, such as `adapterOas({ validate: true })`, install and import `@kubb/adapter-oas`, which `kubb` does not re-export. See the [adapter options](../adapters/adapter-oas.md). Default: `adapterOas()`, the [OpenAPI adapter](../adapters/adapter-oas.md) bundled with `kubb`.
+
+#### `parsers`
+
+Type: `Array<Parser>`
+
+Turn file nodes into source text, each for the extensions in its `extNames`. A passed list, such as `[parserTs(), parserTsx()]` from [`@kubb/parser-ts`](../parsers/parser-ts.md), replaces the default. Default: `[parserTs(), parserTsx(), parserMd()]`, bundled with `kubb`.
+
+#### `storage`
+
+Type: `Storage`
+
+Where generated files go, such as `memoryStorage()` from `kubb/kit`. See [Storage](../guides/architecture.md#storage) for a custom backend. Default: `fsStorage()`, which writes to disk.
+
+#### `root`
+
+Type: `string`
+
+The project root that `input` and `output.path` resolve against. Default: the config file's folder, or the folder above `.config/` or `configs/`. A relative `root` resolves from that folder.
+
+#### `diagnostics`
+
+Type: `{ ignore?: Array<ProblemCode> }`
+
+[Diagnostic codes](./diagnostics.md) to hide, such as `diagnostics: { ignore: ['KUBB_UNSUPPORTED_FORMAT'] }`. `ignore` drops listed warnings and info from the terminal, the reports, and `safeBuild().diagnostics`. Errors still show and fail the run. Default: none.
+
+#### `security`
+
+Type: `{ read?: boolean | { allow?: Array<string>; deny?: Array<string>; extensions?: Array<string> }; net?: boolean | { public?: boolean; allow?: Array<string>; deny?: Array<string>; proxy?: boolean; transport?: Transport } }`
+
+Limits which local files (`read`) and hosts (`net`) a `$ref` may read, such as `security: { read: { allow: ['../shared-schemas'] } }`. Once set, Kubb starts from the [built-in rules](./security.md#the-built-in-rules): files inside `root`, public hosts only, and secret files such as `.env` always refused. A refused file or host fails the run with [`KUBB_ACCESS_REFUSED`](./diagnostics.md#kubb_access_refused). Default: none, so `kubb generate` reads every file and host.
+
+[Security](./security.md) lists every setting, and [Limit what a spec may read](../guides/recipes.md#limit-what-a-spec-may-read) has a config for each common case.
 
 ## Notes
 
-- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. Migration: the `reporters` option and `--reporter` were removed; drop `reporters` from your config (5.41.6, #5012).
-- `clean: true` は出力ディレクトリ全体を削除する。専用の出力フォルダでのみ使うこと
-- `mode` は通常指定不要（拡張子ありのパス = 単一ファイル、なし = ディレクトリ）。generator plugin の既定は拡張子なし（例 `'types'`）だが `@kubb/plugin-redoc` のみ単一ファイル `'docs.html'`。`group` は推論されたディレクトリモードで動く。ファイルモード（明示・拡張子からの推論とも）と `group` の併用は `KUBB_INVALID_PLUGIN_OPTIONS` でビルド停止
-- barrel の `index.ts` はデフォルトでは banner なし。plugin が `output.banner` を設定すると `isBarrel: true` で関数が実行される
-- adapter / parser / storage をカスタムする例: `adapterOas({ validate: true })`、`parsers: [parserTs(), parserTsx()]`、`storage: memoryStorage()`（`kubb/kit` から import）
-- Source: https://kubb.dev/docs/5.x/reference/configuration (kubb@5.40.0, docs/5.x/reference/configuration.md, retrieved 2026-12-10)
+- Migration (5.42 → 5.43): `output.format` and `output.lint` accept `'bun'` (`bun fmt` / `bun lint --fix`); `'auto'` never picks it (5.43.0, #5057).
+- Migration (5.40 → 5.42): the `reporters` option and `--reporter` were removed; drop `reporters` from your config (5.41.6, #5012).
 - Migration (5.20 → 5.40): `shared: { path }` was added in 5.22.0 (#4352). `diagnostics: { ignore }` in 5.25.0 (#4759). `security` in 5.29.0 (#4842, and `kubb studio --allow-file-refs` was removed at the same time). A missing config, a missing `output.path`, or an unknown `output.format` / `output.lint` fails with `KUBB_INVALID_CONFIG`, and an invalid `include` / `exclude` / `override` fails with `KUBB_INVALID_PLUGIN_OPTIONS` (5.29.0, #4832). `output.postGenerate` keeps quoted arguments as one argument (5.29.0, #4834). `adapterOas` validates the spec only when `validate: true` (5.29.3, #4856). Plain output for CI / AI agents (5.32.0 / 5.33.0, #4895, #4904). The Config loading section, the `kubb validate` adapter selection, External `$ref` files, and the `input` / `output.path` / `output.clean` rows of Defaults come from the docs diff 5.20 → 5.40 (no individual changelog entry)
-- Source inconsistency: the official `security` type shows `read` / `net` as `{ allow?, deny? }` only, but the [security](./security.md) page and the `@kubb/core` 5.40.0 type definitions (`SecurityRead` / `SecurityNet` in `dist/index.d.ts`) also have `read.extensions`, `net.public`, `net.proxy`, and `net.transport`. The type in the table above is as written on the official page
-- Source inconsistency: the official page makes the default of `root` the folder of the config file, but the doc comment of `UserConfig.root` in the `@kubb/core` 5.40.0 type definitions still says `@default process.cwd()`. The official page states that `createKubb` without a config file uses `process.cwd()`. The Defaults table above follows the official page
 - Migration (5.11 → 5.20): the default `root` changed from `process.cwd()` to the folder of the config file; `input` accepts git inputs (`git+<repo>#<ref>:<path>`); the bare `@kubb/core` engine now applies `root`, `storage`, `output.format`, `output.lint`, and `output.defaultBanner`; bundler integrations apply the same defaults as `defineConfig` (docs diff 5.11 → 5.20, see also the Kubb changelog)
-- The `input` requirement above is stated for `kubb generate` / `createKubb`. The import integrations say a config without `input` only serves `*.openapi.yaml` imports (integrations/overview "Import a spec", openapi-import: "Leave `input` out to import specs only"). Both statements are kept as published; omit `input` only for import-only configs and keep it for `kubb generate` (Source: https://kubb.dev/docs/5.x/integrations/openapi-import, kubb@5.40.0, retrieved 2026-12-10)
-
-### shared
-
-`shared` is the output location for schemas that multiple entries of an array config define identically. Pass the same value to every config:
-
-```ts
-import { defineConfig } from 'kubb/config'
-import { pluginTs } from '@kubb/plugin-ts'
-import { pluginZod } from '@kubb/plugin-zod'
-
-const shared = { path: './src/gen/common' }
-
-export default defineConfig([
-  {
-    input: './animals.json',
-    output: { path: './src/gen/animals' },
-    shared,
-    plugins: [pluginTs(), pluginZod()],
-  },
-  {
-    input: './fruits.json',
-    output: { path: './src/gen/fruits' },
-    shared,
-    plugins: [pluginTs(), pluginZod()],
-  },
-])
-```
-
-If `animals.json` and `fruits.json` both define `Name`, Kubb writes `src/gen/common/types/Name.ts` only once, and `src/gen/animals/types/Animal.ts` imports it.
-
-- Schemas whose definitions differ between configs are shared by the largest group of matches, the others keep their own copies, and Kubb warns by name
-- A plugin with `output.mode: 'file'` or its own `file.path` shares nothing. The same applies to the managed Studio runner
-- A barrel re-exports the shared schemas that the config defines. The shared directory gets no barrel
-- `output.format` / `output.lint` / `output.clean` also apply to the shared directory
-- Put `path` outside every `output.path`, and keep plugin options aligned across configs. If two configs write a shared file with different content, Kubb warns (`KUBB_SHARED_FILE_MISMATCH`) and the last config wins
-
-### Config loading
-
-`kubb generate` without `--config` looks for a config file and uses its default export as the config for each entry.
-
-- In each folder, `.kubbrc.*` comes before `kubb.config.*`, and the folder itself comes before its `.config/` and `configs/` subfolders
-- Extensions are tried in the order `.ts`, `.mts`, `.cts`, `.js`, `.mjs`, `.cjs`
-- If nothing matches, the CLI stops and suggests `kubb init` (`KUBB_CONFIG_NOT_FOUND`)
-- Without `root`, the root is the folder of the config file (its parent for a config inside `.config/` / `configs/`). A relative `root` is resolved from that folder. `createKubb` without a config file uses `process.cwd()`
-- Without `kubb generate`, only some of the Defaults apply: `createKubb` from `@kubb/core` applies only the defaults for `root` / `storage` / `output.format` / `output.lint` / `output.defaultBanner`. Build tool integrations apply the `defineConfig` defaults but print only the summary
-- `kubb add` / `kubb update` / `kubb remove` look for the config the same way as `kubb generate`
-
-`kubb validate` selects the adapter from the config it finds:
-
-| Situation | Adapter |
-|-----------|---------|
-| A config was found or passed | The adapter of each entry. A local path is resolved from the entry's `root`, otherwise from the current folder |
-| A config entry has no adapter | None. The command fails |
-| There is no config, or the found config cannot be loaded | `@kubb/adapter-oas`. If the `--config` file cannot be loaded, the command fails |
-
-An array config that repeats the same adapter and input validates that pair only once. URL and git inputs are passed through as they are (a git input is fetched into a temporary folder, validated, and deleted).
-
-### External `$ref` files
-
-- A relative `$ref` is resolved from the folder of the input file
-- An object / inline input has no file, so it is resolved from `root`
-- OpenAPI 3.2 `$self` changes the base
-- Each request for a URL input and for a `$ref` URL stops after 30 seconds
-
-What a `$ref` can read depends on where Kubb runs:
-
-| Run | Local `$ref` files | `$ref` URLs |
-|-----|--------------------|-------------|
-| `kubb generate` (without `security`) | Any file | Any host |
-| `kubb generate` (with `security`) | What the rules allow | What the rules allow |
-| URL input | None (a fetched spec cannot read local files) | Same as above |
-| Self-hosted Kubb Studio runner without `security` | Files inside the project or input folder | Public hosts only |
-| Hosted (managed) Kubb Studio runner | Files inside the git input's repository | Public hosts only |
-
-See [security](./security.md) for the definition of a public host. Kubb checks redirects with the same rules. To fix a refused `$ref`, move the file into the project, inline the schema, or (except on a hosted runner) allow the folder with `read` and the host with `net.allow` in `security`.
+- The `input` requirement above applies when an adapter is set. The import integrations describe a config without `input` that only serves `*.openapi.yaml` imports ([openapi-import](../integrations/openapi-import.md)); both statements are kept as published.
+- Source: https://kubb.dev/docs/5.x/reference/configuration (`docs/5.x/reference/configuration.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

@@ -57,7 +57,7 @@ error KUBB_REF_NOT_FOUND: Could not find a definition for #/components/schemas/P
 
 ### Watch mode
 
-`--watch` watches only a local `input` file, and a URL or git input generates once. After a failed first build, Kubb keeps watching. To turn off `clean` during incremental runs, read `watch` in a [config function](../reference/configuration.md).
+`--watch` watches only a local `input` file, and a URL or git input generates once. After a failed first build, Kubb keeps watching. To turn off `clean` during incremental runs, read `watch` in a [config function](../reference/configuration.md#config-function).
 
 #### Signals
 
@@ -83,7 +83,7 @@ error KUBB_REF_NOT_FOUND: Could not find a definition for #/components/schemas/P
 
 A file is up to date when it holds the generated text, or when [`kubb-lock.json`](#kubb-lockjson) lists it with hashes matching the generated text and the disk. The check needs the lockfile only with `output.format`, `output.lint`, or `output.postGenerate`.
 
-- A `deleted` file is one Kubb no longer generates, shown only with [`output.clean`](../reference/configuration.md).
+- A `deleted` file is one Kubb no longer generates, shown only with [`output.clean`](../reference/configuration.md#outputclean).
 - Warnings, such as a missing `kubb-lock.json`, come before the verdict. In plain output, the first line holds it: `✗ kubb generate --check: 3 files out of date · 412ms`.
 - It cannot run with `--watch`. With `--dry-run`, it behaves like `--check` alone.
 - The config must use the default `fs` storage.
@@ -140,7 +140,7 @@ Hashes count line endings as `\n`.
 
 | Argument  | What it does                                                                                                                                                     |
 | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `[input]` | Path, URL, or git input (`git+<repo>#<ref>:<path>`) of a Swagger or OpenAPI document. Overrides the config's [`input`](../reference/configuration.md). |
+| `[input]` | Path, URL, or git input (`git+<repo>#<ref>:<path>`) of a Swagger or OpenAPI document. Overrides the config's [`input`](../reference/configuration.md#input). |
 
 ### Options
 

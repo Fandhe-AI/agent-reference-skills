@@ -30,11 +30,11 @@ if (Diagnostics.hasError(diagnostics)) process.exit(1)
 > [!WARNING]
 > `safeBuild()` does not throw when the pipeline fails, so check `Diagnostics.hasError` before using the files. Setup can still reject, such as when a plugin's `dependencies` callback throws or the signal aborts, so wrap it in `try`/`catch`.
 
-`createKubb` from `@kubb/core` skips the `defineConfig` defaults, including the adapter, so only it runs without one, in plugin-only mode. A config with an adapter without `input` stops with [`KUBB_INPUT_REQUIRED`](../reference/diagnostics.md).
+`createKubb` from `@kubb/core` skips the `defineConfig` defaults, including the adapter, so only it runs without one, in plugin-only mode. A config with an adapter without `input` stops with [`KUBB_INPUT_REQUIRED`](../reference/diagnostics.md#kubb_input_required).
 
 #### `Kubb.generate(configs)`
 
-The static `Kubb.generate` from `@kubb/core` runs `.generate()` for every config in a [`defineConfig([...])` array](../reference/configuration.md), as `kubb generate` does. Its second argument takes `hooks`, `signal`, `harness`, `only`, and the `.generate()` options.
+The static `Kubb.generate` from `@kubb/core` runs `.generate()` for every config in a [`defineConfig([...])` array](../reference/configuration.md#multiple-configurations-array), as `kubb generate` does. Its second argument takes `hooks`, `signal`, `harness`, `only`, and the `.generate()` options.
 
 It builds and holds one config at a time and yields each `GenerateResult` with its `kubb` instance, for `for await`. A failing config has `success: false` and `error`, what it threw outside its diagnostics, and the others still run. Only an aborted `signal` rejects. Configs with the same [`shared`](../reference/configuration.md#shared) path are compared first, and each build writes its shared schemas there. `{ only: index }` builds one config, still compared with the others, and never empties the shared directory.
 
@@ -52,7 +52,7 @@ It builds and holds one config at a time and yields each `GenerateResult` with i
 | `.hooks`, `.config`, `.storage` | `Hookable<KubbHooks>`, `Config`, `Storage` | Read-only. The hook emitter (call `.hook(name, handler)` before a build), the resolved config, and the [storage](./storage.md) backend, keyed by absolute path.        |
 | `.driver`                       | driver handle                              | The plugin driver from `setup()` to build end. Throws outside it.                                                                                                                         |
 
-`.generate()` options: `processOutput` replaces the output passes, `force` runs `output.format` and `output.lint` even when no file changed, and `lockfile: false` skips `kubb-lock.json`. `.setup()` and `.generate()` run `assertValidConfig(config)` from `kubb/kit`, which throws [`KUBB_INVALID_CONFIG`](../reference/diagnostics.md) for a config without `output.path` or with an unknown `output.format` or `output.lint` tool.
+`.generate()` options: `processOutput` replaces the output passes, `force` runs `output.format` and `output.lint` even when no file changed, and `lockfile: false` skips `kubb-lock.json`. `.setup()` and `.generate()` run `assertValidConfig(config)` from `kubb/kit`, which throws [`KUBB_INVALID_CONFIG`](../reference/diagnostics.md#kubb_invalid_config) for a config without `output.path` or with an unknown `output.format` or `output.lint` tool.
 
 ### `BuildOutput` fields
 

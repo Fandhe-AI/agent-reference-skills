@@ -25,7 +25,7 @@ A plugin has one visit context per build, shared by its bus and visit hooks, so 
 
 ### Composables
 
-Use composables for plugin-level concepts in `setup`, and read `ctx` for the rest. Outside every hook, a composable that needs a context throws [`KUBB_NO_CONTEXT`](../reference/diagnostics.md).
+Use composables for plugin-level concepts in `setup`, and read `ctx` for the rest. Outside every hook, a composable that needs a context throws [`KUBB_NO_CONTEXT`](../reference/diagnostics.md#kubb_no_context).
 
 | Composable                                                                                 | Works in                                                                               |
 | ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
