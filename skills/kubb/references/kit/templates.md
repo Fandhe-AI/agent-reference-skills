@@ -1,11 +1,36 @@
 # Kit: Templates
 
-A template writes a plugin's files for each node of one kind. Define it with `defineTemplate` and register it in the plugin's `setup` with `addTemplate`. It replaces the deprecated `defineGenerator`.
-
 ## Signature / Usage
 
-```tsx
-import { addTemplate, defineExtension, defineTemplate } from 'kubb/kit'
+A template writes a plugin's files for each node of one kind. Define it with `defineTemplate` and register it in the plugin's `setup` with [`addTemplate`](./plugins.md#setup-context). [Create a Kubb plugin](../guides/creating-plugins.md) builds one step by step.
+
+### `defineTemplate`
+
+```typescript [Signature]
+// One overload per kind: 'Schema', 'Operation', and 'Operations'.
+function defineTemplate<TOptions extends PluginType = PluginType, TElement = unknown>(
+  template: TemplateOf<'Schema', TOptions, TElement>,
+): TemplateOf<'Schema', TOptions, TElement>
+```
+
+`kind` picks the nodes and types the node `render` gets. Type the context with the plugin, as in `defineTemplate<PluginZod>({ … })`. `ast.node.kinds.operations` equals `'Operations'`.
+
+| `kind`         | `render` gets                                                 | Runs                                | Use it for                   |
+| -------------- | ------------------------------------------------------------- | ----------------------------------- | ---------------------------- |
+| `'Schema'`     | A `SchemaNode`                                                | Once per schema the plugin keeps    | Types, validators, factories |
+| `'Operation'`  | An `OperationNode`                                            | Once per operation the plugin keeps | Clients, hooks, handlers     |
+| `'Operations'` | An `OperationsNode`, with the kept operations in `operations` | Once, after every operation         | Index or aggregate files     |
+
+`render` returns `Output`: JSX, a `FileNode`, `Array<FileNode>`, `null`, `undefined`, or a promise of one of them.
+
+- Return `null` to write nothing for a node.
+- Kit stores a `FileNode` as is. Build one with [`ast.factory`](./ast.md#astfactory) and name it with `ctx.resolver.file({ name, extname, root: ctx.root, output: ctx.options.output })`.
+- To write files directly, call `ctx.upsertFile()` and return nothing.
+- Kit renders JSX with [`jsxRenderer`](../reference/jsx.md), or the `renderer` from `addTemplate(template, { renderer })`.
+- Templates of one kind run in the order they are added. A template is a plain value, so another plugin's template can be added or its `render` called.
+
+```tsx [zodSchema.tsx]
+import { defineTemplate } from 'kubb/kit'
 import { File } from '@kubb/renderer-jsx'
 
 export const zodSchema = defineTemplate({
@@ -15,243 +40,127 @@ export const zodSchema = defineTemplate({
     return <File {...ctx.file(node)}>…</File>
   },
 })
-
-export const pluginZod = defineExtension({
-  kind: 'plugin',
-  meta: { name: 'plugin-zod' },
-  setup(options) {
-    addTemplate(zodSchema)
-    return options
-  },
-})
 ```
-
-`defineTemplate` takes two required fields: `kind` picks the nodes, and `render(node, ctx) => Output` returns the files for one node, or for every operation with `'Operations'`.
-
-| `kind` | `render` gets | Runs | Use it for |
-| --- | --- | --- | --- |
-| `'Schema'` | A `SchemaNode` | Once per schema the plugin keeps | Types, validators, factories |
-| `'Operation'` | An `OperationNode` | Once per operation the plugin keeps | Clients, hooks, handlers |
-| `'Operations'` | An `OperationsNode`, with the kept operations in `operations` | Once, after every operation | Index or aggregate files |
-
-`kind` types the node, so `render` needs no annotation. Type the context with the plugin: `defineTemplate<PluginZod>({ … })`. `kind: ast.node.kinds.operations` works the same as `kind: 'Operations'`.
-
-`Output` is JSX, a `FileNode`, `Array<FileNode>`, `null`, `undefined`, or a promise of one of them. Kit stores a `FileNode` as is. To write files directly, call `ctx.upsertFile()` and return nothing.
-
-- Kit renders JSX with `jsxRenderer`. Pass another renderer with `addTemplate(template, { renderer })`.
-- Templates of one kind run in the order they are added.
-- A template is a plain value. Pass another plugin's template to `addTemplate`, or call its `render` from a template.
-
-### Skipping nodes
-
-Return `null` from `render` to write nothing for a node:
-
-```typescript
-import { ast, defineTemplate } from 'kubb/kit'
-
-export const getOperation = defineTemplate({
-  kind: 'Operation',
-  render(node, ctx) {
-    if (!ast.http.isOperation(node) || node.method !== 'GET') return null
-    // node is a GET operation here
-    return null
-  },
-})
-```
-
-### Writing `FileNode`s
-
-A template can return `FileNode`s from `ast.factory` instead of JSX:
-
-```typescript
-import { ast, defineTemplate } from 'kubb/kit'
-
-export const operationFile = defineTemplate({
-  kind: 'Operation',
-  render(node, ctx) {
-    const file = ctx.resolver.file({
-      name: node.operationId,
-      extname: '.ts',
-      root: ctx.root,
-      output: { path: 'operations', mode: 'directory' },
-    })
-
-    return [
-      ast.factory.createFile({
-        baseName: file.baseName,
-        path: file.path,
-        sources: [
-          ast.factory.createSource({
-            nodes: [ast.factory.createText(`export const op = '${node.operationId}'`)],
-          }),
-        ],
-      }),
-    ]
-  },
-})
-```
-
-It writes `operations/<operationId>.ts` in the output folder. For a plugin with an `output` option, pass `ctx.options.output` instead of a fixed value.
 
 ## Options / Props
 
 ### `TemplateContext`
 
-Kit runs `render` through `withContext`, so `this`, `ctx`, and `useKubb()` are the same template context. In an arrow function `render`, use `ctx` instead of `this`. Composables such as `useConfig()` and `memo()` work there. Setup-only composables such as `addTemplate` report `KUBB_NO_CONTEXT`.
+In `render`, `this`, `ctx`, and `useKubb()` are the same template context, as [Context](./context.md#where-code-runs) explains. Setup-only composables such as `addTemplate` report `KUBB_NO_CONTEXT` there.
 
-| Field | Type | Holds |
-| --- | --- | --- |
-| `ctx.config` | `Config` | The resolved Kubb config. |
-| `ctx.root` | `string` | Absolute path of the root output folder, the same for every plugin. |
-| `ctx.options` | `TResolvedOptions` | The node's options after `exclude`, `include`, and `override`. In `operations()`, the plugin's options. |
-| `ctx.plugin` | `Plugin` | The current plugin. |
-| `ctx.resolver` | `Resolver` | The current plugin's resolver. |
-| `ctx.printer` | `Printer \| undefined` | The printer from the plugin's `setPrinter` factory, or `undefined` without one. |
-| `ctx.adapter` | `Adapter` | The adapter that parsed the input. |
-| `ctx.meta` | `InputMeta` | Document metadata: `title`, `version`, `baseURL`, `serverIndex`, `servers`, and the `auth` schemes. |
-| `ctx.schemas` | `ReadonlyArray<SchemaNode>` | Every schema in the spec, in adapter order. The OpenAPI adapter puts a referenced schema first, except in reference cycles. |
-| `ctx.operations` | `ReadonlyArray<OperationNode>` | Every operation in the spec, in adapter order. |
-| `ctx.hooks` | `Hookable<KubbHooks>` | The build's hook emitter. |
-| `ctx.signal` | `AbortSignal \| undefined` | Stops generation at the next safe checkpoint. |
+| Field            | Type                           | Holds                                                                                                                       |
+| ---------------- | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `ctx.config`     | `Config`                       | The resolved config.                                                                                                        |
+| `ctx.root`       | `string`                       | Absolute path of the root output folder, the same for every plugin.                                                         |
+| `ctx.options`    | `TResolvedOptions`             | The node's options after `exclude`, `include`, and `override`. In `operations()`, the plugin's options.                     |
+| `ctx.plugin`     | `Plugin`                       | The current plugin.                                                                                                         |
+| `ctx.resolver`   | `Resolver`                     | The current plugin's [resolver](./resolvers.md).                                                         |
+| `ctx.printer`    | `Printer \| undefined`         | The printer from the plugin's [`setPrinter`](./plugins.md#printer) factory, or `undefined` without one.  |
+| `ctx.adapter`    | `Adapter`                      | The adapter that parsed the input.                                                                                          |
+| `ctx.meta`       | `InputMeta`                    | Document metadata: `title`, `version`, `baseURL`, `serverIndex`, `servers`, and the `auth` schemes.                         |
+| `ctx.schemas`    | `ReadonlyArray<SchemaNode>`    | Every schema in the spec, in adapter order. The OpenAPI adapter puts a referenced schema first, except in reference cycles. |
+| `ctx.operations` | `ReadonlyArray<OperationNode>` | Every operation in the spec, in adapter order.                                                                              |
+| `ctx.hooks`      | `Hookable<KubbHooks>`          | The build's [hook](./hooks.md) emitter.                                                                  |
+| `ctx.signal`     | `AbortSignal \| undefined`     | Stops generation at the next safe checkpoint.                                                                               |
 
-`ctx` also has these helpers:
+| Helper                                                              | Signature                                                  | Does                                                                                                                                                          |
+| ------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ctx.addFile()`, `ctx.upsertFile()`                                 | `(...files: Array<FileNode>) => Promise<void>`             | Add files. `addFile` skips existing ones, and `upsertFile` merges their sources and imports into them.                                                        |
+| `ctx.getFile()`                                                     | `(path: string) => FileNode \| undefined`                  | The file at `path` as the build holds it now.                                                                                                                 |
+| `ctx.dispatch()`                                                    | `({ result, renderer?, pointer? }) => Promise<void>`       | Adds a template result: files as they are, or elements through `renderer`.                                                                                    |
+| `ctx.getPlugin()`                                                   | `(name: string) => Plugin \| undefined`                    | A plugin by name.                                                                                                                                             |
+| `ctx.requirePlugin()`                                               | `(name: string) => Plugin`                                 | A plugin by name. Throws if it is missing.                                                                                                                    |
+| `ctx.getResolver()`                                                 | `(name: string) => Resolver`                               | Another plugin's resolver.                                                                                                                                    |
+| [`ctx.file()`](#file), [`ctx.from()`](#from-and-code), [`ctx.memo()`](#memo) | `(node, options?)`, `(source?)`, `(key, compute)`          | The node's `<File>` props, a resolver whose names carry imports, and a build-wide cache.                                                                      |
+| `ctx.info()`, `ctx.warn()`, `ctx.error()`                           | `(message, options?: { code?, help?, location? }) => void` | Report a diagnostic for this plugin. Only `error` fails the build. `error` also takes an `Error`, and keeps a `Diagnostics.Error`'s code, help, and location. |
 
-| Helper | Signature | Does |
-| --- | --- | --- |
-| `ctx.addFile()` | `(...files: Array<FileNode>) => Promise<void>` | Adds files, skipping any that already exist. |
-| `ctx.upsertFile()` | `(...files: Array<FileNode>) => Promise<void>` | Adds files, or merges their sources and imports into an existing file. |
-| `ctx.getFile()` | `(path: string) => FileNode \| undefined` | Returns the file at `path` as the build holds it now, such as one an earlier plugin wrote. |
-| `ctx.dispatch()` | `({ result, renderer?, pointer? }) => Promise<void>` | Adds a template result: files as they are, or elements through `renderer`. |
-| `ctx.getPlugin()` | `(name: string) => Plugin \| undefined` | Returns a plugin by name. |
-| `ctx.requirePlugin()` | `(name: string) => Plugin` | Returns a plugin by name, or throws. |
-| `ctx.getResolver()` | `(name: string) => Resolver` | Returns another plugin's resolver. |
-| `ctx.file()` | `(node, options?) => FileTarget` | Returns the `<File>` props for a node's file. See `file` below. |
-| `ctx.from()` | `(source?) => From` | Returns a plugin's resolver whose names carry their imports. See `from` below. |
-| `ctx.memo()` | `(key: string, compute: () => T) => T` | Caches a value for the whole build. See `memo` below. |
-| `ctx.info()` | `(message: string, options?: { code?, help?, location? }) => void` | Reports an `info` diagnostic for this plugin. |
-| `ctx.warn()` | `(message: string, options?: { code?, help?, location? }) => void` | Reports a `warning`, which does not fail the build. |
-| `ctx.error()` | `(error: string \| Error, options?: { code?, help?, location? }) => void` | Reports an `error`, which fails the build. A `Diagnostics.Error` keeps its code, help, and location. |
+`file`, `from`, and `memo` are also composables from `kubb/kit`: `file(node)` equals `ctx.file(node)`.
 
-### Naming files with `file`
+### `file`
 
-`file(node, options?)` returns the `<File>` props for a template's file: `baseName`, `path`, `meta`, and the `banner` and `footer` from the plugin's `output`. Spread it onto `<File>`. As a composable, it reads the current template context, so `ctx.file(node)` and `this.file(node)` do the same.
+`file(node, options?)` returns the `<File>` props for a template's file: `baseName`, `path`, `meta`, and the `banner` and `footer` from the plugin's `output`.
 
-- A schema's file is named after `node.name`, and an operation's after `node.operationId`, unless the resolver's `file.name` returns a name. Pass `name` to choose another name, and `extname` for an extension other than `.ts`.
+| Option    | Effect                                                                                                                                                                                                                                                           |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`    | Another file name. By default a schema's file is named after `node.name` and an operation's after `node.operationId`, unless the resolver's [`file.name`](./resolvers.md#resolver-overrides) returns one.                                     |
+| `extname` | An extension other than `.ts`.                                                                                                                                                                                                                                   |
+| `plugin`  | Another plugin's file, such as the types to import from: `file(node, { plugin: 'plugin-ts' }).path`. Uses that plugin's resolver, `output`, and `group`, after its `include`, `exclude`, and `override` rules. A missing plugin reports `KUBB_PLUGIN_NOT_FOUND`. |
+
 - An operation file that would land on a component schema's file, ignoring case, gets an `Operation` suffix: operation `point` goes to `pointOperation.ts`, next to schema `point.ts`. Declarations keep their names. Only a plugin with a `Schema` template adds the suffix.
-- Pass `plugin` to get another plugin's file, such as the types to import. `file` then uses that plugin's resolver, `output`, and `group`, after its `include`, `exclude`, and `override` rules. A missing plugin reports `KUBB_PLUGIN_NOT_FOUND`.
 - Outside a template or a printer factory, `file()` reports `KUBB_NO_CONTEXT`.
 
-```tsx
-import { defineTemplate, file } from 'kubb/kit'
-import { File } from '@kubb/renderer-jsx'
+### `from` and `code`
 
-export const zodOperation = defineTemplate({
-  kind: 'Operation',
-  render(node) {
-    const types = file(node, { plugin: 'plugin-ts' })
+`from(source?)` wraps a plugin's resolver, so each name it returns comes with its import from that plugin's file.
 
-    return (
-      <File {...file(node)}>
-        <File.Import names={[{ name: 'Pet' }]} path={types.path} />
-      </File>
-    )
-  },
-})
-```
-
-### Importing names with `from` and `code`
-
-`from(source?)` wraps a plugin's resolver, so each name it returns comes with its import from that plugin's file. Call it as `from(source)`, `ctx.from(source)`, or `this.from(source)`. `source` is one of:
+`source` is one of:
 
 - A plugin name, such as `'plugin-ts'`.
-- A name a plugin offers with `provide`, such as `'types'`.
-- Nothing, for the current plugin. `ctx.from()` is then typed with that plugin's resolver.
+- A name a plugin offers with [`provide`](./plugins.md#provide), such as `'types'`.
+- Nothing, for the current plugin. `ctx.from()` is then typed with its resolver.
 
 Any other `source` fails with `KUBB_PLUGIN_NOT_FOUND`.
 
-| Member | Returns |
-| --- | --- |
-| `from(source).resolver` | The plugin's resolver. Each method that returns a name returns a `RefName`, `{ name, import }`, which prints as the name. |
-| `from(source).ref(node, name)` | `name` with the import from the plugin's file for `node`. Use it for a name no resolver method returns, such as one from a shared helper. |
+| Member                         | Returns                                                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `from(source).resolver`        | The plugin's resolver, whose name methods return a `RefName`, `{ name, import }`, that prints as the name. |
+| `from(source).ref(node, name)` | `name` with the import from the plugin's file for `node`, for a name no resolver method returns.           |
 
 The first argument of a resolver method picks the file to import from:
 
-- An operation node: the plugin's file for that operation, with the same `Operation` suffix as `file`.
-- A schema node, `{ name }`, or a schema name: the plugin's file for that schema. The schema must be in the document.
-- Anything else, such as a status code: no import.
+- An operation node: that operation's file, with the same `Operation` suffix as `file`.
+- A schema node, `{ name }`, or a schema name in the document: that schema's file.
+- Anything else, such as a status code: no import. A result that is not an identifier, or a node the plugin's `include` or `exclude` rules leave out, also gets none.
 
-A name also gets no import when the result is not an identifier, such as a description, or when the plugin's `include` or `exclude` rules leave the node out. The target resolver's `file.name` decides the file, so callers pass only the node.
-
-Imports are value imports. Set `space: 'type'` on names used only as types.
+The target resolver's [`file.name`](./resolvers.md#resolver-overrides) decides the file. Imports are value imports, so set `space: 'type'` on type-only names.
 
 `code` is a template tag that returns `{ text, imports }`:
 
-- Its placeholders (`${…}`) take names from `from`, other `code` results, strings, and numbers.
-- `null`, `undefined`, and `false` print nothing, so `${cond && name}` works when `cond` is a boolean.
-- `code.join(parts, separator)` joins several parts and keeps their imports.
-- The imports come in the order of use. `<File>` merges the ones that share a path.
+- Placeholders take `from` names, other `code` results, strings, and numbers. `null`, `undefined`, and `false` print nothing, so `${cond && name}` works for a boolean `cond`.
+- `code.join(parts, separator)` joins parts and keeps their imports.
+- Imports come in order of use, and `<File>` merges those that share a path. Their paths are absolute, so pass the written file's path as `root` to make them relative.
 
-Import paths are absolute. Pass the path of the file being written as `root` to make each import path relative to it:
+```tsx [zodSchema.tsx]
+import { ast, code, file, from } from 'kubb/kit'
+import { File } from '@kubb/renderer-jsx'
 
-```tsx
-import { ast, code, defineTemplate, file, from } from 'kubb/kit'
-import { Code, File } from '@kubb/renderer-jsx'
+// in render(node)
+const target = file(node)
+const source = code`export const ${node.name}Schema = z.object({}) satisfies z.ZodType<${from('plugin-ts').resolver.name(node.name)}>`
 
-export const zodSchema = defineTemplate({
-  kind: 'Schema',
-  render(node) {
-    if (!node.name) return null
-    const target = file(node)
-    const types = from('plugin-ts').resolver
-    const source = code`export const ${node.name}Schema = z.object({}) satisfies z.ZodType<${types.name(node.name)}>`
-
-    return (
-      <File {...target}>
-        <File.Import names={[{ name: 'z', space: 'value' }]} path="zod" />
-        {source.imports.map((imp) => (
-          <File.Import key={imp.path} names={ast.file.getNames(imp).map((item) => ({ ...item, space: 'type' }))} path={imp.path} root={target.path} />
-        ))}
-        <Code name={`${node.name}Schema`} export>
-          {source.text}
-        </Code>
-      </File>
-    )
-  },
-})
+return (
+  <File {...target}>
+    {source.imports.map((imp) => (
+      <File.Import key={imp.path} names={ast.file.getNames(imp).map((item) => ({ ...item, space: 'type' }))} path={imp.path} root={target.path} />
+    ))}
+    {/* ... */}
+  </File>
+)
 ```
 
-### Caching with `memo`
+### `memo`
 
-`memo(key, compute)` runs `compute` once per `key` and build, then returns the stored value. `ctx.memo(key, compute)` and `this.memo(key, compute)` do the same. Every plugin shares the store, so:
+`memo(key, compute)` runs `compute` once per `key` and build, then returns it. Every plugin shares the store:
 
 - Prefix the key with the plugin name, such as `my-plugin:`, unless every plugin should share the value.
-- Put the node in the key for a value from one node: `node.operationId` or `node.name`.
-- Use `ctx.resolver.memo(key, compute)` for a value only the plugin itself reads.
+- Put `node.operationId` or `node.name` in the key for a value from one node.
+- Use `ctx.resolver.memo(key, compute)` for a value only the plugin reads.
 
-```typescript
-import { ast, defineTemplate, memo } from 'kubb/kit'
+```typescript [memoOperation.ts]
+import { ast, memo } from 'kubb/kit'
 
-export const memoOperation = defineTemplate({
-  kind: 'Operation',
-  render(node) {
-    // One entry per operation, reused by other templates that ask for the same key.
-    const schemas = memo(`my-plugin:schemas:${node.operationId}`, () =>
-      ast.node.collect<ast.SchemaNode>(node, { depth: 'shallow', schema: (schema) => schema }),
-    )
-
-    return
-  },
-})
+// in render(node)
+const schemas = memo(`my-plugin:schemas:${node.operationId}`, () => ast.node.collect<ast.SchemaNode>(node, { depth: 'shallow', schema: (schema) => schema }))
 ```
 
-The value stays in memory until the build ends. Store derived data, such as names or paths, not generated source.
+> [!WARNING]
+> The value stays in memory until the build ends. Store derived data, such as names or paths, not generated source.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/templates (docs/5.x/reference/kit/templates.md of kubb@5.40.0, retrieved 2026-12-10)
+- In Kubb v6 a template's `ctx.printer` is typed as possibly `undefined`, as at runtime without a printer, so check it first, for example with `if (!ctx.printer) return null` (see [deprecations](../reference/deprecations.md)).
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs. `defineTemplate` and `addTemplate` were added in v5.23.5 (#4741) and replace `defineGenerator` / `addGenerator` (deprecated, removed in Kubb v6). Mapping from the old page: `schema()` / `operation()` / `operations()` methods become `kind: 'Schema' | 'Operation' | 'Operations'`; `match(node, ctx)` becomes an early `return null` in `render`; the `GeneratorContext` type becomes `TemplateContext`. `OperationsNode` was added in v5.24.0 (#4748): `node.map(…)` becomes `node.operations.map(…)`. `from`, `provide`, and `code` were added in v5.23.2 (#4719); `file()` and `ctx.file(node)` in v5.23.2 (#4698, #4718); `ctx.getFile()` in v5.23.3 (#4725).
-- `defineTemplate` is declared in `@kubb/kit` as three overloads (`'Schema'`, `'Operation'`, `'Operations'`); `addTemplate(template, options?)` takes an options object as its second argument.
-- In Kubb v6 a template's `ctx.printer` is typed as possibly `undefined`, as it already is at runtime when the plugin registers no printer. Check it first, for example with `if (!ctx.printer) return null` (`reference/deprecations.md`).
+- Source: https://kubb.dev/docs/5.x/reference/kit/templates (`docs/5.x/reference/kit/templates.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

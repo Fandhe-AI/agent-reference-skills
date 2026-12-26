@@ -1,27 +1,35 @@
 # Kit: Storage
 
-A storage backend decides where Kubb writes generated files: to disk, to memory, or to a custom destination. Set it with the config's `storage` field. `createStorage`, `fsStorage`, and `memoryStorage` ship from `kubb/kit`.
-
 ## Signature / Usage
 
-`createStorage` turns a builder `(options: TOptions) => Storage` into a factory `(options?: TOptions) => Storage`. This is a minimal in-memory backend:
+A storage backend decides where Kubb writes generated files. Set it with the config's [`storage`](../reference/configuration.md) field.
 
-```typescript
+### Built-in backends
+
+| Backend from `kubb/kit` | `name`     | Writes                                                                 |
+| ----------------------- | ---------- | ---------------------------------------------------------------------- |
+| `fsStorage()`           | `'fs'`     | The default. To disk, creating folders and skipping unchanged content. |
+| `memoryStorage()`       | `'memory'` | A `Map`, for tests, CI checks, and dry runs.                           |
+
+> [!WARNING]
+> `output.format`, `output.lint`, and `output.postGenerate` run only for a backend named `'fs'`. Other backends, such as S3, skip them and report [`KUBB_OUTPUT_PASSES_SKIPPED`](../reference/diagnostics.md).
+
+### `createStorage`
+
+```typescript [Signature]
+const createStorage: <TOptions = Record<string, never>>(build: (options: TOptions) => Storage) => (options?: TOptions) => Storage
+```
+
+```typescript [memory-storage.ts]
 import { createStorage } from 'kubb/kit'
 
 export const memoryStorage = createStorage(() => {
   const store = new Map<string, string>()
   return {
     name: 'memory',
-    async readItem(key) {
-      return store.get(key) ?? null
-    },
-    async writeItem(key, value) {
-      store.set(key, value)
-    },
-    async removeItem(key) {
-      store.delete(key)
-    },
+    readItem: async (key) => store.get(key) ?? null,
+    writeItem: async (key, value) => void store.set(key, value),
+    removeItem: async (key) => void store.delete(key),
     async readKeys(base) {
       const keys = [...store.keys()]
       if (!base) return keys
@@ -36,49 +44,34 @@ export const memoryStorage = createStorage(() => {
 })
 ```
 
-### Built-in backends
-
-Both ship from `kubb/kit` and go straight into `storage`.
-
-| Backend | `name` | Writes |
-| --- | --- | --- |
-| `fsStorage()` | `'fs'` | Each file to its path on disk, creating folders. Skips a file with the same content. The default. |
-| `memoryStorage()` | `'memory'` | A `Map` in memory, so nothing reaches disk. Suits plugin tests, CI checks, and dry runs. |
-
-`output.format`, `output.lint`, and `output.postGenerate` run only for a backend named `'fs'`, such as `fsStorage()`, the one name Kubb treats as writing to disk. An S3 or other remote backend skips them.
-
 ## Options / Props
 
 ### `Storage` interface
 
-Every member is required. Keys are the files' absolute paths. The build result exposes the backend as `storage`.
+Every member is required. Keys are absolute file paths. Kubb skips `writeItem` for unchanged content.
 
-| Member | Params | Returns | Does |
-| --- | --- | --- | --- |
-| `name` |  | `string` | Names the backend in logs and diagnostics. |
-| `readItem()` | `key: string` | `Promise<string \| null>` | Returns an item's content, or `null` for a missing key. |
-| `writeItem()` | `key: string, value: string, options?: { stored?: string \| null }` | `Promise<void>` | Writes an item. `stored` is the previous content when Kubb already read it, so the backend can skip a second read. |
-| `removeItem()` | `key: string` | `Promise<void>` | Deletes an item. Does nothing for a missing key. |
-| `readKeys()` | `base?: string` | `Promise<string[]>` | Lists keys. With `base`, lists the keys inside that folder as posix paths relative to it. See Storage keys below. |
-| `empty()` | `base?: string` | `Promise<void>` | Deletes every item, or only the items inside the folder `base`. Without `base`, the backend decides. See Storage keys below. |
+| Member         | Signature                                                                              | Does                                                                 |
+| -------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `name`         | `string`                                                                               | Name in logs and diagnostics.                                        |
+| `readItem()`   | `(key: string) => Promise<string \| null>`                                             | The content, or `null` if missing.                                   |
+| `writeItem()`  | `(key: string, value: string, options?: { stored?: string \| null }) => Promise<void>` | `stored` is the previous content, if Kubb read it.                   |
+| `removeItem()` | `(key: string) => Promise<void>`                                                       | Deletes an item, if present.                                         |
+| `readKeys()`   | `(base?: string) => Promise<string[]>`                                                 | Lists keys, or those inside folder `base`.                           |
+| `empty()`      | `(base?: string) => Promise<void>`                                                     | Deletes items inside folder `base`. Without it, the backend decides. |
 
-Kubb skips `writeItem` for a file whose content did not change, so do not expect one call per generated file.
+#### Storage keys
 
-### Storage keys
+With `base`, `readKeys` returns the keys inside it as relative posix paths, such as `models/pet.ts`, and `empty` removes them. A sibling folder such as `${base}2/` is not inside. Custom backends must match. Without `base`:
 
-`readKeys(base)` returns the keys inside `base` as posix paths relative to it, such as `models/pet.ts`, on every backend. A key under a sibling folder, such as `${base}2/`, is not inside `base`. `empty(base)` removes the same keys. A custom backend must return the same shape.
-
-Without `base`, the result depends on the backend.
-
-| Backend | `readKeys()` returns | `empty()` |
-| --- | --- | --- |
-| `fsStorage()` | Paths relative to the working directory | Does nothing |
-| `memoryStorage()` | The stored keys (absolute paths) | Deletes every entry |
+| Backend           | `readKeys()` returns                    | `empty()`           |
+| ----------------- | --------------------------------------- | ------------------- |
+| `fsStorage()`     | Paths relative to the working directory | Does nothing        |
+| `memoryStorage()` | The stored absolute keys                | Deletes every entry |
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/reference/kit/storage (docs/5.x/reference/kit/storage.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): the `readKeys(base)` / `empty(base)` contract now matches on a folder boundary (`${base}/`) and returns keys relative to `base` on every backend; the 5.20 example filtered with `k.startsWith(base)`, which also matched a sibling such as `${base}2/`. `fsStorage().readKeys()` lists hidden files, such as those in `src/gen/.kubb`, and `output.clean` deletes them (v5.32.0, #4893). Earlier: `Storage` gained a required `name` member and `writeItem` an optional third argument `{ stored }` (5.11 → 5.20); `kubbStorage` was reduced to `getItem`, `setItem` and `removeItem` in v5.13.0 (#4418).
+- Source: https://kubb.dev/docs/5.x/reference/kit/storage (`docs/5.x/reference/kit/storage.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 
