@@ -23,11 +23,11 @@ plugins / mods の組織ポリシー系ページは `anthropic-claude-code-exten
 
 ## 対象バージョン
 
-Claude Code 2.1.356（2026-12-22）の changelog まで（取得日 2026-12-23）。反映の深さはページごとに異なる。
+Claude Code 2.1.358（npm `latest`）の changelog まで（取得日 2026-12-26）。反映の深さはページごとに異なる。2026-12-26 は `managed-mcp.md`・`permission-modes.md`・`sandboxing.md` の一部の項目のみ反映。
 
 - 公式ページと突き合わせて更新: `permissions-security/` の sandbox 系 6 ページ・`permissions.md`・`permission-modes.md`・`auto-mode-classifier-billing.md`（以上 3 ページは変更点を中心に確認）・`hipaa-setup.md`・`security.md`・`data-usage.md`・`legal-and-compliance.md`・`zero-data-retention.md`、`adoption/` の 2 ページ（移転先が出典）
-- 変更点の追記のみ（ページ全体は未追従）: `managed-settings.md`・`server-managed-settings.md`・`authentication.md`・`network-config.md`・`monitoring-usage.md`・`large-codebases.md`・`admin-setup.md`
-- 未追従: `claude-security.md`・`security-guidance.md`・`managed-mcp.md`・`corporate-launcher.md`・`third-party-integrations.md`・`platforms.md`・`analytics.md`・`costs.md`
+- 変更点の追記のみ（ページ全体は未追従）: `managed-settings.md`・`server-managed-settings.md`・`authentication.md`・`network-config.md`・`monitoring-usage.md`・`large-codebases.md`・`admin-setup.md`・`managed-mcp.md`
+- 未追従: `claude-security.md`・`security-guidance.md`・`corporate-launcher.md`・`third-party-integrations.md`・`platforms.md`・`analytics.md`・`costs.md`
 
 各ページの取得日は先頭の `last verified` と `## Notes` の Source 行を参照。版ごとの変更は `## Notes` に版付きで記載。
 

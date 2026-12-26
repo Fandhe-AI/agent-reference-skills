@@ -48,7 +48,7 @@ Key settings (full details in the `anthropic-claude-code` skill's settings refer
 | `sandbox.enabled` | Turn the sandbox on |
 | `sandbox.failIfUnavailable` | Refuse to start instead of running unsandboxed |
 | `sandbox.autoAllowBashIfSandboxed` | Auto-allow sandbox mode |
-| `sandbox.allowUnsandboxedCommands` | Whether a command may be retried unsandboxed |
+| `sandbox.allowUnsandboxedCommands` | Whether a command may be retried unsandboxed. `false` makes Claude Code ignore the `dangerouslyDisableSandbox` parameter when the value in effect comes from user settings, `--settings`, or managed settings (by default also from a project or local file) |
 | `sandbox.filesystem.allowWrite` / `denyWrite` / `allowRead` / `denyRead` | Path grants and denies |
 | `sandbox.filesystem.ask` | Paths you approve before sandboxed commands use them (v2.1.354+) |
 | `sandbox.network.allowedDomains` / `deniedDomains` / `strictAllowlist` | Host allow and deny |
@@ -71,6 +71,7 @@ Key settings (full details in the `anthropic-claude-code` skill's settings refer
 - v2.1.325: sandboxed Bash follows the normal permission flow by default; set `sandbox.autoAllowBashIfSandboxed: true` (in the highest-ranking managed source when managed settings turn the sandbox on) to keep auto-allow.
 - v2.1.341: saved SSH, cloud and similar logins are hidden from sandboxed commands by default (see [sandbox-reference](./sandbox-reference.md)).
 - Source: https://code.claude.com/docs/en/sandboxing.md, https://code.claude.com/docs/en/settings-reference.md, https://code.claude.com/docs/en/changelog.md (2.1.325-2.1.356) (fetched 2026-12-23)
+- Source: https://code.claude.com/docs/en/settings-reference.md (retrieved 2026-12-26; only the `sandbox.allowUnsandboxedCommands` row was re-checked, so `last verified` is unchanged)
 
 ## Related
 
