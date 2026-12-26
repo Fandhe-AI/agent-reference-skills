@@ -464,10 +464,16 @@ video_result(*, video: str, model: str, prompt: str, modality: str = 'text', asp
 
 ## Notes
 
+- This page lists the provider base classes and helpers (`hermes_sdk.providers`). For one domain's declarations see the context engine, memory, model, model provider profile and terminal pages under Related.
 - Beta: requires Hermes Agent v1.1.0 or later, and the API can still change while it is in beta.
-- This page is condensed from a generated reference: it keeps the declaration signatures of the top-level declarations (member signatures are omitted) and the first sentence of each description. Read the source page for full descriptions.
+- This page is condensed from a generated reference: it keeps the declaration signatures of the top-level declarations (member signatures are omitted) and the first sentence of each description (a few rows keep more). Read the source page for full descriptions.
 - Source: https://hermesagent.com/docs/developer-guide/plugins/sdk/providers (pinned to v1.1.1, retrieved 2026-12-26)
 
 ## Related
 
 - [Write a Python plugin](./python-sdk-guide.md)
+- [Python plugin SDK: Context engines](./python-sdk-context.md)
+- [Python plugin SDK: Memory providers](./python-sdk-memory.md)
+- [Python plugin SDK: Model providers and CLI logins](./python-sdk-models.md)
+- [Python plugin SDK: Model provider profile](./python-sdk-provider-profile.md)
+- [Python plugin SDK: Terminal environments](./python-sdk-terminal.md)
