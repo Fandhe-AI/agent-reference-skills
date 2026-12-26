@@ -156,9 +156,9 @@ If the ticket is about to expire, refresh it with `POST /v1/live/connections/{id
 ## Notes
 
 - Updated 2026-12-23: the example uses `gpt-live-1.2` with the `gpt-6-luna` backend, following the current official guides.
-- Connection sequence: request microphone from a user action and add tracks; create the data channel and register listeners before the SDP offer; set local description and wait for ICE gathering; server posts `session` + `transport` to OpenAI; apply the SDP answer and wait for `session.started` before sending commands.
+- Connection sequence: request microphone from a user action and add tracks; create the data channel and register listeners before the SDP offer; set local description and wait for ICE gathering; server posts `session` + `transport` to OpenAI; apply the SDP answer and wait for `session.started` before sending commands. This is the `POST /v1/live/sessions` flow; for Instant Connect see the section above.
 - Browser snippet is an abridged excerpt of the official browser example (voice-webrtc guide); the original also handles cleanup, the 10 s ICE-gathering timeout, status text, and a 15 s fallback when session.closed does not arrive.
-- Do not send `session.start` on the data channel; the HTTP request starts the session.
+- Do not send `session.start` on the data channel; the HTTP request starts the session. With Instant Connect the ticket request does not start the session: ICE activation does, and if `session` was omitted the server sends `session.start` over the sideband.
 - Creating a WebRTC session bills 15 seconds of voice duration during initialization, credited against duration charges once the session runs (not an extra 15 seconds).
 - WebRTC negotiates the audio format via SDP, so omit `audio.format` from session configuration. Do not send `session.input_audio.append` or expect `session.output_audio.delta` on the data channel.
 - Data channel carries transcript deltas, session commands, and nested `response.event` messages.
@@ -170,6 +170,7 @@ If the ticket is about to expire, refresh it with `POST /v1/live/connections/{id
 - Share video (`gpt-live-1.2`): negotiate the video transceiver before the offer (the camera stays closed); after `session.started`, request camera access from a user action and call `sender.replaceTrack(videoTrack)`; to stop, `sender.replaceTrack(null)` and stop only the camera track. If the original offer had only audio and data, start a new session with video in the offer. Screen (`getDisplayMedia`) and canvas (`captureStream`) sources use the same sender.
 - GPT-Live samples and resizes frames: brief movements or small text can be missed. Stopping does not remove earlier images, and recent buffered frames can still reach a delegation; tell the model with `session.instructions.append` (`delegation_id: null`) when sharing stops or resumes.
 - Video troubleshooting: the offer includes `m=video` with H.264, the answer accepts incoming video, `sender.track` is live, and outbound video bytes increase. If camera access is denied, continue by voice.
+- The official Instant Connect request example uses `gpt-live-1.1` and is kept verbatim.
 - Instant Connect tickets incur no voice duration charges until startup (see [costs.md](./costs.md)). With Instant Connect a successful ticket request only prepares the connection; startup can still fail when the application connects. If OpenAI rejects startup, it tries to send a JSON message with `type` `"error"` on the data channel (`error.code`, `error.message`; for `invalid_model`, correct the model before retrying).
 - Source: https://developers.openai.com/api/docs/guides/voice-webrtc (share video section fetched 2026-12-23; Instant Connect section fetched 2026-12-26)
 
