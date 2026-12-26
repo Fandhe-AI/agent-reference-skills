@@ -29,8 +29,8 @@ Install the packages it imports. `kubb add` needs the config file, adds the plug
 
 ```shell [kubb]
 npm install -D kubb
-kubb add adapter-oas
-kubb add plugin-ts
+npx kubb add adapter-oas
+npx kubb add plugin-ts
 ```
 
 ```shell [pnpm]
@@ -135,6 +135,7 @@ Kubb writes no `paths` or `components` type to index by URL, method, or schema n
 ## Notes
 
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs (`docs/5.x/migrate/`). Version-to-version Kubb migration is in [migration-guide.md](./migration-guide.md).
+- Adapted (not in the official docs): the `kubb` install example runs the locally installed CLI as `npx kubb add`; a dev dependency is not on the shell `PATH`.
 - Source: https://kubb.dev/docs/5.x/migrate/from-openapi-typescript (`docs/5.x/migrate/from-openapi-typescript.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related

@@ -124,9 +124,8 @@ Vitest reports one passing test, and no file touches the disk.
 
 ### Continue
 
-[Template reference](../kit/templates.md):
-
-[Publish a plugin](./publish-a-plugin.md):
+- [Template reference](../kit/templates.md)
+- [Publish a plugin](./publish-a-plugin.md)
 
 ## Notes
 

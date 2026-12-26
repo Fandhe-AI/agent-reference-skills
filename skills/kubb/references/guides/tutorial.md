@@ -103,9 +103,7 @@ Run `npx kubb generate` again. `Pet` now has an optional `tag`.
 
 ### Continue
 
-[Call generated operations](../plugin-guides/axios-calling-operations.md):
-
-[Set the base URL](../plugin-guides/axios-base-url.md) of your API.
+- [Call generated operations](../plugin-guides/axios-calling-operations.md): [Set the base URL](../plugin-guides/axios-base-url.md) of your API.
 
 ## Notes
 
