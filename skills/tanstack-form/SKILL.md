@@ -15,7 +15,7 @@ TanStack Form (`@tanstack/react-form`) v1 の React 向け公式ドキュメン�
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 対象: `@tanstack/react-form` 1.33.6（取得 2026-12-23）
-出典: タグ `@tanstack/react-form@1.33.6`（commit `9e4588b8109c52bb37f378367f10434116d5a27d`）の `docs/` と `examples/react/`
+出典: タグ `@tanstack/react-form@1.33.6`（commit `9e4588b8109c52bb37f378367f10434116d5a27d`）の `docs/` と `examples/react/`。例外として Standard Schema の promise に関する注意は、タグ後の main の docs（commit `2b46221`、2026-12-26 取得）を出典にする
 
 ## ディレクトリ構成
 

@@ -294,6 +294,11 @@ function App() {
 }
 ```
 
+> [!IMPORTANT]
+> If your Standard Schema validator returns a promise, pass the schema to an async validator such as `onChangeAsync` or `onBlurAsync`.
+>
+> **Using Yup?** Its Standard Schema validator returns a promise even when all validation rules are synchronous. Passing it to `onChange` throws `async function passed to sync validator`.
+
 Sync and async schemas can be combined on a field:
 
 ```tsx
@@ -359,6 +364,7 @@ return (
 - The official text says `onChangeAsync` runs "every 1500ms" and `onBlurAsync` every 500ms. These are debounce delays (the timer is cleared and restarted), not intervals.
 - An error set on a field by a form validator can be overwritten by that field's own validator.
 - Standard Schema libraries (Zod, Valibot, ArkType, Effect/Schema) are supported natively; use recent versions. Validation does not give you transformed values; see [Submission Handling](./submission-handling.md).
+- Source (the Standard Schema promise note): https://github.com/TanStack/form/blob/2b46221c71ecb8585596d75353ce1d7f63461d8d/docs/framework/react/guides/validation.md (commit 2b46221, added after the 1.33.6 tag; the error is thrown by `packages/form-core/src/standardSchemaValidator.ts` in 1.33.6; retrieved 2026-12-26)
 - Validators for `onChange` and `onBlur` also run on submit, and an invalid form is not submitted.
 - `canSubmit` is `false` when a field is invalid and the form has been touched. To block submission before any interaction, use `!canSubmit || isPristine`. Disabled buttons are not accessible; prefer `aria-disabled`.
 - Client-side validators do not replace server-side validation; see `onServerValidate` in [SSR](./ssr.md).
