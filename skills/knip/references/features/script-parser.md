@@ -59,6 +59,10 @@ import { $ } from 'bun';
 await $`bun boxen I ❤ unicorns`;
 ```
 
+### Child processes
+
+`process.execPath` is read as `node`, so `spawn(process.execPath, ['worker.js'])` adds `worker.js` as an entry file.
+
 ### execa
 
 ```javascript
@@ -70,3 +74,7 @@ await $({ stdio: 'inherit' })`c8 node hydrate.js`;
 ```javascript
 await $`node scripts/parse.js`;
 ```
+
+## Notes
+
+- Source: https://knip.dev/features/script-parser (knip@6.58.0 docs, retrieved 2026-12-26)

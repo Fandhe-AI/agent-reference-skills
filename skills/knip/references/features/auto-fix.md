@@ -82,7 +82,20 @@ export enum Directions { North = 1, East = 2, South = 3, West = 4 }
 export enum Directions { North = 1, East = 2 }
 ```
 
+If the next member has no initializer, the unused member is not removed:
+
+```ts
+export enum Status {
+  Draft, // unused, not removed
+  Active,
+}
+```
+
+Reason: without `Draft`, the value of `Status.Active` would change from `1` to `0`.
+
 ### Dependencies
+
+`--strict --fix` keeps packages needed by [type-only imports](../guides/handling-issues.md) in `package.json`. If only your source code needs their types, move them to `devDependencies`.
 
 ```json
 // Before
@@ -120,3 +133,7 @@ Auto-fix does NOT:
 - Add unlisted dependencies
 - Add unlisted binaries
 - Resolve duplicate exports
+
+## Notes
+
+- Source: https://knip.dev/features/auto-fix (knip@6.58.0 docs, retrieved 2026-12-26)

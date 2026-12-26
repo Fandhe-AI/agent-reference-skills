@@ -56,10 +56,11 @@ Use negated patterns for mocks/helpers:
 knip --production --strict
 ```
 
-Adds:
-- Workspace isolation verification
-- `peerDependencies` in unused/unlisted detection
-- Type-only imports in `dependencies` reporting
+Production mode checks `dependencies` for unused packages. It also checks `devDependencies` when looking for unlisted packages.
+
+With `--strict`, Knip checks each workspace against its own `package.json` and reports unused required `peerDependencies`.
+
+Packages needed at runtime or by your [published declarations](../guides/handling-issues.md) belong in `dependencies` or required `peerDependencies`. For types used only in source, `devDependencies` is enough.
 
 `--strict` implies `--production`.
 
@@ -73,4 +74,4 @@ knip --production --exclude types
 
 ## Notes
 
-- Source: https://knip.dev/features/production-mode (knip@6.55.0 docs, retrieved 2026-12-10)
+- Source: https://knip.dev/features/production-mode (knip@6.58.0 docs, retrieved 2026-12-26)

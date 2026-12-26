@@ -29,12 +29,12 @@ Source: https://knip.dev/overview/features
 | Rules | Exclude or focus on specific issue types |
 | Script parser | Shell scripts and `package.json` contain entry paths and dependencies |
 | Source mapping | Map `dist` files back to `src` files |
-| Strict mode | Use `--strict` to tighten and lint only production dependencies |
+| Strict mode | Use `--strict` to check each workspace's own dependencies |
 | Trace | Trace exports to find where they are used |
 | Watch mode | Use `--watch` for live updates of unused files and exports |
 | Workspace | Use `--workspace` to filter workspaces in a monorepo |
 
 ## Notes
 
-- Source: https://knip.dev/overview/features (knip@6.55.0 docs, retrieved 2026-12-10)
+- Source: https://knip.dev/overview/features (knip@6.58.0 docs, retrieved 2026-12-26)
 - The page body was previously a Japanese summary; it is now aligned with the official English table (27 rows, including Catalog, CommonJS, Preprocessors, Strict mode, Plugins: inputs / CLI arguments).

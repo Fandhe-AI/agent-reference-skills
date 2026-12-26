@@ -1,6 +1,6 @@
 # Production Mode
 
-Analyze only production code by excluding test files, config files, and devDependencies.
+Analyze only production code by excluding test files, config files, and unused devDependencies.
 
 ```sh
 knip --production

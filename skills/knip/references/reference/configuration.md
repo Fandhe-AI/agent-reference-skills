@@ -188,7 +188,7 @@ Dependencies providing a referenced binary still count as used, and `ignoreBinar
 
 ### `cycles`
 
-Configure circular dependency (`cycles`) detection. `dynamicImports` includes dynamic `import()` edges (excluded by default). `allow` accepts specific cycles by exact path; entries are relative to the project root and omit the closing repeat of the first file.
+Configure circular dependency (`cycles`) detection. `dynamicImports` includes dynamic `import()` edges (excluded by default). `allow` accepts specific cycles by path while keeping other `cycles` issues enabled. Path entries are relative to the project root, start at any file of the cycle and omit the closing repeat of the first file.
 
 ```json
 {
@@ -246,4 +246,4 @@ Suffix `!` on ignore patterns enables production-only mode.
 ## Notes
 
 - Configuration validation was changed from Zod to handwritten validation in 6.45.0 (GitHub release `knip@6.45.0`); the documented options are unchanged
-- Source: https://knip.dev/reference/configuration (knip@6.55.0 docs, retrieved 2026-12-10)
+- Source: https://knip.dev/reference/configuration (knip@6.58.0 docs, retrieved 2026-12-26)

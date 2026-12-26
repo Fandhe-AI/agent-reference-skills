@@ -74,7 +74,17 @@ Patterns already covered by defaults, added by an enabled plugin, or listed agai
 
 `package.json` entry file doesn't exist → refine or remove.
 
+### 10. Unused allowed cycle
+
+An entry in `cycles.allow` did not match any reported circular dependency.
+
+```
+Remove from knip.json → cycles.allow
+```
+
+**Solution:** Remove the entry from the array.
+
 ## Notes
 
 - Hint messages include the config location since 6.45.0 (for example `Remove from knip.json → ignoreDependencies`, `Refine knip.json → entry pattern (no matches)`, `Package entry file not found in packages/app/package.json`)
-- Source: https://knip.dev/reference/configuration-hints (knip@6.55.0 docs, retrieved 2026-12-10)
+- Source: https://knip.dev/reference/configuration-hints (knip@6.58.0 docs, retrieved 2026-12-26)
