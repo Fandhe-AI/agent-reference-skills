@@ -91,7 +91,7 @@ skills/openai-realtime-audio/
 
 - `live/`（GPT-Live、`/v1/live/sessions`）と `realtime/`（Realtime API）は接続ガイド（voice-webrtc / voice-websockets / voice-sip / voice-server-controls）を共有するが、handshake・認証情報・イベント形式は互換ではない。`realtime/` と `live/` のページを混ぜて読まない
 - GPT-Live の client delegation（自前 agent を接続する方式）は GPT-Live 側の機能。`openai-agents` スキルの Agents SDK（`RealtimeAgent` / `RealtimeSession` / handoffs）とは別物
-- Decisions API 本体は本スキルの対象外。`live/decisions-voice.md` の音声連携のみを扱う
+- Decisions API 本体は `openai-api-core` スキルの担当。本スキルは `live/decisions-voice.md` の音声連携のみを扱う
 - webhook 一般・Responses API のリファレンスは `openai-api-core` スキルを参照
 - `Realtime` というキーワードは Supabase の Realtime（データベース pub/sub 製品）と無関係なので混同しないこと
 
