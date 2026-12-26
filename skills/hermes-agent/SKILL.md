@@ -2,11 +2,11 @@
 name: hermes-agent
 description: >
   Hermes Agent v1.1 (Nous Research の AI CLI エージェント)。Hermes Desktop/Webapp/Agent
-  Screen/hermes cloud、Python plugin SDK、インストール、CLI
+  Screen/hermes cloud (Backup & Transfer)、Python plugin SDK、インストール、CLI
   (chat/model/gateway/config/cron/webhook/mcp/skills/profile)、Config (Terminal
   Backends/Memory/TTS/STT/Auxiliary Models/Local Models
   llama.cpp)、Tools/Skills/Hooks/Delegation/Kanban/Voice Mode/Personality、Messaging
-  Gateway (Platform Support/Connectors)、Security、Nous Portal。
+  Gateway/Connectors、Security、Nous Portal。
 user-invocable: false
 ---
 

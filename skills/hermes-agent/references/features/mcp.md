@@ -246,7 +246,7 @@ platforms:
 ```
 
 - Extra utility tools: `list_event_types`, `subscribe_event` (event arguments, `instructions` up to 2000 characters, `deliver`, `deliver_chat_id`; every subscription needs your approval), `unsubscribe_event`.
-- Each subscription is a dynamic webhook route (`hermes webhook list`) with its own `whsec_` secret; the grant and replay cursor are kept in `mcp_event_subscriptions.json`. Events dedupe by `eventId`, subscriptions refresh before the granted lifetime ends while the connection is up (may lapse with `lazy: true` / `idle_timeout_seconds`), and events only arrive while `hermes gateway run` is running. Payloads reach the run whole whole (over 100,000 characters: a preview plus the path of a file); the listener's per-route `rate_limit` (default 30 a minute) also applies.
+- Each subscription is a dynamic webhook route (`hermes webhook list`) with its own `whsec_` secret; the grant and replay cursor are kept in `mcp_event_subscriptions.json`. Events dedupe by `eventId`, subscriptions refresh before the granted lifetime ends while the connection is up (may lapse with `lazy: true` / `idle_timeout_seconds`), and events only arrive while `hermes gateway run` is running. Payloads reach the run whole (over 100,000 characters: a preview plus the path of a file); the listener's per-route `rate_limit` (default 30 a minute) also applies.
 - Not supported yet: `poll` and `push` delivery modes, and subscriptions from a secondary profile under `gateway.multiplex_profiles`.
 
 ### Migration (v0.22 -> v0.23)

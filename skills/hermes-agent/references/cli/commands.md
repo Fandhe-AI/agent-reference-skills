@@ -1196,7 +1196,7 @@ Named Mixture of Agents presets, selectable under a `Mixture of Agents` provider
 ## `hermes connectors`
 
 ```bash
-hermes connectors <list|accounts|connect|rename|disconnect|enable|disable>
+hermes connectors <list|accounts|connect|rename|disconnect|enable|disable|call>
 ```
 
 Hosted connector accounts (apps such as Gmail via the Nous tool gateway; needs a Nous Portal sign-in). `connect <app> [--alias NAME] [--reconnect [--force]]`, `accounts [app] [--all]`, `rename <app> <name-or-label> --to <new>`, `disconnect <app> [--alias NAME] [--yes]`. `enable <app>` / `disable <app>` turn an app on or off for this agent (profile) only; other agents keep it (local setting, no sign-in needed); for another agent use `hermes -p <agent> connectors disable gmail`.
