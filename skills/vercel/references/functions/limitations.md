@@ -124,14 +124,18 @@ export async function GET() {
 
 ## Archiving
 
-| Deployment type | Archived after |
+| Deployment type | Archived when not invoked |
 |----------------|---------------|
-| Production | 2 weeks of no invocations |
-| Preview | 3 days of no invocations |
+| Production | Within 2 weeks |
+| Preview | Within 3 days |
+
+Archived functions are unarchived when invoked, which can make the initial cold start at least 1 second longer than usual.
 
 ## Notes
 
-- Source: https://vercel.com/docs/functions/limitations (fetched 2026-12-26). The Edge runtime bundle size table and the Archiving table are not on that page revision; they are kept from the 2026-11-14 fetch
+- Source: https://vercel.com/docs/functions/limitations (fetched 2026-12-26)
+- Source: https://vercel.com/docs/functions/runtimes/edge (fetched 2026-12-26; Edge runtime bundle size limit, "Code size limit")
+- Source: https://vercel.com/docs/functions/runtimes (fetched 2026-12-26; "Archiving")
 - The 4.5 MB response body limit does not apply to streamed responses
 - Large functions (Beta) are supported with Secure Compute and Static IPs, but not yet with BYOC; durations above 800s likewise work with Secure Compute and Static IPs but not BYOC
 - To find what makes a function exceed the 250 MB limit, set the `VERCEL_ANALYZE_BUILD_OUTPUT` environment variable to `1` and redeploy; build logs then list each function's uncompressed size and largest files. Common causes: heavy dependencies (use `npm ls <package>` / `npm dedupe`), static assets traced into the function, dynamic imports with variable paths. In Next.js use `outputFileTracingExcludes` instead of `excludeFiles`
