@@ -39,7 +39,7 @@ export const maxDuration = 30;
 
 ## Memory / CPU Configuration
 
-See [memory.md](./memory.md) for full details. Configurable via dashboard only (not `vercel.json`):
+See [memory.md](./memory.md) for full details. Configurable via the dashboard or Vercel CLI (not `vercel.json`):
 
 | Type | Memory / CPU | Use |
 |------|-------------|-----|
@@ -48,7 +48,7 @@ See [memory.md](./memory.md) for full details. Configurable via dashboard only (
 
 ## Notes
 
-- Memory size cannot be set in `vercel.json`; use the dashboard (Pro/Enterprise only)
+- Memory size cannot be set in `vercel.json`; use the dashboard or `vercel project update <name> --function-cpu` (Pro/Enterprise only)
 - Settings precedence: function code > `vercel.json` > dashboard > fluid defaults
 - The `maxDuration` in `vercel.json` uses glob patterns; order matters
 

@@ -1,23 +1,40 @@
 # Streaming
 
-Send response data in chunks as they are processed, rather than waiting for the full response. Particularly useful for AI/LLM responses where output is available incrementally.
+Streaming sends an HTTP response in chunks as data becomes available, so a chat app can show the start of an answer while the model generates the rest.
 
 ## Signature / Usage
 
-```ts
-// app/api/chat/route.ts (Next.js App Router)
-import { streamText } from 'ai';
+```ts title="app/api/streaming-example/route.ts"
+import { createTextStreamResponse, streamText, toTextStream } from 'ai';
 
 export async function GET() {
-  const response = streamText({
-    model: 'openai/gpt-4o-mini',
-    messages: [{ role: 'user', content: 'What is the capital of Australia?' }],
+  const model = process.env.AI_GATEWAY_MODEL;
+  if (!model) return new Response('Missing AI_GATEWAY_MODEL', { status: 500 });
+
+  const result = streamText({
+    model,
+    prompt: 'Explain how a browser renders a web page.',
   });
-  return response.toTextStreamResponse({
-    headers: { 'Content-Type': 'text/event-stream' },
+  return createTextStreamResponse({
+    stream: toTextStream({ stream: result.stream }),
   });
 }
 ```
+
+In Next.js create the route under `app/` even if the rest of the project uses the Pages Router. For a standalone function, use `api/chat-example.ts`.
+
+```bash
+curl --no-buffer http://localhost:3000/api/streaming-example
+```
+
+### Prerequisites
+
+- A Vercel Function in a Node.js project
+- AI Gateway set up, with `AI_GATEWAY_API_KEY` available locally (on Vercel, OpenID Connect can be used instead)
+- `AI_GATEWAY_MODEL` set to a text generation model ID in `creator/model-name` format
+- AI SDK 7: `npm i ai@7`
+
+Each request calls the model and can incur charges; protect the route before making it public.
 
 ## Supported Runtimes
 
@@ -25,34 +42,28 @@ export async function GET() {
 |---------|------------------|
 | Node.js | Yes (default) |
 | Python | Yes |
-| Edge | Yes (must begin response within 25s; stream up to 300s) |
+| Edge | Yes (must begin response within 25s; stream up to 300s, see [edge-runtime.md](./edge-runtime.md)) |
 
-## Duration Behavior
+## Web Streams
 
-- With fluid compute, the default max duration is 300s on every plan; the maximum is 300s (Hobby) / 800s (Pro/Enterprise; up to 1,800s per function in beta). Source: https://vercel.com/docs/functions/configuring-functions/duration (fetched 2026-12-24)
-- Edge runtime: response must begin within **25 seconds**; can continue streaming up to **300 seconds**
-- Node.js runtime: configure `maxDuration` as needed up to plan limit
+- Return a `Response` whose body is a `ReadableStream`; set status and headers before the first chunk. If the function fails after that, the client can receive an incomplete response
+- Read `response.body` as a stream (`await response.text()` waits for the whole body). For UTF-8 text, pipe through `TextDecoderStream` so a character split across chunks decodes correctly
+- Chunk boundaries don't mark the end of a word or record; buffer unfinished lines before parsing (e.g. one JSON object per line)
+- Backpressure: fetch the next record in the stream's `pull()` callback; when copying to a `WritableStream`, await each `writer.write()`
+- For chats with citations or tool calls, use the AI SDK data stream protocol instead of the text stream protocol
 
-## `waitUntil()` with Streaming
+## Other Providers
 
-Available for Node.js and Edge runtimes — continues async background tasks after the response is sent:
+To call Hugging Face directly, install `@ai-sdk/huggingface`, set `HUGGINGFACE_API_KEY`, pass `huggingFace(modelId)` as `model`, and use `toTextStream` / `createTextStreamResponse` as above. A plain model string routes through AI Gateway.
 
-```ts
-export default function middleware(request: Request, context: RequestContext) {
-  context.waitUntil(analyticsTask());
-  return new Response('done');
-}
-```
+## Duration
+
+Streaming doesn't extend a function's maximum duration. Configure `maxDuration` for the full response; on timeout the stream can end mid-answer. See [max-duration.md](./max-duration.md). To run work after the response, use `waitUntil()` (see [functions-api-reference.md](./functions-api-reference.md)).
 
 ## Notes
 
-- Source: https://vercel.com/docs/functions/streaming-functions (fetched 2026-11-14)
-- Prerequisites on the official page: Node.js 20 or later, the latest Vercel CLI, `OPENAI_API_KEY` in `.env.local`, and `npm i ai`; the example route method must be named `GET`; in Next.js Pages projects, streaming functions must be defined in an `app` directory
-- The fetched page does not cover Edge runtime streaming or `waitUntil()`; the Edge 25s / 300s figures are in limitations.md and edge-runtime.md (not re-confirmed on this page)
-- Vercel recommends [Vercel AI SDK](https://sdk.vercel.ai/docs) for LLM streaming — reduces boilerplate and enables provider switching
-- Streaming Python functions use extended runtime logs (real-time output, larger log entries)
-- Log Drains may be affected by increased frequency/format of streaming Python function logs
-- `waitUntil()` allows background work while maintaining a responsive user experience
+- While a Python function streams, each write to standard output creates a separate Runtime Logs entry; check that Log Drains can handle the extra entries and format
+- Source: https://vercel.com/docs/functions/streaming-functions (fetched 2026-12-26)
 
 ## Related
 

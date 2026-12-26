@@ -42,6 +42,14 @@ export default {
 3. New invocation is created if no idle instance is available
 4. Function scales to zero when no requests arrive
 
+## Functions, Workflows, or Sandbox
+
+| Product | When to use it |
+| --- | --- |
+| Vercel Functions | The request can be handled within the function's maximum duration |
+| Vercel Workflows | Progress must be saved across deployments, failed steps retried, or an event waited for (each step still fits the function duration limit) |
+| Vercel Sandbox | An isolated Linux environment is needed to run untrusted code |
+
 ## Key Concepts
 
 | Concept | Description |
@@ -65,7 +73,7 @@ export default {
 - To stream responses with Next.js you must use Route Handlers in the App Router, even if the rest of the app uses the Pages Router
 - Metrics (Active CPU, Provisioned Memory, Invocations, savings from optimized concurrency) are under project **Observability** → **Vercel Functions**
 - Pricing is based on active CPU, provisioned memory and invocations; projects not on fluid compute use the legacy pricing docs
-- Source: https://vercel.com/docs/functions (fetched 2026-11-14)
+- Source: https://vercel.com/docs/functions (fetched 2026-12-26)
 
 ## Related
 

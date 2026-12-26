@@ -68,6 +68,36 @@ COPY . /usr/share/nginx/html
 }
 ```
 
+## Publishing Images to Vercel Container Registry
+
+By default Vercel builds the image for the deployment without creating a VCR repository or pushing to Vercel Container Registry (VCR). Set `publishContainerImages` to `true` to push it (to pull it with Docker, share it across projects, or start a Vercel Sandbox from it). Vercel creates the VCR repository on the first push. A private VCR base image in `FROM` is still authenticated during the build.
+
+At the top level of `vercel.json`, the value also acts as the default for every `Dockerfile` build in projects with `services` or `Dockerfile`-backed command schedules; a `services` entry can override it:
+
+```json title="vercel.json" {3,8}
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "publishContainerImages": true,
+  "services": {
+    "frontend": {
+      "root": "frontend/",
+      "entrypoint": "Dockerfile",
+      "publishContainerImages": false
+    },
+    "backend": {
+      "root": "backend/",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
+}
+```
+
+Images are published as `vcr.vercel.com/<team-slug>/<project-name>/<repository>:<tag>`. The repository is the sanitized service name for a named service, or the lowercase filename up to the first dot for a root file (e.g. `dockerfile` for `Dockerfile.vercel`). The tag is the first 12 characters of `VERCEL_GIT_COMMIT_SHA`, else `VERCEL_DEPLOYMENT_ID`, else `build-<timestamp>` (local builds).
+
 ## Options / Props
 
 | Name | Description |
@@ -76,10 +106,11 @@ COPY . /usr/share/nginx/html
 | `Dockerfile.vercel` / `Containerfile.vercel` | Selects the Container preset even when another framework is detected |
 | `PORT` | Env var (project settings) overriding the default port `80` |
 | `entrypoint` | Per-service path to the dockerfile, relative to the service's `root` |
+| `publishContainerImages` | Top-level or per-service boolean; push the built image to VCR. Default `false` |
 
 ## Notes
 
-- Deploy with the Vercel CLI or by pushing to Git; the image is built and pushed to Vercel Container Registry (VCR) during the build step
+- Deploy with the Vercel CLI or by pushing to Git; Vercel builds the image for the deployment (pushed to VCR only with `publishContainerImages`)
 - `vercel dev` requires the `docker` CLI and daemon locally
 - The container must open an HTTP server; default port is `80`
 - Runtime logs come from container `stdout` / `stderr`; they are not tied to a request and are broadcast to all in-flight requests of the instance
@@ -88,7 +119,7 @@ COPY . /usr/share/nginx/html
 - Images must stay within the Container Registry limits, including the optimization limits that cap how many entries an image can contain
 - Custom container images are supported for projects using Secure Compute or Static IPs; BYOC (bring your own cloud) is not yet supported with custom container images
 - Migration guides exist for Railway, Fly.io, Render, Google Cloud Run and AWS containers (see the Vercel KB); for container images that run continuously without receiving traffic see Daemons
-- Source: https://vercel.com/docs/functions/runtimes/container (fetched 2026-11-14)
+- Source: https://vercel.com/docs/functions/runtimes/container (fetched 2026-12-26)
 
 ## Related
 

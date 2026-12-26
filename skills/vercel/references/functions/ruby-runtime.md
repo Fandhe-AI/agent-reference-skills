@@ -12,7 +12,7 @@ Handler = Proc.new do |request, response|
   name = request.query['name'] || 'World'
 
   response.status = 200
-  response['Content-Type'] = 'text/text; charset=utf-8'
+  response['Content-Type'] = 'text/plain; charset=utf-8'
   response.body = Cowsay.say("Hello #{name}", 'cow')
 end
 ```
@@ -38,16 +38,19 @@ A Ruby file must define one of:
 ```ruby
 # Gemfile
 source "https://rubygems.org"
-ruby "~> 3.3.x"
+ruby "~> 3.3.0"
 ```
+
+## Ruby on Rails
+
+The Ruby runtime expects standalone `/api/*.rb` handlers. To run a full Rails server, use the [Container runtime](./container-runtime.md) (Beta): put a `Dockerfile` at the project root (`Dockerfile.vercel` if Vercel detects another framework) and configure Rails to listen on `$PORT`. Alternatively keep Rails on its existing host as a headless API and use rewrites for paths not yet migrated.
 
 ## Notes
 
 - New deployments use Ruby 3.3.x by default
-- RubyGems parses the official `~> 3.3.x` example as `>= 3.3.x, < 4` (it does not restrict to the 3.3 series); to stay on 3.3.x write `ruby "~> 3.3.0"`
-- If the patch part of the version is defined (e.g. `3.3.1`), it is ignored and the latest `3.3.x` is assumed
+- If a patch version such as `3.3.1` is specified, the patch number is ignored and the latest `3.3.x` release is used
 - Dependencies are installed from the `Gemfile`; alternatively vendor them with `bundler install --deployment` (useful for gems with native extensions), in which case dependencies are not built on deployment
-- Source: https://vercel.com/docs/functions/runtimes/ruby (fetched 2026-11-14)
+- Source: https://vercel.com/docs/functions/runtimes/ruby (fetched 2026-12-26)
 
 ## Related
 
