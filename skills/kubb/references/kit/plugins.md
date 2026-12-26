@@ -4,37 +4,6 @@
 
 A plugin generates code from the AST. Define one with [`defineExtension`](./extensions.md#defineextension) and `kind: 'plugin'`: `setup` registers [templates](./templates.md), a [resolver](./resolvers.md), and macros, and returns the options templates read as `ctx.options`. [Create a Kubb plugin](../guides/creating-plugins.md) builds one step by step.
 
-### Plugin definition
-
-Besides [`meta`](./extensions.md#meta) and the [factory statics](./extensions.md#factory-statics), a plugin takes these fields:
-
-| Field          | Type                                                                       | Required | Description                                                           |
-| -------------- | -------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------- |
-| `setup`        | `(options, kubb: KitSetupContext) => TResolvedOptions`                     | No       | Runs once per build, before `kubb:plugin:setup`. Can be `async`.      |
-| `dependencies` | [`ExtensionDependencies`](./extensions.md#dependencies) | No       | Plugins this one builds on.                                           |
-| `enforce`      | `'pre' \| 'post'`                                                          | No       | Runs the plugin before or after others. Dependencies still run first. |
-| `hooks`        | `{ [hook]: handler }`                                                      | No       | Handlers for any [lifecycle hook](./hooks.md).     |
-
-```typescript [plugin-example.ts]
-import { addTemplate, createResolver, defineExtension, defineTemplate, type PluginType, setResolver } from 'kubb/kit'
-
-type PluginExample = PluginType<'plugin-example', { prefix?: string }, { prefix: string }>
-const resolver = createResolver({ pluginName: 'plugin-example' })
-const template = defineTemplate({ kind: 'Operation', render: () => [] })
-
-export const pluginExample = defineExtension<PluginExample>({
-  kind: 'plugin',
-  meta: { name: 'plugin-example', version: '1.0.0' },
-  setup(options) {
-    setResolver(resolver)
-    addTemplate(template)
-    return { prefix: options.prefix ?? '' }
-  },
-})
-```
-
-`PluginType<TName, TOptions, TResolvedOptions, TResolver, TPrinter>` from `kubb/kit` types the plugin: what users pass, what `setup` returns, `ctx.resolver` (default `Resolver`), and `ctx.printer`. Core's `PluginType` takes only the first three.
-
 ### Less common cases
 
 #### Provide
@@ -73,6 +42,37 @@ export const toRegExp = (pattern: string) => memo(patterns, pattern, () => new R
 ```
 
 ## Options / Props
+
+### Plugin definition
+
+Besides [`meta`](./extensions.md#meta) and the [factory statics](./extensions.md#factory-statics), a plugin takes these fields:
+
+| Field          | Type                                                                       | Required | Description                                                           |
+| -------------- | -------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------- |
+| `setup`        | `(options, kubb: KitSetupContext) => TResolvedOptions`                     | No       | Runs once per build, before `kubb:plugin:setup`. Can be `async`.      |
+| `dependencies` | [`ExtensionDependencies`](./extensions.md#dependencies) | No       | Plugins this one builds on.                                           |
+| `enforce`      | `'pre' \| 'post'`                                                          | No       | Runs the plugin before or after others. Dependencies still run first. |
+| `hooks`        | `{ [hook]: handler }`                                                      | No       | Handlers for any [lifecycle hook](./hooks.md).     |
+
+```typescript [plugin-example.ts]
+import { addTemplate, createResolver, defineExtension, defineTemplate, type PluginType, setResolver } from 'kubb/kit'
+
+type PluginExample = PluginType<'plugin-example', { prefix?: string }, { prefix: string }>
+const resolver = createResolver({ pluginName: 'plugin-example' })
+const template = defineTemplate({ kind: 'Operation', render: () => [] })
+
+export const pluginExample = defineExtension<PluginExample>({
+  kind: 'plugin',
+  meta: { name: 'plugin-example', version: '1.0.0' },
+  setup(options) {
+    setResolver(resolver)
+    addTemplate(template)
+    return { prefix: options.prefix ?? '' }
+  },
+})
+```
+
+`PluginType<TName, TOptions, TResolvedOptions, TResolver, TPrinter>` from `kubb/kit` types the plugin: what users pass, what `setup` returns, `ctx.resolver` (default `Resolver`), and `ctx.printer`. Core's `PluginType` takes only the first three.
 
 ### Setup context
 

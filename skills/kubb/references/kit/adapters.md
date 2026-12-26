@@ -28,7 +28,19 @@ export const adapterCustom = defineExtension<AdapterFactoryOptions<'custom', { s
 })
 ```
 
-#### Adapter members
+### Adapter naming
+
+| Surface                       | Pattern                                            | Example             |
+| ----------------------------- | -------------------------------------------------- | ------------------- |
+| npm package                   | `@<scope>/adapter-<name>` or `kubb-adapter-<name>` | `@kubb/adapter-oas` |
+| `meta.name`                   | Spec identifier, lowercase                         | `'oas'`             |
+| Factory                       | `adapter<Name>`                                    | `adapterOas`        |
+| Name constant                 | `adapter<Name>Name`                                | `adapterOasName`    |
+| `AdapterFactoryOptions` alias | `Adapter<Name>`                                    | `AdapterOas`        |
+
+## Options / Props
+
+### Adapter members
 
 | Member     | Type                                                                                                    | Required | Purpose                                                                                                                                                                                                                                                            |
 | ---------- | ------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -41,16 +53,6 @@ export const adapterCustom = defineExtension<AdapterFactoryOptions<'custom', { s
 | `sources`  | `Array<string>`                                                                                         | No       | Deprecated: return them from `parse`.                                                                                                                                                                                                                              |
 
 `AdapterSource` is `{ type: 'path'; path }` or `{ type: 'data'; data; root? }`, where relative `$ref`s resolve from `root`.
-
-### Adapter naming
-
-| Surface                       | Pattern                                            | Example             |
-| ----------------------------- | -------------------------------------------------- | ------------------- |
-| npm package                   | `@<scope>/adapter-<name>` or `kubb-adapter-<name>` | `@kubb/adapter-oas` |
-| `meta.name`                   | Spec identifier, lowercase                         | `'oas'`             |
-| Factory                       | `adapter<Name>`                                    | `adapterOas`        |
-| Name constant                 | `adapter<Name>Name`                                | `adapterOasName`    |
-| `AdapterFactoryOptions` alias | `Adapter<Name>`                                    | `AdapterOas`        |
 
 ## Notes
 

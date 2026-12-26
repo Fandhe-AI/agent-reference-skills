@@ -153,24 +153,6 @@ Type: `Array<ExtensionManifestOption>`
 
 The [form fields](#option-entries) Studio shows. Studio builds a form for every kind and lets users toggle plugins.
 
-### Option entries
-
-Each entry is a Studio form field editing the value at `path` in the factory's options.
-
-| Field         | Type                                                    | Required          | Description                                                                                            |
-| ------------- | ------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
-| `key`         | `string`                                                | Yes               | Stable, unique key, such as `enumType`.                                                                |
-| `path`        | `Array<string>`                                         | Yes               | Where the value lives, such as `["enum", "type"]`, without `__proto__`, `constructor`, or `prototype`. |
-| `label`       | `string`                                                | Yes               | The field label.                                                                                       |
-| `type`        | `'select' \| 'boolean' \| 'text' \| 'number' \| 'list'` | Yes               | The field type.                                                                                        |
-| `description` | `string`                                                | No                | Help text below the field.                                                                             |
-| `default`     | any JSON value                                          | No                | Runtime default, shown when unset. Studio never writes a value equal to it.                            |
-| `choices`     | `Array<{ label?: string; value: JSONValue }>`           | For `select`      | At least one. `null` leaves the option unset. A `default` must equal one.                              |
-| `trueValue`   | any JSON value                                          | No, for `boolean` | Written for `true`. Defaults to `true`.                                                                |
-| `falseValue`  | any JSON value                                          | No, for `boolean` | Written for `false`. Defaults to `false`.                                                              |
-| `item`        | any JSON value                                          | No, for `list`    | A template per entry, where each `"$item"` string becomes the entry. Without it, entries are strings.  |
-| `itemCase`    | `'upper'`                                               | No, for `list`    | Uppercases each entry.                                                                                 |
-
 ### Import `compatibility` into `meta`
 
 Import only `compatibility` into `meta`, so the ranges live in one file and a bundler drops the rest. Keep `name` a typed constant, since a JSON import widens it to `string`.
@@ -200,6 +182,26 @@ Kubb skips an invalid manifest. In code, `isExtensionManifest(value)` from `kubb
 | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | `kubb add`, `init`, `update`, and the Studio runner | The required fields and their shape, each `maintainers` and `options` entry, extension names in `dependencies` and `optionalDependencies`, each `provides` and `requires` entry, the package names and ranges in `runtimeDependencies`, `role`, `beta`, `compatibility`, unique option keys, and `select` choices and defaults. | The manifest is skipped.                                                               |
 | The registry                                        | The JSON Schema, unique option keys, `choices` on every `select`, a `select` default that equals one of its choices, a semver range for each `runtimeDependencies` value, and an option for every `when` key in `provides`.                                                                                                     | The review pull request lists the problem, and the weekly bump keeps the previous pin. |
+
+## Options / Props
+
+### Option entries
+
+Each entry is a Studio form field editing the value at `path` in the factory's options.
+
+| Field         | Type                                                    | Required          | Description                                                                                            |
+| ------------- | ------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `key`         | `string`                                                | Yes               | Stable, unique key, such as `enumType`.                                                                |
+| `path`        | `Array<string>`                                         | Yes               | Where the value lives, such as `["enum", "type"]`, without `__proto__`, `constructor`, or `prototype`. |
+| `label`       | `string`                                                | Yes               | The field label.                                                                                       |
+| `type`        | `'select' \| 'boolean' \| 'text' \| 'number' \| 'list'` | Yes               | The field type.                                                                                        |
+| `description` | `string`                                                | No                | Help text below the field.                                                                             |
+| `default`     | any JSON value                                          | No                | Runtime default, shown when unset. Studio never writes a value equal to it.                            |
+| `choices`     | `Array<{ label?: string; value: JSONValue }>`           | For `select`      | At least one. `null` leaves the option unset. A `default` must equal one.                              |
+| `trueValue`   | any JSON value                                          | No, for `boolean` | Written for `true`. Defaults to `true`.                                                                |
+| `falseValue`  | any JSON value                                          | No, for `boolean` | Written for `false`. Defaults to `false`.                                                              |
+| `item`        | any JSON value                                          | No, for `list`    | A template per entry, where each `"$item"` string becomes the entry. Without it, entries are strings.  |
+| `itemCase`    | `'upper'`                                               | No, for `list`    | Uppercases each entry.                                                                                 |
 
 ## Notes
 
