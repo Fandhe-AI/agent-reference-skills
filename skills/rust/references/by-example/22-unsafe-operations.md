@@ -8,7 +8,7 @@ The `unsafe` keyword lets you bypass Rust's safety guarantees for operations the
 2. Calling unsafe functions or methods
 3. Accessing or modifying mutable static variables
 4. Implementing unsafe traits
-5. Accessing elements of a `union`
+5. Reading fields of a `union` (writing a field is safe)
 
 ## Raw Pointers
 
@@ -98,6 +98,8 @@ unsafe impl MyUnsafeTrait for Foo {
 
 ## Union Elements
 
+Adapted (not in the official docs): the official example writes `u.integer` inside the `unsafe` block; the write is moved outside because writing a union field is safe.
+
 ```rust
 union MyFirstUnion {
     float: f32,
@@ -108,12 +110,16 @@ fn main() {
     // Creating an object of a union type doesn't require Unsafe Rust.
     let mut u = MyFirstUnion { float: 123.45 };
 
-    // Reading and changing u.float or u.integer is only allowed in Unsafe Rust.
+    // Reading a union field requires Unsafe Rust.
     unsafe {
         assert_eq!(u.float, 123.45);
         println!("u.float = 123.45, but u.integer = {}", u.integer);
+    }
 
-        u.integer = 42;
+    // Writing a union field is safe.
+    u.integer = 42;
+
+    unsafe {
         assert_eq!(u.integer, 42);
         println!("u.integer = 42, but u.float = {}", u.float);
     }
@@ -122,6 +128,7 @@ fn main() {
 
 ## Notes
 
+- Rust by Example says accessing and changing union elements is only allowed in unsafe Rust; the Reference (https://doc.rust-lang.org/reference/items/unions.html) states that reads need `unsafe` while writes are safe. This page follows the Reference.
 - Prefer safe abstractions: wrap `unsafe` blocks in safe public APIs.
 - Undefined behavior in `unsafe` blocks is still undefined — the compiler can miscompile it.
 - Use tools like `Miri` (UB detector) and `sanitizers` to verify unsafe code.
