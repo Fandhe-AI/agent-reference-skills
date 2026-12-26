@@ -110,6 +110,7 @@ type ResolverPatch = {
 
 ## Notes
 
+- Not on the official page: `Resolver.resolveName({ key, name, normalize, scope })` still accepts `normalize` (`packages/kit/src/resolver/resolver.ts` at `kubb@5.43.0`), for a name whose emitted identifier differs from the returned one. `scope` defaults to `'name'`; `'file'` allocates from a separate pool.
 - Migration (5.20 → 5.40): `defineResolver`, the reusable resolver parts (`resolverOperationParams`, `resolverOperationResponse`, `resolverCasedFile`) and a list argument to `setResolver` were added in v5.23.1 (#4688). `Resolver.merge` takes several patches. `getResolver(name)` is a `kubb/kit` composable (v5.23.2, #4698); the 5.40 override shape lists `file.name`, `exportName`, and `imports`, which the 5.20 page did not (changelog does not date them). `driver.getResolver(pluginName)` is deprecated in favor of `ctx.getResolver(pluginName)` / `getResolver(pluginName)`. `resolver.imports` now returns `names: [{ name, space }]` entries; the 5.20 docs showed `name: ['pet']`. `camelCase` and `pascalCase` from `@kubb/kit` are deprecated in favor of `casing.camel` and `casing.pascal`.
 - Source: https://kubb.dev/docs/5.x/reference/kit/resolvers (`docs/5.x/reference/kit/resolvers.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
