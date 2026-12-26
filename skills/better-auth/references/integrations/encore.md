@@ -27,6 +27,8 @@ encore app init
 
 For a new project, create `auth.ts` in the project root. This local example uses [Node.js SQLite](../adapters/sqlite.md) and email/password authentication. If you already have an auth instance, set its local `baseURL` to the gateway URL below and keep your other options.
 
+`auth.ts`:
+
 ```ts
 import { DatabaseSync } from "node:sqlite";
 import { betterAuth } from "better-auth";
@@ -50,11 +52,15 @@ npx auth@latest migrate
 
 Add these files next to `encore.app.json`. The gateway is named `api`, so its default local URL is `http://api.localhost:4000`. If you have an existing gateway and service, merge the two routes into your service's `expose` list using your gateway's name.
 
+`encore.gateway.json`:
+
 ```json
 {
   "name": "api"
 }
 ```
+
+`encore.service.json`:
 
 ```json
 {
@@ -74,6 +80,8 @@ Add these files next to `encore.app.json`. The gateway is named `api`, so its de
 ### Mount the handler and protect a route
 
 The gateway forwards both paths to Express. Better Auth handles sign-up, sign-in and other requests under `/api/auth`. The profile route passes the request headers, including the session cookie, to `auth.api.getSession()` before returning user data.
+
+`server.ts`:
 
 ```ts
 import { run } from "@encore.dev/sdk";
@@ -133,6 +141,8 @@ rm -f "$cookies"
 ### Connect a frontend
 
 If your frontend runs on another origin, add its exact origin to `trustedOrigins` in `betterAuth()` and allow credentials in the gateway's [CORS policy](https://encore.dev/docs/ts/primitives/gateways#configuring-cors). For example, a frontend on the same host at port 3000 uses `trustedOrigins: ["http://api.localhost:3000"]` and this local gateway configuration.
+
+`encore.gateway.json`:
 
 ```json
 {

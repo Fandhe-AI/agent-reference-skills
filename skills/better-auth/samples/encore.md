@@ -10,6 +10,11 @@ npm install better-auth express@5
 npm install -D @types/express@5 @types/node
 ```
 
+```bash
+npm install @encore.dev/sdk
+encore app init
+```
+
 `auth.ts`:
 
 ```ts
@@ -23,11 +28,15 @@ export const auth = betterAuth({
 });
 ```
 
+`encore.gateway.json`:
+
 ```json
 {
   "name": "api"
 }
 ```
+
+`encore.service.json`:
 
 ```json
 {
