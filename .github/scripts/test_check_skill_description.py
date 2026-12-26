@@ -103,6 +103,8 @@ class CheckText(unittest.TestCase):
             'description: "a\\nb"',
             'description: "a" b',
             "description: [a]",
+            "description: -\ta",
+            "description: ?\ta",
             "description: &x a",
             "description: >2\n   a",
             "description:\n  a",

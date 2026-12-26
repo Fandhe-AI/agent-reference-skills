@@ -53,7 +53,7 @@ def parse_one_line(value):
         raise Unreadable("description の '#' 以降が YAML のコメントになり消える（ブロックスカラー > を使う）")
     if re.search(r":(?:[ \t]|$)", value):
         raise Unreadable("description のクォートなしの値に ': ' がある（ブロックスカラー > を使う）")
-    if value[:1] in tuple("[]{}&*!|>%@`,") or re.match(r"[-?](?: |$)", value):
+    if value[:1] in tuple("[]{}&*!|>%@`,") or re.match(r"[-?](?:[ \t]|$)", value):
         raise Unreadable("description の先頭の記号を解釈できない（ブロックスカラー > を使う）")
     if value in ("~", "null", "Null", "NULL"):
         return ""
