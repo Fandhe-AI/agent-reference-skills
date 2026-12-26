@@ -14,7 +14,7 @@ Swift 公式ドキュメントの Standard Library・Concurrency・プロトコ�
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 Source: developer.apple.com JSON (fetched 2026-10-16, iOS/macOS 27.0 SDK, Swift 6.4 era; `Iterable`, `BorrowingIteratorProtocol`, `UniqueArray` and the `addImmediateTaskUnlessCancelled` members were added on 2026-11-14 against Swift 6.4.2; re-verified 2026-12-23 against Swift 6.4.4). Availability values are the `introducedAt` of each JSON, written as-is.
-Supplementary design docs: swift-evolution pinned at commit `f006bf3cf2594bdd4a972f9126f93bd1743ed524` (https://github.com/swiftlang/swift-evolution/tree/f006bf3cf2594bdd4a972f9126f93bd1743ed524, no release tags). Used only for usage examples and status, never as the source of signatures.
+Supplementary design docs: swift-evolution pinned at commit `d0aae69cad105358714847c79c2d4be5f16019fb` (https://github.com/swiftlang/swift-evolution/tree/d0aae69cad105358714847c79c2d4be5f16019fb, no release tags). Used only for usage examples and status, never as the source of signatures. Re-pinned on 2026-12-26 from `f006bf3`: among the proposals this skill cites, only SE-0453 changed (a wording fix in a section the pages do not use).
 
 ## ディレクトリ構成
 

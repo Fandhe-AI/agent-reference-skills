@@ -43,7 +43,7 @@ final class Controller {
 - The closure is invoked after the event at the next suspension point of the isolating context: called from `@MainActor`, the closure always runs on the main actor.
 - No default for `options` (the proposal rejected a `.willSet` default); pass options explicitly.
 - Available: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (SE-0506, Implemented in Swift 6.4)
-- Source: https://developer.apple.com/documentation/observation/withcontinuousobservation(options:apply:) ; swift-evolution commit f006bf3cf2594bdd4a972f9126f93bd1743ed524
+- Source: https://developer.apple.com/documentation/observation/withcontinuousobservation(options:apply:) ; swift-evolution commit d0aae69cad105358714847c79c2d4be5f16019fb
 
 ## Related
 
