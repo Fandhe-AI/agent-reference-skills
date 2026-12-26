@@ -55,6 +55,7 @@ Problem: no autoscaling policy and static clusters hit memory pressure with `Con
 
 | Cloud Data Fusion version | Managed Service for Apache Spark version |
 |---|---|
+| 6.11.2 | 2.3, 2.2 `***`, 2.1 |
 | 6.11.1 | 2.3, 2.2 `***`, 2.1 |
 | 6.10.1.1 | 2.2 `***`, 2.1, 2.0 `*` |
 | 6.10 | 2.1, 2.0 `*` |
@@ -65,11 +66,13 @@ Problem: no autoscaling policy and static clusters hit memory pressure with `Con
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/data-fusion/docs/concepts/configure-clusters (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/data-fusion/docs/concepts/configure-clusters (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/data-fusion/docs/release-notes (6.11.2, 2026-12-23; retrieved 2026-12-26)
 - `*`: Cloud Data Fusion versions 6.4 and later are compatible with supported Managed Service for Apache Spark versions. Unless specific OS features are needed, specify the `major.minor` image version. An OS version must be compatible with one of the supported versions for your Cloud Data Fusion version in the table.
 - `**`: Cloud Data Fusion versions 6.1 to 6.6 are compatible with unsupported Managed Service for Apache Spark version 1.3. Earlier Cloud Data Fusion versions are only compatible with unsupported versions, which receive no updates or support; replace such clusters with ones on a supported version.
 - `***`: Certain issues are detected with this image version (see the Cloud Data Fusion release notes for October 24, 2024). It is not recommended for production use.
 - Recommended: upgrade to the latest Cloud Data Fusion version and use a supported Managed Service for Apache Spark version.
+- Cloud Data Fusion 6.11.2 removes support for the Amazon EMR and Remote Hadoop provisioners; migrate those pipelines to the Managed Service for Apache Spark provisioner or existing Managed Service for Apache Spark clusters.
 - Autoscaling is the default profile. Cluster reuse works like connection or thread pooling: a cluster stays up for the Max Idle Time after a run and an idle cluster matching the compute profile is reused, otherwise a new one starts.
 - Clusters are not shared: a cluster runs a single pipeline run at a time and is reused only if idle. Cluster count is not directly controlled (for example, 100 runs with 7 maximum parallel runs gives up to 7 clusters at a given point of time); the source says you can still use Google Cloud quotas (written "quotes") to manage resources.
 - Clusters are reused across pipelines that use the same profile and identical profile settings, including customizations such as cluster labeling.

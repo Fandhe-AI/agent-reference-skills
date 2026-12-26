@@ -24,6 +24,7 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 - **Dataflow の NVIDIA T4 / P4 GPU**: 2027-08-01 に End of Life（`dataflow-overview-beam-pipelines/service-options.md` の `worker_accelerator`）。**Dataflow SQL** は 2024-07-31 に非推奨、2025-01-31 に終了。Dataflow SQL の告知は公式の deprecations ページ（https://docs.cloud.google.com/dataflow/docs/deprecations ）に基づき、references 本文には専用ページがない（Dataflow SQL のガイドは収録しない）
 - **Managed Service for Apache Spark の serverless runtime 4.0 で使えないもの**: SparkR のバッチ、Jupyter セッション、Persistent History Server、staging bucket など。OpenLineage の `datacatalog` / `kinesis` transport は runtime 1.2.93 / 2.2.93（2026-12-10）で削除（`spark-serverless/serverless-overview.md`）
 - **Dataproc Metastore の Hive Metastore 1.2.2 / 2.2.0**: 非推奨で、これらの版ではサービスを新規作成できない。既存サービスは動作を続ける（`dataproc-metastore/version-policy.md` の Notes。同ページの本文の対応表には両版が載っており、release notes との食い違いを Notes に記載）
+- **Cloud Data Fusion 6.11.2 の破壊的変更**（2026-12-23）: 全 edition で RBAC が必須（無効化不可）、Amazon EMR / Remote Hadoop provisioner と custom dataset module の deploy の削除、Wrangler の JEXL に class の allowlist。upgrade 前にロール付与と pipeline の停止が必要（`data-fusion-instances-security/upgrading.md`）
 - **Datastream の API v1alpha1**: 非推奨で、v1 が GA（機械生成の REST リファレンス `references/rest/` の Datastream API のページの Notes に公式の原文を引用）。新しいコードは v1 を使う
 
 ## ディレクトリ構成
@@ -132,7 +133,7 @@ skills/gcp-data-pipelines/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-24（一部のページの追記・再取得・版の例の更新。該当ページは Notes の `Source:` 行に日付を持ち、ページ全体の取得日 2026-11-28 と混在する）、2026-11-28（gcloud 593.0.0 の help の機械生成ページ）、2026-12-23（gcloud 596.0.1 の help の機械生成ページ）、2026-11-14 / 2026-12-23（機械生成の IAM roles-permissions と Discovery document）。REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document
+- 取得日: 2026-12-26（Data Fusion 6.11.2 の追従で変更したページ。該当ページは Notes の `Source:` 行に日付を持つ）、2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-12-24（一部のページの追記・再取得・版の例の更新。該当ページは Notes の `Source:` 行に日付を持ち、ページ全体の取得日 2026-11-28 と混在する）、2026-11-28（gcloud 593.0.0 の help の機械生成ページ）、2026-12-23（gcloud 596.0.1 の help の機械生成ページ）、2026-11-14 / 2026-12-23（機械生成の IAM roles-permissions と Discovery document）。REST は `google-api-python-client` v2.202.0 / v2.204.1 同梱の Discovery document
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 / 596.0.1 の help / IAM roles-permissions reference / Discovery document）。他の 21 カテゴリは公式ガイド由来の手書き
 - 機械生成ページの版: 各ページの版表記（gcloud の版・Discovery のタグ・取得日）は、そのページの内容の取得元にした公式の版（版の無いものは取得日）を示す。新しい版（版の無いものは再取得した内容）と差分が無かったページは元の表記のままにしているため、gcloud 593.0.0 と 596.0.1、google-api-python-client v2.202.0（`datafusion` / `datapipelines` / `metastore`）と v2.204.1（`composer` / `dataflow` / `dataproc` / `datastream`）、IAM の取得日 2026-11-14（`dataprocessing` / `dataprocrm` / `datastream` / `managedflink` / `metastore`）と 2026-12-23（`composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc`）が混在する

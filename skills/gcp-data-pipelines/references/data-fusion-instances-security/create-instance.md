@@ -42,17 +42,18 @@ gcloud beta data-fusion instances create my-instance \
 | Private IP | Enable internal IP addresses | Create the instance with an internal IP address. | Disabled |
 | Advanced monitoring and logging | Enable Managed Service for Apache Spark Cloud Logging; Enable Managed Service for Apache Spark Cloud Monitoring | View advanced pipeline logs in Cloud Logging. | Disabled |
 | Knowledge Catalog data lineage integration | Enable or disable integration with Knowledge Catalog data lineage | View lineage in Knowledge Catalog. | Disabled |
-| Encryption | Use a customer-managed encryption key (CMEK) | Use role-based access control in versions 6.5 and later. | Disabled |
+| Encryption | Use a customer-managed encryption key (CMEK) | Encrypt instance data with a CMEK; without one, instance data is encrypted with a Google-owned and Google-managed encryption key (GMEK) by default. | Disabled |
 | Labels | A key-value pair | Resource labels used to annotate underlying resources such as Compute Engine VMs. Keys and values can only contain letters, numbers, dashes and underscores. Keys must start with a letter or number. | None |
 | Maintenance | Enable maintenance window | Window of time when maintenance operations can be performed. | Disabled |
 
 ## Notes
 
+- Role-based access control (RBAC): the **Enable Granular Role Based Access Control** option is for an **Enterprise** instance in a version earlier than 6.11.2 (starting with 6.5). In version 6.11.2 and later, RBAC is enabled by default in all editions and can't be disabled, so the checkbox isn't shown. For instances running 6.11.2 or later, or with RBAC enabled, grant predefined Cloud Data Fusion roles to users so they can work with namespaces and pipelines.
 - After you create an instance, you cannot add or remove the Cloud Logging / Cloud Monitoring options or Private IP. To update these options with the API, call the `PATCH` method.
 - Managed Service for Apache Spark is the name used in the source for what was formerly called Dataproc.
 - The source shows only Console steps and the `instances.create` API; it shows no gcloud command. In the gcloud 593.0.0 help, `gcloud beta data-fusion instances create` (beta track only) has `--edition=EDITION` (`basic`, `enterprise` or `developer`; default `basic`), `--version`, `--patch_revision`, `--enable_stackdriver_logging`, `--enable_stackdriver_monitoring`, `--enable_rbac`, `--labels`, `--tags`, `--options` and the maintenance-window flags; `--zone` is "Only needed for DEVELOPER edition".
 - Creation takes up to 30 minutes; try it in a disposable project first.
-- Source: https://docs.cloud.google.com/data-fusion/docs/how-to/create-instance (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/data-fusion/docs/how-to/create-instance (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/beta/data-fusion/instances/create (gcloud 593.0.0 help)
 
 ## Related
