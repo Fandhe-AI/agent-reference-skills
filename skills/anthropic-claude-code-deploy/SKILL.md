@@ -1,7 +1,7 @@
 ---
 name: anthropic-claude-code-deploy
 description: >
-  Claude Code デプロイリファレンス 2.1.357。/eval-builder、Agent Proxy、
+  Claude Code デプロイリファレンス 2.1.358。/eval-builder、Agent Proxy、
   Bedrock、Vertex AI (Agent Platform)、Claude Models on Google Cloud、Microsoft Foundry、Claude Platform on AWS、Claude apps / LLM gateway、
   GitHub Actions (claude-code-action)、GitLab CI/CD、GHES、Code Review (REVIEW.md・@claude review always)、/code-review、ultrareview、Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments
 user-invocable: false
@@ -15,7 +15,7 @@ Messages API を直接クラウドプラットフォームで呼ぶ場合は `an
 
 ## 対象バージョン
 
-出典は code.claude.com の各ページの `.md` twin と changelog（取得日 2026-12-23、Claude Code 2.1.357 時点。各ページ先頭コメントに `last verified` を記載）。2.1.341 より後の changelog 項目を基準に追従した。公式ドキュメントは版管理されないため旧版本文との diff ではなく、最新の twin とスキル本文の突き合わせ。ページ全文の再転記はしていない。反映の深さは次の 3 区分 (どれにも入れていない公式ページは区分の後に記す)。
+出典は code.claude.com の各ページの `.md` twin と changelog（取得日 2026-12-23、Claude Code 2.1.357 時点。各ページ先頭コメントに `last verified` を記載）。2.1.341 より後の changelog 項目を基準に追従した。公式ドキュメントは版管理されないため旧版本文との diff ではなく、最新の twin とスキル本文の突き合わせ。ページ全文の再転記はしていない。2026-12-26 に `headless`・`github-actions`・`code-review-costs`・`code-review-pull-requests` の一部の項目を反映し 2.1.358 に合わせた（2.1.358 の変更は Windows の auto mode の判定で、本スキルの収録範囲外）。反映の深さは次の 3 区分 (どれにも入れていない公式ページは区分の後に記す)。
 
 - **公式と突き合わせて更新**（該当節のみ）: cloud-platforms の全ページ（`claude-models-on-google-cloud-anthropic-managed` は新規）、`claude-apps-gateway` / `-config` / `-deploy`、`llm-gateway-protocol` / `-rollout`、`code-review` / `-local` / `-setup` / `-troubleshooting`、`eval-builder`（新規）、`self-hosted-environments` / `-deploy` / `-reference`、`self-hosted-agent-proxy` 系 8 ページ（新規、public beta・Linux。要点のみで、CA 作成スクリプト・systemd unit・egress ルールは公式ページ参照）。
 - **変更点の追記のみ**（`last verified` は据え置き）: `code-review-costs`、`code-review-pull-requests`、`code-review-customize`、`github-enterprise-server`、`github-actions`、`slack`、`ultrareview`、`headless`、`cloud-environments`、`self-hosted-environments-configuration`、`self-hosted-environments-identity`。

@@ -67,10 +67,14 @@ Comment commands:
 - If the repository also runs the Claude Code GitHub Action in interactive mode with its default `@claude` trigger phrase, `@claude review` starts the Action as well; set the Action's `trigger_phrase` input to a different phrase to separate them.
 - If your plan doesn't include Code Review, use local `/code-review` from a Claude Code session.
 
+- Where PR Steward works on the pull request, it can push its own fix for an Important finding, so pull the branch before you start.
+- A check run titled `Code review skipped: PR Steward's own push` copies its counts from the last review: they can include findings PR Steward has since fixed, and they omit any problems in the skipped commits. To update the counts, comment `@claude review`; to require a review of those commits before the merge, fail the job on this title.
+
 ### Administration (2026-12-23)
 
 - An Owner or a Claude Ship admin controls when reviews run.
 - Source: https://code.claude.com/docs/en/code-review-pull-requests.md, fetched 2026-12-23
+- Source: https://code.claude.com/docs/en/code-review-pull-requests.md, retrieved 2026-12-26 (only the PR Steward items were added, so `last verified` is unchanged)
 
 ## Related
 
