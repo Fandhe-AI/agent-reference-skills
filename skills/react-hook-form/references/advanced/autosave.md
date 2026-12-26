@@ -74,6 +74,8 @@ export function useAutosave<T extends FieldValues>(
         saving = false
         if (changedWhileSaving && !disposed) {
           changedWhileSaving = false
+          // This save sends the latest values, so drop the pending timer.
+          clearTimeout(timer)
           void run()
         }
       }
@@ -289,7 +291,7 @@ const onSubmit = async (values: Application) => {
 ## Notes
 
 - Source: https://react-hook-form.com/advanced-usage/autosave (documentation master 13edd13, fetched 2026-12-26)
-- Adapted from the official examples: `useAutosave` does not start a queued save after cleanup, and the per-field example queues saves for each field and builds the new defaults from a ref. The hook also reads `delay` from a ref and reports an `unsaved` status. The browser draft example does not write back values that are already submitted.
+- Adapted from the official examples: `useAutosave` does not start a queued save after cleanup, and the per-field example queues saves for each field and builds the new defaults from a ref. The hook also reads `delay` from a ref reports an `unsaved` status, and drops the pending timer when it saves again right after a request so that the same values are not sent twice. The browser draft example does not write back values that are already submitted.
 
 ## Related
 
