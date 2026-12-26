@@ -53,6 +53,7 @@ else:
 - Billing-related errors: inspect `error.code` to identify the cause; `error.type` can still be `insufficient_quota`. Retrying billing, spend, or quota errors will not restore access — update credits or limits first.
 - `400 - Invalid service_tier argument`: project restrictions apply to the `default`, `flex`, and `priority` tiers. The `fast` tier is evaluated as `priority`. Requests that omit `service_tier` or use `auto` can also fail if they resolve to a disallowed tier. Scale Tier is outside this project policy.
 - `429 - Slow down`: rule of thumb — once traffic reaches 1 million input TPM, increase it by no more than 50% every 15 minutes (exact threshold varies by model and traffic).
+- `compaction_model_incompatible`: the selected model cannot use a compaction in this conversation. Continue with the model that created the compaction item, or use the original conversation history to create a new compaction with the selected model. Source: https://developers.openai.com/api/docs/guides/error-codes (retrieved 2026-12-26).
 
 ### WebSocket mode errors
 

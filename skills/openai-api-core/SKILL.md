@@ -110,7 +110,7 @@ GPT-Live（`/v1/live/sessions`）は `openai-realtime-audio` スキル、
 Fast / Ultrafast mode と misalignment monitoring は `openai-platform-ops` スキルの担当。
 本スキルは Responses API 本体の呼び出し方・構造化出力・ストリーミング・webhooks・公式 SDK・レガシー移行を担当する。
 
-出典: developers.openai.com/api/docs（Markdown twin、取得日 2026-10-17。models / deprecations / prompt-caching / 関連ページは 2026-11-14、GPT-6.2 対応（models / deprecations / background / prompt-caching / keep-prefix-unchanged / libraries ほか）は 2026-12-10 に更新。GPT-6.3 Astra / persistent reasoning / audio understanding / GPT-6.2 Cyber / 2026-12-11・12-15 の停止は 2026-12-23 に該当箇所だけ更新。changelog は 2026-12-21 まで確認）。2026-12-23 にはコード例のモデル ID を公式現行版へ揃え、Java SDK の版を 5.12.1 に直した（本文は再照合していない）。サイトに版タグなし。
+出典: developers.openai.com/api/docs（Markdown twin、取得日 2026-10-17。models / deprecations / prompt-caching / 関連ページは 2026-11-14、GPT-6.2 対応（models / deprecations / background / prompt-caching / keep-prefix-unchanged / libraries ほか）は 2026-12-10 に更新。GPT-6.3 Astra / persistent reasoning / audio understanding / GPT-6.2 Cyber / 2026-12-11・12-15 の停止は 2026-12-23 に該当箇所だけ更新。changelog は 2026-12-21 まで確認）。2026-12-23 にはコード例のモデル ID を公式現行版へ揃え、Java SDK の版を 5.12.1 に直した（本文は再照合していない）。2026-12-26 に `image.context_compression` と `compaction_model_incompatible` を追加した（prompt-caching / compaction / websocket-mode / error-codes の該当箇所のみ照合）。サイトに版タグなし。
 
 ## タスク → カテゴリ マッピング
 

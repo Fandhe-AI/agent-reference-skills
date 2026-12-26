@@ -41,6 +41,7 @@ wss://api.openai.com/v1/responses
 - Mid-turn steering over WebSocket (sending extra user instructions while the model is working, GPT-6) is covered by the steering page in this category.
 - Supports both `store=false` and Zero Data Retention modes, though continuation behavior differs based on storage settings.
 - After context compaction, start a fresh response chain by omitting `previous_response_id` and using the compacted output as the new base input.
+- The default `image.context_compression` (`auto`) can resolve differently over WebSocket and HTTP, which can reduce prompt cache reuse when you replay the same tool images over HTTP (custom summary or standalone compaction). Check `response.image.context_compression` in the `response.completed` event and, if present, pass that value (`enabled` or `disabled`) on the HTTP request when using the same model (see [prompt caching](../responses/prompt-caching.md)). The prompt cache is separate from the connection-local cache of response IDs. Source: https://developers.openai.com/api/docs/guides/websocket-mode (retrieved 2026-12-26).
 - Reconnection options: reuse a persisted response ID, start a new response, or resume from compacted context.
 - Relevant error codes: `previous_response_not_found`, `websocket_connection_limit_reached`.
 - This is an OpenAI API (developers.openai.com) guide; it documents the Responses API's own WebSocket transport, not the separate Realtime API (WebSocket/WebRTC) used for audio conversations.
