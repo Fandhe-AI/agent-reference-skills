@@ -2,10 +2,12 @@
 // Claude Code のセッションログから質問数を集計する読み取り専用の CLI。symlink 経由でも動くよう main 判定を置かない。
 // - 使い方: measure-questions.mjs [--root <dir>]... [--since <日時>] [--until <日時>]
 // - 標準出力: 集計だけの JSON 1 行。質問・回答・本文・パス・例外文は出さない
-// - 終了コード: 0 成功 / 2 引数の誤り / 3 root の読み取り失敗・想定外の失敗
+// - 終了コード: 0 成功 / 2 引数の誤り / 3 root の読み取り失敗・持つ件数の上限超え・想定外の失敗
 // 数え方と出力の詳細: ../references/measure-questions.md
+import { createHash } from 'node:crypto'
 import { parseArgs } from 'node:util'
 import { UsageError, isTime } from './lib/decision-records.mjs'
+import { LIMITS, OversizeError } from './lib/limits.mjs'
 import { defaultRoots, listLogFiles, mapLimit, preferOrigin, readEvents } from './lib/log-sources.mjs'
 
 const USAGE = '使い方: measure-questions.mjs [--root <dir>]... [--since <日時>] [--until <日時>]'
@@ -40,22 +42,50 @@ const endsWithQuestion = (text) => {
   return ENDS_WITH_QUESTION.test(trimmed.slice(trimmed.lastIndexOf('\n') + 1).slice(-200))
 }
 
+// 質問文・回答のキー・id は長さが入力しだいなので、固定長にして持つ。
+const digest = (text) => createHash('sha256').update(text).digest('base64')
+
+// 持つ件数をファイルをまたいで数える。超えた分を切ると集計が変わるので、失敗にする。
+function createHolder(max) {
+  let held = 0
+  return (count) => {
+    held += count
+    if (held > max) throw new OversizeError('集計で持つ件数が上限を超えた。--root で読むログを減らす')
+  }
+}
+
 // 本文は持ち続けず、message ごとに末尾が疑問かどうかへ畳む。
 function keepLatest(finals, messageId, value) {
   if (!finals.has(messageId) || value.at >= finals.get(messageId).at) finals.set(messageId, value)
 }
 
-// 読み取りの途中で失敗したファイルは null（途中までの結果を使わない）。
-async function summarize(file) {
-  const summary = { questions: [], answers: [], finals: new Map(), unknown: [] }
+// 集計に使う値だけを持つ。読み取りの途中で失敗したファイルは null（途中までの結果を使わない）。
+async function summarize(file, hold) {
+  // 他のファイルで上限を超えていれば、開かずに失敗する。
+  hold(0)
+  const summary = { questions: [], answers: [], finals: new Map(), unknown: {} }
   try {
     for await (const event of readEvents(file)) {
-      if (event.type === 'question') summary.questions.push(event)
-      else if (event.type === 'answer') summary.answers.push(event)
-      else if (event.type === 'unknown') summary.unknown.push(event.reason)
-      else keepLatest(summary.finals, event.messageId, { at: event.at, asks: endsWithQuestion(event.text) })
+      if (event.type === 'question') {
+        const { id, at, skill, questions } = event
+        hold(questions.length)
+        summary.questions.push({ id: digest(id), at, skill, questions: questions.map(digest) })
+      } else if (event.type === 'answer') {
+        // 拒否と空の回答は、どの質問も回答済みにしない。
+        const { id, answers } = event
+        if (answers === null || answers?.length === 0) continue
+        hold(1 + (answers?.length ?? 0))
+        summary.answers.push({ id: digest(id), answers: answers?.map(digest) })
+      } else if (event.type === 'unknown') {
+        summary.unknown[event.reason] = (summary.unknown[event.reason] ?? 0) + 1
+      } else {
+        const id = digest(event.messageId)
+        if (!summary.finals.has(id)) hold(1)
+        keepLatest(summary.finals, id, { at: event.at, asks: endsWithQuestion(event.text) })
+      }
     }
-  } catch {
+  } catch (error) {
+    if (error instanceof OversizeError) throw error
     return null
   }
   return summary
@@ -72,14 +102,16 @@ function merge(summaries) {
       else questions.set(question.id, { ...question, answered: new Set() })
     }
     for (const [messageId, value] of summary.finals) keepLatest(finals, messageId, value)
-    for (const reason of summary.unknown) unknownLines[reason]++
+    for (const [reason, count] of Object.entries(summary.unknown)) unknownLines[reason] += count
   }
   // 回答は質問と別のファイルにあり得るので、質問を出そろえてから対応づける。
-  for (const { id, answers } of summaries.flatMap((s) => s.answers)) {
-    const question = questions.get(id)
-    if (!question || answers === null) continue
-    if (answers === undefined) unknownLines.answer++
-    else for (const key of answers) question.answered.add(key)
+  for (const summary of summaries) {
+    for (const { id, answers } of summary.answers) {
+      const question = questions.get(id)
+      if (!question) continue
+      if (answers === undefined) unknownLines.answer++
+      else for (const key of answers) question.answered.add(key)
+    }
   }
   return { questions: [...questions.values()], finals: [...finals.values()], unknownLines }
 }
@@ -107,7 +139,8 @@ function countQuestions(questions) {
 async function measure(argv) {
   const { roots, since, until } = readArgs(argv)
   const { files, unreadable } = await listLogFiles(roots)
-  const results = await mapLimit(files, CONCURRENCY, summarize)
+  const hold = createHolder(LIMITS.measureEntries)
+  const results = await mapLimit(files, CONCURRENCY, (file) => summarize(file, hold))
   const summaries = results.filter(Boolean)
   const { questions, finals, unknownLines } = merge(summaries)
   const from = since ? Date.parse(since) : -Infinity
@@ -127,6 +160,7 @@ try {
 } catch (error) {
   // 例外文はパスやログの断片を含み得るため、固定の文だけを出す。
   const usage = error instanceof UsageError
-  process.stderr.write(`エラー: ${usage ? error.message : 'ログを読めないか、想定外の失敗'}\n`)
+  const known = usage || error instanceof OversizeError
+  process.stderr.write(`エラー: ${known ? error.message : 'ログを読めないか、想定外の失敗'}\n`)
   process.exitCode = usage ? 2 : 3
 }

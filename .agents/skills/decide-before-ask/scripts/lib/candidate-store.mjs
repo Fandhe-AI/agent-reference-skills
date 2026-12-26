@@ -16,8 +16,8 @@ export class StoreError extends Error {}
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const isCount = (value) => Number.isSafeInteger(value) && value >= 0
 
-// 次に読めなくなる内容は、書く前に止める。
-function assertFits(name, size, maxBytes) {
+/** size が上限を超えれば StoreError。次に読めなくなる内容は、書く前に止める。 */
+export function assertFits(name, size, maxBytes) {
   if (size > maxBytes) throw new StoreError(`${name} が大きさの上限を超える`)
 }
 

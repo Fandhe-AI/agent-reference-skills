@@ -120,6 +120,7 @@ cat <target-repo>/.github/workflows/*.yml 2>/dev/null | head -60 || true
 - `comment-code` — `code-comment-style.md` 規約に従ったコメント・ドキュメンテーションコメントの追加・補強・整理（既存コメントの圧縮）
 - `manage-worktrees` — worktree の作成・一覧・削除・棚卸し（`worktree.md` の参照先）
 - `dev-principles` — 開発原則の索引（CLAUDE.md の Conventions の参照先）
+- `decide-before-ask` — 質問・確認の前の判定（CLAUDE.md の Conventions の参照先）
 
 #### hooks 設計方針
 
@@ -171,7 +172,7 @@ main の役割・パスベース切り替え表・model 配分表
 （3-1 では見出しのみ。導入済みスキル一覧は 3-5 完了後に 3-6 で確定する）
 
 ## Conventions
-Conventional Commits・セキュリティレビュー・日本語出力・ユーザー承認フロー・開発原則の索引（`dev-principles` の 1 行）など
+Conventional Commits・セキュリティレビュー・日本語出力・ユーザー承認フロー・開発原則の索引（`dev-principles` の 1 行）・確認の前の索引（`decide-before-ask` の 1 行）など
 
 ## hooks（settings.json）
 SessionStart / PostToolUse の説明
@@ -217,7 +218,7 @@ Step 2 で設計したルールを `.claude/rules/` に作成する。
 
 ##### worktree.md
 
-調整せず、`assets/rules/worktree.md` をバイト単位でそのまま写す（`paths:` 付き）。手順と CLAUDE.md に入れる 2 行（Rules 表の行・`dev-principles` の索引）は `references/worktree-setup.md`。
+調整せず、`assets/rules/worktree.md` をバイト単位でそのまま写す（`paths:` 付き）。手順と CLAUDE.md に入れる 3 行（Rules 表の行・`dev-principles` と `decide-before-ask` の索引）は `references/worktree-setup.md`。
 
 ##### context-budget.md
 
@@ -268,7 +269,7 @@ npx --yes "skills@${SKILLS_CLI_VERSION}" add Fandhe-AI/agent-cli-skills || {
 
 3-2〜3-5 で生成した Agent・Rules・導入スキルの実体をもとに、3-1 で見出しのみとした
 `Sub-agents` / `Rules` / `Current Skills` の各表を実際の一覧（subagent_type / model /
-ファイル名 / 導入スキル名）で埋めて確定する。未存在の項目を列挙したまま残さない。`worktree.md` の行と `dev-principles` の索引の 1 行も入れる（文面は `references/worktree-setup.md`）。
+ファイル名 / 導入スキル名）で埋めて確定する。未存在の項目を列挙したまま残さない。`worktree.md` の行と、`dev-principles`・`decide-before-ask` の索引の各 1 行も入れる（文面は `references/worktree-setup.md`）。
 
 #### 3-7. `_/` を .gitignore に追補する（承認された場合だけ）
 

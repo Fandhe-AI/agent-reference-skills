@@ -133,7 +133,8 @@ export function selectDecision(records, { category, repo, now }) {
   for (const scope of [`repo:${repo}`, `org:${repo.split('/')[0]}`, 'global']) {
     const matched = usable.filter((r) => r.scope.toLowerCase() === scope.toLowerCase())
     if (matched.length === 0) continue
-    const latest = Math.max(...matched.map((r) => Date.parse(r.decidedAt)))
+    // 件数は入力しだいなので、引数へ展開しない。
+    const latest = matched.reduce((max, r) => Math.max(max, Date.parse(r.decidedAt)), -Infinity)
     const newest = matched.filter((r) => Date.parse(r.decidedAt) === latest)
     const [first] = newest
     if (newest.some((r) => r.decision !== first.decision)) {

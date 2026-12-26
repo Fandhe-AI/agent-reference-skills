@@ -11,6 +11,7 @@ update-claude の Step 2・4 で使う詳細。`worktree.md` の雛形は `asset
 | 同上 | 違う（既存・調整済み） | 上書きしない。`diff -u` を提示するだけにし、個別に承認されたときだけ更新する |
 | 同上 | symlink | 触らない。報告するだけ |
 | CLAUDE.md の索引 | `grep -n '^- 開発原則:.*dev-principles' CLAUDE.md` に当たらない | 次節の Conventions の 1 行を足す |
+| CLAUDE.md の索引（確認の前） | `decide-before-ask` が導入済みか今回補完するときに、`grep -n '確認.*前.*decide-before-ask' CLAUDE.md` に当たらない（文面が違っても当たれば足さない） | 次節の確認の前の 1 行を足す |
 | CLAUDE.md の Rules 表 | `worktree.md` の行が無い | 次節の表の 1 行を足す |
 | `_/` の無視 | 下の診断が `propose:` | `.gitignore` への追補を提案する |
 
@@ -63,7 +64,7 @@ if [ "${DST}" != "${FINAL}" ]; then
 fi
 ```
 
-## CLAUDE.md に足す 2 行
+## CLAUDE.md に足す 3 行
 
 Rules 表（`worktree.md` の行）:
 
@@ -75,6 +76,12 @@ Conventions（開発原則の索引。`paths:` 無しの rule を増やさず、
 
 ```markdown
 - 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
+```
+
+Conventions（確認の前の索引。CLAUDE.md に 1 行だけ置き、計画承認などの既存の記述は変えない）:
+
+```markdown
+- 確認の前: ユーザーに質問・確認する前に `decide-before-ask` の手順で判定し、判断記録と判断軸で決まるものは決めて報告する（計画承認・安全上の確認・手順や規約が定める確認は省かない）
 ```
 
 ## `_/` の無視の診断

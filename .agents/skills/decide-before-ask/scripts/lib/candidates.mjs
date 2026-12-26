@@ -161,18 +161,27 @@ const text = (value) => (typeof value === 'string' ? value : '')
 
 /** 質問ツールの結果 1 行から候補を作る。
  * - 引数: result は readEvents / readCodexEvents の answer イベントの result。scope は解決済みの値。project は無ければ null
- * - 戻り値: candidates と、読めなかった理由の列 unknown。回答の無い質問は候補にしない */
-export function questionCandidates({ toolUseId, result, scope, project, line, mask }) {
-  const { questions, values, annotations, sessionId, timestamp } = result
-  if (!Array.isArray(questions) || !isObject(values)) return { candidates: [], unknown: ['answer'] }
-  if (!isTime(timestamp)) return { candidates: [], unknown: ['timestamp'] }
+ * - 戻り値: candidates と、読めなかった理由の列 unknown。回答の無い質問は候補にしない
+ * - sink: `{ add, skip }` を渡すと、配列に貯めず 1 件ずつ渡す（戻り値の列は空になる） */
+export function questionCandidates({ toolUseId, result, scope, project, line, mask }, sink) {
   const candidates = []
   const unknown = []
+  const { add, skip } = sink ?? { add: (row) => candidates.push(row), skip: (reason) => unknown.push(reason) }
+  const done = { candidates, unknown }
+  const { questions, values, annotations, sessionId, timestamp } = result
+  if (!Array.isArray(questions) || !isObject(values)) {
+    skip('answer')
+    return done
+  }
+  if (!isTime(timestamp)) {
+    skip('timestamp')
+    return done
+  }
   questions.forEach((question, index) => {
-    if (typeof question?.question !== 'string' || !Array.isArray(question.options)) return unknown.push('question')
+    if (typeof question?.question !== 'string' || !Array.isArray(question.options)) return skip('question')
     if (!Object.hasOwn(values, question.question)) return
     const answer = values[question.question]
-    if (typeof answer !== 'string') return unknown.push('answer')
+    if (typeof answer !== 'string') return skip('answer')
 
     const options = question.options.filter((option) => typeof option?.label === 'string')
     const labels = question[SELECTED] ?? matchLabels(answer, options.map((option) => option.label), question.multiSelect === true)
@@ -188,6 +197,7 @@ export function questionCandidates({ toolUseId, result, scope, project, line, ma
       [header, question.question, answer, ...chosen.map((option) => text(option.description)), note].join(' '),
     )
 
+    // 未選択の選択肢は、対象を指す表現を探すときだけ見る。「今回だけ」を選ばなかった回答を期限付きにしないため。
     const shownText = [header, question.question, answer, note,
       ...options.flatMap((option) => [option.label, text(option.description)])].join(' ')
     const maskedHeader = sanitize(header, mask)
@@ -195,7 +205,7 @@ export function questionCandidates({ toolUseId, result, scope, project, line, ma
     const hidden = maskedHeader.secret || Boolean(joined?.secret)
     const truncated = !hidden && Boolean(joined?.truncated)
     const withheld = hidden ? 'secret' : !labels ? 'freeform' : truncated ? 'too-long' : null
-    candidates.push(candidate({
+    add(candidate({
       id: digest('q', [toolUseId, index]),
       category: classify(judged),
       header: hidden ? null : maskedHeader.text || null,
@@ -214,7 +224,7 @@ export function questionCandidates({ toolUseId, result, scope, project, line, ma
       evidence: { project: project === null ? null : safeName(project, mask), sessionId: safeSessionId(sessionId, mask), file: null, line },
     }))
   })
-  return { candidates, unknown }
+  return done
 }
 
 // 値が 1 行で完結する形だけを読む。ブロックスカラーや継続行は推測しない。
