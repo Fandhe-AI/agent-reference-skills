@@ -94,6 +94,7 @@ Layout (`-a codex` / `-a opencode` → `.agents/skills/<name>/`; with `-a claude
     sync-skills-lock/        ← Sync skills-lock.json computedHash with upstream
     manage-worktrees/        ← Create, list, remove and audit git worktrees
     dev-principles/          ← Index of development principles
+    decide-before-ask/       ← Decide from records before asking the user
 skills/
   <library-name>/
     SKILL.md                 ← Entry point with YAML frontmatter (name, description, user-invocable)
@@ -152,6 +153,7 @@ Read-only agents (`skill-coverage-analyzer`, `skill-structure-validator`, `refer
 - Cross-skill relative links (`../../../<other-skill>/...`) must never be used — skills are installed individually via `npx skills add`, so such links always break. Reference the other skill by name in plain text instead
 - When editing `.claude/` files, use the `_/dotclaude/` staging pattern (write there first, then `mv` to `.claude/`)
 - 開発原則: 設計・実装・レビュー・デバッグで判断に迷ったら、`dev-principles` の索引から場面に合う原則を選び、`references/<群>.md` の該当節だけを読む（本書と rules の規約が優先）
+- 確認の前: ユーザーに質問・確認する前に `decide-before-ask` の手順で判定し、判断記録と判断軸で決まるものは決めて報告する（計画承認・安全上の確認・手順や規約が定める確認は省かない）
 
 ## Skill Anatomy
 
