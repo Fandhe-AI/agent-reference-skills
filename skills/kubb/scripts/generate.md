@@ -1,6 +1,6 @@
 # generate
 
-OpenAPI 仕様からコードを生成するコマンド集（kubb 5.42.0 基準、last verified 2026-12-23）。
+OpenAPI 仕様からコードを生成するコマンド集（kubb 5.43.0 基準、last verified 2026-12-26）。
 
 ## 基本的なコード生成
 

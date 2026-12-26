@@ -242,8 +242,8 @@ export default defineConfig([
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/typescript — `examples/typescript` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.9.2/examples/typescript — `examples/typescript` of kubb-labs/plugins at tag `@kubb/plugin-client@6.9.2` (commit a20bfa6e7ab9381c104b94b9e57b500662dcd8a8, fetched 2026-12-26) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` `^5.42.0` (catalog range at the tag), `@kubb/adapter-oas` `^5.42.0` (catalog range at the tag), `@kubb/plugin-ts` 6.0.15; `typescript`: use your project's version
 - Replaces the v3/v4 shape (`enumType: 'asPascalConst'` etc., `barrelType`, `pluginOas`). `'asPascalConst'` is now `{ type: 'asConst', constCasing: 'pascalCase' }` (see [../plugins/plugin-ts.md](../plugins/plugin-ts.md))
 - The package declares `node >=22.22`; its scripts also include `studio` (`KUBB_DISABLE_TELEMETRY=1 kubb studio`)
 

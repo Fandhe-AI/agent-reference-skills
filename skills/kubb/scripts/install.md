@@ -1,14 +1,26 @@
 # install
 
-Kubb および関連パッケージのインストール（kubb 5.20.0 基準）。
+Kubb および関連パッケージのインストール（kubb 5.43.0 基準）。前提は Node.js 22.22 以上と、生成コードの型検査に TypeScript 5 以上。
 
 ## インタラクティブセットアップ（推奨）
 
-```sh
+```shell
+pnpm dlx kubb init
+```
+
+```shell
 npx kubb init
 ```
 
-ウィザードがパッケージマネージャーと spec ファイルの検出、OpenAPI 仕様・プラグイン（Kubb registry の一覧）・出力ディレクトリの確認、依存パッケージのインストール、`kubb.config.ts` の生成、最初の生成の実行を行う。`kubb` は実行中の CLI と同一バージョンでインストールされる。
+```shell
+yarn dlx kubb init
+```
+
+```shell
+bunx kubb init
+```
+
+`kubb` と選んだプラグインをインストールし、`kubb.config.ts` を書き、`generate` script が無ければ追加して 1 回実行する。パッケージマネージャーは `packageManager` か lockfile から判定し、無ければ npm。フラグは `cli.md` を参照。
 
 ## kubb パッケージのインストール（npm）
 
@@ -16,7 +28,7 @@ npx kubb init
 npm install -D kubb @kubb/plugin-ts typescript
 ```
 
-`kubb` は CLI・core ランタイム・OpenAPI adapter・TypeScript / TSX / Markdown parser を同梱する。出力ごとに別プラグインパッケージが必要。前提は Node.js 22.22 以上。
+`kubb` は CLI・core ランタイム・OpenAPI adapter・TypeScript / TSX / Markdown parser を同梱する。出力ごとに別プラグインパッケージが必要。生成は `npx kubb generate` または `pnpm exec kubb generate`。
 
 ## kubb パッケージのインストール（pnpm）
 
@@ -42,7 +54,9 @@ bun add -d kubb @kubb/plugin-ts typescript
 npx kubb add plugin-zod
 ```
 
-Kubb registry が pin したバージョンでインストールし、プラグインと parser は `kubb.config.ts` にも追記する。詳細は `cli.md` の `kubb add` を参照。
+Kubb registry が pin したバージョンでインストールし、プラグインと parser は `kubb.config.ts` にも追記する（adapter は追記するコードを表示するだけ）。プラグインの manifest にある runtime library（`zod` など）は、無ければ `dependencies` へ追加する。詳細は `cli.md` の `kubb add` を参照。
+
+手動でインストールした場合は、生成コードが import する runtime library も自分で追加する。
 
 ## プラグインのインストール: TypeScript 型生成
 
@@ -57,7 +71,7 @@ npm install --save-dev @kubb/plugin-axios
 npm install --save-dev @kubb/plugin-fetch
 ```
 
-> v5 では `@kubb/plugin-client` は Axios / Fetch に置き換えられ、`@kubb/plugin-oas` は adapter に置き換えられた（公式 migration ガイド）。
+> v5 では `@kubb/plugin-client` の `client: 'axios'` / `'fetch'` は `@kubb/plugin-axios` / `@kubb/plugin-fetch` へ移行する（独自 client module を使う場合は `@kubb/plugin-client` を維持）。`@kubb/plugin-oas` は削除し、`kubb` 同梱の OpenAPI adapter を使う（公式 migration ガイド）。
 
 ## プラグインのインストール: データフェッチ系
 
@@ -67,7 +81,7 @@ npm install --save-dev @kubb/plugin-vue-query
 npm install --save-dev @kubb/plugin-swr
 ```
 
-> `@kubb/plugin-solid-query` と `@kubb/plugin-svelte-query` は v5 で削除済みで、後継は無い（公式 migration ガイド。最終版は 4.39.3）。`@kubb/plugin-swr` は v5 でも提供される（plugin-swr 5.9.1）。
+> `@kubb/plugin-solid-query` と `@kubb/plugin-svelte-query` は v5 で削除済みで、後継は無い（公式 migration ガイド。最終版は 4.39.3）。`@kubb/plugin-swr` は v5 でも提供される（plugin-swr 5.12.14）。
 
 ## プラグインのインストール: バリデーション・テスト系
 

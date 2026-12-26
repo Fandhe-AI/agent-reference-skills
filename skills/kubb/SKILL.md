@@ -1,7 +1,7 @@
 ---
 name: kubb
 description: >
-  Kubb v5 (OpenAPI / Swagger コードジェネレーター, kubb 5.42)。
+  Kubb v5 (OpenAPI / Swagger コードジェネレーター, kubb 5.43)。
   kubb.config.ts、plugin-ts v6 TypeScript 型、plugin-client、Fetch / Axios / SWR / React Query
   クライアント (ValidationError・SSE streaming)、TanStack Query・Zod・Faker・MSW 生成。
   CLI (remove、旧 search / self-update)、kubb add レジストリ、openapi-import、Kubb Studio、
@@ -15,22 +15,24 @@ user-invocable: false
 Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Kubb v5 stable 5.43.0（kubb-labs/kubb タグ `kubb@5.43.0`、取得日 2026-12-26）。ページごとの追従版は下の「追従状況」を参照（5.43.0 / 5.42.0 / 5.40.0 が混在）。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（commit `a20bfa6`、取得日 2026-12-26）: plugin-ts 6.0.15、plugin-client 6.9.2、plugin-fetch / plugin-axios 6.10.1、plugin-zod 5.14.4、plugin-react-query 5.14.14、plugin-vue-query 5.14.14、plugin-swr 5.12.14、plugin-msw 6.4.7、plugin-faker 5.6.16、plugin-mcp 5.9.15、plugin-cypress 5.5.15、plugin-redoc 5.2.22。examples は未追従で、タグ `@kubb/plugin-client@6.7.11`（commit `6ad1803`）。
+対象 Kubb v5 stable 5.43.0（kubb-labs/kubb タグ `kubb@5.43.0`、取得日 2026-12-26）。ページごとの追従版は下の「追従状況」を参照。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（commit `a20bfa6`、取得日 2026-12-26）: plugin-ts 6.0.15、plugin-client 6.9.2、plugin-fetch / plugin-axios 6.10.1、plugin-zod 5.14.4、plugin-react-query 5.14.14、plugin-vue-query 5.14.14、plugin-swr 5.12.14、plugin-msw 6.4.7、plugin-faker 5.6.16、plugin-mcp 5.9.15、plugin-cypress 5.5.15、plugin-redoc 5.2.22。examples はタグ `@kubb/plugin-client@6.9.2`（commit `a20bfa6`、v4 専用の solid-query / svelte-query を除く）。
 
 追従状況（2026-12-26 時点）:
 
 - **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/`、`integrations/` の overview / gitlab / openapi-import、`ai/` の overview / docs / context7 / llmstxt、`kit/` の generators 以外、`reference/` の kit-api / configuration / deprecations / diagnostics / jsx / plugin-options / security、`getting-started/`、`guides/`、`adapters/adapter-oas.md`、`plugins/plugin-barrel.md`。
 - **プラグインの新しい pin に追従済み**（取得日 2026-12-26、commit `a20bfa6`）: `plugins/` の plugin-ts 6.0.15 / plugin-client 6.9.2 / plugin-axios・plugin-fetch 6.10.1 / plugin-react-query・plugin-vue-query 5.14.14 / plugin-zod 5.14.4 / plugin-faker 5.6.16 / plugin-msw 6.4.7 / plugin-swr 5.12.14 / plugin-mcp 5.9.15 / plugin-cypress 5.5.15 / plugin-redoc 5.2.22。`plugin-guides/zod-compiled-schemas.md`（plugin-zod 5.14.4）も追従済み。`plugin-guides/` は各プラグインの新しい pin に追従済み。
 - **kubb.studio のページに追従**（版 pin なし、取得日 2026-12-26）: `integrations/` の studio / github-actions / ci、`reference/github-actions.md`。
-- **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）、`scripts/` の cli / generate / mcp。
+- **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）。
+- **examples / samples / scripts の更新**（取得日 2026-12-26）: `references/examples/`（`@kubb/plugin-client@6.9.2`）、`samples/programmatic-build.md` と `scripts/`（kubb 5.43.0）。
 - **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `plugins/core.md`。
-- **5.40.0 のまま**: 上記以外の `references/`。
+- **公式 docs に差分が無いページ**: `parsers/`（`packages/parser-ts` / `parser-md` の docs は kubb 5.40.0 と 5.43.0 で同一。ページの出典表記は 5.40.0）。
+- **上の箇条と下の「未追従 / 未収録」に無い `references/` のページは無い**（v4 専用の `examples/solid-query.md` / `svelte-query.md` は未変更）。
+- `samples/` の `programmatic-build.md` 以外は今回再照合していない。
 
 **未追従 / 未収録**:
 
-- 本文が旧 pin（kubb 5.20.0）のままのページ: `kit/generators.md`（公式は Templates へ移行済みのため `kit/templates.md` を優先）。
+- 公式が移動済みのページ: `kit/generators.md`（公式は 5.40 で Templates への案内だけになった。非推奨の `defineGenerator` の説明として旧内容を残す。`kit/templates.md` を優先）。
 - 収録を終えたページ: 公式が機能ごと削除した Claude Code プラグイン / 同梱 MCP サーバー / `kubb mcp` / `@kubb/mcp`（5.32.0、移行先は CLI と `ai/studio.md` のホスト型コネクタ）、削除された拡張レジストリの仕様ページと troubleshooting。Claude Desktop の手順は `plugin-guides/mcp-server.md`、extension model の概要は `guides/architecture.md` へ移設。
-- `samples/`（`programmatic-build.md` の出典は kubb@5.20.0）と `scripts/install.md`（kubb 5.20.0 基準、plugin-swr 5.9.1 を含む）は旧 pin のまま。
 - `@kubb/plugin-solid-query` / `@kubb/plugin-svelte-query` は v4 系（最終 4.39.3）のみで v5 リリースなし（`examples/solid-query.md` / `examples/svelte-query.md` は v4 専用）。
 - `@kubb/plugin-ky`（0.7.4）と `@kubb/plugin-valibot`（0.4.13）は kubb-labs/plugins に存在するが専用ページは無い（`plugin-client` / `plugin-react-query` 等の `client: 'ky'` / `validator: 'valibot'` の記述内でのみ言及）。
 - 公式に新規ガイドがあっても `plugin-guides/` の 41 ページに無い領域は未収録（ky / valibot 関連、`kubb-labs/plugins` の他ガイド）。
