@@ -56,6 +56,8 @@ fn main() {
 - Integer overflow panics in debug mode; wraps in release mode.
 - `usize` / `isize` size matches the pointer width of the platform (32 or 64 bit).
 - Subsections: Literals and operators, Tuples, Arrays and slices.
+- Source: https://doc.rust-lang.org/rust-by-example/primitives.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/primitives.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -49,6 +49,8 @@ fn main() {
 - A variable declared but never initialized cannot be used (compile error).
 - Shadowing allows changing the type of a binding without `mut`.
 - "Freezing" occurs when a mutable variable is re-bound immutably in an inner scope.
+- Source: https://doc.rust-lang.org/rust-by-example/variable_bindings.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/variable_bindings.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -104,6 +104,8 @@ struct Tagged<T> {
 - Use `where` clauses when bounds become complex or when the signature would be hard to read.
 - `impl Trait` in function position is syntactic sugar for a generic with a trait bound.
 - Multiple bounds: `T: Display + Clone`.
+- Source: https://doc.rust-lang.org/rust-by-example/generics.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/generics.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -92,6 +92,8 @@ fn diverge() -> ! {
 - Closures capture by reference by default; use `move` to capture by value.
 - `Fn`: borrows immutably; `FnMut`: borrows mutably; `FnOnce`: takes ownership (can only be called once).
 - Returning closures from functions requires `impl Fn(...)` or `Box<dyn Fn(...)>`.
+- Source: https://doc.rust-lang.org/rust-by-example/fn.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/fn.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

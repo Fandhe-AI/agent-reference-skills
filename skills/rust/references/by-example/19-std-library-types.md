@@ -123,6 +123,8 @@ fn main() {
 - `HashMap` is unordered; use `BTreeMap` for sorted keys.
 - `String` owns its data; `&str` is a borrowed string slice.
 - `Vec` is backed by a contiguous heap allocation; `&[T]` is a borrowed slice.
+- Source: https://doc.rust-lang.org/rust-by-example/std.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/std.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -21,11 +21,11 @@ cargo clean                # remove build artifacts
 [package]
 name    = "my_project"
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-rand  = "0.8"
+rand  = "0.10"
 
 [dev-dependencies]
 # dependencies only for tests / examples
@@ -41,7 +41,7 @@ cc = "1"
 ```
 my_project/
   Cargo.toml
-  Cargo.lock       # exact dependency versions (commit for binaries)
+  Cargo.lock       # exact dependency versions
   src/
     main.rs        # binary entry point
     lib.rs         # library entry point (optional)
@@ -64,9 +64,11 @@ fn main() {
 
 ## Notes
 
-- `Cargo.lock` should be committed for binaries; libraries typically exclude it from VCS.
+- The Cargo FAQ says `cargo new` defaults to tracking `Cargo.lock` in version control, and whether you do depends on the needs of your package.
 - Feature flags: `cargo build --features "feat1 feat2"`.
 - Workspace: group multiple packages under one `[workspace]` in a root `Cargo.toml`.
+- Source: https://doc.rust-lang.org/rust-by-example/cargo.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/cargo.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

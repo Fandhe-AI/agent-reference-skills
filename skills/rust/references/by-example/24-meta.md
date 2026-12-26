@@ -102,7 +102,11 @@ Embed interactive examples in docs using the Rust Playground URL:
 https://play.rust-lang.org/?code=...
 ```
 
-`rustdoc` automatically links code blocks to the Playground when generating docs on docs.rs.
+The "Run" button that opens a doc example in the Playground is enabled with the `#[doc]` attribute `html_playground_url`:
+
+```rust
+#![doc(html_playground_url = "https://play.rust-lang.org/")]
+```
 
 ## Notes
 
@@ -110,6 +114,8 @@ https://play.rust-lang.org/?code=...
 - Doc tests verify that examples in documentation stay correct as code evolves.
 - Use `criterion` for statistically rigorous benchmarking on stable Rust.
 - `#[doc = "..."]` is the attribute form of doc comments (equivalent to `///`).
+- Source: https://doc.rust-lang.org/rust-by-example/meta.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/meta.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -48,6 +48,8 @@ $ rustc executable.rs --extern rary=library.rlib
 - Library crates export a public API; private items are inaccessible from outside the crate.
 - In practice, use **Cargo** to manage crates and their dependencies rather than calling `rustc` directly.
 - Crate type options for `--crate-type`: `bin`, `lib`, `rlib`, `dylib`, `cdylib`, `staticlib`, `proc-macro`.
+- Source: https://doc.rust-lang.org/rust-by-example/crates.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/crates.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

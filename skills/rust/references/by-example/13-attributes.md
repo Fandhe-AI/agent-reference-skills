@@ -63,8 +63,10 @@ fn main() {
 - `#[test]` marks a function as a unit test.
 - `#[inline]` / `#[inline(always)]` hint the compiler to inline a function.
 - `#[must_use]` causes a compiler warning if the return value is ignored.
-- Custom `cfg` flags: pass `-C --cfg 'flag'` to `rustc` or use `[features]` in `Cargo.toml`.
+- Custom `cfg` flags: pass `--cfg some_condition` to `rustc` (`rustc --cfg some_condition custom.rs`), or use `[features]` in `Cargo.toml`.
 - Procedural macros can define custom attributes (e.g., `#[derive(Serialize)]` from `serde`).
+- Source: https://doc.rust-lang.org/rust-by-example/attribute.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/attribute.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 
