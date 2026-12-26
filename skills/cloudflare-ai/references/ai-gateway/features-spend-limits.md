@@ -13,11 +13,13 @@ The official page has no code; rules are configured in the dashboard (gateway > 
 Snippet taken from https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/
 
 ```bash
-curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/completions \
-  --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
-  --header 'Content-Type: application/json' \
-  --header 'cf-aig-metadata: {"user_id": "user-123"}' \
-  --data '{"model": "gpt-4o-mini", "messages": [{"role": "user", "content": "Hi"}]}'
+# Run `wrangler whoami` to get your account ID to replace $CLOUDFLARE_ACCOUNT_ID,
+# and `wrangler auth token` to get an auth token to replace $CLOUDFLARE_API_TOKEN.
+curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/v1/chat/completions" \
+  --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+  --header "Content-Type: application/json" \
+  --header 'cf-aig-metadata: {"team": "AI", "user": 12345, "test":true}' \
+  --data '{"model": "openai/gpt-6.2-sol", "messages": [{"role": "user", "content": "What should I eat for lunch?"}]}'
 ```
 
 ## Options / Props
@@ -32,14 +34,14 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
 
 Each dimension is either **Split by value** (independent bucket per distinct value) or **Filter by value** (rule applies only when equal to a value). An unconfigured dimension shares one bucket across all values.
 
-### Examples (request model `openai/gpt-5.5`, `agent_id` = `agent_42`)
+### Examples (request model `openai/gpt-6.3-astra`, `agent_id` = `agent_42`)
 
 | Scenario | Dimensions | Bucket |
 |----------|------------|--------|
 | Global | None | One shared bucket |
 | Per-agent | `agent_id` split | One per agent |
 | Per-provider, per-agent | `agent_id` split, `provider` split | One per agent+provider |
-| Specific model | `model` filter `openai/gpt-5.5` | Only that model |
+| Specific model | `model` filter `openai/gpt-6.3-astra` | Only that model |
 | Per-agent, per-model | `agent_id` split, `model` split | One per agent+model |
 
 ## Notes
@@ -51,7 +53,7 @@ Each dimension is either **Split by value** (independent bucket per distinct val
 - With the AI binding, `env.AI.run()` rejects with an `AiGatewayError`; a spend-limit rejection includes `2045: Spend limit exceeded` and the matching rule's budget and time window in its message. Other rate limits can also return `429`, so the status alone does not identify a spend limit.
 - When exceeded: block (default; requests remain blocked until spending falls within the budget), or fall back to a cheaper model by creating a Dynamic Route with a primary model and fallback and setting the spend limit on the primary model.
 - Track spend in the Analytics dashboard, filtered by provider, model, or a custom metadata key or value; for spend per value of one metadata key use the GraphQL example in observability-analytics.md.
-- Source: https://developers.cloudflare.com/ai-gateway/features/spend-limits/ (pin 41582ade / fetched 2026-12-23); the page badge changed from Beta to Deprecated.
+- Source: https://developers.cloudflare.com/ai-gateway/features/spend-limits/ (pin 41582ade / fetched 2026-12-23); the page badge changed from Beta to Deprecated. Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 
 ## Related
 

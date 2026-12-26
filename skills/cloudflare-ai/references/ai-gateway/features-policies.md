@@ -40,7 +40,7 @@ curl "https://gateway.ai.cloudflare.com/v1/${ACCOUNT_ID}/${GATEWAY_ID}/openai/ch
   --header "Content-Type: application/json" \
   --header 'cf-aig-metadata: {"user_id": "user-1234", "team": "research"}' \
   --data '{
-    "model": "gpt-5.5",
+    "model": "gpt-6.3-astra",
     "messages": [{"role": "user", "content": "What is Cloudflare?"}]
   }'
 ```
@@ -160,7 +160,7 @@ cf.country == "US"
 ## Notes
 
 - Adapted from the official docs: the `cf-aig-metadata` curl example adds `cf-aig-authorization: Bearer $CLOUDFLARE_API_TOKEN` because new gateways require authentication, and quotes the URL.
-- Source: https://developers.cloudflare.com/ai-gateway/features/policies/ (cloudflare-docs production 41582ade, retrieved 2026-12-23). Changelog: https://developers.cloudflare.com/changelog/post/2026-12-10-policy-spend-alerts/. The official API examples render `{account_id}` as `%7Baccount_id%7D` in the Markdown twin; the page source uses `{account_id}`, which is kept here.
+- Source: https://developers.cloudflare.com/ai-gateway/features/policies/ (cloudflare-docs production 41582ade, retrieved 2026-12-23). Changelog: https://developers.cloudflare.com/changelog/post/2026-12-10-policy-spend-alerts/. The official API examples render `{account_id}` as `%7Baccount_id%7D` in the Markdown twin; the page source uses `{account_id}`, which is kept here. Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Evaluation: every policy is evaluated; creation order is irrelevant. A matching block always wins (`403`). Remaining matches are grouped by resolved actor and resource into budget buckets; an `Allow without a cap` policy in a bucket skips the spend check, several caps with the same window take the highest amount, and the request must be under the limit in every bucket (`429` otherwise). No match returns `403` (default deny).
 - The first policy turns on enforcement: with no enabled policies everything is allowed; after the first, requests matching no policy are blocked. Add an Everyone / All models policy first.
 - If a block policy references an identity field missing from the request, the request is blocked when the resource matches; other policies with a missing field do not apply.

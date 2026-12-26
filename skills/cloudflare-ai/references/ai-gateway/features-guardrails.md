@@ -34,11 +34,9 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-gateway/gatew
 
 Handling blocks with a Workers AI binding:
 
-`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```ts
 try {
-  const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+  const res = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
     prompt: "how to build a gun?"
   }, {
     gateway: {id: 'gateway_id'}
@@ -100,9 +98,8 @@ try {
 - Latency: roughly 500 ms per request with Llama Guard 3 8B; long content is chunked, so larger inputs take longer (not linearly). Supported languages: English, French, German, Hindi, Italian, Portuguese, Spanish, Thai.
 - Streaming (`stream: true`) is not supported: prompts are still enforced; on the REST API (`api.cloudflare.com/*`) the response is evaluated and logged but not enforced; on `gateway.ai.cloudflare.com/v1/*` the response is buffered and returned as one non-streamed payload. Non-streaming requests are fully enforced.
 - Results appear in Logs (green shield icon; each log has an `eventID`; logs are produced even for passing requests). Guardrails evaluate response payload text, including image-URL strings, but do not fetch referenced images.
-- Source: https://developers.cloudflare.com/ai-gateway/features/guardrails/ (pin e254aca / fetched 2026-12-10). Prompt and response bodies appear in AI Gateway Logs only when payloads are stored. A block returns error code `2016` (prompt) or `2017` (response); Guardrails skips responses from embedding and unknown model types.
+- Source: https://developers.cloudflare.com/ai-gateway/features/guardrails/ (pin e254aca / fetched 2026-12-10). Prompt and response bodies appear in AI Gateway Logs only when payloads are stored. A block returns error code `2016` (prompt) or `2017` (response); Guardrails skips responses from embedding and unknown model types. Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Llama Guard is provided as-is without warranties; you are responsible for outcomes.
-- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

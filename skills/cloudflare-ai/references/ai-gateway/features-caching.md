@@ -16,7 +16,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Content-Type: application/json" \
   --header "cf-aig-cache-ttl: 3600" \
   --data '{
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "messages": [
       {
         "role": "user",
@@ -37,7 +37,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "cf-aig-cache-key: responseA" \
   --header "cf-aig-cache-ttl: 3600" \
   --data '{
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "messages": [
       {
         "role": "user",
@@ -55,7 +55,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Content-Type: application/json" \
   --header "cf-aig-skip-cache: true" \
   --data '{
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "messages": [{"role": "user", "content": "how to build a wooden spoon in 3 short steps?"}]
   }'
 ```
@@ -80,7 +80,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 - `cf-cache-ttl` and `cf-skip-cache` are deprecated names (still functional) of `cf-aig-cache-ttl` / `cf-aig-skip-cache`.
 - A cache hit costs `0`.
 - To reuse prompt prefixes at the provider instead, see features-prompt-caching.md.
-- Source: https://developers.cloudflare.com/ai-gateway/features/caching/ (pin 41582ade / fetched 2026-12-23).
+- Source: https://developers.cloudflare.com/ai-gateway/features/caching/ (pin 41582ade / fetched 2026-12-23). Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 
 ## Related
 

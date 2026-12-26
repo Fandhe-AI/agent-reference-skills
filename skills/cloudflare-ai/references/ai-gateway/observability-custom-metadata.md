@@ -15,7 +15,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "Content-Type: application/json" \
   --header 'cf-aig-metadata: {"team": "AI", "user": 12345, "test":true}' \
-  --data '{"model": "openai/gpt-4.1", "messages": [{"role": "user", "content": "What should I eat for lunch?"}]}'
+  --data '{"model": "openai/gpt-6.2-sol", "messages": [{"role": "user", "content": "What should I eat for lunch?"}]}'
 ```
 
 Adapted (not in the official docs): the official Worker examples return `new Response(aiResp)` / `new Response(e)`, which is not a valid body for an object or error; JSON responses and a generic error response are used instead.
@@ -35,9 +35,9 @@ export default {
 		try {
 			const chatCompletion = await openai.chat.completions.create(
 				{
-					model: "openai/gpt-4.1",
+					model: "openai/gpt-6.2-sol",
 					messages: [{ role: "user", content: "What should I eat for lunch?" }],
-					max_tokens: 50,
+					max_tokens: 512,
 				},
 				{
 					headers: {
@@ -62,13 +62,11 @@ export default {
 
 AI binding:
 
-`@cf/mistral/mistral-7b-instruct-v0.1` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```javascript
 export default {
 	async fetch(request, env, ctx) {
 		const aiResp = await env.AI.run(
-			"@cf/mistral/mistral-7b-instruct-v0.1",
+			"@cf/google/gemma-4-26b-a4b-it",
 			{ prompt: "What should I eat for lunch?" },
 			{
 				gateway: {
@@ -93,12 +91,12 @@ export default {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/observability/custom-metadata/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Corrected from the official docs: returned `Response.json(...)` rather than passing an object/error to `new Response`.
 - Up to 10 custom entries per request with a combined size of up to 12,288 bytes (12 KB, measured as UTF-8 encoded JSON) are saved; with more than 10 entries the first 10 are saved and the rest ignored. Metadata AI Gateway adds (such as `cf.user_id`) counts toward neither limit.
 - Keys starting with `cf.` are reserved; AI Gateway removes customer-supplied `cf.*` keys. `cf.user_id` is saved whenever a valid Access user ID exists, on top of your custom entries and without replacing any. Service-token requests get no `cf.user_id`.
 - Treat metadata sent from clients as untrusted when using it for authorization or budgets; set identifiers server-side.
 - Metadata shows in logs, can drive policies (see features-policies.md), spend limits, dynamic route conditions, and OpenTelemetry span attributes.
-- `@cf/mistral/mistral-7b-instruct-v0.1` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

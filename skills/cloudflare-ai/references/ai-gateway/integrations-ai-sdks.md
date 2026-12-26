@@ -23,7 +23,7 @@ export default {
 		const ai = createAI({ binding: env.AI, id: "my-gateway" });
 
 		const result = streamText({
-			model: ai("anthropic/claude-opus-5.5"),
+			model: ai("anthropic/claude-opus-5.6"),
 			messages: [{ role: "user", content: "Write a short story" }],
 		});
 
@@ -41,8 +41,8 @@ import { createAI } from "agents/models/ai-sdk";
 const ai = createAI({ binding: env.AI, id: "my-gateway" });
 const anthropic = createAnthropic({ apiKey: "cloudflare" });
 
-const model = ai(anthropic("claude-opus-5-5"), {
-	fallback: ["openai/gpt-5.5", "@cf/zai-org/glm-4.7-flash"],
+const model = ai(anthropic("claude-opus-5-6"), {
+	fallback: ["openai/gpt-6.3-astra", "@cf/zai-org/glm-4.7-flash"],
 });
 ```
 
@@ -57,7 +57,7 @@ const ai = createAI({
 });
 
 await generateText({
-	model: ai("openai/gpt-5.5"),
+	model: ai("openai/gpt-6.3-astra"),
 	prompt: "Summarize this ticket",
 	providerOptions: {
 		cloudflare: { skipCache: true, metadata: { userId: "u_123" } },
@@ -114,10 +114,10 @@ const ai = createAI({
 
 ## Notes
 
-- Model ids use the catalog spelling (`anthropic/claude-opus-5.5`, `openai/gpt-5.5`); dynamic routes are `dynamic/<route>`, e.g. `ai("dynamic/support")`. A vendor model object keeps the vendor's own id (e.g. `claude-opus-5-5`) and goes to the provider-native endpoint; the vendor `apiKey` is a placeholder because AI Gateway holds the credential.
+- Model ids use the catalog spelling (`anthropic/claude-opus-5.5`, `openai/gpt-6.3-astra`); dynamic routes are `dynamic/<route>`, e.g. `ai("dynamic/support")`. A vendor model object keeps the vendor's own id (e.g. `claude-opus-5-5`) and goes to the provider-native endpoint; the vendor `apiKey` is a placeholder because AI Gateway holds the credential.
 - Catalog models are billed through Unified Billing or use a key stored on the gateway; no vendor key is needed.
 - Pi AI sends the model's own format (Anthropic Messages or OpenAI Responses). It has no `fallback`-specific differences beyond the AI SDK form.
-- Source: https://developers.cloudflare.com/ai-gateway/integrations/pi-ai/ (pin 41582ade / fetched 2026-12-23).
+- Source: https://developers.cloudflare.com/ai-gateway/integrations/pi-ai/ (pin 41582ade / fetched 2026-12-23). Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Full references live in the cloudflare-agents skill (models; https://developers.cloudflare.com/agents/).
 - AI SDK concepts (`streamText`, `generateText`, provider packages) belong to the vercel-ai-sdk skill; this page covers only the gateway wiring.
 

@@ -21,7 +21,7 @@ These are the official hints; export the results as environment variables rather
 
 ### Send a Workers AI request through the gateway
 
-Adapted (not in the official docs): `$VAR` references are wrapped in `${...}` here, and the retired `@cf/moonshotai/kimi-k2.6` (HTTP `410` / error `5028` since 2026-11-20) is replaced with `@cf/zai-org/glm-5.3`.
+Adapted (not in the official docs): `$VAR` references are wrapped in `${...}` here.
 
 ```bash
 curl -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions" \
@@ -29,7 +29,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT
   --header "cf-aig-gateway-id: default" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "@cf/zai-org/glm-5.3",
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
     "messages": [
       {
         "role": "user",
@@ -50,7 +50,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT
   --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "messages": [{"role": "user", "content": "What is Cloudflare?"}]
   }'
 ```
@@ -73,8 +73,8 @@ The official pages describe these operations without curl examples, so no comman
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/get-started/, https://developers.cloudflare.com/ai-gateway/configuration/manage-gateway/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Adapted from the official docs: `$VAR` references are wrapped in `${...}` in both REST API examples, and the third-party example omits the credential-hint comments that the "Get credentials" block already shows. Do not forward `cf-aig-authorization` or provider API keys to hosts other than `gateway.ai.cloudflare.com`.
-- Adapted from the official docs: the retired `@cf/moonshotai/kimi-k2.6` was replaced with `@cf/zai-org/glm-5.3`, a recommended replacement in https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23). `@cf/zai-org/glm-5.3` requires the Workers Paid plan or prepaid AI Gateway credits.
 
 ## Related
 

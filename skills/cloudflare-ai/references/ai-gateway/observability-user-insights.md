@@ -17,7 +17,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "Content-Type: application/json" \
   --header 'cf-aig-metadata: {"team": "AI", "user": 12345, "test":true}' \
-  --data '{"model": "openai/gpt-4.1", "messages": [{"role": "user", "content": "What should I eat for lunch?"}]}'
+  --data '{"model": "openai/gpt-6.2-sol", "messages": [{"role": "user", "content": "What should I eat for lunch?"}]}'
 ```
 
 ## Options / Props
@@ -41,6 +41,7 @@ Spend, Requests, Tokens, Gateway cached requests, Errored requests, Cache hit ra
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/observability/user-insights/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - View: gateway > **Analytics** > **User Insights**. Shows the last 30 days by default and at most 30 days.
 - Without an identity or custom metadata, all usage is grouped under a single anonymous identifier. Use custom metadata or put the gateway behind Cloudflare Access for verified identities.
 - Anomaly detection is per session: baseline is the user's rolling 30-day p95 session cost. A session is flagged only if it exceeds both 2x the user's own p95 and the organization-level p99 session cost. Flagged users appear in a filtered view; User Insights does not block requests.

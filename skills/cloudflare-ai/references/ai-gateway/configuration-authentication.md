@@ -16,7 +16,7 @@ REST API (`api.cloudflare.com`) uses the standard `Authorization` header:
 curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/v1/chat/completions" \
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "Content-Type: application/json" \
-  --data '{"model": "openai/gpt-4.1-mini", "messages": [{"role": "user", "content": "What is Cloudflare?"}]}'
+  --data '{"model": "openai/gpt-6-luna", "messages": [{"role": "user", "content": "What is Cloudflare?"}]}'
 ```
 
 ## Options / Props
@@ -67,7 +67,7 @@ The permissions do not overlap. A token that runs inference through a gateway an
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/configuration/authentication/ and https://developers.cloudflare.com/changelog/post/2026-12-18-gateway-scoped-tokens/ (pin 41582ade / fetched 2026-12-23). The **Off** row of the behavior matrix applies only to existing gateways that have not enabled authentication. Before turning authentication on for an existing gateway, configure HTTP clients to send a valid Cloudflare API token.
+- Source: https://developers.cloudflare.com/ai-gateway/configuration/authentication/ and https://developers.cloudflare.com/changelog/post/2026-12-18-gateway-scoped-tokens/ (pin 41582ade / fetched 2026-12-23). The **Off** row of the behavior matrix applies only to existing gateways that have not enabled authentication. Before turning authentication on for an existing gateway, configure HTTP clients to send a valid Cloudflare API token. Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Dashboard setup: **AI Gateway** page > select the gateway > **Settings** (new gateways already require authentication; an existing gateway with authentication off can turn on **Authenticated Gateway**, which cannot be turned off again) > **Create token for this gateway** (account API token builder with **Individual AI Gateway Run** and this gateway selected) or **Create account-wide token** (`AI Gateway Run` on every gateway in the account). The token is shown once; send it in `Authorization` (REST API) or `cf-aig-authorization` (provider-native).
 - For several gateways, create an account-owned token, select the **Specified AI Gateways** scope, select the gateways, and add the permissions the token needs.
 - `gateway.ai.cloudflare.com` endpoints continue to work; for new integrations the REST API at `api.cloudflare.com` is recommended.

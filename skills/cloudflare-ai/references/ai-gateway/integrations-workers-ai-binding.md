@@ -25,8 +25,6 @@ binding = "AI"
 
 `src/index.ts`:
 
-`@cf/meta/llama-3.1-8b-instruct-fast` is not in the model catalog (see Notes).
-
 ```typescript
 export interface Env {
 	// If you set another name in the [Wrangler configuration file](/workers/wrangler/configuration/) as the value for 'binding',
@@ -38,7 +36,7 @@ export default {
 	async fetch(request, env): Promise<Response> {
 		// Specify the gateway label and other options here
 		const response = await env.AI.run(
-			"@cf/meta/llama-3.1-8b-instruct-fast",
+			"@cf/google/gemma-4-26b-a4b-it",
 			{
 				prompt: "What is the origin of the phrase Hello, World",
 			},
@@ -70,12 +68,12 @@ npx wrangler deploy
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/integrations/aig-workers-ai-binding/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - C3 choices: Hello World example, Worker only, TypeScript, git Yes, AGENTS.md Yes, deploy No (until the binding is added).
 - `"default"` as the gateway ID auto-creates the default gateway on the first authenticated request; or create one manually and use its ID.
 - `wrangler dev` always accesses your Cloudflare account to run AI models and incurs Workers AI usage charges even locally. You are prompted to log in.
 - Deploying publishes the Worker at a `workers.dev` URL. The example Worker answers every request with a paid model call and has no authentication, so anyone with the URL can spend your quota; add authentication or rate limiting before sharing it.
 - For third-party models, gateway methods, and SDK integration, see [usage-worker-binding-methods.md](./usage-worker-binding-methods.md).
-- `@cf/meta/llama-3.1-8b-instruct-fast` is kept as the official docs publish it, but it is not in the model catalog (pin 41582ade). The 2026-05-08 announcement said this variant would stay active, and no retirement date was found, so check the catalog before using it; `@cf/google/gemma-4-26b-a4b-it` is a listed text-generation model. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

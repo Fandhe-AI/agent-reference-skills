@@ -17,7 +17,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
   --header 'Authorization: Bearer {api_token}' \
   --header 'Content-Type: application/json' \
   --data '{
-    "model": "gpt-4o",
+    "model": "gpt-6.2-sol",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -54,6 +54,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/observability/otel-integration/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Corrected from the official docs: the sample IDs were not valid hex.
 - Custom metadata from `cf-aig-metadata` becomes span attributes; keys beginning with `gen_ai.` are reserved and not added.
 - Spans carry prompts and completions, so use a trusted collector and put collector credentials in Headers/Secrets Store rather than in code.

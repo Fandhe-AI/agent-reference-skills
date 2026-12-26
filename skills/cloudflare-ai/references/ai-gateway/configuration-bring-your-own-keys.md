@@ -12,7 +12,7 @@ Store provider API keys with Cloudflare (Secrets Store) once and reference them 
 curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/completions \
   -H 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   -H "Content-Type: application/json" \
-  -d '{"model": "gpt-4", "messages": [...]}'
+  -d '{"model": "gpt-6.2-sol", "messages": [...]}'
 ```
 
 Select a non-default stored key with an alias:
@@ -23,7 +23,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
   -H 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   -H 'cf-aig-byok-alias: production' \
   -H "Content-Type: application/json" \
-  -d '{"model": "gpt-4", "messages": [...]}'
+  -d '{"model": "gpt-6.2-sol", "messages": [...]}'
 ```
 
 ## Options / Props
@@ -35,6 +35,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/configuration/bring-your-own-keys/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Key activity (2026-11-06 changelog, https://developers.cloudflare.com/changelog/post/2026-11-06-provider-key-security/; pin 34d908a / fetched 2026-11-14): **Provider Keys** groups keys by provider with masked previews, aliases, and last-used and last-updated dates. A **Key security** section highlights keys whose recorded activity is older than 90 days, for review and deletion after checking dependencies. Usage tracking starts November 2026.
 - Prerequisites: the gateway is authenticated; you have permission to create and deploy secrets in Secrets Store.
 - Dashboard: AI > AI Gateway > gateway > **Provider Keys** > **Add API Key** (provider, key, optional description). AI Gateway creates and names the secret automatically.
