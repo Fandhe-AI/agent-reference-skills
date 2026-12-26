@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-`kubb remove` deletes plugins or parsers from `kubb.config.ts`, after a preview and confirmation, and uninstalls their packages. See [Extension commands](../helpers/cli.md).
+`kubb remove` deletes plugins or parsers from `kubb.config.ts`, after a preview and confirmation, and uninstalls their packages. See [Extension commands](../helpers/cli.md#extension-commands).
 
 ```shell [Usage]
 kubb remove [ids...] [options]
@@ -23,35 +23,9 @@ kubb remove plugin-zod --no-uninstall   # keep the package installed
 │  Uninstalls @kubb/plugin-zod
 ```
 
-## Options / Props
-
-### Arguments
-
-| Argument   | What it does                                                                                                            |
-| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `[ids...]` | The [registry ids](../helpers/cli.md). Without ids, the CLI asks you to pick extensions. |
-
-Several ids are removed in turn, each before the plugins it needs, with its own preview and summary. Other ids keep your order. Answering no keeps that plugin and skips the ids it needs. Ctrl+C or Esc stops the run.
-
-### Options
-
-| Flag             | Default | What it does                                          |
-| ---------------- | ------- | ----------------------------------------------------- |
-| `--config`, `-c` |         | Path to the Kubb config to edit.                      |
-| `--yes`, `-y`    | `false` | Skip the confirmation. Needs an id.                   |
-| `--no-uninstall` |         | Edit the config only and keep the package installed.  |
-| `--dry-run`      | `false` | Show what would be uninstalled or written, then stop. |
-
-## Notes
-
-- Migration (5.40 → 5.42): only a plugin that another plugin lists in `dependencies` blocks removal; being the only provider of a capability no longer does (5.41.6, #5010).
-- Migration (5.11 → 5.20): `kubb remove <id>` and the Studio `--allow-remove` permission were added in 5.13.1 (@kubb/cli, #4431). The 5.13.x changelog (#4435) says `kubb remove` ignores plugins Studio switched off, while the 5.20.0 docs state that it deletes a plugin or parser from the config also when Studio switched it off; both statements are kept as published, and the 5.20.0 docs describe the current behavior
-- Migration (5.20 → 5.40): `kubb remove` takes several ids, and without ids opens a searchable list to pick several installed extensions (5.33.1, @kubb/cli, #4909). Exit code 2 now covers an id that is not `owner/slug` or `slug`, a missing id with `--yes` or outside a terminal, and an unknown flag (5.33.0, #4905).
-- Source: https://kubb.dev/docs/5.x/reference/commands/remove (kubb@5.42.0 docs/5.x/reference/commands/remove.md, retrieved 2026-12-23)
-
 ### Pick extensions
 
-Without ids, `kubb remove` lists installed registry extensions like the [`kubb add` picker](add.md), except adapters and those that ship with `kubb`. Picking nothing ends with `Remove canceled`, and with nothing to pick the summary says `No installed extensions to remove`.
+Without ids, `kubb remove` lists installed registry extensions like the [`kubb add` picker](./add.md#pick-extensions), except adapters and those that ship with `kubb`. Picking nothing ends with `Remove canceled`, and with nothing to pick the summary says `No installed extensions to remove`.
 
 The list needs a terminal. Without ids, `--yes` or a run outside a terminal, such as in CI, exits with code 2.
 
@@ -84,6 +58,32 @@ With several ids, a failing id sets the exit code, and later ids still run.
 - `@kubb/parser-ts`, `@kubb/parser-md`, and `@kubb/plugin-barrel` ship with `kubb`, so they leave the config but stay installed.
 - A package that another config entry still imports stays installed.
 - `kubb remove` also removes a call that Kubb Studio switched off.
+
+## Options / Props
+
+### Arguments
+
+| Argument   | What it does                                                                                                            |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `[ids...]` | The [registry ids](../helpers/cli.md#registry-ids). Without ids, the CLI asks you to [pick extensions](#pick-extensions). |
+
+Several ids are removed in turn, each before the plugins it needs, with its own preview and summary. Other ids keep your order. Answering no keeps that plugin and skips the ids it needs. Ctrl+C or Esc stops the run.
+
+### Options
+
+| Flag             | Default | What it does                                          |
+| ---------------- | ------- | ----------------------------------------------------- |
+| `--config`, `-c` |         | Path to the Kubb config to edit.                      |
+| `--yes`, `-y`    | `false` | Skip the confirmation. Needs an id.                   |
+| `--no-uninstall` |         | Edit the config only and keep the package installed.  |
+| `--dry-run`      | `false` | Show what would be uninstalled or written, then stop. |
+
+## Notes
+
+- Migration (5.40 → 5.42): only a plugin that another plugin lists in `dependencies` blocks removal; being the only provider of a capability no longer does (5.41.6, #5010).
+- Migration (5.11 → 5.20): `kubb remove <id>` and the Studio `--allow-remove` permission were added in 5.13.1 (@kubb/cli, #4431). The 5.13.x changelog (#4435) says `kubb remove` ignores plugins Studio switched off, while the 5.20.0 docs state that it deletes a plugin or parser from the config also when Studio switched it off; both statements are kept as published, and the 5.20.0 docs describe the current behavior
+- Migration (5.20 → 5.40): `kubb remove` takes several ids, and without ids opens a searchable list to pick several installed extensions (5.33.1, @kubb/cli, #4909). Exit code 2 now covers an id that is not `owner/slug` or `slug`, a missing id with `--yes` or outside a terminal, and an unknown flag (5.33.0, #4905).
+- Source: https://kubb.dev/docs/5.x/reference/commands/remove (`docs/5.x/reference/commands/remove.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

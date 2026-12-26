@@ -15,38 +15,11 @@ kubb generate ./petStore.yaml   # this spec instead of the config's
 kubb generate --check           # fail when the output is out of date
 ```
 
-For `--check` in a pipeline, see [Check generated code in CI](../guides/recipes.md).
-
-## Options / Props
-
-### Arguments
-
-| Argument  | What it does                                                                                                                                                     |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `[input]` | Path, URL, or git input (`git+<repo>#<ref>:<path>`) of a Swagger or OpenAPI document. Overrides the config's [`input`](../reference/configuration.md). |
-
-### Options
-
-| Flag                        | Default | What it does                                                                                                     |
-| --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
-| `--config`, `-c <path>`     |         | Path to a config file, such as `./kubb.staging.ts`.                                                              |
-| `--log-level`, `-l <level>` | `info`  | `silent`, `info`, or `verbose`. `verbose` shows plugin timings. `--silent` (`-s`) and `--verbose` are shortcuts. |
-| `--watch`, `-w`             | `false` | Generate again when the local `input` file changes. See Watch mode.                               |
-| `--dry-run`                 | `false` | Preview the run. Writes no files and skips formatting, linting, and `output.postGenerate`.                       |
-| `--check`                   | `false` | Write nothing, and exit with `1` when a generated file is out of date. See Check mode.            |
-| `--force`                   | `false` | Generate, format, and lint even when the run is up to date.                                  |
-| `--no-lockfile`             | `false` | Generate without reading or writing `kubb-lock.json`.                                            |
-
-## Notes
-
-- Migration (5.40 → 5.42): `--reporter`, the JSON report, the `.kubb` log file, and the `reporters` config option were removed; watch mode stops with Ctrl+C instead of the `r` / `q` keys (5.41.6, #5012 / #5010). The run output is a shared timeline of steps, and the live plugin table and progress bar are gone (5.42.0, #5041).
-- Migration (5.20 → 5.40): `--check` (5.26.0, #4787), `kubb-lock.json`, up-to-date skipping, and `--force` (5.27.0, #4791), and `--no-lockfile` (5.27.0, #4802) were added. Terminal output changed to "details → one-line summary → `Finished in`" (5.28.0, #4811). Plain output and the `files` / `versions` of the JSON report for AI agent runs (5.32.0, #4895), and plain output in CI / pipes (5.33.0, #4904). Invalid flags, arguments, and environment variables exit with code 2 (5.33.0, #4905). `adapterOas` validates the spec only when `validate: true` (5.29.3, #4856).
-- Migration (5.20 → 5.40): The camelCase flags (`--logLevel` / `--dryRun`) were removed in 5.34.0 (#4921). Use the kebab-case forms (`--log-level` / `--dry-run`).
-- Source: https://kubb.dev/docs/5.x/reference/commands/generate (kubb@5.42.0 docs/5.x/reference/commands/generate.md, retrieved 2026-12-23)
+For `--check` in a pipeline, see [Check generated code in CI](../guides/recipes.md#check-generated-code-in-ci).
 
 ### Output
 
-In an interactive terminal, Kubb shows a live view and ends with the run summary. In CI, in a pipe, or when an AI coding agent runs Kubb, it prints plain output.
+In an interactive terminal, Kubb shows a live view and ends with the [run summary](#run-summary). In CI, in a pipe, or when an AI coding agent runs Kubb, it prints [plain output](#plain-output).
 
 #### Run summary
 
@@ -58,7 +31,7 @@ In an interactive terminal, Kubb ends with warnings, the next step, and a summar
   Finished in 466ms · ./src/gen · 4 plugins
 ```
 
-- `unchanged` counts files whose content did not change, also when `output.clean` rewrites the folder. `via kubb-lock.json` counts those that match only through `kubb-lock.json`, such as formatted files.
+- `unchanged` counts files whose content did not change, also when `output.clean` rewrites the folder. `via kubb-lock.json` counts those that match only through [`kubb-lock.json`](#kubb-lockjson), such as formatted files.
 - `added`, `modified`, and `deleted` compare with the disk before the run. Only kinds that happened appear, and custom storage drivers leave the line out.
 - `+312 −47` counts lines by content, so a line moved inside a file counts as neither.
 - With `--dry-run`, the verdict starts with `◇ Dry run:`, counts the files that would change, and ends with "Nothing was written."
@@ -108,7 +81,7 @@ error KUBB_REF_NOT_FOUND: Could not find a definition for #/components/schemas/P
 ✗ 2 files out of date · 70 up to date (68 via kubb-lock.json)
 ```
 
-A file is up to date when it holds the generated text, or when `kubb-lock.json` lists it with hashes matching the generated text and the disk. The check needs the lockfile only with `output.format`, `output.lint`, or `output.postGenerate`.
+A file is up to date when it holds the generated text, or when [`kubb-lock.json`](#kubb-lockjson) lists it with hashes matching the generated text and the disk. The check needs the lockfile only with `output.format`, `output.lint`, or `output.postGenerate`.
 
 - A `deleted` file is one Kubb no longer generates, shown only with [`output.clean`](../reference/configuration.md).
 - Warnings, such as a missing `kubb-lock.json`, come before the verdict. In plain output, the first line holds it: `✗ kubb generate --check: 3 files out of date · 412ms`.
@@ -131,7 +104,7 @@ One failing config does not stop the others.
 
 #### Up-to-date runs
 
-When nothing it reads changed since the last run, `kubb generate` skips the build, prints `kubb-lock.json is up to date, generation is skipped. Use --force to generate anyway.` (in plain output, a line starting `✓ kubb generate · up to date`), and exits with `0`. A run is up to date when these match `kubb-lock.json`:
+When nothing it reads changed since the last run, `kubb generate` skips the build, prints `kubb-lock.json is up to date, generation is skipped. Use --force to generate anyway.` (in plain output, a line starting `✓ kubb generate · up to date`), and exits with `0`. A run is up to date when these match [`kubb-lock.json`](#kubb-lockjson):
 
 - The config, with the source of every function in it.
 - The spec and every local `$ref` file.
@@ -141,11 +114,11 @@ When nothing it reads changed since the last run, `kubb generate` skips the buil
 Kubb always generates for a URL or git input, a spec that references a URL, an adapter that does not list the files it read, no `package.json` in or above `root`, `output.postGenerate`, a storage other than `fs`, or `--watch`, `--check`, or `--dry-run`. Such a run still skips `output.format` and `output.lint` when nothing changed, unless `--force` is passed.
 
 > [!WARNING]
-> Kubb misses changes to files the config imports, such as a helper module or a local plugin under the same version, and to formatter or linter config files. Run `kubb generate --force` after editing one.
+> Kubb misses changes to files the config imports, such as a helper module or a local plugin under the same version, to formatter or linter config files, and to a value a config function captured, such as a macro's argument. Run `kubb generate --force` after editing one.
 
 #### `kubb-lock.json`
 
-Every run that writes files writes `kubb-lock.json` to `root`. Commit it with the generated files, and do not edit it: after a merge conflict, run `kubb generate`. `--check` and `--dry-run` read it, so they work on a fresh checkout without a formatter. Without it, `--check` reports formatted files as out of date. [Keep generated diffs reviewable](../guides/recipes.md) collapses it in pull requests.
+Every run that writes files writes `kubb-lock.json` to `root`. Commit it with the generated files, and do not edit it: after a merge conflict, run `kubb generate`. `--check` and `--dry-run` read it, so they work on a fresh checkout without a formatter. Without it, `--check` reports formatted files as out of date. [Keep generated diffs reviewable](../guides/recipes.md#keep-generated-diffs-reviewable) collapses it in pull requests.
 
 | Field                   | Value                                                                                                                                                                                         |
 | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -160,6 +133,33 @@ Hashes count line endings as `\n`.
 #### Generate without `kubb-lock.json`
 
 `--no-lockfile` neither reads nor writes `kubb-lock.json`, and leaves an existing one as it is. Every run generates, formats, and lints, and rewrites formatted files. `--check` and `--dry-run` count a file as unchanged only when it holds the generated text, so with `output.format`, `output.lint`, or `output.postGenerate`, `--check --no-lockfile` usually exits with `1`.
+
+## Options / Props
+
+### Arguments
+
+| Argument  | What it does                                                                                                                                                     |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[input]` | Path, URL, or git input (`git+<repo>#<ref>:<path>`) of a Swagger or OpenAPI document. Overrides the config's [`input`](../reference/configuration.md). |
+
+### Options
+
+| Flag                        | Default | What it does                                                                                                     |
+| --------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| `--config`, `-c <path>`     |         | Path to a config file, such as `./kubb.staging.ts`.                                                              |
+| `--log-level`, `-l <level>` | `info`  | `silent`, `info`, or `verbose`. `verbose` shows plugin timings. `--silent` (`-s`) and `--verbose` are shortcuts. |
+| `--watch`, `-w`             | `false` | Generate again when the local `input` file changes. See [Watch mode](#watch-mode).                               |
+| `--dry-run`                 | `false` | Preview the run. Writes no files and skips formatting, linting, and `output.postGenerate`.                       |
+| `--check`                   | `false` | Write nothing, and exit with `1` when a generated file is out of date. See [Check mode](#check-mode).            |
+| `--force`                   | `false` | Generate, format, and lint even when the run is [up to date](#up-to-date-runs).                                  |
+| `--no-lockfile`             | `false` | Generate without reading or writing [`kubb-lock.json`](#generate-without-kubb-lockjson).                                            |
+
+## Notes
+
+- Migration (5.40 → 5.42): `--reporter`, the JSON report, the `.kubb` log file, and the `reporters` config option were removed; watch mode stops with Ctrl+C instead of the `r` / `q` keys (5.41.6, #5012 / #5010). The run output is a shared timeline of steps, and the live plugin table and progress bar are gone (5.42.0, #5041).
+- Migration (5.20 → 5.40): `--check` (5.26.0, #4787), `kubb-lock.json`, up-to-date skipping, and `--force` (5.27.0, #4791), and `--no-lockfile` (5.27.0, #4802) were added. Terminal output changed to "details → one-line summary → `Finished in`" (5.28.0, #4811). Plain output and the `files` / `versions` of the JSON report for AI agent runs (5.32.0, #4895), and plain output in CI / pipes (5.33.0, #4904). Invalid flags, arguments, and environment variables exit with code 2 (5.33.0, #4905). `adapterOas` validates the spec only when `validate: true` (5.29.3, #4856).
+- Migration (5.20 → 5.40): The camelCase flags (`--logLevel` / `--dryRun`) were removed in 5.34.0 (#4921). Use the kebab-case forms (`--log-level` / `--dry-run`).
+- Source: https://kubb.dev/docs/5.x/reference/commands/generate (`docs/5.x/reference/commands/generate.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

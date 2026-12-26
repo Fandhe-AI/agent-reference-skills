@@ -2,11 +2,27 @@
 
 ## Signature / Usage
 
-`kubb studio` connects a project to [Kubb Studio](https://kubb.studio) as a runner and publishes builds. The CLI generates locally and sends Studio progress, file paths, and what the permissions allow. See [Connect a project to Kubb Studio](../integrations/studio.md) for a walkthrough.
+`kubb studio` connects a project to [Kubb Studio](https://kubb.studio) as a runner and publishes builds. The CLI generates locally and sends Studio progress, file paths, and what the [permissions](#permissions) allow. See [Connect a project to Kubb Studio](https://kubb.studio/docs/runners/connect-a-project) for a walkthrough.
 
 ```shell [Usage]
 kubb studio [action] [options]
 ```
+
+### Actions
+
+Without an action, `kubb studio` runs `run`.
+
+| Action        | What it does                                                                                       |
+| ------------- | -------------------------------------------------------------------------------------------------- |
+| `start`       | Pairs when needed, then connects in the [background](#background-connection), like `docker start`. |
+| `run`         | Like `start`, but stays in the terminal, like `docker run`.                                        |
+| `stop`        | Stops the background worker and keeps its pairing.                                                 |
+| `pair`        | Pairs again without connecting. Saved permissions carry over only for the same runner and URL.     |
+| `unpair`      | Stops the worker and forgets this project's token.                                                 |
+| `list`        | Lists every paired project on this machine.                                                        |
+| `permissions` | Changes saved permissions without pairing again. Needs an interactive terminal.                    |
+| `build`       | Generates, packs, and uploads a [build](#build), then exits.                                       |
+| `push`        | Sends an OpenAPI spec to a connected runner, which saves it and generates. See [Push](#push).      |
 
 ### Examples
 
@@ -15,50 +31,6 @@ kubb studio start --allow-read --allow-write   # pair if needed, connect in the 
 KUBB_TOKEN=<api-key> kubb studio push ./openapi.yaml --runner <runner>
 ```
 
-## Options / Props
-
-### Actions
-
-Without an action, `kubb studio` runs `run`.
-
-| Action        | What it does                                                                                       |
-| ------------- | -------------------------------------------------------------------------------------------------- |
-| `start`       | Pairs when needed, then connects in the background, like `docker start`. |
-| `run`         | Like `start`, but stays in the terminal, like `docker run`.                                        |
-| `stop`        | Stops the background worker and keeps its pairing.                                                 |
-| `pair`        | Pairs again without connecting. Saved permissions carry over only for the same runner and URL.     |
-| `unpair`      | Stops the worker and forgets this project's token.                                                 |
-| `list`        | Lists every paired project on this machine.                                                        |
-| `permissions` | Changes saved permissions without pairing again. Needs an interactive terminal.                    |
-| `build`       | Generates, packs, and uploads a build, then exits.                                       |
-| `push`        | Sends an OpenAPI spec to a connected runner, which saves it and generates. See Push.      |
-
-### Options
-
-`start`, `run`, and `pair` take the connection and permission flags. `build` and `push` take `--config`, `--url`, `--log-level`, and their own flags. The other actions take none.
-
-#### Connection
-
-| Flag                        | Default                                                        | What it does                                                         |
-| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `--attach`, `-a`            |                                                                | `start` only. Stays in this terminal.                                |
-| `--detach`, `-d`            |                                                                | `run` only. Starts the background worker.                            |
-| `--config`, `-c <path>`     |                                                                | Config file path, such as `./kubb.staging.ts`                        |
-| `--url <url>`               | The Studio the project paired with, else `https://kubb.studio` | Plain `http://` works only for `localhost`, `127.0.0.1`, or `[::1]`. |
-| `--no-open`                 |                                                                | Skips opening the approval page.                                     |
-| `--log-level`, `-l <level>` | `info`                                                         | `silent`, `info`, or `verbose`                                       |
-
-#### Permissions
-
-Each `--allow-*` flag grants one permission and is off by default. [Permissions](../reference/permissions.md) lists every flag and how to turn one off.
-
-## Notes
-
-- Migration (5.40 → 5.42): the deprecated `--allow-install` / `--allow-save-input` / `--allow-read-ast` flags were removed (use `--allow-add` / `--allow-input-edit` / `--allow-read-input`, 5.41.6, #5010). `kubb studio build` prints `Use` and `Latest` install commands and `--json` adds `versionUrl` (5.41.0, #4979). The pairing code comes from the `kubb_start_runner` MCP tool, which replaced `kubb_pair_runner` (5.41.6, #5013).
-- The official link `https://kubb.studio/docs/ai/claude#tools` is not in the kubb.studio sitemap and returns a generic page; the tool reference is in [Connect Claude to Kubb Studio](../ai/studio.md).
-- Migration (5.20 → 5.40): `login` / `logout` became `pair` / `unpair` (5.34.0, #4912). `connect` was replaced by `run` (terminal) and `start` (background, prints the runner ID) (#4912). `snapshot` does not take `--token` and uses `KUBB_TOKEN` (5.34.0, #4921). The 5.40.0 docs and source (`packages/cli/src/commands/studio/`) have `build` / `push` / `list` and no `snapshot` / `status`, but the rename of `snapshot` to `build` and the removal of `status` are not recorded in the changelog (through 5.34.0) (not confirmed officially). `--allow-file-refs` was removed and replaced by `security: { read: { allow: ['../shared-schemas'] } }` in the config (5.29.0, #4842). `KUBB_AGENT_MAX_GENERATIONS` became `KUBB_RUNNER_MAX_GENERATIONS` (5.34.0, #4918). `kubb studio` remembers the project by the config folder and uses the same pairing when run from a subfolder (5.29.0, #4834). With `KUBB_STUDIO_PAIRING_CODE`, an MCP client pairs with the code without approval (5.28.2, #4815). `kubb studio snapshot` sent the GitHub Actions repository and PR and waited until the snapshot was saved (5.30.0, #4873).
-- Source: https://kubb.dev/docs/5.x/reference/commands/studio (kubb@5.42.0 docs/5.x/reference/commands/studio.md, retrieved 2026-12-23)
-
 ### Pairing
 
 When the project has no pairing, `start` shows a pairing code and opens the approval page in Studio. Approve the code before it expires. The CLI copies it with `pbcopy`, `clip.exe`, `xclip`, or `wl-copy` when one is available, then asks which permissions to grant and connects.
@@ -66,7 +38,7 @@ When the project has no pairing, `start` shows a pairing code and opens the appr
 - Permission prompts start unchecked, and the answers are saved per project folder.
 - Each run logs its time, command, requester, and result.
 - In an attached session, `b` moves the connection to the background worker.
-- In CI, the CLI refuses a browser pairing and needs stored credentials, a pairing code, or `build`.
+- In CI, the CLI refuses a browser pairing and needs stored credentials, a [pairing code](#pair-with-a-code), or [`build`](#build).
 
 #### Pair with a code
 
@@ -97,7 +69,7 @@ Run `start` and `stop` inside the project folder. `start` prints the worker log 
 - The worker survives a closed terminal and retries temporary failures. Restart it after a crash or reboot.
 - At `authentication required`, run `kubb studio pair`, then `kubb studio start`.
 - To change the URL or config, or add permissions, restart the worker with new flags. Flags only add: to remove a permission, run `kubb studio permissions`, then restart without its flag.
-- The worker listens on a loopback port derived from the project folder. When that port is taken, set [`KUBB_STUDIO_CONTROL_PORT`](../helpers/cli.md).
+- The worker listens on a loopback port derived from the project folder. When that port is taken, set [`KUBB_STUDIO_CONTROL_PORT`](../helpers/cli.md#environment-variables).
 - Studio can stop a runner from the runner page, the `kubb_stop_runner` MCP tool, or `POST /api/runners/{id}/stop`. The runner keeps its pairing. This needs Kubb 5.34.0 or later.
 
 `kubb studio list` shows one row per paired project, from any folder:
@@ -111,18 +83,18 @@ A `-` marks an unknown value, such as the folder of a project paired before Kubb
 
 ### Build
 
-`build` generates like `kubb generate`, runs the formatter, the linter, and `output.postGenerate`, then uploads the package and exits. It signs in with the project's CI token in `KUBB_TOKEN`, locally too, and the build goes to that project. [Publish Kubb Studio builds from CI](../integrations/ci.md) covers the setup.
+`build` generates like `kubb generate`, runs the formatter, the linter, and `output.postGenerate`, then uploads the package and exits. It signs in with the project's CI token in `KUBB_TOKEN`, locally too, and the build goes to that project. [Publish Kubb Studio builds from CI](https://kubb.studio/docs/builds/publish-from-ci) covers the setup.
 
 > [!IMPORTANT]
 > `build` compiles the package with `@kubb/build`. Add it with `npm i -D @kubb/build`, at the same version as `kubb`.
 
 | Flag                          | Default  | What it does                                                                                                             |
 | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `--id <id>`                   | Detected | Stable CI runner identity                                                                         |
+| `--id <id>`                   | Detected | Stable [CI runner identity](#ci-runner-identity)                                                                         |
 | `--base-id <id>`              | Detected | Another CI runner's `--id` to also compare with, such as the base branch's                                               |
 | `--package-version <version>` |          | Exact version. It must be valid semver, new, and higher than the last release. A prerelease such as `2.0.0-beta.1` works |
 | `--bump <part>`               |          | `patch`, `minor`, or `major`: raises the last release                                                                    |
-| `--json`                      | `false`  | Prints the result as one JSON object                                                                    |
+| `--json`                      | `false`  | Prints the [result](#build-output) as one JSON object                                                                    |
 
 Studio names the package after the project. Tarballs over 50 MB are refused. The version is the first of:
 
@@ -212,12 +184,39 @@ On connect, the runner reports each extension with a valid `kubb-extension.json`
 
 #### Studio credentials
 
-Credentials, worker state, and the worker log live in [`KUBB_HOME`](../helpers/cli.md), `~/.kubb` by default. A worker log that reaches 1 MiB moves to `worker.log.1`.
+Credentials, worker state, and the worker log live in [`KUBB_HOME`](../helpers/cli.md#environment-variables), `~/.kubb` by default. A worker log that reaches 1 MiB moves to `worker.log.1`.
 
 - The CLI keeps one pairing per project: the folder of the Kubb config found like `kubb generate` does, or else the current folder.
 - A connected CLI renews its token daily, so it does not pair again.
 - Pairing also creates a key that never leaves the machine. It goes in the system keychain (macOS Keychain, Windows Credential Manager, or Secret Service on Linux), or next to the token when no keychain allows access, such as in CI or a container. `kubb studio pair` adds one to a project paired with an earlier release.
 - `stop` waits for a running generation to clean up. An interrupted run does not start again.
+
+## Options / Props
+
+### Options
+
+`start`, `run`, and `pair` take the connection and permission flags. `build` and `push` take `--config`, `--url`, `--log-level`, and their own flags. The other actions take none.
+
+#### Connection
+
+| Flag                        | Default                                                        | What it does                                                         |
+| --------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `--attach`, `-a`            |                                                                | `start` only. Stays in this terminal.                                |
+| `--detach`, `-d`            |                                                                | `run` only. Starts the background worker.                            |
+| `--config`, `-c <path>`     |                                                                | Config file path, such as `./kubb.staging.ts`                        |
+| `--url <url>`               | The Studio the project paired with, else `https://kubb.studio` | Plain `http://` works only for `localhost`, `127.0.0.1`, or `[::1]`. |
+| `--no-open`                 |                                                                | Skips opening the approval page.                                     |
+| `--log-level`, `-l <level>` | `info`                                                         | `silent`, `info`, or `verbose`                                       |
+
+#### Permissions
+
+Each `--allow-*` flag grants one permission and is off by default. [Permissions](https://kubb.studio/docs/runners/permissions) lists every flag and how to turn one off.
+
+## Notes
+
+- Migration (5.40 → 5.42): the deprecated `--allow-install` / `--allow-save-input` / `--allow-read-ast` flags were removed (use `--allow-add` / `--allow-input-edit` / `--allow-read-input`, 5.41.6, #5010). `kubb studio build` prints `Use` and `Latest` install commands and `--json` adds `versionUrl` (5.41.0, #4979). The pairing code comes from the `kubb_start_runner` MCP tool, which replaced `kubb_pair_runner` (5.41.6, #5013).
+- Migration (5.20 → 5.40): `login` / `logout` became `pair` / `unpair` (5.34.0, #4912). `connect` was replaced by `run` (terminal) and `start` (background, prints the runner ID) (#4912). `snapshot` does not take `--token` and uses `KUBB_TOKEN` (5.34.0, #4921). The 5.40.0 docs and source (`packages/cli/src/commands/studio/`) have `build` / `push` / `list` and no `snapshot` / `status`, but the rename of `snapshot` to `build` and the removal of `status` are not recorded in the changelog (through 5.34.0) (not confirmed officially). `--allow-file-refs` was removed and replaced by `security: { read: { allow: ['../shared-schemas'] } }` in the config (5.29.0, #4842). `KUBB_AGENT_MAX_GENERATIONS` became `KUBB_RUNNER_MAX_GENERATIONS` (5.34.0, #4918). `kubb studio` remembers the project by the config folder and uses the same pairing when run from a subfolder (5.29.0, #4834). With `KUBB_STUDIO_PAIRING_CODE`, an MCP client pairs with the code without approval (5.28.2, #4815). `kubb studio snapshot` sent the GitHub Actions repository and PR and waited until the snapshot was saved (5.30.0, #4873).
+- Source: https://kubb.dev/docs/5.x/reference/commands/studio (`docs/5.x/reference/commands/studio.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 
