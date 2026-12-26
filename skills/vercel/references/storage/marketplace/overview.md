@@ -55,6 +55,12 @@ After installation, from the Vercel dashboard you can:
 - Browse and query databases (supported Postgres providers)
 - Transfer resources to another team
 
+Members open the provider's dashboard through Vercel SSO with one of two roles: `ADMIN` (Owner or Member role, or the Integration Manager permission) or `USER` (everyone else). Uninstalling an integration removes all associated products and their data.
+
+## Connection Names
+
+When connecting several resources of the same type to one project, or to avoid naming conflicts, set a **Connection Name** (resource > **Projects** > **Connect Project**). It prefixes every variable with an underscore separator, for example `DB1` turns `PGHOST` into `DB1_PGHOST`. Names start with an uppercase letter and contain only uppercase letters, numbers and single underscores. A project can't connect two resources of the same product with the same connection name in the same environment.
+
 ## Database Browser (Supported Postgres Providers)
 
 Available for: AWS Aurora Postgres, Neon, Prisma Postgres, Supabase.
@@ -114,7 +120,7 @@ Repeat `--environment` to connect more environments. If you omit the option, the
 
 ## Transferring Resources
 
-Transfer a Marketplace resource to another team from the resource's **Settings** page. See Vercel docs: [Transfer a resource to another team](https://vercel.com/docs/integrations/install-an-integration/product-integration#transfer-a-resource-to-another-team).
+Transfer a Marketplace resource to another team from the resource's **Settings** page (integrations that support transfers). You must be an Owner or Member on both teams, the destination team must already have the integration installed, and all projects must be disconnected first. The transfer is not reversible; the destination team is billed from then on. See Vercel docs: [Transfer a resource to another team](https://vercel.com/docs/integrations/install-an-integration/product-integration#transfer-a-resource-to-another-team).
 
 ## Notes
 
@@ -122,6 +128,7 @@ Transfer a Marketplace resource to another team from the resource's **Settings**
 - Marketplace storage integrations are available on all plans.
 - Redis integrations in the database browser: Redis and Upstash for Redis. Postgres browser: AWS Aurora Postgres, Neon, Prisma Postgres, Supabase. Owner permissions are required.
 - Source: https://vercel.com/docs/marketplace-storage (fetched 2026-11-14)
+- Source: https://vercel.com/docs/integrations/install-an-integration/product-integration (fetched 2026-12-26; connection names, transfer conditions, SSO roles, uninstall)
 
 ## Related
 

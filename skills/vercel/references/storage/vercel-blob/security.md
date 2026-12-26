@@ -4,14 +4,18 @@ How a Vercel Blob store is secured: private vs public storage, enforced headers,
 
 ## Signature / Usage
 
-Enable the firewall for a store:
+Set up a custom firewall for a store:
 
 ```text
 1. Dashboard > your Blob store > Settings tab
-2. Firewall section > "Protect your store" > "Enable firewall"
+2. Firewall section > "Set Up Custom Firewall", then confirm
 ```
 
-This connects the store to `vercel-blob-default-project`, a Vercel-managed project holding the firewall rules for your team's Blob stores. The project is team-wide, so other stores that enable firewall protection reuse it and share its rules. After enabling, Vercel redirects to the project's firewall page where you create rules. Later updates: store Settings tab > "Configure firewall".
+This creates (or reuses) `vercel-blob-default-project`, a Vercel-managed project holding the custom firewall configuration for your team's Blob stores. The project is team-wide, so other stores that use it share its rules. Pausing system mitigations on `vercel-blob-default-project` also pauses them for every store that uses it. After setup, Vercel redirects to the project's firewall page where you create rules. Later updates: store Settings tab > "Configure Firewall". To remove it, select "Remove Custom Firewall" on the Settings tab; system mitigations stay on and the project and configuration are kept.
+
+## Client upload routes must authenticate users
+
+Before authorizing a client upload, check the user's session and permission for the requested pathname; otherwise anyone could upload to the store through the route. With `handleUpload` the checks belong in `onBeforeGenerateToken`; with `handleUploadPresigned`, in `getSignedToken`.
 
 ## Private storage
 
@@ -41,7 +45,7 @@ Vercel Blob is protected by the platform-wide firewall (DDoS mitigation, blockin
 - Code that calls the SDK without a `token` option needs no change for the OIDC migration; an explicit `token: process.env.BLOB_READ_WRITE_TOKEN` always wins over OIDC and must be removed before revoking. With a custom environment variable prefix the new variables use that prefix (e.g. `MY_PREFIX_STORE_ID`); the SDK only reads `BLOB_STORE_ID` automatically, so pass `storeId: process.env.MY_PREFIX_STORE_ID` in each call
 - `handleUpload` needs the read-write token to sign client tokens: switch to `handleUploadPresigned` (works with OIDC) before revoking the token
 - The OWASP core ruleset is not supported for Blob stores.
-- Source: https://vercel.com/docs/vercel-blob/security (fetched 2026-11-14)
+- Source: https://vercel.com/docs/vercel-blob/security (fetched 2026-12-26)
 
 ### Migrate from a Read-Write Token to OIDC
 

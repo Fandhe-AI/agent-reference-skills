@@ -79,7 +79,7 @@ on:
 - Commit status: each deployed project gets a GitHub Commit Status per commit (success, failure, or skipped). Monorepos can enable a consolidated commit status and mark projects as soft failures so they don't block merges; configure both in the project's **Git** settings. Bot comments cannot be silenced for specific branches only.
 - With a new push to a branch while a build is running, the current build completes, queued commits wait, and only the latest queued commit is built (others are cancelled).
 - `repository_dispatch` only triggers a workflow if the workflow file exists on the default branch; add a `workflow_dispatch` trigger to test before merging. Event types: `vercel.deployment.ready`, `.success`, `.error`, `.canceled`, `.ignored` (ignored build script), `.skipped` (automatic deployment skipping in monorepos), `.pending`, `.failed`, `.promoted`.
-- Source: https://vercel.com/docs/git/vercel-for-github (fetched 2026-11-14)
+- Source: https://vercel.com/docs/git/vercel-for-github (fetched 2026-12-26)
 - Fork PRs require authorization from a team member before deploying (disable with **Git Fork Protection** toggle).
 
 ## Select Turbo for One Deployment
@@ -97,6 +97,12 @@ git commit -m "Test this change with Turbo" \
 ## repository_dispatch Events
 
 Vercel sends `repository_dispatch` events to GitHub when deployment status changes (e.g. `vercel.deployment.success`); the JSON `client_payload` carries deployment details such as `url` and `environment` (read via `github.event.client_payload.url`). When migrating from `deployment_status`, trigger the workflow on `repository_dispatch` with the `vercel.deployment.success` type and take the URL from `client_payload`.
+
+## GitHub IP Allow Lists
+
+With an IP allow list, GitHub rejects Vercel's API requests. To keep it on, build and deploy from GitHub Actions instead of the Git integration (`vercel build` + `vercel deploy --prebuilt`); Vercel then doesn't need to call the GitHub API. On Enterprise, contact the Vercel account representative about using the integration with an allow list.
+
+In workflows triggered by `repository_dispatch` (e.g. e2e tests), check out the deployed commit with `ref: ${{ github.event.client_payload.git.sha }}`.
 
 ## `github.silent`
 

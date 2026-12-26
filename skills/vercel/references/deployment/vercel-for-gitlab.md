@@ -59,8 +59,9 @@ Same set as GitHub integration. Key variables:
 ## Notes
 
 - Bot comments on MRs and commits can be silenced in **Project Settings → Git → Connected Git Repository**.
-- In GitLab, a merge pipeline can fail while the branch pipeline succeeds, allowing MRs to merge with failing tests. Use Vercel CLI to deploy to avoid this GitLab issue.
+- If you run both branch and merge request pipelines, check the results of each before merging. Use GitLab job rules to run the tests that must pass in the same pipeline as the deployment.
 - Self-Managed GitLab uses `vercel build` + `vercel deploy --prebuilt` via GitLab Pipelines.
+- Source: https://vercel.com/docs/git/vercel-for-gitlab (fetched 2026-12-26)
 
 ## Related
 

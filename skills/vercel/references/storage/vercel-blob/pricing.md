@@ -27,7 +27,7 @@
 
 | Plan | Simple Ops | Advanced Ops |
 |------|-----------|--------------|
-| Hobby | 1,200/min (20/s) | 900/min (15/s) |
+| Hobby | 1,200/min (20/s) | 1,500/min (25/s) |
 | Pro | 7,200/min (120/s) | 4,500/min (75/s) |
 | Enterprise | 9,000/min (150/s) | 7,500/min (125/s) |
 
@@ -39,7 +39,7 @@ Batch deletes count one operation per blob deleted.
 |-------|-------|
 | Max file size | 5 TB |
 | Max cached blob size | 512 MB |
-| Server upload body | 4.5 MB |
+| Server upload body | 4.5 MB default (20 MiB Public Beta) |
 
 Blobs > 512 MB are never cached: every access is a cache MISS (Simple Operation + Fast Origin Transfer charged every time).
 
@@ -83,7 +83,7 @@ Monthly credit allocation; on-demand billing after credits are consumed. Support
 - Private delivery: Function-to-store fetch pays Blob Data Transfer + Fast Origin Transfer (cache miss), Function-to-browser pays Fast Data Transfer + Fast Origin Transfer; public delivery pays Blob Data Transfer + Fast Origin Transfer (cache miss). Blob Data Transfer is 3x more cost-efficient than Fast Data Transfer on average
 - Enterprise: custom pricing through your account team. Usage is also visible under Observability in the dashboard
 - The pricing example follows the official page, which applies no included-usage deductions (an earlier version of this page subtracted them)
-- Source: https://vercel.com/docs/vercel-blob/usage-and-pricing (fetched 2026-11-14)
+- Source: https://vercel.com/docs/vercel-blob/usage-and-pricing (fetched 2026-12-26)
 - Multipart uploads: 1 op to start + 1 op per part + 1 op to complete
 - Client uploads: no data transfer charges for the upload itself
 

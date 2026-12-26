@@ -5,7 +5,7 @@ Vercel for Bitbucket automatically deploys Bitbucket projects, provides Preview 
 ## Signature / Usage
 
 ```bash
-# Self-hosted (Bitbucket Data Center): use Bitbucket Pipelines
+# Without the Git integration (Bitbucket Pipelines, or a CI server for Data Center)
 vercel build              # build without exposing source to Vercel
 vercel deploy --prebuilt  # upload .vercel/output to Vercel
 ```
@@ -15,7 +15,7 @@ vercel deploy --prebuilt  # upload .vercel/output to Vercel
 | Product | Notes |
 |---------|-------|
 | Bitbucket Free / Standard / Premium | Full native integration |
-| Bitbucket Data Center (Self-Hosted) | Via Bitbucket Pipelines |
+| Bitbucket Data Center (Self-Hosted) | Via Vercel CLI on a CI server |
 
 ## Bitbucket Permissions Required
 
@@ -49,8 +49,10 @@ vercel deploy --prebuilt  # upload .vercel/output to Vercel
 ## Notes
 
 - Bot comments on PRs and commits can be silenced in **Project Settings → Git → Connected Git Repository**.
-- Bitbucket Data Center (self-hosted) uses `vercel build` + `vercel deploy --prebuilt` via Bitbucket Pipelines.
+- Bitbucket Cloud can deploy previews and production builds from `bitbucket-pipelines.yml` without the Git integration: build with `vercel build`, then `vercel deploy --prebuilt`.
+- For Bitbucket Data Center (self-hosted), run the CLI commands on a CI server that can reach the repository.
 - Bitbucket's "production branch" setting is used as a fallback when `main` and `master` branches don't exist.
+- Source: https://vercel.com/docs/git/vercel-for-bitbucket (fetched 2026-12-26)
 
 ## System Environment Variables
 

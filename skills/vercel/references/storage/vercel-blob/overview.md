@@ -37,7 +37,7 @@ Connected projects authenticate with OpenID Connect (OIDC) by default. When you 
 | `VERCEL_OIDC_TOKEN` | Short-lived OIDC token issued and rotated by Vercel; refreshed automatically after `vercel env pull` using your Vercel CLI credentials |
 | `BLOB_WEBHOOK_PUBLIC_KEY` | Public key the SDK uses to verify webhook callbacks signed by Vercel Blob. A public value, not a secret |
 
-`BLOB_READ_WRITE_TOKEN` is a long-lived static token added when you create a store and is a fallback: OIDC takes precedence when its environment variables are present. Use the read-write token only when your code runs outside Vercel (CI job, another host) or when you generate client tokens for browser uploads.
+`BLOB_READ_WRITE_TOKEN` is a long-lived static token and is a fallback: OIDC takes precedence when its environment variables are present. `vercel blob create-store` adds it when it connects the store; the dashboard adds it to a connected project only if you select **Add a read-write token env var to this connection**. Use the read-write token only when your code runs outside Vercel (CI job, another host) or when you generate client tokens for browser uploads.
 
 The SDK resolves credentials in this order:
 
@@ -63,7 +63,9 @@ The SDK resolves credentials in this order:
 |-------|-------|
 | Max file size | 5 TB |
 | Cache size limit | 512 MB per blob |
-| Server upload body limit | 4.5 MB (use client uploads for larger) |
+| Server upload body limit | 4.5 MB default (20 MiB Public Beta, see [limitations.md](../../functions/limitations.md)); use client uploads for larger |
+
+A `413 FUNCTION_PAYLOAD_TOO_LARGE` on upload means the file goes through a Vercel Function: switch to a client upload, and for large files set `multipart: true` on `upload()` / `put()` (multipart only on the server still sends the whole request through the function).
 
 ## Notes
 
@@ -83,7 +85,7 @@ The SDK resolves credentials in this order:
 - Control characters in a pathname are not supported (returned pathnames and URLs may not match the stored blob)
 - Pathname sorting is lexicographic, not by creation date (`file10.txt` sorts before `file2.txt`); put timestamps in pathnames to sort by date
 - eve agent memory: eve's built-in `fileMemory()` provider persists preferences in a private Blob store (`eve add memory/file`); see https://vercel.com/docs/vercel-blob (fetched 2026-11-14)
-- Source: https://vercel.com/docs/vercel-blob (fetched 2026-11-14)
+- Source: https://vercel.com/docs/vercel-blob (fetched 2026-12-26)
 
 ## Related
 
