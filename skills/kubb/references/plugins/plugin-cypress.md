@@ -33,13 +33,13 @@ export default defineConfig({
   output: { path: './src/gen' },
   adapter: adapterOas({ contentType: 'application/json', integerType: 'number' }),
   plugins: [
-    pluginTs(),
+    pluginTs({ operations: 'export' }),
     pluginCypress({ output: { path: 'cypress', mode: 'directory' } }),
   ],
 })
 ```
 
-Adapted (not in the official docs): the type imports from `../types/GetPetById` assume `pluginTs({ operations: 'export' })`; with the default `'inline'`, `@kubb/plugin-ts` writes only schema types and consumers print operation types inline.
+Adapted (not in the official docs): the config passes `operations: 'export'` to `pluginTs()` (the official config omits it); the generated helper imports its types from `../types/GetPetById`, which `@kubb/plugin-ts` does not write with the default `'inline'`.
 
 ```typescript [src/gen/cypress/getPetById.ts]
 import type { GetPetByIdOptions, GetPetByIdResponse } from '../types/GetPetById'
@@ -101,7 +101,7 @@ Base URL that Kubb writes into each helper's request URL, so it needs no runtime
 - Migration (5.5.12 → 5.5.15): the CHANGELOG records no option change for this plugin (dependency and Kubb updates, docs).
 - Carried over from the previous revision of this page (`@kubb/plugin-cypress@5.5.12`), not re-checked against the current docs: The Petstore spec declares both JSON and XML for most responses, so keep JSON with `contentType`. Without it, the response body is typed `Pet \| string`. An `int64` such as `petId` is `bigint` (for example `1n`) with the default adapter, but `number` with `integerType: 'number'`
 - Carried over from the previous revision of this page (`@kubb/plugin-cypress@5.5.12`), not re-checked against the current docs: `baseURL` is the value Kubb writes into each helper's request URL, so no runtime configuration is needed. The adapter's server URL is not used (5.5.12 docs)
-- Adapted (not in the official docs): the type imports from `../types/GetPetById` assume `pluginTs({ operations: 'export' })`; with the default `'inline'`, `@kubb/plugin-ts` writes only schema types and consumers print operation types inline
+- Adapted (not in the official docs): the config passes `operations: 'export'` to `pluginTs()` (the official config omits it); the generated helper imports its types from `../types/GetPetById`, which `@kubb/plugin-ts` does not write with the default `'inline'`
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-cypress/overview (`packages/plugin-cypress/docs/overview.md` of `@kubb/plugin-cypress@5.5.15`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-cypress/options (`packages/plugin-cypress/docs/options.md` of `@kubb/plugin-cypress@5.5.15`, retrieved 2026-12-26)
 
