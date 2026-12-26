@@ -47,11 +47,12 @@ Transcript mode keys (Antigravity CLI `v1.5.19` and later; press Esc twice on an
 - `/compact` summarizes the conversation into a checkpoint; text after it (for example, `/compact Now add unit tests for the new handler`) compacts then continues. Run `/context` afterward to inspect token breakdown.
 - Saved-conversation housekeeping (`agy conversations list|clean|compact`) is in conversations-subcommand.md.
 - Available on: Antigravity CLI.
-- To monitor multiple parallel sessions side by side, search full conversation text, and keep work running after you close a terminal, use Agent View (`agy agentview`, `v1.6.0+`; see agent-view.md).
+- To monitor multiple parallel sessions side by side, search full conversation text, and keep work running after you close a terminal, use Agent View (`agy agentview`, `v1.6.0+`; see [agent-view.md](./agent-view.md)).
 - Source: https://antigravity.google/docs/cli/conversations (retrieved 2026-12-26)
 
 ## Related
 
+- [agent-view.md](./agent-view.md)
 - [conversations-subcommand.md](./conversations-subcommand.md)
 - [command-compact.md](./command-compact.md)
 - [modes.md](./modes.md)
