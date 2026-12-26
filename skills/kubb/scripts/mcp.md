@@ -1,6 +1,6 @@
 # mcp
 
-AI クライアントから Kubb を使うための MCP コマンド（kubb 5.42.0 基準、last verified 2026-12-23）。
+AI クライアントから Kubb を使うための MCP コマンド（kubb 5.43.0 基準、last verified 2026-12-26）。
 
 `kubb mcp` と `@kubb/mcp` による CLI 同梱の MCP サーバーは 5.32.0 で削除。後継はリモートの Kubb Studio コネクタ（`https://mcp.kubb.studio/mcp`、Pro プランが必要）。
 

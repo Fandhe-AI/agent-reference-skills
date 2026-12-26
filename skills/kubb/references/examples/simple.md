@@ -70,7 +70,7 @@ export default defineConfig([
     "@kubb/plugin-redoc": "workspace:*",
     "@kubb/plugin-ts": "workspace:*",
     "@kubb/plugin-zod": "workspace:*",
-    "@tanstack/react-query": "^5.108.6",
+    "@tanstack/react-query": "^5.108.7",
     "axios": "^1.22.0",
     "kubb": "catalog:",
     "react": "^19.3.1",
@@ -88,8 +88,8 @@ npx kubb generate --config kubb.config.js
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/simple-single — `examples/simple-single` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.js`, `package.json`). The official example is named `simple-single`. `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-fetch` 6.8.4, `@kubb/plugin-react-query` 5.14.10, `@kubb/plugin-redoc` 5.2.19, `@kubb/plugin-zod` 5.13.12 (the version at that tag; npm latest is 5.14.0); `@kubb/parser-ts` (no pinned version recorded) and `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.9.2/examples/simple-single — `examples/simple-single` of kubb-labs/plugins at tag `@kubb/plugin-client@6.9.2` (commit a20bfa6e7ab9381c104b94b9e57b500662dcd8a8, fetched 2026-12-26) (`kubb.config.js`, `package.json`). The official example is named `simple-single`. `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` `^5.42.0` (catalog range at the tag), `@kubb/adapter-oas` `^5.42.0` (catalog range at the tag), `@kubb/plugin-ts` 6.0.15, `@kubb/plugin-fetch` 6.10.1, `@kubb/plugin-react-query` 5.14.14, `@kubb/plugin-redoc` 5.2.22, `@kubb/plugin-zod` 5.14.4; `@kubb/parser-ts` (no pinned version recorded) and `typescript`: use your project's version
 - Replaces the earlier minimal v3/v4 shape (`@kubb/core`, `pluginOas()`, `input: { path }`)
 - Single-file outputs (`mode: 'file'`) get no barrel of their own; the root barrel re-exports the file directly. The explicit `parsers` array replaces the default set
 

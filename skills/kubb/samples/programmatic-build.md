@@ -2,6 +2,19 @@
 
 `createKubb()` API を使い Node.js スクリプトやビルドシステムから Kubb をプログラマティックに実行するワークフロー。
 
+```typescript [build.ts]
+import { createKubb } from 'kubb'
+import { Diagnostics } from 'kubb/kit'
+import { pluginTs } from '@kubb/plugin-ts'
+
+const kubb = createKubb({ input: './petStore.yaml', output: { path: './gen' }, plugins: [pluginTs()] })
+const { files, diagnostics } = await kubb.safeBuild()
+
+if (Diagnostics.hasError(diagnostics)) process.exit(1)
+```
+
+## 診断と所要時間の出力
+
 ```typescript
 import { createKubb } from 'kubb'
 import { Diagnostics } from 'kubb/kit'
@@ -34,8 +47,9 @@ files.forEach((file) => console.log(`  ${file.path}`))
 
 ## Notes
 
-- `createKubb()` は `UserConfig` を受け取り `Kubb` インスタンスを返す。`defineConfig` と同じデフォルトが適用されるため、CLI とスクリプトで同じファイルが生成される。デフォルトなしの素のエンジンが必要な場合は `@kubb/core` から import する
-- `.safeBuild()` は例外を投げず、問題を `BuildOutput.diagnostics` に集めて返す（`BuildOutput` は `files` / `storage` / `driver` / `diagnostics` / `input`）。`.build()` は error 診断があると `AggregateError` を投げる
-- プラグインは `safeBuild()` が例外を投げなくても失敗しうるため、ファイル処理の前に `Diagnostics.hasError(diagnostics)`（`kubb/kit`）で確認する
-- `using kubb = createKubb(config)` で `Symbol.dispose` による解放ができる。`kubb.hooks.hook(name, handler)` はビルド前に登録する
-- `kubb.storage` は設定済みの storage バックエンド（`config.storage`）で、`createKubb` 直後から参照できる。生成ファイルのパス一覧は `BuildOutput.files` から取る（Source: https://kubb.dev/docs/5.x/reference/kit/engine、kubb@5.20.0 の docs/5.x/reference/kit/engine.md、取得日 2026-11-14）
+- `createKubb(userConfig, options?)` は `defineConfig` と同じデフォルトを適用するため、CLI と同じファイルが生成される。`options` は `hooks` / `signal` / `harness`。`@kubb/core` の `createKubb` はデフォルト（adapter を含む）を適用しない
+- `.safeBuild()` はパイプラインの失敗では例外を投げず、問題を `diagnostics` に集める。ただしプラグインの `dependencies` コールバックの例外や `signal` の中断など、setup は reject しうるため `try` / `catch` で囲む。`.build()` は error 診断があると `AggregateError` を投げる
+- `.generate()` は `kubb:generation:*` / `kubb:setup:*` hook、`safeBuild()`、出力の後処理まで実行し、`{ success, files, diagnostics, input, document }` を返す
+- 複数 config は `@kubb/core` の `Kubb.generate(configs)`（`for await` で 1 件ずつ受け取る）
+- `using kubb = createKubb(config)` で解放できる。`kubb.hooks.hook(name, handler)` はビルド前に登録する。`.driver` は `setup()` からビルド終了までの外では例外、`BuildOutput.driver` は非推奨
+- Source: https://kubb.dev/docs/5.x/reference/kit/engine（`docs/5.x/reference/kit/engine.md` of `kubb@5.43.0`、取得日 2026-12-26）

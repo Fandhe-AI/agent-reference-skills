@@ -75,7 +75,7 @@ export default defineConfig([
     "react": "^19.3.1"
   },
   "devDependencies": {
-    "cypress": "^16.5.0",
+    "cypress": "^16.6.0",
     "typescript": "catalog:"
   }
 }
@@ -83,8 +83,8 @@ export default defineConfig([
 
 ## Notes
 
-- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.7.11/examples/cypress — `examples/cypress` of kubb-labs/plugins at tag `@kubb/plugin-client@6.7.11` (commit 6ad1803add9795c840067e4d0d995c2eaf177295, fetched 2026-12-10) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` 5.40.0, `@kubb/adapter-oas` 5.40.0, `@kubb/plugin-ts` 6.0.12, `@kubb/plugin-cypress` 5.5.12; `typescript`: use your project's version
+- Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.9.2/examples/cypress — `examples/cypress` of kubb-labs/plugins at tag `@kubb/plugin-client@6.9.2` (commit a20bfa6e7ab9381c104b94b9e57b500662dcd8a8, fetched 2026-12-26) (`kubb.config.js`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` `^5.42.0` (catalog range at the tag), `@kubb/adapter-oas` `^5.42.0` (catalog range at the tag), `@kubb/plugin-ts` 6.0.15, `@kubb/plugin-cypress` 5.5.15; `typescript`: use your project's version
 - The package declares `node >=22.22`. `generate` runs `KUBB_DISABLE_TELEMETRY=1 kubb generate`
 - Replaces the v3/v4 shape (`@kubb/core`, `pluginOas`, `input: { path }`)
 

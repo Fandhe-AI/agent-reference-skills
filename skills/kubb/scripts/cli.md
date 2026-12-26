@@ -1,6 +1,6 @@
 # cli
 
-Kubb CLI の全コマンドと主なオプション（kubb 5.42.0 基準、last verified 2026-12-23）。
+Kubb CLI の全コマンドと主なオプション（kubb 5.43.0 基準、last verified 2026-12-26）。
 
 ## バージョン・ヘルプ
 
