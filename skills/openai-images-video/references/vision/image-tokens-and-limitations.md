@@ -100,7 +100,7 @@ With `"detail": "low"`, an image costs only the model's base tokens, regardless 
 
 GPT Image models use separate image-token pricing for generation and editing. The vision calculator does not estimate their input or output costs.
 
-After an Images API edit, check `usage.input_tokens_details` in the response. When present, its `image_tokens` field counts input tokens across all images in the request.
+After an Images API edit, check `usage.input_tokens_details` in the response. When present, its `image_tokens` field counts input tokens across all images in the request. Source: https://developers.openai.com/api/docs/guides/images-vision (retrieved 2026-12-26).
 
 `gpt-image-1` was shut down on October 23, 2026; the rules below are retained for historical cost comparisons (guide retrieved 2026-12-23).
 
