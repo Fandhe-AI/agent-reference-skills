@@ -48,6 +48,7 @@ skills/apple-app-services/
       regulatory-features.md
       swiftui-actions.md
       setup-and-testing.md
+      significant-change-flow.md
     permissionkit/
       README.md
       askcenter.md
@@ -235,7 +236,7 @@ skills/apple-app-services/
 
 出典は developer.apple.com の DocC JSON（`/tutorials/data/documentation/<framework>/<path>.json`）。URL に版が無いため取得日で pin する。反映した正式リリースは 27.3（GA）。
 
-- 2026-12-26 に追加した `declared-age-range/`（5 ページ）と `permissionkit/`（5 ページ）は各 Notes の `Source:` に取得日を記載。シンボルごとの最低 OS 版は各ページの表・Notes にある。地域別の OS 要件は Apple の Age assurance ページ（https://developer.apple.com/support/age-assurance/ ）の記載で、法令上の義務は法務に確認する
+- 2026-12-26 に追加した `declared-age-range/`（6 ページ）と `permissionkit/`（5 ページ）は各 Notes の `Source:` に取得日を記載。シンボルごとの最低 OS 版は各ページの表・Notes にある。地域別の OS 要件は Apple の Age assurance ページ（https://developer.apple.com/support/age-assurance/ ）の記載で、法令上の義務は法務に確認する
 
 - 2026-12-23 に 27.3 の差分を再取得して反映した 24 ページ: `multiseat-subscriptions` / `ckasset` / `aswebauthenticationsession` / `hkhealthstore` / `hkobjecttype` / `hkquantitytype` / `hkquery` / `CLLocationManager` / `CLPlacemark` / `UNMutableNotificationContent` / `appstore` / `apptransaction` / `product-purchaseerror` / `product-purchaseoption` / `product-subscriptioninfo-status` / `product-subscriptioninfo` / `product` / `subscriptionstoreview` / `transaction` / `activityconfiguration` / `activitykit-activity` / `timelineprovidercontext` / `widgetconfiguration` / `widgetfamily`。取得元は各 Notes の `Source:` に記載（ページ全体の再点検ではなく、差分に関わる symbol の取得）
 - 2026-11-14 に追加した 11 ページ（`displaymessageaction` / `paymentmethodbinding` / `redeemoption` / `storedownloaderextension` / `ckoperationgroup` / `ckfetchwebauthtokenoperation` / `cksharerequestaccessoperation` / `UNNotificationActionIcon` / `UNNotificationSoundName` / `UNNotificationAttributedMessageContext` / `widgetpreviewcontext`）は各 Notes の `Source:` に取得日を記載
