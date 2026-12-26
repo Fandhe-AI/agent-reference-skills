@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 11/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L16482-L16495 (shape `CollectionConfig`, lines 16482-16495 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L16482-L16495 (shape `CollectionConfig`, lines 16482-16495 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#CollectionConfig": {
@@ -879,6 +879,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 | `ml.g6e.16xlarge` |  |
 | `ml.g6e.24xlarge` |  |
 | `ml.g6e.48xlarge` |  |
+| `ml.g7.2xlarge` |  |
+| `ml.g7.4xlarge` |  |
+| `ml.g7.8xlarge` |  |
+| `ml.g7.12xlarge` |  |
+| `ml.g7.24xlarge` |  |
+| `ml.g7.48xlarge` |  |
 
 ### TransformJob
 
@@ -983,7 +989,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 | `InstanceType` | [TransformInstanceType](shapes-11.md#transforminstancetype) | yes |  | The ML compute instance type for the transform job. If you are using built-in algorithms to transform moderately sized datasets, we recommend using ml.m4.xlarge or `ml.m5.large`instance types. |
 | `InstanceCount` | integer | yes | range 1.. | The number of ML compute instances to use in the transform job. The default value is `1`, and the maximum is `100`. For distributed transform jobs, specify a value greater than `1`. |
 | `VolumeKmsKeyId` | string | no | length 0..2048; pattern `^[a-zA-Z0-9:/_-]*$` | The Amazon Web Services Key Management Service (Amazon Web Services KMS) key that Amazon SageMaker uses to encrypt model data on the storage volume attached to the ML compute instance(s) that run the batch transform job.<br>Note:<br>Certain Nitro-based instances include local storage, dependent on the instance type. Local storage volumes are encrypted using a hardware module on the instance. You can't request a `VolumeKmsKeyId` when using an instance type with local storage.<br>For a list of instance types that support local instance storage, see [Instance Store Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html#instance-store-volumes).<br>For more information about local instance storage encryption, see [SSD Instance Store Volumes](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ssd-instance-store.html).<br>The `VolumeKmsKeyId` can be any of the following formats:<br>- Key ID: `1234abcd-12ab-34cd-56ef-1234567890ab`<br>- Key ARN: `arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`<br>- Alias name: `alias/ExampleAlias`<br>- Alias name ARN: `arn:aws:kms:us-west-2:111122223333:alias/ExampleAlias` |
-| `TransformAmiVersion` | string | no | length 1..63; pattern `^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$` | Specifies an option from a collection of preconfigured Amazon Machine Image (AMI) images. Each image is configured by Amazon Web Services with a set of software and driver versions.<br>al2-ami-sagemaker-batch-gpu-470<br>- Accelerator: GPU<br>- NVIDIA driver version: 470<br>al2-ami-sagemaker-batch-gpu-535<br>- Accelerator: GPU<br>- NVIDIA driver version: 535 |
+| `TransformAmiVersion` | string | no | length 1..63; pattern `^[a-zA-Z0-9]+(-[a-zA-Z0-9]+)*$` | Specifies an option from a collection of preconfigured Amazon Machine Image (AMI) images. Each image is configured by Amazon Web Services with a set of software and driver versions.<br>al2-ami-sagemaker-batch-gpu-470<br>- Accelerator: GPU<br>- NVIDIA driver version: 470<br>al2-ami-sagemaker-batch-gpu-535<br>- Accelerator: GPU<br>- NVIDIA driver version: 535<br>al2-ami-sagemaker-batch-gpu-580<br>- Accelerator: GPU<br>- NVIDIA driver version: 580 |
 
 ### TransformS3DataSource
 
@@ -1462,7 +1468,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Deprecated: members of the data type `PendingProductionVariantSummary`: the model description of `AcceleratorType` says "This parameter is no longer supported. Elastic Inference (EI) is no longer available.".
 
 ## Related
