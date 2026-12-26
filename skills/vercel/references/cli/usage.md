@@ -31,7 +31,7 @@ vercel billing usage --json
 
 - Available to Owner, Member, Developer, Security, Billing, and Enterprise Viewer roles for the current active team
 - Available in `vercel@65.11.0` and later, where the old name `vercel usage` still works but prints a deprecation warning. Use `vercel billing usage` in new scripts. `--format json` still works but is deprecated.
-- Default shows the current billing period; `--since` alone ends at now
+- With no time options, shows the last 30 days on Hobby and the current billing period on paid plans; `--since` alone ends at now
 - Data supports 1-day granularity with a maximum range of 1 year
 - Output has separate tables for infrastructure usage and subscription licenses with columns Service, Usage (in the service's unit), and Cost. Cost is accrued before credits and discounts, in USD or legacy MIUs, and isn't the invoice amount.
 - JSON output has `period`, `context`, `costUnit` (`USD` or `managed_infrastructure_units`), `services`, `totals`, and `creditBalance` (when available; omitted for custom date ranges). `--breakdown` adds a `breakdown` object; `--group-by` adds a `groupBy` object.

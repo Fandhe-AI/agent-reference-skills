@@ -1,6 +1,6 @@
 # vercel logs
 
-Query runtime logs for a Vercel project; `vercel logs requests` lists CDN request records.
+Query runtime logs for a Vercel project; `vercel logs requests` lists CDN request records and `vercel logs function-invocations` lists function executions.
 
 ## Signature / Usage
 
@@ -13,6 +13,8 @@ vercel logs requests --query 'httpStatus >= 500'
 
 vercel logs runtime --environment production --query 'level:error' --since 1h
 vercel logs requests --query 'requestMethod:POST AND cacheResult:MISS'
+vercel logs function-invocations --all --since 1h
+vercel logs function-invocations --json --fields invocationId,functionDurationMs,errorCode --records-only
 vercel logs --project my-app
 vercel logs --deployment dpl_xxxxx
 vercel logs --environment production
@@ -29,14 +31,17 @@ vercel logs runtime --query 'level:error' --json | jq 'select(.type == "log") | 
 | Name | Shorthand | Description |
 |------|-----------|-------------|
 | `--project` | `-p` | Project name or ID (default: linked project) |
+| `--all` | `-a` | Query every project on the team (omit `--project`, `--deployment`, `--next`); include `projectId` when selecting JSON fields |
 | `--deployment` | | Filter by deployment ID or URL (the `-d` shorthand is now always `--debug`) |
-| `--environment` | | Filter by deployment environment, including custom environments |
+| `--environment` | `-e` | Filter by deployment environment, including custom environments |
 | `--query` | `-q` | Filter using Vercel's subset of Kibana Query Language (KQL) |
 | `--since` | `-s` | Start of the time window: relative (`1h`, `30m`), ISO 8601, or `now` (default: 30 minutes before `--until`) |
 | `--until` | `-u` | End of the time window; same values as `--since` (default: now) |
 | `--limit` | `-n` | Max records to return (default: 100, max: 10,000) |
 | `--next` | `-N` | Continue a previous query using the cursor (keeps team, project, filter, time window) |
-| `--json` | | One JSON object per line: `{"type":"log"\|"request","data":<event>}`, final line is a `summary` |
+| `--json` | | One JSON object per line: `{"type":"log"\|"request"\|"invocation","data":<event>}`, final line is a `summary` |
+| `--fields <FIELDS>` | | With `--json`, comma-separated fields to select (repeatable; `--help` on the subcommand lists them) |
+| `--records-only` | | With `--json`, one unwrapped record per line; summary and warnings go to stderr. Repeat with `--fields` on `--next` |
 | `--follow` | `-f` | Deprecated: prints a warning and returns query results instead of streaming |
 
 ## Notes
@@ -44,7 +49,7 @@ vercel logs runtime --query 'level:error' --json | jq 'select(.type == "log") | 
 - Describes `vercel logs` in Vercel CLI v64.0.0 and later (breaking change vs earlier versions)
 - Default: latest 100 records from the last 30 minutes for the linked project, across production, preview, and custom environments. Query range and filterable fields depend on plan
 - `--follow` no longer streams: it prints a deprecation warning and returns the query results (previously streamed live logs for up to 5 minutes; the old `--follow --deployment` combination no longer streams)
-- `--next` cannot be combined with `--project`, `--deployment`, `--environment`, `--query`, `--since` or `--until` (usage error); `--limit` may change
+- `--next` cannot be combined with `--all`, `--project`, `--deployment`, `--environment`, `--query`, `--since` or `--until` (usage error); `--limit` may change
 - JSON summary line has `recordsReturned`, `timeRange`, `pagination` (`hasMore`, `next`), `excludedIntervals`; an empty result prints only the summary
 - `--non-interactive` implies `--json`
 - KQL syntax: `field:value`, `field:(a OR b)`, `field:*`, `field != value`, numeric comparisons (`>`, `>=`, `<`, `<=`) on request records such as `httpStatus`, `field:*text*`, `AND` / `OR` / `NOT`, grouping with `(...)`. Wrap the whole query in single quotes; double-quote values with spaces or reserved characters. In runtime logs a bare word searches the message (case-insensitive). `requestId` uses the query time window; widen with `--since` for requests older than 30 minutes. List fields with `vercel logs runtime --help` / `vercel logs requests --help`
@@ -52,7 +57,8 @@ vercel logs runtime --query 'level:error' --json | jq 'select(.type == "log") | 
 - Quoting: wrap the complete query in single quotes; double-quote values that contain spaces or KQL-reserved characters, including request IDs that contain colons. In runtime logs multiple bare words combine with `AND`
 - When the query matches more records than returned, table output prints a `Next page:` command; with `--json` pass the summary line's `pagination.next` value to `--next`
 - Release notes (vercel@67.0.0): `vercel logs function-invocations` displays function invocations: one record per invocation, with HTTP status, method, duration, path type, request ID, and host and path, followed by the error code (such as `[timeout]`) when the invocation reported one. One request can have several records (for example two ISR revalidations), and with Fluid compute several requests can share one `invocationId`, so neither ID identifies a record. It includes background function executions, such as ISR revalidations, which `vercel logs requests` always excludes. Filter them with `--query 'pathType:background_func'`, and find timeouts with `--query 'errorCode:timeout'`. With `--json`, each record is an invocation line with the unchanged API event, including Active CPU, memory, and cold start measures. Without Observability Plus, only a recent window is available; when a query starts too early the CLI shows the API's message naming the window, and when a `--next` cursor's window is too old it says to run the query again with a larger `--limit`
-- Source: https://vercel.com/docs/cli/logs (fetched 2026-12-10)
+- `function-invocations` excludes Middleware
+- Source: https://vercel.com/docs/cli/logs (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ### Removed and changed options
