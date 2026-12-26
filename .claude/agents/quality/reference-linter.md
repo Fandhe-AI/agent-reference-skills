@@ -61,7 +61,7 @@ samples の不備は sample-curator、scripts の不備は script-collector へ�
 ### Step 4: SKILL.md frontmatter の YAML
 
 1. `description: >` のブロックスカラー形式である
-2. 1 行形式の `description` に ` #` が無い（以降がコメントになる）。`>` の中の `#` は本文だが、`## ` 見出しや `# API` のような混入は指摘する
+2. 1 行形式の `description` に ` #` が無い（以降がコメントになる）。別項目として、どの形式でも `## ` 見出しの混入が無い（`>` の中の `#` は YAML のコメントではない）
 3. `name:` がディレクトリ名と一致する
 4. `name`・`description`・`user-invocable` が揃っている
 
