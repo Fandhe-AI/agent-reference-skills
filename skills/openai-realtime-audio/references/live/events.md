@@ -135,7 +135,7 @@ Server events:
 ## Notes
 
 - Updated 2026-12-23: the `session.start` / `session.started` examples follow the current API reference.
-- Replay scope: the voice-server-controls and voice-sip guides and the sideband-websocket API reference (all retrieved 2026-12-26) state that the sideband first replays events from the preceding 3 seconds on attach.
+- Replay scope: the sideband-websocket API reference (https://developers.openai.com/api/reference/resources/live/sideband-websocket.md, retrieved 2026-12-26) says: "The sideband first replays events from the preceding 3 seconds, including conversation events, call-progress events, and reflected input and output audio, then continues with new events. Older events are not replayed, so attach promptly." The voice-server-controls and voice-sip guides (retrieved 2026-12-26) describe the same window.
 - Updated 2026-12-26: `session.warm` / `session.warmed` were added for Instant Connect. `live.transport.connected` is a project webhook, not a WebSocket event: OpenAI sends it when a client activates a ticket or you create a WebRTC session with `POST /v1/live/sessions`, and its `data.session_id` identifies the session. Source: https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#start-an-instant-connect-session-from-your-server (retrieved 2026-12-26).
 - Authenticate from your backend with the API key; keep the key on your server.
 - `session.delegation.created` contains metadata, not the task text. `delegation.id` is used as `delegation_id` when replying to client-owned work or correlating backend events; `response_id` is omitted for client delegations.
