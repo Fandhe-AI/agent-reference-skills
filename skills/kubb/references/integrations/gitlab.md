@@ -92,7 +92,7 @@ if (!response.ok) throw new Error(`GitLab answered ${response.status}`)
 
 ## Notes
 
-- Migration (5.20 → 5.40): `kubb studio snapshot` became `kubb studio build` (5.34.0, #4918). The job name changed from `snapshot` to `kubb-build`, `tsdown` is no longer needed, and `@kubb/build` is a prerequisite. `rules` require `$KUBB_TOKEN` and cover protected branches only. In the note script, the array names in `--json` `changes` / `branchChanges` changed from `changed` / `removed` to `modified` / `deleted` (a diff of the official script; no individual changelog entry). The Protected variable and merge request pipeline caveat and making the note token Protected come from the docs diff 5.20 → 5.40
+- Migration (5.20 → 5.40): `kubb studio snapshot` became `kubb studio build` (5.38.0, #4952). The job name changed from `snapshot` to `kubb-build`, `tsdown` is no longer needed, and `@kubb/build` is a prerequisite. `rules` require `$KUBB_TOKEN` and cover protected branches only. In the note script, the array names in `--json` `changes` / `branchChanges` changed from `changed` / `removed` to `modified` / `deleted` (a diff of the official script; no individual changelog entry). The Protected variable and merge request pipeline caveat and making the note token Protected come from the docs diff 5.20 → 5.40
 - Source: https://kubb.dev/docs/5.x/integrations/gitlab (`docs/5.x/integrations/gitlab.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related

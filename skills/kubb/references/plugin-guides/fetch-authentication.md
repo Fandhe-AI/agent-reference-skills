@@ -33,6 +33,7 @@ With several security requirements, the runtime sends the first one whose scheme
 ## Notes
 
 - Migration (5.x → 6.0): an auth requirement that needs several schemes now sends all of them (previously the runtime tried each scheme until one returned a token; see the 6.0 "Behavior changes" in the migration guide). Each security scheme is written once as `securitySchemes` in `.kubb/client.ts` (6.0.0 CHANGELOG)
+- To override for one request only, pass `auth` on that call: the same key on a call wins over the client ([Where settings apply](./fetch-base-url.md#where-settings-apply)).
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#authenticate-requests (`packages/plugin-fetch/docs/guides/configure-requests.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#several-security-schemes (`packages/plugin-fetch/docs/guides/configure-requests.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#mutual-tls (`packages/plugin-fetch/docs/guides/configure-requests.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)

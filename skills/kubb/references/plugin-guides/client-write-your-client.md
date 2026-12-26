@@ -172,6 +172,17 @@ A cookie parameter with the OpenAPI 3.2 `cookie` style passes `styles: { cookie:
 ## Notes
 
 - Migration (5.x → 6.0): `toEventStream` / `EventStreamResult` are replaced by a `client.stream` method plus `StreamResult` / `SuccessOf` / `TypedEvent` / `ServerSentEvent` exports; a generated function now calls `apiClient<TResponses, ThrowOnError>(...)` without a cast and imports its types from `../../types/<Operation>` (previously `../../models/<tag>/<Operation>`); `RequestConfig` gains `cookies`, `parseAs`, `contentType`, and `styles`, and `security` entries become `Auth` or an array of `Auth` (6.0.0 CHANGELOG and migrate-to-v6)
+- The sketch's `RequestResult` types `data` as `TResponses[keyof TResponses]`, which includes error responses and the raw `{ contentType, data }` definitions, while the client returns only the parsed body. For a correct contract, select the 2xx responses and unwrap the body as in [examples/client.md](../examples/client.md) (`SuccessOf` / `DataOf`).
+- The sketch leaves the cookie join as a comment, so without it `cookies` are not sent. Snippet from the earlier official guide (`@kubb/plugin-client@6.7.11`), to put inside `send()` around the `headers` line:
+
+  ```typescript
+  const cookie = Object.entries(config.cookies ?? {})
+    .filter(([, value]) => value != null)
+    .map(([name, value]) => `${name}=${encodeURIComponent(String(value))}`)
+    .join('; ')
+  const headers = new Headers(config.headers as Record<string, string>)
+  if (cookie) headers.set('Cookie', [headers.get('Cookie'), cookie].filter(Boolean).join('; '))
+  ```
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client (`packages/plugin-client/docs/guides/write-your-client.md` of `@kubb/plugin-client@6.9.2`, retrieved 2026-12-26)
 
 ## Related

@@ -114,7 +114,7 @@ build-api:
 ## Notes
 
 - The official page moved from kubb.dev to kubb.studio (#5040). This page follows the kubb.studio page, which has no version pin.
-- Migration (5.20 → 5.40): `kubb studio snapshot` was renamed to `kubb studio build`, and "CI agent" to "CI runner" (5.34.0, #4918). The assumption of putting `tsdown` in devDependencies was replaced by `@kubb/build`. The build version rules, the requirement that a CI token belong to a project, the pinning of the runner, the merging of array configs, and the pointer to `kubb generate --check` come from the docs diff 5.20 → 5.40 (no individual changelog entry)
+- Migration (5.20 → 5.40): "CI agent" was renamed to "CI runner" (5.34.0, #4918), and `kubb studio snapshot` to `kubb studio build` (5.38.0, #4952). The assumption of putting `tsdown` in devDependencies was replaced by `@kubb/build`. The build version rules, the requirement that a CI token belong to a project, the pinning of the runner, the merging of array configs, and the pointer to `kubb generate --check` come from the docs diff 5.20 → 5.40 (no individual changelog entry)
 - Source: https://kubb.studio/docs/builds/publish-from-ci (unversioned product docs, retrieved 2026-12-26)
 
 ## Related
