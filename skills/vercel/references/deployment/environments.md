@@ -70,7 +70,7 @@ curl --request POST \
 - Disabling **Auto-assign Custom Production Domains** in Production settings enables a staging workflow where new commits don't go live until manually promoted.
 - Creating custom environments via the SDK: `vercel.environment.createCustomEnvironment({ idOrName, requestBody: { slug, description } })` from `@vercel/sdk`.
 - Vercel Connect: `vercel connect attach slack/acme-slack --environment staging` scopes token access to a custom environment; add `--triggers --trigger-environment staging --trigger-path /api/slack-events` for trigger destinations (the environment's domain must be verified and serve its latest deployment directly, without redirect).
-- Pull requests can be opened on GitHub, GitLab, Bitbucket or Origin
+- A preview deployment is created by default when you push to a non-production branch, create a pull request (GitHub, GitLab, Bitbucket, or Origin), or deploy with the CLI without `--prod`.
 - Source: https://vercel.com/docs/deployments/environments (fetched 2026-12-26)
 
 ## Related
