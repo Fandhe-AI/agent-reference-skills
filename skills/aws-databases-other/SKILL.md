@@ -107,6 +107,7 @@ skills/aws-databases-other/
 - `IAM actions` 行と `references/iam-actions/` の 12 ページ: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/` の `list_<service>.html`）の `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。ページ名と `list_` 名の対応は `cassandra`→`list_keyspaces.html`、`neptune-db`→`list_neptunedata.html`、`sdb`→`list_simpledb.html`、ほかは同名。api 側の `docdb`・`neptune` は `rds`、`keyspacesstreams` は `keyspaces`、`simpledbv2` は `simpledb`、`timestream-query`・`timestream-write` は `timestream`
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `<model>/<version>/service-2.json`から `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の各モデルのコマンド（`dms` 等）のみ
+- 最新版との照合: 2026-12-26 に `aws/api-models-aws` の commit `2db75858fb10` の tree と Service Authorization Reference の `full.md`（同日取得）を比較し、担当モデル・prefix に差分なし（ページの版表記・pin は取得元のまま）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
