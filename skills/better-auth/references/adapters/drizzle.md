@@ -51,6 +51,7 @@ Cloudflare D1 doesn't support interactive transactions, so leave this off there.
 | `provider` | `"sqlite" \| "pg" \| "mysql"` | — | データベースタイプ |
 | `schema` | `object` | — | カスタムテーブルスキーママッピング |
 | `usePlural` | `boolean` | `false` | 全テーブル名を自動複数形化 |
+| `transaction` | `boolean` | `false` | 対話型トランザクションを有効化（Cloudflare D1 は非対応） |
 | `schemaName` | `string` | — | PostgreSQL のカスタムスキーマ名前空間（`pgSchema` で生成） |
 
 ## Notes

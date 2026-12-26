@@ -15,6 +15,7 @@ Mount Better Auth on a catch-all endpoint using Encore's `api.raw()` in `auth/ha
 
 ## Notes
 
+- Not yet updated: the official page was rewritten in 1.7.32 around Express 5 on the Encore Cloud SDK; this page shows the earlier approach. See https://www.better-auth.com/docs/integrations/encore
 - Configure `encore.app`'s `allow_origins_with_credentials` with your frontend domain to permit cookies cross-origin
 - Add approved origins to Better Auth's `trustedOrigins` to avoid blocked cross-origin requests
 - Protected endpoints are marked `auth: true`; an auth gateway validates Better Auth sessions from extracted headers
