@@ -41,7 +41,7 @@ The following process shows how users complete SP-initiated sign in to your user
 
 When a user authenticates and receives an authorization code grant, the user pool returns ID, access, and refresh tokens. The ID token is a authentication object for OIDC-based identity management. The access token is an authorization object with [OAuth 2.0](https://oauth.net/2/) scopes. The refresh token is an object that generates new ID and access tokens when your user's current tokens have expired. You can configure the duration of users' tokens in your user pool app client.
 
-You can also choose the duration of refresh tokens. After a user's refresh token expires, they must sign in again. If they authenticated through a SAML IdP, your users' session duration is set by the expiration of their tokens, not the expiration of their session with their IdP. Your app must store each user's refresh token and renew their session when it expires. Managed login maintains user sessions in a browser cookie that's valid for 1 hour.
+You can also choose the duration of refresh tokens. After a user's refresh token expires, they must sign in again. If they authenticated through a SAML IdP, your users' session duration is set by the expiration of their tokens, not the expiration of their session with their IdP. Your app must store each user's refresh token and renew their session when it expires. Managed login and the classic hosted UI maintain user sessions in a browser cookie that's valid for one hour. With managed login, you can change this duration for each app client when you turn on session tracking. For more information about session duration for each app client, see [Configure per-client SSO session validity](https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.html#managing-user-sessions-client-settings).
 
 ### Implement IdP-initiated SAML sign-in
 
@@ -137,7 +137,7 @@ Configure IdP-initiated SAML with the `IDPInit` parameter in a [CreateIdentityPr
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-session-initiation.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-session-initiation.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-session-initiation.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-SAML-session-initiation.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) Text that changed on the source page was updated from it, retrieved 2026-12-26.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; tabs are written as sub-headings; callouts are written as GitHub alerts; spaces at the start of link text are removed; the wording is unchanged.
 - Omitted: the figures (images) of the source page are not reproduced; the sentences that refer to them are kept.

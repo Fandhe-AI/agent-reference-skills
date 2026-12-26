@@ -179,9 +179,6 @@ https://{{mydomain.auth.us-east-1.amazoncognito.com}}/oauth2/authorize?identity_
 
 ### Step-up authentication for federated users
 
-> [!NOTE]
-> Authentication levels with ACR and AMR claims is rolling out gradually. This feature might not yet be available to your user pool. If the behavior described here isn't available, check back later as the rollout continues.
-
 For federated users who sign in through an OpenID Connect (OIDC) identity provider (IdP), Amazon Cognito passes through the ACR and AMR values of the OIDC IdP instead of computing its own. The OIDC IdP owns authentication for these federated users. Step-up authentication for a federated user happens through the OIDC IdP: Amazon Cognito redirects to the IdP with `acr_values`. For more information about ACR levels and AMR values, see [Authentication levels with ACR and AMR claims](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-step-up-authentication.html).
 
 You map the ACR values of the OIDC IdP to Amazon Cognito levels with the `AcrMapping` field on the IdP. Configure this field with the [CreateIdentityProvider](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateIdentityProvider.html) or [UpdateIdentityProvider](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateIdentityProvider.html) operation. Amazon Cognito maps the ACR value of the OIDC IdP to a Amazon Cognito level, then stamps the corresponding level name that you configured for your user pool onto the Amazon Cognito token. The following example configures an `AcrMapping` for an OIDC provider.
@@ -211,7 +208,7 @@ In a federation flow, your application redirects to the `/oauth2/authorize` endp
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-oidc-idp.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) The "rolling out gradually" callout is no longer on the source pages (checked 2026-12-26) and was removed.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Corrected from the official docs: the source says "enter a URL at the `/authorize` endpoint for the user pool domain"; https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (retrieved 2026-12-11) shows "The `/oauth2/authorize` endpoint is a redirection endpoint that supports two redirect destinations.", and the same page uses `/oauth2/authorize` in its other request examples.
 - Adapted (not in the official docs): in the Salesforce **Start URL** example, the path `/authorize` is changed to `/oauth2/authorize`; basis: https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html (retrieved 2026-12-11) states "The `/oauth2/authorize` endpoint is a redirection endpoint that supports two redirect destinations."

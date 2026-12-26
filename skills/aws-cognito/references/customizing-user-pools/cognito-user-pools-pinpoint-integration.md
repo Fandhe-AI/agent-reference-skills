@@ -64,7 +64,7 @@ The table shows the relation between the Region where you built your Amazon Cogn
 
 #### Specifying Amazon Pinpoint analytics settings (AWS Management Console)
 
-You can configure your Amazon Cognito user pool to send analytics data to Amazon Pinpoint. Amazon Cognito only sends analytics data to Amazon Pinpoint for local users. After you configure your user pool to associate with a Amazon Pinpoint project, you must include `AnalyticsMetadata` in your API requests. For more information, see [Integrating your app with Amazon Pinpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html#cognito-user-pools-pinpoint-integration-client).
+Amazon Cognito no longer sends analytics data to Amazon Pinpoint. These analytics settings have no effect. Amazon Cognito only sends analytics data to Amazon Pinpoint for local users. After you configure your user pool to associate with a Amazon Pinpoint project, you must include `AnalyticsMetadata` in your API requests. For more information, see [Integrating your app with Amazon Pinpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html#cognito-user-pools-pinpoint-integration-client).
 
 **To specify analytics settings**
 
@@ -136,7 +136,8 @@ To pass metadata about your user's session to your Amazon Pinpoint campaign, inc
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14) Text that changed on the source page was updated from it, retrieved 2026-12-26.
+- The source page states both that Amazon Cognito no longer sends analytics data to Amazon Pinpoint and, in the same paragraph, that it only sends such data for local users (checked 2026-12-26). The paragraph and the configuration steps are kept as the source has them; treat the analytics settings as having no effect.
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Snippet taken from https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-updating.html (retrieved 2026-12-11): the page has no code of its own; the command is the one that page uses to generate the input JSON for `update-user-pool-client`, the operation this page names for updating the analytics settings of an existing app client.
 - Deprecated: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html (retrieved 2026-12-24) states "AWS ended support for Amazon Pinpoint on October 30, 2026."

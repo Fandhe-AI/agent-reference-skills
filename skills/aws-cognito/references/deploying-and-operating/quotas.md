@@ -398,7 +398,8 @@ The following quotas describe the available settings for the duration of authent
 | ID token | 5 minutes – 1 day | 
 | Refresh token | 1 hour – 3,650 days | 
 | Access token | 5 minutes – 1 day | 
-| Hosted UI session cookie | 1 hour | 
+| Hosted UI (classic) session cookie | 1 hour |
+| Managed login session cookie | 1 hour. With session tracking turned on, 0 minutes to 90 days for each app client (default 60 minutes). For more information about session duration for each app client, see [Configure per-client SSO session validity](https://docs.aws.amazon.com/cognito/latest/developerguide/managing-user-sessions.html#managing-user-sessions-client-settings). |
 | Authentication session token | 3 minutes – 15 minutes | 
 
 #### Amazon Cognito user pools code security resource quotas (non-adjustable)
@@ -460,7 +461,7 @@ The following quotas describe the maximum number or length of items that you can
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14) Text that changed on the source page was updated from it, retrieved 2026-12-26.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link list at the start of the page is omitted; the reference tables and quota sections are placed under Options / Props; callouts are written as GitHub alerts; list markers `+` are written as `-`; spaces inside link text are trimmed; in-page links (`#...`) are written as full page URLs so that they keep working after the heading shift; the wording is unchanged.
 - Corrected from the official docs: the source says "with the default limit value or a lower value."; the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html, retrieved 2026-12-11) states for `UpdateProvisionedLimit` that "The requested value must be between the default limit and your Service Quotas account-level max limit", so a value lower than the default can't be set and the step names the default limit value as the lowest value.
 - Corrected from the official docs: the source says "The quota for each category is measured in Monthly Active Users (MAUs)."; the same page (retrieved 2026-12-11) states that "Operation quotas are defined as the maximum number of requests per second (RPS) for all operations within a category", so the unit is corrected to RPS.
