@@ -190,7 +190,7 @@ The action runs package managers from `PATH`, so a shim such as [Aikido Safe Cha
 ## Notes
 
 - The official page moved from kubb.dev to kubb.studio (#5040). This page follows the kubb.studio page, which has no version pin.
-- Migration (5.20 → 5.40): `snapshot` became `build` (workflow name `Kubb build`, step id and outputs such as `build-id`, rename to `runner`, 5.34.0, #4918). `token` / `KUBB_TOKEN` is no longer required, and OIDC exchange via `id-token: write` is now the standard. The Trusted workflow, Remove the token, Dependencies, and Supply-chain protection sections come from the docs diff 5.20 → 5.40 (not recorded individually in the changelog)
+- Migration (5.20 → 5.40): `snapshot` became `build` (workflow name `Kubb build`, step id and outputs such as `build-id`, `build` 5.38.0 #4952; rename to `runner` 5.34.0 #4918). `token` / `KUBB_TOKEN` is no longer required, and OIDC exchange via `id-token: write` is now the standard. The Trusted workflow, Remove the token, Dependencies, and Supply-chain protection sections come from the docs diff 5.20 → 5.40 (not recorded individually in the changelog)
 - Adapted (not in the official docs): Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10, `aws-actions` 2026-12-26) instead of a mutable tag.
 - Source: https://kubb.studio/docs/builds/github-actions (unversioned product docs, retrieved 2026-12-26)
 
