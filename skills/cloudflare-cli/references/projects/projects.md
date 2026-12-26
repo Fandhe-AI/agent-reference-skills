@@ -475,7 +475,7 @@ No Cloudflare dev server is installed in <PATH>.
 
 `cf` found no framework that it recognizes and no Cloudflare build tool
 declared in `package.json`, for example in an empty directory. To create a
-project, run `cf init`.
+project, run `cf init`. To start from a Worker that is already deployed, run `cf init --from-worker <worker-name>` (see [first-worker.md](../getting-started/first-worker.md#import-a-deployed-worker)).
 
 #### Dependencies are not installed
 
@@ -555,7 +555,7 @@ of `cf d1 query`. Otherwise, run the command without `--local`.
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/cf/projects/ (cloudflare-docs 0601837, retrieved 2026-12-23)
+- Source: https://developers.cloudflare.com/cf/projects/ (cloudflare-docs 0601837, retrieved 2026-12-23; the `cf init --from-worker` mention follows production f49b5fc50, fetched 2026-12-26)
 - Code examples come from the MDX source at the pinned commit. The `<AnnotatedConfigExplorer>` annotations of the rendered page are omitted.
 - `cf` was not run to verify this page. It restates the official documentation.
 - The `--local` command list here includes `cf flagship` commands, while [wrangler.md](../wrangler-migration/wrangler.md) names only KV, D1, and R2. The two official pages differ.

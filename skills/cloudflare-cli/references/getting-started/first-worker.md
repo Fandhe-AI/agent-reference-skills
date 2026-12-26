@@ -112,6 +112,18 @@ cf init .
 echo ".cloudflare/" >> .gitignore
 ```
 
+### Import a deployed Worker
+
+`cf init --from-worker` downloads the active version's code of an existing Worker and generates a `cloudflare.config.ts` file, without modifying the deployed Worker:
+
+```sh
+cf init --from-worker my-worker
+```
+
+By default, the command creates a directory named after the Worker. To use a different new or empty directory, run `cf init ./local-project --from-worker my-worker`.
+
+The import requires a single active ES module version. It does not support Python Workers, static assets, container-backed Durable Objects, or Node.js compatibility v1. It does not download secret values or data from linked resources.
+
 ## Options / Props
 
 Apart from `node_modules` and the lockfile from the install, `cf init` creates these files:
@@ -131,6 +143,7 @@ With pnpm, `cf init` also writes `pnpm-workspace.yaml`, which approves the build
 ## Notes
 
 - Source: https://developers.cloudflare.com/cf/get-started/first-worker/ (cloudflare-docs 0601837, retrieved 2026-12-23)
+- Source: https://developers.cloudflare.com/changelog/post/2026-12-17-import-a-deployed-worker/ and the `cf@1.4.0` npm README, "Projects" section (cloudflare-docs production f49b5fc50, fetched 2026-12-26)
 - The `cloudflare.config.ts` example is taken from the MDX source at the pinned commit because the rendered page splits it into annotations.
 - `cf build` and `cf deploy` run the framework's build command, such as `vite build`, not the `build` script in `package.json`. To keep extra build steps, refer to [How cf runs your project](https://developers.cloudflare.com/cf/projects/#how-cf-runs-your-project).
 - If you skip `cf init .`, then `cf dev`, `cf build`, and `cf deploy` run the same setup the first time you use them. In CI, they apply the changes without asking, so run `cf init .` locally and commit the result first. Refer to [Automatic configuration](https://developers.cloudflare.com/cf/projects/#automatic-configuration).
