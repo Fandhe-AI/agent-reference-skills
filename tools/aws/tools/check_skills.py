@@ -49,6 +49,10 @@
   NG にする（黙って合格にしない）。SKILL.md に
   「## 出典・ライセンス・改変」節があり、その中に [LICENSE.md](LICENSE.md)・docs.aws.amazon.com・CC BY-SA 4.0・MIT-0・
   Apache-2.0・「改変内容」・"AWS does not endorse this skill" がある（試行 PR 1〜4 の SKILL.md の節の形）
+- 草案との全文一致の例外は次の 2 つだけ（2026-12-27）。(1) 1.45.7 の版に限り、草案の 3 行（LIC_REWORDS）の "at that commit" を、
+  行ごとに決めた言い換えにしてよい。(2) LIC_EXTRA の表にあるスキル（aws-cdk・aws-cli・aws-sdk-python）は、草案と完全一致する本体の
+  後ろに、表の見出しの 6 章が必須（6 章が無い・見出しが違う・中身が空・後ろに別の章があれば NG）。6 章の中身は照合しない。
+  表に無いスキルの余分な章は NG
 - 型の定義（2026-12-02、試行 PR #1510 の Codex P2: エラー構造体からしか参照されない ValidationExceptionField や
   AccessDeniedReason 等の定義が無かった）: references/api/<model>/ の operations-*.md / shapes-*.md の表の Type 列に出る
   プリミティブ以外の型名は、同じモデルのページに "### <名前>" の定義があること（無ければ NG）。リンクされた型名は、
@@ -319,6 +323,9 @@ def dep_expect(model_file):
     return exp
 
 
+MDL_CTL = re.compile(r'[ \t]*<!--[ \t]*markdownlint-(?:disable|enable)(?:-next-line|-line|-file)?(?:[ \t]+MD\d{3})*[ \t]*-->[ \t]*')
+
+
 def notes_dup_problems(body):
     """gen126: ページの ## Notes（fence の外）に、空でない完全に同じ行が 2 本以上あれば NG。[問題の説明]。
     仕様: Notes は 1 つの事実を 1 行で述べる。同じ行を 2 本出すのは、別々の入力（手書きの TSV と自動の生成）が同じ事実を
@@ -328,7 +335,8 @@ def notes_dup_problems(body):
         return []
     seen, out = {}, []
     for l in nm.group(1).split('\n'):
-        if not l.strip():
+        # markdownlint の制御コメントだけの行は事実ではなく、対象の行ごとに要るので重複に数えない
+        if not l.strip() or MDL_CTL.fullmatch(l):
             continue
         seen[l] = seen.get(l, 0) + 1
         if seen[l] == 2:
@@ -674,12 +682,12 @@ def rl_check(text):
     return n, probs
 
 
-LIC_DRAFT = open(sys.argv[sys.argv.index('--license-draft') + 1], encoding='utf-8').read() \
+LIC_DRAFT = open(sys.argv[sys.argv.index('--license-draft') + 1], encoding='utf-8', newline='').read() \
     if '--license-draft' in sys.argv else None
-PREV_LIC_DRAFT = open(sys.argv[sys.argv.index('--prev-license-draft') + 1], encoding='utf-8').read() \
+PREV_LIC_DRAFT = open(sys.argv[sys.argv.index('--prev-license-draft') + 1], encoding='utf-8', newline='').read() \
     if '--prev-license-draft' in sys.argv else None
 # 2026-12-26: 2 世代前の pin（5f67801・botocore 1.44.15）のページだけのスキルに求める草案
-PREV2_LIC_DRAFT = open(sys.argv[sys.argv.index('--prev2-license-draft') + 1], encoding='utf-8').read() \
+PREV2_LIC_DRAFT = open(sys.argv[sys.argv.index('--prev2-license-draft') + 1], encoding='utf-8', newline='').read() \
     if '--prev2-license-draft' in sys.argv else None
 JA = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uff01-\uff60]')
 # SKILL.md が 30KB を超えるとき探索ガイドの節を移すスキル直下の補助ファイル（skill-anatomy.md「補助ファイル」）。日本語の検査から外す。references/ 配下の同名ファイルは外さない
@@ -690,6 +698,49 @@ LIC_HEADS = ['## 1. AWS documentation text: CC BY-SA 4.0', '## 2. Code from the 
              '## 5. Service Authorization Reference JSON: not used']
 ATTR_NEED = ['[LICENSE.md](LICENSE.md)', 'docs.aws.amazon.com', 'CC BY-SA 4.0', 'MIT-0', 'Apache-2.0', '改変内容',
              'AWS does not endorse this skill']
+# 1.45.7 の草案の "at that commit" はどの commit か曖昧なので、レビューで明確にした 3 行。(草案の行全体, 許す言い換え)。
+# ここに無い行・言い換えは不一致
+_BC_HEAD = ('`5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`). botocore is '
+            'licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at ')
+_BC_PHRASES = ('the `1.45.7` commit', 'the commit of the tag named on each page')
+LIC_REWORDS = [
+    ('- License text (the `LICENSE` file of aws/api-models-aws at that commit, verbatim):',
+     ('- License text (the `LICENSE` file of aws/api-models-aws at the commit named on each page, verbatim):',)),
+    (_BC_HEAD + 'that commit is the', tuple(_BC_HEAD + p + ' is the' for p in _BC_PHRASES)),
+    ('- NOTICE file of boto/botocore at that commit (verbatim):',
+     tuple(f'- NOTICE file of boto/botocore at {p} (verbatim):' for p in _BC_PHRASES)),
+]
+# 草案の 1〜5 章の後ろに、別の出典の帰属表示の 6 章が要るスキルと、その見出し
+LIC_EXTRA = {
+    'aws-cdk': '## 6. AWS CDK construct library READMEs from aws-cdk-lib 2.278.0 and 2.279.0: Apache-2.0',
+    'aws-cli': '## 6. Text and commands from aws/credential-daemon: Apache-2.0',
+    'aws-sdk-python': '## 6. boto3 user guide from boto/boto3 1.45.7: Apache-2.0',
+}
+
+
+def license_text_problem(t, body, name, ver):
+    """LICENSE.md の全文 t と草案 body（{{SKILL}} 置換済み）の照合。問題の説明（問題が無ければ None）。"""
+    head = LIC_EXTRA.get(name)
+    if head is not None:
+        pre = body + '\n' + head + '\n'
+        if not t.startswith(pre):
+            return f'草案と完全一致する本体の後ろに 6 章 {head!r} が必要'
+        rest = t[len(pre):]
+        bare = re.sub(r'^(`{3,})[^\n]*\n.*?^\1[ \t]*$', '', rest, flags=re.S | re.M)
+        if not rest.strip():
+            return '6 章の中身が空'
+        if re.search(r'^ {0,3}#{1,2}(?:[ \t]|$)', bare, re.M):
+            return '6 章の後ろに別の章がある'
+        return None
+    accepted = [body]
+    if ver == '1.45.7':
+        for orig, news in LIC_REWORDS:
+            n = body.split('\n').count(orig)
+            if n != 1:
+                return f'言い換えを許す行が草案に {n} 件（1 件が必要）: {orig[:60]}'
+            accepted = [a for x in accepted for a in
+                        [x] + [x.replace(f'\n{orig}\n', f'\n{new}\n') for new in news]]
+    return None if t in accepted else '全文が一致しない'
 
 
 def license_problems(d, name):
@@ -698,7 +749,7 @@ def license_problems(d, name):
     lp = os.path.join(d, 'LICENSE.md')
     if not os.path.exists(lp):
         return ['LICENSE.md なし']
-    t = open(lp, encoding='utf-8').read()
+    t = open(lp, encoding='utf-8', newline='').read()
     if not t.startswith(f'# License and attribution ({name})\n'):
         out.append('LICENSE.md の 1 行目が "# License and attribution (<skill>)" でない')
     # 版はページの中身だけで決める（渡した草案のフラグで変えない）。
@@ -727,8 +778,10 @@ def license_problems(d, name):
         out.append('LICENSE.md に "AWS does not endorse this skill." なし')
     if draft is None:
         out.append(f'LICENSE.md と botocore {ver} の草案との全文一致は未検査（{flag} が無い）')
-    elif t != draft.replace('{{SKILL}}', name):
-        out.append(f'LICENSE.md が botocore {ver} の草案（{flag}。{{{{SKILL}}}} を置換）と一致しない')
+    else:
+        why = license_text_problem(t, draft.replace('{{SKILL}}', name), name, ver)
+        if why:
+            out.append(f'LICENSE.md が botocore {ver} の草案（{flag}。{{{{SKILL}}}} を置換）と一致しない（{why}）')
     sp = os.path.join(d, 'SKILL.md')
     if os.path.exists(sp):
         st = open(sp, encoding='utf-8').read()
@@ -1262,6 +1315,9 @@ if '--self-test-notes-dup' in sys.argv:
         ('same line inside a fence in Notes', _nh + ['## Notes', '', '- Source: https://a', '```', '- x', '- x', '```', '',
                                                       '## Related'], False),
         ('no Notes section', _nh + ['## Related'], False),
+        ('markdownlint comment twice', _nh + ['## Notes', '', '<!-- markdownlint-disable-next-line MD037 -->', '- a',
+                                              '<!-- markdownlint-disable-next-line MD037 -->', '- b', '', '## Related'], False),
+        ('other HTML comment twice', _nh + ['## Notes', '', '<!-- x -->', '- a', '<!-- x -->', '- b', '', '## Related'], True),
     ]
     for k_, L_, exp_ in _cases:
         got_ = bool(notes_dup_problems('\n'.join(L_)))

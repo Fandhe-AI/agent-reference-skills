@@ -17,7 +17,7 @@ AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナ�
 - `noex-text.tsv` は、全ガイドの全ページを確かめても例が無かった prefix の「No policy example」の行（確かめたガイドを名指しする）。`noex.tsv` の `kind`・`own_pages`・取得日は `pick` が候補として見た範囲の記録で、全ページの調査は反映しない。載っている prefix のページの文は `noex-text.tsv` を正とする。`gen_iam.py` は `pinned.tsv` と `noex-text.tsv` を `picks.tsv` と同じディレクトリから読む（無ければ使わない）。
 - 作り直した結果と収録版の既知の差（2026-12-24、`--pinned` も渡した全件の実行）: `elasticfilesystem` の行は、同じ内容の twin が `9b0d6effcaf95018.md`（取得日 2026-12-23）になる。`iam-no-example.txt` の `backup-external` の行の文言も一致しない。`noex.tsv` は一致する。`flagged.tsv` は `finops-agent` の 1 行が増える。
 
-- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）、`tools/check_skills.py` のライセンス検査が求める版を、渡した草案のフラグではなくスキルのページの中身で決めるようにしたこと（下の「直前までの pin の LICENSE 草案」）、`tools/run_checks.sh` が秘密情報ゲートの異常終了と対象 0 件を成功や要確認として扱わないようにしたこと、`tools/secret_gate.py` が差分の見出しと追加行を hunk の行数で分けるようにしたこと（どちらも自己テストは `tools/selftest_fail_closed.py`）
+- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）、`tools/check_skills.py` のライセンス検査が求める版を、渡した草案のフラグではなくスキルのページの中身で決めるようにしたこと（下の「直前までの pin の LICENSE 草案」）、`tools/run_checks.sh` が秘密情報ゲートの異常終了と対象 0 件を成功や要確認として扱わないようにしたこと、`tools/secret_gate.py` が差分の見出しと追加行を hunk の行数で分けるようにしたこと（どちらも自己テストは `tools/selftest_fail_closed.py`）、`tools/check_skills.py` に下の「LICENSE の全文照合の例外」を加え、`## Notes` の重複行の検査から markdownlint の制御コメントだけの行を除いたこと（2026-12-27。作業ディレクトリ側の `check_skills.py` にも同じ変更を当てる）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
 - このディレクトリから直接実行する想定ではない。下記の手順で `_/tools/aws/` へ戻してから使う
 
@@ -79,6 +79,26 @@ git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | se
 ```
 
 `run_checks.sh` の実行には、この 2 つの草案と上の `handlers.py` の写しが要る。
+
+### LICENSE の全文照合の例外（`check_skills.py`、2026-12-27）
+
+`LICENSE.md` は該当する世代の草案と全文一致が必要で、例外は次の 2 つだけ。
+
+- **言い換え**（1.45.7 の版のみ）: 草案の次の 3 行の "at that commit" は、表の言い換えにしてよい（`LIC_REWORDS`）。どの commit かをレビューで明確にしたもの。行ごとに独立で、ほかの位置・文言は不一致になる。
+
+  | 草案の行 | 許す言い換え |
+  |---|---|
+  | 3 章の `LICENSE` file of aws/api-models-aws | at the commit named on each page |
+  | 4 章の `LICENSE.txt` | at the `1.45.7` commit / at the commit of the tag named on each page |
+  | 4 章の NOTICE file of boto/botocore | at the `1.45.7` commit / at the commit of the tag named on each page |
+
+- **6 章**: 次のスキルは、草案と完全一致する本体の後ろに、別の出典の帰属表示として表の見出しの 6 章が必須（`LIC_EXTRA`）。6 章が無い・見出しが違う・中身が空・後ろに別の章があれば NG。表に無いスキルの余分な章も NG。6 章の中身は機械照合しないので、変えるときは人が出典と突き合わせる。版が上がって見出しの版が変わるときは表も直す。
+
+  | スキル | 6 章の見出し |
+  |---|---|
+  | `aws-cdk` | `## 6. AWS CDK construct library READMEs from aws-cdk-lib 2.278.0 and 2.279.0: Apache-2.0` |
+  | `aws-cli` | `## 6. Text and commands from aws/credential-daemon: Apache-2.0` |
+  | `aws-sdk-python` | `## 6. boto3 user guide from boto/boto3 1.45.7: Apache-2.0` |
 
 ## パスのプレースホルダー
 
