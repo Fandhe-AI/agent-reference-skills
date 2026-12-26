@@ -117,6 +117,8 @@ tests/
 - `Result`-returning tests can use `?` but cannot use `#[should_panic]`.
 - Binary-only crates (`src/main.rs` without `src/lib.rs`) cannot have integration tests — move logic to `lib.rs`.
 - Tests in the same file can access private functions via `use super::*`.
+- Source: https://doc.rust-lang.org/book/ch11-00-testing.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch11-00-testing.md and the rest of chapter 11, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

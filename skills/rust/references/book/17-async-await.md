@@ -125,10 +125,12 @@ They are **complementary**: many async runtimes (e.g., Tokio) use thread pools i
 
 ## Notes
 
-- Rust does not include an async runtime in the standard library — choose one (Tokio, async-std, smol).
+- Rust does not include an async runtime in the standard library — choose one (for example Tokio or smol).
 - Each await point is where the compiler generates a state machine transition.
 - `move` async blocks transfer ownership of captured variables.
 - Streams (async iterators) are covered later in the chapter and allow processing sequences of asynchronously produced values.
+- Source: https://doc.rust-lang.org/book/ch17-00-async-await.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch17-00-async-await.md and the rest of chapter 17, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

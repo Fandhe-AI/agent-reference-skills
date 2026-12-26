@@ -6,9 +6,13 @@ Introduction to Rust: installation, writing your first program, and using Cargo.
 
 ### Installation via rustup
 
+Adapted (not in the official docs): download the installer script and read it before running it.
+
 ```bash
 # Linux/macOS
-curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf | sh
+curl --proto '=https' --tlsv1.2 https://sh.rustup.rs -sSf -o rustup-init.sh
+less rustup-init.sh
+sh rustup-init.sh
 
 # Verify
 rustc --version
@@ -69,9 +73,12 @@ edition = "2024"
 
 ## Notes
 
+- Adapted: the official one-line install command pipes `curl` output into `sh`; it is split here into download, inspect and run.
 - Rust file naming convention: `snake_case.rs`.
 - The `[dependencies]` section lists external crates.
 - Running `cargo new` inside an existing git repo skips `.git` initialization.
+- Source: https://doc.rust-lang.org/book/ch01-00-getting-started.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch01-00-getting-started.md and the rest of chapter 1, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

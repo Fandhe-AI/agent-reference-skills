@@ -33,9 +33,13 @@ Override any default setting by adding a `[profile.*]` section.
 /// # Errors
 /// Returns `Err` if … (for Result-returning functions)
 pub fn add_one(x: i32) -> i32 { x + 1 }
+```
 
+Crate-level documentation goes at the top of `src/lib.rs`:
+
+```rust
 //! # My Crate
-//! Crate-level documentation (place at top of src/lib.rs)
+//! Crate-level documentation
 ```
 
 ```bash
@@ -127,6 +131,8 @@ Binaries are installed in `~/.cargo/bin/`. Only crates with binary targets can b
 - `cargo check` (from Chapter 1) is the fastest feedback loop; use it during development.
 - `opt-level` ranges from `0` (no optimization) to `3` (full); `"s"` / `"z"` optimize for size.
 - Common license for open-source Rust crates: `"MIT OR Apache-2.0"`.
+- Source: https://doc.rust-lang.org/book/ch14-00-more-about-cargo.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch14-00-more-about-cargo.md and the rest of chapter 14, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

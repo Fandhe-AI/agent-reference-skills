@@ -208,6 +208,8 @@ Macros vs. functions: macros can accept variable argument counts, generate code,
 - Associated types vs. generics: associated types allow only one implementation per type; generics allow multiple.
 - Procedural macros live in separate crates with `proc-macro = true` in `Cargo.toml`.
 - The `syn` and `quote` crates are the standard tools for procedural macro development.
+- Source: https://doc.rust-lang.org/book/ch20-00-advanced-features.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch20-00-advanced-features.md and the rest of chapter 20, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

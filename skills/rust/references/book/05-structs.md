@@ -21,7 +21,12 @@ let user1 = User {
 };
 
 // Mutable instance — the whole instance must be mut
-let mut user1 = User { /* ... */ };
+let mut user1 = User {
+    active: true,
+    username: String::from("alice"),
+    email: String::from("alice@example.com"),
+    sign_in_count: 1,
+};
 user1.email = String::from("new@example.com");
 ```
 
@@ -104,6 +109,8 @@ let sq = Rectangle::square(10); // call with :: syntax
 - Use owned types (`String`) rather than references (`&str`) in struct fields to avoid lifetime annotations (until Chapter 10).
 - A struct can have multiple `impl` blocks (useful with generics and traits).
 - `#[derive(Debug)]` auto-generates `{:?}` / `{:#?}` printing.
+- Source: https://doc.rust-lang.org/book/ch05-00-structs.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch05-00-structs.md and the rest of chapter 5, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -95,6 +95,8 @@ let slice: &[i32] = &a[1..3]; // [2, 3]
 - The borrow checker enforces borrowing rules at compile time — no runtime cost.
 - Prefer `&str` over `&String` in function parameters for maximum flexibility (works with both `String` and string literals).
 - String literal type is `&str` (a slice into the program binary).
+- Source: https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch04-00-understanding-ownership.md and the rest of chapter 4, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

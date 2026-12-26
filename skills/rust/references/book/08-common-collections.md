@@ -34,8 +34,8 @@ let row = vec![Cell::Int(3), Cell::Text(String::from("blue"))];
 ```rust
 // Creation
 let mut s = String::new();
-let s = String::from("hello");
-let s = "hello".to_string();
+let mut s = String::from("hello");
+let t = "hello".to_string();
 
 // Updating
 s.push_str(" world"); // appends &str; doesn't take ownership
@@ -94,6 +94,8 @@ let count = map.entry(word).or_insert(0);
 - Prefer `v.get(i)` over `&v[i]` when out-of-bounds is possible.
 - `String` is a `Vec<u8>` wrapper — all `Vec` performance characteristics apply.
 - For grapheme clusters (user-perceived characters), use a crate from crates.io.
+- Source: https://doc.rust-lang.org/book/ch08-00-common-collections.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch08-00-common-collections.md and the rest of chapter 8, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

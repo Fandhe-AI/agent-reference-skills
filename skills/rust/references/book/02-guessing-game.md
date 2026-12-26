@@ -9,12 +9,12 @@ A hands-on introduction to Rust fundamentals through building a complete number-
 ```rust
 use std::cmp::Ordering;
 use std::io;
-use rand::Rng;
+use rand::prelude::*;
 
 fn main() {
     println!("Guess the number!");
 
-    let secret_number = rand::thread_rng().gen_range(1..=100);
+    let secret_number = rand::rng().random_range(1..=100);
 
     loop {
         println!("Please input your guess.");
@@ -48,7 +48,7 @@ Add the `rand` dependency in `Cargo.toml`:
 
 ```toml
 [dependencies]
-rand = "0.8.5"
+rand = "0.10.1"
 ```
 
 ### Concepts demonstrated
@@ -68,9 +68,11 @@ rand = "0.8.5"
 - **Shadowing** lets you re-bind a variable with a different type using `let` again. This differs from `mut`, which cannot change the type.
 - `read_line` returns `Result<usize, io::Error>`; calling `.expect()` panics with a message on `Err`.
 - `parse()` returns a `Result`; using `match` handles invalid input gracefully with `continue`.
-- `rand::thread_rng().gen_range(1..=100)` requires `use rand::Rng` for the trait's methods.
+- `rand::rng()` returns a random number generator local to the current thread; `random_range` comes from the `RngExt` trait, brought into scope by `use rand::prelude::*;`.
 - `Cargo.lock` pins dependency versions; `cargo update` fetches compatible newer versions.
-- SemVer `"0.8.5"` means `>=0.8.5, <0.9.0`.
+- SemVer `"0.10.1"` means `>=0.10.1, <0.11.0`.
+- Source: https://doc.rust-lang.org/book/ch02-00-guessing-game-tutorial.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch02-00-guessing-game-tutorial.md and the rest of chapter 2, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

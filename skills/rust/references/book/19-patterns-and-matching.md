@@ -141,6 +141,8 @@ Using a refutable pattern in `let` is a compile error; using an irrefutable patt
 - Ranges in patterns (`1..=5`) work only with numeric and `char` types.
 - The compiler warns when a pattern is unreachable (e.g., after a wildcard arm).
 - Patterns can be nested arbitrarily deep for destructuring complex data.
+- Source: https://doc.rust-lang.org/book/ch19-00-patterns.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch19-00-patterns.md and the rest of chapter 19, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

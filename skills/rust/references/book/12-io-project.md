@@ -61,18 +61,21 @@ impl Config {
 
 ### Library vs. binary split
 
-- Business logic goes in `src/lib.rs` (testable).
-- `src/main.rs` only parses args, calls `lib::run()`, and handles top-level errors.
+- The search logic (`search`, `search_case_insensitive`) and its tests go in `src/lib.rs`.
+- `src/main.rs` keeps `Config` and `run`: it parses args, calls `run`, and handles top-level errors.
 
 ```rust
-// src/main.rs
+// src/main.rs (excerpt: `Config` and `run` are defined in the same file)
+use std::env;
+use std::process;
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     let config = Config::build(&args).unwrap_or_else(|err| {
         eprintln!("Problem parsing arguments: {err}");
         process::exit(1);
     });
-    if let Err(e) = minigrep::run(config) {
+    if let Err(e) = run(config) {
         eprintln!("Application error: {e}");
         process::exit(1);
     }
@@ -124,6 +127,8 @@ pub fn search_case_insensitive<'a>(query: &str, contents: &'a str) -> Vec<&'a st
 - `eprintln!` directs output to stderr; users can then pipe stdout without noise.
 - The `IGNORE_CASE=1 cargo run` environment variable pattern is idiomatic for Unix CLI tools.
 - Lifetimes on `search` are needed because the returned slices reference `contents`.
+- Source: https://doc.rust-lang.org/book/ch12-00-an-io-project.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch12-00-an-io-project.md and the rest of chapter 12, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

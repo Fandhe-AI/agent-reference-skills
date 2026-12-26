@@ -34,7 +34,11 @@ enum Option<T> {
     Some(T),
     None,
 }
+```
 
+Using the standard library's `Option<T>`:
+
+```rust
 let some_number: Option<i32> = Some(5);
 let absent: Option<i32> = None;
 ```
@@ -109,6 +113,8 @@ let Coin::Quarter(state) = coin else {
 - `if let` and `let...else` sacrifice exhaustive checking for conciseness.
 - Use `match` when you need to verify all variants are handled.
 - Enum variants with data act like constructor functions.
+- Source: https://doc.rust-lang.org/book/ch06-00-enums.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch06-00-enums.md and the rest of chapter 6, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

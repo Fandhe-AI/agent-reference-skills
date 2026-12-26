@@ -100,6 +100,8 @@ println!("Result: {}", *counter.lock().unwrap()); // 10
 - Deadlocks are possible with `Mutex` (e.g., two threads each waiting for the other's lock). Rust cannot prevent them at compile time.
 - Prefer channels (message passing) over shared state when possible — it's easier to reason about.
 - `thread::spawn` requires `'static` lifetimes for closures; use `Arc` to share data instead of references.
+- Source: https://doc.rust-lang.org/book/ch16-00-concurrency.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch16-00-concurrency.md and the rest of chapter 16, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 
