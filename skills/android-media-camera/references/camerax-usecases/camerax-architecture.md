@@ -18,10 +18,10 @@ previewView.controller = cameraController
 val preview = Preview.Builder().build()
 val viewFinder: PreviewView = findViewById(R.id.previewView)
 
-// The use case is bound to an Android Lifecycle with the following code
+// The use case is bound to an Android Lifecycle with the following code.
 val camera = cameraProvider.bindToLifecycle(lifecycleOwner, cameraSelector, preview)
 
-// PreviewView creates a surface provider and is the recommended provider
+// PreviewView creates a surface provider and is the recommended provider.
 preview.setSurfaceProvider(viewFinder.getSurfaceProvider())
 ```
 
@@ -31,20 +31,21 @@ val camera = cameraProvider.bindToLifecycle(
         this as LifecycleOwner, cameraSelector, preview, imageCapture)
 ```
 
+Custom `LifecycleOwner`:
+
 ```kotlin
-// Custom LifecycleOwner
 class CustomLifecycle : LifecycleOwner {
     private val lifecycleRegistry: LifecycleRegistry
 
     init {
-        lifecycleRegistry = LifecycleRegistry(this);
-        lifecycleRegistry.markState(Lifecycle.State.CREATED)
+        lifecycleRegistry = LifecycleRegistry(this)
+        lifecycleRegistry.currentState = Lifecycle.State.CREATED
     }
-    ...
+    // ...
     fun doOnResume() {
-        lifecycleRegistry.markState(State.RESUMED)
+        lifecycleRegistry.currentState = State.RESUMED
     }
-    ...
+    // ...
     override val lifecycle: Lifecycle
         get() = lifecycleRegistry
 }
@@ -54,6 +55,8 @@ class CustomLifecycle : LifecycleOwner {
 // Camera2 interop: set the underlying Camera2 stream use case
 Camera2Interop.Extender(previewBuilder).setStreamUseCase(videoCallStreamId)
 ```
+
+Adapted (not in the official docs): the version is the latest stable `1.7.0`; the source page shows `1.8.0-alpha01`.
 
 ```kotlin
 // Dependencies (module build.gradle, Kotlin DSL)
@@ -92,11 +95,11 @@ dependencies {
 
 ## Notes
 
-- Requirements: the source page (retrieved 2026-12-10) states that CameraX requires Android 7.0 (API level 24) and higher; the `camera-core` 1.7.0 `AndroidManifest.xml` declares `minSdkVersion="24"` (measured from the Google Maven AAR). Earlier CameraX pages and releases say API 21 (default minSdk moved from 21 to 23 in 1.5.0-rc01). For lifecycle-aware activities, use `FragmentActivity` or `AppCompatActivity`.
+- Requirements: the source page (retrieved 2026-12-26) states that CameraX requires Android 7.0 (API level 24) and higher; the `camera-core` 1.7.0 `AndroidManifest.xml` declares `minSdkVersion="24"` (measured from the Google Maven AAR). Earlier CameraX pages and releases say API 21 (default minSdk moved from 21 to 23 in 1.5.0-rc01). For lifecycle-aware activities, use `FragmentActivity` or `AppCompatActivity`.
 - Permissions: `CAMERA`. The source page states that saving images to files also requires `WRITE_EXTERNAL_STORAGE` except on Android 10 or later; this applies only when writing to shared external storage on Android 9 (API 28) and lower. Saving to app-specific directories (`filesDir`, `getExternalFilesDir()` on API 19+) or via MediaStore on Android 10+ needs no storage permission (see the android-data skill's app-specific storage page).
-- Custom LifecycleOwner: the source page shows `override fun getLifecycle()` (pre-Lifecycle 2.6 form); since androidx.lifecycle 2.6.0 `LifecycleOwner` is a Kotlin interface exposing `val lifecycle`, so Kotlin implementations override the property instead. (Java implementations still implement `getLifecycle()`.)
-- Dependencies: add the `google()` repository in `settings.gradle`. The artifact version shown on the source page is `1.7.0` (stable, released 2026-11-18; retrieved 2026-12-10). CameraX 1.7.0 and higher is compiled to Java 11 bytecode (the default target of Android Gradle plugin 9.0 and higher), so if the app sets a Java or Kotlin JVM target (`targetCompatibility` in `compileOptions` or `jvmTarget` in `kotlin { compilerOptions { ... } }`), set it to 11 or higher. Earlier versions of the source page added Java 1.8 `compileOptions` (and `kotlinOptions { jvmTarget = "1.8" }`); the page retrieved 2026-12-10 no longer does.
-- Source: https://developer.android.com/media/camera/camerax/architecture (retrieved 2026-12-10); https://developer.android.com/jetpack/androidx/releases/camera
+- Dependencies: add the `google()` repository in `settings.gradle`. The source page (retrieved 2026-12-26) shows `1.8.0-alpha01` (pre-release) in its dependency blocks and also lists `camera-camera2-pipe-testing`, `camera-effects-play-services` and `camera-testing` at `1.8.0-alpha01`; this page keeps the stable `1.7.0` (released 2026-11-18). CameraX 1.7.0 and higher is compiled to Java 11 bytecode (the default target of Android Gradle plugin 9.0 and higher), so if the app sets a Java or Kotlin JVM target (`targetCompatibility` in `compileOptions` or `jvmTarget` in `kotlin { compilerOptions { ... } }`), set it to 11 or higher.
+- Adapted (not in the official docs): the dependency example uses `1.7.0` instead of the page's `1.8.0-alpha01`.
+- Source: https://developer.android.com/media/camera/camerax/architecture (retrieved 2026-12-26); https://developer.android.com/jetpack/androidx/releases/camera
 - Lifecycles: CameraX observes a lifecycle to decide when to open the camera, create a capture session, and stop/shut down. For use cases that cannot be combined, group compatible use cases into separate fragments and switch between them, or create a custom lifecycle component to control the camera manually.
 - If view and camera use case lifecycle owners are decoupled (custom lifecycle or retained fragment), unbind all use cases with `ProcessCameraProvider.unbindAll()` or individually.
 - Concurrent use cases: it is better to bind all use cases with a single `bindToLifecycle()` call. CameraX allows simultaneous use of one instance each of `Preview`, `VideoCapture`, `ImageAnalysis`, and `ImageCapture`. Every use case can work on its own (e.g. record video without preview).
@@ -105,7 +108,6 @@ dependencies {
 - On devices with camera hardware level `FULL` or lower, combining `Preview`, `VideoCapture`, and either `ImageCapture` or `ImageAnalysis` may force CameraX to duplicate the `PRIV` stream (stream sharing), at the cost of slightly higher latency and reduced battery life. The hardware level can be read via `Camera2CameraInfo` (`INFO_SUPPORTED_HARDWARE_LEVEL`).
 - An incompatible combination throws a runtime error the first time `createCaptureSession()` is called; adding use cases to a running session may require reconfiguration and cause a visible glitch.
 - Camera2 interop APIs are marked Experimental (`ExperimentalCamera2Interop`) on the source page; values set override any values CameraX sets. Use only when necessary and test additionally. Source inconsistency: since CameraX 1.7.0 `Camera2Interop.Extender`, `Camera2CameraControl`, `Camera2CameraInfo` and `CaptureRequestOptions` are `@Deprecated` in `camera-camera2` 1.7.0 (checked in camera-camera2-1.7.0-sources.jar) in favor of the V2 `camera2Interop { }` / `Camera2Interop.forUseCase()` API, which needs no opt-in; see camera2-interop.
-- The Java samples in the source page contain typos (e.g. escaped generics); prefer the Kotlin snippets.
 
 ## Related
 
