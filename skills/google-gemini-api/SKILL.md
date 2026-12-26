@@ -15,7 +15,7 @@ Google Gemini API (Gemini Developer API, `aistudio.google.com/docs`。旧 `ai.go
 
 ## 対象バージョン
 
-- Docs fetched 2026-10-16 〜 12-10、差分は 2026-12-23 に取得（URL に版なし。Markdown twin は `https://aistudio.google.com/docs/<slug>.md`）。2026-12-23 に触れていないページ・記述は各ページ記載の取得日のまま。公式ドキュメントは `ai.google.dev/gemini-api/docs` から `aistudio.google.com/docs`（API リファレンスは `aistudio.google.com/api-reference`）へ移転済みで、旧 URL は 301 で解決する。旧ページの `source:` は旧 `ai.google.dev` URL のまま。
+- Docs fetched 2026-10-16 〜 12-10、差分は 2026-12-23 に取得（URL に版なし。Markdown twin は `https://aistudio.google.com/docs/<slug>.md`）。2026-12-23 に触れていないページ・記述は各ページ記載の取得日のまま。2026-12-26 に `getting-started/cli.md`（Gemini API CLI）を公式現行版で取り直した（このページのみ）。公式ドキュメントは `ai.google.dev/gemini-api/docs` から `aistudio.google.com/docs`（API リファレンスは `aistudio.google.com/api-reference`）へ移転済みで、旧 URL は 301 で解決する。旧ページの `source:` は旧 `ai.google.dev` URL のまま。
 - API: Interactions API v1 (GA) / v1beta。SDK 3.x の既定は `v1`（2.x は `v1beta`）。Live API・Ephemeral Tokens・Agents / Managed Agents・Webhooks・Explicit Context Caching は `v1beta` のみのため、SDK 3.x では `api_version="v1beta"` を明示する（`migration/api-versions.md`）
 - 最新モデル: Gemini Helium（`gemini-helium`、2026-12-18 GA）/ Gemini Live 1（`gemini-live-1`、12-16 GA）/ Gemini Live Duplex 1（`gemini-live-duplex-1`、Live Interactions API のみ、v1beta）/ Gemini Neon・Carbon・Hydrogen（旧称 Gemini 4 Neon など。モデル ID は `gemini-4-*` のまま）/ Nano Banana 3 / Lyria 4 / Decision 2 / Transcribe 1 / Genie 4。Gemini 4 Argon は非推奨（`gemini-4-carbon` へルーティング）。Gemini API CLI `gemini-api`（beta）
 - 停止済み: `lyria-realtime-exp` と Live Music API（`live.music.connect`）は 2026-12-15 停止（代替の自動ルーティングなし。非リアルタイムは `lyria-4` / `lyria-3.5`）
