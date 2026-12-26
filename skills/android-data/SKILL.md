@@ -15,7 +15,7 @@ Android アプリ開発 (Kotlin) のデータ層公式ドキュメントを蒸�
 
 ## 対象バージョン
 
-取得日 2026-12-23 (`files-storage/photo-picker.md` は 2026-12-26)。Room 3 は stable 3.0.3 (3.1.0-rc01 は Notes のみ)、DataStore は stable 1.3.0 (1.4.0-alpha01 は Notes のみ)、Retrofit 3.0.0、OkHttp 5.5.1、Cronet (play-services-cronet) 18.1.1。`androidx.photopicker` は安定版なし（`embedded-photo-picker.md` は 1.0.0-beta01）。出典の取得日が 2026-12-23 より前のページと出典日付の無いページは、本文全体を再照合していない（据え置き）。
+取得日 2026-12-23 (`files-storage/photo-picker.md` は 2026-12-26)。Room 3 は stable 3.0.3 (3.1.0-rc01 は Notes のみ)、DataStore は stable 1.3.0 (1.4.0-alpha01 は Notes のみ)、Retrofit 3.0.0、OkHttp 5.5.1、Cronet (play-services-cronet) 18.1.1。`androidx.photopicker` は安定版なし（`embedded-photo-picker.md` は 1.0.0-beta01）。`files-storage/photo-picker.md` を除き、出典の取得日が 2026-12-23 でないページ（出典日付の無いページを含む）は、本文全体を再照合していない（据え置き）。
 
 ## ディレクトリ構成
 
