@@ -259,6 +259,7 @@ conda remove --name cupynumeric --all -y
 ## Notes
 
 - Prerequisites: cluster configured with NVIDIA Sync Cluster Assistant (recommended) or the Connect Two Sparks playbook, passwordless SSH between the nodes (including each node to itself over the interconnect IPs), the same username on both (recommended), NVIDIA driver and CUDA toolkit (`nvidia-smi`, `nvcc --version`), `sudo` on both systems and internet access.
+- The NFS export, mount and `/etc/fstab` lines use `/home/${USER}/shared`, while the folder is created as `${HOME}/shared`: the source assumes the home directory is `/home/<username>`. Confirm with `echo $HOME` on both nodes and replace the path if it differs.
 - Check existing `~/.ssh/config` `IdentityFile` entries before starting: they can override the cluster SSH key.
 - Estimated time 60 minutes; risk Medium (changes NFS and firewall settings; wrong interconnect or SSH setup blocks MPI launches). The firewall rules allow all ports from the interconnect subnet, so use them only on a trusted direct link. Run the steps that append to `~/.bashrc`, `/etc/exports` and `/etc/fstab` once.
 - Clone the examples repository at the release tag that matches the installed package (`conda list cupynumeric`), not `main`; otherwise examples can fail with `ImportError` for missing symbols.
