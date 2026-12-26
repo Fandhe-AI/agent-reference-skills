@@ -1,129 +1,138 @@
 # Move from HeyAPI to Kubb
 
-Start with the types, then replace one HeyAPI (`@hey-api/openapi-ts`) plugin at a time: the SDK and client, TanStack Query, and Zod. You can stop after any step. `@hey-api/openapi-ts` 0.99.0 fails on TypeScript 7, which Kubb supports.
-
 ## Signature / Usage
 
-The examples move this HeyAPI config, which writes to `src/client`. The Kubb config is the result of every step below.
+Replace one [HeyAPI](https://heyapi.dev) ([GitHub](https://github.com/hey-api/openapi-ts)) plugin at a time, and stop after any step.
 
-```typescript
-import { defineConfig } from '@hey-api/openapi-ts'
+### Who this is for
 
-export default defineConfig({
-  input: './openapi.yaml',
-  output: 'src/client',
-  plugins: ['@hey-api/client-fetch', '@hey-api/typescript', '@hey-api/sdk', '@tanstack/react-query', 'zod'],
-})
-```
+Projects that generate code into `src/client` with `@hey-api/openapi-ts` and its `typescript`, `sdk`, `client-fetch`, `@tanstack/react-query`, and `zod` plugins. Version 0.99.0 fails on TypeScript 7, which Kubb supports.
 
-```typescript
+### Generate the types
+
+Create this config, which writes every type into `src/gen/types.ts`, like HeyAPI's `types.gen.ts`. `integerType: 'number'` keeps `int64` as `number` instead of Kubb's default `bigint`.
+
+```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
 import { adapterOas } from '@kubb/adapter-oas'
-import { pluginFetch } from '@kubb/plugin-fetch'
-import { pluginReactQuery } from '@kubb/plugin-react-query'
 import { pluginTs } from '@kubb/plugin-ts'
-import { pluginZod } from '@kubb/plugin-zod'
 
 export default defineConfig({
   input: './openapi.yaml',
   output: { path: './src/gen' },
   adapter: adapterOas({ integerType: 'number' }),
-  plugins: [
-    pluginTs({ output: { path: 'types.ts' } }),
-    // The Petstore URL is an example. Use your API's URL.
-    pluginFetch({ baseURL: 'https://petstore3.swagger.io/api/v3', throwOnErrorDefault: false }),
-    pluginReactQuery(),
-    pluginZod(),
-  ],
+  plugins: [pluginTs({ output: { path: 'types.ts' } })],
 })
 ```
 
-### Config options
+Install the packages it imports. `kubb add` needs the config file, adds the plugin to `plugins`, and leaves one already there unchanged. With a package manager, add each import and plugin call yourself. Later steps add plugins the same way, such as `kubb add plugin-fetch`.
 
-| HeyAPI | Kubb |
-| --- | --- |
-| `input`, `output` | `input`, `output.path` |
-| `@hey-api/typescript` | `pluginTs` |
-| `@hey-api/client-fetch` with `@hey-api/sdk` | `pluginFetch` |
-| `@hey-api/client-axios` with `@hey-api/sdk` | `pluginAxios` |
-| `validator: true` on `@hey-api/sdk` | `validator` on `pluginFetch` |
-| `@tanstack/react-query` | `pluginReactQuery` |
-| `zod` | `pluginZod` |
-
-### Generated code
-
-| HeyAPI | Kubb |
-| --- | --- |
-| `GetPetByIdData` | `GetPetByIdOptions` |
-| `GetPetByIdData['path']` | `GetPetByIdPath` |
-| `GetPetByIdResponse` | `GetPetByIdStatus200Json` |
-| `getPetById({ path: { petId: 1 } })` | Unchanged |
-| `client.setConfig({ baseUrl, auth })` | `client.setConfig({ baseURL, auth })` |
-| `client.interceptors.request.use()` | The same call. Set a header with `request.headers['X-Client'] = 'web'`, not `request.headers.set()` |
-| `getPetByIdOptions(...)` | `getPetByIdQueryOptions(...)` |
-| `addPetMutation()` | `addPetMutationOptions()` |
-| `zPet`, `zGetPetByIdPath` | `petSchema`, `getPetByIdPathSchema` |
-
-### Steps
-
-1. Generate the types. Write every type into `src/gen/types.ts`, like HeyAPI's single `types.gen.ts`. `integerType: 'number'` keeps `int64` as `number` like HeyAPI, instead of Kubb's default `bigint`. Install the packages with `kubb add adapter-oas` and `kubb add plugin-ts` (`kubb add` needs the config file and leaves a plugin that is already in it unchanged), or with a package manager. Change the `generate` script to `kubb generate`, keep `src/client` until the last step (while paused, use `openapi-ts && kubb generate`), then replace the type imports:
-
-```typescript
-import type { GetPetByIdPath, GetPetByIdStatus200Json, Pet } from './gen/types'
+```shell [kubb]
+npm install -D kubb
+kubb add adapter-oas
+kubb add plugin-ts
 ```
 
-2. Replace the SDK and client. Run `kubb add plugin-fetch` (or install `@kubb/plugin-fetch`) and set `baseURL` to your API's URL. `throwOnErrorDefault: false` keeps the HeyAPI behavior: an error status resolves with `error` set instead of throwing. Unlike HeyAPI, Kubb does not read the base URL from the spec's `servers`.
+```shell [pnpm]
+pnpm add -D kubb @kubb/adapter-oas @kubb/plugin-ts
+```
 
-```typescript
+```shell [npm]
+npm install -D kubb @kubb/adapter-oas @kubb/plugin-ts
+```
+
+```shell [yarn]
+yarn add -D kubb @kubb/adapter-oas @kubb/plugin-ts
+```
+
+```shell [bun]
+bun add -d kubb @kubb/adapter-oas @kubb/plugin-ts
+```
+
+Change the `generate` script from `openapi-ts` to `kubb generate` and run it. Keep `src/client` until the last step, or run `openapi-ts && kubb generate` while you pause. Replace the type imports with the names in [What changes in generated code](#what-changes-in-generated-code), then run your type check.
+
+### Replace the SDK and client
+
+Add `@kubb/plugin-fetch`, which writes one function per operation and needs no client package. Unlike HeyAPI, Kubb does not read the base URL from the spec's `servers`, so set `baseURL`:
+
+```typescript [kubb.config.ts]
+pluginFetch({ baseURL: 'https://petstore3.swagger.io/api/v3', throwOnErrorDefault: false }),
+```
+
+`throwOnErrorDefault: false` keeps the HeyAPI behavior: an error status resolves with `error` set instead of throwing. Run `kubb generate` and replace each import. Calls keep their shape, and the result also has `status`, which narrows `data` and `error`:
+
+```typescript [HeyAPI]
+import { getPetById } from './client'
+import { client } from './client/client.gen'
+
+client.interceptors.request.use((request) => {
+  request.headers.set('X-Client', 'web')
+  return request
+})
+const { data, error } = await getPetById({ path: { petId: 1 } })
+```
+
+```typescript [Kubb]
 import { client } from './gen/.kubb/client'
 import { getPetById } from './gen/clients/getPetById'
 
-client.setConfig({ auth: () => token })
 client.interceptors.request.use((request) => {
   request.headers['X-Client'] = 'web'
   return request
 })
-
 const { data, error, status } = await getPetById({ path: { petId: 1 } })
 ```
 
-3. Replace TanStack Query. Add `@kubb/plugin-react-query` after `pluginFetch`.
+[Configure requests](../plugin-guides/fetch-base-url.md) covers `auth` and interceptors.
 
-```typescript
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { addPetMutationOptions } from './gen/hooks/useAddPet'
-import { getPetByIdQueryOptions } from './gen/hooks/useGetPetById'
+### Replace TanStack Query
 
-const { data } = useQuery(getPetByIdQueryOptions({ path: { petId: 1 } }))
-const { mutate } = useMutation(addPetMutationOptions())
-mutate({ body: { name: 'Rex', photoUrls: [] } })
-```
+Add [`@kubb/plugin-react-query`](../plugins/plugin-react-query.md) after `pluginFetch`. Run `kubb generate` and rename the options imports from `./client/@tanstack/react-query.gen`, such as `getPetByIdOptions` to `getPetByIdQueryOptions` from `./gen/hooks/useGetPetById`.
 
-4. Replace the Zod schemas. Add `@kubb/plugin-zod` (needs Zod 4). Kubb writes one file per schema and ends each name in `Schema`, where HeyAPI starts it with `z`.
+### Replace the Zod schemas
 
-```typescript
-import { getPetByIdPathSchema } from './gen/zod/getPetByIdSchema'
-import { petSchema } from './gen/zod/petSchema'
+Upgrade `zod` to v4 if the app is on Zod 3, then add [`@kubb/plugin-zod`](../plugins/plugin-zod.md). Kubb writes one file per schema, such as `petSchema` in `./gen/zod/petSchema`. If `@hey-api/sdk` has `validator: true`, set `validator: { request: 'zod', params: 'zod', response: 'zod' }` on `pluginFetch`.
 
-const pet = petSchema.parse(json)
-const path = getPetByIdPathSchema.parse(params)
-```
+### Remove HeyAPI
 
-If `@hey-api/sdk` has `validator: true`, set `validator` on `pluginFetch` to check requests and responses against these schemas:
+Once nothing imports from `src/client`, delete it and `openapi-ts.config.ts`, and uninstall `@hey-api/openapi-ts`.
 
-```typescript
-pluginFetch({ validator: { request: 'zod', params: 'zod', response: 'zod' } }),
-```
+### Option mapping
 
-5. Remove HeyAPI. Once nothing imports from `src/client`, delete `src/client` and `openapi-ts.config.ts`, and uninstall `@hey-api/openapi-ts`.
+| HeyAPI                                      | Kubb                                                                                 |
+| ------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `input`, `output`                           | `input`, `output.path`                                                               |
+| `@hey-api/typescript`                       | [`pluginTs`](../plugins/plugin-ts.md)                                        |
+| `@hey-api/client-fetch` with `@hey-api/sdk` | [`pluginFetch`](../plugins/plugin-fetch.md)                                  |
+| `@hey-api/client-axios` with `@hey-api/sdk` | [`pluginAxios`](../plugins/plugin-axios.md)                                  |
+| `validator: true` on `@hey-api/sdk`         | [`validator`](../plugins/plugin-fetch.md#validator) on `pluginFetch` |
+| `@tanstack/react-query`                     | [`pluginReactQuery`](../plugins/plugin-react-query.md)                       |
+| `zod`                                       | [`pluginZod`](../plugins/plugin-zod.md)                                      |
+
+### What changes in generated code
+
+A response type is named after its status. When a response has more than one media type, as `getPetById` has JSON and XML in the Petstore spec, each type gets a suffix such as `Json`, and `GetPetByIdStatus200` is their union. Schema types keep their names.
+
+| HeyAPI                                | Kubb                                  |
+| ------------------------------------- | ------------------------------------- |
+| `GetPetByIdData`                      | `GetPetByIdOptions`                   |
+| `GetPetByIdData['path']`              | `GetPetByIdPath`                      |
+| `GetPetByIdResponse`                  | `GetPetByIdStatus200Json`             |
+| `client.setConfig({ baseUrl, auth })` | `client.setConfig({ baseURL, auth })` |
+| `request.headers.set()`               | `request.headers['X-Client'] = 'web'` |
+| `getPetByIdOptions(...)`              | `getPetByIdQueryOptions(...)`         |
+| `addPetMutation()`                    | `addPetMutationOptions()`             |
+| `zPet`, `zGetPetByIdPath`             | `petSchema`, `getPetByIdPathSchema`   |
+
+### Known gaps
+
+- With `throwOnError: true` on a call, HeyAPI throws the error body. Kubb throws a `ResponseError` with the body in `error.data`. See [Handle errors](../plugin-guides/fetch-error-handling.md).
+- When an operation lists several security schemes, HeyAPI sends the token to each. Kubb sends the first security requirement whose schemes all get a token from `auth`, so return the right credential per scheme: `auth: (scheme) => (scheme.type === 'apiKey' ? apiKey : token)`.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/migrate/from-hey-api (docs/5.x/migrate/from-hey-api.md of kubb@5.40.0, retrieved 2026-12-10)
-- Differences from HeyAPI (official text): the result also has `status`, and a check on it narrows `data` and `error`. With `throwOnError: true` on a call, HeyAPI throws the error body, while Kubb throws a `ResponseError` with the body in `error.data`. When an operation lists several security schemes, HeyAPI sends the token to each; Kubb sends the first one that `auth` returns a token for, so return the right credential per scheme: `client.setConfig({ auth: (scheme) => (scheme.type === 'apiKey' ? apiKey : token) })`.
-- Condensed from the official page: the package-manager tabs (pnpm / npm / yarn / bun) and the HeyAPI "before" snippets are not reproduced; the Kubb-side snippets are verbatim.
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs (`docs/5.x/migrate/`). Version-to-version Kubb migration is in [migration-guide.md](./migration-guide.md).
-- HeyAPI-specific names (`@hey-api/*`) belong to the other tool; Kubb's `plugin-fetch` / `plugin-axios` options are in the plugin pages.
+- Source: https://kubb.dev/docs/5.x/migrate/from-hey-api (`docs/5.x/migrate/from-hey-api.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

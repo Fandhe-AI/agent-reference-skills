@@ -1,69 +1,53 @@
 # plugin-axios: Authentication
 
-Configure the `auth` resolver on the generated client. Operations use the OpenAPI security schemes, and requests stay unauthenticated until you supply credentials.
-
 ## Signature / Usage
 
-```typescript
-import { client } from './gen/.kubb/client'
-
-client.setConfig({
-  auth: () => localStorage.getItem('token') ?? undefined,
-})
-```
-
-`auth` is a token string or a function. The function may be async and returns a token or `undefined` (skip that scheme). The runtime sends the first security requirement for which a token is available for every scheme it contains. A requirement that needs both an API key and a session cookie sends both.
-
-`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`. `mutualTLS` schemes are excluded (the credential is the client certificate in the TLS handshake, not a token returned by the `auth` resolver). Generated operations reference the schemes here and add the scopes they need:
+Set `auth` to a token, or to a sync or async function that gets each [security scheme](https://spec.openapis.org/oas/v3.1.0#security-scheme-object) of the call and returns its token, or `undefined` to skip it.
 
 ```typescript
-security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]
+client.setConfig({ auth: (auth) => (auth.type === 'apiKey' ? apiKey : getToken()) })
 ```
 
-The `Auth` object passed to the resolver lets you pick credentials per scheme:
+| Scheme in the spec | `auth` gets                              | The token goes to                                                    |
+| ------------------ | ---------------------------------------- | -------------------------------------------------------------------- |
+| `http` bearer      | `{ type: 'http', scheme: 'bearer' }`     | `Authorization: Bearer <token>`                                      |
+| `http` basic       | `{ type: 'http', scheme: 'basic' }`      | `Authorization: Basic <base64>`. Return the raw `username:password`. |
+| `apiKey` in header | `{ type: 'apiKey', name, in: 'header' }` | the header `name`                                                    |
+| `apiKey` in query  | `{ type: 'apiKey', name, in: 'query' }`  | the query parameter `name`                                           |
+| `apiKey` in cookie | `{ type: 'apiKey', name, in: 'cookie' }` | the `Cookie` header                                                  |
+| `oauth2`           | `{ type: 'oauth2', scopes, flows }`      | `Authorization: Bearer <token>`                                      |
+| `openIdConnect`    | `{ type: 'openIdConnect', scopes, url }` | `Authorization: Bearer <token>`                                      |
+
+For a credential that no security scheme describes, such as a request signature, add a request interceptor.
+
+### Several security schemes
+
+With several security requirements, the runtime sends the first one whose schemes all get a token. A header or query key you set yourself wins over the token. An `oauth2` scheme also passes `metadataUrl` to `auth` when the spec has one.
+
+`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`, and each generated call points at its own, such as `security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]`.
+
+### Mutual TLS
+
+`securitySchemes` leaves out `mutualTLS`, a client certificate on the connection. The browser picks it itself. In Node.js, give an axios instance the certificate:
 
 ```typescript
-client.setConfig({
-  auth: (auth) => (auth.type === 'apiKey' ? apiKey : localStorage.getItem('token') ?? undefined),
-})
+import { Agent } from 'node:https'
+
+const instance = axios.create({ httpsAgent: new Agent({ cert: readFileSync('client.crt'), key: readFileSync('client.key') }) })
+client.setConfig({ transport: createAxiosTransport(instance) })
 ```
 
-To use different tokens per environment (tenant etc.), create independent clients with `createClient`:
+### Credentials with axios
 
-```typescript
-import { createClient } from './gen/.kubb/client'
-
-const tenant = createClient({
-  baseURL: 'https://tenant.example.com',
-  auth: () => tenantToken,
-})
-
-const { data } = await getPetById({ path: { petId: 1 }, client: tenant })
-```
-
-## Options / Props
-
-| Spec scheme | `Auth` object | Where the token is sent |
-| --- | --- | --- |
-| `http` bearer | `{ type: 'http', scheme: 'bearer' }` | `Authorization: Bearer <token>` |
-| `http` basic | `{ type: 'http', scheme: 'basic' }` | `Authorization: Basic <base64>` |
-| `apiKey` header | `{ type: 'apiKey', name, in: 'header' }` | Request header `name` |
-| `apiKey` query | `{ type: 'apiKey', name, in: 'query' }` | Query parameter `name` |
-| `apiKey` cookie | `{ type: 'apiKey', name, in: 'cookie' }` | `Cookie` header |
-| `oauth2` | `{ type: 'oauth2', scopes, flows }` | `Authorization: Bearer <token>` |
-| `openIdConnect` | `{ type: 'openIdConnect', scopes, url }` | `Authorization: Bearer <token>` |
+`credentials` maps to axios's `withCredentials`: in the browser, only `'include'` sends cookies on a cross-origin call. The axios fetch adapter takes the value as is, and in the browser `'omit'` switches the call to it, because XHR cannot leave out same-origin cookies. An `options.adapter` on the call is always kept. An adapter on `getAxiosInstance()` is kept unless it equals axios's default adapter list, and a kept XHR adapter cannot leave out same-origin cookies for `'omit'`.
 
 ## Notes
 
-- For basic auth, return the raw `username:password` string. The runtime base64-encodes it and adds the `Basic` prefix
-- To override for a single request, pass `auth` to that call (useful for token refresh). Headers you set yourself (client-level `headers`, or `headers` passed to a call of an operation that declares header parameters) always take precedence over the resolved token
-- For authentication outside the OpenAPI security schemes, add signatures or custom headers in an async request interceptor
-- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids such as `petId` become `number`. The default is `bigint`, and calls then pass `1n`
-- `mutualTLS` scheme: the client certificate belongs on the connection, not the request. In Node.js, send it through an undici `Agent` that holds the certificate (use a custom transport). In browsers, the browser itself picks the client certificate
 - Migration (5.x → 6.0): an auth requirement that needs several schemes now sends all of them (previously the runtime tried each scheme until one returned a token; see the 6.0 "Behavior changes" in the migration guide). Each security scheme is written once as `securitySchemes` in `.kubb/client.ts` (6.0.0 CHANGELOG)
-- Without `auth`, the client sends no token. For an `oauth2` scheme, `metadataUrl` from the spec is also passed to `auth`. Header / query keys you set yourself take precedence over the token
-- The content is identical to the plugin-fetch version (the source text is the same)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#authenticate-requests (`@kubb/plugin-axios@6.8.4`, `packages/plugin-axios/docs/guides/configure-requests.md` at tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10). The official pages `authentication` / `base-url` / `interceptors` were merged into `configure-requests` in 6.0.4 (`@kubb/plugin-axios` CHANGELOG.md); this page corresponds to the relevant sections (Authenticate requests / Several security schemes / Mutual TLS). The shape of `Auth` follows the per-scheme table for the spec's security schemes (`type` / `scheme` / `name` / `in` / `scopes` / `flows` / `url`)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#authenticate-requests (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#several-security-schemes (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#mutual-tls (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#credentials-with-axios (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 

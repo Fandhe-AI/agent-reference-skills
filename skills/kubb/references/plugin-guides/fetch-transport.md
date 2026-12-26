@@ -72,22 +72,10 @@ const { data } = await getPetById({ path: { petId: 1 }, client: testClient }) //
 
 `createClient()` copies the shared `transport` at creation, so a later `setConfig` does not reach it. Without a `transport`, a client sends with the global `fetch`.
 
-### Several security schemes
-
-With several security requirements, the runtime sends the first one whose schemes all get a token. A header or query key you set yourself wins over the token. An `oauth2` scheme also passes `metadataUrl` to `auth` when the spec has one.
-
-`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`, and each generated call points at its own, such as `security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]`.
-
-### Mutual TLS
-
-`securitySchemes` leaves out `mutualTLS`, a client certificate on the connection. In Node.js, send through an undici `Agent` that holds the certificate, with a custom transport. The browser picks the certificate itself.
-
 ## Notes
 
 - Migration (5.x → 6.0): a transport now returns a web `Response`, or `{ webResponse, request, response }` to also set the native objects (built with `toRequestInit(request)`), instead of the former `TransportResult` with `data` / `status` / `statusText` / `headers`; `ResolvedRequest.responseType` is replaced by `stream`; the former `Transport` mock that returned `{ data, status, ... }` becomes `async () => Response.json({ id: 1 })` (6.0.0 CHANGELOG and migrate-to-v6)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/transport (`packages/plugin-fetch/docs/guides/transport.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#several-security-schemes (`packages/plugin-fetch/docs/guides/configure-requests.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#mutual-tls (`packages/plugin-fetch/docs/guides/configure-requests.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 
