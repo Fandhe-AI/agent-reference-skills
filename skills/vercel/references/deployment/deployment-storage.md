@@ -28,6 +28,10 @@ Usage drivers: number of retained deployments, output size, retention period.
 
 For each metric, Vercel records the maximum stored amount per project on each billing day and adds the daily project amounts across the billing period (1 GB every day in a 30-day month = 1 GB-month).
 
+## Hobby limit
+
+Hobby teams include 10 GB of Deployment Storage. Going over the limit can block the team from deploying until it frees storage, and while over it Vercel deletes deployments not covered by the retention policy exceptions right away instead of after 30 days.
+
 ## Compare storage products
 
 | Product | What it stores | Main control |
@@ -46,7 +50,7 @@ For each metric, Vercel records the maximum stored amount per project on each bi
 - Shorter retention reduces storage over time but also reduces history available for inspection, promotion, and rollback. Team policy sets the default for new projects; a project policy changes only that project.
 - A change to one storage product does not always change usage of another.
 - Optimization guide: https://vercel.com/docs/deployment-storage/optimize
-- Source: https://vercel.com/docs/deployment-storage (fetched 2026-11-14) , https://vercel.com/docs/deployment-storage/optimize
+- Source: https://vercel.com/docs/deployment-storage (fetched 2026-12-26) , https://vercel.com/docs/deployment-storage/optimize
 
 ## Related
 

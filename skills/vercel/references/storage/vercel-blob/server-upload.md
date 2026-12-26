@@ -4,7 +4,7 @@ Upload files to Vercel Blob from a server-side Function or Server Action.
 
 ## When to Use
 
-- Files <= 4.5 MB (Vercel Functions request body limit)
+- Files <= 4.5 MB (the Vercel Functions default request body limit; up to 20 MiB with the Public Beta setting in [limitations.md](../../functions/limitations.md))
 - For larger files, use [client uploads](./client-upload.md)
 
 ## Setup

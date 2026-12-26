@@ -14,7 +14,7 @@ Global key-value data store for ultra-low latency reads. Reads typically complet
 
 | Solution | Read Latency | Write Latency | Redeployment Required |
 |----------|-------------|---------------|----------------------|
-| **Global Config (formerly Edge Config)** | **Ultra-low** | Seconds | No |
+| **Global Config (formerly Edge Config)** | **Ultra-low** | Varies (propagation up to 10s) | No |
 | Remote JSON files | Varies | Varies | No |
 | Embedded JSON / Env Vars | Lowest (at deploy time) | Highest | Yes |
 
@@ -60,7 +60,7 @@ const hasRegion = await has('region');
 - Read optimizations are only available on the Edge and Node.js runtimes; they can be enabled for other runtimes (Ruby, Go, Python) upon request.
 - Workflow facts: one or more Global Configs per account depending on plan; multiple Global Configs in one project; each Global Config can be used by multiple projects; environments can be scoped with environment variables; reading needs a read access token, writing needs an API token. Create and manage via REST API or Dashboard; scope to a Hobby team or team.
 - Comparison caveats: remote JSON files can be hundreds of milliseconds slower and carry the external provider's uptime risk; embedded JSON and environment variables need a redeploy for changes; Global Config has no added downtime risk (hosted by Vercel).
-- Source: https://vercel.com/docs/global-config (fetched 2026-11-14)
+- Source: https://vercel.com/docs/global-config (fetched 2026-12-26)
 - Local development reads go over the public internet (100ms+ slower than production)
 - Set the connection string as an environment variable (not hard-coded) for Vercel's optimizations to apply
 - Avoid Global Config for data that changes frequently or needs immediate consistency after writes (propagation: up to 10s)

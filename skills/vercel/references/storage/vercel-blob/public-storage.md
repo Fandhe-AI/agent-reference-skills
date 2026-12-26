@@ -7,7 +7,7 @@ Vercel Blob public stores make files accessible to anyone with the URL.
 ```bash
 # Dashboard: Storage > Create Database > Blob > Public
 # CLI:
-vercel blob create-store my-store --access public
+vercel blob create-store my-public-store --access public --yes
 ```
 
 ## Uploading Files
@@ -108,12 +108,14 @@ Per browser download: Blob Data Transfer + Fast Origin Transfer (on cache miss o
 - On Vercel the SDK authenticates with OIDC by default: connect the store to a project and Vercel adds `BLOB_STORE_ID` and the OIDC token automatically (see blob-sdk.md Authentication)
 - Server-side conditional reads use `ifNoneMatch` with `get()` as shown above; checked against the current public-storage docs
 - Cache duration: both CDN and browser caches hold blobs for up to 1 month by default, but blobs may occasionally expire earlier. The 60-second minimum is the maximum time the cache needs to update content behind a blob URL; for faster updates use a Function
-- Source: https://vercel.com/docs/vercel-blob/public-storage (fetched 2026-11-14)
+- Source: https://vercel.com/docs/vercel-blob/public-storage (fetched 2026-12-26)
 - `addRandomSuffix: true` makes URLs unguessable but does not prevent indexing if linked publicly
 
 ### Protecting Public Blobs with the Firewall
 
-Anyone with the URL can request a public blob and each download counts toward Blob Data Transfer. Vercel WAF rules (rate limiting, IP blocking) can stop hotlinking, scraping and abusive download patterns. To enable: open the store in the dashboard, select **Settings**, then in the **Firewall** section select **Protect your store** and **Enable firewall**. This connects the store to `vercel-blob-default-project`, a Vercel-managed team-wide project holding the firewall rules for all protected Blob stores (see security.md).
+Anyone with the URL can request a public blob and each download counts toward Blob Data Transfer. Vercel WAF rules (rate limiting, IP blocking) can stop hotlinking, scraping and abusive download patterns. To enable: open the store in the dashboard, select **Settings**, then in the **Firewall** section select **Set Up Custom Firewall** and confirm. This connects the store to `vercel-blob-default-project`, a Vercel-managed team-wide project holding the custom firewall configuration for your team's Blob stores (see security.md). System mitigations, including DDoS mitigation, protect every store by default.
+
+`robots.txt` uploaded to the store root asks crawlers to skip paths, but crawlers can ignore it and Google can still index a URL other pages link to. Deleting a public blob is permanent: if the file should be private, save a copy in a private store and verify access first, then delete the public copy (cached copies can remain available).
 
 ## Related
 

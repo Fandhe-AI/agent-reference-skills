@@ -1,6 +1,6 @@
 # Deployment Policies
 
-Rules controlling which Git sources and deployment mechanisms can create deployments for a team and its projects, per environment. Available on Enterprise and Pro plans.
+Rules controlling which Git sources and deployment mechanisms can create deployments for a team and its projects, per environment. Available in Beta on Enterprise and Pro plans.
 
 ## Signature / Usage
 
@@ -33,6 +33,7 @@ Deployment Sources (allow or block each):
 
 ## Notes
 
+- If an external CI/CD pipeline creates deployments and the project is also connected through a Git integration, both deploy each push; to let only the pipeline deploy, turn off automatic Git deployments with `git.deploymentEnabled`
 - Each rule applies to selected environments; an environment can belong to at most one rule of the same type.
 - Rules can be saved without being enforced (paused without deleting).
 - Environments: system (Production, Preview) and custom environments; custom environments are only available when editing a project's policy.
@@ -41,7 +42,7 @@ Deployment Sources (allow or block each):
 - Example: require production to accept deployments only from a specific repository while preview stays open.
 - Users with the Owner role can access this feature.
 - Deployment Sources: select the sources to allow and clear a source to block it.
-- Source: https://vercel.com/docs/deployments/deployment-policy (fetched 2026-11-14)
+- Source: https://vercel.com/docs/deployments/deployment-policy (fetched 2026-12-26)
 
 ## Related
 

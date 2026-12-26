@@ -26,7 +26,7 @@ vercel logs --deployment your_preview_deployment_id_here --query 'level:error'
 
 | Method | Trigger | Requires Git |
 |--------|---------|--------------|
-| Git push | Automatic on every commit/PR | Yes |
+| Git push (GitHub, GitLab, Bitbucket, Origin public beta) | Automatic on every commit/PR | Yes |
 | Vercel Drop | Drag a file or folder into the browser at vercel.com/drop | No (works without an account) |
 | Vercel CLI (`vercel`) | Manual, from terminal | No |
 | Deploy Hooks | HTTP GET or POST to a unique URL | Yes |
@@ -44,11 +44,13 @@ vercel logs --deployment your_preview_deployment_id_here --query 'level:error'
 
 - Each deployment gets an automatically generated unique URL regardless of environment.
 - After a rollback, Vercel disables auto-assignment of production domains until undone.
-- On Pro and Enterprise teams, a deployment policy controls which Git sources and deployment mechanisms can deploy to each environment (see [deployment-policy.md](./deployment-policy.md)).
+- A new project's first deployment is a production deployment, even without `--prod` (see [environments.md](./environments.md))
+- Azure DevOps uses the Vercel Deployment Extension for Azure Pipelines
+- On Pro and Enterprise teams, a deployment policy (Beta) controls which Git sources and deployment mechanisms can deploy to each environment (see [deployment-policy.md](./deployment-policy.md)).
 - Vercel Drop: without an account you can deploy a static site and claim it with a free account to keep it live; when signed in, Vercel detects the framework and builds it.
 - `vercel deploy --temporary` deploys without an account (a temporary production deployment you can claim; see [claim-deployments.md](./claim-deployments.md)).
 - Vercel CLI `vercel` (without `--prod`) creates a preview deployment; `vercel --prod` creates a production deployment.
-- Source: https://vercel.com/docs/deployments (fetched 2026-11-14)
+- Source: https://vercel.com/docs/deployments (fetched 2026-12-26)
 
 ## Related
 

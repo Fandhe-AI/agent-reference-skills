@@ -4,8 +4,8 @@
 
 | Resource | Hobby included | On-demand rate |
 |----------|----------------|----------------|
-| Global Config Reads | First 100,000 | $3 per 1,000,000 reads |
-| Global Config Writes | First 100 | $1 per 100 writes |
+| Global Config Reads | First 50,000 | $3 per 1,000,000 reads |
+| Global Config Writes | First 250 | $1 per 100 writes |
 
 One read = one SDK/API call, regardless of how many items are returned. Use `getAll()` instead of multiple `get()` calls to minimize read counts. Pricing is unchanged by the rename (migration guide).
 
@@ -17,11 +17,12 @@ One read = one SDK/API call, regardless of how many items are returned. Use `get
 | **Max stores (total)** | 1 | Unlimited | Unlimited |
 | **Max stores per project** | 1 | 3 | 3 |
 | **Max key name length** | 256 chars | 256 chars | 256 chars |
+| **Max top-level items** | 10,000 | 10,000 | 10,000 |
 | **Write propagation** | Up to 10s | Up to 10s | Up to 10s |
 | **Backup retention** | 7 days | 90 days | 365 days |
 | **Writes** (migration guide) | 250 per month | 100 per hour | 100 per hour |
 
-Key naming pattern: `^[A-Za-z0-9_-]+$` (alphanumeric, `_`, `-` only).
+Key naming pattern: `^[\w-]+$`, equivalent to `^[A-Za-z0-9_-]+$` (alphanumeric, `_`, `-` only). Only top-level keys count toward the item limit (an object or array value is one item); creating or updating beyond 10,000 returns `Global Config items exceed the limit of 10000 items.` A store can reach the item limit before 1 MB.
 
 ## Operation Definitions
 
@@ -58,8 +59,8 @@ Fix:
 - Reads count through the SDK or REST API; writes count updates through the dashboard or REST API. Review the **Reads** chart (filter by Count, Global Configs, Reader Projects) and **Writes** chart (filter by Count, Global Configs) in **Usage** to find heavy readers/writers.
 - A rejected update (size over plan limit) notifies team members with permission to update items, whether it came from the dashboard, an API request, or an Integration; the dashboard editor can warn upfront.
 - Security: when developing locally or self-hosting, the token in the connection string is safe because the SDK sends it in an `Authorization` header.
-- Source: https://vercel.com/docs/global-config/global-config-limits (fetched 2026-11-14)
-- Previously this page listed pricing as "$3.00 per unit" for reads and "$5.00 per unit" for writes; the current Global Config limits page lists $3 per 1,000,000 reads and $1 per 100 writes (first 100,000 reads and 100 writes included on Hobby)
+- Source: https://vercel.com/docs/global-config/global-config-limits (fetched 2026-12-26)
+- Previously this page listed pricing as "$3.00 per unit" for reads and "$5.00 per unit" for writes; the current Global Config limits page lists $3 per 1,000,000 reads and $1 per 100 writes (first 50,000 reads and 250 writes included on Hobby)
 
 ## Troubleshooting Slow Reads
 
