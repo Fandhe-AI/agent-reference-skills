@@ -7,7 +7,7 @@ This skill combines material from several sources under different terms. Each pa
 
 Pages whose source is a `docs.aws.amazon.com` URL contain text adapted from the AWS documentation. This includes
 the Service Authorization Reference (https://docs.aws.amazon.com/service-authorization/latest/reference/, read as its
-Markdown twin `full.md`, retrieved 2026-12-01): the pages under `references/iam-actions/` (actions, descriptions,
+Markdown twin `full.md`; each page names its retrieval date): the pages under `references/iam-actions/` (actions, descriptions,
 access levels, resource types, ARN formats, condition keys and their types, and the operation-to-action mapping), the
 "IAM actions" lines of the pages under `references/api/`, and the IAM prefixes of the service index.
 
@@ -50,8 +50,9 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## 3. Content generated from aws/api-models-aws: Apache-2.0
 
-Pages under `references/api/` are generated from the Smithy models in https://github.com/aws/api-models-aws at commit
-`5f67801665323ce243c208079783ed895324e99a`, licensed under the Apache License, Version 2.0.
+Pages under `references/api/` are generated from the Smithy models in https://github.com/aws/api-models-aws at the
+commit named on each page, `b62fee37db08daa9e8155b8217b59c755bf40ea0` or `5f67801665323ce243c208079783ed895324e99a`,
+licensed under the Apache License, Version 2.0.
 
 - Changes: the Smithy JSON AST was converted into Markdown tables; `smithy.api#documentation` HTML was converted to
   Markdown; examples and shape definitions are quoted verbatim with their line numbers. Each generated page says so
@@ -64,7 +65,7 @@ Pages under `references/api/` are generated from the Smithy models in https://gi
 Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
 ```
 
-- License text (the `LICENSE` file of aws/api-models-aws at that commit, verbatim):
+- License text (the `LICENSE` file of aws/api-models-aws at the commit named on each page, verbatim):
 
 ```text
 
@@ -244,15 +245,16 @@ Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
       of your accepting any such warranty or additional liability.
 ```
 
-## 4. boto3 method names from boto/botocore 1.44.15: Apache-2.0
+## 4. boto3 method names from boto/botocore 1.45.7: Apache-2.0
 
 The "boto3" lines of the pages under `references/api/` give, for each operation that appears in
-`botocore/data/<client>/<version>/service-2.json` of https://github.com/boto/botocore at tag `1.44.15` (tag object
-`5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`), the method name that botocore's `xform_name` makes from the
-operation name. botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at that commit is the
+`botocore/data/<client>/<version>/service-2.json` of https://github.com/boto/botocore at tag `1.45.7` (tag object
+`e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`), the method name that botocore's `xform_name` makes from the
+operation name. Pages whose source lines name botocore `1.44.15` use that tag instead (tag object
+`5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`). botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at the commit of the tag named on each page is the
 license text in section 3; the two files differ only in whitespace and a final "END OF TERMS AND CONDITIONS" line).
 
-- NOTICE file of boto/botocore at that commit (verbatim):
+- NOTICE file of boto/botocore at the commit of the tag named on each page (verbatim):
 
 ```text
 Botocore
