@@ -38,6 +38,7 @@ claude --continue --fork-session  # branch from the CLI
 - Name the project directory yourself: set `CLAUDE_CODE_PROJECT_DIR_NAME` alongside `CLAUDE_CONFIG_DIR` (for example `CLAUDE_CONFIG_DIR=/srv/tenant-a CLAUDE_CODE_PROJECT_DIR_NAME=work claude`) to choose the `<project>` directory name that session's transcripts and auto memory are stored under; ignored when `CLAUDE_CONFIG_DIR` is unset. Requires v2.1.234 or later.
 - Resuming a session inactive for over an hour and above 100,000 tokens (Pro/Max) offers a dialog: **Resume from summary** (runs `/compact`), **Resume full session as-is**, or **Don't ask me again**.
 - The session picker defaults to the current worktree plus directories added with `/add-dir`; widen with `Ctrl+W` (all worktrees) or `Ctrl+A` (all projects).
+- **Archive a session** (only if the session picker's keyboard hints show `ctrl+e`): highlight it and press `Ctrl+E` to hide it from the picker. To bring it back, press `Ctrl+S` to show archived sessions, highlight it, and press `Ctrl+E`. With feature-flag fetching on, `claude --continue` skips an archived session until you bring it back or send it a message. The retention sweep still deletes its transcript.
 - `/clear` saves the previous conversation; resume it with `/resume` or the rewind menu's previous-session entry.
 - Transcripts are stored as JSONL at `~/.claude/projects/<project>/<session-id>.jsonl`. The entry format is internal and can change between releases — use `/export` or the script interfaces (`claude -p --output-format json`, `claude -p --resume`, hook `transcript_path`, or the Agent SDK) instead of parsing JSONL directly.
 - Agent SDK session persistence (mirroring transcripts to S3/Redis/custom backends, resuming across hosts) is a separate topic — see the `anthropic-agent-sdk` skill.
@@ -45,6 +46,7 @@ claude --continue --fork-session  # branch from the CLI
 - Flags to pass again on an ordinary resume also include `--tools`, `--allowedTools`, and `--disallowedTools`; don't repeat launch flags when reopening a background session that is still running.
 - When `claude -p` with `--resume` / `--continue` stops with a `This session was started with` message, `--allow-account-switch` continues on the current sign-in (v2.1.341+). Source: https://code.claude.com/docs/en/cli-reference.md (retrieved 2026-12-23)
 - Source: https://code.claude.com/docs/en/sessions.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
+- Source: https://code.claude.com/docs/en/sessions.md (retrieved 2026-12-26; only the archive-session item was added, so `last verified` is unchanged)
 
 ## Related
 
