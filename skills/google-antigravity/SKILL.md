@@ -17,7 +17,8 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 
 ## 対象バージョン
 
-- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま。2026-12-26 は公式で表に行の追加・変更が見つかったページと版表記を更新し、未収録だった 10 ページを追加）
+- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま。2026-12-26 は公式で表に行の追加・変更が見つかったページと版表記を更新し、未収録だった 10 ページを追加し、続けて全ページを公式の現行の英語原文と本文まで照合して、事実・条件・手順・対応範囲の差を反映。言い回しだけの差は残る）
+- 未収録: Antigravity Apps（`antigravity.google/docs/apps`、Cloud Run への無料公開）は新しい題材のため収録していない（他ページの言及のみ）
 - SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`
 - 最新版は次のとおり（changelog ページと GitHub Releases の記載）
   - Antigravity App: v2.43.1（2026-12-24）
