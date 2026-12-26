@@ -27,6 +27,7 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 - 取得時点: 2026-11-14（プロダクト一覧とロール数は 2026-12-23。終了・非推奨の情報は製品ごとに異なり、取得日は `references/lifecycle/shutdown-and-deprecated.md` の Notes に記載）
 - gcloud: 593.0.0（グループとコマンド数。595.0.0 / 596.0.0 での削除と、gsutil の同梱終了は `references/gcloud-groups/assignment.md` の Notes に記載）
 - プロダクト一覧: IAM roles-permissions の 364 サービス
+- 最新版との照合: 2026-12-26 に製品のリリースノート（終了・削除の告知は 12-22 以降を抽出）、gcloud 596.0.2 のリリースノート、IAM roles-permissions の再取得と索引を確認し、反映すべき差分なし（出典ページの本文と gcloud help は未照合。ページの版表記は取得元のまま）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 
 ## 他スキルとの使い分け
