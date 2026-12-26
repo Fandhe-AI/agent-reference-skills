@@ -102,7 +102,7 @@ By default, narrow Bash/PowerShell allow rules (e.g. `Bash(npm test)`) still res
 
 ## Review denials
 
-If Claude stops at a `Blocked by auto mode` prompt for an action you intended, allow it from that prompt so Claude can retry; **Always allow** for a shell command can also add a permission rule for that exact command. Otherwise use `/permissions` → **Recently blocked** (not available in the desktop app). Fix a denial by adding the destination to `autoMode.environment`, adding an `allow` rule, or stating the one-off intent and retrying. Programmatic reaction: the `PermissionDenied` hook.
+If Claude stops at a `Blocked by auto mode` prompt for an action you intended, allow it from that prompt so Claude can retry; **Always allow** for a shell command can also add a permission rule for that exact command. In the desktop app, you can also name the action and its specifics in your next message to let Claude retry it. In the terminal, you can also approve a blocked action from the **Recently blocked** tab in `/permissions`. Fix a denial by adding the destination to `autoMode.environment`, adding an `allow` rule, or stating the one-off intent and retrying. Programmatic reaction: the `PermissionDenied` hook.
 
 ## Options / Props
 
@@ -122,6 +122,8 @@ If Claude stops at a `Blocked by auto mode` prompt for an action you intended, a
 - Source: https://code.claude.com/docs/en/auto-mode-config.md and https://code.claude.com/docs/en/changelog.md (retrieved 2026-11-14)
 - **Claude can read your deny rules**: in auto mode Claude can read `autoMode.hard_deny` / `soft_deny` (user and managed settings) and `permissions.deny` (user, project, and managed settings) so it can avoid blocked actions, and it can quote a rule in replies. Keep secrets out of rule text.
 - Source: https://code.claude.com/docs/en/auto-mode-config.md (retrieved 2026-12-23; only the items above that changed were re-checked, so `last verified` is unchanged)
+- Changelog 2.1.358: on Windows, auto mode checks an `rm` in Git Bash whose target isn't written out, such as `cd out && rm -rf *`, instead of asking or refusing. Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-26)
+- Source: https://code.claude.com/docs/en/auto-mode-config.md (retrieved 2026-12-26; only the denial-review text was re-checked, so `last verified` is unchanged)
 
 ## Related
 

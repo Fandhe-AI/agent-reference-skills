@@ -58,7 +58,7 @@ claude doctor  # read-only diagnostics from the shell
 | `Remote Control is only available when using Claude via api.anthropic.com` | Authentication |
 | `OAuth token revoked` / `OAuth token has expired` | Authentication |
 | `API Error: 401 Invalid authentication credentials` | Authentication |
-| `Login expired · Please run /login` / `Failed to authenticate: OAuth session expired and could not be refreshed` | Authentication |
+| `Login expired · Please run /login` / `Login expired · Sign in again to continue` / `Failed to authenticate: OAuth session expired and could not be refreshed` | Authentication |
 | `does not meet scope requirement user:profile` | Authentication — OAuth scope |
 | `claude.ai rejected the session token` | Authentication |
 | `AWS credentials expired or invalid` | Authentication |
@@ -77,6 +77,7 @@ claude doctor  # read-only diagnostics from the shell
 | `Failed to fetch session from Sessions API: Failed to fetch session logs` | Network |
 | `Couldn't share the transcript.` / `Couldn't send feedback` | Network |
 | `Prompt is too long` | Request errors |
+| `Prompt is too long · compacted` / `Compacted, but the messages alone are still` / `Compacted, but nothing more can be compacted` | Request errors |
 | `Context exceeds the ...-token limit by ... tokens` (in `/context`) | Request errors |
 | `Error during compaction: Conversation too long` | Request errors |
 | `Request too large` | Request errors |
@@ -108,6 +109,7 @@ claude doctor  # read-only diagnostics from the shell
 | `--sandbox is not supported by claude remote-control` / `--no-sandbox is not supported by claude remote-control` | Command-line errors |
 | `Unknown command: /<name>` | Command-line errors |
 | `No conversation found with session ID: <session-id>` | Command-line errors |
+| `Every session you can continue here is archived` | See Archive a session (sessions.md) |
 | `Error: --json-schema is not a valid JSON Schema` | Command-line errors |
 | `Error: Settings file exceeds the 2MiB limit` | Command-line errors |
 | `Error: Workspace not trusted` (starting Remote Control) | Command-line errors |
@@ -145,6 +147,8 @@ claude doctor  # read-only diagnostics from the shell
 | `CLAUDE_CODE_DISABLE_1M_CONTEXT is set, but the 200K limit isn't enforced` | Configuration warnings |
 | `Model "<model>" isn't recognized · context assumed to be <N> tokens` / `Claude Code doesn't recognize the model "<model>", so it assumes a context window of <N> tokens` | Configuration warnings (see model-config.md) |
 | `... is not matched by file permission checks` | Configuration warnings |
+| `CLAUDE_CONFIG_DIR needs a full path` | In a settings file `env` value, write the absolute path (see env-vars.md) |
+| `Parentheses in an MCP rule work only in deny and ask rules on one tool` | A parameter rule for an MCP tool must name one tool and a parameter, and isn't an allow rule |
 | Responses seem lower quality than usual | Response quality (not a specific error message) |
 
 ## Automatic retries
@@ -255,11 +259,13 @@ For components this page doesn't cover: MCP connection/auth issues → MCP docs;
 - "Rewind warnings" was renamed "Rewind warnings and errors" and a new "Session saving warnings" section was added.
 - `--sandbox` / `--no-sandbox` are rejected by `claude remote-control` (see remote-control.md; removed in v2.1.300).
 - Source: https://code.claude.com/docs/en/errors.md (retrieved 2026-12-23; only the rows and the `Instruction file not loaded` paragraph above were added, so `last verified` is unchanged)
+- Source: https://code.claude.com/docs/en/errors.md, https://code.claude.com/docs/en/env-vars.md, and https://code.claude.com/docs/en/permissions.md (retrieved 2026-12-26; only the `Login expired · Sign in again to continue`, `Prompt is too long · compacted`, archived-session, `CLAUDE_CONFIG_DIR`, and MCP-rule rows were added, so `last verified` is unchanged)
 
 ## Related
 
 - [env-vars.md](./env-vars.md): `CLAUDE_CODE_MAX_RETRIES`, `CLAUDE_CODE_RETRY_WATCHDOG`, `API_TIMEOUT_MS`
 - [Troubleshoot installation and login](../troubleshooting/troubleshoot-install.md): installation and login errors moved off this page
 - [auto-mode-config.md](./auto-mode-config.md): the auto mode classifier errors in context
+- [sessions.md](../sessions/sessions.md): archiving and resuming sessions
 - [model-config.md](./model-config.md): model-selection errors (`There's an issue with the selected model`, `Model ... is not a recognized model id`, `availableModels` restriction errors)
 - [debug-your-config.md](./debug-your-config.md): `/status`, `/doctor`, and `claude --safe-mode` used throughout this page's fixes

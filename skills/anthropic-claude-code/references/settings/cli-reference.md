@@ -132,7 +132,7 @@ If you mistype a subcommand, Claude Code suggests the closest match and exits wi
 | `--session-id` | Use a specific session ID (must be a valid UUID) |
 | `--setting-sources` | Comma-separated setting sources to load: `user`, `project`, `local` |
 | `--settings` | Path to a settings JSON file or inline JSON string (max 2 MiB); overrides matching keys for this session |
-| `--strict-mcp-config` | Only use MCP servers from `--mcp-config`, ignoring all other MCP configuration |
+| `--strict-mcp-config` | Skip the MCP servers configured in places such as `.mcp.json`, `~/.claude.json`, or a plugin, and load the ones you pass with `--mcp-config`. Claude Code can still load the built-in `claude-artifacts` server that Claude uses to publish artifacts, unless artifacts are turned off for the session |
 | `--system-prompt` | Replace the entire system prompt |
 | `--system-prompt-file` | Load system prompt from a file, replacing the default |
 | `--system-prompt-snapshot` | Pass `off` to rebuild the system prompt on every request instead of reusing the prompt recorded on the conversation's first request. v2.1.257+ (behavior changed in v2.1.265 and v2.1.268, see below) |
@@ -166,6 +166,7 @@ By default Claude Code builds the system prompt once, on a conversation's first 
   - 2.1.345: `/release-notes` is now `/changelog` (the old name still works); `claude login` / `claude logout` point you to `claude auth login` / `claude auth logout` instead of starting a session.
 - Source: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md (retrieved 2026-12-23)
 - Source: https://code.claude.com/docs/en/cli-reference.md (retrieved 2026-12-23; commands, flags, and changed rows were re-checked, not every description, so `last verified` is unchanged)
+- Source: https://code.claude.com/docs/en/cli-reference.md (retrieved 2026-12-26; only the `--strict-mcp-config` row was re-checked, so `last verified` is unchanged)
 - Changelog 2.1.340: accept edits mode asks before every `mv`; headless, background, and scheduled runs in that mode need an allow rule such as `Bash(mv *)`.
 
 ## Related
