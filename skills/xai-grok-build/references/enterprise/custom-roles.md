@@ -117,13 +117,15 @@ These scopes are for team-level roles. For organization-level roles, see [Organi
 | Manage team secrets | Create, edit, and delete the team's shared secrets for cloud agents and apps. | Team |
 | Manage agent deployments | Deploy, stop, start, change, and delete the team's hosted agents, including their secrets and access. | Team |
 | Manage apps | Publish, change, share, and unpublish apps on the team. | Team |
+| Manage automations | Create, change, share, and delete the team's automations, members' private ones included. | Team |
 | View Grok Bots | See every Grok Bot on the team, who can use it, and how it's set up. | Team |
 | View member usage | See each member's usage and spend. | Team |
 | View analytics | See team and per-member analytics. | Team |
 
 A member with a team-level role has the access of a team Member, changed by the role's scopes:
 
-- **View Grok Bots**, **View member usage**, and **View analytics** add access that Members don't have.
+- **View Grok Bots**, **View member usage**, **View analytics**, and **Manage automations** add access that Members don't have.
+- **Manage automations** gives a member the access a team admin has to the team's [automations](https://docs.grok.com/build/agents-window/cloud-agent/automations#share), members' private ones and **Run as: Service account** included. It applies in the [Automations dashboard](https://cursor.com/automations) and, with the member's own API key, in the [Automations API](https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints#automations). A holder tests only the automations a Member can: their own and **Members can edit** ones.
 - **Manage cloud environments**, **Manage team secrets**, **Manage agent deployments**, and **Manage apps** are access Members have by default. A custom role keeps each one only when the role includes it. The built-in **Team admin** and **Team member** roles keep all four.
 
 ### Organization-level roles
@@ -211,7 +213,7 @@ Creating, editing, and deleting a custom role, and giving a member one or removi
 
 ## Notes
 
-- Source: https://docs.grok.com/build/agents-window/enterprise/custom-roles (retrieved 2026-12-23)
+- Source: https://docs.grok.com/build/agents-window/enterprise/custom-roles (retrieved 2026-12-23; the Manage automations scope re-checked 2026-12-26)
 
 ## Related
 
