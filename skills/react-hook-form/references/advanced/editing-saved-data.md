@@ -193,6 +193,73 @@ useEffect(() => {
 
 Do not call `reset` on every render, or every time a query library returns a new object with the same data.
 
+#### When the user and the server change the same field
+
+`keepDirtyValues` keeps every edited field as the user typed it. Two cases need more care:
+
+- **Conflicts.** If the server changed a field that the user also edited, the user's draft wins silently, and saving it overwrites the other change.
+- **Drafts that match the server.** If the user typed exactly what the server now has, the field stays dirty. The default becomes the server's value, but `keepDirtyValues` keeps the field's dirty flag, so later refetches keep skipping it.
+
+Check each edited field before you reset. This helper handles both cases for fields with simple values, such as strings and numbers, and returns the conflicts so you can show them:
+
+```tsx
+// apply-refetch.ts
+import {
+  get,
+  type FieldPath,
+  type FieldValues,
+  type PathValue,
+  type UseFormReturn,
+} from "react-hook-form"
+
+export function applyRefetch<T extends FieldValues>(
+  form: UseFormReturn<T>,
+  fresh: T,
+  fields: FieldPath<T>[]
+): FieldPath<T>[] {
+  const { getValues, getFieldState, resetField, reset, formState } = form
+  const conflicts: FieldPath<T>[] = []
+
+  for (const name of fields) {
+    if (!getFieldState(name, formState).isDirty) continue
+
+    const before = get(formState.defaultValues, name)
+    const server = get(fresh, name) as PathValue<T, typeof name>
+
+    if (server === getValues(name)) {
+      // The draft already matches the server: nothing left to save.
+      resetField(name, { defaultValue: server })
+    } else if (server !== before) {
+      // Both the user and the server changed this field.
+      conflicts.push(name)
+    }
+  }
+
+  // Update untouched fields, and keep the user's edits.
+  reset(fresh, { keepDirtyValues: true })
+  return conflicts
+}
+```
+
+For each conflict, show both values and let the user choose. To take the server's value, call `resetField(name, { defaultValue: serverValue })`. It sets the value and clears the field's dirty state. To keep their own value, do nothing: the field stays dirty and is sent with the next save.
+
+Fields that depend on each other, such as a country and a state, can be valid separately but invalid together after a merge. Treat such fields as a group: if the user edited any field in the group and the server changed any other, report a conflict instead of merging them.
+
+
+#### Edits made while a save is in progress
+
+The example above resets the form to the saved record after the save succeeds. Anything the user typed while the request was in flight is replaced. If saving takes long enough for that to matter, make the values that were sent the new defaults with [`resetDefaultValues`](../api/useform-resetdefaultvalues.md) instead. It keeps what is on screen, and leaves errors and touched fields alone:
+
+```tsx
+// A deep copy: getValues() shares nested objects, such as `address`, with the form.
+const sent = structuredClone(getValues())
+await saveProfile(profile.id, sent)
+// Fields changed during the save differ from the new defaults, so they stay dirty.
+resetDefaultValues(sent)
+```
+
+Values the server normalizes, such as trimmed text, are then not shown until the next load. [Autosave](../advanced/autosave.md) uses this approach to save while the user types.
+
 ### Other ways to load data
 
 - [Async `defaultValues`](../api/useform.md): pass a function that returns a promise, and the form loads the data itself. It runs once per mount. Catch errors inside it and show loading feedback with `formState.isLoading`.
@@ -200,8 +267,8 @@ Do not call `reset` on every render, or every time a query library returns a new
 
 ## Notes
 
-- Source: https://react-hook-form.com/advanced-usage/editing-saved-data (documentation master 7126dbe, fetched 2026-12-23)
-- Caveat on the official example (verbatim): inputs stay editable while `saveProfile` is pending, so edits typed during the request are overwritten by `reset(saved)` and `isDirty` becomes false. Disable the inputs while saving or reset only to the saved values you want to keep as the new baseline.
+- Source: https://react-hook-form.com/advanced-usage/editing-saved-data (documentation master 13edd13, fetched 2026-12-26)
+- Caveat on the official example (verbatim): inputs stay editable while `saveProfile` is pending, so edits typed during the request are overwritten by `reset(saved)` and `isDirty` becomes false. Disable the inputs while saving, or use the `resetDefaultValues` approach under "Edits made while a save is in progress".
 - `defaultValues` is read once at mount, so load the record in a parent and key the form by record id; `dirtyFields` and `isDirty` compare against `defaultValues`.
 - `reset` is called in an effect, not in the submit handler, because `handleSubmit` updates the submission state after the handler returns.
 
@@ -218,3 +285,4 @@ Do not call `reset` on every render, or every time a query library returns a new
 - [useform-reset](../api/useform-reset.md)
 - [useform-seterror](../api/useform-seterror.md)
 - [server-errors](./server-errors.md)
+- [autosave](./autosave.md)

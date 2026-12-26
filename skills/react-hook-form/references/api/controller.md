@@ -110,7 +110,7 @@ Render props return the same `field` / `fieldState` / `formState` objects docume
   />
   ```
 
-- Source: https://react-hook-form.com/docs/usecontroller/controller (documentation master 7126dbe, fetched 2026-12-23)
+- Source: https://react-hook-form.com/docs/usecontroller/controller (documentation master 13edd13, fetched 2026-12-26)
 
 ### Troubleshooting
 
@@ -153,6 +153,49 @@ useForm({ defaultValues: { firstName: "" } })
     </select>
   )}
 />
+```
+
+#### The form value is `{ value, label }` instead of the option's value
+
+- Why: Spreading `field` onto React-Select passes `field.onChange` as its `onChange`. React-Select calls `onChange` with the whole option object, so that object is what the form stores and submits.
+- Fix: Store the value, and find the option again for display:
+
+```tsx
+const options = [
+  { value: "chocolate", label: "Chocolate" },
+  { value: "vanilla", label: "Vanilla" },
+]
+
+<Controller
+  control={control}
+  name="flavor"
+  render={({ field }) => (
+    <Select
+      ref={field.ref}
+      name={field.name}
+      onBlur={field.onBlur}
+      options={options}
+      value={options.find((option) => option.value === field.value) ?? null}
+      onChange={(option) => field.onChange(option?.value ?? null)}
+    />
+  )}
+/>
+```
+
+#### `<form onChange>` doesn't run when the user picks an option
+
+- Why: A `<form>` element's `onChange` listens for change events from native inputs inside it. A component connected with `Controller`, such as React-Select or a date picker, updates the form by calling `field.onChange`. It does not dispatch a native change event, so the form's handler never runs. Typing in a registered `<input>` still triggers it, which makes the difference easy to miss.
+- Fix: React to the form's values instead of DOM events. Use [`subscribe`](../api/useform-subscribe.md) for side effects, or [`useWatch`](../api/usewatch.md) to render from the values:
+
+```tsx
+useEffect(
+  () =>
+    subscribe({
+      formState: { values: true },
+      callback: ({ values }) => onFormChange(values),
+    }),
+  [subscribe]
+)
 ```
 
 ### Changes since v7.90

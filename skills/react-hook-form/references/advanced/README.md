@@ -3,6 +3,7 @@
 | Name | Description | Path |
 | --- | --- | --- |
 | Accessibility (A11y) | Make custom-designed forms accessible: labels, ARIA, error announcements, focus. | [accessibility.md](./accessibility.md) |
+| Autosave | Save after a pause or when a field loses focus, and keep edits made during a save. | [autosave.md](./autosave.md) |
 | Conditional Fields | Show, hide, and validate fields based on other inputs with `useWatch`; decide what happens to hidden values. | [conditional-fields.md](./conditional-fields.md) |
 | Connect Form | Connect deeply nested inputs via `FormContext` and a `ConnectForm` component built on render props. | [connect-form.md](./connect-form.md) |
 | Controlled and uncontrolled inputs | Mix native inputs (`register`) with controlled UI components (`useController` / `Controller`). | [controlled-mixed-uncontrolled.md](./controlled-mixed-uncontrolled.md) |

@@ -4,8 +4,6 @@ Subscribes to `formState` changes and value updates outside the render cycle (Si
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the commented alternative return adds `formState: { values: true }` so it subscribes to value changes.
-
 ```tsx
 import { useEffect } from "react"
 import { useForm } from "react-hook-form"
@@ -65,9 +63,8 @@ Return:
 
 ## Notes
 
-- Source: https://react-hook-form.com/docs/useform/subscribe (documentation master c0511c9, fetched 2026-11-14)
-- Adapted from the official docs: the commented `return subscribe(...)` alternative includes `formState: { values: true }`.
-- To be notified of value changes, pick `formState: { values: true }`; a subscription that omits it is not notified when only values change. The `subscribe({ callback })` form in the first row is written with `values: true` here for that reason.
+- Source: https://react-hook-form.com/docs/useform/subscribe (documentation master 13edd13, fetched 2026-12-26)
+- To be notified of value changes, pick `formState: { values: true }`; a subscription that omits it is not notified when only values change.
 
 - Shares the same functionality as `createFormControl.subscribe`; the key difference is that `createFormControl` can be initialized outside of a React component.
 - `callback` is required by the `UseFormSubscribe` type (`payload.callback`).
@@ -76,7 +73,7 @@ Return:
 
 ### Autosave a draft
 
-Because `subscribe` doesn't re-render, it suits side effects like saving a draft while the user types:
+Because `subscribe` doesn't re-render, it suits side effects like saving a draft while the user types. For saving to a server, including changes made while a save is in progress, see [Autosave](../advanced/autosave.md):
 
 ```tsx
 import { useEffect } from "react"
@@ -120,7 +117,7 @@ export default function App() {
 ### Tips
 
 - Pick only the `formState` keys you need. The callback runs for each update to any of them, so a smaller selection means less work.
-- Pass `name` to limit the subscription to one part of the form, such as `subscribe({ name: "shipping", ... })`.
+- Pass `name` to limit the subscription to one part of the form, such as `subscribe({ name: "shipping", formState: { values: true }, callback })`.
 - The callback can run on every key press. Debounce expensive work, such as saving to the server:
 
   ```javascript
@@ -155,7 +152,9 @@ return subscribe({
 #### The callback runs multiple times for one change
 
 - Why: A new subscription is being created on each render, or an effect creates one without removing the previous subscription.
-- Fix: Create the subscription in an effect and return the unsubscribe function:
+
+One subscription can also run more than once for a single change when you select several `formState` keys. For example, with `{ values: true, isDirty: true }`, the first change to a clean form runs the callback once for the new value and once for `isDirty` becoming `true`.
+- Fix: Create the subscription in an effect and return the unsubscribe function. Select only the `formState` keys you need, and debounce work that must run once per change, such as a save:
 
 ```javascript
 useEffect(

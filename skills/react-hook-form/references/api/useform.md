@@ -149,7 +149,7 @@ Resolver arguments:
 
 - `values` is deep-compared with the previous `values` prop. When it changes, the form is reset with the new values, which **replaces anything the user has typed**. If your data source refetches in the background (for example, React Query on window focus) and returns updated data, set `resetOptions: { keepDirtyValues: true }` to keep the user's edits.
 - Passing a new object with the same content to `values` does nothing, so you don't need to memoize `values`.
-- Source: https://react-hook-form.com/docs/useform (documentation master 7126dbe, fetched 2026-12-23)
+- Source: https://react-hook-form.com/docs/useform (documentation master 13edd13, fetched 2026-12-26)
 
 ### Loading form data from a server: which option to use?
 
@@ -217,6 +217,17 @@ const {
 errors.form?.email?.message // ✅
 errors.email?.message // ❌ undefined
 ```
+
+#### The browser's "Please include an '@'…" message appears after the first keystroke
+
+- Why: With [`shouldUseNativeValidation`](#shouldUseNativeValidation), React Hook Form calls the input's `reportValidity()` every time it validates the field. With `mode: "onChange"`, that is every keystroke, so the browser shows its message for an email address the user hasn't finished typing. The mode applies to the whole form; it can't be set per field.
+- Fix: Use the default `mode: "onSubmit"`. Messages then appear when the user first submits, and update as they type after that:
+
+```javascript
+useForm({ shouldUseNativeValidation: true }) // mode: "onSubmit" by default
+```
+
+Don't switch to `onBlur` or `onTouched` to work around this. `reportValidity()` moves focus back to an invalid input, so the user can't leave the field. To show errors while the user types, render your own messages from `formState.errors` instead of using native validation.
 
 ### Changes since v7.90
 

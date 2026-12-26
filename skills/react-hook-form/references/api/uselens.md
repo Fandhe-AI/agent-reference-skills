@@ -122,17 +122,32 @@ Lens methods (`Lens<T>`):
 - The standard `useFieldArray` expects `{ control, name }`, while the lenses package provides an enhanced hook designed to accept `lens.interop()` and work with `lens.map`. Import it from `@hookform/lenses/rhf`; render its `fields` with `itemsLens.map` and keep the generated field identifier as the React key:
 
   ```tsx
+  import { useController } from "react-hook-form"
+  import type { Lens } from "@hookform/lenses"
   import { useFieldArray } from "@hookform/lenses/rhf"
 
-  const itemsLens = lens.focus("items")
-  const fieldArray = useFieldArray(itemsLens.interop())
+  type Item = { name: string }
+
+  function Items({ lens }: { lens: Lens<{ items: Item[] }> }) {
+    const itemsLens = lens.focus("items")
+    const { fields } = useFieldArray(itemsLens.interop())
+
+    return itemsLens.map(fields, (field, itemLens) => (
+      <ItemInput key={field.id} lens={itemLens} />
+    ))
+  }
+
+  function ItemInput({ lens }: { lens: Lens<Item> }) {
+    const { field } = useController(lens.focus("name").interop())
+    return <input {...field} />
+  }
   ```
 
 - `cast` changes only the TypeScript type. It does not parse, validate, or transform the underlying form value; validate or convert the data at runtime when its shape is uncertain. Use `narrow` or `assert` only when an external check already guarantees the type; use a schema resolver to validate form data.
 - To read a lens value outside of `control.getValues`, pass the lens name to `getValues` from `useForm`: `validateEmail(getValues(validEmailLens.interop().name))`.
-- A custom method added to the lens can call a hook: for example a `useValue()` method that returns `useWatch({ control: this.control, name: this.path })` subscribes to the current value at the lens path (only call it during render).
-- Documentation `7126dbe` marks `useLens` as deprecated; its suggested replacement is an API labelled "Since 7.95.0", which is not released as of 7.94.0 and is omitted here.
-- Source: https://react-hook-form.com/docs/uselens (documentation master 7126dbe, fetched 2026-12-23)
+- A custom method added to the lens can call a hook: for example a `useValue()` method that returns `useWatch({ control: this.control, name: this.path as Path<T> })` subscribes to the current value at the lens path (only call it during render).
+- Documentation `13edd13` marks `useLens` as deprecated; its suggested replacement is an API labelled "Since 7.95.0", which is not released as of 7.94.0 and is omitted here.
+- Source: https://react-hook-form.com/docs/uselens (documentation master 13edd13, fetched 2026-12-26)
 
 ## Related
 
