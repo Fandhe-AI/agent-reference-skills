@@ -17,6 +17,7 @@ user-invocable: false
 
 - 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA `41582ade5cbd2a4a21cfc90484f43de291fb7eae`（41582ade5）と取得日 2026-12-23 で pin（旧 pin は `9849621` / 2026-12-10、`34d908a` / 2026-11-14。公式は廃止した tutorials / migrations / 一部 framework guides を Workers 側ガイドへリダイレクトしたため収録から除外）
 - 反映範囲: `9849621` からの差分があるページだけを更新した。他のページは再取得しておらず、`Source:` の pin は `9849621` 以前のまま
+- 2026-12-26 追従: production `f49b5fc508f04a2397764b2a5e27b3d723f01464` との差分のうち収録範囲は `functions/bindings` の 2 件（Workers AI の例のモデル ID、Hyperdrive の例の構文修正）。該当ページだけを直した
 - 参考: wrangler 4.177.0（`wrangler pages` と `wrangler types` を `--help` で実測。npm latest と一致）
 
 ## 他スキルとの使い分け

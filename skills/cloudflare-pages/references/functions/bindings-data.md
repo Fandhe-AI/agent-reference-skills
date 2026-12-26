@@ -188,6 +188,8 @@ compatibility_flags = [ "nodejs_compat" ]
 compatibility_date = "2026-11-03"
 ```
 
+Adapted (not in the official docs): the catch block logs the error and returns a fixed message instead of `e.message`.
+
 ```ts
 import postgres from "postgres";
 
@@ -235,7 +237,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 - D1 local: `npx wrangler pages dev <OUTPUT_DIR> --d1 NORTHWIND_DB=xxxx-xxxx-xxxx-xxxx-xxxx`, where the id is your `database_id`.
 - R2 local: `npx wrangler pages dev <OUTPUT_DIR> --r2=BUCKET`.
 - Corrected from the official docs: the Vectorize example returned `undefined` for paths other than `/insert` and `/favicon`; a final 404 Response was added. The `/insert` route writes to the index with no authentication, so protect or remove it outside demos.
-- Corrected from the official docs: the Hyperdrive example's catch block `Response.json({error: e.message, {status: 500}})` is a syntax error (the init object sat inside the body literal). It now passes `{ status: 500 }` as the second argument and does not echo `e.message` to clients. The JS variant on the official page has the same defect; the corrected TS above applies equally with the type annotations removed.
+- Adapted: the Hyperdrive example's catch block does not echo `e.message` to clients. The syntax error in the official catch block (`Response.json({error: e.message, {status: 500}})`) was fixed upstream (cloudflare-docs production f49b5fc50, checked 2026-12-26).
 - Hyperdrive: PostgreSQL drivers such as `Postgres.js` depend on Node.js APIs, so Pages Functions with Hyperdrive bindings must be deployed with Node.js compatibility (`nodejs_compat`).
 - Vectorize sample vectors in the official docs are 3 dimensions wide; real model vectors are typically ~100 to 1536 dimensions.
 
