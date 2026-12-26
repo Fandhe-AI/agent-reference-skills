@@ -46,17 +46,6 @@ The connection runs in the background. `kubb studio list` shows it, and `kubb st
 
 Outside an interactive terminal, such as in a script, the CLI does not ask for permissions. Pass a flag for each permission you need. The CLI cannot pair in CI. There, use [`kubb studio build`](https://kubb.studio/docs/builds/publish-from-ci) with a CI token.
 
-### Choose permissions
-
-Every permission is off by default, so Studio sees only file paths, progress, and file hashes, and never a local spec. The CLI asks once for each permission you pass no flag for, and remembers your answers per project folder. [Permissions](https://kubb.studio/docs/runners/permissions) lists every flag, such as `--allow-config-edit`.
-
-| Flag | Lets Studio |
-| --- | --- |
-| `--allow-read` | Read generated contents and diffs. |
-| `--allow-read-input` | Read the input spec as Kubb parsed it. |
-| `--allow-write` | Write to your output folder. |
-| `--allow-exec` | Run the formatter, linter, and `output.postGenerate`. Needs `--allow-write`. |
-
 ### Review and save generated files
 
 Connect with `--allow-read --allow-write` to view diffs and save files.
@@ -84,6 +73,19 @@ On the Pro and Enterprise plans, Studio can keep a project's build packages in y
 1. On the project, choose Edit, and under Package storage pick the bucket.
 
 New builds go to that bucket. Studio stores the secret key encrypted and never shows it again.
+
+## Options / Props
+
+### Choose permissions
+
+Every permission is off by default, so Studio sees only file paths, progress, and file hashes, and never a local spec. The CLI asks once for each permission you pass no flag for, and remembers your answers per project folder. [Permissions](https://kubb.studio/docs/runners/permissions) lists every flag, such as `--allow-config-edit`.
+
+| Flag | Lets Studio |
+| --- | --- |
+| `--allow-read` | Read generated contents and diffs. |
+| `--allow-read-input` | Read the input spec as Kubb parsed it. |
+| `--allow-write` | Write to your output folder. |
+| `--allow-exec` | Run the formatter, linter, and `output.postGenerate`. Needs `--allow-write`. |
 
 ## Notes
 
