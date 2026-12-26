@@ -5,7 +5,7 @@
 | `acm` | IAM actions of AWS Certificate Manager (57 actions, 4 resource types, 13 condition keys) | [acm.md](acm.md) |
 | `acm-pca` | IAM actions of AWS Private Certificate Authority (28 actions, 1 resource types, 39 condition keys) | [acm-pca.md](acm-pca.md) |
 | `cloudhsm` | IAM actions of AWS CloudHSM (18 actions, 2 resource types, 3 condition keys) | [cloudhsm.md](cloudhsm.md) |
-| `continuum` | IAM actions of AWS Continuum (93 actions, 10 resource types, 7 condition keys) | [continuum.md](continuum.md) |
+| `continuum` | IAM actions of AWS Continuum (99 actions, 11 resource types, 7 condition keys) | [continuum.md](continuum.md) |
 | `detective` | IAM actions of Amazon Detective (36 actions, 1 resource types, 3 condition keys) | [detective.md](detective.md) |
 | `ds` | IAM actions of AWS Directory Service (91 actions, 1 resource types, 3 condition keys) | [ds.md](ds.md) |
 | `ds-data` | IAM actions of AWS Directory Service Data (17 actions, 1 resource types, 6 condition keys) | [ds-data.md](ds-data.md) |
