@@ -9,6 +9,7 @@ SKILL.md から分けた節。原文のまま置いている。
   - gcloud: 596.0.1 は `assured workloads` の `create` / `update`、`audit-manager` の全ページ、`compliance-manager frameworks`、`model-armor` の全ページ、`workspace-key-access configs`。ほかは 593.0.0
   - Discovery: google-api-python-client v2.204.1 は `assuredworkloads` / `auditmanager` / `securitycenter`、v2.202.0 は `accessapproval` / `cloudcontrolspartner` / `securityposture` / `websecurityscanner`
   - IAM: 取得日 2026-12-23 は `accessapproval` / `assuredworkloads` / `auditmanager` / `axt` / `cloudsecuritycompliance` / `cloudsecurityscanner` / `externalexposure` / `modelarmor` / `riskmanager` / `securitycenter` / `threatintelligence` / `wiz` / `workspacekeyaccess`。ほかは 2026-11-14
+- 最新版との照合: 2026-12-26 に製品のリリースノート、gcloud 596.0.2 のリリースノート、Discovery（`google-api-python-client` の最新タグ v2.204.1）、IAM roles-permissions の再取得を確認し、反映すべき差分なし（手書きガイドの本文と gcloud help は未照合。ページの版表記は取得元のまま）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（Discovery は `google-api-python-client` 同梱の文書。タグと commit は各ページの Notes に記載）。他の 17 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME + SYNOPSIS（GA 版の無いコマンドは EXAMPLES も）。`web-security-scanner` は alpha のみ、`workspace-key-access` は beta のみ
