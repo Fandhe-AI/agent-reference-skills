@@ -1,11 +1,11 @@
 ---
 name: apple-app-services
 description: >
-  Apple アプリサービス。StoreKit 2 / CloudKit / WidgetKit / ActivityKit / User Notifications /
-  Core Location / MapKit / HealthKit / Sign in with Apple。
-  Product, Transaction, RequestReviewAction, CKRecord, CKUserIdentity, Widget, TimelineProvider,
-  UNUserNotificationCenter, CLLocationManager, CLServiceSession, Map, MKGeocodingRequest,
-  HKHealthStore, ASAuthorizationController, AuthorizationController。
+  Apple アプリサービス。StoreKit 2/CloudKit/WidgetKit/ActivityKit/User Notifications/
+  Core Location/MapKit/HealthKit/Sign in with Apple/Declared Age Range/PermissionKit (年齢確認,Significant Change)。
+  AgeRangeService,AskCenter,Product,Transaction,RequestReviewAction,CKRecord,CKUserIdentity,
+  Widget,TimelineProvider,UNUserNotificationCenter,CLLocationManager,CLServiceSession,Map,
+  MKGeocodingRequest,HKHealthStore,ASAuthorizationController,AuthorizationController。
 user-invocable: false
 ---
 
@@ -41,6 +41,20 @@ skills/apple-app-services/
       transaction-currententitlements.md
       transaction-updates.md
       verificationresult.md
+    declared-age-range/
+      README.md
+      agerangeservice.md
+      agerange.md
+      regulatory-features.md
+      swiftui-actions.md
+      setup-and-testing.md
+    permissionkit/
+      README.md
+      askcenter.md
+      significant-change.md
+      permissionquestion.md
+      communication.md
+      permissionbutton.md
     cloudkit/
       README.md
       ckcontainer.md
@@ -183,6 +197,11 @@ skills/apple-app-services/
 | App Store の評価・レビューを依頼したい（SwiftUI requestReview / RequestReviewAction） | storekit | [references/storekit/README.md](references/storekit/README.md) |
 | App Store メッセージの表示タイミングを制御したい（DisplayMessageAction / Message） | storekit | [references/storekit/README.md](references/storekit/README.md) |
 | 外部サーバー起点の支払い方法バインド・オファーコード引き換えオプション・Apple-hosted asset pack の自動ダウンロード拡張を扱いたい（PaymentMethodBinding / RedeemOption / StoreDownloaderExtension） | storekit | [references/storekit/README.md](references/storekit/README.md) |
+| ユーザーの年齢レンジ（age range）の申告を依頼したい（AgeRangeService / requestAgeRange） | declared-age-range | [references/declared-age-range/README.md](references/declared-age-range/README.md) |
+| 年齢確認の規制対象かを判定し、成人向けの更新確認を表示したい（requiredRegulatoryFeatures / showSignificantUpdateAcknowledgment） | declared-age-range | [references/declared-age-range/README.md](references/declared-age-range/README.md) |
+| 年齢確認の entitlement・サンドボックステスト・同意取り消し（RESCIND_CONSENT）を確認したい | declared-age-range | [references/declared-age-range/README.md](references/declared-age-range/README.md) |
+| 重要なアプリ更新への保護者の同意を求めたい（Significant Change API / SignificantAppUpdateTopic） | permissionkit | [references/permissionkit/README.md](references/permissionkit/README.md) |
+| 子どものコミュニケーション許可を保護者に求めたい（AskCenter / PermissionButton / CommunicationLimits） | permissionkit | [references/permissionkit/README.md](references/permissionkit/README.md) |
 | CloudKit でレコードを読み書き・クエリしたい | cloudkit | [references/cloudkit/README.md](references/cloudkit/README.md) |
 | iCloud データをデバイス間で同期したい | cloudkit | [references/cloudkit/README.md](references/cloudkit/README.md) |
 | CloudKit のプッシュ通知サブスクリプションを設定したい | cloudkit | [references/cloudkit/README.md](references/cloudkit/README.md) |
@@ -215,6 +234,8 @@ skills/apple-app-services/
 ## 対象バージョン
 
 出典は developer.apple.com の DocC JSON（`/tutorials/data/documentation/<framework>/<path>.json`）。URL に版が無いため取得日で pin する。反映した正式リリースは 27.3（GA）。
+
+- 2026-12-26 に追加した `declared-age-range/`（5 ページ）と `permissionkit/`（5 ページ）は各 Notes の `Source:` に取得日を記載。シンボルごとの最低 OS 版は各ページの表・Notes にある。地域別の OS 要件は Apple の Age assurance ページ（https://developer.apple.com/support/age-assurance/ ）の記載で、法令上の義務は法務に確認する
 
 - 2026-12-23 に 27.3 の差分を再取得して反映した 24 ページ: `multiseat-subscriptions` / `ckasset` / `aswebauthenticationsession` / `hkhealthstore` / `hkobjecttype` / `hkquantitytype` / `hkquery` / `CLLocationManager` / `CLPlacemark` / `UNMutableNotificationContent` / `appstore` / `apptransaction` / `product-purchaseerror` / `product-purchaseoption` / `product-subscriptioninfo-status` / `product-subscriptioninfo` / `product` / `subscriptionstoreview` / `transaction` / `activityconfiguration` / `activitykit-activity` / `timelineprovidercontext` / `widgetconfiguration` / `widgetfamily`。取得元は各 Notes の `Source:` に記載（ページ全体の再点検ではなく、差分に関わる symbol の取得）
 - 2026-11-14 に追加した 11 ページ（`displaymessageaction` / `paymentmethodbinding` / `redeemoption` / `storedownloaderextension` / `ckoperationgroup` / `ckfetchwebauthtokenoperation` / `cksharerequestaccessoperation` / `UNNotificationActionIcon` / `UNNotificationSoundName` / `UNNotificationAttributedMessageContext` / `widgetpreviewcontext`）は各 Notes の `Source:` に取得日を記載
