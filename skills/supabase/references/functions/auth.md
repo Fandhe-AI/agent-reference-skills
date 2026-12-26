@@ -12,7 +12,7 @@ Edge Functions の認証（`@supabase/server` の `withSupabase`）と CORS ヘ�
 
 | Mode | Accepts |
 | --- | --- |
-| `'user'` | A valid user JWT on `Authorization` |
+| `'user'` | A valid user JWT on `Authorization`, signed with an asymmetric [JWT signing key](https://supabase.com/docs/guides/auth/signing-keys) |
 | `'secret'` | The `default` secret key on `apikey` |
 | `'publishable'` | The `default` publishable key on `apikey` |
 | `'none'` | Any caller, no check (for signed webhooks) |
@@ -27,6 +27,10 @@ verify_jwt = false
 ```
 
 ### `auth: 'user'` と ctx
+
+プロジェクトがユーザー JWT を legacy JWT secret（HS256）で署名している場合、Supabase Platform 上の `auth: 'user'` はその JWT を拒否し、401（コード `INVALID_JWT`）を返す。`withSupabase` はプロジェクトの JSON Web Key Set（非対称の signing key のみを含む）で JWT を検証する。Dashboard の Settings > JWT Keys に **Start using JWT signing keys** が表示される、または **Current** の鍵が HS256 なら該当する。
+
+移行手順は、非対称の JWT signing key へローテーションする → legacy secret で署名した access token の期限切れ（既定 1 時間）を待つ → `withSupabase({ auth: 'user' })` に切り替える、の順。期限切れまでは後述の手動パターンで呼び出し元を検証する。
 
 ```ts
 import { withSupabase } from 'npm:@supabase/server@1'
@@ -165,7 +169,7 @@ Deno.serve(async (req: Request) => {
 
 ### JWT からユーザー情報を取得（以前のパターン）
 
-`@supabase/server` 導入前の手動パターン。現行の公式ガイドは上記の `withSupabase` を中心に記述している。
+`@supabase/server` 導入前の手動パターン。現行の公式ガイドは上記の `withSupabase` を中心に記述し、手動パターンは legacy JWT secret（HS256）で署名するプロジェクト向けのページ（Legacy JWT secret）に残している。
 
 ```typescript
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
@@ -226,6 +230,8 @@ const { data, error } = await supabase.functions.invoke('admin-function', {
 
 ## Notes
 
+- `withSupabase` が返すエラーコード（`INVALID_JWT`、`MISSING_CREDENTIALS` など）は、レスポンス body と `x-supabase-server-error` ヘッダーに入る。Edge Functions プラットフォームの `sb-error-code` ヘッダーではない
+- Source: https://supabase.com/docs/guides/functions/auth.md , https://supabase.com/docs/guides/functions/auth-legacy-jwt.md , https://supabase.com/docs/guides/functions/error-codes.md (fetched 2026-12-26; 認証モード表、`auth: 'user'` の signing key 条件、エラーコードの返し方のみ再照合)
 - 「JWT からユーザー情報を取得」の `createClient` + `Authorization` ヘッダーの手動パターンは以前の方式。現行の公式ガイドは `withSupabase` / `createSupabaseContext`（`npm:@supabase/server@1`）に置き換わっている
 - `auth: 'none'` は全ての資格情報検査を無効化する。機密データを扱う関数ではハンドラー内で呼び出し元を自分で検証すること
 - デフォルトでは `anon` キーまたはログインユーザーの JWT が必要
