@@ -202,6 +202,9 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 - Release notes (vercel@67.0.0): `ai-gateway budgets set` accepts `--increase <USD>` to raise a team, project, or user budget by an amount instead of setting a total; it adds to the current budget (or to the default budget when the scope has none), keeps the current refresh period unless `--refresh-period` is given, and cannot be combined with `--amount`
 - Release notes (vercel@65.17.0): `ai-gateway budgets set` and `budgets remove` accept `--message <TEXT>`; declining the confirmation in `budgets remove` (and `budgets defaults remove`) now exits with code `130` instead of `0`
 - Release notes (vercel@66.1.0): added `ai-gateway requests list` / `requests inspect` and `ai-gateway sessions list` / `sessions inspect` (documented above). The release notes name `--json` shapes and a session lookback of 7 days
+
+### Access policy flag (CLI 69.10.0)
+
 - `--access-policy` on `api-keys create` / `list` is listed in the CLI 69.10.0 help. The `vercel ai-gateway access-policies` command itself is described in the release notes as hidden and has no documentation page, so it is not covered here
 - Source: https://vercel.com/docs/cli/release-notes and the `help.json` shipped in the `vercel` 69.10.0 npm package (fetched 2026-12-26; `--access-policy`)
 
