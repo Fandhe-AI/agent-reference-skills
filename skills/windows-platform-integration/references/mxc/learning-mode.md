@@ -6,6 +6,8 @@ Records the resources a Windows ProcessContainer workload attempts to access, so
 
 Insert a capture fragment into the [quickstart](./quickstart.md) example immediately before the SDK launches the workload (MXC 1.0 V1 SDK APIs; capture needs an explicit ProcessContainer containment selection).
 
+.NET: set capture options on the request's explicit ProcessContainer containment.
+
 ```csharp
 string captureDirectory = Path.GetFullPath("captures");
 Directory.CreateDirectory(captureDirectory);
@@ -19,6 +21,8 @@ request.Containment = new Containment.ProcessContainer
     },
 };
 ```
+
+TypeScript: set capture options on the request's explicit ProcessContainer containment.
 
 ```typescript
 const captureDirectory = resolve('captures');
@@ -34,6 +38,8 @@ request.containment = {
   },
 };
 ```
+
+Rust: add `use mxc_sdk::v1::configs::{CaptureDenials, CaptureDenialsMode, ProcessContainerConfig};` to the imports. Then set capture options on the request's explicit ProcessContainer containment.
 
 ```rust
 let capture_directory = env::current_dir()?.join("captures");
@@ -54,6 +60,8 @@ let request = ContainerRequest {
 ```
 
 After execution and capture finalization, read the result metadata. MXC inserts a run identifier into the filename (`denials.json` becomes `denials.<run-id>.json`), so use the reported path.
+
+.NET (after `MxcContainer.RunAsync(request)` completes and you report `result.Warnings`):
 
 ```csharp
 if (result.OutputMetadata?.CaptureDenialsError is { } captureError)
@@ -77,6 +85,8 @@ if (capture.DeniedResourcesTruncated)
 }
 ```
 
+TypeScript (after `run(request)` completes and you report `result.warnings`):
+
 ```typescript
 const captureError = result.outputMetadata?.captureDenialsError;
 if (captureError) {
@@ -94,6 +104,8 @@ if (capture.deniedResourcesTruncated) {
   throw new Error("The capture is incomplete; don't generate a policy from this run.");
 }
 ```
+
+Rust (after `v1::run` returns and you report `result.warnings`):
 
 ```rust
 let metadata = result.output_metadata.as_ref();

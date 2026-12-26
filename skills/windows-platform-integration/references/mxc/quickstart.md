@@ -304,13 +304,19 @@ Hello from MXC!
 
 Verify a denied operation by changing only the output file declaration, so the command writes into the read-only input directory:
 
+.NET:
+
 ```csharp
 string outputFile = Path.Combine(inputDirectory, "blocked.txt");
 ```
 
+TypeScript:
+
 ```typescript
 const outputFile = join(inputDirectory, 'blocked.txt');
 ```
+
+Rust:
 
 ```rust
 let output_file = input_directory.join("blocked.txt");

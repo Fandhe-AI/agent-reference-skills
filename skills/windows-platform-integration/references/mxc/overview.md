@@ -6,11 +6,15 @@ Open-source, policy-driven execution technology that runs a workload (command, s
 
 Install the SDK package for your language. Snippet taken from https://learn.microsoft.com/en-us/windows/apps/develop/mxc/quickstart
 
+.NET:
+
 ```powershell
 dotnet new console -n MxcQuickstart
 Set-Location MxcQuickstart
 dotnet add package Microsoft.Mxc.Sdk
 ```
+
+TypeScript:
 
 ```powershell
 New-Item -ItemType Directory MxcQuickstart
@@ -20,6 +24,8 @@ npm pkg set type=module
 npm install @microsoft/mxc-sdk
 npm install --save-dev tsx
 ```
+
+Rust:
 
 ```powershell
 cargo new mxc-quickstart
