@@ -5,6 +5,7 @@ import contextlib
 import importlib.util
 import io
 import os
+import subprocess
 import tempfile
 import unittest
 
@@ -156,7 +157,38 @@ class Main(unittest.TestCase):
         data = skill("description: >\n  " + "a" * 400).encode()
         code, output = self.run_main({"a": data}, "a")
         self.assertEqual(code, 0)
-        self.assertIn(f"a: description 400 字（上限 400）、SKILL.md {len(data)} バイト", output)
+        expected = f"description 400 字（上限 400）、{len(data)} バイト"
+        self.assertIn(f"skills/a/SKILL.md [作業ツリー（commit と照合できない）]: {expected}", output)
+
+    def test_show_state(self):
+        data = skill().encode()
+        with tempfile.TemporaryDirectory() as root:
+            path = os.path.join(root, "skills", "a", "SKILL.md")
+            os.makedirs(os.path.dirname(path))
+            with open(path, "wb") as handle:
+                handle.write(data)
+
+            def git(*args):
+                config = ["user.name=t", "user.email=t@example.com", "commit.gpgsign=false",
+                          "core.autocrlf=false", f"core.hooksPath={os.devnull}"]
+                command = ["git", "-C", root]
+                for item in config:
+                    command += ["-c", item]
+                subprocess.run([*command, *args], check=True, capture_output=True)
+
+            def show():
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    self.assertEqual(check.main(["--root", root, "a"]), 0)
+                return output.getvalue()
+
+            git("init", "-q")
+            git("add", "skills")
+            git("commit", "-q", "-m", "t")
+            self.assertRegex(show(), r"skills/a/SKILL\.md \[commit [0-9a-f]{8,} の内容\]")
+            with open(path, "ab") as handle:
+                handle.write(b"x\n")
+            self.assertRegex(show(), r"\[作業ツリー（未 commit。commit [0-9a-f]{8,} と異なる）\]")
 
 
 if __name__ == "__main__":

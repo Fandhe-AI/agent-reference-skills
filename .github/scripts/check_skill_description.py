@@ -5,6 +5,8 @@
   python3 -I .github/scripts/check_skill_description.py          # 全スキル
   python3 -I .github/scripts/check_skill_description.py zod ...  # 指定スキルの文字数とバイト数を表示
 
+指定スキルの表示は 1 行にパス・測った状態・数字を並べる。PR 本文に写すのは「commit <SHA> の内容」の行だけ。
+
 検査:
   - frontmatter のキーは name / description / user-invocable の 3 つちょうど（重複なし）
   - description は空でなく、改行・連続空白を 1 空白に畳んで 400 字以内
@@ -24,6 +26,7 @@ SKILL.md のバイト数は表示だけで、合否に使わない。
 import argparse
 import os
 import re
+import subprocess
 import sys
 
 LIMIT = 400
@@ -157,6 +160,26 @@ def check_text(text):
     return errors, length
 
 
+def git_output(root, *args):
+    """git の出力を返す。実行できないときは None。"""
+    try:
+        done = subprocess.run(["git", "-C", root, *args], capture_output=True, check=False)
+    except OSError:
+        return None
+    return done.stdout if done.returncode == 0 else None
+
+
+def measured_state(root, path, data):
+    """測った内容が HEAD の commit のものか、作業ツリーだけのものかを返す。"""
+    head = git_output(root, "rev-parse", "--short=8", "HEAD")
+    if head is None:
+        return "作業ツリー（commit と照合できない）"
+    sha = head.decode("ascii").strip()
+    if git_output(root, "cat-file", "blob", f"HEAD:./{path}") == data:
+        return f"commit {sha} の内容"
+    return f"作業ツリー（未 commit。commit {sha} と異なる）"
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="SKILL.md の description を検査する")
     parser.add_argument("names", nargs="*", help="スキル名（省略時は全スキル）")
@@ -202,7 +225,8 @@ def main(argv=None):
             print(f"::error file={path}::{message}")
         failed += bool(errors)
         if args.names and length is not None:
-            print(f"{name}: description {length} 字（上限 {LIMIT}）、SKILL.md {len(data)} バイト")
+            state = measured_state(args.root, path, data)
+            print(f"{path} [{state}]: description {length} 字（上限 {LIMIT}）、{len(data)} バイト")
 
     print(f"checked {len(names)} skill(s), {failed} failed")
     return 1 if failed else 0
