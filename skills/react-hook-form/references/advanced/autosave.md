@@ -17,6 +17,8 @@ Both designs mark the saved values as the new baseline, so `formState.isDirty` t
 
 `subscribe` runs a callback when values change, without re-rendering the form. The hook below waits until the user pauses, saves, and handles a change made while a save is still in progress:
 
+Adapted (not in the official docs): a `disposed` flag stops a queued save from starting after the effect is cleaned up.
+
 ```tsx
 // use-autosave.ts
 import { useEffect, useRef, useState } from "react"
@@ -42,6 +44,7 @@ export function useAutosave<T extends FieldValues>(
     let timer: ReturnType<typeof setTimeout> | undefined
     let saving = false
     let changedWhileSaving = false
+    let disposed = false
 
     const run = async () => {
       // One save at a time. Save again once the current save finishes.
@@ -66,7 +69,7 @@ export function useAutosave<T extends FieldValues>(
         setStatus("error")
       } finally {
         saving = false
-        if (changedWhileSaving) {
+        if (changedWhileSaving && !disposed) {
           changedWhileSaving = false
           void run()
         }
@@ -84,6 +87,7 @@ export function useAutosave<T extends FieldValues>(
     })
 
     return () => {
+      disposed = true
       clearTimeout(timer)
       unsubscribe()
     }
@@ -138,16 +142,19 @@ How it fits together:
 - **A change during a save.** If the timer fires while a request is in flight, the hook waits for it and saves again. Requests never overlap, so an older request can't finish after a newer one and overwrite it on the server.
 - **Edits made during a save.** [`resetDefaultValues(sent)`](../api/useform-resetdefaultvalues.md) makes the values that were sent the new defaults, without changing what is on screen. Anything the user typed after the request started differs from the new defaults, so it stays dirty and is saved next. Calling `reset(serverResponse)` instead would replace those newer edits. `sent` is a deep copy because `getValues()` shares nested objects with the form.
 - **Errors and touched fields.** `resetDefaultValues` only changes the defaults and the dirty state. Validation errors, touched fields, and the submit state are kept.
-- **Leaving the page.** Changes from the last `delay` milliseconds are not saved if the component unmounts first. Keep the delay short, or [warn before the page unloads](../advanced/editing-saved-data.md) while the form is dirty.
+- **Leaving the page.** Changes from the last `delay` milliseconds are not saved if the component unmounts first, and neither is a change still waiting for the current save to finish. Keep the delay short, or [warn before the page unloads](./editing-saved-data.md) while the form is dirty.
 - **Validation.** The hook saves drafts whether or not they are valid. To save only valid values, skip the save when `await form.trigger()` returns `false`. Note that `trigger` also shows the errors.
 
-To save only the fields that changed, add `dirtyFields: true` to the subscription and build the request body in `run` with the `getDirtyValues` helper from [Editing saved data](../advanced/editing-saved-data.md), for example `getDirtyValues(form.formState.dirtyFields, sent)`. Keep passing the full `sent` object to `resetDefaultValues`.
+To save only the fields that changed, add `dirtyFields: true` to the subscription and build the request body in `run` with the `getDirtyValues` helper from [Editing saved data](./editing-saved-data.md), for example `getDirtyValues(form.formState.dirtyFields, sent)`. Keep passing the full `sent` object to `resetDefaultValues`.
 
 ### Save each field when it loses focus
 
 When each field is independent, save it on its own as the user leaves it. `register` accepts an `onBlur` callback, which runs when the field loses focus. Validate the field with [`trigger`](../api/useform-trigger.md) before saving it:
 
+Adapted (not in the official docs): saves for one field are queued so that requests do not overlap, and the saved values are kept in a ref so that one save does not restore another field's old default.
+
 ```tsx
+import { useRef } from "react"
 import { useForm } from "react-hook-form"
 
 type Profile = { name: string; email: string }
@@ -164,30 +171,38 @@ export function ProfileFields({
     register,
     trigger,
     getValues,
-    getFieldState,
     resetDefaultValues,
     setError,
     formState,
   } = useForm<Profile>({ mode: "onBlur", defaultValues: profile })
-  // Subscribe to errors and dirtyFields, which getFieldState reads.
+  // Subscribe to errors and dirtyFields.
   const { errors, dirtyFields } = formState
 
-  const saveOnBlur = (name: FieldName) => async () => {
-    if (!getFieldState(name, formState).isDirty) return
+  // The values the server has, and the last queued save of each field.
+  const saved = useRef(profile)
+  const queue = useRef<Partial<Record<FieldName, Promise<void>>>>({})
+
+  const save = async (name: FieldName) => {
     if (!(await trigger(name))) return
 
     const value = getValues(name)
+    if (value === saved.current[name]) return
     try {
       await saveField(name, value)
       // The saved value becomes the field's default. If the user typed in
       // the field again during the save, that newer text stays dirty.
-      resetDefaultValues({
-        ...formState.defaultValues,
-        [name]: value,
-      } as Profile)
+      saved.current = { ...saved.current, [name]: value }
+      resetDefaultValues(saved.current)
     } catch {
       setError(name, { type: "server", message: "We couldn't save this." })
     }
+  }
+
+  const saveOnBlur = (name: FieldName) => () => {
+    // Start after the field's previous save, then read the latest value.
+    queue.current[name] = (queue.current[name] ?? Promise.resolve()).then(() =>
+      save(name)
+    )
   }
 
   return (
@@ -218,7 +233,7 @@ export function ProfileFields({
 }
 ```
 
-A field that was not changed, or that fails validation, is not saved.
+A field that was not changed, or that fails validation, is not saved. If the user edits a field again while it is being saved, the next save starts after the current one and sends the value the field has then.
 
 ### Keep a draft in the browser
 
@@ -247,11 +262,12 @@ const onSubmit = async (values: Application) => {
 }
 ```
 
-`localStorage` only exists in the browser. With server rendering, read the draft in an effect and load it with [`reset`](../api/useform-reset.md). Store only values that can be turned into JSON. A `File` or a `Date`, for example, does not survive the round trip unchanged. To warn about unsaved changes before the page unloads, see [Editing saved data](../advanced/editing-saved-data.md).
+`localStorage` only exists in the browser. With server rendering, read the draft in an effect and load it with [`reset`](../api/useform-reset.md). Store only values that can be turned into JSON. A `File` or a `Date`, for example, does not survive the round trip unchanged. To warn about unsaved changes before the page unloads, see [Editing saved data](./editing-saved-data.md).
 
 ## Notes
 
 - Source: https://react-hook-form.com/advanced-usage/autosave (documentation master 13edd13, fetched 2026-12-26)
+- Adapted from the official examples: `useAutosave` does not start a queued save after cleanup, and the per-field example queues saves for each field and builds the new defaults from a ref.
 
 ## Related
 

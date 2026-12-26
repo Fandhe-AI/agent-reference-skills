@@ -10,7 +10,7 @@ React Hook Form works the same way in React Native: `useForm` holds the values, 
 | ------------------------------------------ | -------------------------------------------------------------------- |
 | `<input {...register("email")} />`         | `Controller` or `useController`, wired to `onChangeText` and `value` |
 | `<form onSubmit={handleSubmit(onSubmit)}>` | `<Button onPress={() => handleSubmit(onSubmit)()} />`                |
-| [`<Form />`](../api/useform-form.md)           | Not useful. It is built around `<form>`, `FormData`, and `fetch`     |
+| [`<Form />`](../api/useform-form.md)           | Use the `render` prop and call `submit()`. No `<form>` is rendered   |
 | `shouldUseNativeValidation`                | Not available. It uses the browser's validation messages             |
 | `setFocus` and focusing the first error    | Works, as long as `field.ref` is passed to the input's `ref`         |
 
@@ -237,6 +237,7 @@ If the submit handler navigates to another screen or calls an API, wait for that
 ## Notes
 
 - Source: https://react-hook-form.com/integrations/react-native (documentation master 13edd13, fetched 2026-12-26)
+- Corrected from the official docs: the React Native guide calls `<Form />` "Not useful", but the [Form API page](../api/useform-form.md) at the same commit says it supports React Native through `render`.
 
 ### Troubleshooting
 

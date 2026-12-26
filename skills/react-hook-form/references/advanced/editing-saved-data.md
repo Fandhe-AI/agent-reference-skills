@@ -257,7 +257,7 @@ await saveProfile(profile.id, sent)
 resetDefaultValues(sent)
 ```
 
-Values the server normalizes, such as trimmed text, are then not shown until the next load. [Autosave](../advanced/autosave.md) uses this approach to save while the user types.
+Values the server normalizes, such as trimmed text, are then not shown until the next load. [Autosave](./autosave.md) uses this approach to save while the user types.
 
 ### Other ways to load data
 
