@@ -14,7 +14,7 @@ user-invocable: false
 
 - MCP specification 2026-07-28（GitHub `modelcontextprotocol/modelcontextprotocol` のタグ `2026-07-28`、non-prerelease、published 2026-07-28T16:47:49Z）
 - 仕様本体の出典は `raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/2026-07-28/<path>` のみ。仕様本体に `main` / `draft` / `2026-07-28-RC` は使用しない（バージョン無しパスは次項）
-- バージョン無しのサイトパス（`extensions/` `registry/` `community/`）はタグに固定されないため、差分のあったページは `main` の commit `fb2bcf7` の raw ソースから取得（2026-12-23）。差分の無いページはタグ版のまま（取得日 2026-10-16 / 11-14）。サイトと `.md` twin は本文の出典にしない
+- バージョン無しのサイトパス（`extensions/` `registry/` `community/`）はタグに固定されないため、差分のあったページは `main` の固定 commit の raw ソースから取得（`fb2bcf7` / 2026-12-23。2026-12-26 に公式差分のあった MCP Apps quickstart・client matrix・認可拡張 2 ページは `aa5ff74`）。差分の無いページはタグ版のまま（取得日 2026-10-16 / 11-14）。サイトと `.md` twin は本文の出典にしない
 - サイトの `llms.txt` に載る Inspector 配下のサブページと `local-server-security` はタグに存在しないため収録しない
 - 本スキルはプロトコル仕様そのものを扱う。`.mcp.json` / `mcp_servers` などのホスト側設定と各 SDK の利用法は、`anthropic-claude-code-extend` / `anthropic-api-tools-mcp` / `anthropic-agent-sdk` / `openai-agents` / `openai-apps-sdk` など各ホストスキルの担当
 
