@@ -194,6 +194,7 @@ After your export is verified and your projects are running in Antigravity, remo
 
 ## Notes
 
+- Skill note (not from the source page): for CI, try explicit `permissions.allow` rules or `proceed-in-sandbox` with `--sandbox` first; `--dangerously-skip-permissions` removes every approval prompt and belongs only in a disposable, trusted runner, and only when the user asks for it.
 - Images, videos and navigation link lists of the source page are not included.
 - Source: https://antigravity.google/docs/migration/jules (`.md` twin, retrieved 2026-12-26)
 
