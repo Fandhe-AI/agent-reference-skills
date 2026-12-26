@@ -1,0 +1,6 @@
+{
+  "error_over": 400,
+  "warn_over": null,
+  "required_keys": ["name", "description", "user-invocable"],
+  "optional_keys": []
+}
