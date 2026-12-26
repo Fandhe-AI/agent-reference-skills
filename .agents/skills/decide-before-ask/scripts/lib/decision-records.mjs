@@ -5,6 +5,7 @@
 import { lstatSync, readFileSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { isAbsolute, join } from 'node:path'
+import { LIMITS } from './limits.mjs'
 
 /** 記録があっても必ず利用者に聞く類型。 */
 export const ALWAYS_ASK_CATEGORIES = Object.freeze(['secrets', 'cost', 'legal', 'visibility', 'safety-gate'])
@@ -97,8 +98,8 @@ export function parseRecords(buffer) {
   })
 }
 
-/** 置き場の記録を読む。records.jsonl 自体が無いときだけ空配列。 */
-export function loadRecords(home) {
+/** 置き場の記録を読む。records.jsonl 自体が無いときだけ空配列。maxBytes を超えるファイルは RecordError。 */
+export function loadRecords(home, { maxBytes = LIMITS.storeBytes } = {}) {
   const file = join(home, 'records.jsonl')
   const unreadable = (error) => new RecordError(`records.jsonl を読めない（${error?.code ?? '原因不明'}）`)
   try {
@@ -110,7 +111,9 @@ export function loadRecords(home) {
   let buffer
   try {
     // 通常ファイル以外（FIFO 等）は読み込みが終わらないことがあるため先に弾く。
-    if (!statSync(file).isFile()) throw new RecordError('records.jsonl が通常ファイルでない')
+    const info = statSync(file)
+    if (!info.isFile()) throw new RecordError('records.jsonl が通常ファイルでない')
+    if (info.size > maxBytes) throw new RecordError('records.jsonl が大きさの上限を超える')
     buffer = readFileSync(file)
   } catch (error) {
     if (error instanceof RecordError) throw error

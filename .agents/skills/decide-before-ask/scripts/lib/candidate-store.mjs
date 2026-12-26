@@ -9,17 +9,25 @@ import {
 } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import { loadRecords, parseRecords } from './decision-records.mjs'
+import { LIMITS } from './limits.mjs'
 
 export class StoreError extends Error {}
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 const isCount = (value) => Number.isSafeInteger(value) && value >= 0
 
-/** ファイルが無ければ null。通常ファイルでなければ失敗にする。 */
-function readRegular(home, name) {
+// 次に読めなくなる内容は、書く前に止める。
+function assertFits(name, size, maxBytes) {
+  if (size > maxBytes) throw new StoreError(`${name} が大きさの上限を超える`)
+}
+
+/** ファイルが無ければ null。通常ファイルでないか、maxBytes を超えれば失敗にする。 */
+function readRegular(home, name, maxBytes) {
   const file = join(home, name)
   try {
-    if (!lstatSync(file).isFile()) throw new StoreError(`${name} が通常ファイルでない`)
+    const info = lstatSync(file)
+    if (!info.isFile()) throw new StoreError(`${name} が通常ファイルでない`)
+    assertFits(name, info.size, maxBytes)
     return readFileSync(file)
   } catch (error) {
     if (error.code === 'ENOENT') return null
@@ -59,10 +67,10 @@ function stateFiles(buffer) {
 
 /** 置き場の 3 ファイルを読んで検証する。何も書かない。
  * - 戻り値: 既存の候補のバイト列、候補と記録の id の集合、処理済みの位置 */
-export function loadStore(home) {
-  const existing = readRegular(home, 'candidates.jsonl')
-  const files = stateFiles(readRegular(home, 'state.json'))
-  const ids = new Set([...candidateRows(existing), ...loadRecords(home)].map((row) => row.id))
+export function loadStore(home, { maxBytes = LIMITS.storeBytes } = {}) {
+  const existing = readRegular(home, 'candidates.jsonl', maxBytes)
+  const files = stateFiles(readRegular(home, 'state.json', maxBytes))
+  const ids = new Set([...candidateRows(existing), ...loadRecords(home, { maxBytes })].map((row) => row.id))
   return { existing, ids, files }
 }
 
@@ -109,8 +117,8 @@ export function withLock(home, action) {
 /** 候補を行の単位で読む。
  * - 戻り値: lines は改行で分けた行（末尾の改行は空の要素として残る）、rows は解析した行
  * - エラー: 壊れた行と id の重複は StoreError */
-export function loadCandidates(home) {
-  const buffer = readRegular(home, 'candidates.jsonl')
+export function loadCandidates(home, { maxBytes = LIMITS.storeBytes } = {}) {
+  const buffer = readRegular(home, 'candidates.jsonl', maxBytes)
   const rows = candidateRows(buffer)
   if (new Set(rows.map((row) => row.id)).size !== rows.length) throw new StoreError('candidates.jsonl の id が重複している')
   return { lines: buffer === null ? [] : buffer.toString('utf8').split('\n'), rows }
@@ -118,12 +126,14 @@ export function loadCandidates(home) {
 
 /** loadCandidates の行を書き戻す。 */
 export function saveCandidates(home, lines) {
-  writeAtomic(join(home, 'candidates.jsonl'), lines.join('\n'))
+  const data = Buffer.from(lines.join('\n'))
+  assertFits('candidates.jsonl', data.length, LIMITS.storeBytes)
+  writeAtomic(join(home, 'candidates.jsonl'), data)
 }
 
 /** 記録の全体を検証してから書く。
  * - エラー: 検証に通らなければ RecordError、records.jsonl がシンボリックリンクなら StoreError */
-export function saveRecords(home, records) {
+export function saveRecords(home, records, { maxBytes = LIMITS.storeBytes } = {}) {
   const file = join(home, 'records.jsonl')
   // rename はリンクを通常ファイルへ置き換えてしまうので拒否する。
   if (lstatSync(file, { throwIfNoEntry: false })?.isSymbolicLink()) {
@@ -131,23 +141,28 @@ export function saveRecords(home, records) {
   }
   const data = Buffer.from(records.map((record) => `${JSON.stringify(record)}\n`).join(''))
   parseRecords(data)
+  assertFits('records.jsonl', data.length, maxBytes)
   writeAtomic(file, data)
 }
 
 /** ロック内で置き場を読み直し、まだ無い id の候補を末尾に足して位置を書く。既存の行はバイト単位で残す。
  * - 順: candidates.jsonl → state.json（間で止まっても次回は id で重複しない）
  * - 戻り値: 実際に足した行 */
-export function saveStore(home, added, files) {
+export function saveStore(home, added, files, { maxBytes = LIMITS.storeBytes } = {}) {
   mkdirSync(home, { recursive: true, mode: 0o700 })
   chmodSync(home, 0o700)
   return withLock(home, () => {
-    const { existing, ids } = loadStore(home)
+    const { existing, ids } = loadStore(home, { maxBytes })
     const fresh = added.filter((row) => !ids.has(row.id))
     const old = existing ?? Buffer.alloc(0)
     const newline = fresh.length > 0 && old.length > 0 && old[old.length - 1] !== 0x0a ? '\n' : ''
     const lines = fresh.map((row) => `${JSON.stringify(row)}\n`).join('')
-    writeAtomic(join(home, 'candidates.jsonl'), Buffer.concat([old, Buffer.from(newline + lines)]))
-    writeAtomic(join(home, 'state.json'), `${JSON.stringify({ version: 1, files: Object.fromEntries(files) })}\n`)
+    const data = Buffer.concat([old, Buffer.from(newline + lines)])
+    const state = Buffer.from(`${JSON.stringify({ version: 1, files: Object.fromEntries(files) })}\n`)
+    assertFits('candidates.jsonl', data.length, maxBytes)
+    assertFits('state.json', state.length, maxBytes)
+    writeAtomic(join(home, 'candidates.jsonl'), data)
+    writeAtomic(join(home, 'state.json'), state)
     return fresh
   })
 }

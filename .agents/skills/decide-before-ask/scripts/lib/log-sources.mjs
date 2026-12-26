@@ -6,6 +6,7 @@ import { readdir, realpath, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { isTime } from './decision-records.mjs'
+import { LIMITS, OversizeError } from './limits.mjs'
 
 const SKILL_NAME = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/
 const AUTOMATIC_TEXT = ['<task-notification', '<local-command', '<command-name', '<bash-', '<system-reminder']
@@ -125,24 +126,39 @@ export async function listMemoryFiles(roots) {
 
 /** バイトの列を行に分ける。
  * - bytes は改行を含む長さ。terminated が false なのは、改行で終わらない末尾の行だけ
- * - readline は U+2028 / U+2029 でも行を切り JSON を壊すため、バイト 0x0A だけで分ける */
-export async function* readLines(chunks) {
+ * - maxLineBytes を超える行は本文を持たず、`text: null` と `oversize: true` にする（bytes は数え続ける）
+ * - readline は U+2028 / U+2029 でも行を切り JSON を壊すため、バイト 0x0A だけで分ける
+ * - エラー: 読んだ総量が maxTotalBytes を超えたら OversizeError */
+export async function* readLines(chunks, { maxLineBytes = LIMITS.lineBytes, maxTotalBytes = Infinity } = {}) {
   let parts = []
+  let size = 0
+  let total = 0
+  const add = (piece) => {
+    size += piece.length
+    if (size > maxLineBytes) parts = []
+    else parts.push(piece)
+  }
   const line = (terminated) => {
-    const buffer = Buffer.concat(parts)
+    const bytes = size + (terminated ? 1 : 0)
+    const made = size > maxLineBytes
+      ? { text: null, bytes, terminated, oversize: true }
+      : { text: Buffer.concat(parts).toString('utf8'), bytes, terminated }
     parts = []
-    return { text: buffer.toString('utf8'), bytes: buffer.length + (terminated ? 1 : 0), terminated }
+    size = 0
+    return made
   }
   for await (const chunk of chunks) {
+    total += chunk.length
+    if (total > maxTotalBytes) throw new OversizeError('展開後の大きさが上限を超える')
     let from = 0
     for (let end = chunk.indexOf(0x0a); end !== -1; end = chunk.indexOf(0x0a, from)) {
-      parts.push(chunk.subarray(from, end))
+      add(chunk.subarray(from, end))
       yield line(true)
       from = end + 1
     }
-    if (from < chunk.length) parts.push(chunk.subarray(from))
+    if (from < chunk.length) add(chunk.subarray(from))
   }
-  if (parts.length > 0) yield line(false)
+  if (size > 0) yield line(false)
 }
 
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -264,21 +280,27 @@ function lineEvents(raw, state) {
 
 /** 1 ファイルを 1 行ずつ読み、question / answer / finalText / unknown のイベントを出す。line は行番号。
  * - cursor: `{ offset, line }`（読み終えた位置）。渡すとその続きを読み、改行で終わった行だけを扱って cursor を進める
+ * - maxLineBytes を超える行は unknown（oversize）にする。改行の無い末尾でも出し、cursor は進めない
  * - エラー: 読み取りに失敗したら例外（呼び出し側は途中の結果と cursor を捨てる） */
-export async function* readEvents(file, cursor) {
+export async function* readEvents(file, cursor, { maxLineBytes } = {}) {
   const state = { launched: false, name: null, humanSpoke: false }
   let number = cursor?.line ?? 0
-  for await (const { text, bytes, terminated } of readLines(createReadStream(file, { start: cursor?.offset ?? 0 }))) {
-    if (cursor && !terminated) return
+  const lines = readLines(createReadStream(file, { start: cursor?.offset ?? 0 }), { maxLineBytes })
+  for await (const { text, bytes, terminated, oversize } of lines) {
+    if (cursor && !terminated && !oversize) return
     number++
-    for (const event of lineEvents(text, state)) yield { ...event, line: number }
-    if (cursor) Object.assign(cursor, { offset: cursor.offset + bytes, line: number })
+    // 読めない行は人の発言かもしれないので、以後の質問の帰属を断定しない。
+    if (oversize) state.humanSpoke = true
+    for (const event of oversize ? [unknown('oversize')] : lineEvents(text, state)) yield { ...event, line: number }
+    if (cursor && terminated) Object.assign(cursor, { offset: cursor.offset + bytes, line: number })
   }
 }
 
 /** ログの先頭から読み、最初に現れる `cwd` を返す。無ければ null。 */
-export async function firstCwd(file) {
-  for await (const { text } of readLines(createReadStream(file))) {
+export async function firstCwd(file, { maxLineBytes } = {}) {
+  for await (const { text, oversize } of readLines(createReadStream(file), { maxLineBytes })) {
+    // 長すぎる行は、同じファイルを読む抽出の側が件数に数える。
+    if (oversize) continue
     try {
       const { cwd } = JSON.parse(text)
       if (typeof cwd === 'string' && cwd !== '') return cwd

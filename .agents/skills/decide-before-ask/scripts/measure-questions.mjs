@@ -64,7 +64,7 @@ async function summarize(file) {
 function merge(summaries) {
   const questions = new Map()
   const finals = new Map()
-  const unknownLines = { json: 0, shape: 0, question: 0, answer: 0, timestamp: 0 }
+  const unknownLines = { json: 0, shape: 0, question: 0, answer: 0, timestamp: 0, oversize: 0 }
   for (const summary of summaries) {
     for (const question of summary.questions) {
       const first = questions.get(question.id)

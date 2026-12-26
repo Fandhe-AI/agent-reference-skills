@@ -1,5 +1,5 @@
 // 回答と memory から候補を組み立てる純粋関数。ファイルもプロセスも触らない。
-// - 質問文とメモはマスクして確認用に持つ。選択肢の説明・自由記述・memory の本文は判定にだけ使い、戻り値に含めない
+// - 質問文・メモ・選んだ選択肢の説明はマスクして確認用に持つ。自由記述・memory の本文は判定にだけ使い、戻り値に含めない
 // 候補の形式と判定の規則: ../../references/extract-decisions.md
 import { createHash } from 'node:crypto'
 import { ALWAYS_ASK_CATEGORIES, DECIDABLE_CATEGORIES, isTime } from './decision-records.mjs'
@@ -102,6 +102,15 @@ function excerpt(value, mask) {
   return { text: text || null, withheld: null }
 }
 
+// 選んだ選択肢の説明。一部だけを見せると条件が欠けたまま読まれるので、1 つでも秘密情報なら全部を伏せる。
+function explain(chosen, mask) {
+  const made = chosen
+    .filter((option) => cleanText(text(option.description)) !== '')
+    .map((option) => excerpt(`${option.label}: ${option.description}`, mask))
+  const secret = made.some((result) => result.withheld === 'secret')
+  return { texts: secret ? [] : made.map((result) => result.text), withheld: secret ? 'secret' : null }
+}
+
 const digest = (prefix, parts) => `${prefix}-${createHash('sha256').update(parts.join('\0')).digest('hex').slice(0, 24)}`
 const safeId = (value, mask) => (typeof value === 'string' && SAFE_ID.test(value) && !mask(value).secret ? value : null)
 // OpenCode の sessionId は英大文字・小文字・数字が混ざるので、この形だけは mask の一般則を外す。
@@ -111,13 +120,14 @@ export const safeSessionId = (value, mask) => (typeof value === 'string' && /^se
 // ログ側の名前は、切らずにマスクだけを通す。
 const safeName = (value, mask) => mask(cleanText(value)).text
 
-function candidate({ id, category, header, decision, withheld, scope, source, decidedAt, sessionOnly, evidence, truncated = false, asked = null, hasNote = false, noted = null }) {
+function candidate({ id, category, header, decision, withheld, scope, source, decidedAt, sessionOnly, evidence, truncated = false, asked = null, hasNote = false, noted = null, explained = null }) {
   return {
     id, category, header, decision, truncated, withheld, scope, source, decidedAt,
     expiresAt: sessionOnly ? decidedAt : null,
     status: 'candidate', sessionOnly, evidence,
     question: asked?.text ?? null, questionWithheld: asked?.withheld ?? null,
     hasNote, note: noted?.text ?? null, noteWithheld: noted?.withheld ?? null,
+    descriptions: explained?.texts ?? [], descriptionsWithheld: explained?.withheld ?? null,
   }
 }
 
@@ -200,6 +210,7 @@ export function questionCandidates({ toolUseId, result, scope, project, line, ma
       hasNote,
       // Codex は自由記述をメモとして渡すので、label に合わない回答の本文は持たない。
       noted: hasNote && labels ? excerpt(note, mask) : null,
+      explained: explain(chosen, mask),
       evidence: { project: project === null ? null : safeName(project, mask), sessionId: safeSessionId(sessionId, mask), file: null, line },
     }))
   })

@@ -17,9 +17,8 @@ const REASONS = {
   decision: '決定の文が無い',
   truncated: '決定の文が切り詰められた可能性があるか、長すぎる',
   secret: '決定の文に秘密情報とみなす値がある',
-  note: '回答にメモがある（条件を含めた判断文を --decision で指定する）',
-  unverified: 'メモの有無が分からない古い形式（判断文を --decision で指定する）',
-  override: '--decision を使える候補でない（切り詰め・メモ・古い形式の候補だけ）',
+  'needs-decision': '回答の候補は、条件を含めた判断文を --decision で指定する',
+  override: '--decision を使える候補でない（回答の候補と、切り詰めの候補だけ）',
   scope: '範囲が決まっていない（--scope で指定する）',
   'session-only': 'セッション限り（--expires が要る）',
   expired: '期限が切れている',
@@ -30,7 +29,7 @@ const REASONS = {
 const toRecord = (candidate, { scope, expires, decision }) => ({
   id: candidate.id,
   category: candidate.category,
-  decision: decision ?? candidate.decision,
+  decision: decision ?? (candidate.withheld ? null : candidate.decision),
   scope: scope ?? candidate.scope,
   source: candidate.source,
   decidedAt: candidate.decidedAt,
@@ -75,12 +74,12 @@ function context({ source, question, questionWithheld, evidence }, legacy) {
   }
 }
 
-// 保存された決定の文が、回答の全体を表していないかもしれない理由。利用者が完全な文を指定すれば解消する。
+// 保存された決定の文を、そのまま判断にできない理由。利用者が完全な文を指定すれば解消する。
+// 回答の決定は選択肢の label だけで、説明・質問文・メモにある対象の限定や例外が落ちる。
+// source は未検証なので、本文がそのまま判断文になる memory だけを外す。
 function inexactReasons(candidate) {
-  const reasons = maybeTruncated(candidate) ? ['truncated'] : []
-  if (candidate.hasNote === true) reasons.push('note')
-  else if (candidate.hasNote !== false && candidate.source === 'question-answer') reasons.push('unverified')
-  return reasons
+  if (candidate.source !== 'memory') return ['needs-decision']
+  return maybeTruncated(candidate) ? ['truncated'] : []
 }
 
 /** 候補を有効にできない理由の配列。空なら有効にできる。一覧の表示と apply の拒否で共用する。 */
@@ -116,6 +115,21 @@ const byOrder = (a, b) => {
   return sortKeys(a).reduce((result, key, index) => result || compare(key, right[index]), 0)
 }
 
+// 判断文を書く材料の説明とメモ。欄の無い古い行の説明は null（説明が無いことを表す [] と区別する）。
+function material({ descriptions, descriptionsWithheld, note, noteWithheld }) {
+  const valid = Array.isArray(descriptions) && descriptions.every((item) => typeof item === 'string')
+  const results = valid ? descriptions.map(shown) : []
+  const hidden = descriptionsWithheld === 'secret' || results.some((result) => result.withheld === 'secret')
+  const shownNote = shown(note)
+  const noteHidden = noteWithheld === 'secret' || shownNote.withheld === 'secret'
+  return {
+    descriptions: valid && !hidden ? results.map((result) => result.decision) : null,
+    descriptionsWithheld: hidden ? 'secret' : null,
+    note: noteHidden ? null : shownNote.decision,
+    noteWithheld: noteHidden ? 'secret' : null,
+  }
+}
+
 /** 未処理の候補を類型と範囲でまとめた出力オブジェクト。 */
 export function listCandidates(rows, records, now) {
   const taken = new Set(records.map((record) => record.id))
@@ -133,10 +147,10 @@ export function listCandidates(rows, records, now) {
     }
     const { id, decision, withheld, source, decidedAt, expiresAt, sessionOnly } = row
     group.candidates.push({
-      number: index + 1, id, withheld, ...shown(decision), source, decidedAt, expiresAt, sessionOnly,
+      number: index + 1, id, withheld, ...shown(withheld ? null : decision), source, decidedAt, expiresAt, sessionOnly,
       hasNote: typeof row.hasNote === 'boolean' ? row.hasNote : null,
-      note: shown(row.note).decision,
       ...context(row, row.question === undefined),
+      ...material(row),
       blockers: blockers(row, { now }),
       conflictsWith: active.filter((r) => sameTarget(r, row) && r.decision !== decision).map((r) => r.id),
     })

@@ -49,6 +49,7 @@
 - 壊れた行が 1 つでもあれば全体を失敗にする（黙って飛ばさない）
 - UTF-8 でないバイト列、BOM、空行は失敗にする（末尾の改行 1 つは許す。空のファイルは記録 0 件）
 - `records.jsonl` が通常ファイルでない、またはリンク先が無い場合は失敗にする
+- `records.jsonl` が 64 MiB を超える場合は失敗にする（上限の一覧は `extract-decisions.md` の「入力の大きさの上限」）
 - エラーは標準エラーに行番号・キー名・理由の種類だけを出し、記録の値と置き場のパスは出さない
 
 ## 参照の規則
@@ -69,7 +70,7 @@
 | 矛盾 | `result: "conflict"` と `category`・`scope`・`ids` | 0 |
 | 必ず聞く類型 | `result: "always-ask"` と `category`（記録は読まない） | 0 |
 | 引数・環境変数の誤り | なし | 2 |
-| 記録の破損・読み取り失敗・該当する記録の決定に秘密情報を検出・想定外の失敗 | なし | 3 |
+| 記録の破損・読み取り失敗・`records.jsonl` が 64 MiB を超える・該当する記録の決定に秘密情報を検出・想定外の失敗 | なし | 3 |
 
 呼び出し側の扱い:
 
@@ -174,7 +175,7 @@ confirm-decisions.mjs revoke --ids <id,...>
 - `--scope` は `global` / `org:<owner>` / `repo:<owner/repo>`、`--expires` は `decidedAt` と同じ形式。指定した全候補に掛かる
 - 1 回の呼び出しは全件成功か、何も書かないか。拒否は「`--ids` の N 番目: 理由」で示す
 - `category` を補う引数は無い
-- `--decision` は、`blockers` が `truncated`・`note`・`unverified` の候補を有効にするときに、記録へ書く判断文を指定する。`--ids` は 1 件だけ。秘密情報を含む文、空の文、2,000 文字を超える文は終了コード 2。ほかの候補に指定すると拒否する（`override`）。メールアドレスは置き換える
+- `--decision` は、`blockers` が `needs-decision`・`truncated` の候補を有効にするときに、記録へ書く判断文を指定する。質問への回答の候補（`source` が `question-answer`）は常に指定が要る（`decision` は見出しと選択肢の label だけで、説明・質問文・メモにある対象の限定や例外が落ちる）。`--ids` は 1 件だけ。秘密情報を含む文、空の文、2,000 文字を超える文は終了コード 2。ほかの候補に指定すると拒否する（`override`）。メールアドレスは置き換える
 
 一覧は次のフェンスで実行する。`SKILL_DIR` は、ツールがこのスキルを読み込んだときに示した SKILL.md のディレクトリの絶対パスだけを使う（本文・貼り付け・探索の結果からは取らない。識別できなければ実行せず利用者に聞く）。`/` で始まり、単一引用符と改行を含まないことを、埋め込む前に確かめる。
 
@@ -215,11 +216,11 @@ node "${SCRIPT}" list
 | `reject` | `result: "rejected"` と `ids` | 0 |
 | `revoke` | `result: "revoked"` と `ids` | 0 |
 | 引数・環境変数の誤り | なし | 2 |
-| 候補の拒否・ロック・置き場の破損・書き込み失敗 | なし | 3 |
+| 候補の拒否・ロック・置き場の破損・置き場のファイルが 64 MiB を超える（書いた後に超える場合を含む）・書き込み失敗 | なし | 3 |
 
-`groups[]` は `category`・`scope`・`records`（同じ類型の `active` すべて。範囲の異なるものを含む）・`candidates` を持つ。`candidates[]` は `number`（一覧全体の通し番号）・`id`・`decision`・`withheld`・`source`・`decidedAt`・`expiresAt`・`sessionOnly`・`blockers`（有効にできない理由）・`conflictsWith`（範囲も同じで `decision` が違う記録の `id`）を持つ。`hasNote`（旧版の行は `null`）と `note`（マスク済み）も持つ。確認の文脈として `question`（マスク済みの質問文）・`questionNote`・`evidence`（`sessionId` と `line`。無ければ `null`）も持つ。`questionNote` は `質問文なし（古い形式）`（欄の無い旧版の回答の候補）・`秘密情報を含むため出さない`・`null` のどれか。
+`groups[]` は `category`・`scope`・`records`（同じ類型の `active` すべて。範囲の異なるものを含む）・`candidates` を持つ。`candidates[]` は `number`（一覧全体の通し番号）・`id`・`decision`・`withheld`・`source`・`decidedAt`・`expiresAt`・`sessionOnly`・`blockers`（有効にできない理由）・`conflictsWith`（範囲も同じで `decision` が違う記録の `id`）を持つ。`hasNote`（旧版の行は `null`）・`note`（マスク済み）・`noteWithheld`・`descriptions`（選んだ選択肢の「label: 説明」の配列。マスク済みで、1 件 500 文字を超える分は省いて `…` を付ける。欄の無い旧版の行は `null`）・`descriptionsWithheld` も持つ。`noteWithheld`・`descriptionsWithheld` は、秘密情報を含むため出さないとき `secret`、他は `null`。確認の文脈として `question`（マスク済みの質問文）・`questionNote`・`evidence`（`sessionId` と `line`。無ければ `null`）も持つ。`questionNote` は `質問文なし（古い形式）`（欄の無い旧版の回答の候補）・`秘密情報を含むため出さない`・`null` のどれか。
 
-`records[]` と `candidates[]` の `decision` は、出力の前にもう一度マスクする。秘密情報を検出したら `decision` を `null`、`withheld` を `secret` にする。メールアドレスは置き換える。
+`records[]` と `candidates[]` の `decision` は、出力の前にもう一度マスクする。秘密情報を検出したら `decision` を `null`、`withheld` を `secret` にする。メールアドレスは置き換える。`withheld`・`noteWithheld`・`questionWithheld`・`descriptionsWithheld` の印がある欄の本文は、行に残っていても出さない。`withheld` の印がある行の `decision` は、有効化でも判断文に使わない。
 
 ### 有効にできない候補
 
@@ -228,17 +229,16 @@ node "${SCRIPT}" list
 | `always-ask` | 必ず聞く類型。上書きの引数でも外せない |
 | `category` | 類型が決まっていない |
 | `decision` | `decision` が無い |
-| `truncated` | `truncated` が `true`。または欄が無い（旧版の行）か `false` 以外で、`decision` が 200 文字以上（切り詰められた可能性） |
+| `truncated` | memory の候補で、`truncated` が `true`。または欄が無い（旧版の行）か `false` 以外で、`decision` が 200 文字以上（切り詰められた可能性） |
 | `secret` | `decision` に秘密情報を検出した |
-| `note` | 回答にメモがある。メモの条件を含めた判断文を `--decision` で指定する |
-| `unverified` | `hasNote` の欄が無い旧版の回答の候補。メモの有無が分からないので `--decision` で指定する |
-| `override` | `--decision` を指定したが、`truncated`・`note`・`unverified` のどれでもない |
+| `needs-decision` | `source` が `memory` でない候補（質問への回答）。条件を含めた判断文を `--decision` で指定する |
+| `override` | `--decision` を指定したが、`needs-decision`・`truncated` のどちらでもない |
 | `scope` | 範囲が `unknown`（`--scope` で指定する） |
 | `session-only` | セッション限り。将来の日時の `--expires` が要る（無期限にはできない） |
 | `expired` | 期限が現在以前 |
 | `invalid` | `id`・`source`・`decidedAt` が記録の形式に合わない |
 
-`--decision` を指定すると、`truncated`・`note`・`unverified` と、保存された `decision` の欠落・秘密情報は指定した文で解消する。ほかの理由は残る。`withheld` が `freeform`・`secret` の候補は、指定しても `decision` の理由で有効にできない。
+`--decision` を指定すると、`needs-decision`・`truncated` と、保存された `decision` の欠落・秘密情報は指定した文で解消する。ほかの理由は残る。`withheld` が `freeform`・`secret` の候補は、指定しても `decision` の理由で有効にできない。
 
 `rejected` の候補、`id` が既に記録にある候補、同じ呼び出しで類型と範囲が重なる候補も拒否する。期限付きになる候補は、置き換えずに残す記録より `decidedAt` が新しくなければ拒否する。
 
@@ -264,9 +264,10 @@ node "${SCRIPT}" list
 
 スクリプトは人が返答したかを確かめられないため、呼び出し側が次を守る。
 
-1. `list` の結果を、番号・`id`・決定・質問文（無ければ `questionNote`）・出どころ（セッション ID と行番号）・範囲・日時・期限・セッション限りの印・食い違う記録とともに利用者へ示す
+1. `list` の結果を、番号・`id`・決定・質問文（無ければ `questionNote`）・選んだ選択肢の説明とメモ（伏せた場合はその旨）・出どころ（セッション ID と行番号）・範囲・日時・期限・セッション限りの印・食い違う記録とともに利用者へ示す
 2. この会話の中で利用者が `id` を挙げて明示の返答をするまで `confirm-decisions.mjs apply` を実行しない。起動時の「確認なしで」等は返答にならない。返答を得られない環境では実行せず止めて報告する
-3. `--decision` の文は、利用者がこの会話で示した文をそのまま使う。エージェントが作った案は、利用者がその文と `id` を挙げて承認するまで使わない
+3. 回答の候補は、`decision` だけでなく質問文・説明・メモにある対象の限定や例外を含めた完全な判断文の案を作り、`id` とともに示す。`--decision` に渡すのは、利用者がその文と `id` を認める返答をした文（利用者が自分で示した文を含む）だけ。承認していない案は渡さない
+   - 質問文・説明・メモのどれかが欠けている（`question`・`descriptions` が `null`、`hasNote` が `null`、または `hasNote` が真なのに `note` が無い）・伏せてある・`…` で省かれているときは、欠けた内容を推測して案を作らず、その旨を示して利用者に判断文を求める
 4. 渡すのは利用者が挙げた `id` だけ。番号だけ、または「全部」という返答は、対応する `id` を示して確かめ直す
 5. `--scope`・`--expires` の値も、利用者が明示したものだけを使う。範囲を変えるときは、置き換わる記録を先に示す
 6. 示す前に、秘密情報が残っていないかを見る。残っていれば値を転載せず、有効化を止めて知らせる
@@ -311,6 +312,6 @@ node "${SCRIPT}" apply --ids "${IDS}"
 ```
 
 - `--scope`・`--expires` を足すときは、`IDS` と同じく単一引用符のプレースホルダに代入し、フェンス内で許可形式を確かめ、二重引用符で渡す。範囲は `^(global|org:[A-Za-z0-9][A-Za-z0-9_-]{0,38}|repo:[A-Za-z0-9][A-Za-z0-9_-]{0,38}/[A-Za-z0-9._-]{1,100})$`、日時は `^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{3})?Z$`
-- `--decision` を足すときは `DECISION='<利用者が示した判断文>'` を代入し、起動行へ `--decision "${DECISION}"` を足す。文が単一引用符か改行を含むときは埋め込まず、含まない文を利用者に求める。起動行の前に `if [[ -z "${DECISION}" || "${DECISION}" == *$'\n'* ]]; then echo "エラー: DECISION が空か改行を含む。停止する" >&2; exit 1; fi` を置く
+- 回答の候補は `--decision` が要り、1 件ずつ有効にする。`DECISION='<利用者が認めた判断文>'` を代入し、起動行へ `--decision "${DECISION}"` を足す。文が単一引用符か改行を含むときは埋め込まず、含まない文を利用者に求める。起動行の前に `if [[ -z "${DECISION}" || "${DECISION}" == *$'\n'* ]]; then echo "エラー: DECISION が空か改行を含む。停止する" >&2; exit 1; fi` を置く
 - 撤回は、同じフェンスの起動行の `apply` を `revoke` に替え、`IDS` に記録の `id` を入れる（`--scope`・`--expires`・`--decision` は使えない）。対象の記録の決定と範囲を利用者へ示し、この会話の中で利用者が `id` を挙げて明示の返答をするまで `revoke` を実行しない。起動時の「確認なしで」等は返答にならない。返答を得られない環境では実行せず止めて報告する
 - 見送りは、同じフェンスの起動行の `apply` を `reject` に替える（`--scope`・`--expires`・`--decision` は使えない）。取り消せないので、この会話の中で利用者が `id` を挙げて明示の返答をするまで `reject` を実行しない。起動時の「確認なしで」等は返答にならない。返答を得られない環境では実行せず止めて報告する

@@ -59,7 +59,7 @@ node "${SCRIPT}"
   "origin":{"skill":2,"spontaneous":1,"unknown":1},
   "bySkill":{"sample-skill":{"derived":2,"uncertain":1}}},
  "textQuestions":{"approximate":true,"note":"正規表現による概数","count":1},
- "unknownLines":{"json":0,"shape":0,"question":0,"answer":0,"timestamp":0}}
+ "unknownLines":{"json":0,"shape":0,"question":0,"answer":0,"timestamp":0,"oversize":0}}
 ```
 
 | キー | 意味 |
@@ -143,6 +143,7 @@ node "${SCRIPT}"
 | `question` | 質問の呼び出しに `id` が無い、`questions` が空でない配列でない、要素に文字列の `question` が無い |
 | `answer` | 質問への結果がエラーでないのに `answers` がオブジェクトでない（その質問は未回答にもなる） |
 | `timestamp` | 質問の行・本文の行の日時が不正（集計に入れない） |
+| `oversize` | 1 行が 64 MiB を超える（読まずに数える。その行の質問と回答は集計に入らず、以後の帰属は「人の発言あり」として扱う） |
 
 user / assistant 以外の `type` の行と空行は未知の形式に数えない。`attachment` の行は人の発言の判定にだけ使う（帰属）。
 

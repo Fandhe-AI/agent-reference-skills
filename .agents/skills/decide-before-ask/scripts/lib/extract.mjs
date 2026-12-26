@@ -7,6 +7,7 @@ import * as zlib from 'node:zlib'
 import { loadStore, saveStore } from './candidate-store.mjs'
 import { memoryCandidate, parseMemory, questionCandidates } from './candidates.mjs'
 import { listCodexFiles, readCodexEvents } from './codex-logs.mjs'
+import { LIMITS, OversizeError } from './limits.mjs'
 import { firstCwd, listLogFiles, listMemoryFiles, readEvents } from './log-sources.mjs'
 import { assertMaskWorks } from './mask.mjs'
 import { databaseStamp, listOpencodeDbs, loadSqlite as loadNodeSqlite, readOpencodeDb } from './opencode-db.mjs'
@@ -14,7 +15,7 @@ import { UNKNOWN_SCOPE, createScopeResolver } from './repo-scope.mjs'
 
 const REASONS = [
   'json', 'shape', 'question', 'answer', 'timestamp', 'frontmatter', 'description',
-  'noQuestion', 'asyncQuestion', 'compressed', 'sqlite', 'schema',
+  'noQuestion', 'asyncQuestion', 'compressed', 'sqlite', 'schema', 'oversize',
 ]
 
 // state.json のキー。パス名に含まれ得る秘密情報を置き場へ残さない。
@@ -22,14 +23,14 @@ const stateKey = (path) => createHash('sha256').update(path).digest('hex')
 
 // project 名と一致する cwd がすべて同じリポジトリを指すときだけ、そのリポジトリにする。
 // 読んだ位置に依らないよう、毎回ログの先頭から引く。
-async function projectScope({ dir, project }, resolve) {
+async function projectScope({ dir, project }, resolve, { lineBytes }) {
   const scopes = new Set()
   try {
     for (const name of (await readdir(dir)).filter((n) => n.endsWith('.jsonl'))) {
       const path = join(dir, name)
       try {
         if (!(await stat(path)).isFile()) continue
-        const cwd = await firstCwd(await realpath(path))
+        const cwd = await firstCwd(await realpath(path), { maxLineBytes: lineBytes })
         if (cwd?.replace(/[^A-Za-z0-9]/g, '-') === project) scopes.add(resolve(cwd))
       } catch {
         // 読めないログは手掛かりにしない。
@@ -41,11 +42,11 @@ async function projectScope({ dir, project }, resolve) {
   return scopes.size === 1 ? [...scopes][0] : UNKNOWN_SCOPE
 }
 
-async function readLog({ path }, cursor, { resolve, mask }) {
+async function readLog({ path }, cursor, { resolve, mask, caps }) {
   const candidates = []
   const unknown = []
   const project = basename(dirname(path))
-  for await (const event of readEvents(path, cursor)) {
+  for await (const event of readEvents(path, cursor, { maxLineBytes: caps.lineBytes })) {
     if (event.type === 'unknown') unknown.push(event.reason)
     if (event.type !== 'answer' || !event.result || event.answers === null) continue
     const { id: toolUseId, result, line } = event
@@ -56,11 +57,12 @@ async function readLog({ path }, cursor, { resolve, mask }) {
   return { candidates, unknown }
 }
 
-async function readCodexLog({ path }, { resolve, mask, createDecompress }) {
+async function readCodexLog({ path }, { resolve, mask, createDecompress, caps }) {
   const candidates = []
   const unknown = []
   let asked = false
-  for await (const event of readCodexEvents(path, { createDecompress })) {
+  const options = { createDecompress, maxLineBytes: caps.lineBytes, maxTotalBytes: caps.zstdBytes }
+  for await (const event of readCodexEvents(path, options)) {
     if (event.type === 'unknown') unknown.push(event.reason)
     if (event.type === 'asked') asked = true
     if (event.type !== 'answer') continue
@@ -75,8 +77,9 @@ async function readCodexLog({ path }, { resolve, mask, createDecompress }) {
 }
 
 // 必要な表・列が無ければ null。
-function readDatabase({ path }, { sqlite, resolve, mask }) {
-  const events = readOpencodeDb(path, { sqlite })
+function readDatabase({ path }, { sqlite, resolve, mask, caps }) {
+  const limits = { maxValueBytes: caps.dbValueBytes, maxRows: caps.dbRows, maxBytes: caps.dbBytes }
+  const events = readOpencodeDb(path, { sqlite, ...limits })
   if (!events) return null
   const candidates = []
   const unknown = []
@@ -94,7 +97,8 @@ function readDatabase({ path }, { sqlite, resolve, mask }) {
   return { candidates, unknown }
 }
 
-async function readMemory(file, mtimeMs, { scopeOf, mask }) {
+async function readMemory(file, { size, mtimeMs }, { scopeOf, mask, caps }) {
+  if (size > caps.memoryBytes) throw new OversizeError('memory が上限を超える')
   const parsed = parseMemory(await readFile(file.path, 'utf8'))
   if (parsed.unknown) return { candidates: [], unknown: [parsed.unknown] }
   const made = memoryCandidate({
@@ -111,14 +115,15 @@ async function readMemory(file, mtimeMs, { scopeOf, mask }) {
 /** 抽出を実行し、件数だけの集計を返す。
  * - 引数: roots は Claude Code のログの親ディレクトリ、codexRoots は Codex のホーム、opencodeDbs は OpenCode の DB、
  *   home は置き場の絶対パス、limit は読むファイル数の上限、mask は mask.mjs の形の関数。
- *   createDecompress と loadSqlite はテスト用の差し替え
+ *   createDecompress・loadSqlite と limits（LIMITS の一部の上書き）はテスト用の差し替え
  * - エラー: マスクの自己テスト・置き場の検証・root の読み取りに失敗したら例外。何も書かない */
 export async function extract({
   roots, codexRoots = [], opencodeDbs = [], home, limit = Infinity, mask,
-  createDecompress = zlib.createZstdDecompress, loadSqlite = loadNodeSqlite,
+  createDecompress = zlib.createZstdDecompress, loadSqlite = loadNodeSqlite, limits = {},
 }) {
   assertMaskWorks(mask)
-  const store = loadStore(home)
+  const caps = { ...LIMITS, ...limits }
+  const store = loadStore(home, { maxBytes: caps.storeBytes })
   const logs = await listLogFiles(roots)
   const codexLogs = await listCodexFiles(codexRoots)
   const databases = await listOpencodeDbs(opencodeDbs)
@@ -128,7 +133,7 @@ export async function extract({
   const resolve = createScopeResolver()
   const scopes = new Map()
   const scopeOf = (file) => {
-    if (!scopes.has(file.dir)) scopes.set(file.dir, projectScope(file, resolve))
+    if (!scopes.has(file.dir)) scopes.set(file.dir, projectScope(file, resolve, caps))
     return scopes.get(file.dir)
   }
 
@@ -180,10 +185,10 @@ export async function extract({
       }
       const resume = kind === 'claude' && seen && seen.ino === now.ino && now.size >= seen.offset
       const cursor = resume ? { offset: seen.offset, line: seen.line } : { offset: 0, line: 0 }
-      if (kind === 'claude') result = await readLog(target, cursor, { resolve, mask })
-      else if (kind === 'codex') result = await readCodexLog(target, { resolve, mask, createDecompress })
-      else if (kind === 'opencode') result = readDatabase(target, { sqlite: sqlite(), resolve, mask })
-      else result = await readMemory(target, now.mtimeMs, { scopeOf, mask })
+      if (kind === 'claude') result = await readLog(target, cursor, { resolve, mask, caps })
+      else if (kind === 'codex') result = await readCodexLog(target, { resolve, mask, createDecompress, caps })
+      else if (kind === 'opencode') result = readDatabase(target, { sqlite: sqlite(), resolve, mask, caps })
+      else result = await readMemory(target, now, { scopeOf, mask, caps })
       // 形式の合わない DB も位置を記録しない。
       if (!result) {
         unknown.schema++
@@ -192,7 +197,9 @@ export async function extract({
       // Codex のログと OpenCode の DB は毎回全体を読むため、位置は進めない。memory は全体を読み終えた位置にする。
       const position = kind === 'memory' ? { offset: now.size, line: 0 } : cursor
       positions.set(key, { ...now, ...position })
-    } catch {
+    } catch (error) {
+      // 上限を超えたファイルも位置を記録せず、毎回数える。
+      if (error instanceof OversizeError) unknown.oversize++
       files.unreadable++
       continue
     }
@@ -209,7 +216,7 @@ export async function extract({
   }
 
   // 件数は実際に書いた行で数える。読み取り後に別の実行が先に書いた行は duplicate にする。
-  const written = saveStore(home, added, positions)
+  const written = saveStore(home, added, positions, { maxBytes: caps.storeBytes })
   counts.added = written.length
   counts.duplicate += added.length - written.length
   for (const row of written) {

@@ -7,6 +7,7 @@ import { join } from 'node:path'
 import { pipeline } from 'node:stream'
 // 名前付きの import は、zstd の無い Node で読み込みに失敗する。
 import * as zlib from 'node:zlib'
+import { LIMITS, OversizeError } from './limits.mjs'
 import { createInspector, readLines } from './log-sources.mjs'
 
 const LOG_DIRS = ['sessions', 'archived_sessions']
@@ -168,9 +169,12 @@ function lineEvents(raw, state) {
 
 /** 1 ファイルを先頭から読み、asked / answer / unknown のイベントを出す。line は行番号。
  * - 改行で終わった行だけを扱う。回答の行だけでは質問と cwd が分からないため、続きからは読まない
- * - 引数: createDecompress は `.zst` を展開するストリームの生成。`.zst` では必須
+ * - 引数: createDecompress は `.zst` を展開するストリームの生成。`.zst` では必須。maxTotalBytes は `.zst` の展開後だけに掛ける
+ * - エラー: 長すぎる行と展開後の超過は OversizeError。作業場所や呼び出しの行が欠けると範囲と対応を誤るので、行だけを飛ばさない
  * - エラー: 読み取りと展開の失敗、`.zst` の空の展開結果・改行の無い末尾・読み残しは例外（呼び出し側は途中の結果を捨てる） */
-export async function* readCodexEvents(path, { createDecompress = zlib.createZstdDecompress } = {}) {
+export async function* readCodexEvents(path, {
+  createDecompress = zlib.createZstdDecompress, maxLineBytes = LIMITS.lineBytes, maxTotalBytes = LIMITS.zstdBytes,
+} = {}) {
   const state = { started: false, sessionId: null, cwd: null, pending: new Map() }
   // pipe() は読み取り側のエラーを伝えないので pipeline を使う。エラーは反復で投げられる。
   const compressed = path.endsWith('.zst')
@@ -180,7 +184,9 @@ export async function* readCodexEvents(path, { createDecompress = zlib.createZst
     ? pipeline(createReadStream(path), decompress, () => {})
     : createReadStream(path)
   let number = 0
-  for await (const { text, terminated } of readLines(chunks)) {
+  const lines = readLines(chunks, { maxLineBytes, maxTotalBytes: compressed ? maxTotalBytes : Infinity })
+  for await (const { text, terminated, oversize } of lines) {
+    if (oversize) throw new OversizeError('ログの行が上限を超える')
     if (!terminated) {
       // `.zst` は追記されないので、書きかけではなく途中で切れている。
       if (compressed) throw new Error('truncated zstd')

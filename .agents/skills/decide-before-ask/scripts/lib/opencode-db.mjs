@@ -8,6 +8,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { SELECTED } from './candidates.mjs'
+import { LIMITS, OversizeError } from './limits.mjs'
 import { createInspector } from './log-sources.mjs'
 
 /** `--opencode-db` を渡さないときの DB。 */
@@ -130,18 +131,24 @@ const COLUMNS = {
   session_part: ['message_id', 'session_id', 'ordinal', 'type', 'data'],
 }
 
-const MESSAGE_ROWS = `
-  SELECT s.id AS sessionId, s.directory AS directory, s.time_created AS created, m.seq AS seq, -1 AS ordinal,
-    'message' AS kind, m.data AS data
-  FROM session_message m JOIN session_v2 s ON s.id = m.session_id
-  WHERE m.type = 'assistant' AND instr(m.data, '"question"') > 0`
+// 上限を超える値は NULL にして、JS へ持ってこない。長さは octet_length で値を読まずに得る。
+const capped = (column, max) => `CASE WHEN octet_length(${column}) <= ${max} THEN ${column} END`
+// 大きすぎる data は中を調べられないので、質問の有無にかかわらず行を残して数える。
+const asks = (column, max) => `(octet_length(${column}) > ${max} OR instr(${column}, '"question"') > 0)`
 
-const PART_ROWS = `
-  SELECT s.id, s.directory, s.time_created, m.seq, p.ordinal, 'part', p.data
+const messageRows = (max) => `
+  SELECT s.id AS sessionId, ${capped('s.directory', max)} AS directory, s.time_created AS created, m.seq AS seq,
+    -1 AS ordinal, 'message' AS kind, ${capped('m.data', max)} AS data
+  FROM session_message m JOIN session_v2 s ON s.id = m.session_id
+  WHERE m.type = 'assistant' AND ${asks('m.data', max)}`
+
+const partRows = (max) => `
+  SELECT s.id, ${capped('s.directory', max)}, s.time_created, m.seq, p.ordinal, 'part', ${capped('p.data', max)}
   FROM session_part p JOIN session_message m ON m.id = p.message_id JOIN session_v2 s ON s.id = p.session_id
-  WHERE p.type = 'tool' AND instr(p.data, '"question"') > 0`
+  WHERE p.type = 'tool' AND ${asks('p.data', max)}`
 
 function dataEvents({ kind, data }) {
+  if (data === null) return [unknown('oversize')]
   let value
   try {
     value = JSON.parse(data)
@@ -154,7 +161,7 @@ function dataEvents({ kind, data }) {
 }
 
 // 必要な表と列が無ければ null。session_part は、表ごと無ければ読まない。
-function queryEvents(db) {
+function queryEvents(db, { maxValueBytes, maxRows, maxBytes }) {
   const info = db.prepare('SELECT name FROM pragma_table_info(?)')
   const columns = (table) => new Set(info.all(table).map((row) => row.name))
   const has = (table) => {
@@ -164,10 +171,18 @@ function queryEvents(db) {
   const parts = columns('session_part').size > 0
   if (!has('session_v2') || !has('session_message') || (parts && !has('session_part'))) return null
 
-  const moved = db.prepare("SELECT session_id AS id FROM session_message WHERE type = 'location-switched'")
+  const tooMany = () => new OversizeError('DB の取得結果が上限を超える')
+  const moved = db.prepare(
+    `SELECT DISTINCT session_id AS id FROM session_message WHERE type = 'location-switched' LIMIT ${maxRows + 1}`)
   const switched = new Set(moved.all().map((row) => row.id))
+  if (switched.size > maxRows) throw tooMany()
   // 元のセッションを fork より先に読み、重複した回答には元の作業場所を使う。
-  const query = [MESSAGE_ROWS, ...(parts ? [PART_ROWS] : [])].join(' UNION ALL ')
+  const query = [messageRows(maxValueBytes), ...(parts ? [partRows(maxValueBytes)] : [])].join(' UNION ALL ')
+  // 並べ替えは取得する値をすべてメモリへ持つので、先に件数と総量を確かめる。
+  const size = db.prepare(`SELECT count(*) AS count,
+    coalesce(sum(coalesce(octet_length(data), 0) + coalesce(octet_length(directory), 0)), 0) AS bytes
+    FROM (${query})`).get()
+  if (size.count > maxRows || size.bytes > maxBytes) throw tooMany()
   const events = []
   for (const row of db.prepare(`${query} ORDER BY created, sessionId, seq, ordinal`).iterate()) {
     // 移動したセッションは、質問の時点の作業場所が分からない。
@@ -191,8 +206,11 @@ const hasContent = (path) => (statOf(path)?.size ?? 0n) > 0n
 /** DB を読み取り専用で開き、answer / unknown のイベントの列を返す。
  * - 引数: path は実体パス（`-wal` の場所を決めるため）。sqlite は loadSqlite の戻り値
  * - 戻り値: 必要な表・列が無ければ null
- * - エラー: 開けない・読めない・読み取り中にファイルが変わった場合は例外 */
-export function readOpencodeDb(path, { sqlite }) {
+ * - 上限: maxValueBytes を超える値の行は unknown（oversize）にする（作業場所なら持たない）
+ * - エラー: 開けない・読めない・読み取り中にファイルが変わった場合は例外。行数と総量の超過は OversizeError */
+export function readOpencodeDb(path, {
+  sqlite, maxValueBytes = LIMITS.dbValueBytes, maxRows = LIMITS.dbRows, maxBytes = LIMITS.dbBytes,
+}) {
   const before = fingerprint(path)
   // WAL もジャーナルも空なら immutable にし、`-shm` と `-wal` を作らせない。中身があれば未反映の行を読む。
   const immutable = !hasContent(`${path}-wal`) && !hasContent(`${path}-journal`)
@@ -204,7 +222,7 @@ export function readOpencodeDb(path, { sqlite }) {
     // 並べ替えで会話の内容を一時ファイルへ書かせない。
     db.exec('PRAGMA temp_store = MEMORY')
     db.exec('BEGIN')
-    events = queryEvents(db)
+    events = queryEvents(db, { maxValueBytes, maxRows, maxBytes })
   } finally {
     db.close()
   }
