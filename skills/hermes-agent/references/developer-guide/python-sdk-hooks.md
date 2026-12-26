@@ -1,8 +1,8 @@
 # Python plugin SDK: Hook targets
 
-The first argument to `Hook` or `OutputHook` is the name in `provides_hooks`. The handler signature shows the event and the allowed results. `None` means no change.
-
 ## Signature / Usage
+
+The first argument to `Hook` or `OutputHook` is the name in `provides_hooks`. The handler signature shows the event and the allowed results. `None` means no change.
 
 ```python
 approval.requested: Hook[ApprovalRequested, None] = Hook('pre_approval_request', ApprovalRequested)
