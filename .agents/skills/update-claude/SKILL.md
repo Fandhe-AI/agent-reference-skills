@@ -119,6 +119,7 @@ fi
 - `update-docs`
 - `comment-code`（`code-comment-style.md` 規約に従うコメント追加・補強・整理スキル）
 - `manage-worktrees`（worktree の作成・棚卸し・削除）・`dev-principles`（開発原則の索引）
+- `decide-before-ask`（質問・確認の前の判定）
 
 #### 2-4. hooks 診断
 
@@ -135,7 +136,7 @@ fi
 | Sub-agents 一覧 | カテゴリ別 Agent の表があるか |
 | Rules 一覧 | ルールファイルの表があるか |
 | Current Skills | 導入済みスキル一覧があるか |
-| worktree・原則の索引 | Rules 表に `worktree.md` の行があるか、`dev-principles` の索引の 1 行があるか（`references/worktree-update.md`） |
+| worktree・原則・確認の前の索引 | Rules 表に `worktree.md` の行があるか、`dev-principles`・`decide-before-ask` の索引が各 1 行あるか（`references/worktree-update.md`） |
 | ツリーの詳細の置き場所 | 構造ツリーの詳細を `docs/repo-structure-details.md`・`docs/repo-structure/<dir>.md` 以外へ移していれば、update-docs の宣言（`<!-- update-docs:tree-details <パス> [<dir> ...] -->`）があるか |
 
 #### 2-6. implement-issue-tree 前提診断
@@ -200,7 +201,7 @@ fi
 
 #### CLAUDE.md
 - [ ] 委譲方針表: パスベース切り替え表がない
-- [ ] Rules 表に worktree.md の行がない／dev-principles の索引 1 行がない
+- [ ] Rules 表に worktree.md の行がない／dev-principles の索引 1 行がない／decide-before-ask の索引 1 行がない
 - ...
 
 #### .gitignore
@@ -316,7 +317,7 @@ PostToolUse 自動整形フックは言語のツール存在確認後に提案�
 
 #### 4-5. CLAUDE.md を更新する
 
-不足セクション（委譲方針表・Sub-agents 一覧・Rules 一覧・model 配分表・Current Skills）を追補する。`worktree.md` を追加したときの Rules 表の行と、`dev-principles` の索引 1 行も、無ければ足す（文面は `references/worktree-update.md`）。
+不足セクション（委譲方針表・Sub-agents 一覧・Rules 一覧・model 配分表・Current Skills）を追補する。`worktree.md` を追加したときの Rules 表の行と、`dev-principles`・`decide-before-ask` の索引各 1 行も、無ければ足す（文面は `references/worktree-update.md`）。
 **既存セクションを上書きする場合は承認済み項目のみ変更する。**
 
 #### 4-6. implement-issue-tree の前提を整備する

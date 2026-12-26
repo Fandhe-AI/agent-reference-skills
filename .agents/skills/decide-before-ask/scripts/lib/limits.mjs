@@ -1,7 +1,7 @@
 // 読み込む入力の大きさの上限（バイト数と件数）。import に副作用は無い。
 // - 超える入力は読む前（stat・SQL の長さ）か読みながら止め、呼び出し側が失敗か件数にする。黙って飛ばさない
 // - 値は、数十 MB になる実在のログを読めるまま、メモリを使い切る入力だけを止める大きさにする
-// 超えたときの扱い: ../../references/extract-decisions.md
+// 超えたときの扱い: ../../references/extract-decisions.md と ../../references/measure-questions.md
 const MiB = 1024 * 1024
 
 export const LIMITS = Object.freeze({
@@ -17,6 +17,8 @@ export const LIMITS = Object.freeze({
   dbValueBytes: 64 * MiB,
   dbRows: 200_000,
   dbBytes: 512 * MiB,
+  // 計測が全ログにわたって持つ件数（質問文・回答と回答のキー・本文末尾の message）。1 ファイル数百件の実測で、数千ファイル分。
+  measureEntries: 5_000_000,
 })
 
 /** 入力が上限を超えた。文にパスと値を入れない。 */

@@ -29,7 +29,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/create-issue-tree/SKILL.md",
-      "computedHash": "47a7405839cc9f25a383c286231cdaa324d116e7550fb52ea85e7e1381b9e550"
+      "computedHash": "f237f84588ef7e470e308045f6ee6462e90dfdfd962f5258f4a825f45523e823"
     },
     "create-plan": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -47,7 +47,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/decide-before-ask/SKILL.md",
-      "computedHash": "3045583fb5f2025996b011222cc589ef4c1ef09db9fe943106d82dd36c03f4a4"
+      "computedHash": "dbbf058d55165279060e9cbaad8f5fa8ed3eab94c2e892f5ec000460adc7e386"
     },
     "dev-principles": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -65,7 +65,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/implement-issue-tree/SKILL.md",
-      "computedHash": "e8e065a7b2a5c3d18376b5a980dc0d0dc87a4274f06f86dbf058b287d6b120ff"
+      "computedHash": "d9de9fad786fee92401738c3da0c737159dd192f131572acb2bdcbd0203280b8"
     },
     "implement-review": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -83,7 +83,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/init-claude/SKILL.md",
-      "computedHash": "aa0e0a988c0aa8943e18d6e18f8f102228c9441c0c61921e1e4f0e1b3a6237ca"
+      "computedHash": "a1e81cd5bc6769eef9c0fc085d471f4198afc14dd255dc37ec221ebab2e20fa5"
     },
     "manage-worktrees": {
       "source": "Fandhe-AI/agent-cli-skills",
@@ -143,7 +143,7 @@
       "source": "Fandhe-AI/agent-cli-skills",
       "sourceType": "github",
       "skillPath": "skills/update-claude/SKILL.md",
-      "computedHash": "60ee99262dc42871158668e4f114db84761ffb0548b4aa9bbaf981a731c33de5"
+      "computedHash": "106533af28916af2df4cd34c72d0512cb57587d3db79c4b77011254ab4f69879"
     },
     "update-docs": {
       "source": "Fandhe-AI/agent-cli-skills",
