@@ -34,7 +34,7 @@ Look up a message or symptom: a missing command, nothing committed or pushed, a 
 | `A permission rule or a hook in this session applies` | Push yourself, then `/steward` |
 | `Nothing pushed: the sandbox is on` | Follow the message or push yourself |
 | `rejected your token` / `rejected your sign-in` | Replace the saved token, rerun the command |
-| `terminal prompts disabled` | `gh auth setup-git` (GitHub) or set a git credential helper, sign in with `git push --dry-run --no-verify origin HEAD`, then `/steward` |
+| `terminal prompts disabled` | `gh auth setup-git` (GitHub) or set a git credential helper, sign in with `git push --dry-run origin HEAD`, then `/steward` |
 | `Claude Code did not run this` / `Not run · permission denied` | A watch limit or your rule or hook refused a step |
 | `1 comment not read` | `/steward +<botname>`, or tell Claude what to change |
 
@@ -44,6 +44,7 @@ Look up a message or symptom: a missing command, nothing committed or pushed, a 
 - `Stopped watching ... because` reasons include: cancelled (`Esc`, `/tasks`), session resumed or moved, `/loop` replaced it, new `/ship`, deny rule, about seven days, turn ended without a next check-in, plan mode, background session, `you asked`, or a file the watch relies on changed (git settings, `.claude/settings.local.json`).
 - Bot names for `+botname`: GitHub username without `[bot]`; GitLab username; bitbucket.org display name without spaces and punctuation; Data Center profile URL name; Azure DevOps email or account ID.
 - Limited watch (API key, cloud provider, etc.): conflicts and pushes only; no replies, resolves, re-runs, or CI logs.
+- Adapted: the official page adds a hook-skipping flag to the `git push --dry-run` sign-in command; it is left out here so that repository hooks run.
 - Self-signed CA on a self-hosted server: set `NODE_EXTRA_CA_CERTS`.
 - Don't edit the repository's `.claude/skills/steward/SKILL.md` because of a "custom command not loaded" message.
 
