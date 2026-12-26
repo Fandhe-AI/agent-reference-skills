@@ -59,7 +59,7 @@ Editor commands and shortcuts:
 
 ## Notes
 
-- Antigravity IDE (standalone) is not supported for enterprise deployments; see the enterprise pages.
+- Antigravity IDE (standalone) is for personal Google Accounts only (https://antigravity.google/docs/workspace, re-checked 2026-12-26).
 - Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-23)
 
 ## Related
