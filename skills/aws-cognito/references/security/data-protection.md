@@ -392,7 +392,7 @@ Amazon Cognito user pools host [managed login](https://docs.aws.amazon.com/cogni
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/data-protection.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10) A link to a section that moved to another page was updated, checked 2026-12-26.
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; list markers `+` are written as `-`; the wording is unchanged.
 
