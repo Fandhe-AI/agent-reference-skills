@@ -2,7 +2,7 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| ACP Internals | The ACP adapter wraps Hermes' synchronous `AIAgent` in an async JSON-RPC stdio server (Agent Communication Protocol) for editor integration. | [acp-internals.md](./acp-internals.md) |
+| ACP Internals | `hermes acp` is an async JSON-RPC stdio server that shows an editor the sessions of the profile's gateway daemon; the ACP process never builds an `AIAgent`. | [acp-internals.md](./acp-internals.md) |
 | Agent Loop | The `AIAgent` class is the core orchestration engine: it assembles prompts, selects the API mode, runs interruptible model calls, executes tools, handles fallback and compression, and persists the session. | [agent-loop.md](./agent-loop.md) |
 | Architecture Overview | High-level structure and major subsystems of the Hermes Agent framework (v1.0.3 developer guide). | [architecture.md](./architecture.md) |
 | Background Completion Backlogs | Interactive surfaces coalesce consecutive background-process completions that are already ready for one conversation into a single notification turn. | [completion-backlog-delivery.md](./completion-backlog-delivery.md) |

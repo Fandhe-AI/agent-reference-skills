@@ -44,7 +44,7 @@ Per-task fields: `goal`, `context`, `images` (up to 8 local paths / `http(s)` / 
 | Key | Default | Description |
 |-----|---------|-------------|
 | `max_iterations` | `null` (unlimited) | Optional cap on tool-calling turns per child; same values as `agent.max_turns` (a positive integer caps; `null`, `"unlimited"`, `"none"`, `"inf"`, `0` or `-1` mean no limit). A capped child that exhausts it returns `exit_reason: max_iterations`, `truncated: true` |
-| `max_concurrent_children` | 10 | Parallel children per batch (floor 1, no ceiling); larger batches return a tool error |
+| `max_concurrent_children` | 10 | Parallel children per batch (floor 1, no ceiling); larger batches return a tool error unless `max_tasks_per_call` is raised |
 | `independent_completions` | false | Results land per completion unit / group instead of one message per call (start a new session after changing) |
 | `worktree_isolation` | false | Per-child git worktree `<repo>/.worktrees/subagent-<id>` on branch `hermes-subagent/subagent-<id>` |
 | `max_spawn_depth` | 1 | Tree depth (1 = flat, every child is a leaf; 2 lets children spawn leaf grandchildren) |
@@ -76,7 +76,11 @@ delegation:
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/delegation (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: results carry a `checks` record built from the subagent's tool results (`runs` with `exit_code`, `passed`, `current`, and `files_changed`). `passed` is true only for checks joined by `&&` (optionally after `cd`) exiting 0; pipes, `;`, `|| true`, redirects and similar are unverified (`null`). Run a check yourself only when it is missing, failed, unverified or stale, or after you change files.
+- v1.1.1: large fan-outs: `delegation.max_tasks_per_call` above `max_concurrent_children` accepts longer lists with a rolling window; `max_cost_usd_per_call` stops starting queued tasks after that spend; tasks may carry a `key` (duplicates refuse the call) and a call may set `fail_fast: true`. Launch order is not guaranteed; result order is by `task_index`.
+- v1.1.1: repeating an unconfirmed side-effect call after auto-resume is refused (`status: "blocked"`, `exit_reason: "blocked_by_effect_fence"`); re-sending a `delegate_task` under the same tool call id returns the original receipt (`replayed: true`), kept 7 days.
+- v1.1.1: one-shot runs: a batch exceeding the remaining `oneshot_max_children` allowance starts no children and reports how many slots are left.
+- Source: https://hermesagent.com/docs/user-guide/features/delegation (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - Subagents know nothing: pass everything needed in `goal` / `context`. `context` and `goal` arrive as the subagent's first user message, context first, kept verbatim through context compression; its system prompt carries nothing task-specific, so subagents of one parent (and, with v1.0.8 named routes that set `instructions`, subagents on one route) share an identical prompt prefix and can read each other's prompt cache. If the parent has a workspace, the child's system prompt embeds project context files (`.hermes.md` > AGENTS.md chain > CLAUDE.md > `.cursorrules`; SOUL.md excluded), each capped at `context_file_max_chars` or 20,000 characters when unset.
 - `output_schema`: child gets one bounded correction turn on validation failure; result gains `schema_valid` and, on failure, `schema_errors` / `schema_note` while keeping `status: completed` with the raw text in `summary`.
 - Blocked for leaf subagents: `delegate_task`, `clarify`, `memory`, `send_message`, `cronjob_manage` (named `cronjob` in v0.23.1), `desktop_project` (v1.0.8). A child above the leaf depth keeps `delegate_task` when `max_spawn_depth` is 2 or more. Both roles keep `execute_code`.

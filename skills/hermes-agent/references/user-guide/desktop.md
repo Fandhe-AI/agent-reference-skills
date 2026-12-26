@@ -110,7 +110,8 @@ desktop:
 ```bash
 hermes logs gui -f
 ```
-- Source: https://hermesagent.com/docs/user-guide/desktop (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: each open chat uses its own page in the in-app Browser, so browser work continues in other tabs (saved logins are filled only in the main or front chat tab). A dropped connection during **Steer** is never resent: the app asks the gateway what happened and reports it. The work log folds thoughts and tool calls into **Worked for …** lines in place; text written to you never folds. One unattached chat shows **Reconnecting this chat…** and reattaches after about 15, 30 and 60 seconds.
+- Source: https://hermesagent.com/docs/user-guide/desktop (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

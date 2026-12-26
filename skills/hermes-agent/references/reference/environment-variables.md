@@ -215,7 +215,8 @@ These depend on the installed plugin or service; for ordinary setup use its setu
 - `HERMES_LOCAL_STT_LANGUAGE` is now only a fallback STT language hint, used when both the provider's own `language` and the global `stt.language` are empty; command backends may apply their own default (`en`).
 - `HERMES_TELEGRAM_TEXT_BATCH_DELAY_SECONDS` is the grace window before flushing Telegram text over 1,024 characters (default `1.5`; shorter text keeps the adaptive 0.18/0.24-second fast paths).
 - `AUXILIARY_WEB_EXTRACT_*`: `web_extract` no longer uses an auxiliary LLM (long pages are truncated deterministically). `HERMES_DESKTOP_DEV_SERVER` / `HERMES_DESKTOP_CDP_PORT` are set by `pnpm run dev` in v0.23 (was `npm run dev`); `HERMES_TUI_DIR` skips the first-launch `pnpm install`. `NOTION_API_KEY` is now listed under the Teams meeting pipeline's Notion sink, not a `notion` skill.
-- Source: https://hermesagent.com/docs/reference/environment-variables (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: `HERMES_FILE_MUTATION_VERIFIER` (and the file-mutation verifier footer, `display.file_mutation_verifier`) was removed from the official pages.
+- Source: https://hermesagent.com/docs/reference/environment-variables (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

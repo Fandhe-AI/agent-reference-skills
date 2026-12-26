@@ -83,7 +83,8 @@ skills:
 - Per-run reports: `~/.hermes/logs/curator/<timestamp>/run.json` and `REPORT.md`. With no candidates the report shows `Model: (not resolved)`, which is not an error.
 - Legacy `curator.auxiliary.{provider,model}` still works but is deprecated in favor of `auxiliary.curator`.
 - `hermes curator usage` lists usage counts and provenance for every visible skill; `--provenance agent|bundled|hub|external|plugin`, `--sort activity|recent|name`, `--json`.
-- Source: https://hermesagent.com/docs/user-guide/features/curator (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
+- v1.1.1: after a single-entry rollback, the printed `hermes curator rollback <entry-id>` undoes it while retained (file changes only). Purge captures each skill in the ledger first; if that entry cannot be saved the archive stays and the command exits nonzero. With `skills.ledger: false`, purge deletes without undo.
+- Source: https://hermesagent.com/docs/user-guide/features/curator (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

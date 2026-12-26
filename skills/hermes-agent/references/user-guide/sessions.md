@@ -103,7 +103,8 @@ hermes sessions refresh-prompts --session SESSION_ID
 - `prune` skips pinned sessions unless you pass `--include-pinned` (which deletes matching pinned sessions); `--include-archived` likewise opts archived ones in. `hermes sessions prune --never-active` targets opened-but-never-used gateway routing rows older than `--older-than` (default 30 days).
 - The idle auto-archive sweep is off by default; with `sessions.auto_archive: true` it hides (never deletes) sessions idle for `sessions.auto_archive_days` (default 3), pinned ones exempt.
 - `delegate_task` subagent runs are left out of session lists unless `sessions.show_subagents: true` (Desktop sidebar and dashboard, nested under the parent).
-- Source: https://hermesagent.com/docs/user-guide/sessions (v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
+- v1.1.1: `group_sessions.recall_scope: sender` (default `shared`) limits `session_search` in group chats to sessions of the same platform, chat and user ID; senders in `recall_operators` (`<platform>:<user id>`) also reach their own DMs. Set `thread_sessions_per_user: true` for per-member thread recall. Built-in memory is still shared; use separate profiles to keep people fully apart.
+- Source: https://hermesagent.com/docs/user-guide/sessions (v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

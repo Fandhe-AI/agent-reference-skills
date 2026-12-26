@@ -78,7 +78,7 @@ Type `/` in the CLI to open the autocomplete menu. Built-in commands are case-in
 | `/statusbar` (alias `/sb`) | Toggle the context/model status bar. `/statusbar battery [on\|off\|status]` battery read-out; `/statusbar indicator [kaomoji\|emoji\|unicode\|ascii]` (CLI-only) busy-indicator style |
 | `/voice [on\|off\|tts\|status]` | CLI voice mode (record key `voice.record_key`, default `Ctrl+B`) |
 | `/yolo` | Toggle YOLO mode (skip dangerous-command approvals) |
-| `/approvals [manual\|smart\|off]` | Show or set the persistent approval mode |
+| `/approvals [manual\|smart\|off\|preapproved]` | Show or set the persistent approval mode; `preapproved` applies to this chat only (prompts are refused at once and listed) |
 | `/footer [on\|off\|status]` | Runtime-metadata footer on final replies |
 | `/busy [queue\|steer\|interrupt\|status]` | Behavior when messaging while Hermes is working |
 | `/autoprune [on\|off\|later\|status]` | Decide automatic pruning of old ended sessions (off by default). Hermes asks once when the disk holding `state.db` runs low; `on`/`off` save `sessions.auto_prune`, `later` reminds you in a week. Works in the CLI, TUI, Desktop and messaging gateway (Slack: `/hermes autoprune`) |
@@ -216,7 +216,7 @@ A renamed command runs nothing: typing the old name answers one line pointing at
 - Switching models mid-conversation resets the prompt cache.
 - Destructive commands (`/clear`, `/new` / `/reset`, `/undo`, `/exit --delete` / `/quit --delete`) open a modal: Approve Once, Always Approve (persists `approvals.destructive_slash_confirm: false`), or Cancel. Append `now`, `--yes`, or `-y` to skip once; set `approvals.destructive_slash_confirm: false` to disable globally.
 - On the gateway's session, prompts queued mid-run with `/queue` live in the gateway's shared queue: `list`/`rm`/`edit`/`clear` act on every prompt queued there (other windows' too), and `move` is refused for prompts the gateway holds. In classic `hermes chat`, `/backup snapshot restore` closes the local readers and drains the local gateway before restoring offline, then reconnects with the restored history. `/worktree` on exit asks keep / archive / remove for a dirty or unpushed tree. In messaging, `/model reset` clears this chat's session override (memory, persisted copy, any pending `--once` restore) so `channel_overrides` / `config.yaml` decide again. `/refine` works on an idle chat and posts its result in the same chat.
-- Source: https://hermesagent.com/docs/reference/slash-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24). This page is condensed; the official page carries the full per-command descriptions.
+- Source: https://hermesagent.com/docs/reference/slash-commands (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26). This page is condensed; the official page carries the full per-command descriptions.
 
 ### Migration (v0.22 -> v0.23)
 

@@ -58,6 +58,8 @@ hermes plugins rm <name>
 hermes plugins uninstall <name>
 ```
 
+v1.1.1: 他のエージェントが実行中のプラグインの `remove` / `disable` は拒否される（`--force` で実行）。
+
 > **警告**: 確認なしで、プラグインのディレクトリ（中に置いた自分のファイルや編集を含む）・設定項目・プラグインのサインイン情報を削除する。バックアップは作成されないため、必要なファイルは先に退避する。
 
 ## プラグインの有効化・無効化
@@ -130,6 +132,6 @@ v1.0.0 の変更: `hermes plugins config <name>`（別名 `configure` / `setting
 
 v0.23 の変更: `hermes plugins update`（名前なし）で更新可能なプラグインを一括更新できる。
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - Source: https://hermesagent.com/docs/user-guide/import-from-other-agents (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
 - Source: https://hermesagent.com/docs/user-guide/features/mcp (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)

@@ -104,7 +104,8 @@ hermes peer stop spark run_abc123
 - Canonical Bot Chat and group-chat member sessions are kept out of ordinary session lists automatically (core hidden-session flag; older gateways may still show them).
 - A failed member turn names its cause (`builder hit an error — <first line of the error>`, secret-shaped tokens redacted); the v0.22.2 `couldn't start — too many bots running` message is no longer documented. **Manage groups** on gateway-managed rooms offers only agents on the active connection; older Desktop rooms can retain mixed-connection members. On a gateway that supports membership updates, **Manage members** (room header or **Group details**) edits a room's local agents (finish pending work first; the transcript records additions and removals; agents on other machines keep their seats). For a classic Desktop-run room, **Manage members** keeps the 2-6 agent roster rule.
 - v1.0.3: the @mention resolution note goes to the agent only; your message in the chat shows just what you typed.
-- Source: https://hermesagent.com/docs/user-guide/bot-mode (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- v1.1.1: a direct-message completion carries the reply whole up to 100,000 characters (200,000 for one combined wake-up from several targets).
+- Source: https://hermesagent.com/docs/user-guide/bot-mode (v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

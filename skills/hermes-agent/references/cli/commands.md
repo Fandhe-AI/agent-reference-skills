@@ -65,7 +65,7 @@ Exit codes: `0` turn completed; `2` failed or stopped partway (also usage errors
 | `hermes codex-runtime` | Noninteractive `/model --runtime` migration of `~/.codex/config.toml` |
 | `hermes usage` | Show account rate-limit windows without a session |
 | `hermes project` | Named multi-folder workspaces (projects) |
-| `hermes connectors` | List, connect, rename and disconnect hosted connector accounts, and turn apps on or off per agent |
+| `hermes connectors` | List, connect, rename and disconnect hosted connector accounts, and turn apps on or off per agent, and run read-only app calls from scripts |
 | `hermes pets` | Browse, install, select petdex animated pets |
 | `hermes import-agent` | Import an OpenClaw, Claude Code, Codex CLI or Cursor setup (from the `agent-importers` plugin) |
 | `hermes clipboard image` | Write this machine's clipboard image to a file (`--json` for scripts) |
@@ -450,7 +450,7 @@ hermes skills <subcommand>
 | Flag | Description |
 |------|-------------|
 | `--source official` | Official registries |
-| `--source skills-sh` | skills.sh public directory |
+| `--source skills-sh` / `--source clawhub` | Refused since v1.1.1: Hermes no longer sources skills from the `skills.sh` directory or ClawHub; use GitHub `owner/repo/skill` identifiers |
 | `--source well-known` | Endpoint-based registries |
 | `--force` | Override non-dangerous policy blocks (never a `dangerous` scan verdict). Also replaces a skill at the destination that the Hub does not manage, with all its files; without `--force` that install fails even with `--yes`, so move the directory first |
 
@@ -555,9 +555,9 @@ hermes plugins [subcommand]
 | `install <identifier> [--force]` | | Add plugin (Git URL, owner/repo) |
 | `update <name>` | | Pull latest changes |
 | `update [--yes]` | | With no name: list every installed plugin that has an update, ask `Update all N? [Y/n]`, then update each through the single-plugin path; one failure does not stop the rest (exits 1 if any failed). Without a terminal nothing is updated unless `--yes` is passed |
-| `remove <name>` | `rm`, `uninstall` | Delete plugin |
+| `remove <name> [--force]` | `rm`, `uninstall` | Delete plugin (refused while the plugin runs an agent elsewhere, unless `--force`) |
 | `enable <name>` | | Reactivate disabled plugin |
-| `disable <name>` | | Deactivate without removal |
+| `disable <name> [--force]` | | Deactivate without removal (refused while the plugin runs an agent elsewhere, unless `--force`) |
 | `list` | `ls` | Display installed plugins and status |
 | `config <name>` | `configure`, `settings` | Interactive editor for the settings a plugin declares (`config_schema` keys saved to `plugins.entries.<id>.settings`, `requires_env` variables saved to the agent's `.env`; secrets typed masked) |
 | `idle-tasks [name] [--pause TASK \| --resume TASK]` | | List idle tasks plugins registered with `ctx.register_idle_task`, or pause/resume one |
@@ -1201,6 +1201,16 @@ hermes connectors <list|accounts|connect|rename|disconnect|enable|disable>
 
 Hosted connector accounts (apps such as Gmail via the Nous tool gateway; needs a Nous Portal sign-in). `connect <app> [--alias NAME] [--reconnect [--force]]`, `accounts [app] [--all]`, `rename <app> <name-or-label> --to <new>`, `disconnect <app> [--alias NAME] [--yes]`. `enable <app>` / `disable <app>` turn an app on or off for this agent (profile) only; other agents keep it (local setting, no sign-in needed); for another agent use `hermes -p <agent> connectors disable gmail`.
 
+Read an app from a script (v1.1.1): `hermes connectors call <app> <tool> [--args JSON]` runs one read-only call and prints one JSON document. It uses no model, never prompts or opens a browser, and stops after 90 seconds.
+
+```bash
+hermes connectors call gmail GMAIL_FETCH_EMAILS --args '{"max_results": 5}'
+hermes connectors call mcp:docs search --args '{"query": "billing"}'
+```
+
+- A hosted app's tool runs only when Nous Portal classifies it as a read. A configured MCP server is named `mcp:<server>`; its tool runs only when the server sets `readOnlyHint: true`, is not `trust: untrusted` and charges nothing for the tool.
+- Exit codes: `0` result, `1` failed or refused, `2` bad usage, `3` a person must sign in. Plugin hooks and approval rules for agent tool calls do not run here.
+
 ## `hermes pets`
 
 ```bash
@@ -1335,7 +1345,7 @@ Detects how a project is built, tested, and started (or loads the saved recipe i
 ### `hermes update`
 
 ```bash
-hermes update [--gateway] [--check] [--plan] [--list-venv-holders] [--no-backup] [--backup] [--yes]
+hermes update [--gateway] [--check] [--plan] [--list-venv-holders] [--check-state-compat] [--no-backup] [--backup] [--yes]
 ```
 
 | Option | Description |
@@ -1355,7 +1365,9 @@ Source checkouts of the official repo default to `stable`; forks and mirrors def
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; `hermes cloud`, the dashboard migration, the `cron`, `sessions` and `kanban` tables, `hermes verify` and the new rows of the other tables updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: gateway `restart --listener-only` replaces only the Linux Webapp connection acceptor (`webapp.isolate_listener: true`) and fails rather than restarting the service when unavailable.
+- v1.1.1: `hermes update --check-state-compat` is a read-only diagnostic of every profile's `state.db` (JSON report; exit `0` compatible, `4` blocked or unverified). `hermes sessions recover --allow-partial` falls back to page-level salvage when table schemas are unreadable, which needs a `sqlite3` 3.55.0+ shell built with `sqlite_dbpage` on `PATH`.
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; `hermes cloud`, the dashboard migration, the `cron`, `sessions` and `kanban` tables, `hermes verify` and the new rows of the other tables updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - `hermes sessions import --from`: the CLI reference at v1.0.8 lists `claude-code|codex`, but the Sessions guide and `hermes_cli/subcommands/sessions.py` accept only `claude` and `codex`; this page follows the source.
 - v1.0.3: the Desktop and dashboard System pages have a **Debug share** button that sends the private `--nous` bundle (always redacted); the v1.0.2 page described a dashboard "Share debug report" button that uploaded the public summary, and the gateway `/debug upload` command alone now uploads that summary.
 

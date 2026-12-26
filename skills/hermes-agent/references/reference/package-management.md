@@ -98,7 +98,8 @@ Network retries: probes and non-resumable transfers get at most 4 attempts, back
 - The first PM generation that replaces a pre-PM `venv/` or `.venv` also carries the extras that venv held (Matrix, FAL, ...); a carried extra that no longer builds is left out with a message, and `hermes pm install --extra NAME` adds it back once the build is fixed.
 - The pinned Linux Python records `clang`/`clang++`; when those are not on `PATH` but `gcc`/`g++` are (stock Debian, Ubuntu, WSL), PM points `CC`/`CXX` (and `LDSHARED`/`LDCXXSHARED`) at them and defaults `AR` to the host's `ar`. With no compiler at all, a source build fails with a hint to install one (`sudo apt install build-essential`).
 - Plugin snapshots keep a plugin's runtime dependencies and selected extras only; a plugin requirement naming `hermes-agent` is checked by PM against the running Hermes version (PEP 440), and a plugin that excludes the running version is refused or skipped at load. The workspace is solved only for the interpreter's platform and architecture.
-- Source: https://hermesagent.com/docs/reference/package-management (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: `pm install --test-environment` environments are shared by checkouts of one data root whose lockfile, `pyproject.toml`, extras and Python match (under `installs/test-environments/`, built once, never modified; deleted after a day unused). On Windows, under a custom state folder, or when the lockfile or `pyproject.toml` resolves anything from the filesystem, each checkout keeps a private environment.
+- Source: https://hermesagent.com/docs/reference/package-management (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Changes in v1.0
 

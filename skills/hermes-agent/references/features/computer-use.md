@@ -1,6 +1,6 @@
 # Computer Use
 
-Hermes can drive the desktop (click, type, scroll, drag) in the background on macOS, Windows and Linux without moving your cursor or changing focus. The built-in `computer_use` toolset speaks MCP over stdio to the open-source `cua-driver`, and works with any tool-capable model.
+Hermes can click, type, scroll and drag on macOS, Windows and Linux. Notebook programs (v1.1.1) use the foreground by default and can move your pointer or change focus; individual actions try background delivery first. The built-in `computer_use` toolset speaks MCP over stdio to the open-source `cua-driver`, and works with any tool-capable model.
 
 ## Signature / Usage
 
@@ -8,7 +8,7 @@ Hermes can drive the desktop (click, type, scroll, drag) in the background on ma
 hermes computer-use install     # ask PM to prepare the pinned cua-driver
 hermes computer-use status      # resolved binary path and version
 hermes computer-use doctor      # per-check health matrix
-hermes -t computer_use chat     # start a session with the toolset
+hermes chat -t computer_use
 ```
 
 ```text
@@ -85,7 +85,9 @@ computer_use:
 - The overlay cursor is cosmetic and disabled automatically on macOS, headless Linux / WSL2 / containers, and Linux X11; Wayland and Windows keep it.
 - `cua-driver skills install` installs Cua's skill pack (`SKILL.md`, `MACOS.md`, `WINDOWS.md`, `LINUX.md`, `RECORDING.md`, `WEB_APPS.md`, `TESTS.md`); Hermes autodetection is a planned follow-up.
 - On attachment-capable surfaces you can ask for a screenshot; the last 20 captures are kept and never sent automatically.
-- Source: https://hermesagent.com/docs/user-guide/features/computer-use (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: `action: "run_steps"` groups up to 16 ordinary inputs on one captured window; all steps and permissions are checked before the first input, a refusal or failure stops the sequence without rollback, and you should check the screen instead of replaying it.
+- v1.1.1: on supported installations `computer_use` also runs short JavaScript programs (`shot()`, `live(function* () {...})` with up to four `yield refresh()` reads and 16 inputs, `bindApp()`, `find`, `verify`). The notebook has no host access to files, network or processes; keep no secrets in it. In a regular chat with `computer_use` enabled, ask Hermes to use the desktop.
+- Source: https://hermesagent.com/docs/user-guide/features/computer-use (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 
