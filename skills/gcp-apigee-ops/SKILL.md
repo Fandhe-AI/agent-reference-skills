@@ -23,7 +23,7 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 
 ## 重要な注意
 
-- **hybrid の版**: 手書きページは hybrid v1.17 を基準とする（アップグレード手順は 1.17.8、`supported-platforms.md` は 1.15〜1.17 の互換表）。Apigee Operator for Kubernetes の Helm chart は 1.1.2。版が URL に無いページ（`supported-platforms.md` 等）は表の列が hybrid のマイナー版
+- **hybrid の版**: 手書きページは hybrid v1.17 を基準とする（アップグレード手順は 1.17.9、`supported-platforms.md` は 1.15〜1.17 の互換表）。Apigee Operator for Kubernetes の Helm chart は 1.1.2。版が URL に無いページ（`supported-platforms.md` 等）は表の列が hybrid のマイナー版
 - **hybrid のインストールは Helm**: `apigeectl` は hybrid 1.12 以降で非推奨。`apigeectl` の記述はほぼ hybrid v1.11 の docs にしか無い
 - **Apigee Connect**: 管理プレーンと MART の接続。hybrid 側は `apigee-hybrid-logging-metrics/apigee-connect.md` と `apigee-hybrid-identity-secrets/mart-service-account.md`、IAM は `references/iam/apigeeconnect.md`
 - IAM ページの `roles/apigeeconnect.viewer` の権限に `resourcemanager.projects.*` が含まれる点などは `references/iam/apigeeconnect.md` の説明を参照する。権限表に無い権限は「付与されていない」証拠にならない
@@ -136,7 +136,7 @@ skills/gcp-apigee-ops/
 
 ## 鮮度・ライセンス・既知の制約
 
-- 取得日: 2026-12-23（hybrid 1.17.8 追従などで変更したページ。各ページの `Source:` 行が正）、他の手書きガイドは 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
+- 取得日: 2026-12-26（hybrid 1.17.9 追従で変更したページ）・2026-12-23（それ以前の追従で変更したページ。各ページの `Source:` 行が正）、他の手書きガイドは 2026-11-30（`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
 - gcloud・REST（Discovery document）の機械生成ページは `gcp-apigee` 側に収録し、本スキルには無い。gcloud の版はページごとに異なる。gcloud の版と Discovery document のタグは、`gcp-apigee` の各ページの Notes で確認する
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/iam/` は機械生成。他の 16 カテゴリは公式ガイド由来の手書き

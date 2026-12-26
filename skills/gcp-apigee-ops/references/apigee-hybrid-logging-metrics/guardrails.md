@@ -81,7 +81,7 @@ ingressGateway:
 guardrails:
   image:
     url: "gcr.io/ng-hybrid/guardrails/apigee-watcher"
-    tag: "1.17.8"
+    tag: "1.17.9"
     pullPolicy: Always
 ```
 
@@ -92,7 +92,7 @@ If no tolerations are defined under the Guardrails `overrides` configuration, Gu
   guardrails:
     image:
       url: "gcr.io/ng-hybrid/guardrails/apigee-watcher"
-      tag: "1.17.8"
+      tag: "1.17.9"
       pullPolicy: Always
     tolerations:
     - key: "say"
@@ -113,9 +113,9 @@ If no tolerations are defined under the Guardrails `overrides` configuration, Gu
 ## Notes
 
 - `--no-hooks` disables the Guardrails checks; the source describes it as temporary ("Temporarily disabling Guardrails"), so re-enable the checks afterwards. Try it in a disposable cluster first.
-- The Guardrails image URL in the source is `gcr.io/ng-hybrid/guardrails/apigee-watcher` with tag `1.17.8`; the source also shows the sample pod-status output of a passing and a failing run, which is not reproduced.
+- The Guardrails image URL in the source is `gcr.io/ng-hybrid/guardrails/apigee-watcher` with tag `1.17.9`; the source also shows the sample pod-status output of a passing and a failing run, which is not reproduced.
 - Cassandra backup options: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-backup-overview; CSI backup and restore: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-csi-backup-restore
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/guardrails (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/guardrails (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

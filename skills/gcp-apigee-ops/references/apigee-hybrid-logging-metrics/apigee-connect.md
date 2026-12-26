@@ -36,7 +36,7 @@ kubectl logs -n namespace apigee-connect-agent-pod-name
 | Service account | `apigee-mart`, with the Apigee Connect Agent role `roles/apigeeconnect.Agent` |
 | Service account key properties | `connectAgent.serviceAccountPath` or `connectAgent.serviceAccountRef` (alternatively store the key in Hashicorp Vault) |
 | API | **Apigee Connect API** in the Google Cloud API Library |
-| Image | `gcr.io/apigee-release/hybrid/apigee-connect-agent:1.17.8` |
+| Image | `gcr.io/apigee-release/hybrid/apigee-connect-agent:1.17.9` |
 | Log level property | `connectAgent.logLevel` |
 
 ### Audit log categories reported by the Agent
@@ -52,7 +52,7 @@ kubectl logs -n namespace apigee-connect-agent-pod-name
 - To use a private image repository see https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/container-images. Audit logging: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/audit-logging-info. Service accounts and roles: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-about#recommended-sas
 - The service account key is a credential; the source lets you reference it with `serviceAccountPath` / `serviceAccountRef` or store it in Vault.
 - This skill has no REST pages for Apigee Connect, because no Discovery document for it was available; the machine-generated IAM pages for `apigeeconnect` are in this skill.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/apigee-connect (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/apigee-connect (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

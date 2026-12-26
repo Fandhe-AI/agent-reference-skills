@@ -44,7 +44,7 @@ helm ls -n APIGEE_NAMESPACE
 
 ```text
 NAME       NAMESPACE       REVISION   UPDATED                                STATUS     CHART                                       APP VERSION
-operator   apigee   3          2025-06-26 00:42:44.492009 -0800 PST   deployed   apigee-operator-1.17.8   1.17.8
+operator   apigee   3          2025-06-26 00:42:44.492009 -0800 PST   deployed   apigee-operator-1.17.9   1.17.9
 ```
 
 Verify it is up and running by checking its availability:
@@ -420,7 +420,7 @@ my-project-myenvgroup-000-321dcba                            running   2m30s
 
 - Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source says "If you have set the `$ORG_NAME` environment variable in your shell, you can use that in the following commands." (and the same for `$ENV_NAME` and `$ENV_GROUP`), but the commands expand these variables, so an unset variable gives an empty Helm release name or `--set env=""` / `--set envgroup=""`. The page sets them first: `export ORG_NAME=MY_ORG_NAME` and `export ENV_NAME=MY_ENV_NAME` as on https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke (retrieved 2026-11-30), and `export ENV_GROUP=MY_ENV_GROUP` with a placeholder (no v1.17 page exports `ENV_GROUP`).
 - The source's Kubernetes Secrets, JSON files and Vault tabs contain the same commands in the same order; the service account authentication type does not change the Helm steps for these three types. WIF for GKE and WIF on other platforms differ and are on separate pages.
 - Install order matters: operator, datastore, telemetry, Redis, Valkey (1.17.4 and later), ingress manager, organization, environment, environment groups. Wait for each verification to show a running state (for the datastore, before proceeding to the next step).

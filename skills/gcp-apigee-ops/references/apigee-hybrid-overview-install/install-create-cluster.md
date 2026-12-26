@@ -8,7 +8,7 @@ Step 1 of the Apigee hybrid v1.17 installation: create the Kubernetes cluster th
 
 ## Signature / Usage
 
-Before you begin, review: Minimum cluster configurations; Configuring dedicated node pools; Configure Cassandra for production; Configuring authentication for Cassandra; StorageClass configuration; Secure ports usage. If you are upgrading to Apigee hybrid version 1.17.8, see "Upgrading Apigee hybrid" instead; for a new installation continue here.
+Before you begin, review: Minimum cluster configurations; Configuring dedicated node pools; Configure Cassandra for production; Configuring authentication for Cassandra; StorageClass configuration; Secure ports usage. If you are upgrading to Apigee hybrid version 1.17.9, see "Upgrading Apigee hybrid" instead; for a new installation continue here.
 
 ### GKE: environment variables used by the gcloud commands
 
@@ -234,7 +234,7 @@ The same table appears for all four platforms.
 
 | Platform | Source steps |
 |---|---|
-| GKE | Use a GKE version supported for hybrid version 1.17.8; synchronize clocks with NTP; for private clusters add a firewall rule allowing port 9443 (GKE master to worker nodes and Apigee mutating webhooks; not needed for standard or public clusters); create a standard regional cluster (see Create a regional cluster with a multi-zone node pool); create the two node pools; optionally delete the `default` node pool; configure persistent SSD storage for Cassandra; enable Workload Identity Federation for GKE. |
+| GKE | Use a GKE version supported for hybrid version 1.17.9; synchronize clocks with NTP; for private clusters add a firewall rule allowing port 9443 (GKE master to worker nodes and Apigee mutating webhooks; not needed for standard or public clusters); create a standard regional cluster (see Create a regional cluster with a multi-zone node pool); create the two node pools; optionally delete the `default` node pool; configure persistent SSD storage for Cassandra; enable Workload Identity Federation for GKE. |
 | Google Distributed Cloud on VMware | Use a supported Google Distributed Cloud version; NTP; create basic clusters; create the two node pools; optionally delete the `default` node pool; configure persistent SSD storage for Cassandra. |
 | Google Distributed Cloud on bare metal | Use a supported Google Distributed Cloud version; NTP; review the installation prerequisites overview and Creating clusters: overview; create basic clusters with at least two node pools. |
 | AKS | Supported AKS version; NTP; create the cluster with the Azure CLI or Azure Portal and two node pools. |
@@ -246,7 +246,7 @@ The same table appears for all four platforms.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Adapted from the official docs: the source enables Workload Identity Federation for GKE on the cluster only after the two node pools are created and has no node pool step. The node pool update with `--workload-metadata=GKE_METADATA` is taken from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke (retrieved 2026-11-30); the GKE documentation says that existing node pools are not changed when Workload Identity Federation is enabled on a Standard cluster (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/workload-identity; `gcp-gke`).
 - The `gke-gcloud-auth-plugin` prerequisite is from https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl (`gcp-gke`); the source does not mention it.
-- Applies to Apigee hybrid v1.17 (steps refer to hybrid version 1.17.8). Supported platform versions are on [supported-platforms.md](./supported-platforms.md).
+- Applies to Apigee hybrid v1.17 (steps refer to hybrid version 1.17.9). Supported platform versions are on [supported-platforms.md](./supported-platforms.md).
 - Caution: Apigee does not support GKE Sandbox or gVisor for hybrid installations on GKE. Create a standard cluster instead of an Autopilot cluster: Apigee hybrid does not support Autopilot clusters, because Autopilot clusters do not support custom node pools. Apigee recommends a regional cluster rather than a zonal cluster.
 - Persistent SSD only: "We do not support using local SSDs."
 - The node pool names `apigee-data` and `apigee-runtime` are recognized by default; with other names, additional configuration is required later (see "Using the default nodeSelectors" in the official dedicated node pools page).
@@ -257,7 +257,7 @@ The same table appears for all four platforms.
 - Source inconsistency: the GKE node pool table gives e2-standard-8 as "8 vCPU, 32 GB memory", while the Google Distributed Cloud on VMware table gives e2-standard-8 as "8 vCPU, 16 GB memory".
 - Omitted: the zonal-cluster (`--zone`) variants of the gcloud commands, the Windows `set` variables, the sample `kubectl get sc` and `describe sc` output, the GKE console screenshot note, and Console click-paths. Use the regional commands above, or replace `--region` with `--zone` as the source's zonal tabs do.
 - Cluster creation, node pools and Google Distributed Cloud are covered in depth by `gcp-gke`; this page only lists the Apigee-specific requirements. Try the commands in a disposable project first, because clusters and node pools bill while they run.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-cluster (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-cluster (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

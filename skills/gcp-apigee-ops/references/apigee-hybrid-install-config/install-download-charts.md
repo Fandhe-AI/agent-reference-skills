@@ -42,7 +42,7 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 
 ```bash
 export CHART_REPO=oci://us-docker.pkg.dev/apigee-release/apigee-hybrid-helm-charts
-export CHART_VERSION=1.17.8
+export CHART_VERSION=1.17.9
 helm pull "${CHART_REPO}/apigee-operator" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-datastore" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-env" --version "${CHART_VERSION}" --untar
@@ -73,12 +73,12 @@ Optionally verify the result with the `tree` command. If your operating system h
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Applies to Apigee hybrid v1.17 (chart version `1.17.8` in the source example). The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
+- Applies to Apigee hybrid v1.17 (chart version `1.17.9` in the source example). The source lists v1.15 to v1.17 as supported versions and v1.14 and earlier as unsupported.
 - The source also shows the full `tree` output of the expanded charts (about 240 lines); it is omitted here. The `Options / Props` summary above lists only the top-level contents the source tree shows.
 - Corrected from the official docs: "If you have not already installed Helm v3.14.2+, follow the instructions in Installing Helm"; the Apigee hybrid supported platforms page lists Helm "3.14.2 through 3.x.x" for 1.15 and "3.17.0 through 3.x.x" for 1.16 and 1.17 (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23; see supported-platforms.md in the `apigee-hybrid-overview-install` category).
 - Step 2 of the installation; the next step is "Step 3: Create the apigee namespace".
 - Distance line: the Helm charts are pulled from Artifact Registry; Artifact Registry itself is covered by `gcp-devops`.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-download-charts (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-download-charts (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

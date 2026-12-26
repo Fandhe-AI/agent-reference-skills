@@ -2,8 +2,8 @@
 
 | Name | Description | Path |
 |------|-------------|------|
-| Upgrade to 1.17.8: preparation | Prerequisites, Valkey move, charts, CRDs, cert-manager, supported platforms | [upgrade.md](./upgrade.md) |
-| Upgrade to 1.17.8: install runtime | Helm upgrade order of the hybrid charts and runtime checks | [upgrade-install-runtime.md](./upgrade-install-runtime.md) |
+| Upgrade to 1.17.9: preparation | Prerequisites, Valkey move, charts, CRDs, cert-manager, supported platforms | [upgrade.md](./upgrade.md) |
+| Upgrade to 1.17.9: install runtime | Helm upgrade order of the hybrid charts and runtime checks | [upgrade-install-runtime.md](./upgrade-install-runtime.md) |
 | Roll back a 1.17 upgrade | Rollback to 1.16 and from 1.17.4 to 1.17.3 | [upgrade-rollback.md](./upgrade-rollback.md) |
 | Scale and autoscale | HPA, environment-based and metrics-based scaling | [scale-and-autoscale.md](./scale-and-autoscale.md) |
 | Configure dedicated nodes | nodeSelector, node pool names, node labels | [configure-dedicated-nodes.md](./configure-dedicated-nodes.md) |
