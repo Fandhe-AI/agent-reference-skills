@@ -210,6 +210,8 @@ Open a new terminal session first so the PATH change is applied.
 
 Source: https://docs.flutter.dev/platform-integration/android/setup
 
+On Linux, launch Android Studio at least once after installation so `flutter doctor` can detect it and identify its version. Before the first launch, `flutter doctor` only checks `/opt/android-studio` and `$HOME/android-studio`, without an extra versioned subdirectory (such as `/opt/android-studio/2025.1.1`). To point Flutter to another directory, run `flutter config --android-studio-dir=<path>`.
+
 ```sh
 flutter doctor
 ```
@@ -332,10 +334,16 @@ Source: https://docs.flutter.dev/install/upgrade
 
 ```sh
 cd /path/to/flutter
-git checkout <Flutter version>
+git checkout 3.32.0
 ```
 
-Find the SDK path with `flutter doctor --verbose`; find versions on the SDK archive page.
+Find the SDK path with `flutter doctor --verbose`; find versions on the SDK archive page and use the version exactly as it appears there (`3.32.0` is the official example). To finish the switch and confirm the version, run:
+
+```sh
+flutter --version
+```
+
+You don't need to build the SDK yourself: the first `flutter` command after switching rebuilds the tool and downloads the files it needs.
 
 ## Windows long path fix for upgrade
 
