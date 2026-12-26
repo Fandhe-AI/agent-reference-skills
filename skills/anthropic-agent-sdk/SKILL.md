@@ -24,6 +24,8 @@ Source: https://code.claude.com/docs/en/agent-sdk 、2026-11-14 取得（その�
 
 2026-12-23 に TS `latest` 0.3.356 / PyPI 0.2.203（同梱 CLI 2.1.356）への差分を追従。反映先は `api-reference/typescript.md` `api-reference/python.md` `control/permissions.md` `control/modifying-system-prompts.md` `extending/subagents.md` `extending/hooks.md` `extending/mcp.md` `extending/custom-tools.md` `sessions-io/session-storage.md` `sessions-io/sessions.md` `sessions-io/file-checkpointing.md` `samples/permissions.md`。このうち `extending/hooks.md` `extending/mcp.md` `extending/custom-tools.md` `sessions-io/sessions.md` `sessions-io/file-checkpointing.md` `samples/permissions.md` は CHANGELOG / 型定義などに基づく `## Notes` の追記のみで、各ページの出典は再取得していないため `last verified` は据え置き。他のページは `last verified` を更新したが、確認したのは差分の該当項目のみで、ページ全文の再照合は未実施（各ページの `## Notes` に範囲を記載）。
 
+2026-12-26 に TS `latest` 0.3.358 / PyPI 0.2.205（同梱 CLI 2.1.358）を確認した。TS の 0.3.357・0.3.358 は CHANGELOG 上 Claude Code との parity のみで公開型定義（`sdk.d.ts` / `sdk-tools.d.ts`）に差分が無く、Python の 0.2.204・0.2.205 は同梱 CLI と版番号の更新のみのため、各ページは変えていない。
+
 未追従（全文の再照合なし・`last verified` 据え置き）: `getting-started/` の全ページ、`operations/` の全ページ、`control/user-input.md`、`extending/plugins.md` `extending/skills.md` `extending/slash-commands.md` `extending/tool-search.md`、`sessions-io/streaming-output.md` `sessions-io/streaming-vs-single-mode.md` `sessions-io/structured-outputs.md` `sessions-io/todo-tracking.md`、`api-reference/typescript-v2-preview.md`、`samples/permissions.md` 以外の samples、scripts。
 
 ## ディレクトリ構成
