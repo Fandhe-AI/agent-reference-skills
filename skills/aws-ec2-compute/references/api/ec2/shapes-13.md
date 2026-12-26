@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 13/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L152907-L152917 (shape `VerifiedAccessEndpointAttachmentType`, lines 152907-152917 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L153183-L153193 (shape `VerifiedAccessEndpointAttachmentType`, lines 153183-153193 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#VerifiedAccessEndpointAttachmentType": {
@@ -1465,7 +1465,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Mentions deprecation: members of the data type `TransitGatewayPropagation`: the model description of `ResourceType` says "The resource type. Note that the tgw-peering resource type has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `TransitGatewayRouteAttachment`: the model description of `ResourceType` says "The resource type. Note that the tgw-peering resource type has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
 - Mentions deprecation: members of the data type `TransitGatewayRouteTableAssociation`: the model description of `ResourceType` says "The resource type. Note that the tgw-peering resource type has been deprecated." (no `smithy.api#deprecated` trait on these members; each text may refer to another item or to a status value, so read it for what is deprecated).
