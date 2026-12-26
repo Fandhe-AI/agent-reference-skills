@@ -799,6 +799,7 @@ is_default_soul(text: str) -> bool
 
 ## Notes
 
+- A `—` in the Description column means the source page gives no description for that declaration.
 - Beta: requires Hermes Agent v1.1.0 or later, and the API can still change while it is in beta.
 - This page is condensed from a generated reference: it keeps the declaration signatures of the top-level declarations (member signatures are omitted) and the first sentence of each description. Read the source page for full descriptions.
 - Source: https://hermesagent.com/docs/developer-guide/plugins/sdk/services (pinned to v1.1.1, retrieved 2026-12-26)

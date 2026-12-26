@@ -246,6 +246,8 @@ class ToolParams(BaseModel):
 
 ### Types in plugin signatures
 
+These local type names describe callbacks and declarations. They are not imports from `hermes_sdk`.
+
 ```python
 OutputHandler = Callable[[HookContext, ModelOutput], str | None]
 _F = TypeVar('_F', bound=Callable[..., object])
