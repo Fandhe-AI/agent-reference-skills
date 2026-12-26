@@ -126,6 +126,7 @@ try {
 ## Notes
 
 - Source: https://supabase.com/llms/server.txt (Errors section, fetched 2026-10)
+- On Supabase Edge Functions, `withSupabase` sends its codes, such as `INVALID_JWT` and `MISSING_CREDENTIALS`, in the response body and in the `x-supabase-server-error` header, not in the platform's `sb-error-code` header. Source: https://supabase.com/docs/guides/functions/error-codes.md (fetched 2026-12-26)
 - `ctx.postgres` and `ctx.postgresAdmin` throw `PostgresPoolError` from the query call. The middleware do not turn it into a response; the handler or the host's error handler decides how the request answers.
 - `EnvError` timing: `withSupabaseClient()` throws from the entry chain (before the handler); `withSupabaseAdminClient()` throws on the first `supabaseAdmin` access (inside the handler). The bridges do not catch either (see migrating-off-adapters.md).
 - String code values (`MISSING_CREDENTIALS`, `UNUSABLE_CREDENTIAL`, `INVALID_JWT`, `JWKS_FETCH_FAILED`, `JWKS_NOT_CONFIGURED`, `UNSUPPORTED_ROLE`, `MISSING_SUPABASE_URL`, `MISSING_RESOURCE_SERVER`, `MISSING_AUTHORIZATION_SERVER`) are limited to those confirmed elsewhere in the source. String codes for the other errors are not stated in the source and are not written here.

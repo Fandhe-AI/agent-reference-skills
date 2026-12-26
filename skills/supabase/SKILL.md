@@ -19,6 +19,8 @@ Supabase 公式ドキュメントの全 API を網羅したスキル。
 
 2026-12-24 に公式の `.md` / changelog と突き合わせたのは、CLI の対象指定（v3 移行ガイド）に関わるページ、Storage の versioning（Public Alpha）と署名付き URL、Realtime の認可・Replay・制限・料金・protocol、Edge Functions の deploy と制限、`http` extension、dedicated pooler の CVE、接続管理、リードレプリカ、C# の型生成、branching の GitHub 連携。突き合わせは各ページの該当箇所に限る。それ以外のページは取得日 2026-10-16（`llms/cli.txt` と `llms/server.txt` は 2026-12-10）のまま。
 
+2026-12-26 に Edge Functions の認証（`auth: 'user'` は非対称 JWT signing key が必要、`withSupabase` のエラーコードの返し方）を公式の `.md` で追加反映した。
+
 未追従（公式ガイドに 2026-10-16 以降の差分がある領域を含み、上記の該当箇所以外は未反映）: ai、auth（rate limits 表、ソーシャルログインの移転後ページを含む）、cron、database（webhooks を含む）、data-api、getting-started、integrations、queues、security、self-hosting、observability（telemetry）、platform（backups を含む）、realtime / storage / functions / local-development / deployment の残り。このほか C# / Dart / Swift / Kotlin / Python クライアント（C# の公式サポート化と版の例を含む）、server-sdk、management-api も未確認。新規ガイド（ASP.NET Core、Blazor、IaC / Terraform、database token access、scoped OAuth、self-hosted OAuth server）は未収録。対象外の prerelease: supabase 3.9.0-beta / 4.0.0-next、`supabase_flutter` 3.0.0-dev、supabase-swift v3 alpha、supabase-kt 4 alpha、supabase-py v3 alpha。
 
 ## ディレクトリ構成
