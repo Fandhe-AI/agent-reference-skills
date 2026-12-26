@@ -21,6 +21,7 @@ flowchart LR
 | Next.js Pages Router | Return `revalidate: N` from `getStaticProps` |
 | SvelteKit | `export const config = { isr: { expiration: N } }` |
 | Nuxt | `routeRules: { '/path': { isr: N } }` in config |
+| Nitro | `routeRules` with the `isr` option |
 | Astro | Configure server output with ISR adapter option |
 | Gatsby | Deferred Static Generation (DSG) |
 | Build Output API | Define Prerender Functions |
@@ -69,7 +70,7 @@ flowchart LR
 
 ## Notes
 
-- Source: https://vercel.com/docs/incremental-static-regeneration (fetched 2026-11-14)
+- Source: https://vercel.com/docs/incremental-static-regeneration (fetched 2026-12-26)
 - ISR is available on all plans; it is one of four caching approaches (ISR, `Cache-Control` headers on APIs, image optimization, external origins via rewrites) plus Runtime Cache for data inside functions
 - ISR cache is scoped per deployment; each new deployment gets its own cache
 - ISR cache region follows the project's default function region (`iad1` by default)

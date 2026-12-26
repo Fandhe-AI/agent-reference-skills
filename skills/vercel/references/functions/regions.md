@@ -31,7 +31,7 @@ Functions should execute close to their data source to minimize latency. Default
 | Plan | Function regions |
 |------|-----------------|
 | Hobby | Single region |
-| Pro | Up to 5 regions |
+| Pro | 3 regions |
 | Enterprise | All regions |
 
 ## Configuration Methods
@@ -57,6 +57,7 @@ Functions should execute close to their data source to minimize latency. Default
 ```
 
 - Failover regions must differ from primary `regions`
+- Per-function `functionFailoverRegions` is Enterprise only and accepts up to 4 region IDs; per-function `regions` / `functionFailoverRegions` completely override the project-level setting
 - Routing Middleware deploys to all regions by default (fewer regions on Hobby)
 
 ## Selected Region IDs
@@ -81,15 +82,21 @@ Functions should execute close to their data source to minimize latency. Default
 | Sydney, Australia | `syd1` |
 | Mumbai, India | `bom1` |
 | São Paulo, Brazil | `gru1` |
-| Dubai, UAE | `dxb1` |
 | Cape Town, South Africa | `cpt1` |
+
+## Access from Mainland China
+
+Vercel has no regions or Points of Presence in mainland China, so sites can load slowly or fail to load there, and Vercel can't guarantee availability or performance. Contributing factors: no infrastructure in mainland China, network controls (the Great Firewall can block or throttle domains, including `.vercel.app`), and licensing (hosting there requires an ICP license, which Vercel does not offer).
+
+To reduce slow and blocked requests: use a custom domain instead of `.vercel.app`, self-host third-party resources, and if needed compare a static mirror outside mainland China, a separate version hosted in mainland China (requires ICP license), or a managed delivery service (Vercel does not recommend a reverse proxy in front of the project).
 
 ## Notes
 
-- Vercel lists 19 compute-capable regions and 126 Points of Presence (PoPs); `dxb1` in the table above is not in the 19-region list on the global network page (not confirmed in the fetched official docs)
+- Vercel lists 19 compute-capable regions and 126 Points of Presence (PoPs); the table above omits `bru1`, which appears in the failover orders but not in the region list
 - Local development (`vercel dev`) runs in region `dev1` (localhost)
-- Default region `iad1` failover order (P0 to P18): `iad1`, `cle1`, `yul1`, `sfo1`, `pdx1`, `dub1`, `lhr1`, `cdg1`, `fra1`, `arn1`, `gru1`, `hnd1`, `kix1`, `icn1`, `bom1`, `syd1`, `hkg1`, `sin1`, `cpt1`; traffic is rerouted to the next closest region during regional downtime
-- Source: https://vercel.com/docs/regions (fetched 2026-11-14)
+- Default region `iad1` failover order (P0 to P19): `iad1`, `cle1`, `yul1`, `sfo1`, `pdx1`, `dub1`, `lhr1`, `cdg1`, `fra1`, `bru1`, `arn1`, `gru1`, `hnd1`, `kix1`, `icn1`, `bom1`, `syd1`, `hkg1`, `sin1`, `cpt1`; traffic is rerouted to the next closest region during regional downtime
+- Source: https://vercel.com/docs/regions (fetched 2026-12-26)
+- Source: https://vercel.com/docs/functions/configuring-functions/region (fetched 2026-12-26)
 - Deploying to more regions than plan allows causes the deployment to fail before build
 - Choosing regions far from external services increases latency
 - ISR cache region is tied to the project's default function region

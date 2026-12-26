@@ -36,7 +36,7 @@ One request: 4s active CPU, 10s instance lifetime:
 | Washington D.C., USA (`iad1`) | $0.128 | $0.0106 |
 | Cleveland, USA (`cle1`) | $0.128 | $0.0106 |
 | Portland, USA (`pdx1`) | $0.128 | $0.0106 |
-| Montreal, Canada (`yul1`) | $0.147 | $0.0122 |
+| Montreal, Canada (`yul1`) | $0.1469 | $0.01217 |
 | San Francisco, USA (`sfo1`) | $0.177 | $0.0147 |
 | Dublin, Ireland (`dub1`) | $0.168 | $0.0139 |
 | London, UK (`lhr1`) | $0.177 | $0.0146 |
@@ -51,16 +51,24 @@ One request: 4s active CPU, 10s instance lifetime:
 | Osaka, Japan (`kix1`) | $0.202 | $0.0167 |
 | Sydney, Australia (`syd1`) | $0.180 | $0.0149 |
 | São Paulo, Brazil (`gru1`) | $0.221 | $0.0183 |
-| Dubai, UAE (`dxb1`) | $0.185 | $0.0153 |
 | Cape Town, South Africa (`cpt1`) | $0.200 | $0.0166 |
+
+## Exceeding the Hobby Allowance
+
+When Vercel pauses a production deployment for exceeding a usage limit, visitors see `503 DEPLOYMENT_PAUSED`. In most cases a Hobby team must wait until 30 days have passed before using fluid compute again, and a paused team does not resume automatically. Pro has no allowances for Active CPU, Provisioned Memory or Invocations; they are billed on demand and the monthly Pro usage credit can offset them.
+
+## Reducing Usage
+
+- Invocations: pre-render pages everyone sees the same way (or use ISR), set `Cache-Control` to cache shared API responses on the CDN, reduce polling, set `prefetch={false}` on rarely opened dynamic links, and restrict bot traffic
+- Active CPU: compare CPU per invocation across equal periods in Observability; avoid repeating work per request (compile static content at build time, pregenerate images, select only needed database fields). Work after the response (`after()`, `waitUntil()`) still consumes Active CPU
 
 ## Notes
 
-- Source: https://vercel.com/docs/functions/usage-and-pricing (fetched 2026-11-14)
+- Active CPU includes Routing Middleware. The Functions tab shows function Active CPU only, so route totals can be lower than the Usage page
+- Source: https://vercel.com/docs/functions/usage-and-pricing (fetched 2026-12-26)
 - Hobby includes monthly allowances (4 hours Active CPU, 360 GB-hrs Provisioned Memory, 1 million invocations); Pro usage is billed on demand and the monthly Pro usage credit can offset those charges
 - Invocations count regardless of request success or failure; example Pro rate on the page: $0.60 per million invocations, subject to the monthly Pro usage credit
 - Active CPU is measured in milliseconds and billed per CPU-hour; after all requests complete the instance is paused with no CPU or memory charges until the next invocation
-- The official regional pricing table lists 19 regions; the `dxb1` row above is not on it (not confirmed in the fetched official docs)
 - I/O wait (AI model calls, database queries) does not count toward Active CPU time
 - Provisioned Memory billing continues even during I/O, as the instance is kept alive
 - Memory billing stops after the last in-flight request completes; no charge during idle

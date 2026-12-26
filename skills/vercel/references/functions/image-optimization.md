@@ -58,7 +58,7 @@ const nextConfig = {
 
 | Status | Behavior | Billing |
 |--------|----------|---------|
-| HIT | Served from CDN cache (regional or global) | Image cache read |
+| HIT | Served from CDN cache (regional or global) | Image cache read (global hit only; regional hits incur no read) |
 | MISS | Fetched, transformed, cached, served | Image transformation + cache write |
 | STALE | Served from cache while revalidating in background | Image transformation + cache write |
 
@@ -75,7 +75,7 @@ const nextConfig = {
 | Property | Value |
 |----------|-------|
 | Cache key | Project ID + query params (`q`, `w`, absolute URL) + normalized `Accept` header |
-| Cache expiration | Larger of upstream `Cache-Control: max-age` or `minimumCacheTTL` (default: 3600s) |
+| Cache expiration | Longer of upstream `Cache-Control: max-age` or the configured minimum cache lifetime (Next.js 16 `images.minimumCacheTTL` default: 14,400s) |
 | Cache invalidation | Manual/programmatic purge; or wait for TTL expiry |
 
 ## When to Use
@@ -97,7 +97,7 @@ Vercel optimizes images to modern formats including **WebP** and **AVIF** based 
 
 ## Notes
 
-- Source: https://vercel.com/docs/image-optimization (fetched 2026-11-14)
+- Source: https://vercel.com/docs/image-optimization (fetched 2026-12-26)
 - A plain HTML `img` element bypasses optimization; a framework `Image` component (e.g. `next/image`) uses the pipeline. In Next.js, the `unoptimized` prop bypasses per image, and an optimization-disabled setting in `next.config.ts` applies to all images and overrides the prop
 - Allowed `url` / `w` / `q` values are determined by the framework config (e.g. `next.config.js`); frameworks without an `Image` component can configure the API through the Build Output API `images` configuration
 - Image Optimization is available on all plans

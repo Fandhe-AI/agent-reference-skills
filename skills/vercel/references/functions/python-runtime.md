@@ -55,6 +55,25 @@ Set it with `pyproject.toml`, `.python-version`, or `Pipfile.lock`. If undefined
 
 Define dependencies in `pyproject.toml` (with or without `uv.lock`), `requirements.txt`, or a `Pipfile` with `Pipfile.lock`.
 
+## Async library
+
+ASGI applications run on `asyncio` by default. To run one that requires Trio, set `tool.vercel.async_library` to `"trio"` and add `trio` to the dependencies:
+
+```toml title="pyproject.toml"
+[project]
+name = "my-trio-app"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "trio",
+]
+
+[tool.vercel]
+async_library = "trio"
+```
+
+The setting accepts `"asyncio"` or `"trio"`; any other value fails the build, as does `"trio"` without `trio` installed. It applies to deployments and `vercel dev` and has no effect on WSGI applications.
+
 ## Bundling
 
 ```json
@@ -71,7 +90,7 @@ Define dependencies in `pyproject.toml` (with or without `uv.lock`), `requiremen
 ## Notes
 
 - Python bytecode: Vercel compiles Python source to `.pyc` during deployment builds and includes it in the bundle when space allows (no configuration)
-- Official FastAPI example `pyproject.toml` uses `requires-python = ">=3.12"` and `dependencies = ["fastapi>=0.117.1"]`; a `requirements.txt` example is `fastapi==0.117.1`
+- Official FastAPI example `pyproject.toml` uses `requires-python = ">=3.12"` and `dependencies = ["fastapi>=0.162.3"]`; a `requirements.txt` example is `fastapi==0.165.0`
 - Migration guides exist for moving a FastAPI/Flask/Django API from Heroku, Render or Railway; guides exist for Vercel Queues, Blob, Connect, durable workflows, Sandbox and the AI SDK from Python (see the Vercel KB)
 - `tool.vercel.entrypoint` is also the key used in `functions` in `vercel.json`
 - Framework presets are detected from `requirements.txt`, `pyproject.toml`, or `Pipfile`
@@ -83,7 +102,7 @@ Define dependencies in `pyproject.toml` (with or without `uv.lock`), `requiremen
 - Relative paths in `open()` resolve against the project base directory, not the file's directory
 - Existing projects can still define file-based functions in an `/api` directory (documented on a separate page `/docs/functions/runtimes/python/api-directory`)
 - Python and a frontend can be combined in one project with Services
-- Source: https://vercel.com/docs/functions/runtimes/python (fetched 2026-11-14)
+- Source: https://vercel.com/docs/functions/runtimes/python (fetched 2026-12-26)
 - Source: https://vercel.com/docs/functions/runtimes/python/python-version (fetched 2026-12-24)
 
 ### Routing Middleware in Python

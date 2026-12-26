@@ -32,6 +32,7 @@ Enable project-wide via **Project Settings → Functions → Fluid Compute** tog
 | CPU configuration | Standard | Standard / Performance | Standard / Performance |
 | Default duration | 300s | 300s | 300s |
 | Max duration | 300s | 800s | 800s |
+| Extended max duration (Beta) | - | 1800s | 1800s |
 | Multi-region failover | No | No | Yes |
 | Multi-region functions | No | Up to 3 | All |
 
@@ -46,23 +47,21 @@ Enable project-wide via **Project Settings → Functions → Fluid Compute** tog
 
 ## Supported Runtimes
 
-Node.js, Python, Edge, Bun, Rust
+Node.js, Python, Bun, Rust. Fluid compute still supports the Edge runtime, but running standalone Vercel Functions on Edge is deprecated; use the Node.js runtime instead.
 
 ## Notes
 
 - Enabled by default for new projects created after April 23, 2025
 - Optimized concurrency (in-function concurrency) is only available for Node.js and Python runtimes
-- Checked against the current fluid compute docs: supported runtimes (Node.js, Python, Edge, Bun, Rust), the `"fluid": true` property and Node.js/Python-only optimized concurrency are unchanged
 - The 30 minute extended maximum duration is in beta for supported Node.js, Bun and Python runtime versions; values above 800s are set per function (see max-duration.md)
 - Large functions (Beta, up to 5 GB) require fluid compute with Active CPU (see limitations.md)
 - Bytecode caching only applies to production environments; for frameworks that output ESM, all CommonJS dependencies (for example `react`, `node-fetch`) are opted into it
 - Cold start optimizations include automatic bytecode optimization and function pre-warming on production deployments
 - Zone-level failover (to another AZ in the same region first, then the next closest region) also applies to non-fluid deployments
 - On uncaught exceptions / unhandled rejections in Node.js, the error is logged and current requests finish before the process stops
-- The 800s maximum is generally available for Pro and Enterprise; values above 800s are set per function with `maxDuration`, and Secure Compute does not support durations above 800s during the beta
-- Official pages differ: the limitations and max-duration pages say durations above 800s are supported with Secure Compute and Static IPs (not BYOC); this page's twin says Secure Compute does not support them during the beta. Both are kept verbatim, see `limitations.md` and `max-duration.md`
+- The 800s maximum is generally available for Pro and Enterprise; values above 800s are set per function with `maxDuration`
 - For unlimited execution time use Vercel Workflows (pause/resume with state for minutes to months)
-- Source: https://vercel.com/docs/fluid-compute (fetched 2026-11-14)
+- Source: https://vercel.com/docs/fluid-compute (fetched 2026-12-26)
 - Global state is shared across concurrent requests; unhandled errors are isolated per request
 - Use `waitUntil()` from `@vercel/functions` for background tasks
 

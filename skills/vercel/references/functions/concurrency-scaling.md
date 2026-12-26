@@ -1,31 +1,34 @@
 # Concurrency Scaling
 
-Vercel automatically scales functions based on demand to handle traffic surges. Available on all plans.
+Vercel Functions scale automatically based on demand. When demand for concurrent function executions exceeds available capacity, Vercel returns `503 FUNCTION_THROTTLED`.
 
 ## Signature / Usage
 
-```text
-Max concurrency: 30,000 (Hobby, Pro) / 100,000 (Enterprise)
-Burst concurrency limit: 1000 concurrent executions per 10 seconds, per region
-Over the limit: 503 FUNCTION_THROTTLED
+To find recent `503` responses from a linked project directory (Vercel CLI v64.0.0 or later):
+
+```bash title="terminal"
+vercel logs requests --query 'httpStatus:503' --since 30m
 ```
 
-## Limits
+The query filters by status, so check that the error page shows `FUNCTION_THROTTLED`.
 
-| Limit | Value |
-|-------|-------|
-| Max concurrent function instances — Hobby and Pro | 30,000 |
-| Max concurrent function instances — Enterprise | 100,000 |
-| Burst concurrency | 1000 concurrent executions per 10 seconds, per region |
+## Causes and Remedies
+
+Throttling can happen when traffic spikes or when slow API calls keep requests running longer. In rare cases Vercel also throttles requests during unusually high platform load. Compare **Invocations** in Observability > Functions during the failures with a normal period, and request durations in Runtime Logs.
+
+| What changed | How to reduce concurrent work |
+| --- | --- |
+| More requests for the same public content | Cache shared responses on the CDN, or use Incremental Static Regeneration for pages that don't need to render on every request |
+| Repeated requests from one source | If the traffic is unwanted, rate limit the affected route |
+| Longer requests at similar traffic levels | Check **Outgoing Requests** for slow APIs; set timeouts on API calls and database queries so the handler can return an error before its maximum duration |
 
 ## Notes
 
-- Enterprise customers can purchase extended concurrency
-- On a traffic spike Vercel temporarily raises the concurrency limit, then gradually returns it to the previous state; Vercel also preemptively adjusts the limit for growing traffic
-- Scaling during substantial surges can take several minutes
-- Monitor burst concurrency events with Log Drains or Runtime Logs
-- Exceeding the limit triggers a `503 FUNCTION_THROTTLED` error
-- Source: https://vercel.com/docs/functions/concurrency-scaling
+- On Node.js and Python, Fluid compute also lets concurrent requests share a function instance while they wait for data
+- If the errors persist, contact Vercel Support with the deployment URL, request IDs, and the time of the failures
+- The former concurrency-scaling docs page now redirects to the Functions limits page, which states only that concurrency scales automatically based on demand. The numeric concurrency and burst limits listed here before are no longer published there
+- Source: https://vercel.com/docs/functions/limitations (fetched 2026-12-26)
+- Source: https://vercel.com/docs/errors/function_throttled (fetched 2026-12-26)
 
 ## Related
 

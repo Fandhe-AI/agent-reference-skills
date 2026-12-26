@@ -12,8 +12,8 @@ All limits for Vercel Functions using the Node.js runtime.
 | Bundle size (uncompressed) | 250 MB | 250 MB | 250 MB |
 | Bundle size — Python | 500 MB | 500 MB | 500 MB |
 | Bundle size — Large functions (Beta; Node.js, Bun, Python) | Up to 5 GB | Up to 5 GB | Up to 5 GB |
-| Concurrency | Up to 30,000 | Up to 30,000 | 100,000+ |
-| Function regions | 1 | Up to 5 | All |
+| Concurrency | Scales automatically | Scales automatically | Scales automatically |
+| Function regions | 1 | Up to 3 | All |
 | Functions per deployment | 12 | No limit | No limit |
 
 ## Edge Runtime Limits
@@ -28,9 +28,27 @@ All limits for Vercel Functions using the Node.js runtime.
 
 | Limit | Value |
 |-------|-------|
-| Max request body size | 4.5 MB |
-| Max response body size | 4.5 MB |
-| Error on excess | 413 `FUNCTION_PAYLOAD_TOO_LARGE` |
+| Max request body size | 4.5 MB by default; 20 MiB in Public Beta for Node.js, Python and Bun (see below) |
+| Max response body size | 4.5 MB (streamed responses excepted) |
+| Request over the limit | 413 `FUNCTION_PAYLOAD_TOO_LARGE` |
+| Response over the limit | 500 `FUNCTION_RESPONSE_PAYLOAD_TOO_LARGE` |
+
+### 20 MiB request bodies (Public Beta)
+
+1. Enable fluid compute for the project
+2. Set the function memory to **Performance (4 GB)** (Pro and Enterprise)
+3. Set `VERCEL_SUPPORT_LARGE_REQUEST_BODY=1` for each environment to enable, then redeploy
+
+- The opt-in applies to the whole project in each selected environment, so it can be tested in Preview first
+- With it enabled, Routing Middleware receives headers and metadata but cannot access request bodies
+- Functions and Routing Middleware on the Edge runtime keep the 4.5 MB limit; switch to the Node.js runtime for larger bodies
+- For larger requests, start reading the body as soon as it arrives and process it in smaller chunks where possible
+- For files over the limit, upload from the browser directly to Vercel Blob (client uploads); the function only authorizes the upload
+- To check a route's response size, run the app locally with production data:
+
+```bash
+curl -so /dev/null -w '%{size_download}\n' localhost:3000/your/route
+```
 
 ## File System
 
@@ -71,6 +89,39 @@ Deploy uncompressed bundles up to **5 GB** for workloads shipping large dependen
 | Secure Compute / Static IPs | Supported |
 | Not supported | BYOC |
 
+## Puppeteer and Headless Chromium
+
+The `puppeteer` package downloads a Chrome build of about 280 MB for Linux, larger than the standard bundle size limit. Install `puppeteer-core` (downloads no browser) with `@sparticuz/chromium`, a Chromium build for serverless environments:
+
+```ts title="app/api/title/route.ts"
+import chromium from '@sparticuz/chromium';
+import puppeteer from 'puppeteer-core';
+
+export async function GET() {
+  const browser = await puppeteer.launch({
+    args: await puppeteer.defaultArgs({
+      args: chromium.args,
+      headless: 'shell',
+    }),
+    executablePath: await chromium.executablePath(),
+    headless: 'shell',
+  });
+
+  try {
+    const page = await browser.newPage();
+    await page.goto('https://example.com', { waitUntil: 'networkidle2' });
+    return Response.json({ title: await page.title() });
+  } finally {
+    await browser.close();
+  }
+}
+```
+
+- `@sparticuz/chromium` ships a compressed Chromium binary that counts toward the bundle size; if the function exceeds 250 MB, enable large functions
+- Next.js keeps both packages out of the server bundle by default; if your version bundles them, add them to `serverExternalPackages`
+- Without large functions, use `@sparticuz/chromium-min` and pass `chromium.executablePath()` the URL of a Chromium archive you host (slower first request on a new instance)
+- `@sparticuz/chromium` recommends 1,600 MB of memory or more
+
 ## Archiving
 
 | Deployment type | Archived after |
@@ -80,10 +131,8 @@ Deploy uncompressed bundles up to **5 GB** for workloads shipping large dependen
 
 ## Notes
 
-- Source: https://vercel.com/docs/functions/limitations (fetched 2026-11-14)
+- Source: https://vercel.com/docs/functions/limitations (fetched 2026-12-26). The Edge runtime bundle size table and the Archiving table are not on that page revision; they are kept from the 2026-11-14 fetch
 - The 4.5 MB response body limit does not apply to streamed responses
-- The official fluid-compute page says Secure Compute does not support durations above 800s during the beta, while this page and `max-duration.md` say Secure Compute and Static IPs are supported (BYOC is not); kept verbatim in each page (see `fluid-compute.md`)
-- Archiving: Production 2 weeks, Preview 3 days of no invocations (https://vercel.com/docs/functions/limitations, fetched 2026-11-14)
 - Large functions (Beta) are supported with Secure Compute and Static IPs, but not yet with BYOC; durations above 800s likewise work with Secure Compute and Static IPs but not BYOC
 - To find what makes a function exceed the 250 MB limit, set the `VERCEL_ANALYZE_BUILD_OUTPUT` environment variable to `1` and redeploy; build logs then list each function's uncompressed size and largest files. Common causes: heavy dependencies (use `npm ls <package>` / `npm dedupe`), static assets traced into the function, dynamic imports with variable paths. In Next.js use `outputFileTracingExcludes` instead of `excludeFiles`
 - 504 `FUNCTION_INVOCATION_TIMEOUT` returned when max duration is exceeded

@@ -36,8 +36,8 @@ export default {
 | `ipAddress` | `request: Request` | IP address from headers |
 | `invalidateByTag` | `tag: string \| string[]` | Marks tag stale; revalidated in background on next request |
 | `dangerouslyDeleteByTag` | `tag, options: { revalidationDeadlineSeconds: number }` | Marks tag deleted; revalidated in foreground. Cache stampede risk; prefer `invalidateByTag` |
-| `invalidateBySrcImage` | `srcImage: string` | Marks all cached content for a source image stale. Must exactly match the app's reference, including query params |
-| `dangerouslyDeleteBySrcImage` | `srcImage, options: { revalidationDeadlineSeconds: number }` | Foreground-revalidated delete; prefer `invalidateBySrcImage` |
+| `invalidateBySrcImage` | `srcImage: string \| string[]` | Marks all cached content for a source image stale. Must exactly match the app's reference, including query params |
+| `dangerouslyDeleteBySrcImage` | `srcImage: string \| string[], options: { revalidationDeadlineSeconds: number }` | Foreground-revalidated delete; prefer `invalidateBySrcImage` |
 | `addCacheTag` | `tag: string \| string[]` | Adds tags to a cached response for later `invalidateByTag()` |
 | `getCache` | `{ keyHashFunction?, namespace?, namespaceSeparator? }` | Returns a `RuntimeCache` (separator defaults to `$`) |
 | `upgradeWebSocket` | `handler: (ws: WebSocket) => void \| Promise<void>, options?: UpgradeWebSocketOptions` | Upgrades an HTTP GET to a WebSocket. Needs `@vercel/functions` 3.10.0+ and `ws` |
@@ -100,7 +100,7 @@ const response = await fetch('https://my-project.vercel.app/api/actor', {
 | Method | Package | Description |
 |--------|---------|-------------|
 | `awsCredentialsProvider` | `@vercel/oidc-aws-credentials-provider` (moved from `@vercel/functions/oidc`) | AWS credential provider via STS `AssumeRoleWithWebIdentity`; takes `roleArn`, `clientConfig`, `clientPlugins`, `roleAssumerWithWebIdentity`, `roleSessionName`, `providerId`, `policyArns`, `policy`, `durationSeconds` (default 3600) |
-| `getVercelOidcToken` | `@vercel/oidc` (moved from `@vercel/functions/oidc`) | Returns the OIDC token from `VERCEL_OIDC_TOKEN` or request context headers |
+| `getVercelOidcToken` | `@vercel/oidc` (moved from `@vercel/functions/oidc`) | Returns the OIDC token from the request context headers, else (4.0.0+) the file at `VERCEL_OIDC_TOKEN_FILE` (error if configured but empty or unreadable), else `VERCEL_OIDC_TOKEN`. Vercel sets the token file for Daemons; Functions don't need it |
 
 ```ts
 import * as s3 from '@aws-sdk/client-s3';
@@ -116,9 +116,9 @@ const s3Client = new s3.S3Client({
 ## Notes
 
 - Next.js 15.1+: prefer the built-in `after()` from `next/server` instead of `waitUntil()`; `after()` does not block the response and is not a Dynamic API
-- `metric()`: names / attribute names / values must be non-empty, shorter than 64 bytes, and use `A-Z a-z 0-9 - _ . /` (others become `_`); up to 50 attributes per call and 100 calls per invocation; each call counts as one Observability event
+- `metric()`: names / attribute names / values must be non-empty, shorter than 64 bytes, and use `A-Z a-z 0-9 - _ . /` (others become `_`); names can't start with `vercel.` (reserved, data points are not recorded); up to 50 attributes per call and 100 calls per invocation; each call counts as one Observability event
 - Cache tags: max 128 tags per cached response, max 256 bytes per tag, no commas. Alternatively set the `Vercel-Cache-Tag` response header
-- Runtime Cache: isolated per environment (`preview` / `production`); per project on Pro and Enterprise, shared across the team on Hobby. Max item size 2 MB, 128 tags, 256-byte tags. No first-class ISR integration (tags and TTLs do not apply to ISR; `revalidatePath` / `revalidateTag` do not invalidate it). Usage is charged
+- Runtime Cache: isolated per environment (`preview` / `production`); per project on Pro and Enterprise, shared across the team on Hobby. Max item size 2 MB, 128 tags, 256-byte tags. No first-class ISR integration (tags and TTLs do not apply to ISR; `revalidatePath` / `revalidateTag` do not invalidate it). Cached data persists across deployments, but TTL and tag updates aren't reconciled between deployments: after changing a TTL or tag, purge the Runtime Cache or change the cache key. Usage is charged
 - `upgradeWebSocket()`: with Next.js Cache Components, call `connection()` from `next/server` before it. Local dev for Next.js needs `vc dev` (Vercel CLI 54.14.2+) instead of `next dev`; no other framework supports local dev. Prefer native Node.js WebSocket handling when possible
 - `attachDatabasePool` supports pg, MySQL2, MariaDB, MongoDB, ioredis, cassandra-driver, and other compatible pools
 - `unstable_getAffinityId()` / `unstable_getAffinityHeaders()` are marked `@experimental` in the package typings: "may change without notice". `affinityId` must be 1 to 256 visible ASCII characters without spaces. `oidc` defaults to `false`; enable it only for a trusted destination (service-binding URLs do not need it) and avoid forwarding the token through redirects to untrusted destinations. Source: `@vercel/functions` 3.11.3 package typings (`affinity.d.ts`) and CHANGELOG (3.11.0)
@@ -131,10 +131,11 @@ const s3Client = new s3.S3Client({
 - Function signature: Vercel Functions use a Web Handler; `request` is a web `Request` (`NextRequest` in Next.js). The `context` parameter is deprecated in favor of `@vercel/functions` (`waitUntil`). `export default { fetch(request) {...} }` is also supported (Hono, ElysiaJS, H3, etc.)
 - Request cancellation (Node.js runtime only, opt-in): set `"supportsCancellation": true` for the matching paths under `functions` in `vercel.json`. On client disconnect `request.signal` (an `AbortSignal`) fires and the function is terminated, whether or not the code listens for the signal; wrap must-finish work in `waitUntil` or `after`
 - `SIGTERM`: sent before scale-down termination on the Node.js, Bun, Rust, and Python runtimes and container images; code may run up to 500 ms (30 s for container images) afterward
-- Next.js 16.3+: setting `runtime` to `edge` is no longer supported
-- Source: https://vercel.com/docs/functions/functions-api-reference (fetched 2026-11-14)
+- Next.js deprecated the `edge` value of `runtime` in 16.3 (the default is `nodejs`) and the `preferredRegion` export: remove them and [configure regions](./regions.md) instead
+- Webhook signature verification needs the raw body: use `request.text()` or `request.arrayBuffer()` in web handlers; in Pages Router API Routes set `config.api.bodyParser` to `false` to read the raw stream. For Vercel webhooks, verify the `x-vercel-signature` header against the raw body
+- Source: https://vercel.com/docs/functions/functions-api-reference (fetched 2026-12-26)
 - Python equivalent is vercel.functions (see vercel-sdk-python.md)
-- Source: https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package, https://vercel.com/docs/functions/functions-api-reference
+- Source: https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package (fetched 2026-12-26)
 
 ## Related
 

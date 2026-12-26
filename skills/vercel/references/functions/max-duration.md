@@ -69,7 +69,8 @@ For long-running handlers holding an HTTP/2 connection open, Vercel sends connec
 | Next.js Pages | `export const config = { maxDuration: N }` |
 | SvelteKit | `adapter({ maxDuration: N })` in `svelte.config.js` |
 | Astro | `vercel({ maxDuration: N })` in `astro.config.mjs` |
-| Nuxt | `defineNitroConfig({ vercel: { functions: { maxDuration: N } } })` |
+| Nuxt | `defineNuxtConfig({ nitro: { vercel: { functions: { maxDuration: N } } } })` in `nuxt.config.ts` |
+| Nitro | `defineConfig({ vercel: { functions: { maxDuration: N } } })` in `nitro.config.ts` |
 | Remix | `export const config = { maxDuration: N }` |
 | Go, Python, Ruby, older Next.js | `functions` property in `vercel.json` |
 
@@ -88,7 +89,8 @@ Via `vercel.json`:
 
 ## Notes
 
-- Source: https://vercel.com/docs/functions/configuring-functions/duration (fetched 2026-11-14; supported runtime versions re-checked 2026-12-24)
+- Promoting a new deployment does not shut down the old one: invocations already running continue until they finish or reach their `timeout`, and the old deployment can still receive new requests. Promises passed to `waitUntil()` and `after()` callbacks share the same duration limit, and unfinished `waitUntil()` promises are cancelled on timeout. See "stop traffic to an old deployment" in `deployment/promoting-deployments.md`
+- Source: https://vercel.com/docs/functions/configuring-functions/duration (fetched 2026-12-26)
 - Release notes (vercel@69.7.0): the CLI no longer enforces a client-side upper bound for `maxDuration` (`VERCEL_CLI_SKIP_MAX_DURATION_LIMIT` has no effect); the server validates the limit at deploy time, and the plan limits above are unchanged. The CLI still checks that the value is a positive integer or `"max"`. Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 - Duration is "wall-clock time" — includes all time from start to finish, including I/O waits
 - Glob pattern order in `vercel.json` matters; more specific patterns should come first
