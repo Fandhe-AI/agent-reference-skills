@@ -28,7 +28,7 @@ If your application serves individual end users, include a stable, privacy-prese
 |------|------|-------------|
 | `size` | string | Output dimensions, e.g. `1024x1024`, `1024x1536`; supports `auto`. |
 | `model` | string | Image model, e.g. `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare`. |
-| `quality` | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto` | Rendering quality; `xhigh` / `max` on the GPT Image 2.5 models; the image generation guide also lists them for GPT-Image-2.6, which the tool guide does not name for this tool. |
+| `quality` | `low` \| `medium` \| `high` \| `xhigh` \| `max` \| `auto` | Rendering quality; `xhigh` / `max` on the GPT Image 2.5 models (documented for this tool). For GPT-Image-2.6 quality options see [image-generation.md](./image-generation.md); the tool guide does not list 2.6 as a tool model. |
 | `format` | string | File output format. |
 | `compression` | 0-100 | Compression level for JPEG/WebP formats. |
 | `background` | `transparent` \| `opaque` \| `auto` | For `gpt-image-2`, transparent backgrounds are available in preview. Use `png` (the default) or `webp`; `jpeg` isn't supported with transparent backgrounds. |

@@ -279,7 +279,7 @@ The final cost is the sum of input text tokens, input image tokens (edits endpoi
 - Source (edit continuation by request ID and with ZDR): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-12-23).
 - Source (safety identifiers, SVG output from edits, `svg.model`, token estimates): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-12-26).
 - Source (GPT-Image-2.6, complexity, SVG / GIF output, markup): https://developers.openai.com/api/docs/guides/image-generation (`.md` twin retrieved 2026-11-14); release date from https://developers.openai.com/api/docs/changelog (Nov 4).
-- The per-type token rate table below is the guide's GPT-Image-2.5 table; for GPT-Image-2.6 the guide states only the $30 per million image output tokens rate and points to the pricing page for the rest.
+- The per-type token rate table below is the guide's GPT-Image-2.5 table. The estimated output token and cost figures for all model families, including GPT-Image-2.6, are in the Calculating costs table (guide retrieved 2026-12-26); for other GPT-Image-2.6 token rates see the pricing page.
 - Complex prompts can take up to 2 minutes to process; text rendering, character/brand consistency, and precise layout placement remain limitations.
 - All prompts and generated images are filtered per OpenAI's content policy; see `moderation-and-errors.md` for handling `moderation_blocked` errors.
 
