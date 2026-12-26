@@ -55,6 +55,7 @@ export const useProfileForm = () => useFormContext<ProfileFormValues>()
 ```
 
 - Documentation `13edd13` marks [`useLens`](./uselens.md) (mentioned under Tips) as deprecated.
+- Documentation `13edd13` replaces the `useLens` suggestion under Tips with `useForm.select` (v7.95.0 or later), which is not released as of 7.94.0; the earlier sentence is kept here.
 - Source: https://react-hook-form.com/docs/useformcontext (documentation master 13edd13, fetched 2026-12-26)
 
 ### Tips
