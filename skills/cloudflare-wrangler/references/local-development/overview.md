@@ -357,21 +357,7 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 }
 ```
 
-The same page shows the `cloudflare.config.ts` form (used by `cf`) of this listener:
-
-```ts
-import { defineConfig, triggers } from "cf/config";
-import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
-
-export default defineConfig({
-	worker: {
-		name: "my-worker",
-		entrypoint,
-		compatibilityDate: "$today",
-		triggers: [triggers.connect({ protocol: "tcp", port: 8788 })],
-	},
-});
-```
+The same page also shows the `cloudflare.config.ts` form used by `cf` (`triggers.connect({ protocol: "tcp", port: 8788 })`; see the cloudflare-cli skill).
 
 - Browser Run (updated): by default, local development runs Puppeteer, Playwright, Chrome DevTools Protocol (CDP), and `.quickAction()` calls against local Chrome with limited feature support (https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features). Use a remote binding to access Cloudflare's managed Browser Run service. This supersedes the earlier statement in this page that Browser Run has no local simulation.
 - Media Transformations has no local simulation: use `remote: true` to transform videos while your Worker runs locally.
