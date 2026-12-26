@@ -110,6 +110,8 @@ export function useAutosave<T extends FieldValues>(
 
 Use it in any form, and show the status so the user knows their work is safe:
 
+Adapted (not in the official docs): the form also shows the `unsaved` status that the adapted hook returns.
+
 ```tsx
 import { useForm } from "react-hook-form"
 import { useAutosave } from "./use-autosave"
