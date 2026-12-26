@@ -47,6 +47,7 @@ To keep a required sandbox and turn the tools back on (Desktop v5.1231.0+), set 
 ## Notes
 
 - In the desktop app Claude controls the simulator directly: no computer use and no macOS Accessibility or Screen Recording permissions needed; from the CLI, Claude reaches the simulator through computer use instead
+- When you give Claude access to a device, Claude can receive screenshots of it and app debugging data, such as the text of the elements on its screen.
 - Claude needs a local session to use the pane. Claude drives simulated devices only, not a physical iPhone or iPad
 - Controlling the simulator yourself: tap and swipe on an iPhone or iPad screen; **Cmd+Shift+H** Home, **Cmd+L** lock, **Cmd+Up Arrow** / **Cmd+Down Arrow** volume; **Cmd+Right Arrow** rotates a quarter turn clockwise; **Cmd+S** screenshot and **Cmd+R** screen recording (saved to your Desktop); **Detach simulator** stops streaming without shutting the device down. If a **Display** menu is shown, lower **Frame rate** or **Resolution** if the pane strains your Mac
 - **Select element** (Claude Desktop v18.58791.0+): click it under the device (or **More actions** > **Select element**), click an element, then **Add to chat**; click it again to resume tapping. Claude receives a picture of the element and its accessibility label and value
@@ -63,7 +64,7 @@ To keep a required sandbox and turn the tools back on (Desktop v5.1231.0+), set 
 - Simulator devices: managed in Device Hub on Xcode 27, or under **Window > Devices and Simulators** on Xcode 26 and earlier
 - tvOS and visionOS (Claude Desktop v18.35363.0+, plus the matching simulator runtime and a device created in Device Hub or **Devices and Simulators**; **Add simulator…** creates only iOS simulators): tell Claude which simulator to use. Apple TV uses the on-screen remote or arrow keys, **Return**, **Esc**; Apple Vision Pro uses click to tap and the **Look** / **Move** pads (Claude can't look around or move through the room)
 - iPhone Duo: needs Claude Desktop v4.29.0 or later and Xcode 27.1 or later with its iOS simulator runtime (iOS 27.1). Name the device in your request, or pick it from the pane's device list (**Add simulator…** adds an iPhone Duo device type). Fold it with the three pose buttons next to the rotate button (**Closed**, **Half open**, **Open**; drag the slider above them for an angle in between), or ask Claude for a pose or a half-open hinge angle from 1 to 179 degrees. Before a layout check Claude may ask whether to export Xcode's agent skills to your personal skills folder, after which Claude Code loads them in your other projects too.
-- Source: https://code.claude.com/docs/en/desktop-ios-simulator.md (fetched 2026-12-23)
+- Source: https://code.claude.com/docs/en/desktop-ios-simulator.md (fetched 2026-12-23; the access-data item re-checked 2026-12-26)
 
 ## Related
 
