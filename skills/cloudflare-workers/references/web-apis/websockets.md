@@ -52,6 +52,7 @@ let [client, server] = Object.values(new WebSocketPair());
 - Adapted from the official docs: the `binaryType` opt-out example awaited `fetch()` at module top level, which Workers forbid (I/O is only allowed inside a handler); it is wrapped in a `fetch` handler.
 - The `send()` row follows the official text; the standard `send()` accepts only `string`, `ArrayBuffer`, or an `ArrayBufferView`, so stringify other values yourself.
 - WebSocket messages received by a Worker have a size limit of 32 MiB (33,554,432 bytes). A larger message automatically closes the WebSocket with a `1009` "Message is too large" response.
+- Disconnects: a connection can end when a client disconnects or loses network connectivity, which does not mean the server shut down. A client reports close code `1006` when the connection ends without a Close frame (the server does not send it, and the code alone does not identify the cause). Reconnect with backoff and jitter and restore the application session.
 - Connection lifetime: during routine runtime updates, existing connections can remain open until the grace period for runtime updates ends, after which they are disconnected. Crashes and shutdowns can disconnect clients earlier. Design clients to reconnect and restore application state.
 - Close behavior: with the `web_socket_auto_reply_to_close` compatibility flag (enabled by default on compatibility dates on or after `2026-04-07`), the runtime automatically sends a reciprocal Close frame when it receives one; `readyState` becomes `CLOSED` before the `close` event fires. Calling `close()` inside the `close` handler does nothing, provided its arguments are valid (see the `close()` argument rules below). On earlier dates (or with `web_socket_manual_reply_to_close`), receiving a Close frame leaves the socket `CLOSING` and your code must call `close()`; otherwise the client may see `1006` abnormal closure.
 - `close()` arguments: by default, Workers accepts close codes from `1000` through `4999`, except `1004`, `1005`, `1006`, and `1015` (reserved codes that cannot be sent in a Close frame). Do not pass every received close code back to `close()`; an invalid code throws an `InvalidAccessError`. With the `pedantic_wpt` compatibility flag, `close()` accepts only `1000` or codes from `3000` through `4999`, matching the WebSocket standard; for application-defined codes use the private-use range `4000-4999` (`3000-3999` is reserved for registered libraries, frameworks, and applications). If you provide a reason, also provide a code, otherwise `close()` throws an `InvalidAccessError`. With the `websocket_close_reason_byte_limit` compatibility flag (enabled by default on compatibility dates on or after `2026-03-03`), a reason longer than 123 UTF-8 bytes throws a `SyntaxError`. The runtime validates arguments before checking the connection state, so these errors can also occur when the WebSocket is already closing or closed.
@@ -130,7 +131,7 @@ export default {
   },
 };
 ```
-- Source: https://developers.cloudflare.com/workers/runtime-apis/websockets/ (cloudflare-docs production 9849621, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/runtime-apis/websockets/ (cloudflare-docs production 9849621, fetched 2026-12-10); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

@@ -124,7 +124,7 @@ export default {
 		});
 
 		const message = await claude.messages.create({
-			model: "claude-opus-5-5",
+			model: "claude-opus-5-6",
 			max_tokens: 512,
 			messages: [
 				{
@@ -177,7 +177,7 @@ When the binding refuses a request, the SDK throws an `APIConnectionError` with 
 - In the Claude Console (Workload identity > Connect workload): add a Custom OIDC issuer with the `/federated` URL and OIDC discovery, then a rule with subject `worker:<WORKER_ID>` (no `*`), the workspace (set `workspace_id` when several are selected), scope `workspace:inference` (remove the preselected `workspace:developer`), and optionally the condition `claims.execution == "deployed"`. Copy `organization_id`, `federation_rule_id`, and `workspace_id`.
 - The official page also shows a raw `fetch()` call to `/v1/messages`; it is omitted here.
 - The Claude API itself is covered by the anthropic-api-core skill.
-- Source: https://developers.cloudflare.com/workers/configuration/federated-credentials/anthropic/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/workers/configuration/federated-credentials/anthropic/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

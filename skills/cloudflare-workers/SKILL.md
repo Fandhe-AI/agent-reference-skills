@@ -14,6 +14,7 @@ Workers アプリの設計・実装時に参照する。
 
 ## 対象バージョン
 
+- 2026-12-26 追従: production `f49b5fc508f04a2397764b2a5e27b3d723f01464` との差分（`548ef49a0` 起点）を反映。Workers ネイティブ gRPC（`references/web-apis/grpc.md` を追加、`cf.grpcWeb`）、Request / Response の改変方法、デプロイ直後の `Cf-Cache-Status: BYPASS`、WebSocket の切断、RPC の可視性、料金の注記、例のモデル ID。該当ページの Notes に記載し、他のページは再取得していない
 - 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため、`cloudflare/cloudflare-docs` の production SHA と取得日で pin
 - `548ef49a0`（フル SHA `548ef49a067cb471a01b35aa7e5a964d81f1f014`、取得日 2026-12-24）を反映した範囲: `9849621` から `548ef49a0` の間に本文が変わった担当ページ。変更のないページの取得日は旧 pin のまま
 - 旧 pin は `9849621`（2026-12-10、フル SHA `9849621b82009740ec8458ee720b6e94f949b787`）、`34d908a`（2026-11-14）、初回は `d0995b9`（2026-11-03）。各ページの pin と取得日はページ内の `Source` 行が正
@@ -81,6 +82,7 @@ skills/cloudflare-workers/
       encoding.md
       eventsource.md
       fetch.md
+      grpc.md
       headers.md
       html-rewriter.md
       messagechannel.md
@@ -302,6 +304,7 @@ skills/cloudflare-workers/
 | AWS / Google Cloud / Anthropic / OpenAI / その他 OIDC プロバイダーを静的キーなしで呼びたい | federated-credentials | [references/federated-credentials/README.md](references/federated-credentials/README.md) |
 | Rate Limiting・mTLS・Analytics binding を調べたい | bindings-rpc | [references/bindings-rpc/README.md](references/bindings-rpc/README.md) |
 | Request / Response / Headers / `fetch` の仕様を調べたい | web-apis | [references/web-apis/README.md](references/web-apis/README.md) |
+| gRPC を Worker で提供・呼び出したい（`cf.grpcWeb`） | web-apis | [references/web-apis/README.md](references/web-apis/README.md) |
 | HTMLRewriter・Cache API・WebSocket・TCP sockets・Streams を使いたい | web-apis | [references/web-apis/README.md](references/web-apis/README.md) |
 | Web Crypto・WebAssembly を使いたい | web-apis | [references/web-apis/README.md](references/web-apis/README.md) |
 | `nodejs_compat` で使える Node.js API を知りたい | nodejs-compat | [references/nodejs-compat/README.md](references/nodejs-compat/README.md) |

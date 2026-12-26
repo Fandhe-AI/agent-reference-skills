@@ -15,6 +15,25 @@ let response = new Response(body, init);
 - `body` (optional): can be `null` or any one of BufferSource, FormData, ReadableStream, URLSearchParams, USVString.
 - `init` (optional): an `options` object that contains custom settings to apply to the response.
 
+Responses from `fetch()` (including service bindings and Durable Object stubs) have immutable headers: `set()`, `append()` and `delete()` throw a `TypeError`. Create a new response with `new Response(response.body, response)` before consuming the body; it reuses the body stream and copies status, status text and headers, and also keeps `cf`, the body encoding setting and any attached `webSocket`. A plain `ResponseInit` object does not inherit options you omit. Return a WebSocket upgrade response directly if the headers need no change; a status `101` response without a `webSocket` throws a `RangeError`, and `clone()` on an upgrade response throws a `TypeError`.
+
+```ts
+export default {
+	async fetch(request): Promise<Response> {
+		const response = await fetch(request);
+
+		if (response.webSocket) {
+			return response;
+		}
+
+		const mutableResponse = new Response(response.body, response);
+		mutableResponse.headers.set("X-Frame-Options", "DENY");
+
+		return mutableResponse;
+	},
+} satisfies ExportedHandler;
+```
+
 ## Options / Props
 
 ### `init` options
@@ -61,6 +80,7 @@ let response = new Response(body, init);
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/workers/runtime-apis/response/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26; the rest of the page follows the pins listed in SKILL.md.
 - `Response` implements the `Body` mixin of the Fetch API, hence the body-reading methods above.
 - Corrected from the official docs: the official page lists `json()` and `redirect()` (the ones that create new responses) under "Instance methods", but they are static methods (`Response.json(...)`, `Response.redirect(...)`). Only the Body mixin `json()` (parses the body) is an instance method. They were moved to a "Static methods" table.
 - Corrected from the official docs: the `FixedLengthStream` example below uses `writer.close()`; the official page's `writer.end()` does not exist on `WritableStreamDefaultWriter`.

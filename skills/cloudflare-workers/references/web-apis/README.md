@@ -23,6 +23,7 @@
 | Web Crypto | SubtleCrypto, DigestStream, supported algorithms | [web-crypto.md](./web-crypto.md) |
 | WebSockets | WebSocketPair, accept, close behavior, binaryType | [websockets.md](./websockets.md) |
 | TCP sockets | Outbound `connect()` from `cloudflare:sockets`, StartTLS | [tcp-sockets.md](./tcp-sockets.md) |
+| gRPC | Serve and call gRPC with `fetch()`, gRPC-Web conversion, `cf.grpcWeb` | [grpc.md](./grpc.md) |
 | HTMLRewriter | Streaming HTML parser/transformer with handlers and selectors | [html-rewriter.md](./html-rewriter.md) |
 | WebAssembly (Wasm) | Wasm support, SIMD, threading, binary size, WASI | [webassembly.md](./webassembly.md) |
 | Wasm in JavaScript | Import and instantiate a Wasm module from JS/TS | [webassembly-javascript.md](./webassembly-javascript.md) |
