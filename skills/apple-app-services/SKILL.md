@@ -1,7 +1,9 @@
 ---
 name: apple-app-services
 description: >
-  Apple アプリサービス。StoreKit 2/CloudKit/WidgetKit/ActivityKit/User Notifications/Core Location/MapKit/HealthKit/Sign in with Apple/Declared Age Range/PermissionKit(年齢確認,Significant Change)。AgeRangeService,AskCenter,Product,Transaction,RequestReviewAction,CKRecord,TimelineProvider,UNUserNotificationCenter,CLLocationManager,CLServiceSession,MKGeocodingRequest,HKHealthStore,ASAuthorizationController。
+  Apple。StoreKit 2/CloudKit/WidgetKit/ActivityKit/通知/位置情報/MapKit/HealthKit/Sign in with
+  Apple/Declared Age Range/PermissionKit(年齢確認,Significant
+  Change)。AgeRangeService,AskCenter,Product,Transaction,RequestReviewAction,CKRecord,CKUserIdentity,TimelineProvider,UNUserNotificationCenter,CLLocationManager,CLServiceSession,MKGeocodingRequest,HKHealthStore,ASAuthorizationController,AuthorizationController。
 user-invocable: false
 ---
 
@@ -210,13 +212,13 @@ skills/apple-app-services/
 | コントロールセンター用 ControlWidget を作りたい | widgetkit | [references/widgetkit/README.md](references/widgetkit/README.md) |
 | Xcode でウィジェットをプレビューしたい（WidgetPreviewContext） | widgetkit | [references/widgetkit/README.md](references/widgetkit/README.md) |
 | TimelineProvider でウィジェットの更新スケジュールを制御したい | widgetkit | [references/widgetkit/README.md](references/widgetkit/README.md) |
-| ローカル通知をスケジュールしたい | notifications | [references/notifications/README.md](references/notifications/README.md) |
+| ローカル通知をスケジュールしたい（User Notifications） | notifications | [references/notifications/README.md](references/notifications/README.md) |
 | 通知の権限リクエスト・設定状態を確認したい | notifications | [references/notifications/README.md](references/notifications/README.md) |
 | 通知アクションボタン・カテゴリ・テキスト入力アクションを定義したい | notifications | [references/notifications/README.md](references/notifications/README.md) |
 | 通知アクションのアイコン・カスタム通知サウンド名・メッセージ通知のコンテキスト（UNNotificationActionIcon / UNNotificationSoundName / UNNotificationAttributedMessageContext）を扱いたい | notifications | [references/notifications/README.md](references/notifications/README.md) |
 | 地理領域トリガーで通知を送りたい | notifications | [references/notifications/README.md](references/notifications/README.md) |
 | リモート通知のコンテンツを配信前に加工したい（Notification Service Extension） | notifications | [references/notifications/README.md](references/notifications/README.md) |
-| 現在地の取得・位置情報の許可を管理したい | location-maps | [references/location-maps/README.md](references/location-maps/README.md) |
+| 現在地の取得・位置情報の許可を管理したい（Core Location） | location-maps | [references/location-maps/README.md](references/location-maps/README.md) |
 | SwiftUI の Map ビューにマーカー・アノテーションを表示したい | location-maps | [references/location-maps/README.md](references/location-maps/README.md) |
 | 位置情報の許可を宣言的に要求・診断したい（CLServiceSession / 精度 authorization） | location-maps | [references/location-maps/README.md](references/location-maps/README.md) |
 | 住所と座標を相互変換したい（ジオコーディング・逆ジオコーディング。MKGeocodingRequest / MKReverseGeocodingRequest。CLGeocoder は deprecated） | location-maps | [references/location-maps/README.md](references/location-maps/README.md) |
