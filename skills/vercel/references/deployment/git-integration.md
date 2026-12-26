@@ -54,6 +54,8 @@ To customize: **Project Settings → Environments → Production → Branch Trac
 
 With **Auto Approval**, Vercel adds the commit author with the Developer role, a paid seat on Pro and Enterprise, without confirmation; with **Manual Approval** (team **Settings** > **Members** > **Collaboration**) no seat is added until a team owner approves.
 
+For forks of public repositories, Vercel requires authorization from a team member before deploying a PR.
+
 ## Protected Git Scopes (Enterprise)
 
 Restrict which Vercel accounts and teams can access organization-level Git repositories. Team Owners can add up to five scopes per team (**Settings** > **Security & Privacy** > **Protected Git Scopes**); GitHub requires `admin`, GitLab and Bitbucket require `owner` in the namespace.
@@ -73,8 +75,6 @@ Restrict which Vercel accounts and teams can access organization-level Git repos
 - Check `git.deploymentEnabled` in `vercel.json`, and skipping of unaffected monorepo projects
 - Verify webhook permissions, then reconnect the repository; reinstall the GitHub App only if delivery still fails
 - Compare usage with the daily deployment and concurrent build limits
-
-For forks of public repositories, Vercel requires authorization from a team member before deploying a PR.
 
 ## Notes
 

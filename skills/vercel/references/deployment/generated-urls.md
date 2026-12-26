@@ -38,7 +38,7 @@ When a deployment is created (preview or production), Vercel automatically gener
 - A deployment can have several URLs: unique deployment URL (a specific deployment), Git branch URL (latest deployment of the branch), production URL, and custom domains you assign.
 - A generated URL stays usable only as long as the deployment retention policy allows.
 - URLs are publicly accessible by default; restrict with [Deployment Protection](https://vercel.com/docs/security/deployment-protection).
-- Vercel shortens URLs so each DNS label stays within the 63-character limit (RFC 1035); a label before `.vercel.app` (or the Custom Domain Suffix) over the limit is truncated. Anti-phishing shortening can also apply within the limit.
+- Vercel shortens URLs so each DNS label stays within the 63-character limit (RFC 1035); a label before `.vercel.app` (or the Custom Domain Suffix) over the limit is truncated (the custom environment URL is the exception: it is not generated, see Custom Environments). Anti-phishing shortening can also apply within the limit.
 - Project names resembling web domains may be shortened to prevent anti-phishing browser warnings (e.g., `www-company-com` → `company`).
 - The commit URL is accessible from the **View deployment** button in a PR; the branch URL from the **Visit Preview** button.
 - Vercel adds `x-robots-tag: noindex` to the generated production URL (`<project-name>-<scope-slug>.vercel.app`); share the default project domain or a custom domain instead

@@ -13,7 +13,7 @@ Vercel offers a suite of managed, serverless storage products that integrate wit
 
 ## Vercel Blob or Vercel Drives
 
-Both keep files after a sandbox stops. Use Vercel Drives when tools need a working directory across Vercel Sandbox runs (mount the drive in the same project and region; only one sandbox can write to it at a time); use Blob to upload and serve files by pathname.
+Both keep files after a sandbox stops. Use Vercel Drives when tools need a working directory across Vercel Sandbox runs (mount the drive in the same project and region; only one sandbox can write to it at a time); use Blob to upload and serve files by pathname. Vercel Drives has no page in this skill.
 
 ## Best Practices
 
