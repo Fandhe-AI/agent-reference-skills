@@ -14,3 +14,5 @@
 | PHAuthorizationStatus | Enum of possible authorization states for photo library access | [phauthorizationstatus.md](./phauthorizationstatus.md) |
 | PhotosPicker | SwiftUI view presenting the system photo picker (PhotosUI) | [photospicker.md](./photospicker.md) |
 | PhotosPickerItem | Transferable placeholder for a PhotosPicker selection; used to load image/video data | [photospickeritem.md](./photospickeritem.md) |
+| Background resource upload extension | App extension for system-managed background uploads; enabling and disabling it on `PHPhotoLibrary` | [background-resource-upload.md](./background-resource-upload.md) |
+| PHAssetResourceUploadJob | Upload and download-only jobs and their change requests | [phassetresourceuploadjob.md](./phassetresourceuploadjob.md) |

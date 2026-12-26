@@ -1,12 +1,13 @@
 ---
 name: apple-media
 description: >
-  AVFoundation / AVKit / PhotoKit リファレンス。
-  AVPlayer, AVPlayerViewController, VideoPlayer, AVPlayerItem, AVMutableComposition,
-  AVCaptureSession, AVCaptureDevice, AVCapturePhotoOutput,
-  AVCaptureDeviceDirectionCoordinator, CameraCaptureAccessory (iPhone Duo),
-  AVAudioEngine, AVAudioSession, AVAudioPlayer, AVSpeechSynthesizer,
-  PHAsset, PHImageManager, PhotosPicker, PHPhotoLibrary。
+  AVFoundation/AVKit/PhotoKit リファレンス。
+  AVPlayer,AVPlayerViewController,VideoPlayer,AVPlayerItem,AVMutableComposition,
+  AVCaptureSession,AVCaptureDevice,AVCapturePhotoOutput,
+  AVCaptureDeviceDirectionCoordinator,CameraCaptureAccessory (iPhone Duo),
+  AVAudioEngine,AVAudioSession,AVAudioPlayer,AVSpeechSynthesizer,
+  PHAsset,PHImageManager,PhotosPicker,PHPhotoLibrary,
+  PHAssetResourceUploadJob(バックグラウンドアップロード)。
 user-invocable: false
 ---
 
@@ -71,11 +72,13 @@ skills/apple-media/
       phauthorizationstatus.md
       photospicker.md
       photospickeritem.md
+      background-resource-upload.md
+      phassetresourceuploadjob.md
 ```
 
 ## 対象バージョン
 
-出典は developer.apple.com の DocC JSON（URL に版が無いため取得日で pin。27.3 関連と 2026-12-23 に更新したページは 2026-12-23、それ以外は 2026-11-14）と iOS & iPadOS 27 / 27.2 / 27.3 リリースノート。27.3 正式版の追加分（方向コーディネーターの tvOS / visionOS 対応、`PhotosPicker` の `selectionRange`、`requestThumbnailImageURL`、`PHAssetChangeRequest.timeZone`、`AVURLAsset.setUpConnection`）を含む（2026-12-23 に再取得した該当 API の JSON に beta フラグ 0 件）。iOS 27.1+ の Duo カメラ API は `avf-capture`、June 2024 の Updates 追補（AVMetrics / dynamicRangePolicy / export(to:as:isolation:) / head tracking 等）は各ページの `## Notes` に記載。
+出典は developer.apple.com の DocC JSON（URL に版が無いため取得日で pin。27.3 関連と 2026-12-23 に更新したページは 2026-12-23、それ以外は 2026-11-14）と iOS & iPadOS 27 / 27.2 / 27.3 リリースノート。27.3 正式版の追加分（方向コーディネーターの tvOS / visionOS 対応、`PhotosPicker` の `selectionRange`、`requestThumbnailImageURL`、`PHAssetChangeRequest.timeZone`、`AVURLAsset.setUpConnection`）を含む（2026-12-23 に再取得した該当 API の JSON に beta フラグ 0 件）。iOS 27.1+ の Duo カメラ API は `avf-capture`、June 2024 の Updates 追補（AVMetrics / dynamicRangePolicy / export(to:as:isolation:) / head tracking 等）は各ページの `## Notes` に記載。バックグラウンドアップロード拡張（`background-resource-upload.md` / `phassetresourceuploadjob.md`、最低 OS は 26.1〜27.0）は 2026-12-26 取得。
 
 ## 探索手順
 
@@ -107,3 +110,4 @@ skills/apple-media/
 | PHAsset でアルバムや写真を取得・検索したい | photokit | [references/photokit/README.md](references/photokit/README.md) |
 | PHImageManager でサムネイル・フル画像を取得したい | photokit | [references/photokit/README.md](references/photokit/README.md) |
 | PhotosPicker（SwiftUI）を使いたい | photokit | [references/photokit/README.md](references/photokit/README.md) |
+| 写真ライブラリをバックグラウンドでサーバーへアップロードしたい（PHAssetResourceUploadJob / enableUploadJobExtension） | photokit | [references/photokit/README.md](references/photokit/README.md) |
