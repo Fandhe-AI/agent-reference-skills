@@ -122,7 +122,7 @@ Also new in v6:
 - Validation: `ResponseError.data` holds the validated body, and `validator.error` takes a map by status.
 - Types: see [Behavior changes](./client-migrate-to-v6.md#behavior-changes) in `@kubb/plugin-client`. A range key such as `4xx` types `status` as its codes, JSON and XML together give `data: Pet | string`, and `result.contentType` is the bare media type.
 - Serializers: each has its own file in `.kubb/serializers/`, `setConfig({ serializer })` merges per key, and [`header` and `cookie`](./axios-serialization.md#override-parameter-serialization) are new. A `createClientCore` client gets no serializers, so pass them in its config.
-- Servers: `server.index` no longer counts a server without a `url`, and [named servers](./axios-base-url.md#named-servers) are exported as `servers`.
+- Servers: `server.index` no longer counts a server without a `url`, and [named servers](./axios-base-url.md) are exported as `servers`.
 
 ### Query plugins
 

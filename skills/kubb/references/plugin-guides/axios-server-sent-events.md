@@ -96,7 +96,7 @@ With `validator: 'zod'`, each item is validated: the whole event for typed event
 
 - `break` out of the loop to stop. The runtime cancels the reader and releases the connection.
 - Pass `signal` to stop from outside. The call or the loop rejects with the signal's reason.
-- A dropped connection ends the loop with the transport's error, unless [`retry`](./axios-base-url.md) is set.
+- A dropped connection ends the loop with the transport's error, unless [`retry`](./axios-interceptors.md) is set.
 
 With `retry`, the runtime retries a failed connect and reopens a dropped `text/event-stream` with a `Last-Event-ID` header. The limit counts failures in a row, and resets after each delivered event. A failed reopen throws from the loop, also with `throwOnError: false`. The runtime does not reopen a stream that ends, or a JSON Lines stream. `streamChat` is a `POST`, so `retry.methods` has to name it:
 
@@ -182,12 +182,12 @@ Import every stream helper and type, such as `parseEventStream` and `StreamResul
 
 ## Notes
 
+- Source inconsistency: the "Handle errors" table says an invalid JSON line throws a `SyntaxError`, but the 6.10.1 runtime (`parseJson` in `@kubb/plugin-client/templates/mediaTypes.ts`) throws a `ValidationError` with the `SyntaxError` as its `cause`.
 - Migration (5.x → 6.0): `toEventStream(call, { shape })` is replaced by `client.stream({ ...config, eventShape })`, and `EventStreamResult` / `EventStreamCall` are gone in favor of `StreamResult` named with the responses record and the event type, such as `StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>` (a stream typed with `TypedEvent<…>` stays the same); `ServerSentEvent`, `TypedEvent`, and `StreamResult` moved from `.kubb/sse.ts` to `.kubb/client.ts` (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (5.x → 6.0): an operation whose only success content type is JSON Lines now returns a `StreamResult` with one parsed item per line (it used to return the whole body as one string); a stream response that declares headers returns `StreamResultWithHeaders`, or `UnwrappedStreamResultWithHeaders` with `returnType: 'data'`; a stream call sends `Accept: text/event-stream` (or the JSON Lines media type); an aborted call or stream rejects with the signal's reason (migrate-to-v6)
 - Migration (5.12 → 5.13): a successful stream call with a body that is not a stream, such as a JSON body, throws a `TypeError` with the body as its `cause`, and an event the server ends without a blank line is dropped, as browser `EventSource` does, so end every event with a blank line (migrate-to-v6, "From 5.12 or earlier")
 - Migration (6.0.1 → 6.8.4): the official guide was reorganized (How Kubb detects a stream / Stop, abort, and resume / Handle errors / JSON or an event stream / Stream with the client), and the resume example now retries a failed reconnect and rethrows the last failure, without skipping events after a validation / render error (6.7 series). The `retry` option can reopen a dropped `text/event-stream` with `Last-Event-ID` (6.3.0). A 2xx whose body is not a stream gives a `TypeError` carrying the body in `cause`, an event over `maxEventSize` gives a `RangeError`, an invalid JSON line gives `ValidationError` (changed from `SyntaxError` in 6.6.0), and an item that does not match the schema gives `ValidationError` (unless `onValidationError` returns `{ value }`). Errors inside the loop skip `client.interceptors.error`, except when a failed `retry` reopen gets an error status or a non-stream body
 - Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it
-- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: JSON Lines (`application/jsonl` / `application/x-ndjson` / `application/json-seq`) was added in 6.0. The query plugins and `@kubb/plugin-mcp` generate no hooks for JSON Lines operations, just as for event streams
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events (`packages/plugin-axios/docs/guides/server-sent-events.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
 ## Related

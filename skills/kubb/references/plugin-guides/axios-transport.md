@@ -73,13 +73,34 @@ const { data } = await getPetById({ path: { petId: 1 }, client: testClient })
 
 `createClient()` copies the shared `transport` at creation, so a later `setConfig` does not reach it.
 
+### Several security schemes
+
+With several security requirements, the runtime sends the first one whose schemes all get a token. A header or query key you set yourself wins over the token. An `oauth2` scheme also passes `metadataUrl` to `auth` when the spec has one.
+
+`.kubb/client.ts` exports the spec's schemes by name as `securitySchemes`, and each generated call points at its own, such as `security: [{ ...securitySchemes.petstore_auth, scopes: ['write:pets'] }]`.
+
+### Mutual TLS
+
+`securitySchemes` leaves out `mutualTLS`, a client certificate on the connection. The browser picks it itself. In Node.js, give an axios instance the certificate:
+
+```typescript
+import { Agent } from 'node:https'
+
+const instance = axios.create({ httpsAgent: new Agent({ cert: readFileSync('client.crt'), key: readFileSync('client.key') }) })
+client.setConfig({ transport: createAxiosTransport(instance) })
+```
+
+### Credentials with axios
+
+`credentials` maps to axios's `withCredentials`: in the browser, only `'include'` sends cookies on a cross-origin call. The axios fetch adapter takes the value as is, and in the browser `'omit'` switches the call to it, because XHR cannot leave out same-origin cookies. An `options.adapter` on the call is always kept. An adapter on `getAxiosInstance()` is kept unless it equals axios's default adapter list, and a kept XHR adapter cannot leave out same-origin cookies for `'omit'`.
+
 ## Notes
 
 - Migration (5.x → 6.0): `transport` no longer takes an `AxiosInstance` directly — wrap it with `createAxiosTransport(instance)`, and set defaults on `getAxiosInstance()` in place of `defaultTransport.defaults` (`defaultTransport` is now a function that sends through `getAxiosInstance()`); `validateStatus`, `AxiosTransport`, `InterceptorFn`, and `InterceptorChannel` are removed; a child from `createClient()` now inherits the `transport` of `client` (it used to get its own `axios.create()`); native interceptors for a custom transport go on the instance passed to `createAxiosTransport` (6.0.0 CHANGELOG and migrate-to-v6)
-- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: Kubb sets `url` / `method` / `headers` / `data` / `transformRequest` / `transformResponse` / `responseType` / `validateStatus` for its own serialization and status handling. Do not touch these fields. Configure timeout, retry and interceptors on the instance. For a single call, pass `options` (`{ timeout }` or `{ onUploadProgress }`) instead of creating a new instance
-- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: Where to set it: `client.setConfig({ transport })` for shared, `createClient({ transport })` for an independent instance, and pass `transport` to an operation to override a single call
-- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: In plugin-fetch the transport is a `(request: ResolvedRequest) => Promise<Response | TransportResult>` function (see the other page)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/transport (`packages/plugin-axios/docs/guides/transport.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#several-security-schemes (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#mutual-tls (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#credentials-with-axios (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 

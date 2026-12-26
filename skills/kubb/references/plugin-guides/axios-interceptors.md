@@ -38,6 +38,8 @@ getAxiosInstance().interceptors.request.use((config) => {
 
 Native request interceptors run after the `client.interceptors.request` handlers, in reverse order of registration, as axios runs them. Native response interceptors see the raw bytes, before Kubb decodes them. An instance you pass to `createAxiosTransport` keeps its own interceptors.
 
+### Retry a failed call
+
 Retries are off by default. Set `retry` on the client or a call, where it merges per field. A number sets `limit`, and `false` sends the call once:
 
 ```typescript
@@ -69,7 +71,6 @@ A stream call uses `retry` to [reopen the stream](./axios-server-sent-events.md#
 ## Notes
 
 - Migration (5.x → 6.0): `client.interceptors` handlers now receive the core objects (`ResolvedRequest`, `DecodedResponse`, and the error a call ends with) instead of native axios objects; move native handlers to `getAxiosInstance().interceptors` or rewrite them for the resolved request; request handlers now run in registration order (axios ran them in reverse); a network error arrives as the native `AxiosError` (migrate-to-v6). Also: response handlers now receive a `DecodedResponse` (the shape `TransportResult` had) after the body is decoded, and `ResolvedRequest` carries `stream` in place of `responseType`; `client.interceptors.error` handlers now also get network errors, aborts, and validation errors, so narrow with `ResponseError.is` before reading `status`, and each handler gets the error the previous one returned (6.0.0 CHANGELOG and migrate-to-v6)
-- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: An abort whose reason is not an `Error` (such as `abort('canceled')`) does not reach the error handler
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#add-interceptors (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#retry-a-failed-call (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
