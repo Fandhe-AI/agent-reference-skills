@@ -315,7 +315,7 @@ For a local browser, call `check_navigation(url)` before navigation. On refusal,
 
 ### Test a plugin offline
 
-Use `TestHost` and `FakeServices` to exercise tools, hooks and commands in memory without touching your home directory or the network (see the [testing reference](https://hermesagent.com/docs/developer-guide/plugins/sdk/testing)).
+Use `TestHost` and `FakeServices` to exercise tools, hooks and commands in memory without touching your home directory or the network (see the [testing reference](./python-sdk-testing.md)).
 
 ```python
 from hermes_sdk import Plugin, ToolCall
@@ -363,8 +363,18 @@ Keep your plugin ID and storage layout. Regenerate the manifest locally and comp
 ## Related
 
 - [SDK reference: Core plugin API](./python-sdk-plugin.md)
+- [SDK reference: Commands and RPC](./python-sdk-commands.md)
 - [SDK reference: Profile services and media](./python-sdk-services.md)
 - [SDK reference: Model providers and CLI logins](./python-sdk-models.md)
+- [SDK reference: Gemini helpers](./python-sdk-gemini.md)
+- [SDK reference: Context engines](./python-sdk-context.md)
+- [SDK reference: Memory providers](./python-sdk-memory.md)
+- [SDK reference: Terminal environments](./python-sdk-terminal.md)
 - [SDK reference: Hook targets](./python-sdk-hooks.md)
 - [SDK reference: Hook events and results (1/2)](./python-sdk-hook-types-1.md)
 - [SDK reference: Hook events and results (2/2)](./python-sdk-hook-types-2.md)
+- [SDK reference: Middleware](./python-sdk-middleware.md)
+- [SDK reference: Gateway platforms](./python-sdk-platform.md)
+- [SDK reference: Model provider profile](./python-sdk-provider-profile.md)
+- [SDK reference: Approvals, prompts and session settings](./python-sdk-surface.md)
+- [SDK reference: Testing a plugin offline](./python-sdk-testing.md)

@@ -36,3 +36,14 @@
 | Python plugin SDK: Hook targets | Hook targets declarations in the Python plugin SDK (beta). | [python-sdk-hooks.md](./python-sdk-hooks.md) |
 | Python plugin SDK: Hook events and results (1/2) | Hook events and results (1/2) declarations in the Python plugin SDK (beta). | [python-sdk-hook-types-1.md](./python-sdk-hook-types-1.md) |
 | Python plugin SDK: Hook events and results (2/2) | Hook events and results (2/2) declarations in the Python plugin SDK (beta). | [python-sdk-hook-types-2.md](./python-sdk-hook-types-2.md) |
+| Python plugin SDK: Commands and RPC | Commands and RPC declarations in the Python plugin SDK (beta). | [python-sdk-commands.md](./python-sdk-commands.md) |
+| Python plugin SDK: Gemini helpers | Gemini helpers declarations in the Python plugin SDK (beta). | [python-sdk-gemini.md](./python-sdk-gemini.md) |
+| Python plugin SDK: Context engines | Context engines declarations in the Python plugin SDK (beta). | [python-sdk-context.md](./python-sdk-context.md) |
+| Python plugin SDK: Memory providers | Memory providers declarations in the Python plugin SDK (beta). | [python-sdk-memory.md](./python-sdk-memory.md) |
+| Python plugin SDK: Terminal environments | Terminal environments declarations in the Python plugin SDK (beta). | [python-sdk-terminal.md](./python-sdk-terminal.md) |
+| Python plugin SDK: Middleware | Middleware declarations in the Python plugin SDK (beta). | [python-sdk-middleware.md](./python-sdk-middleware.md) |
+| Python plugin SDK: Gateway platforms | Gateway platforms declarations in the Python plugin SDK (beta). | [python-sdk-platform.md](./python-sdk-platform.md) |
+| Python plugin SDK: Model provider profile | Model provider profile declarations in the Python plugin SDK (beta). | [python-sdk-provider-profile.md](./python-sdk-provider-profile.md) |
+| Python plugin SDK: Approvals, prompts and session settings | Approvals, prompts and session settings declarations in the Python plugin SDK (beta). | [python-sdk-surface.md](./python-sdk-surface.md) |
+| Python plugin SDK: Testing a plugin offline | Testing a plugin offline declarations in the Python plugin SDK (beta). | [python-sdk-testing.md](./python-sdk-testing.md) |
+| Plugin-served skill catalogs | Expose a plugin catalog in Skills with provider-owned consent and installation (experimental). | [skill-catalog-provider.md](./skill-catalog-provider.md) |
