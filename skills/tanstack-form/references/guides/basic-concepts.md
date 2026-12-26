@@ -304,6 +304,7 @@ Alternatively, use `<button type="button">` and call `form.reset()`.
 - Array fields are created with `mode="array"` and offer `pushValue`, `removeValue`, `swapValues`, `moveValue`, `insertValue`, `replaceValue`, and `clearValues`.
 - The `hobbies` items are typed as `string` in the form options example, while the array example pushes objects. The official code is kept as is.
 - Supported Standard Schema libraries: Zod 3.24.0+, Valibot 1.0.0+, ArkType 2.1.20+, Yup 1.7.0+.
+- A Yup schema returns a promise even with synchronous rules, so pass it to an async validator such as `onChangeAsync` (see [Validation](./validation.md)).
 - Using the `useField` hook for reactivity is discouraged; it is meant to be used carefully inside `form.Field`. Use `useSelector(form.store, ...)` instead.
 - `useForm`, `Field`, and `useField` are TanStack Form APIs; `react-hook-form` is a different library.
 
