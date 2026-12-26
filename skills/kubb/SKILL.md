@@ -19,9 +19,9 @@ Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメ�
 
 追従状況（2026-12-26 時点）:
 
-- **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/cli.md`、`kit/` の generators 以外、`reference/kit-api.md`。
+- **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/cli.md`、`kit/` の generators 以外、`reference/` の kit-api / configuration / deprecations / diagnostics / jsx / plugin-options / security。
 - **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）、`scripts/` の cli / generate / mcp。
-- **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `reference/` の diagnostics / deprecations / configuration、`plugins/core.md`、`guides/migration-guide.md`、`ai/overview.md`、`getting-started/` の installation / troubleshooting、`integrations/overview.md`、`helpers/unplugin.md`。`reference/registry.md` は削除コマンドの記述のみ修正。
+- **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `plugins/core.md`、`guides/migration-guide.md`、`ai/overview.md`、`getting-started/` の installation / troubleshooting、`integrations/overview.md`、`helpers/unplugin.md`。`reference/registry.md` は削除コマンドの記述のみ修正。
 - **5.40.0 のまま**: 上記以外の `references/`（`adapters/adapter-oas.md`、`integrations/` の overview 以外、`reference/github-actions.md` を含む）とプラグイン関連ページ。`integrations/` の studio / ci / github-actions と `reference/github-actions.md` の公式ページは kubb.studio へ移転済み。`integrations/studio.md` の「旧 `--allow-*` フラグは引き続き動く」は古い記述（5.41.6 で削除）。
 
 **未追従 / 未収録**:
