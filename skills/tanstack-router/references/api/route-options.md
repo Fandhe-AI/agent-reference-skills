@@ -43,6 +43,8 @@ const Route = createRoute({
 - `onStay` requires both navigations to include the route in the active branch, through the first error or not-found boundary.
 - `onLeave` also runs when a navigation hides a previously active route below an error or not-found boundary, even if the route remains structurally matched.
 - Background reloads update route data without dispatching `onEnter` / `onStay` / `onLeave`.
+- During SSR, each active route receives `onEnter` after the router publishes its matches. Redirects skip these callbacks. `onStay` and `onLeave` run only on the client.
+- Source: https://github.com/TanStack/router/blob/release-2026-12-23-1819/docs/router/api/router/RouteOptionsType.md (pinned release-2026-12-23-1819, retrieved 2026-12-26)
 
 ## Related
 
