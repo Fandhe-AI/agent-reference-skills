@@ -29,3 +29,10 @@
 | Video Generation Provider Plugins | Video-gen provider plugins register a backend that services every `video_generate` tool call. | [video-gen-provider-plugin.md](./video-gen-provider-plugin.md) |
 | Web Search Provider Plugins | Web-search provider plugins register a backend that services `web_search`, `web_extract` and optional deep-crawl tool calls. | [web-search-provider-plugin.md](./web-search-provider-plugin.md) |
 | Desktop Rig: Before/After Screenshots and Live Tests | One command that starts headless Desktop legs at any git ref, fake remote machines at any version and a spend-free model, drives scenario scripts over CDP and publishes the shots | [desktop-rig.md](./desktop-rig.md) |
+| Write a Python plugin | Build a tool and a reply hook with `hermes_sdk`, prepare plugin.yaml, and migrate a register(ctx) plugin. | [python-sdk-guide.md](./python-sdk-guide.md) |
+| Python plugin SDK: Core plugin API | Core plugin API declarations in the Python plugin SDK (beta). | [python-sdk-plugin.md](./python-sdk-plugin.md) |
+| Python plugin SDK: Profile services and media | Profile services and media declarations in the Python plugin SDK (beta). | [python-sdk-services.md](./python-sdk-services.md) |
+| Python plugin SDK: Model providers and CLI logins | Model providers and CLI logins declarations in the Python plugin SDK (beta). | [python-sdk-models.md](./python-sdk-models.md) |
+| Python plugin SDK: Hook targets | Hook targets declarations in the Python plugin SDK (beta). | [python-sdk-hooks.md](./python-sdk-hooks.md) |
+| Python plugin SDK: Hook events and results (1/2) | Hook events and results (1/2) declarations in the Python plugin SDK (beta). | [python-sdk-hook-types-1.md](./python-sdk-hook-types-1.md) |
+| Python plugin SDK: Hook events and results (2/2) | Hook events and results (2/2) declarations in the Python plugin SDK (beta). | [python-sdk-hook-types-2.md](./python-sdk-hook-types-2.md) |
