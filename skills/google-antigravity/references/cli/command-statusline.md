@@ -53,7 +53,7 @@ Show the quick command reference:
 
 - Available on: Antigravity CLI.
 - This page covers the slash command only. Writing custom status line scripts and the JSON state payload schema are covered in the conceptual guide (https://antigravity.google/docs/cli/statusline), summarized in [statusline.md](./statusline.md).
-- Source: https://antigravity.google/docs/cli/commands/statusline (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/commands/statusline (retrieved 2026-12-26)
 
 ## Related
 

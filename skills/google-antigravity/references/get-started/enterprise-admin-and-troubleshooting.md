@@ -248,7 +248,7 @@ Each administrator control in **Settings > AI developer tools**, its initial def
 | --- | --- | --- | --- |
 | **Workspace file boundary** | **Outside of file access policy** | `Deny` | Controls access to files outside the active workspace (`Deny`, `Always ask`, or `Allow`). _Switch to `Always ask` for approval prompts on external paths._ See Permissions. |
 | **Terminal & sandboxing** | **Terminal auto-execution mode** & **Sandbox mode** | `Require review` / `Disabled` | Require approval (`Require review`), isolate commands in the OS container (`Proceed in sandbox`), or enforce **Sandbox mode**. See Terminal sandbox. |
-| **Browser agent** | **Browser access**, **Allowed URLs**, and **Browser JavaScript auto-execution mode** | `Disabled` | Enables `/browser`, restricts navigation to an explicit URL allowlist, and governs JavaScript execution (`Disabled`, `Request review`, `Allowed`). |
+| **Browser agent** | **Browser access**, **Allowed URLs**, and **Browser JavaScript auto-execution mode** | `Disabled` | Enables the built-in browser and browser agent (Antigravity App `v2.41.0+`) and `/browser`, restricts agent navigation to an explicit URL allowlist, and governs Chrome-based JavaScript execution (`Disabled`, `Request review`, `Allowed`). |
 | **MCP servers** | **MCP servers** and **Allowed server configuration** | `Disabled` | Enables Model Context Protocol (MCP) and optionally enforces a JSON allowlist of `local_servers` and `remote_servers`. _(Required for ACP-based IDE extensions such as JetBrains IDEs and Android Studio)._ |
 | **Plugins** | **Enable agent plugins** and **Enable the plugin marketplace** | `Enabled` | Governs agent plugins and the plugin marketplace (App `v2.36.0+`, CLI `v1.5.16+`, plus MDM `admin_settings.json`). See Configure plugin settings (https://docs.cloud.google.com/gemini/enterprise/docs/ai-developer-tools-settings#configure-plugin-settings). |
 | **Multi-agent commands** | **`/boost` command** and **`/teamwork` command** | `Enabled` | Governs `/boost` (App `v2.18.0+`, CLI `v1.2.10+`) and `/teamwork` + `/swarm` (`/swarm` requires App `v2.32.0+`, CLI `v1.5.7+`) to manage token usage. |
@@ -265,7 +265,7 @@ Each administrator control in **Settings > AI developer tools**, its initial def
 ## Notes
 
 - Antigravity permissions, sandbox and policies are its own mechanisms, not Claude Code permissions (anthropic-claude-code-admin), OpenAI Codex approvals / sandbox (openai-codex) or OpenCode permissions (opencode-usage).
-- Source: https://antigravity.google/docs/enterprise, https://antigravity.google/docs/business/security, https://antigravity.google/docs/business/troubleshooting (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
+- Source: https://antigravity.google/docs/enterprise, https://antigravity.google/docs/business/security, https://antigravity.google/docs/business/troubleshooting (retrieved 2026-12-23; the Browser agent row re-checked 2026-12-26). Images and on-page navigation links are not reproduced.
 
 ## Related
 

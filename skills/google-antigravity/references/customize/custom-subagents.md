@@ -50,7 +50,7 @@ Frontmatter:
 | `name` | `string` | _(Required)_ | The unique identifier for the custom agent. |
 | `description` | `string` | _(Required)_ | Detailed description used by the planner to determine when to delegate tasks to this agent. |
 | `tools` | `string[]` | `[]` | Explicit list of tools permitted for this subagent (for example, `read_file`, `edit_file`, `write_file`, `run_command`). |
-| `excludeDefaultComponents` | `boolean` | `false` | When `true`, omits the default system prompt sections and default tools (including the auto-provisioned `send_message` tool), so only your Markdown body and explicit `tools` list apply. Include `send_message` in `tools` if the subagent needs to reply to its parent. |
+| `excludeDefaultComponents` | `boolean` | `false` | When `true`, omits the default system prompt sections and default tools (including the default tool set when `tools` is omitted and the auto-provisioned `send_message` tool for subagents) so only your Markdown body and explicit `tools` list apply. Include `send_message` in `tools` if the subagent needs to reply to its parent. |
 | `mainAgent` | `boolean` | `true` | If `true`, allows selection as the primary agent in chat interfaces. |
 | `subagent` | `boolean` | `true` | If `true`, allows invocation using the `invoke_subagent` tool. |
 | `model` | `string` | `inherit` | Model tier used when invoked (`inherit`, `flash`, or `pro`). |
@@ -61,12 +61,13 @@ Frontmatter:
 ## Notes
 
 - Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
+- Antigravity Mobile: each subagent appears as an inline card; follow running or waiting ones from the status pill above the composer or **Subagents** in the conversation overflow menu, tap a card for its read-only transcript, tap **Watch live** on a running `browser` card (view-only on Remote Agents; **Take control** / **Hand back** on Android or **Take Control** / **Hand Back** on iOS and iPadOS on a paired Remote Control desktop), and **Stop** to cancel one subagent. Custom `.md` subagent definitions are authored on the desktop or CLI and run when invoked on paired hosts.
 - The content after the YAML `---` delimiter is the subagent's system prompt, organized with standard Markdown H1 headings (`# System Prompt`, `# Review Guidelines`).
 - Known issue (tool validation, per the source): specifying an unmapped or misspelled tool name in the `tools` list may cause the subagent process to hang. Double-check exact tool names (such as `read_file` or `run_command`); enhanced schema validation and a fix are planned.
 - Source contradiction (kept verbatim): the plugin authoring guide (plugin-component-agents-rules-hooks.md) documents `model` values `"inherit"`, `"flash_lite"`, `"flash"`, or `"pro"`, `tools` defaulting to "All tools", and extra fields `inheritMcp` / `inheritCustomizations`, none of which appear in this table (which lists `model` as `inherit`/`flash`/`pro` and `tools` default `[]`).
 - In the CLI, a custom agent with `subagent: true` can be invoked by the primary agent using `invoke_subagent`; you can also select custom agents as the primary agent in the `/agents` panel menu.
 - These custom agents are distinct from Claude Code subagents (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex), OpenCode agents (opencode-usage), and Gemini CLI subagents (google-gemini-cli); the file format and frontmatter keys are Antigravity-specific.
-- Source: https://antigravity.google/docs/subagents (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/subagents (retrieved 2026-12-26)
 
 ## Related
 

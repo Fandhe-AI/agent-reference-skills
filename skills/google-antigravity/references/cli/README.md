@@ -17,7 +17,7 @@
 | Default keybindings | Default keyboard shortcuts for global, prompt, navigation, and approval operations | [reference-keybindings.md](./reference-keybindings.md) |
 | CLI flags and subcommands | Startup flags for `agy` and standalone subcommands that run without the TUI | [reference-flags-subcommands.md](./reference-flags-subcommands.md) |
 | settings.json configuration keys | Every `settings.json` key with its type and default; omitted keys use their defaults | [reference-settings.md](./reference-settings.md) |
-| CLI settings and tips | Where settings and keybindings live, quick tips, and the default keybinding table | [settings-and-tips.md](./settings-and-tips.md) |
+| CLI settings and tips | Where settings and keybindings live, and quick tips | [settings-and-tips.md](./settings-and-tips.md) |
 | Status line customization | Route active agent metadata as JSON to a script that customizes the TUI status line | [statusline.md](./statusline.md) |
 | Terminal title customization | Configure dynamic terminal window titles from a script | [title.md](./title.md) |
 | CLI troubleshooting | Diagnose PATH, self-updater lock, keyring, and SSH clipboard issues | [troubleshooting.md](./troubleshooting.md) |

@@ -31,9 +31,9 @@ agy --remote-agent --conversation=<conversation_id>
 | **Connect repos and files** | Projects and resources: attach GitHub repositories, Google Drive files, and local uploads. |
 | **Automate setup and store secrets** | Environment and credentials: setup scripts, `/env-setup`, Network secrets, and Environment variables. |
 | **Load rules, skills, and plugins** | Rules and skills, and Plugins: `AGENTS.md`, repo or uploaded skills, and Marketplace integrations. |
-| **Review code, run terminal commands, preview, and browse** | Source control, terminal, previews, and browser. |
-| **Deploy and host live web apps** | Antigravity Apps (https://antigravity.google/docs/apps): publish up to 10 no-cost live full-stack apps on Google Cloud Run. Requires a personal Google Account on Google AI Pro or Google AI Ultra. |
-| **Schedule tasks and run agent swarms** | Automations and Swarm. |
+| **Review code, run terminal commands, preview, and browse** | Source control, terminal, previews, and browser: commit Git changes, open an interactive terminal, preview web apps, and run browser automation. |
+| **Deploy and host live web apps** | Antigravity Apps (https://antigravity.google/docs/apps): publish up to 10 no-cost live full-stack apps on Google Cloud Run with `.cloud.run` domains, Firestore, and Google Sign-In. Requires a personal Google Account on Google AI Pro or Google AI Ultra. |
+| **Schedule tasks and run agent swarms** | Automations and Swarm: run recurring scheduled automations and parallel `/swarm` teams in the background. |
 
 Remote Agents vs. Remote Control:
 
@@ -88,7 +88,7 @@ While local projects mount folders from your workstation, projects in Remote Age
 - **Uploaded files**: up to 8 MiB per file, 50 files and 100 MiB per project, and 2 GiB total across your account, including source code, text and data files, images, PDFs, and `.zip` archives. They persist across conversations in the project and are available to the agent at `/home/antigravity/upload`. Inline files and images attached directly to a prompt are also limited to 8 MiB per file.
 - Antigravity App: attach or remove resources when creating a project (app or web), or any time under **Project Settings** > **Resources** by clicking **Add Resource**.
 - Antigravity CLI: run `/projects` and select **+ New project…** at the top of the list; enter a project name, press Right Arrow to attach **GitHub** repositories, **Google Drive** links, or **Upload Files**; optionally press Right Arrow again for the **Setup Script** step; press Ctrl + S to create the project. To update resources or the setup script on an existing project, run `/projects`, select the project, press Enter, and choose **Edit**.
-- Source: https://antigravity.google/docs/remote-agents (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/remote-agents (retrieved 2026-12-26)
 
 ## Related
 

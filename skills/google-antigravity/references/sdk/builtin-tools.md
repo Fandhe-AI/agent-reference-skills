@@ -64,7 +64,7 @@ config = LocalAgentConfig(
 | `BuiltinTools.GENERATE_IMAGE` | `generate_image` | Enabled | Generate or edit images with the configured `ModelType.IMAGE` model. |
 | `BuiltinTools.SEARCH_WEB` | `search_web` | Enabled | Run Google Search queries for live web information. |
 | `BuiltinTools.READ_URL_CONTENT` | `read_url_content` | Enabled | Fetch and read content from an HTTP or HTTPS URL. |
-| `BuiltinTools.FINISH` | `finish` | Automatic with `response_schema` | Conclude a turn and return validated output when `response_schema` is set (registered automatically; still gated by safety policies). |
+| `BuiltinTools.FINISH` | `finish` | Automatic with `response_schema` | Conclude a turn and return validated output when `response_schema` is set (registered automatically rather than toggled by `enabled_tools` or `disabled_tools`; still gated by safety policies). |
 | `BuiltinTools.ASK_QUESTION` | `ask_question` | Disabled (opt-in) | Prompt a human for structured or freeform input. Requires explicit inclusion in `enabled_tools`. |
 | `BuiltinTools.LIST_DIR` | `list_directory` | Disabled (deprecated) | List directory contents. Legacy tool; enable explicitly through `enabled_tools` if needed. |
 | `BuiltinTools.SEARCH_DIR` | `search_directory` | Disabled (deprecated) | Search file contents within directories (grep). Legacy tool; off by default. |
@@ -78,8 +78,8 @@ config = LocalAgentConfig(
 | `BuiltinTools.read_only()` | `VIEW_FILE`, `READ_URL_CONTENT`, `SCHEDULE`, `FINISH` | Inspection-only agents and default subagent capabilities when `SubagentConfig.capabilities` is `None`. |
 | `BuiltinTools.nondestructive()` | `VIEW_FILE`, `CREATE_FILE`, `EDIT_FILE`, `ASK_QUESTION`, `INVOKE_SUBAGENT`, `RUN_WORKFLOW`, `GENERATE_IMAGE`, `SEARCH_WEB`, `READ_URL_CONTENT`, `SCHEDULE`, `FINISH` | Agents that can read, write files, and ask questions without executing shell commands. |
 | `BuiltinTools.minimal()` | `RUN_COMMAND`, `VIEW_FILE`, `CREATE_FILE`, `EDIT_FILE` | Core software engineering toolset used by `.lightweight()` and small-context models. |
-| `BuiltinTools.file_tools()` | `VIEW_FILE`, `CREATE_FILE`, `EDIT_FILE` | File read, create, and edit operations (the marker set emitted by `policy.workspace_only()`). |
-| `BuiltinTools.all_tools()` | All 15 `BuiltinTools` members (including `ASK_QUESTION` and deprecated tools) | Full tool surface. |
+| `BuiltinTools.file_tools()` | `VIEW_FILE`, `CREATE_FILE`, `EDIT_FILE` | File read, create, and edit operations (the marker set emitted by `policy.workspace_only()`; local workspace containment also validates directory tools, `run_command` working directories, and `run_workflow` script paths). |
+| `BuiltinTools.all_tools()` | All 15 `BuiltinTools` members (including `ASK_QUESTION` and deprecated tools) | Full tool surface when interactive prompts and legacy directory tools are both wanted. |
 | `BuiltinTools.none()` | `[]` (empty list) | Agents limited exclusively to custom Python tools or MCP servers. |
 | `BuiltinTools.deprecated()` | `LIST_DIR`, `SEARCH_DIR`, `FIND_FILE` | Legacy directory tools excluded from `default()`, `read_only()`, and `nondestructive()`. |
 
@@ -90,7 +90,7 @@ config = LocalAgentConfig(
 - Whenever `RUN_COMMAND` or `SCHEDULE` is active, the runtime automatically enables its paired `manage_task` tool (no separate `BuiltinTools` member; off when both are disabled).
 - Keep `VIEW_FILE` enabled alongside `READ_URL_CONTENT` when fetching long pages: the runtime caches large downloaded pages to disk so the agent can inspect sections with `view_file`. `GENERATE_IMAGE` routes to `DEFAULT_IMAGE_GENERATION_MODEL` and writes assets under `app_data_dir`.
 - Sample: `web_tools.py` in the SDK repository.
-- Source: https://antigravity.google/docs/sdk/tools (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/sdk/tools (retrieved 2026-12-26)
 
 ## Related
 

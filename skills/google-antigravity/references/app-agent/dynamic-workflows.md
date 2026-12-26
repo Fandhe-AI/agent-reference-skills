@@ -44,7 +44,7 @@ Choosing between ways to split work across agents:
 
 | Use | When you want |
 | --- | --- |
-| **Orchestrator** | A single conversation where a top-tier planner model (such as `Gemini Neon`, `Gemini Carbon`, `Gemini Argon`, or `Claude Opus 5.5`) plans and reviews while routing routine tool execution to a faster executor model (such as `Gemini Helium` or `Gemini Hydrogen`). |
+| **Orchestrator** | A single conversation where a top-tier planner model (such as `Gemini Neon`, `Gemini Carbon`, or `Claude Opus 5.5`) plans and reviews while routing routine tool execution to a faster executor model (such as `Gemini Helium` or `Gemini Hydrogen`). |
 | **Subagents** | To delegate one task, such as a research question or a build, while you keep working. |
 | **Dynamic Workflows (`/run-workflow`)** | Predictable, scripted control flow: the same check across a list of files or packages, staged steps in sequence, or a reviewer-and-fixer loop where agents return structured results to a script instead of talking to each other. |
 | **`/swarm`** | Peers collaborating on a shared message board to split a feature, bug bash, or investigation and coordinate directly (`@name`). |
@@ -88,7 +88,7 @@ Agents started by a workflow are full agents with their own conversations. They 
 
 If your agents need to coordinate with each other while they work (for example, to agree on interfaces or review each other's diffs on a shared message board), use `/swarm` instead of a workflow.
 
-- Source: https://antigravity.google/docs/dynamic-workflows (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/dynamic-workflows (retrieved 2026-12-26)
 
 ## Related
 

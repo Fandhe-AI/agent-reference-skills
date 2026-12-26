@@ -23,11 +23,12 @@ Launch the App with `--ssh-host=<destination>` to open the SSH dialog from the c
 
 ## Options / Props
 
-| Option | Where agents run | Client | Host setup |
-| --- | --- | --- | --- |
-| **Connect over SSH** | Your remote Linux machine | Antigravity App | None (automatic over OpenSSH) |
-| **Remote Control** | Your own desktop or server | Web browser (antigravity.google.com) | Install and sign in to the App or CLI |
-| **Remote Agents** | Google-managed environment | App, CLI, or web browser | None (attach repos or files) |
+| Option | Where agents run | Client | Network path | Best for |
+| --- | --- | --- | --- | --- |
+| **Connect over SSH** | Your remote 64-bit Linux host | Antigravity App | Managed OpenSSH tunnel | Persistent remote server managed from a desktop window (VS Code Remote - SSH model) |
+| **Web UI (`agy --hub`)** | Local machine, WSL, or remote host | Any web browser | Direct `localhost` or `ssh -L` (no cloud relay) | Visual workspace with zero desktop install, WSL/containers, or non-VS Code editors |
+| **Remote Control** | Your own desktop or server | Antigravity Mobile or browser ([antigravity.google.com](https://antigravity.google.com)) | Encrypted WebRTC / cloud relay | Monitoring or driving your own machine from a phone, tablet, or other laptop |
+| **Remote Agents** | Google-managed environment | App, Mobile, CLI, or browser | Cloud | Background tasks that run even when your local machine is offline |
 
 Close and stop behavior:
 
@@ -92,7 +93,7 @@ Error codes:
 If a background connection fails, click **Show Details** on the `Couldn't connect to <host>` notification. Server logs live in `~/.antigravity-hub-server/data/ls-*.log` on the host. To uninstall, run **Stop SSH Server…** and delete `~/.antigravity-hub-server` on the host (plus `~/.gemini` to delete saved conversations and settings).
 
 - Antigravity's remote SSH server is distinct from Claude Code (anthropic-claude-code-surfaces), OpenAI Codex (openai-codex), and OpenCode (opencode-usage) remote setups.
-- Source: https://antigravity.google/docs/ssh (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/ssh (retrieved 2026-12-26)
 
 ## Related
 

@@ -33,9 +33,9 @@ To control what the subagent can do, click **Antigravity** in the status bar and
 
 - **Local workspaces only**: Because the Chrome DevTools MCP server runs alongside the workspace agent process, `/browser` works in local workspaces where Antigravity IDE and Google Chrome run on the same computer. In Remote-SSH, Dev Containers, or cloud workstation sessions, the remote agent host can't attach to Chrome on your local machine.
 - Once connected to Chrome, the `browser` subagent can navigate pages, click and fill in forms, inspect console messages and network requests, run performance traces and Lighthouse audits, take screenshots, and optionally record page interactions as a WebM video. Because `/browser` shares a single live Chrome connection and your active Chrome profile, run one browser session at a time.
-- Looking for zero-setup built-in browser automation? The built-in side-panel browser, plain-language auto-invocation, parallel browser tabs, live animated cursor, and pause-and-resume sign-in handoff are available exclusively in the Antigravity App (`v2.30.0+`, personal Google Accounts). Antigravity IDE doesn't include a built-in browser and always runs browser tasks in your local Google Chrome when you invoke `/browser`.
+- Looking for zero-setup built-in browser automation? The built-in side-panel browser, plain-language auto-invocation, parallel browser tabs, live animated cursor, and pause-and-resume sign-in handoff are available exclusively in the **Antigravity App** (personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects). Antigravity IDE doesn't include a built-in browser and always runs browser tasks in your local Google Chrome when you invoke `/browser`.
 - The Chrome DevTools MCP server here is started by Antigravity itself; this is unrelated to MCP server configuration in Claude Code (anthropic-claude-code-extend skill), OpenAI Codex (openai-codex skill), or OpenCode (opencode-usage skill).
-- Source: https://antigravity.google/docs/ide/browser (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/ide/browser (retrieved 2026-12-26)
 
 ## Related
 

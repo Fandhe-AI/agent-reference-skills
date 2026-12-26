@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/browser
 
 # Built-in browser: manual use and settings
 
-You can use the Antigravity App's built-in browser on any desktop account to preview local servers, read docs next to your code, and send page context back to the agent; browser settings live in **Settings** > **Browser** (`v2.30.0+`).
+You can use the Antigravity App's built-in browser on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects to preview local servers, read docs next to your code, and send page context back to the agent; browser settings live in **Settings** > **Browser** (`v2.30.0+`).
 
 ## Signature / Usage
 
@@ -45,13 +45,13 @@ Press Cmd + T (macOS) or Ctrl + T (Windows and Linux), or click **New Tab** (**+
 
 ## Notes
 
-- Available on: Antigravity App (manual built-in browser on all desktop accounts, `v2.26.0+`).
+- Available on: Antigravity App, on the accounts listed above. Free-tier or unmanaged Google Workspace accounts without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project don't include the built-in browser.
 - Toolbar controls: **Back**, **Forward**, and **Reload**; the connection security icon in the address bar shows TLS certificate details or **Cookies and site data** > **Clear cookies and site data** for that site (`v2.30.0+`); **Downloads** lists downloaded files; **Add screenshot to conversation** (the camera icon) attaches a snapshot of the visible viewport to your prompt; **Open in external browser**.
 - Comment or quote selected text (`v2.30.0+`): select text on a page and right-click to choose **Comment** or **Quote**. **Comment** (or press C) attaches feedback anchored to the passage and sends it with your next message. **Quote** (or press Cmd + L on macOS / Ctrl + L on Windows and Linux) inserts the selected passage and page URL into your message box.
 - Connect hardware devices (`v2.30.0+`): during manual browsing, sites that use WebUSB, WebHID, or Web Serial display a device picker below the address bar so you can choose a device and click **Connect**.
 - To clear cookies and storage for a specific site, click the security icon in that site's address bar and choose **Cookies and site data** > **Clear cookies and site data**.
 - For matching rules and enterprise domain restrictions, see the Allowlist and denylist page. For IDE browser settings (**Antigravity** > **Open Settings** > **Browser**), see the IDE browser overview.
-- Source: https://antigravity.google/docs/browser (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/browser (retrieved 2026-12-26)
 
 ## Related
 

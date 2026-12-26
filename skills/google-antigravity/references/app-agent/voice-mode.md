@@ -23,6 +23,9 @@ Or press F6. In the Antigravity App, click **Start Voice mode** in the message b
 | What it does | Holds a spoken conversation with the agent. | Types what you say into the message box. | Types what you say into the prompt box. |
 | How to start | App: click **Start Voice mode**. CLI: `/voice live`, or F6. | Click the microphone in the message box, or press Ctrl + M. | `/voice dictate` or `/record`, or press F5. |
 | How the agent answers | Out loud, while its work appears in the conversation. | In writing, after you send the message. | In writing, after you send the prompt. |
+| When to use it | You want to work hands-free, or talk a task through while the agent works. | You want to review and edit a prompt before you send it. | — |
+
+Voice on Antigravity Mobile: two-way real-time **Voice mode** (Gemini Live) is not supported on Antigravity Mobile. Both Android and iOS / iPadOS include a built-in composer voice dictation button, and Android also adds a **Voice run** Quick Settings tile for starting dictated runs from anywhere.
 
 Permission answers by voice:
 
@@ -82,7 +85,7 @@ By default, the agent works quietly and speaks only when it has an answer or nee
 - You can't start voice mode in a subagent's conversation or in a side question.
 - In the CLI, voice mode isn't available in print mode or in sessions with a remote agent.
 - **Start Voice mode** appears only when you can send a message (for example, not when signed out or at your usage limit).
-- Source: https://antigravity.google/docs/voice-mode (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/voice-mode (retrieved 2026-12-26)
 
 ## Related
 

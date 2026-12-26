@@ -56,11 +56,16 @@ Copy and continue the current conversation in a different project:
 - Workspace trust: local projects with repository-level executable customizations run in Restricted Mode until you explicitly trust every folder in the project.
 - Workflows: single folder (create a project with a folder and configure its settings); multiple folders (add all related folders into one project); parallel agents on the same folder (**Local Mode**); isolating concurrent agents (**New Worktree Mode**, separate isolated Git worktrees per session); mixed checkouts and local folders (**New Worktree Mode** spawns a new Git worktree for all active Git checkouts while operating inside the existing non-Git local folders simultaneously).
 
+### Antigravity Mobile
+
+- **Remote**: connect GitHub via in-app OAuth (personal Google Accounts) and pick a repository and branch (**From GitHub repo…**), launch a standalone cloud run without a project (**No project**, or **Empty project** on Android), or continue an existing remote project. Google Drive pickers and persistent project file uploads are configured on desktop or web.
+- **Remote Control hosts**: select a paired desktop, Googlebook, or CLI workstation to browse its local repositories, select **Clone from GitHub…** or **Open Folder…** (including **New Folder**), switch branches, or create an isolated Git worktree. Multi-folder local project definitions and per-project permission overrides are configured on the desktop App and apply when you connect over Remote Control.
+
 ### Antigravity CLI
 
 - If you resume a conversation (on startup using `--conversation=<conv_id>` or during a session using `/resume`), the CLI automatically uses the conversation's associated project.
 - `/fork <project_id>` forks your current conversation and associates the newly created conversation with `<project_id>`.
-- Source: https://antigravity.google/docs/projects (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/projects (retrieved 2026-12-26)
 
 ## Related
 

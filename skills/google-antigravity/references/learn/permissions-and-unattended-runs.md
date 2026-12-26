@@ -44,15 +44,15 @@ agy -p "Check README.md for broken relative file links and list any mismatches."
 
 | Run mode | How long it lasts | Surfaces | Unapproved actions | Best for |
 | --- | --- | --- | --- | --- |
-| **Regular chat** | While you chat | App, CLI, IDE extensions | Pauses and asks | Everyday writing, coding, questions. |
+| **Regular chat** | While you chat | App, CLI, IDE extensions (code editors) | Pauses and asks | Everyday writing, coding, questions. |
 | **[`/goal`](../cli/command-goal.md)** | Until Antigravity verifies the goal is done | App, CLI, IDE extensions | Pauses and asks | Bigger tasks with clear finish lines. |
 | **[`/schedule`](../cli/command-schedule.md)** | One-time timer or repeating schedule while chat stays open | App, CLI, IDE extensions | Current chat rules | Same-day reminders and check-ins. |
-| **[`/automation`](../cli/command-automation.md)** | Survives App restarts; fresh chat each run | App | Blocked automatically | Daily digests and weekly reports. |
+| **[`/automation`](../cli/command-automation.md)** | Survives App restarts and runs in the cloud; fresh chat each run | App, Web | Blocked automatically | Daily digests and weekly reports. |
 | **[`agy -p`](../cli/headless.md)** | One-shot terminal run (no interactive chat); runs once, exits | CLI | Blocked automatically | Scripts and automated checks. |
 
 ## Notes
 
-- Source: https://antigravity.google/docs/learn/permissions-and-unattended-runs (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/learn/permissions-and-unattended-runs (retrieved 2026-12-26)
 - Antigravity permissions and scheduling are separate from the same-named concepts in Claude Code, OpenAI Codex, and OpenCode (see the anthropic-claude-code-admin, anthropic-claude-code-extend, openai-codex, and opencode-usage skills).
 
 ### How the controls stack

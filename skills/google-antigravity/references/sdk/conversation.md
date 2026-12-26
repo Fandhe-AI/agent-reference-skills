@@ -64,7 +64,7 @@ async with Conversation.create(strategy) as conversation:
 | `get_last_structured_output()` | `-> Any \| None` | Parsed structured output from the most recent root `FINISH` step, or `None`. |
 | `history` | `list[types.Step]` | Shallow copy of accumulated steps in arrival order (up to `max_history_size`, default `10_000`). |
 | `clear_history()` | `-> None` | Clears recorded steps, turn indices, compaction indices, and cached turn output without closing the session. |
-| `compaction_indices` | `list[int]` | Positions in `history` of completed `COMPACTION` steps with `depth == 0` (also check `not step.parent_trajectory_id` to restrict to root compactions). |
+| `compaction_indices` | `list[int]` | Positions in `history` of completed `COMPACTION` steps with `depth == 0` (when subagents are active on local sessions, also check `not step.parent_trajectory_id` to restrict to root compactions). |
 | `turn_count` | `int` | Number of `send()` calls recorded in the current history window. |
 | `last_response` | `str` | `content` of the most recent step with `is_complete_response=True`, or `""`. |
 | `last_turn_usage` | `UsageMetadata \| None` | Token usage delta for the most recent turn, or `None` if zero or unavailable. |
@@ -75,7 +75,7 @@ async with Conversation.create(strategy) as conversation:
 | `connection` | `Connection` | Underlying Layer 3 transport. |
 | `is_idle` | `bool` | `True` when no turn is executing. |
 | `wait_for_idle()` | `async -> None` | Blocks until the active turn completes. |
-| `wait_for_wakeup(timeout=300.0)` | `async -> bool` | Delegates to `Connection.wait_for_wakeup(timeout)`; returns `False` immediately on local connections. |
+| `wait_for_wakeup(timeout=300.0)` | `async -> bool` | Delegates to `Connection.wait_for_wakeup(timeout)`. Blocks up to `timeout` seconds on custom `Connection` implementations that support background wakeups (`True` on wakeup, `False` on timeout); returns `False` immediately without blocking on local connections (`LocalAgentConfig`, `LiteRTAgentConfig`, and `LocalOpenAIAgentConfig`). |
 | `cancel()` | `async -> None` | Cancels the turn currently in progress. |
 | `disconnect()` | `async -> None` | Closes the underlying connection transport. |
 
@@ -104,7 +104,7 @@ async with Conversation.create(strategy) as conversation:
 
 - `Conversation.create(strategy)` manages the strategy lifecycle and records history, usage, and compaction indices, while `LocalAgentConfig` and `Agent` add default model and safety-policy wiring, declarative policy validation, bulk hook registration, MCP server bridging, `ToolContext` injection, and `TriggerRunner` startup. Prefer `agent.conversation` unless you manage a `ConnectionStrategy` directly.
 - `Step.usage_metadata` is deprecated because token usage is reported per model invocation. Use `response.usage_metadata`, `conversation.last_turn_usage`, `conversation.total_usage`, or `conversation.trajectory_usages`.
-- Source: https://antigravity.google/docs/sdk/sessions (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/sdk/sessions (retrieved 2026-12-26)
 
 ## Related
 

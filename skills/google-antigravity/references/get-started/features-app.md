@@ -20,6 +20,14 @@ Interface layout is switched in **Settings** > **General** > **Interface Layout*
 
 With a personal Google Account, switch between the **Knowledge Work** layout (focused on conversation, documents, artifacts, and folder outputs) and the **Software Engineering** layout (with Git worktrees, change review, terminals, and subagent cards) in **Settings** > **General** > **Interface Layout** (`v2.30.0+`). Both interface layouts share the same agent, models, permissions, skills, MCP servers, and plugins.
 
+### Left sidebar
+
+The left sidebar groups conversations by status, supports pinning workspaces and conversations, and includes an inline **Plugins** section. Open **Customize Sidebar** to configure **Auto Pin**, sorting, activity filters, and optional badges such as **Pull Requests**. To reorder a focused sidebar row, press Option + Shift + ↑ / ↓ (macOS) or Alt + Shift + ↑ / ↓ (Windows and Linux).
+
+- **Conversation navigator**: in multi-turn conversations, a navigator rail displays turn groups with AI-generated chapter titles so you can jump between sections; after scrolling down, click **Scroll to Top** to return to the start.
+- **Conversation-only revert**: when reverting to an earlier turn, you can revert only the conversation history and keep your workspace file edits.
+- **Prompt deep links**: open the app with a pre-filled prompt using `antigravity://open?prompt=<text>`.
+
 ### Conversations outside of projects
 
 Start quick, one-off conversations outside of any project. These sessions run in a local scratch folder. They have their own settings and permissions in addition to inheriting from global permissions.
@@ -68,7 +76,7 @@ Use the built-in browser to check your running app or read documentation in the 
 - **Navigate and capture**: Use **Back**, **Forward**, **Reload**, **Downloads**, **Add screenshot to conversation**, or **Open in external browser** in the toolbar. Click the connection security icon in the address bar to check certificate details or delete cookies and site data for that site (`v2.30.0+`).
 - **Keep sign-ins separate**: The built-in browser keeps its own cookies and sign-ins per Antigravity account, separate from your Chrome profile. Configure link behavior, download folder, browsing history, and actuation rules in **Settings** > **Browser** (`v2.30.0+`).
 
-To point the agent to part of a page (`v2.30.0+`), select text and right-click to choose **Comment** (or press C) to leave anchored feedback, or **Quote** (or press Cmd + L on macOS, Ctrl + L on Windows and Linux) to insert the selected passage and page URL into your message box. On personal Google Accounts (`v2.30.0+`), the agent can also drive the built-in browser directly across single or parallel tabs. On business and enterprise accounts, `/browser` connects to Google Chrome.
+To point the agent to part of a page (`v2.30.0+`), select text and right-click to choose **Comment** (or press C) to leave anchored feedback, or **Quote** (or press Cmd + L on macOS, Ctrl + L on Windows and Linux) to insert the selected passage and page URL into your message box. On personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects, the agent can also drive the built-in browser directly across single or parallel tabs: ask in plain language or run `/browser`. Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) don't include the built-in browser and connect `/browser` to local Google Chrome instead.
 
 ### PDF viewer
 
@@ -94,7 +102,7 @@ The Antigravity App provides a Git-native **Review** pane for the changes in you
 ## Notes
 
 - Antigravity App automations, MCP Apps and plugins are Antigravity's own mechanisms; they are separate from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex) and OpenCode (opencode-usage) features of similar names.
-- Source: https://antigravity.google/docs/features#antigravity-app-features (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/features#antigravity-app-features (retrieved 2026-12-26)
 
 ## Related
 

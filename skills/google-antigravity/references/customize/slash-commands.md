@@ -121,12 +121,13 @@ disable-slash-command: true
 
 ## Notes
 
+- In Antigravity Mobile (Android, iOS, and iPadOS), the `/` menu surfaces available slash commands, installed skills, workflows, and, on paired Remote Control sessions, MCP prompts from your active Cloud or host environment.
 - Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse, JetBrains, Android Studio, Zed, Xcode), Antigravity IDE. Type `/` in the prompt box of the App, Mobile, or the CLI to open the command menu and keep typing to filter. "IDE extensions" means VS Code, Visual Studio, and Eclipse unless noted; the standalone Antigravity IDE has the same commands as the VS Code extension.
 - To turn the `/grill-me` interview into a plan, use both: `/plan /grill-me <task>`.
 - To choose between `/boost`, `/swarm`, and `/teamwork`, see the Swarm page section "Choose between Swarm, Teamwork, Boost, and subagents" (https://antigravity.google/docs/swarm#choose-between-swarm-teamwork-boost-and-subagents); orchestration details are in subagent-lifecycle-and-orchestration.md.
 - User, workspace, and installed plugin skills appear in the `/` menu as `/<skill-name>` (plugin skills have no `/<plugin>:<skill>` prefix) and can't override built-in system commands or `/plugin` (see skill-locations.md). For keyboard shortcuts, CLI launch flags, and every CLI slash command see the cheat sheet and CLI reference (cli/reference-slash-commands.md).
 - Antigravity slash commands are specific to this product and differ from the slash commands of Claude Code (anthropic-claude-code), OpenAI Codex (openai-codex), OpenCode (opencode-usage), and Gemini CLI (google-gemini-cli).
-- Source: https://antigravity.google/docs/slash-commands (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/slash-commands (retrieved 2026-12-26)
 
 ## Related
 

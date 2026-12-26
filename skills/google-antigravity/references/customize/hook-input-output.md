@@ -157,13 +157,13 @@ Common input fields (all hooks, on `stdin`):
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `overwriteResult` | string | **Optional.** Replaces the tool output before the agent sees it, for example to redact a secret. Set it to `""` to remove the output entirely. If several hooks match the same tool call, the last hook that sets this field wins. App `v2.38.0+`, CLI `v1.5.21+`. |
+| `overwriteResult` | string | **Optional.** Replaces the tool output before the agent sees it, for example to redact a secret. Set it to `""` to remove the output entirely. If several `PostToolUse` hooks match the same tool call, each one receives the current output and the last hook that sets this field wins. App `v2.38.0+`, CLI `v1.5.21+`. |
 
 ## Notes
 
 - `SessionStart` fires once when a new conversation session starts, before the first model invocation. `PreToolUse` fires before a tool is executed. `PostToolUse` fires after a tool completes; return an empty JSON object `{}` to leave the tool output unchanged.
 - Hook definitions are documented in hooks.md; the `PreToolUse` / `PostToolUse` matcher and tool list is in hook-matchers-and-tools.md.
-- Source: https://antigravity.google/docs/hooks (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/hooks (retrieved 2026-12-26)
 
 ## Related
 

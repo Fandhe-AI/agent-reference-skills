@@ -41,9 +41,9 @@ Run a smoke check anytime you edit the game:
 | Requirement | Details |
 | --- | --- |
 | **Format** | Single `/plan` starter prompt + review + targeted `/browser` smoke check |
-| **Antigravity surface** | Antigravity App (`v2.30.0+` for the built-in browser) or Antigravity CLI (`agy`) |
+| **Antigravity surface** | Antigravity App or Antigravity CLI (`agy`) |
 | **Local tools** | Node.js `20.19+` (for built-in `http`, `node --test`, and Server-Sent Events, plus `npx` for CLI `/browser`). Zero external npm packages or API keys required. |
-| **Browser backend** | Built-in browser on personal App accounts (`v2.30.0+`). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and business or enterprise accounts. |
+| **Browser backend** | Built-in browser on eligible App accounts (personal, Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, and Google Cloud pay-as-you-go). Local Google Chrome `v144+` with `chrome://inspect/#remote-debugging` turned on for CLI and free-tier or unmanaged Workspace accounts. |
 | **MCP or plugins** | None. Everything works out of the box with no external services. |
 
 ### What to check before approving the plan
@@ -56,9 +56,9 @@ Run a smoke check anytime you edit the game:
 
 ## Notes
 
-- Source: https://antigravity.google/docs/learn/build-live-bouncing-ball-odds-game (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/learn/build-live-bouncing-ball-odds-game (retrieved 2026-12-26)
 - `/plan` is available on all plans in the Antigravity App, Antigravity CLI, and Antigravity IDE. The build runs in a single thread on any model, including **Gemini 4 Hydrogen (`Medium`)** on all plans, or **Orchestrator** on paid Google AI Pro, Google AI Ultra, and Gemini Enterprise plans. The Orchestrator page also lists Gemini Team plans and Google Workspace pay-as-you-go; see [Orchestrator](../get-started/orchestrator.md).
-- In the CLI and on business or enterprise accounts, `/browser` connects to local Google Chrome `v144+`; turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
+- In the CLI and on free-tier or unmanaged Google Workspace accounts, `/browser` connects to local Google Chrome `v144+`; turn on `chrome://inspect/#remote-debugging` first (and keep `npx` on your `PATH` in the CLI).
 - The guide draws clean-room inspiration from the bouncemarket project (https://bouncemarket.minhanhday.com/).
 - Antigravity `/plan` and `/browser` are separate from the planning and browser features of Claude Code, OpenAI Codex, and OpenCode (see the anthropic-claude-code, openai-codex, and opencode-usage skills).
 
@@ -105,7 +105,7 @@ Add a toggleable 3-Ball Drop mode where three color-coded balls drop at once, li
 
 - **Site approval prompt for `127.0.0.1:3000`**: under **Default**, **Auto**, or **Request Review**, `/browser` asks **Allow executing actions on this URL?**. Choose **Yes, allow `127.0.0.1:3000` in this conversation**. (App `v2.39.0+` has no separate **Default** preset; it is part of **Request Review**. See [App permissions](../customize/permissions.md).)
 - **Port `3000` is already in use**: the verification server from the build step may still be running. Open `http://127.0.0.1:3000` directly, ask Antigravity to restart BounceOdds on another port, or run `PORT=3001 npm start` from the terminal.
-- **CLI or enterprise `/browser` cannot connect**: open local Google Chrome (`v144+`), go to `chrome://inspect/#remote-debugging`, turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
+- **CLI or Chrome `/browser` cannot connect**: open local Google Chrome (`v144+`), go to `chrome://inspect/#remote-debugging`, turn on **Allow remote debugging for this browser instance**, then click **Allow** within 60 seconds when prompted.
 - **No live odds updates after opening the page**: confirm the local server is still listening, and hard-refresh the browser tab so the EventSource stream reconnects.
 
 ## Related

@@ -8,7 +8,7 @@ The agent can open web pages, interact with your running application, inspect co
 
 ## Signature / Usage
 
-In the Antigravity App with a personal Google Account (`v2.30.0+`), describe what you want verified and the main agent starts a `browser` subagent automatically in the built-in browser:
+In the Antigravity App, when signed in with a personal Google Account, a Google Workspace pay-as-you-go, Gemini Team, or Gemini Enterprise plan (with **Browser access** enabled), or a connected Google Cloud pay-as-you-go project, you don't need to set up Chrome or type a slash command first: describe what you want verified and the main agent starts a `browser` subagent automatically in the built-in browser:
 
 ```prompt
 Playtest Annual billing with promo code LAUNCH15 on http://localhost:5174/checkout, fix any bug you hit, and verify the updated total in the browser.
@@ -28,7 +28,17 @@ In the Antigravity CLI, after connecting Chrome, run `/browser` followed by the 
 
 ## Options / Props
 
-| Capability | Antigravity App (built-in browser, personal accounts `v2.30.0+`) | Antigravity CLI & App business/enterprise (`/browser`) | Antigravity IDE `v2.6.0+` & VS Code `v1.9.0+` (IDE browser) |
+### Availability by surface or mode
+
+| Surface or mode | Availability |
+| --- | --- |
+| **Built-in browser and browser agent** _(Antigravity App)_ | Available on macOS, Windows, and Linux with zero external browser setup for **personal Google Accounts** (Free, Plus, Google AI Pro, Google AI Ultra), **Google Workspace pay-as-you-go** and **Gemini Team plans** (`v2.40.0+`, enabled by default unless turned off by your administrator), **Gemini Enterprise** (`v2.41.0+`, when **Browser access** is enabled by your administrator), and unmanaged **Google Cloud pay-as-you-go** projects (`v2.41.0+`). Unavailable on free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) and SSH windows. For cloud runs, see Remote Agents. |
+| **Chrome DevTools subagent** (`/browser`) | Available in **Antigravity CLI**, on free-tier or unmanaged Google Workspace accounts and older **Antigravity App** builds (unless disabled by your administrator), and in local workspaces in **Antigravity IDE** and the **Google Antigravity VS Code extension**. |
+| **Antigravity Mobile** _(Android, iOS, iPadOS)_ | Tap **Watch live** on running `browser` cards (Cloud and Remote Control); tap **Take control** / **Hand back** (Android) or **Take Control** / **Hand Back** (iOS/iPadOS) on paired Remote Control hosts to interact or sign in. |
+
+### Compare browser modes
+
+| Capability | Antigravity App (built-in browser, eligible accounts) | Antigravity CLI and App Chrome fallback (`/browser`) | Antigravity IDE `v2.6.0+` & VS Code `v1.9.0+` (IDE browser) |
 | --- | --- | --- | --- |
 | **Browser engine & setup** | Built-in side-panel browser (zero external browser or Node.js setup) | Local Google Chrome (`v144+`) via Chrome DevTools MCP (`npx` / Node.js in CLI; bundled runtime in App) | Local Google Chrome (`v144+`) via Chrome DevTools MCP (`npx` / Node.js; local workspaces) |
 | **How to start** | Plain-language prompts (auto-invoked) or `/browser <task>` | `/browser <task>` | `/browser <task>` |
@@ -43,9 +53,10 @@ In the Antigravity CLI, after connecting Chrome, run `/browser` followed by the 
 
 ### Availability across surfaces and accounts
 
-- Built-in browser agent (Antigravity App `v2.30.0+`): rolling out on macOS, Windows, and Linux for personal Google Accounts across Free, Plus, Google AI Pro, and Google AI Ultra plans. No separate browser install or setup is required. Not yet available for business or enterprise accounts or SSH workspace windows. For browser automation inside remote environments, see Remote Agents.
-- Chrome DevTools browser subagent (`/browser`): available in the Antigravity CLI, on business and enterprise accounts in the Antigravity App (unless disabled by your administrator), and in local workspaces in the Antigravity IDE (`v2.6.0+`, and the Google Antigravity VS Code extension `v1.9.0+`). The manual built-in browser side panel is available on all desktop Antigravity App accounts (`v2.26.0+`).
-- Check which browser backend is active: open **Settings** > **Browser** and look under **Browser Actuation Rules**. When the built-in browser agent is active, it displays "It runs in the built-in browser, so no separate browser install is needed." On business and enterprise accounts, if the rollout hasn't reached your personal account yet, or on a version earlier than `v2.30.0`, it displays "Requires Google Chrome", and typing `/browser` connects to your local Google Chrome with remote debugging turned on.
+- Which accounts and builds get the built-in browser agent, the Chrome DevTools subagent, and Antigravity Mobile controls is listed in the **Surface or mode** table above.
+- The manual built-in browser is available in the Antigravity App on personal Google Accounts, Google Workspace pay-as-you-go, Gemini Team, and Gemini Enterprise plans (with **Browser access** enabled), and connected Google Cloud pay-as-you-go projects. Free-tier or unmanaged Google Workspace accounts without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project don't include the built-in browser.
+- Antigravity IDE doesn't include a built-in browser and always runs browser tasks in your local Google Chrome when you invoke `/browser`. In the IDE and the VS Code extension, plain-language prompts don't auto-launch the browser subagent.
+- Check which browser backend is active: open **Settings** > **Browser** and look under **Browser Actuation Rules**. Accounts with the built-in browser active show "It runs in the built-in browser, so no separate browser install is needed." Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) or older App builds show "Requires Google Chrome", and `/browser` connects to local Chrome. If your organization administrator disables **Browser access**, both the built-in browser and `/browser` are unavailable and **Settings** > **Browser** shows an administrator notice.
 - For quick questions answered by static documentation text, the agent reads pages directly without opening a browser tab. It delegates to the `browser` subagent when a task needs live rendering, clicks or form input, responsive layout checks, visual screenshots, console or network inspection, or pages where you're signed in.
 
 ### Model usage
@@ -77,7 +88,11 @@ The built-in browser lives in the side panel next to your conversation.
 - Stop and take over: click the red **Stop** button at the bottom of any agent-controlled tab to halt that browser subagent immediately and return the tab to your manual control (**Browser: you took over**). Stopping the main conversation also stops its active browser subagents.
 - Sign in and resume: the built-in browser keeps an isolated, persistent cookie profile for each account you sign in with in Antigravity, separate from your Chrome profile. When a task hits Google Sign-In, a third-party OAuth or SSO provider (such as Microsoft, Apple, Okta, or Auth0), multi-factor authentication, a passkey prompt, or a CAPTCHA, the agent leaves the login page open in the tab, pauses, and asks you to finish signing in. Sign in directly in that tab, then reply in the conversation (for example, `Signed in, continue`) and the browser subagent reclaims the authenticated tab and picks up where it stopped.
 
-- Source: https://antigravity.google/docs/browser (retrieved 2026-12-23)
+### Antigravity IDE browser recordings
+
+When the `/browser` subagent interacts with a page, such as clicking, typing, or filling in a form, Antigravity IDE can record those actions as a WebM video. Recording isn't guaranteed: sessions that only open pages or take screenshots don't produce a recording, and a session that interacts with a page might not produce one either. A produced recording is saved as `recording.webm` in the browser subagent's artifacts after the subagent finishes.
+
+- Source: https://antigravity.google/docs/browser (retrieved 2026-12-26)
 
 ## Related
 

@@ -41,12 +41,14 @@ Once you exhaust the baseline quota for a particular model, credit usage is cont
 
 ### Check your usage and quota
 
-- **App (Desktop)**: **Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_, or **Model selector** > **View Usage** (also on Antigravity Web).
-- **VS Code, Visual Studio, and Eclipse extensions**: **Model selector** > **View Usage** in the chat panel, or **Antigravity Settings** > **Usage**.
+- **App (Desktop)**: **Settings** > **Usage** _(labeled **Models & Usage** or **Models** in earlier releases)_, or **Model selector** > **View Usage** (also on Antigravity Web), or the opt-in **Context and quota indicator** (**Settings** > **Appearance** > **Advanced Settings** > **Chat Layout**; the composer context and quota ring isn't available in cloud sessions).
+- **VS Code, Visual Studio, and Eclipse extensions**: **Model selector** > **View Usage** in the chat panel, or **Antigravity Settings** > **Usage**, or the opt-in **Context and quota indicator**.
 - **CLI**: `/usage` (alias `/quota`) in an interactive session, or `agy usage` (`--json`) from your shell.
 - **ACP editors (JetBrains IDEs, Android Studio, Zed, Xcode)**: `/usage` in the chat panel.
 - **Antigravity Mobile**: **Settings** > **Usage** (eligible personal accounts).
-- **Gemini Enterprise and Google Cloud accounts**: per-model quota bars are hidden by default; administrators monitor usage in the Gemini Admin Console or Google Cloud Billing. Quota meters and `agy usage` don't apply to conversations that use a personal Gemini API key.
+- **Gemini Enterprise and Google Cloud accounts**: per-model quota bars are hidden by default, and the composer indicator shows context window usage only (**Context window indicator**); administrators monitor Gemini Enterprise usage in the Gemini Admin Console (**Usage & spend**) or Google Cloud Billing, and Google Cloud project pay-as-you-go usage in Cloud Billing.
+- **Gemini Team plans and Google Workspace pay-as-you-go**: team members check their per-user 5-hour and weekly Gemini quota in **Settings** > **Usage**, **Model selector** > **View Usage**, or CLI `/usage`; Workspace pay-as-you-go displays pay-as-you-go status cards instead of personal quota bars. Administrators track organization usage and prepaid credits under **Usage & spend** in the Gemini Admin Console.
+- **Personal Gemini API key**: quota meters and `agy usage` don't apply to conversations that use a personal Gemini API key.
 
 ### Bring your own Gemini API key
 
@@ -68,7 +70,7 @@ Individual Google AI plans do not support the following options:
 ## Notes
 
 - "AI credits" here are Google One AI credits for Antigravity; they are unrelated to API credits of Claude Code, OpenAI Codex or OpenCode.
-- Source: https://antigravity.google/docs/plans (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/plans (retrieved 2026-12-26)
 
 ## Related
 

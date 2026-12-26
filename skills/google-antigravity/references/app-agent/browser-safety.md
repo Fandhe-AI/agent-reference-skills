@@ -25,7 +25,7 @@ localhost
 
 ## Notes
 
-- Available on: Antigravity App built-in browser (personal accounts `v2.30.0+`); Chrome-based `/browser` behavior is described in the browser-use page.
+- Available on: Antigravity App built-in browser on eligible accounts (see the **Surface or mode** table in the browser-use page); Chrome-based `/browser` behavior is described in the browser-use page.
 - Per-port `localhost` isolation: loopback addresses (`localhost`, `127.0.0.1`, `[::1]`) are isolated by port; approving `localhost:3000` doesn't grant access to `localhost:8080`.
 - Sensitive Google subdomains: sensitive Google properties, such as `mail.google.com`, `docs.google.com`, `drive.google.com`, `calendar.google.com`, `chat.google.com`, and `console.cloud.google.com`, are never covered by a general `google.com` or `cloud.google.com` grant and always require their own explicit rule.
 - Approved downloads save to your configured **Download Location**, appear with an **Agent** badge in the **Downloads** drawer (**Show in folder** only, so agent downloads cannot be launched with a click).
@@ -34,7 +34,7 @@ localhost
   - No credential, payment, or CAPTCHA entry: identity provider pages (`accounts.google.com`, `myaccount.google.com`, Microsoft, Apple, Okta, Auth0) and payment processors (such as Stripe, PayPal, Adyen, Braintree, and Google Pay) are blocked from agent actuation. Payment, sign-in, and unapproved cross-origin iframes are automatically masked out of screenshots and snapshots before reaching the model.
   - Isolated browser actions and scrubbed logs: in the built-in browser, the subagent acts through structured browser actions inside an isolated worker with no workspace/shell tools and no arbitrary in-page JavaScript evaluation, and network diagnostics strip cookies, `Authorization` headers, and OAuth/JWT tokens.
   - No fullscreen, pointer lock, or local-network hijacks: agent-controlled pages cannot enter fullscreen, lock your mouse pointer or keyboard (`v2.31.0+`), redirect external sites to `localhost` or private LAN IPs, or reach cloud metadata and link-local addresses.
-- Source: https://antigravity.google/docs/browser (retrieved 2026-12-23); covers only the permissions and safety guardrails section
+- Source: https://antigravity.google/docs/browser (retrieved 2026-12-26); covers only the permissions and safety guardrails section
 
 ## Related
 
