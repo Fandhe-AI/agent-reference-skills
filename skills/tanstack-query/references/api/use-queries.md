@@ -37,7 +37,7 @@ An array of query results in the same order as the input `queries`. When `combin
 - `placeholderData` behaves differently than in `useQuery` since query count can vary per render
 - The `combine` function re-executes only when it changes referentially or query results update; wrap in `useCallback` to prevent unnecessary reruns
 - TypeScript limitation: inline `select` parameters default to `unknown`; use explicit type annotations or the `queryOptions` helper
-- 5.108.10 fixes a case where `useQueries` could stay in a loading state after all requests finished, which could happen when `combine` first read a query's `isFetching` flag after another query finished loading ([query-core CHANGELOG](https://raw.githubusercontent.com/TanStack/query/release-2026-12-25-1857/packages/query-core/CHANGELOG.md))
+- 5.108.10 fixes `useQueries` staying in a loading state after all requests finished, in the case where `combine` first read a query's `isFetching` flag after another query had finished loading ([query-core CHANGELOG](https://raw.githubusercontent.com/TanStack/query/release-2026-12-25-1857/packages/query-core/CHANGELOG.md))
 
 ## Related
 
