@@ -703,7 +703,7 @@ def license_problems(d, name):
            for f in glob.glob(os.path.join(d, 'references', g_, '**', '*.md'), recursive=True)]
     if PREV_LIC_DRAFT is None or any(m_ in t_ for t_ in gen for m_ in (MODEL_PIN, 'botocore 1.45.8')):
         draft, ver = LIC_DRAFT, '1.45.8'
-    elif any(m_ in t_ for t_ in gen for m_ in (PREV_MODEL_PIN, 'botocore 1.45.7', 'retrieved 2026-12-23')):
+    elif any(m_ in t_ for t_ in gen for m_ in (PREV_MODEL_PIN, 'botocore 1.45.7', 'retrieved 2026-12-23', 'retrieved 2026-12-26')):
         draft, ver = PREV_LIC_DRAFT, '1.45.7'
     else:
         # --prev2-license-draft が無ければ直前の草案と比べ、一致しなければ指摘になる
