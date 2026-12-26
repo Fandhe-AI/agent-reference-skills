@@ -76,7 +76,7 @@ export UPSTASH_NO_AGENT_HINTS=1
 upstash login
 ```
 
-認証情報は `~/.config/upstash/config.json` に保存される。Developer API key は Upstash Console の Account → API Keys で取得する。
+認証情報は `~/.config/upstash/config.json` に保存される。1.9.1 以降、「認証情報が無効」の表示は 401 のときだけで、403 を含むそれ以外の失敗は拒否された理由を表示する。Developer API key は Upstash Console の Account → API Keys で取得する。
 
 ## 環境変数による認証
 
@@ -247,4 +247,5 @@ upstash redis list | jq '.[].database_id'
 - Source: https://github.com/upstash/cli/releases (v1.6.0: blob `--write-env` / `--cors` validation and `redis backup enable-daily` / `disable-daily` send PATCH; v1.7.0: `redis create-branch`; checked 2026-11-14)
 - Source: https://github.com/upstash/cli/releases (v1.8.0: `DX-3314: remove the start-redis command`, 2026-11-20; v1.9.0: `Restore the start-redis command`, 2026-12-15; checked 2026-12-24)
 - Source: https://github.com/upstash/cli/blob/v1.9.0/README.md (`start-redis`、create 後の skill 導入、setup 案内の抑止; fetched 2026-12-24)
+- Source: https://github.com/upstash/cli/releases/tag/v1.9.1 (login の 403 で拒否理由を表示; checked 2026-12-26)
 - History: `start-redis` は 1.8.0 でのみ削除され、1.9.0 で復活した

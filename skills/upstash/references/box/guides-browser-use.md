@@ -77,6 +77,7 @@ asyncio.run(main())
 - Run `setup.py` once: each run creates a new box with its own daily schedule
 - Delete the box with `box.delete()` when no longer needed
 - Source: https://upstash.com/docs/box/guides/browser-use (fetched 2026-11-14; no version pin on the site).
+- Source inconsistency: the official example uses `ChatAnthropic(model="claude-sonnet-4-5")`; the `@upstash/box` 0.8.4 release notes say Anthropic retired Claude Sonnet 4.5 on 2026-11-30, so replace it with a current model (Source: https://github.com/upstash/box/releases/tag/%40upstash%2Fbox%400.8.4, checked 2026-12-26)
 
 ## Related
 

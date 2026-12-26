@@ -55,7 +55,15 @@ docker run -p 8080:8080 public.ecr.aws/upstash/qstash:latest qstash dev
 ./qstash dev
 ```
 
-バイナリは https://artifacts.upstash.com/#qstash/versions/ から取得する。
+バイナリは [GitHub の最新リリース](https://github.com/upstash/qstash-cli/releases/latest) の **Download Binaries** から取得する。版を指定する場合の URL の例（`2.44.2`、Linux AMD64）:
+
+```text
+https://artifacts.upstash.com/qstash/versions/2.44.2/qstash-server_2.44.2_linux_amd64.tar.gz
+```
+
+版（先頭の `v` なし、2 か所）、OS（`linux` / `darwin` / `windows`）、アーキテクチャ（`amd64` / `arm64`）を置き換える。Windows のアーカイブは `.tar.gz` ではなく `.zip`。
+
+Source: https://upstash.com/docs/qstash/howto/local-development （取得日 2026-12-26、upstash/docs `5efb269`）
 
 ## ローカルサーバー向けの環境変数
 
