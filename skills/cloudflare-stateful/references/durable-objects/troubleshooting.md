@@ -32,14 +32,14 @@ const doStub = env.ErrorThrowingObject.getByName(userId);
 
 - `wrangler tail` shows a live feed of console and exception logs for both Worker and Durable Object requests, after `npx wrangler deploy`. `wrangler dev` is also available. Command details are in the cloudflare-wrangler skill.
 - "No event handlers were registered. This script does nothing.": check that `main` (and `dir`) in the Wrangler configuration point to the file with your Worker code, with the `.mjs` extension if using ES modules syntax in a `.js` file.
-- "Cannot apply `--delete-class` migration to class ... without also removing the binding that references it": this message comes from the legacy `--delete-class` / migrations flow; remove the corresponding binding under `durable_objects` before applying again. For current class deletion see the exports page.
+- "Cannot apply `--delete-class` migration to class <ClassName> without also removing the binding that references it": you may get this when you deploy a delete-class migration (`deleted_classes`) with `npx wrangler deploy`. Remove the corresponding binding from `durable_objects.bindings` in your Wrangler configuration file, then run `npx wrangler deploy` again. For current class deletion see the exports page.
 - Overload: one object cannot do more work than a single thread allows. Do less work per request or split requests among more objects. Overload errors have an `.overloaded` property, used to avoid retrying them.
 - Stub creation rate limit: lookups are usually cached, so retrying after a short wait for recently accessed objects is safe; spread lookups across requests.
 - Code-update reset: "reset" refers to in-memory state only; data persisted with `ctx.storage` is unaffected. Make operations retryable and persist important state. Applies to `immediate` strategies and `deferred` ones reaching `max_delay`.
 - Storage timeout: in objects with many key-value pairs `deleteAll()` can exceed the time limit; each call makes progress and it is safe to retry until it succeeds.
 - Concurrent storage operations: back off, and use the multi-key `get(keys)` instead of many single `get(key)` calls.
 - Spending cap: held alarms older than seven days are deleted; see the spend-management page.
-- Source: https://developers.cloudflare.com/durable-objects/observability/troubleshooting/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14)
+- Source: https://developers.cloudflare.com/durable-objects/observability/troubleshooting/index.md (cloudflare-docs production 34d908a, fetched 2026-11-14; the delete-class entry follows production f49b5fc50, fetched 2026-12-26)
 
 ## Related
 

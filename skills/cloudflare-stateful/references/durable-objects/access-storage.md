@@ -138,7 +138,7 @@ for (let row of cursor) {
 - Typed results: providing a type parameter does not validate the result; properties missing from your type are silently dropped in TypeScript.
 - Indexes reduce rows read but add at least one row written when updating an indexed column.
 - SQL in Durable Objects vs D1: D1 is a managed database accessed over the network (HTTP API, schema management, import/export, query insights, Smart Placement); SQLite in Durable Objects is a lower-level compute-with-storage block that is Workers-only and requires a front-end Worker plus the object, colocated with the database. SQL query pricing and limits are intended to be identical. D1, KV and R2 are covered by the cloudflare-storage skill; Drizzle ORM for Durable Object SQLite is in the drizzle skill.
-- Storage billing for SQLite-backed objects was scheduled for January 2026 (target January 7, 2026, no earlier). New KV-backed namespaces are no longer supported for accounts without an existing one.
+- Storage billing: on Workers Paid, SQLite rows read, rows written, and stored data are billed after included usage; Workers Free has separate storage limits (see [Pricing](./pricing.md#sqlite-storage-backend); note from cloudflare-docs production f49b5fc50, fetched 2026-12-26). New KV-backed namespaces are no longer supported for accounts without an existing one.
 
 ## Related
 

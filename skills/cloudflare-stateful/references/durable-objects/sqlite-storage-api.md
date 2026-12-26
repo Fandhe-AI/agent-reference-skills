@@ -189,7 +189,7 @@ await ctx.storage.onNextSessionRestoreBookmark(bookmark);
 - `PRAGMA user_version` is not supported. Track your schema version in a SQL table or the synchronous KV API instead; see [rules-of-durable-objects.md](./rules-of-durable-objects.md) before changing stored schemas.
 - **Recovery changes the live object**: the bookmark API restores the same Durable Object in place. It does not export a backup or restore another object. Restoring a bookmark replaces the stored state, so changes made after that bookmark are absent from the restored state.
 - SQL API is only allowed on SQLite-backed classes and errors on KV-backed classes. KV API methods on SQLite-backed objects store data in a hidden table `__cf_kv`, visible when listing tables but not accessible via SQL.
-- Cloudflare recommends SQLite for all new namespaces; creating new KV-backed namespaces is no longer supported for accounts without an existing KV-backed namespace. SQLite storage billing was scheduled for January 2026 (target January 7, 2026, no earlier); see the pricing page.
+- Cloudflare recommends SQLite for all new namespaces; creating new KV-backed namespaces is no longer supported for accounts without an existing KV-backed namespace. On Workers Paid, SQLite rows read, rows written, and stored data are billed after included usage; Workers Free has separate storage limits (see [Pricing](./pricing.md)).
 - Cursors held across an `await` have no snapshot isolation: fully consume them synchronously (`.toArray()`) before the next `await`.
 - Numeric columns are subject to JavaScript's 52-bit number precision; large `int64` values can lose precision.
 - Every row update of an index counts as an additional row written; writes to SQLite virtual tables also count. Supported extensions include FTS5 (including `fts5vocab`), JSON, and math functions.
@@ -204,7 +204,7 @@ cf durable-objects export --worker <WORKER_NAME> --class <CLASS_NAME> --name <OB
 ```
 
   Options: `--output <FILE>` (`-o`) sets the output path; `--id <OBJECT_ID>` exports by 64-character hex ID instead of `--name` (cannot be combined with `--name` or `--jurisdiction`); `--jurisdiction <JURISDICTION>` (`eu`, `fedramp`, `us`, `none`; default `none`) applies to an object selected with `--name` (cannot be combined with `--id`); `--namespace-id <NAMESPACE_ID>` targets a namespace by ID instead of `--worker` and `--class` (cannot be combined with either).
-- Source: https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24; the storage billing note follows production f49b5fc50, fetched 2026-12-26)
 - Using Drizzle ORM on top of Durable Object SQLite is covered by the drizzle skill; D1, Workers KV and R2 are covered by cloudflare-storage.
 
 ## Related

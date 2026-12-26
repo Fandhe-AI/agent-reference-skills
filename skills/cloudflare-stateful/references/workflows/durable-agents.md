@@ -168,7 +168,7 @@ export class ResearchWorkflow extends AgentWorkflow<ResearchAgent, Params> {
 				{ retries: { limit: 3, delay: "10 seconds", backoff: "exponential" } },
 				async () => {
 					const msg = await client.messages.create({
-						model: "claude-sonnet-4-5-20250929",
+						model: "claude-sonnet-5-6",
 						max_tokens: 4096,
 						tools: toolDefinitions,
 						messages,
@@ -531,7 +531,7 @@ function ResearchUI({ userId, token }: { userId: string; token: string }) {
 - `this.reportProgress()` and `this.broadcastToClients()` are non-durable; `step.reportComplete()` is durable. `AgentWorkflow` is from the Agents SDK (`agents/workflows`), which is covered by the cloudflare-agents skill (agent-class, run-workflows; https://developers.cloudflare.com/agents/).
 - The Agent is a Durable Object (hence the `durable_objects` binding and SQLite migration); see [overview.md](../durable-objects/overview.md) for Durable Objects. Agent class names become kebab-case in URLs (`ResearchAgent` becomes `research-agent`).
 - Keyless authentication for production: to avoid storing a static Anthropic API key, configure an Anthropic federated credential binding (`federated_credentials`, https://developers.cloudflare.com/workers/configuration/federated-credentials/anthropic/) and pass `apiKey: "binding"` with `fetch: (url, init) => this.env.CLAUDE.fetch(url, init)` to `new Anthropic(...)`.
-- The LLM model ID in the example is the official value and may be retired; pick a current model from your provider. The same pattern works with any LLM SDK.
+- The LLM model ID in the example is the official value and may be retired later; pick a current model from your provider. The same pattern works with any LLM SDK.
 - The quick-start template: `npm create cloudflare@latest -- --template cloudflare/docs-examples/workflows/durableAgent` (uses AI Gateway).
 - `tools.map(({ run, ...rest }) => rest)` leaves `run` unused, as in the official sample.
 - Cloudflare CLI (`cf`) path: create the project with `cf init durable-ai-agent`, declare `ResearchAgent: exports.durableObject({ storage: "sqlite" })` and `ResearchWorkflow: exports.workflow({ name: "research-workflow" })` under `worker.exports` and the matching `bindings.durableObject()` / `bindings.workflow()` entries plus `ANTHROPIC_API_KEY: bindings.secret()` under `worker.env` in `cloudflare.config.ts`, and generate types with `cf workers types`. Run locally with `cf dev` (default `http://localhost:5173`); deploy with `cf deploy --secrets-file .env` so the secret is uploaded during deployment; inspect runs with `cf workflows instances get <INSTANCE_ID> --workflow-name research-workflow`.
@@ -541,7 +541,7 @@ cf init durable-ai-agent
 cf deploy --secrets-file .env
 cf workflows instances get <INSTANCE_ID> --workflow-name research-workflow
 ```
-- Source: https://developers.cloudflare.com/workflows/get-started/durable-agents/index.md (cloudflare-docs production 71961e3c3, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/workflows/get-started/durable-agents/index.md (cloudflare-docs production f49b5fc50, fetched 2026-12-26)
 
 ## Related
 
