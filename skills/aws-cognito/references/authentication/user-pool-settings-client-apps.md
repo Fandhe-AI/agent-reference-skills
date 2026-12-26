@@ -12,8 +12,6 @@ You can create multiple apps for a user pool. An app client might be linked to t
 
 You can apply settings for the following user pool features at the app client level:
 
-1. [Analytics](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-pinpoint-integration.html)
-
 1. [Managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) IdPs, grant types, callback URLs, and customization
 
 1. [Resource servers and custom scopes](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html)
@@ -331,7 +329,7 @@ AWS API: [DeleteUserPoolClient](https://docs.aws.amazon.com/cognito-user-identit
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.md; retrieved 2026-12-26; guide Document history latest entry 2026-12-14)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Omitted: the "AWS CLI" block of "Creating an app client" that shows a note and the `--callback-urls` / `--logout-urls` example, because the shell removes the quotes inside `"["https://example.com"]"`, so the value does not reach the CLI as the JSON string array that the note asks for.

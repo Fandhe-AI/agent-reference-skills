@@ -232,7 +232,7 @@ The identity and access tokens appear as parameters appended to your redirect UR
 The following is an example response from an implicit grant request.
 
 ```
-            https://{{auth.example.com}}/#id_token={{eyJraaBcDeF1234567890}}&access_token={{eyJraGhIjKlM1112131415}}&expires_in=3600&token_type=Bearer  
+https://{{mydomain.example.com}}/#id_token={{eyJraaBcDeF1234567890}}&access_token={{eyJraGhIjKlM1112131415}}&expires_in=3600&token_type=Bearer  
 ```
 
 ### Things to know about managed login and the hosted UI
@@ -338,4 +338,4 @@ At a high level, moving an existing user pool from the classic hosted UI to mana
 - [Using the Amazon Cognito prefix domain for managed login](./cognito-user-pools-assign-domain-prefix.md)
 - [Using your own domain for managed login](./cognito-user-pools-add-custom-domain.md)
 - [Apply branding to managed login pages](./managed-login-branding.md)
-- [The branding editor and customizing managed login](./managed-login-brandingeditor.md)
+- [Branding editor](./managed-login-brandingeditor.md)

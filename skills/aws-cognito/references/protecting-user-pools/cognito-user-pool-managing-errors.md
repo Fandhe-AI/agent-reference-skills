@@ -127,10 +127,30 @@ The following example demonstrates how, when you configure alias attributes in y
 
 Amazon Cognito doesn't return an error to Shirley's `aws cognito-idp sign-up` request, despite `jie@example.com` being assigned to an existing user. Shirley must demonstrate ownership of the email address before Amazon Cognito returns an error response. In a user pool with alias attributes, this behavior prevents use of the public `SignUp` API to check whether a user exists with a given email address or phone number.
 
+### Password reset operations
+
+Amazon Cognito returns the following responses to user password reset operations when you prevent user existence errors.
+
+**ForgotPassword**  
+When a user isn't found, is deactivated, or doesn't have a verified delivery mechanism to recover their password, Amazon Cognito returns `CodeDeliveryDetails` with a simulated delivery medium for a user. The simulated delivery medium is determined by the input username format and verification settings of the user pool.
+
+**ConfirmForgotPassword**  
+Amazon Cognito returns the `CodeMismatchException` error for users that don't exist or are disabled. If a code isn't requested when using `ForgotPassword`, Amazon Cognito returns the `ExpiredCodeException` error.
+
+### Confirmation operations
+
+Amazon Cognito returns the following responses to user confirmation and verification operations when you prevent user existence errors.
+
+**ResendConfirmationCode**  
+Amazon Cognito returns `CodeDeliveryDetails` for a disabled user or a user that doesn't exist. Amazon Cognito sends a confirmation code to the existing user's email or phone number.
+
+**ConfirmSignUp**  
+`ExpiredCodeException` returns if a code has expired. Amazon Cognito returns `NotAuthorizedException` when a user isn't authorized. If the code doesn't match what the server expects Amazon Cognito returns `CodeMismatchException`.
+
 ## Notes
 
 - Corrected from the official docs: the source says "authentication. Choice-based authentication is unaffected by your `PreventUserExistenceErrors` configuration."; the same page (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.html, retrieved 2026-12-12; the `USER_AUTH` choice-based authentication section) shows that with `PreventUserExistenceErrors` active Amazon Cognito issues a challenge to nonexistent users, and with it inactive returns `UserNotFound`. The sentence is omitted.
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.md; retrieved 2026-12-26; guide Document history latest entry 2026-12-14)
 - The source marks user input placeholders with `{{...}}`; they are kept verbatim.
 - Mechanical change: heading levels are shifted under the template sections; the **Topics** link lists at the start of pages and sections are omitted; in-page links whose anchor is not a heading of this page are written as absolute URLs of this page; list markers `+` are written as `-`; the wording is unchanged.
 - Omitted: the paragraph that begins "This behavior is different from the response that Amazon Cognito returns to `SignUp` request" and the **Example CLI command** and **Example response** blocks that follow it, because the `aws cognito-idp sign-up` command is written on two lines without a line continuation, so the second line runs as a separate command and the command cannot be run as written (https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pool-managing-errors.html, retrieved 2026-12-11).

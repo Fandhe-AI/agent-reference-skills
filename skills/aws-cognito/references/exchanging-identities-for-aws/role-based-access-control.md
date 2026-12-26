@@ -192,9 +192,8 @@ Claims are parsed from the received SAML assertion. All the claims that are avai
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.md; retrieved 2026-12-11; guide Document history latest entry 2026-11-10)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/role-based-access-control.md; retrieved 2026-12-26; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; tabs are written as sub-headings; callouts are written as GitHub alerts; list markers `+` are written as `-`; the wording is unchanged.
-- Corrected from the official docs: the source says "a comma-separated string"; https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-using-the-id-token.html (retrieved 2026-12-11) shows "The `cognito:groups` and `cognito:roles` claims are arrays; read them as arrays even when they contain a single element."
 - Distinction: this page describes Amazon Cognito identity pools, which exchange user identities for temporary AWS credentials. For IAM roles and policies and AWS STS see the `aws-iam` skill.
 
 ## Related
