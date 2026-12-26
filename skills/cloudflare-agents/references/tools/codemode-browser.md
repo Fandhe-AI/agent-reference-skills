@@ -150,7 +150,7 @@ export class BrowserCodemode extends AIChatAgent<Env> {
 
 ## Notes
 
-- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Source: https://developers.cloudflare.com/agents/tools/codemode/browser/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Isolation: a hidden iframe per execution with `sandbox="allow-scripts"`, code delivered via `postMessage`, messages scoped to the iframe and an execution nonce; the iframe and listener are removed after completion, failure, or timeout. Tool calls return to the parent page, which runs the browser-owned `execute`.
 - JSON Schema only supplies types; `createBrowserCodeTool()` does not validate arguments at runtime, so validate untrusted input inside each `execute`.
 - Relaxing CSP directives such as `connect-src`, `img-src`, or `form-action` can let generated iframe code send values returned by browser tools to external systems. Keep outbound destinations narrow and do not put secrets in tool results. Browser-owned tools run in the parent page with whatever capabilities you give them.

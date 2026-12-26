@@ -341,7 +341,7 @@ npx vite build && npx wrangler deploy
 
 ## Notes
 
-- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Source: https://developers.cloudflare.com/agents/examples/chat-agent/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Adapted from the official docs: the page creates a Hello World Worker and shows `src/client.tsx`, but the Hello World template has no React or HTML entry point, so the client is never built or served. The sample adds `react` / `react-dom`, `vite` with `@cloudflare/vite-plugin` and `@vitejs/plugin-react`, an `assets` block (`not_found_handling: "single-page-application"`, `run_worker_first: ["/agents/*"]`), `vite.config.ts`, `index.html`, and `src/main.tsx`, following the Think getting-started tutorial ([think-getting-started.md](../references/harnesses/think-getting-started.md)). Requests outside `/agents/*` are served from the built assets, so the Worker's 404 fallback only applies to unmatched Agent routes.
 - Adapted from the official docs: the page's TypeScript tab declares `class ChatAgent extends AIChatAgent` without the `Env` generic, which leaves `this.env.AI` untyped; `<Env>` was added (the Env type comes from `npx wrangler types`).
 - Tool kinds: `getWeather` has `execute` (runs on the server); `getUserTimezone` has no `execute` (the browser answers through `onToolCall`); `calculate` has `execute` plus `needsApproval` (pauses until `addToolApprovalResponse`).

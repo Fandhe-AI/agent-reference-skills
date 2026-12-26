@@ -114,7 +114,7 @@ export default defineConfig({
 
 ## Notes
 
-- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Source: https://developers.cloudflare.com/agents/agent-class/callable-methods/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Any connected client can call a callable method; treat arguments as untrusted input.
 - `agent.call("increment", [1])` is the untyped equivalent; a throwing method rejects the client promise with the error message.
 - Callables are for clients outside your Worker. From a Worker or another Agent, use Durable Object RPC through a `getAgentByName()` stub (no decorator).

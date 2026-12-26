@@ -150,7 +150,7 @@ Wrangler configuration (Containers require the Workers Paid plan):
 
 ## Notes
 
-- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Source: https://developers.cloudflare.com/agents/tools/sandbox/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Adapted from the official docs: only comments were added to the `runCommand` snippet to state that commands run inside the disposable container VM; code is otherwise verbatim.
 - The sandbox is its own virtual machine: it cannot read the agent's storage, environment variables, or bindings. It reaches the Internet only when allowed.
 - `enableInternet: true` lets model-written commands send anything they can read to any server. To allow specific hostnames or inject a credential after a request leaves the sandbox, use an outbound handler in your Worker (see the cloudflare-sandbox-containers skill (containers category; https://developers.cloudflare.com/sandbox/)).

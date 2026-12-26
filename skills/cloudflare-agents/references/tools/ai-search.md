@@ -77,7 +77,7 @@ remote = true
 
 ## Notes
 
-- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Source: https://developers.cloudflare.com/agents/tools/ai-search/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Use AI Search when an agent should search product docs, support content, user files, or internal knowledge bases, retrieve chunks before calling a model, or rely on managed indexing.
 - AI Search itself (instances, indexing, Workers binding reference) is a separate product covered by the cloudflare-ai skill (ai-search; https://developers.cloudflare.com/ai-search/); this page covers only the agent tool.
 - The `@callable()` decorator is shown in the official JavaScript example as well; decorator syntax needs a build step that supports it.

@@ -211,7 +211,7 @@ Host module factories: `createGitModule()` (`codemode:git`, pass `{ allowNetwork
 
 ## Notes
 
-- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Source: https://developers.cloudflare.com/agents/tools/filesystem/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Isolation: JavaScript runs execute in a new Dynamic Worker; code cannot read the agent's environment variables, bindings, or storage. It reaches only files under `root`, configured modules, and the network only when you pass `globalOutbound` (off by default). The backend runs ECMAScript modules, not shell commands or native binaries; use the Sandbox tool for Linux.
 - Host modules run with the agent's full access. Expose only functions the model-written code needs, validate their input, keep secrets out of tool arguments, and require approval for side effects (`ctx.interrupt()` / approvals in Think).
 - File contents are untrusted input to the model (prompt injection); check results before acting outside the workspace.
