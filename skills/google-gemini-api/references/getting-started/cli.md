@@ -102,9 +102,13 @@ gemini-api generate "Confirm CLI setup in one sentence." --dry-run
 gemini-api models get gemini-helium
 ```
 
+Prefer the interactive `auth login` or the environment variable: a key passed as a command-line argument such as `--api-key` can remain visible in shell history and process listings.
+
 `auth login` saves the key to the OS keychain; `--api-key "$GEMINI_API_KEY"` saves it directly without verification. If the keychain is unavailable, fails to write, or times out after 2 seconds, the CLI falls back to plaintext `config.yaml` (mode `0600` on macOS and Linux). Interactive `auth login` also clears a stored OAuth access token. Use `gemini-api configure` for persistent defaults (`--default-output-format`, `--clear`) and interactive OAuth token entry; `--no-keyring` (or `GEMINI_NO_KEYRING=true`, the exact string `"true"`) stores credentials in `config.yaml`. `gemini-api auth logout` clears stored credentials (only `config.yaml` when the keychain is skipped or unavailable, and it still exits `0`).
 
 ### Install the agent skill
+
+Install skills or plugins only when the user asks for it. These commands add external content from Google's `google-gemini/gemini-skills` repository (or the copy bundled in the CLI) to the agent; review it before installing.
 
 ```bash
 # Install the latest skill from GitHub (add --global for all projects)
