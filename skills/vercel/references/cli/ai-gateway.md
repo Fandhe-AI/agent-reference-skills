@@ -52,6 +52,7 @@ vercel ai-gateway setup --apply prompt --yes
 | `--token-pass` | Scope the key to Token Pass: it spends only your team's Token Pass credit, on Token Pass models only; cannot be changed after creation |
 | `--zdr-exempt` | Exempt the key from the team's zero-data-retention only model restriction; team owners only; not with `--token-pass` |
 | `--bypass-all-settings` | Exempt the key from team restrictions on providers, models, data retention, HIPAA, and prompt training; team owners only; not with `--token-pass` |
+| `--access-policy <POLICY>` | Bind the key to an AI Gateway access policy (ID `pol_...`, exact name, or `id:<POLICY_ID>`) |
 
 `api-keys list`:
 
@@ -60,6 +61,7 @@ vercel ai-gateway setup --apply prompt --yes
 | `--query <TEXT>`, `-q` | Only keys whose name or key suffix contains the text (case-insensitive) |
 | `--creator <USER>` | Only keys created by one member: email, username, user ID, or `me` |
 | `--state <STATE>` | `active` (default), `expired`, `deleted`, or `any`; expired keys are hidden unless `expired` / `any` |
+| `--access-policy <POLICY>` | Only keys bound to this AI Gateway access policy |
 | `--sort <FIELD>` | `createdAt`, `lastActiveAt`, `name`, or `expiresAt`, optionally `:asc` / `:desc` (default `lastActiveAt:desc`) |
 | `-n, --limit <NUMBER>` | Keys per page (default 20, max 100) |
 | `--next <CURSOR>` | Next page, using `pagination.next` from the previous result |
@@ -200,6 +202,11 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 - Release notes (vercel@67.0.0): `ai-gateway budgets set` accepts `--increase <USD>` to raise a team, project, or user budget by an amount instead of setting a total; it adds to the current budget (or to the default budget when the scope has none), keeps the current refresh period unless `--refresh-period` is given, and cannot be combined with `--amount`
 - Release notes (vercel@65.17.0): `ai-gateway budgets set` and `budgets remove` accept `--message <TEXT>`; declining the confirmation in `budgets remove` (and `budgets defaults remove`) now exits with code `130` instead of `0`
 - Release notes (vercel@66.1.0): added `ai-gateway requests list` / `requests inspect` and `ai-gateway sessions list` / `sessions inspect` (documented above). The release notes name `--json` shapes and a session lookback of 7 days
+
+### Access policy flag (CLI 69.10.0)
+
+- `--access-policy` on `api-keys create` / `list` is listed in the CLI 69.10.0 help. The `vercel ai-gateway access-policies` command itself is described in the release notes as hidden and has no documentation page, so it is not covered here
+- Source: https://vercel.com/docs/cli/release-notes and the `help.json` shipped in the `vercel` 69.10.0 npm package (fetched 2026-12-26; `--access-policy`)
 
 ## Related
 

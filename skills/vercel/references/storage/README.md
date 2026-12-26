@@ -21,5 +21,5 @@
 | Global Config Migration Guide | Edge Config to Global Config: renamed names and what keeps working | [edge-config/migration-guide.md](./edge-config/migration-guide.md) |
 | Marketplace Overview | Provisioning via CLI/dashboard, database browser, choosing providers | [marketplace/overview.md](./marketplace/overview.md) |
 | Neon Postgres | Serverless Postgres with branching, autoscaling, scale-to-zero | [marketplace/neon.md](./marketplace/neon.md) |
-| Upstash | Redis, Vector, QStash, Search | [marketplace/upstash.md](./marketplace/upstash.md) |
+| Upstash | Redis, Vector, QStash, Search (no new Search databases) | [marketplace/upstash.md](./marketplace/upstash.md) |
 | Supabase | Postgres + Auth + Storage + Realtime | [marketplace/supabase.md](./marketplace/supabase.md) |
