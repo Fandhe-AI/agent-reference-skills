@@ -85,7 +85,7 @@ Both axes require `type="number"` for scatter charts, and the `dataKey` on each 
 - Unlike other cartesian charts, `<Scatter>` receives `data` directly rather than getting it from the parent chart.
 - Set `type="number"` on both `XAxis` and `YAxis` for continuous numeric scales.
 - Use `domain` on axes to control the visible range, e.g. `[10, "dataMax + 3"]`.
-- Built on Recharts [ScatterChart](https://recharts.org/en-US/api/ScatterChart).
+- Built on Recharts [ScatterChart](https://recharts.github.io/en-US/api/ScatterChart).
 
 ## Related
 

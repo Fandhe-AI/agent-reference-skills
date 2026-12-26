@@ -69,7 +69,7 @@ export const PieChartBasic = () => {
 
 - The key difference between Pie Chart and Donut Chart is `innerRadius`: set it to `0` (or omit it) for a solid pie, or set it to a positive value for a donut.
 - Use a custom `shape` prop with `<Sector>` to apply per-segment colors from data.
-- Built on Recharts [PieChart](https://recharts.org/en-US/api/PieChart).
+- Built on Recharts [PieChart](https://recharts.github.io/en-US/api/PieChart).
 
 ## Related
 

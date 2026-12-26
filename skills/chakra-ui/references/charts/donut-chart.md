@@ -114,7 +114,7 @@ export const DonutChartBasic = () => {
 - The donut hole is created by setting `innerRadius` greater than `0`.
 - Use a custom `shape` prop with `<Sector>` to apply per-segment colors from data.
 - `Chart.RadialText` renders a centered label inside the donut hole.
-- Built on Recharts [PieChart](https://recharts.org/en-US/api/PieChart).
+- Built on Recharts [PieChart](https://recharts.github.io/en-US/api/PieChart).
 
 ## Related
 

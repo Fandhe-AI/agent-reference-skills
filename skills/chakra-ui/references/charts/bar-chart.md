@@ -76,7 +76,7 @@ export const BarChartBasic = () => {
 
 - For horizontal bars, swap `XAxis` and `YAxis` and add `layout="horizontal"` to `<BarChart>`.
 - For stacked bars, add the same `stackId` to all `<Bar>` elements.
-- Built on Recharts [BarChart](https://recharts.org/en-US/api/BarChart).
+- Built on Recharts [BarChart](https://recharts.github.io/en-US/api/BarChart).
 
 ## Related
 

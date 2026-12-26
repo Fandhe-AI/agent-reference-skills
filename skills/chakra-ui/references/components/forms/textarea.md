@@ -36,6 +36,8 @@ import { Textarea } from "@chakra-ui/react"
 
 - Set `autoresize` to `true` to automatically expand the textarea height as content grows.
 - Wrap with `Field.Root` for accessible label and error message associations.
+- Browsers on iOS don't support resizing a textarea, so the resize handle isn't shown and the textarea can't be dragged to a new size there. Use `autoresize` if the textarea should grow with its content on mobile.
+- Source: https://github.com/chakra-ui/chakra-ui/blob/acb492e5fb7aa191581c806a29b046c96397d895/apps/www/content/docs/components/textarea.mdx (docs on `main`, retrieved 2026-12-26)
 
 ## Related
 

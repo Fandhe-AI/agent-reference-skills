@@ -37,7 +37,7 @@ const chart = useChart({ data, series })
 - `Chart.Legend` is rendered via Recharts' `content` prop on `<Legend>`; it is not a drop-in replacement for `<Legend>` itself.
 - Set `interaction="click"` to let users toggle series visibility, or `interaction="hover"` to dim non-hovered series.
 - For layout, pass Recharts' own `layout` / `verticalAlign` / `align` props directly to `<Legend>`.
-- Built on Recharts [Legend](https://recharts.org/en-US/api/Legend); refer to it for props not covered above.
+- Built on Recharts [Legend](https://recharts.github.io/en-US/api/Legend); refer to it for props not covered above.
 
 ## Related
 

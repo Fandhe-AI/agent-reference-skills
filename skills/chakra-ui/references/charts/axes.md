@@ -62,7 +62,7 @@ const chart = useChart({
 
 ## Notes
 
-- Axes are provided by Recharts. For the full API, refer to the [Recharts XAxis](https://recharts.org/en-US/api/XAxis) and [YAxis](https://recharts.org/en-US/api/YAxis) documentation.
+- Axes are provided by Recharts. For the full API, refer to the [Recharts XAxis](https://recharts.github.io/en-US/api/XAxis) and [YAxis](https://recharts.github.io/en-US/api/YAxis) documentation.
 - Use `chart.color("border")` or `chart.color("border.muted")` for axis stroke colors to support light/dark mode.
 - Use `chart.formatDate({ month: "short" })` to produce locale-aware date tick labels.
 - Set `axisLine={false}` and `tickLine={false}` for a cleaner look.

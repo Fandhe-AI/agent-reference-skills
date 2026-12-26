@@ -92,7 +92,7 @@ export const LineChartBasic = () => {
 
 - Set `dot={false}` for a clean line without data point markers.
 - For multiple series on separate Y-axes, assign different `yAxisId` values and render two `<YAxis>` components.
-- Built on Recharts [LineChart](https://recharts.org/en-US/api/LineChart).
+- Built on Recharts [LineChart](https://recharts.github.io/en-US/api/LineChart).
 
 ## Related
 

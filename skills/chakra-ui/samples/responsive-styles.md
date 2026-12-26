@@ -47,7 +47,7 @@ export function AdaptiveLayout() {
 
 ## Notes
 
-- Default breakpoints: `base` (0px), `sm` (480px), `md` (768px), `lg` (992px), `xl` (1280px), `2xl` (1536px)
+- Default breakpoints: `base` (0px), `sm` (480px), `md` (768px), `lg` (1024px), `xl` (1280px), `2xl` (1536px)
 - Chakra uses min-width (mobile-first) media queries
 - Array syntax `[mobile, sm, md, ...]` also works; use `undefined` to skip a breakpoint
 - Modifier notation: `smDown`, `mdOnly`, `mdToXl` for range-based targeting
