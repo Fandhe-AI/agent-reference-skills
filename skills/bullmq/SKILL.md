@@ -13,7 +13,9 @@ user-invocable: false
 BullMQ (Node.js ジョブキューライブラリ、Redis / PostgreSQL バックエンド対応) の全ドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: BullMQ v6.9.1（docs/gitbook @ tag v6.9.1、commit `b61829c7`、取得日 2026-12-23。npm `bullmq` latest 6.9.1）
+対象: BullMQ v6.9.1（docs/gitbook @ tag v6.9.1、commit `b61829c7`、取得日 2026-12-23。npm `bullmq` latest 6.9.2、2026-12-26 確認）
+
+追従メモ: 6.9.2（2026-12-25）の修正は 1 件で、Redis バックエンドが `BZPOPMIN` に渡す最小 block timeout を接続の能力にかかわらず常に 0.002 秒にする（AWS ElastiCache などは 0.001 秒を無期限ブロックとして扱うことがある。[#3516](https://github.com/taskforcesh/bullmq/issues/3516)）。v6.9.1 → v6.9.2 の `docs/gitbook` の差分は changelog だけのため、references は v6.9.1 のまま。
 
 追従メモ: v6.7.6 → v6.9.1 の差分（ジョブ追加レートのメトリクス `bullmq.jobs.added`（6.9.0）、`createRedisBackendFactory`（6.8.0）、グローバルレート制限の duration 優先（6.7.15）、flows / job schedulers / telemetry span 名の記述訂正、Pro の `ConcurrencyPool` とグループ単位の `minSize` / `timeout` 等）を references に反映済み。以前の追従分は v6.3.15 → v6.7.6（Relay 新設、.NET SDK 等）。共有ガイドの各言語タブは収録せず TypeScript 中心の要約のままで、他言語の API は `references/languages/` と公式ページを参照。公式の Go SDK（`github.com/taskforcesh/bullmq-go` v0.2.0、v6.7.6 以降に新設）の 7 ページは `references/languages/go/` に収録し、changelog は `introduction.md` の Notes に要約した。
 
