@@ -65,13 +65,10 @@ These keywords print a `z.refine` check in both APIs:
 
 To change a call, replace its printer handler, as [Customize generated schemas](./zod-customization.md) shows.
 
-Snippet taken from https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization:
+Snippet taken from https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization#use-numbers-for-int64-fields:
 
 ```typescript [kubb.config.ts]
-pluginZod({
-  inferred: true,
-  resolver: { schema: { typeName: (name) => 'Api' + name } },
-})
+pluginZod({ printer: { nodes: { bigint: () => 'z.int()' } } })
 ```
 
 ## Notes
