@@ -61,6 +61,7 @@ class MyViewController: UIViewController {
 | `arrangementViewController` | `UIArrangementViewController?` | The nearest ancestor arrangement view controller (iOS 27.1+, get-only) |
 | `preferredVerticalBarBehavior` | `UIVerticalBarBehavior` | The vertical bar behavior this view controller prefers; override to return `.disabled` to opt out of the vertical bar, default is `.automatic` (iOS 27.1+, get-only) |
 | `childForPreferredVerticalBarBehavior` | `UIViewController?` | Which child view controller, if any, controls the vertical bar behavior; return `nil` to use this controller's own configuration (iOS 27.1+, get-only) |
+| `tabBarObservedScrollView` | `UIScrollView?` | Scroll view to synchronize with a scrolling tab bar (tvOS 13.0+, deprecated in tvOS 27.3; use `setContentScrollView(_:for:)` instead) |
 
 ## Vertical Bar and Scene Accessory Methods
 
@@ -129,6 +130,7 @@ childVC.removeFromParent()
 - `childForPreferredVerticalBarBehavior`: `UINavigationController` forwards to its top view controller and `UITabBarController` to its selected view controller by default.
 - `registerSceneAccessory(_:)` returns a registration used to monitor the accessory or unregister it; the delegate type defined by the configuration receives all lifecycle events. `unregisterSceneAccessory(_:)` dismisses the accessory if it is currently presented.
 - Source: https://developer.apple.com/documentation/uikit/uiviewcontroller
+- Source: https://developer.apple.com/documentation/uikit/uiviewcontroller/tabbarobservedscrollview (fetched 2026-12-26)
 
 ## Related
 
