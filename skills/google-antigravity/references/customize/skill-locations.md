@@ -45,7 +45,8 @@ Antigravity IDE:
 | Location | Scope |
 | --- | --- |
 | `<workspace-root>/.agents/skills/<skill-folder>/` | Workspace-specific |
-| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces; legacy `~/.gemini/antigravity/skills/` is also supported) |
+| `~/.gemini/config/skills/<skill-folder>/` | Global (all workspaces; takes precedence over `~/.agents/skills/`) |
+| `~/.agents/skills/<skill-folder>/` | Global (cross-tool Agent Skills location; all workspaces) |
 
 ## Notes
 
@@ -57,6 +58,7 @@ Antigravity IDE:
 - IDE: inspect all active skills from the **Customizations** menu in the agent side panel.
 - Distinct from Claude Code (anthropic-claude-code-extend), OpenAI Codex (openai-codex), OpenCode (opencode-usage), and Gemini CLI (google-gemini-cli) skills, even though the `SKILL.md` format and the `.agents/skills/` path overlap.
 - Source: https://antigravity.google/docs/skills (retrieved 2026-12-23)
+- Tables with added or changed rows re-synced with https://antigravity.google/docs/skills (retrieved 2026-12-26).
 
 ## Related
 

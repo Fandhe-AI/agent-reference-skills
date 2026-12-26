@@ -17,11 +17,11 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 
 ## 対象バージョン
 
-- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま）
+- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま。2026-12-26 は公式で表に行の追加・変更が見つかったページと版表記を更新）
 - SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`
 - 最新版は次のとおり（changelog ページと GitHub Releases の記載）
-  - Antigravity App: v2.43.0（2026-12-22）
-  - Antigravity CLI (`agy`): 配布版 v1.6.3（2026-12-23、GitHub Releases）。changelog ページの最新は v1.5.30（2026-12-12）
+  - Antigravity App: v2.43.1（2026-12-24）
+  - Antigravity CLI (`agy`): 配布版 v1.6.4（2026-12-24、GitHub Releases）。changelog ページの最新は v1.5.30（2026-12-12）
   - Antigravity SDK: v0.1.24（2026-11-16）
   - Antigravity IDE: v2.10.0（2026-12-04）
   - IDE 拡張: VS Code v1.14.0（2026-11-30）、Visual Studio v1.0.261130.0（2026-12-01）、JetBrains v1.5.0（2026-11-10）、Eclipse v1.2.1（2026-12-10）。Zed・Xcode は `changelog-ide-extensions.md` を参照

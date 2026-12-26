@@ -86,6 +86,7 @@ The following environment variables override terminal rendering behavior for Ant
 - `modelProvider: "gemini"` with `GEMINI_API_KEY` sends requests to the Gemini API directly; the Gemini API itself is covered by google-gemini-api, and the separate Gemini CLI (`gemini`) by google-gemini-cli.
 - Available on: Antigravity CLI.
 - Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
+- CLI 1.6.4 release notes add two settings that the reference page does not list yet: `terminalTitle` (`Terminal Title` in `/config`, `off` by default) shows agent status, session name and project in the terminal tab title, and `showHeadlessSessions` (`Show Headless Sessions`, `on` by default) controls whether headless runs appear in `/resume` and Agent View before you resume them interactively. Source: https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4 (retrieved 2026-12-26).
 
 ## Related
 

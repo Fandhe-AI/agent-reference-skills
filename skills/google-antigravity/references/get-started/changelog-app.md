@@ -4,7 +4,7 @@ source: https://antigravity.google/docs/changelog
 
 # Changelog: Antigravity App
 
-Release index for the Antigravity App (v2.0.1 to v2.43.0): version, date, and the release headline as published.
+Release index for the Antigravity App (v2.0.1 to v2.43.1): version, date, and the release headline as published.
 
 ## Signature / Usage
 
@@ -15,13 +15,14 @@ Snippet taken from https://antigravity.google/docs/changelog (inline code spans 
 ~/.gemini
 ```
 
-New versions roll out gradually and may take a few days to reach all users. The latest release is v2.43.0 (December 22, 2026).
+New versions roll out gradually and may take a few days to reach all users. The latest release is v2.43.1 (December 24, 2026).
 
 ## Options / Props
 
 | Version | Date | Headline |
 | --- | --- | --- |
-| v2.43.0 (Latest) | December 22, 2026 | Enhanced file viewer, custom themes, and Remote Agents on all personal plans |
+| v2.43.1 (Latest) | December 24, 2026 | Restores the Language setting in Appearance for returning signed-in users |
+| v2.43.0 | December 22, 2026 | Enhanced file viewer, custom themes, and Remote Agents on all personal plans |
 | v2.42.0 | December 17, 2026 | Sectioned settings, browser picker Add to Chat, and image pinch zoom |
 | v2.41.3 | December 17, 2026 | Restores inline HTML and artifact previews in the desktop app |
 | v2.41.2 | December 15, 2026 | Fixes an issue that could cause unexpected sign-outs |
@@ -90,7 +91,7 @@ New versions roll out gradually and may take a few days to reach all users. The 
 - Individual Improvements / Fixes bullets and the per-release model announcement sub-sections (Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon, Gemini 4 Argon, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash) are not collected here; the source has about 280 releases across five surfaces and thousands of bullets. Read the source page for them.
 - Each version heading links to the release page (`/releases?tab=hub&version=<version>`); the headline column is the heading shown under the date.
 - Antigravity's changelog is separate from Claude Code, OpenAI Codex, OpenCode and Gemini CLI release notes.
-- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/changelog (retrieved 2026-12-26)
 
 ## Related
 

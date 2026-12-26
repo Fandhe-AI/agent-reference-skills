@@ -117,10 +117,12 @@ Highlight any commit and press Enter to list the files it changed in the **All C
 
 | Key | Action |
 | --- | --- |
-| ↑ / ↓ (or K / J) | Navigate commit history |
-| ← / → (or Tab) | Switch views |
-| Enter | List the files that the selected commit changed in the **All Changes** view |
-| Esc | Exit Diff Viewer |
+| ← / → (or Tab) | Switch views (All Changes > Per Turn > Commit Tree) |
+| ↑ / ↓ (or K / J) | Navigate file list |
+| \[ / \] | Jump to the first file of the previous or next turn (Per Turn view) |
+| Enter | Open selected file’s Detail View |
+| / | Search the diffs of all listed files, and then open the first match |
+| Esc | Clear the search, or exit Diff Viewer |
 
 #### Unsent Comments screen
 
@@ -136,6 +138,7 @@ Highlight any commit and press Enter to list the files it changed in the **All C
 - `f:` / `-f:` search filters: not on the `/diff` page. The changelog entry for CLI 1.5.29 says it "Added `f:` and `-f:` file-path filters (supporting case-insensitive substring and `*`/`?` wildcard matching) to `/diff` search, usable alone to highlight and step through matching files with `n`/`N` and `Enter` or combined with a content query across both All Changes and Per Turn views."
 - Source for the filters: https://antigravity.google/docs/changelog (retrieved 2026-12-23)
 - Source: https://antigravity.google/docs/cli/commands/diff (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
+- Tables with added or changed rows re-synced with https://antigravity.google/docs/cli/commands/diff (retrieved 2026-12-26).
 
 ## Related
 

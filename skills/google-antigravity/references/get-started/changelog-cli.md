@@ -141,6 +141,14 @@ The newest entry on the changelog page is v1.5.30 (December 12, 2026); GitHub Re
 
 The changelog page stops at v1.5.30. The following releases are published on GitHub Releases without a headline; each block is an excerpt (the first entries of the release notes, verbatim), not the full notes.
 
+#### v1.6.4 (December 24, 2026, GitHub Releases)
+
+- Added an opt-in `Terminal Title` setting in `/config` (`terminalTitle` in `settings.json`, `off` by default) to show `Agent status`, `Session name`, and `Project` (or the workspace folder name for the default project) in your terminal tab title without writing a script. Toggling options with `Space` previews the title live until you save with `Enter` or cancel with `Esc`, and custom title scripts still take precedence (including when paused with `/title off`).
+- Added a `Show Headless Sessions` setting in `/config` (`showHeadlessSessions` in `settings.json`, `on` by default) to control whether headless CLI runs (`-p` and `--input-format stream-json`) appear in `/resume` and Agent View before you resume them interactively, while keeping exact `/resume <id>` and `--continue` unfiltered. Unresumed headless runs are now also always excluded from `@conversation:` completions, `session/list` in `agy acp`, and conversation search, even when the setting is `on` (applies to runs started in 1.6.4 or later).
+- Added mouse click support for `ask_question` prompts in `full screen (altscreen)` rendering mode, so unmodified left clicks activate options, scroll overflow indicators, and actionable footer hints with hover highlighting. Clicking a single-select option advances or submits right away (matching number keys), clicking a multi-select option toggles it, and dragging still selects text; inline mode and the subagent detail view stay keyboard-only.
+- Changed `model.id` in the JSON passed to custom status line and terminal title scripts to report the model's ID instead of its display label (previously it matched the display label, which stays in `model.display_name`), falling back to the display label when no ID is available; scripts matching on `model.id` should switch to the model ID or read `model.display_name`. Both `model.id` and `model.effort` now also resolve when using the saved `model` from `settings.json`.
+- Changed the default maximum subagent nesting depth in local sessions from 10 to 5, so `invoke_subagent` calls from an agent already 5 levels deep now fail with a nesting-depth error instead of starting deeper subagents. `--remote-agent` sessions keep their existing limits.
+
 #### v1.6.3 (December 23, 2026, GitHub Releases)
 
 - Added `/diff` to `--remote-agent` sessions, showing `All Changes` for remote Git repositories and `Per Turn` diffs without waking a stopped environment (`Commit Tree` is hidden). Custom status line scripts in `--remote-agent` sessions now also receive the remote workspace's `vcs` field (for Git repositories) instead of checking the local directory.
@@ -186,7 +194,7 @@ The changelog page stops at v1.5.30. The following releases are published on Git
 - Dates for v1.0.0 to v1.0.3 are shown as "January 1, 2026" in the source, followed by v1.0.4 on June 1, 2026; this is kept as published.
 - Antigravity CLI (`agy`) release notes are separate from Gemini CLI (google-gemini-cli skill), Claude Code, OpenAI Codex and OpenCode release notes.
 - Source: https://antigravity.google/docs/changelog (retrieved 2026-12-23)
-- Source: https://github.com/google-antigravity/antigravity-cli/releases (retrieved 2026-12-23; dates are the UTC publish dates)
+- Source: https://github.com/google-antigravity/antigravity-cli/releases (retrieved 2026-12-23; v1.6.4 retrieved 2026-12-26; dates are the UTC publish dates)
 
 ## Related
 

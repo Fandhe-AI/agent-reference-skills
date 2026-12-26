@@ -218,6 +218,7 @@ export AGY_CLI_OSC94=off
 
 - Available on: Antigravity CLI.
 - Source: https://antigravity.google/docs/cli/statusline (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
+- CLI 1.6.4: `model.id` in the JSON passed to custom status line and terminal title scripts reports the model ID instead of the display label (still available as `model.display_name`), falling back to the display label when no ID is available. Source: https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4 (retrieved 2026-12-26).
 
 ## Related
 

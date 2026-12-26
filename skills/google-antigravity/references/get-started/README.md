@@ -31,8 +31,8 @@
 | Cheat Sheet: Antigravity App | Keyboard shortcuts and App-only slash commands | [cheatsheet-app.md](./cheatsheet-app.md) |
 | Cheat Sheet: Antigravity CLI | Launch commands, prompt prefixes, keyboard shortcuts, and CLI-only slash commands for `agy` | [cheatsheet-cli.md](./cheatsheet-cli.md) |
 | Cheat Sheet: Common Slash Commands and Customization | Slash commands shared by the App and CLI, and the customization building blocks and their paths | [cheatsheet-slash-and-customize.md](./cheatsheet-slash-and-customize.md) |
-| Changelog: Antigravity App | Release index for the App (v2.0.1 to v2.43.0): version, date, and headline | [changelog-app.md](./changelog-app.md) |
-| Changelog: Antigravity CLI | Release index for the CLI (`agy`, v1.0.0 to v1.5.30): version, date, and headline, plus GitHub Releases excerpts up to v1.6.3 | [changelog-cli.md](./changelog-cli.md) |
+| Changelog: Antigravity App | Release index for the App (v2.0.1 to v2.43.1): version, date, and headline | [changelog-app.md](./changelog-app.md) |
+| Changelog: Antigravity CLI | Release index for the CLI (`agy`, v1.0.0 to v1.5.30): version, date, and headline, plus GitHub Releases excerpts up to v1.6.4 | [changelog-cli.md](./changelog-cli.md) |
 | Changelog: IDE Extensions | Release index for the IDE extensions (VS Code, Visual Studio, JetBrains, Zed, Xcode, Eclipse) | [changelog-ide-extensions.md](./changelog-ide-extensions.md) |
 | Changelog: Antigravity SDK | Release index for the SDK (`google-antigravity`, v0.1.1 to v0.1.24): version, date, and headline | [changelog-sdk.md](./changelog-sdk.md) |
 | Changelog: Antigravity IDE | Release index for the standalone Antigravity IDE (v1.11.2 to v2.10.0): version, date, and headline | [changelog-antigravity-ide.md](./changelog-antigravity-ide.md) |

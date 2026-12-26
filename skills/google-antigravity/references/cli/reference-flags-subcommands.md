@@ -22,7 +22,7 @@ Pass startup flags when launching `agy` to configure the session or run non-inte
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| **`--mode`** | `""` | Set the agent execution mode for this session: `accept-edits`, `auto` (`v1.3.5+` on macOS and Linux, `v1.4.4+` on Windows; requires the terminal sandbox; not available for business or enterprise accounts; if it isn’t available, the CLI runs in `default` mode and `auto` is hidden from Shift+Tab and `/config`), or `plan`. |
+| **`--mode`** | `""` | Set the agent execution mode for this session: `accept-edits`, `auto` (requires the terminal sandbox; not available for business or enterprise accounts; if it isn’t available, the CLI runs in `default` mode and `auto` is hidden from Shift+Tab and `/config`), or `plan`. |
 | **`--model`** | — | Select the model for the current CLI session (refer to `agy models`). |
 | **`--effort`** | — | Set the reasoning effort for the current CLI session (`low` through `max`, depending on the model). |
 | **`--agent`** | — | Select the agent for the current CLI session (refer to `agy agents`). |
@@ -36,9 +36,11 @@ Pass startup flags when launching `agy` to configure the session or run non-inte
 | **`--json-schema`** | — | JSON schema string or path to a schema file to enforce structured output in print mode. |
 | **`--print-timeout`** | `0s` | Optional time limit for print mode (`0` waits until the turn completes). |
 | **`--disable-slash-commands`** | `false` | Disable slash command and skill expansion in print mode. |
-| **`--sandbox`** | `false` | Run in a terminal sandbox with OS containment restrictions enabled (in `v1.4.4+`, no effect if the sandbox isn’t available on your machine). |
+| **`--sandbox`** | `false` | Run in a terminal sandbox with OS containment restrictions enabled (no effect if the sandbox isn’t available on your machine). |
 | **`--settings`** | `""` | Override `settings.json` keys for this session only (never saved to disk). Pass an inline JSON object starting with `{` or a path to a JSON file. |
 | **`--dangerously-skip-permissions`** | `false` | Auto-approve all tool permission requests without prompting. |
+| **`--hub`** | `false` | Serve the Antigravity Web UI on a local HTTP port instead of launching the terminal UI (`v1.6.0+`). |
+| **`--hub-port`** | `0` | Port for the local Web UI server in `--hub` mode; `0` uses `4400` (`v1.6.0+`). |
 | **`--remote-control`** | `false` | Create a Remote Control connection for the CLI session on startup. |
 | **`--server`** | `false` | Attach to a running shared local CLI server, and fail if none is running (`v1.6.0+`). Cannot be combined with `--no-server`. |
 | **`--no-server`** | `false` | Run with an embedded local server instead of attaching to or starting a shared local CLI server (`v1.6.0+`). Pass before a subcommand, such as `agy --no-server agentview`. |
@@ -77,6 +79,7 @@ Run `agy <subcommand>` commands directly from your shell:
 - `agy mcp` and `agy plugin` manage Antigravity's MCP servers and plugins only; they are separate from `claude mcp` / Claude Code plugins (anthropic-claude-code-extend), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 - Available on: Antigravity CLI.
 - Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
+- Tables with added or changed rows re-synced with https://antigravity.google/docs/cli/reference (retrieved 2026-12-26).
 
 ## Related
 

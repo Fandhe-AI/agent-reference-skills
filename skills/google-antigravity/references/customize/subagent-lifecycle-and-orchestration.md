@@ -55,6 +55,7 @@ Multi-agent orchestrators:
 - To run the same task across many files or packages, or to chain staged steps, use Dynamic Workflows (`/run-workflow`): the agent writes a short Python script that starts agents in parallel or in sequence and collects a structured result from each.
 - Distinct from Claude Code subagents / agent teams (anthropic-claude-code-extend), OpenAI Codex subagents (openai-codex), OpenCode agents (opencode-usage), and Gemini CLI subagents (google-gemini-cli).
 - Source: https://antigravity.google/docs/subagents (retrieved 2026-12-23)
+- The documentation states a maximum nesting depth of 10 levels, while the CLI 1.6.4 release notes say the default maximum in local sessions changed from 10 to 5 (`--remote-agent` sessions keep their existing limits). Source: https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4 (retrieved 2026-12-26).
 
 ## Related
 

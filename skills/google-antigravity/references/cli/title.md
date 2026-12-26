@@ -43,6 +43,7 @@ chmod +x ~/.gemini/antigravity-cli/title.sh
 - Toggle the custom title from the TUI with the `/title [on/off]` command.
 - Available on: Antigravity CLI.
 - Source: https://antigravity.google/docs/cli/title (retrieved 2026-12-07)
+- CLI 1.6.4: `model.id` in the JSON passed to custom status line and terminal title scripts reports the model ID instead of the display label (still available as `model.display_name`), falling back to the display label when no ID is available. Source: https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4 (retrieved 2026-12-26).
 
 ## Related
 
