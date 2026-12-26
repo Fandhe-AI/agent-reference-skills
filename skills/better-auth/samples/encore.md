@@ -41,6 +41,7 @@ export const gateway = new Gateway({ authHandler: handler });
 
 ## Notes
 
+- Not yet updated: the official page was rewritten in 1.7.32 around Express 5 on the Encore Cloud SDK; this page shows the earlier approach. See https://www.better-auth.com/docs/integrations/encore
 - `api.raw()` gives Node.js request/response types; `toNodeHandler` from `better-auth/node` bridges them to Better Auth's Web API handler
 - Configure `global_cors.allow_origins_with_credentials` in `encore.app` so cross-origin cookies are accepted
 - Add cross-origin frontends to `trustedOrigins` in the Better Auth config

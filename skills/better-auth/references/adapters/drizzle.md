@@ -29,6 +29,21 @@ npx drizzle-kit generate
 npx drizzle-kit migrate
 ```
 
+### Transactions
+
+[Transactions](../concepts/database.md#transactions) are off by default. Check that your database and driver support interactive transactions, then set `transaction` to `true`:
+
+```ts
+export const auth = betterAuth({
+  database: drizzleAdapter(db, {
+    provider: "pg",
+    transaction: true,
+  }),
+});
+```
+
+Cloudflare D1 doesn't support interactive transactions, so leave this off there.
+
 ## Options / Props
 
 | Name | Type | Default | Description |
@@ -36,6 +51,7 @@ npx drizzle-kit migrate
 | `provider` | `"sqlite" \| "pg" \| "mysql"` | — | データベースタイプ |
 | `schema` | `object` | — | カスタムテーブルスキーママッピング |
 | `usePlural` | `boolean` | `false` | 全テーブル名を自動複数形化 |
+| `transaction` | `boolean` | `false` | 対話型トランザクションを有効化（Cloudflare D1 は非対応） |
 | `schemaName` | `string` | — | PostgreSQL のカスタムスキーマ名前空間（`pgSchema` で生成） |
 
 ## Notes
@@ -104,4 +120,4 @@ npx drizzle-kit migrate
 
 - セットアップ前に Drizzle のインストールと設定を確認。追加のガイダンスは [Drizzle ドキュメント](https://orm.drizzle.team/docs/overview/) を参照。
 - **String filters**: `contains` / `starts_with` / `ends_with` match a substring, prefix, or suffix of the field. The value is matched as written, including `_`, `%`, and `\` (fixed for the default Relations v1 adapter in v1.7.31, #12935; before that, `%` and `_` acted as SQL `LIKE` wildcards in that adapter. The relations-v2 adapter already matched as written in v1.7.30).
-- Source: https://www.better-auth.com/docs/adapters/drizzle (better-auth v1.7.31 docs)
+- Source: https://www.better-auth.com/docs/adapters/drizzle (better-auth v1.7.32 docs)

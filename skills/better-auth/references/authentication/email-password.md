@@ -96,6 +96,14 @@ export const auth = betterAuth({
 });
 ```
 
+Better Auth also calls `sendVerificationEmail` to verify a [change of email address](#change-email). In this case, `user.email` is the **new** address. The callback has no separate field to distinguish an email change from sign-up.
+
+### Change Email
+
+Set `user.changeEmail.enabled` to `true` to let signed-in users change their email address. By default, only the new address receives a verification link.
+
+See [Change Email](../concepts/users-accounts.md#changing-email) for the full setup and how to require confirmation from the current address.
+
 ### Password Reset Configuration
 
 ```typescript
@@ -114,6 +122,33 @@ emailAndPassword: {
   },
 }
 ```
+
+### Revoking Sessions on Password Reset
+
+By default, other active sessions are **not** revoked when a user resets their password. To revoke all user sessions on password reset, set `revokeSessionsOnPasswordReset` to `true`:
+
+```ts
+export const auth = betterAuth({
+  emailAndPassword: {
+    enabled: true,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ user, url, token }, request) => {
+      // your email sending logic
+    },
+  },
+});
+```
+
+With [secondary storage](../concepts/database.md#secondary-storage), if removing the stored sessions fails, the request returns an error, but the new password is kept and those sessions can stay valid until they expire.
+
+### Failed Password Resets
+
+If the new password is rejected, the user can try again with the same reset link.
+
+If the new password can't be saved, the old one stays in place. The rest depends on whether your database adapter uses [transactions](../concepts/database.md#transactions):
+
+- **With transactions**: Existing sessions stay active, and the same link still works. With secondary storage, the link only works again if you set `verification.storeInDatabase: true`.
+- **Without transactions**: The user needs a new link. If `revokeSessionsOnPasswordReset` is enabled, their sessions may already be revoked.
 
 ### Custom Password Hashing
 
@@ -159,8 +194,9 @@ export const auth = betterAuth({
 - Use `customSyntheticUser` option when plugins add user fields (e.g. admin, two-factor, phone-number) so the synthetic sign-up response is indistinguishable from a real one
 - `requireEmailVerification` applies only to email and password sign-in and requires `sendVerificationEmail`. Social sign-in is not gated by it; it has its own opt-in per-provider `requireEmailVerification`. With it enabled, signing up with an existing email returns a success response instead of an error (enumeration protection).
 - `onPasswordReset` runs after the new password is saved (and after session revocation when enabled). If the callback throws, the request returns an error but the reset has already taken effect.
-- Password reset order: Better Auth checks the new password before it spends the reset token, so a rejected password (for example one refused by Have I Been Pwned) always leaves the link usable. For database sessions, revocation and the password change succeed or fail together when adapter transactions are enabled (Drizzle and Prisma only with `transaction: true`; a standalone MongoDB server and Cloudflare D1 do not support them): the token is spent, sessions are revoked, and the password is saved in one transaction, so on failure the old password stays and the same link can be used again when verification values are stored in the database (the default without secondary storage; with secondary storage set `verification.storeInDatabase: true`). Otherwise the token is spent and the user needs a new link. The email OTP and phone number reset endpoints behave the same way.
-- Weaker cases: without adapter transactions, the token is spent and sessions are revoked (including secondary-storage copies) before the password is saved, so a later save failure leaves the old password with revoked sessions and the user needs a new link or OTP. With secondary storage, sessions are removed from it only after the database work commits; a failure there is logged, the new password is kept, and those sessions can stay valid until they expire.
+- Adapter support for transactions: the Drizzle and Prisma adapters use them only with `transaction: true`, and neither Cloudflare D1 nor a standalone MongoDB server supports them (see [drizzle](../adapters/drizzle.md), [prisma](../adapters/prisma.md), https://www.better-auth.com/docs/adapters/mongo).
+- The official option table still says that sessions in secondary storage are removed after commit on a best-effort basis, while the 1.7.32 prose says a failed removal makes the request return an error (the new password is kept).
+- Source: https://www.better-auth.com/docs/authentication/email-password (better-auth v1.7.32 docs)
 - Custom `password.hash` / `password.verify` are wrapped to match Better Auth's signatures: `hash(password)` and `verify({ hash, password })`; the official sample passes undefined helper names directly (Adapted from the official docs)
 - `onPasswordReset` logs the user id instead of the email address to avoid logging PII; `afterEmailVerification` is treated the same in concepts/email.md (Adapted from the official docs)
 

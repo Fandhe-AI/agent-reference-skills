@@ -11,7 +11,7 @@ await authClient.updateUser({
 ```
 
 ```typescript
-// Change email (sends verification to new address)
+// Change email (by default sends a verification link to the new address)
 await authClient.changeEmail({
   newEmail: "new-email@example.com",
   callbackURL: "/dashboard",
@@ -49,7 +49,7 @@ const accounts = await authClient.listAccounts();
 
 ## Notes
 
-- `changeEmail` triggers an email verification to the new address before the change is applied
+- `changeEmail` requires `user.changeEmail.enabled`; by default the address changes after the user verifies the new one. With `sendChangeEmailConfirmation`, a verified current address must approve first; with `updateEmailWithoutVerification`, an unverified current address changes immediately
 - `revokeOtherSessions: true` is recommended when changing passwords to force re-login on other devices
 - `deleteUser` is irreversible; consider adding a confirmation step in the UI
 - `listAccounts` returns all OAuth providers linked to the current user

@@ -22,6 +22,21 @@ export const auth = betterAuth({
 });
 ```
 
+### Transactions
+
+[Transactions](../concepts/database.md#transactions) are off by default. Check that your database and driver support interactive transactions, then set `transaction` to `true`:
+
+```ts
+export const auth = betterAuth({
+  database: prismaAdapter(prisma, {
+    provider: "postgresql",
+    transaction: true,
+  }),
+});
+```
+
+Cloudflare D1 doesn't support interactive transactions, so leave this off there.
+
 ## Notes
 
 - **Prisma 7+ の設定**: `schema.prisma` ファイルの `output` パスフィールドが必要。カスタム出力パス（例: `output = "../src/generated/prisma"`）を設定した場合、デフォルトの `@prisma/client` の代わりにカスタムロケーションから Prisma クライアントをインポートする。
@@ -67,4 +82,4 @@ export const auth = betterAuth({
 - マイグレーションは Prisma 自身のツールで行う（Better Auth CLI のマイグレーションは Kysely のみ対応）。
 - 公式 Prisma + Better Auth 統合ガイド: https://www.prisma.io/docs/guides/betterauth-nextjs
 - **String filters**: `contains` / `starts_with` / `ends_with` match a substring, prefix, or suffix of the field. On PostgreSQL, MySQL, CockroachDB, and MongoDB, the value is matched as written (fixed for PostgreSQL, MySQL, and CockroachDB in v1.7.31, #12935). On SQLite and SQL Server, `_` and `%` in the value still follow Prisma's SQL pattern matching (a search for `a_b` can also match `axb`), and on SQL Server `[` can also match a set of characters. Prefer a different filter when you need an exact substring on those databases.
-- Source: https://www.better-auth.com/docs/adapters/prisma (better-auth v1.7.31 docs)
+- Source: https://www.better-auth.com/docs/adapters/prisma (better-auth v1.7.32 docs)

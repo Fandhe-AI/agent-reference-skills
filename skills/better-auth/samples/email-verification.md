@@ -33,6 +33,7 @@ await authClient.sendVerificationEmail({
 ## Notes
 
 - `url` in the callback already contains the verification token; pass it directly in the email
+- `sendVerificationEmail` is also called to verify a change of email address; `user.email` is then the new address and no separate field distinguishes it from sign-up
 - `requireEmailVerification: true` in `emailAndPassword` blocks sign-in until the email is verified
 - `callbackURL` is where the user lands after clicking the verification link
 - `sendOnSignUp: true` sends the email automatically without a manual client call
