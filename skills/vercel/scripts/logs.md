@@ -141,9 +141,23 @@ Production のランタイムエラー（過去 1 時間）。
 vercel logs runtime --environment production --query 'level:error' --since 1h
 ```
 
-## 関数呼び出しの表示（リリースノート）
+## 関数呼び出しの表示
 
-リリースノート（vercel@67.0.0）: `vercel logs function-invocations` は 1 呼び出し 1 レコードで、HTTP ステータス・メソッド・所要時間・path type・リクエスト ID・host と path を表示し、エラーコード（`[timeout]` 等）があれば末尾に付く。`vercel logs requests` が常に除外するバックグラウンド実行（ISR 再検証等）も含む。バックグラウンド実行は `--query 'pathType:background_func'`、タイムアウトは `--query 'errorCode:timeout'` で絞り込む。Observability Plus が無い場合は直近の期間のみ。公式 docs の logs ページには未掲載。
+リリースノート（vercel@67.0.0）: `vercel logs function-invocations` は 1 呼び出し 1 レコードで、HTTP ステータス・メソッド・所要時間・path type・リクエスト ID・host と path を表示し、エラーコード（`[timeout]` 等）があれば末尾に付く。`vercel logs requests` が常に除外するバックグラウンド実行（ISR 再検証等）も含む。バックグラウンド実行は `--query 'pathType:background_func'`、タイムアウトは `--query 'errorCode:timeout'` で絞り込む。Observability Plus が無い場合は直近の期間のみ。
+
+全プロジェクトを対象にする（`--project` / `--deployment` / `--next` は指定しない）。
+
+```sh
+vercel logs function-invocations --all --since 1h
+```
+
+JSON のフィールドを選び、レコードだけを 1 行ずつ出力する。
+
+```sh
+vercel logs function-invocations --json --fields invocationId,functionDurationMs,errorCode --records-only
+```
+
+Source: https://vercel.com/docs/cli/logs (fetched 2026-12-26)
 
 ## 削除・変更されたオプション
 
