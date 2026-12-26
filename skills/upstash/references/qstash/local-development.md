@@ -29,8 +29,16 @@ npx @upstash/qstash-cli dev -port=8081 -log-port=9000
 docker pull public.ecr.aws/upstash/qstash:latest
 docker run -p 8080:8080 public.ecr.aws/upstash/qstash:latest qstash dev
 
-./qstash dev   # binary from https://artifacts.upstash.com/#qstash/versions/
+./qstash dev   # binary from https://github.com/upstash/qstash-cli/releases/latest
 ```
+
+Direct download: the latest release on GitHub lists the archives for each operating system and architecture under **Download Binaries**. To download a specific version, use its URL directly. For example, version `2.44.2` for Linux on AMD64:
+
+```
+https://artifacts.upstash.com/qstash/versions/2.44.2/qstash-server_2.44.2_linux_amd64.tar.gz
+```
+
+Replace both occurrences of the version (without a leading `v`), the operating system (`linux`, `darwin` or `windows`) and the architecture (`amd64` or `arm64`). Windows archives end in `.zip` instead of `.tar.gz`.
 
 Next.js edge routes (SDK cannot spawn the server from the edge runtime):
 
@@ -61,6 +69,7 @@ export const register = () => registerQStashDev();
 - License: the dev server is under the Development Server License; development and testing only, not production.
 - Local tunnel alternative: `npx localtunnel --port 3000` gives a public URL such as `https://good-months-leave.loca.lt`; if blocked, set the `Upstash-Forward-bypass-tunnel-reminder` header to any value. For ngrok: `ngrok config add-authtoken XXX`, then `ngrok http 3000`, and use the `Forwarding` URL plus your API path as the QStash destination (inspect traffic at `http://127.0.0.1:4040`).
 - Source: https://upstash.com/docs/qstash/howto/local-development (fetched 2026-10-17; no version pin on the site).
+- Source: https://upstash.com/docs/qstash/howto/local-development (Direct download section only, re-fetched 2026-12-26 from upstash/docs `5efb269`)
 
 ## Related
 

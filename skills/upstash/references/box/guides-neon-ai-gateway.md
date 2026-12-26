@@ -81,6 +81,7 @@ Each harness reaches Neon through a different API:
 - A Neon credential is a token plus a branch URL, so Box only accepts it as a stored key: boxes on Neon models use `BoxApiKey.StoredKey`; passing the token as `apiKey` is rejected
 - Box rejects a model the harness cannot run; `NeonModel` lists the catalog and any other model id the branch serves works as `neon/<id>`. Claude Code on Neon runs without the WebSearch tool
 - Release notes: `NeonClaudeModel` (e.g. `NeonModel.Claude_Opus_5_5`) arrived in `@upstash/box` 0.7.10 (Source: https://github.com/upstash/box/releases, release notes checked 2026-11-14)
+- `@upstash/box` 0.8.4 adds `NeonModel.Claude_Opus_5_6` and `NeonModel.Claude_Sonnet_5_6`. Sonnet 5.6 on Neon is for Claude Code only for now: the SDK selects the Claude Code harness for it by default, because Neon can stream its replies in a form OpenCode cannot read (Source: https://github.com/upstash/box/releases/tag/%40upstash%2Fbox%400.8.4 and the 0.8.4 SDK source, checked 2026-12-26)
 - Custom agent on Neon: call Neon directly from your own harness and let Attach Headers add the token (`attachHeaders: { [neonHost]: { Authorization: "Bearer <token>" } }`, with `NEON_AI_GATEWAY_BASE_URL` passed in `env`) so the token never enters the box; the model is then a plain Neon id without the `neon/` prefix. See the official page for the full `neon-agent.mjs` harness using `runCustomHarness`
 - Browser AI actions also accept a Neon provider key (see Browser Overview)
 
