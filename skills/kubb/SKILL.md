@@ -15,7 +15,7 @@ user-invocable: false
 Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Kubb v5 stable 5.43.0（kubb-labs/kubb タグ `kubb@5.43.0`、取得日 2026-12-26）。ページごとの追従版は下の「追従状況」を参照（5.43.0 / 5.42.0 / 5.40.0 が混在）。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（この行のうち plugin-ts / client / fetch / axios / react-query は commit `a20bfa6`・取得日 2026-12-26、ほかは commit `6ad1803`・取得日 2026-12-10）: plugin-ts 6.0.15、plugin-client 6.9.2、plugin-fetch / plugin-axios 6.10.1、plugin-zod 5.14.0、plugin-react-query 5.14.14、plugin-vue-query 5.14.10、plugin-swr 5.12.10、plugin-msw 6.4.4、plugin-faker 5.6.13、plugin-mcp 5.9.11、plugin-cypress 5.5.12、plugin-redoc 5.2.19。examples はタグ `@kubb/plugin-client@6.7.11`（commit `6ad1803`）。
+対象 Kubb v5 stable 5.43.0（kubb-labs/kubb タグ `kubb@5.43.0`、取得日 2026-12-26）。ページごとの追従版は下の「追従状況」を参照（5.43.0 / 5.42.0 / 5.40.0 が混在）。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（この行のうち plugin-ts / client / fetch / axios / react-query は commit `a20bfa6`・取得日 2026-12-26、ほかは commit `6ad1803`・取得日 2026-12-10）: plugin-ts 6.0.15、plugin-client 6.9.2、plugin-fetch / plugin-axios 6.10.1、plugin-zod 5.14.0、plugin-react-query 5.14.14、plugin-vue-query 5.14.10、plugin-swr 5.12.10、plugin-msw 6.4.4、plugin-faker 5.6.13、plugin-mcp 5.9.11、plugin-cypress 5.5.12、plugin-redoc 5.2.19。examples は未追従で、タグ `@kubb/plugin-client@6.7.11`（commit `6ad1803`）。
 
 追従状況（2026-12-26 時点）:
 
