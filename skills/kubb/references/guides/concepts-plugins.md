@@ -1,74 +1,75 @@
-# Plugins（概念）
+# Plugins (concepts)
 
-Plugin は Kubb に新しい生成対象を教える拡張ポイント。ファイル命名・出力フォルダ・ライフサイクルフック・AST を走査してファイルを出力する [Generators](./generators.md) を所有する。
+## Signature / Usage
 
-具体的な API シグネチャは Kit API を、実装手順は [creating-plugins.md](./creating-plugins.md) を参照。
+Each plugin owns one output. [`defineExtension({ kind: 'plugin' })`](../kit/plugins.md) returns the factory you call in `kubb.config.ts`, and its `setup` registers templates, a resolver, and macros.
 
-## Plugin とは何か
+### Templates
 
-Plugin はファクトリ関数。`kubb.config.ts` 内で呼び出すと `name` と `hooks` マップを持つオブジェクトを返す。`name` が Plugin を識別し、`hooks` がビルドのどのタイミングに関与するかを決める。
+A template turns AST nodes of one kind into files. `render` returns JSX for a [renderer](#renderers), or `FileNode`s. See [Templates](../kit/templates.md).
 
-各 Plugin は次の責務のみを持つ:
+| `kind`       | `render` runs                                          |
+| ------------ | ------------------------------------------------------ |
+| `Schema`     | Once per schema node                                   |
+| `Operation`  | Once per operation node                                |
+| `Operations` | Once per plugin, with every operation its filters keep |
 
-- AST を走査する Generator を登録する
-- ファイルの命名・配置を行う Resolver を宣言する
-- 自身に渡されたオプションのみを読む
+### Resolvers
 
-この分離により、TypeScript プラグインは Zod プラグインの状態に一切触れず、一方が入っても抜けても他方に影響しない。
+A resolver decides identifiers, file names, and paths. Dependent plugins read it, so renamed types still import correctly. See [Resolvers](./resolver-customization.md).
 
-## ライフサイクルの流れ
+### Macros and printers
 
-ビルドは固定順のフェーズを進み、各 Plugin は関心のあるタイミングのみを購読する。
+A macro rewrites AST nodes before templates see them, for every plugin when set on the adapter, or for one plugin. A printer turns a schema node into code for one target, such as a Zod expression. See [Macros](./macros.md) and [Printers](./printers.md).
 
-1. Setup — Plugin ごとに 1 度、コード生成前に実行。オプション検証をここで行い早期に失敗させる
-2. AST 走査 — Kubb が AST を走査し、schema・operation ノードごとに Generator ハンドラーを呼ぶ。ほとんどの `FileNode` はここで生成される
-3. クロージングイベント — 各 Plugin が生成した内容のスナップショットを受け取る
-4. ディスク書き込み直前のイベント — barrel のような集約ファイルを追加する場所
-5. 書き込み・フォーマット・lint が続く
+### Renderers
 
-各フックの詳細はライフサイクルフックのリファレンスに記載される。
+A renderer turns a template's elements into `FileNode`s. The default `jsxRenderer` from `kubb/jsx` renders JSX without React. Pass another with `addTemplate(template, { renderer })`. See [JSX renderer](../reference/jsx.md#renderers).
 
-## Plugin 間の連携
+### Lifecycle
 
-Plugin 同士は単独で動くことは稀。クライアントプラグインは TypeScript プラグインが既に生成した型に依存し、モックプラグインは同じ schema を再利用する。Kubb は 2 つの連携手段を提供する:
+1. The adapter parses the spec, and Kubb runs the adapter's macros on the result.
+2. Each plugin's `setup` and `kubb:plugin:setup` run once, in [plugin order](#dependencies-and-ordering).
+3. Kubb walks the AST once, schemas first, passing each node through every plugin's macros and `include`, `exclude`, and `override` filters.
+4. Each plugin's `Operations` templates run, then `kubb:plugin:end` fires.
+5. After `kubb:plugins:end`, parsers and storage write all files.
+6. Format, lint, and `postGenerate` run when configured.
 
-- **Dependencies** — Plugin が依存する他の Plugin 名を宣言する。Kubb はそれらを先に実行し、欠けている場合は明確なエラーでビルドを失敗させる。`plugins` 配列の順序を手動管理する必要がない
-- **[Resolvers](./resolvers.md)** — Plugin 名で他の Plugin のファイル名・パスを読み取れる。命名規則が変わっても import が壊れない
+[Lifecycle hooks](../kit/hooks.md) lists every hook.
 
-## Post-enforced プラグイン
+### Dependencies and ordering
 
-ほとんどの Plugin は 1 回の通常パスで完結するが、一部は他の Plugin が何を生成したかを先に見る必要がある。barrel generator は他の Plugin が出力を終えて初めて index ファイルを書ける。Plugin の `enforce` フィールドを設定すると、それが購読する全イベントの先頭または末尾に移動する（宣言された dependency は `enforce` に関わらず常に先に実行される）。
+Kubb sorts plugins by `enforce` (`pre`, normal, `post`), then places each after its [dependencies](../kit/extensions.md#dependencies), which win over `enforce`. Ties keep their `plugins` order, and a cycle fails the build. `plugin-ts` runs before `plugin-axios`, which depends on it. `defineConfig` adds `plugin-barrel` with `enforce: 'post'`, so it runs last and sees every emitted file.
 
-## 標準搭載プラグイン
+Snippet taken from https://kubb.dev/docs/5.x/reference/kit/plugins#plugin-definition:
 
-| Plugin | 生成対象 |
-|---|---|
-| `@kubb/plugin-ts` | 仕様から TypeScript の型 |
-| `@kubb/plugin-zod` | Zod schema |
-| `@kubb/plugin-axios` | 型安全な axios クライアント関数 |
-| `@kubb/plugin-fetch` | 型安全な Fetch クライアント関数 |
-| `@kubb/plugin-react-query` | React Query (TanStack) フック |
-| `@kubb/plugin-vue-query` | Vue Query (TanStack) フック |
-| `@kubb/plugin-msw` | MSW リクエストハンドラー |
-| `@kubb/plugin-faker` | Faker ベースのモックデータ |
-| `@kubb/plugin-cypress` | Cypress リクエストヘルパー |
-| `@kubb/plugin-mcp` | MCP ツール定義 |
-| `@kubb/plugin-redoc` | Redoc API ドキュメント |
+```typescript [plugin-example.ts]
+import { addTemplate, createResolver, defineExtension, defineTemplate, type PluginType, setResolver } from 'kubb/kit'
+
+type PluginExample = PluginType<'plugin-example', { prefix?: string }, { prefix: string }>
+const resolver = createResolver({ pluginName: 'plugin-example' })
+const template = defineTemplate({ kind: 'Operation', render: () => [] })
+
+export const pluginExample = defineExtension<PluginExample>({
+  kind: 'plugin',
+  meta: { name: 'plugin-example', version: '1.0.0' },
+  setup(options) {
+    setResolver(resolver)
+    addTemplate(template)
+    return { prefix: options.prefix ?? '' }
+  },
+})
+```
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/introduction/architecture#plugins (docs/5.x/introduction/architecture.md of kubb@5.40.0, retrieved 2026-12-10)
-- Migration (5.20 → 5.40): Generators are now templates. The 5.40 architecture page says each plugin owns one output, its `setup` runs once to register templates, a resolver, and macros, and a template (`defineTemplate`, `kind: 'Schema' | 'Operation' | 'Operations'`) turns AST nodes of one kind into files. Read "Generator" in the body above as "template" (see [kit/templates](../kit/templates.md)). Kubb orders plugins before setup: sort by `enforce` (`pre`, normal, `post`), then place the first plugin whose dependencies are placed; a dependency cycle fails. Dependencies win over `enforce`, ties keep their order in `plugins`, and `defineConfig` adds `plugin-barrel` with `enforce: 'post'` so it runs last. The lifecycle now reads: adapter parses; each plugin's `setup` and `kubb:plugin:setup` run once; Kubb walks the AST once, schemas first, sending each node to every plugin through its macros and `include` / `exclude` / `override` filters; each plugin's `operations` handler runs, then `kubb:plugin:end` fires; after `kubb:plugins:end` Kubb writes all files through the parsers and storage; format, lint, and `postGenerate` run when the config sets them.
-- The standalone concept page was removed in the 5.x docs. Plugin content now lives in the Kit reference (`reference/kit/plugins`; see [plugins.md](../kit/plugins.md)) and the extension model overview (`explanation/extensions`; see [overview.md](../plugins/overview.md))
-- v5: Plugins are authored with `defineExtension({ kind: 'plugin' })`; `definePlugin` still works but is deprecated. Dependencies are declared as a record keyed by plugin name (a missing required entry fails with `KUBB_MISSING_DEPENDENCY`)
-- 各 Plugin の設定オプションは `references/plugins/` 配下の個別ページを参照（例: [plugin-ts.md](../plugins/plugin-ts.md)）
-- `definePlugin` 等の正確なシグネチャは Kit API リファレンス（[kit-api.md](../reference/kit-api.md)）を参照
-- Plugin の命名・ファイル配置を変更するだけなら独自 Plugin を書かず [resolver-customization.md](./resolver-customization.md) を参照
+- The 5.x docs have no standalone concept page. This page is the section of the architecture page; the details are in [kit/plugins](../kit/plugins.md).
+- Migration (5.20 → 5.40): Generators are now templates. The 5.40 architecture page says each plugin owns one output, its `setup` runs once to register templates, a resolver, and macros, and a template (`defineTemplate`, `kind: 'Schema' | 'Operation' | 'Operations'`) turns AST nodes of one kind into files. For templates see [kit/templates](../kit/templates.md)). Kubb orders plugins before setup: sort by `enforce` (`pre`, normal, `post`), then place the first plugin whose dependencies are placed; a dependency cycle fails. Dependencies win over `enforce`, ties keep their order in `plugins`, and `defineConfig` adds `plugin-barrel` with `enforce: 'post'` so it runs last. The lifecycle now reads: adapter parses; each plugin's `setup` and `kubb:plugin:setup` run once; Kubb walks the AST once, schemas first, sending each node to every plugin through its macros and `include` / `exclude` / `override` filters; each plugin's `operations` handler runs, then `kubb:plugin:end` fires; after `kubb:plugins:end` Kubb writes all files through the parsers and storage; format, lint, and `postGenerate` run when the config sets them.
+- Source: https://kubb.dev/docs/5.x/introduction/architecture#plugins (`docs/5.x/introduction/architecture.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 
 - [kit/plugins](../kit/plugins.md)
-- [plugins overview](../plugins/overview.md)
 - [architecture](./architecture.md)
 - [generators](./generators.md)
 - [resolvers](./resolvers.md)

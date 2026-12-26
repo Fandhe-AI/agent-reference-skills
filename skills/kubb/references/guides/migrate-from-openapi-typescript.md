@@ -1,26 +1,18 @@
 # Move from openapi-typescript to Kubb
 
-Start with the types, then replace `openapi-fetch` and `openapi-react-query`. You can stop after any step. openapi-typescript gets no more updates (security fixes included), and `openapi-fetch` and `openapi-react-query` are in maintenance mode, per the official page. openapi-typescript 7.13.0 needs TypeScript 5 and fails on TypeScript 7, which Kubb supports.
-
 ## Signature / Usage
 
-| openapi-typescript | Kubb |
-| --- | --- |
-| `components['schemas']['Pet']` | `Pet` |
-| `paths['/pet/{petId}']['get']['parameters']['path']` | `GetPetByIdPath` |
-| `paths['/pet/{petId}']['get']['responses'][200]['content']['application/json']` | `GetPetByIdStatus200Json` |
-| `--enum` | `enum: { type: 'enum' }` on `pluginTs` |
-| `client.GET('/pet/{petId}', { params: { path: { petId: 1 } } })` | `getPetById({ path: { petId: 1 } })` |
-| `createClient({ baseUrl })` | `client.setConfig({ baseURL })` |
-| `client.use({ onRequest })` | `client.interceptors.request.use()` |
-| `$api.useQuery('get', '/pet/{petId}', ...)` | `useQuery(getPetByIdQueryOptions(...))` |
-| `$api.useMutation('post', '/pet')` | `useMutation(addPetMutationOptions())` |
+Replace [openapi-typescript](https://openapi-ts.dev) ([GitHub](https://github.com/openapi-ts/openapi-typescript)), `openapi-fetch`, and `openapi-react-query` one at a time, and stop after any step.
 
-### Steps
+### Who this is for
 
-1. Generate the types. `integerType: 'number'` keeps `int64` as `number` like openapi-typescript, instead of Kubb's default `bigint`. Every type goes into `src/gen/types.ts`, like the single `schema.d.ts`. Install with `kubb add adapter-oas` and `kubb add plugin-ts`. Change the `generate` script to `kubb generate`; keep `schema.d.ts` until the last step because `openapi-fetch` reads it (while paused, run both commands in the script).
+Projects that generate a `schema.d.ts` with openapi-typescript. It gets [no more updates, security fixes included](https://github.com/openapi-ts/openapi-typescript/issues/2874), and `openapi-fetch` and `openapi-react-query` are in [maintenance mode](https://github.com/openapi-ts/openapi-typescript/discussions/2559). Version 7.13.0 needs TypeScript 5 and fails on TypeScript 7, which Kubb supports.
 
-```typescript
+### Generate the types
+
+Create this config, which writes every type into `src/gen/types.ts`. `integerType: 'number'` keeps `int64` as `number` instead of Kubb's default `bigint`.
+
+```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
 import { adapterOas } from '@kubb/adapter-oas'
 import { pluginTs } from '@kubb/plugin-ts'
@@ -33,25 +25,54 @@ export default defineConfig({
 })
 ```
 
-2. Replace the type lookups. Kubb exports each type by name, named after the schema or the `operationId`:
+Install the packages it imports. `kubb add` needs the config file, adds the plugin to `plugins`, and leaves one already there unchanged. With a package manager, add each import and plugin call yourself. Later steps add plugins the same way, such as `kubb add plugin-fetch`.
 
-```typescript
-import type { GetPetByIdPath, Pet } from './gen/types'
+```shell [kubb]
+npm install -D kubb
+kubb add adapter-oas
+kubb add plugin-ts
 ```
 
-3. Replace `openapi-fetch`. Run `kubb add plugin-fetch` and set the options. `throwOnErrorDefault: false` keeps the `openapi-fetch` behavior: an error status resolves with `error` set instead of throwing.
-
-```typescript
-import { pluginFetch } from '@kubb/plugin-fetch'
-
-// ...
-plugins: [
-  pluginTs({ output: { path: 'types.ts' } }),
-  pluginFetch({ baseURL: 'https://petstore.swagger.io/v2', throwOnErrorDefault: false }),
-],
+```shell [pnpm]
+pnpm add -D kubb @kubb/adapter-oas @kubb/plugin-ts
 ```
 
-```typescript
+```shell [npm]
+npm install -D kubb @kubb/adapter-oas @kubb/plugin-ts
+```
+
+```shell [yarn]
+yarn add -D kubb @kubb/adapter-oas @kubb/plugin-ts
+```
+
+```shell [bun]
+bun add -d kubb @kubb/adapter-oas @kubb/plugin-ts
+```
+
+Change the `generate` script to `kubb generate` and run it. Keep `schema.d.ts` until the last step, since `openapi-fetch` reads it, and keep running openapi-typescript before `kubb generate` while you pause. Replace each type lookup with its [named type](#what-changes-in-generated-code) and run your type check.
+
+### Replace openapi-fetch
+
+Add `@kubb/plugin-fetch`, which writes a function per operation:
+
+```typescript [kubb.config.ts]
+pluginFetch({ baseURL: 'https://petstore.swagger.io/v2', throwOnErrorDefault: false }),
+```
+
+`throwOnErrorDefault: false` keeps the `openapi-fetch` behavior: an error status resolves with `error` set instead of throwing. Run `kubb generate` and replace each call:
+
+```typescript [openapi-fetch]
+const client = createClient<paths>({ baseUrl: 'https://petstore.swagger.io/v2' })
+client.use({
+  onRequest({ request }) {
+    request.headers.set('Authorization', `Bearer ${token}`)
+    return request
+  },
+})
+const { data, error } = await client.GET('/pet/{petId}', { params: { path: { petId: 1 } } })
+```
+
+```typescript [Kubb]
 import { client } from './gen/.kubb/client'
 import { getPetById } from './gen/clients/getPetById'
 
@@ -59,35 +80,62 @@ client.interceptors.request.use((request) => {
   request.headers['Authorization'] = `Bearer ${token}`
   return request
 })
-
 const { data, error, status } = await getPetById({ path: { petId: 1 } })
 ```
 
-Like the middleware, the interceptor sends the header on every request. To send it only to operations that declare a security scheme, set `auth` instead. It gets each scheme, and its return value goes where the scheme says, such as the `api_key` header:
+Like the middleware, the interceptor sends the header on every request. To send a credential only to operations that declare a security scheme, set `auth: (scheme) => (scheme.type === 'apiKey' ? apiKey : token)` with `client.setConfig()`. [Configure requests](../plugin-guides/fetch-base-url.md) covers both.
 
-```typescript
-client.setConfig({ auth: (scheme) => (scheme.type === 'apiKey' ? apiKey : token) })
+### Replace openapi-react-query
+
+Add [`@kubb/plugin-react-query`](../plugins/plugin-react-query.md) after `pluginFetch`. Run `kubb generate` and replace each call:
+
+```typescript [openapi-react-query]
+const { data } = $api.useQuery('get', '/pet/{petId}', { params: { path: { petId: 1 } } })
+const { mutate } = $api.useMutation('post', '/pet')
 ```
 
-4. Replace `openapi-react-query`. Add `@kubb/plugin-react-query` after `pluginFetch`.
-
-```typescript
+```typescript [Kubb]
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { addPetMutationOptions } from './gen/hooks/useAddPet'
 import { getPetByIdQueryOptions } from './gen/hooks/useGetPetById'
 
 const { data } = useQuery(getPetByIdQueryOptions({ path: { petId: 1 } }))
 const { mutate } = useMutation(addPetMutationOptions())
-mutate({ body: { name: 'Rex', photoUrls: [] } })
 ```
 
-5. Remove openapi-typescript. Once nothing imports `schema.d.ts`, `openapi-fetch`, or `openapi-react-query`, delete `schema.d.ts` and uninstall `openapi-typescript`, `openapi-fetch`, and `openapi-react-query`.
+### Remove openapi-typescript
+
+Once nothing imports `schema.d.ts`, `openapi-fetch`, or `openapi-react-query`, delete `schema.d.ts` and uninstall all three packages.
+
+### Option mapping
+
+| openapi-typescript          | Kubb                                                                                       |
+| --------------------------- | ------------------------------------------------------------------------------------------ |
+| The CLI with `-o`           | [`pluginTs`](../plugins/plugin-ts.md) with `output: { path: 'types.ts' }`          |
+| `--enum`                    | [`enum: { type: 'enum' }`](../plugins/plugin-ts.md) on `pluginTs` |
+| `openapi-fetch`             | [`pluginFetch`](../plugins/plugin-fetch.md)                                        |
+| `createClient({ baseUrl })` | `client.setConfig({ baseURL })`                                                            |
+| `client.use({ onRequest })` | `client.interceptors.request.use()`                                                        |
+| `openapi-react-query`       | [`pluginReactQuery`](../plugins/plugin-react-query.md)                             |
+
+### What changes in generated code
+
+A response type is named after its status, such as `GetPetByIdStatus200`. When the response has more than one media type, as `getPetById` has JSON and XML in the Petstore spec, each gets a suffix, such as `GetPetByIdStatus200Json`.
+
+| openapi-typescript                                                              | Kubb                      |
+| ------------------------------------------------------------------------------- | ------------------------- |
+| `components['schemas']['Pet']`                                                  | `Pet`                     |
+| `paths['/pet/{petId}']['get']['parameters']['path']`                            | `GetPetByIdPath`          |
+| `paths['/pet/{petId}']['get']['responses'][200]['content']['application/json']` | `GetPetByIdStatus200Json` |
+
+### Known gaps
+
+Kubb writes no `paths` or `components` type to index by URL, method, or schema name. Code that builds types from those lookups needs the named type of each operation instead.
 
 ## Notes
 
-- Source: https://kubb.dev/docs/5.x/migrate/from-openapi-typescript (kubb@5.40.0 docs/5.x/migrate/from-openapi-typescript.md, retrieved 2026-12-10)
-- Condensed from the official page: the package-manager tabs (pnpm / npm / yarn / bun) and the openapi-typescript / openapi-fetch / openapi-react-query "before" snippets are not reproduced; the Kubb-side snippets are verbatim.
 - Migration (5.20 → 5.40): this page is new in the 5.40 docs (`docs/5.x/migrate/`). Version-to-version Kubb migration is in [migration-guide.md](./migration-guide.md).
+- Source: https://kubb.dev/docs/5.x/migrate/from-openapi-typescript (`docs/5.x/migrate/from-openapi-typescript.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 
