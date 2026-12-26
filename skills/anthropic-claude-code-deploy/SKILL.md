@@ -1,9 +1,8 @@
 ---
 name: anthropic-claude-code-deploy
 description: >
-  Claude Code デプロイリファレンス 2.1.358。/eval-builder、Agent Proxy、
-  Bedrock、Vertex AI (Agent Platform)、Claude Models on Google Cloud、Microsoft Foundry、Claude Platform on AWS、Claude apps / LLM gateway、
-  GitHub Actions (claude-code-action)、GitLab CI/CD、GHES、Code Review (REVIEW.md・@claude review always)、/code-review、ultrareview、Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments
+  Claude Code デプロイ。/eval-builder、Agent Proxy、
+  Bedrock、Vertex AI(Agent Platform)、Claude Models on Google Cloud、Microsoft Foundry、Claude Platform on AWS、Claude apps/LLM gateway、GitHub Actions(claude-code-action)、GitLab CI/CD、GHES、Code Review(REVIEW.md・@claude review always)、PR Steward、Approvals、/code-review、ultrareview、Slack→Claude Tag、customHeadersHelper、headless、devcontainer、self-hosted environments
 user-invocable: false
 ---
 
@@ -11,7 +10,7 @@ user-invocable: false
 
 Claude Code (code.claude.com) を組織にデプロイする際のクラウドプラットフォーム連携・gateway・CI/CD・非対話実行環境のリファレンス。
 
-Messages API を直接クラウドプラットフォームで呼ぶ場合は `anthropic-api-core` の platforms、CLI 本体の使い方・設定は `anthropic-claude-code`、権限・セキュリティ・エンタープライズ管理は `anthropic-claude-code-admin` を参照（本スキルはデプロイ経路と CI/CD 統合を担当）。
+Messages API を直接クラウドプラットフォームで呼ぶ場合は `anthropic-api-core` の platforms、CLI 本体の使い方・設定は `anthropic-claude-code`、権限・セキュリティ・エンタープライズ管理は `anthropic-claude-code-admin` を参照（本スキルはデプロイ経路、CI/CD 統合、GitHub PR エージェントの Claude Ship を担当）。
 
 ## 対象バージョン
 
@@ -21,7 +20,7 @@ Messages API を直接クラウドプラットフォームで呼ぶ場合は `an
 - **変更点の追記のみ**（`last verified` は据え置き）: `code-review-costs`、`code-review-pull-requests`、`code-review-customize`、`github-enterprise-server`、`github-actions`、`slack`、`ultrareview`、`headless`、`cloud-environments`、`self-hosted-environments-configuration`、`self-hosted-environments-identity`。
 - **未追従**: `claude-apps-gateway-on-aws` / `-on-gcp` / `-spend-limits`、`gateways`、`llm-gateway`、`llm-gateway-connect`、`code-review` 以外の CI ページ（`github-actions-cloud-providers`、`gitlab-ci-cd`）、`devcontainer`、`self-hosted-environments-quickstart` / `-testing`。
 
-収録していないページは公式の `approvals*`、`pr-steward*`、`claude-ship`、`ship-command*`（2.1.341 以降の新設とは確認できないため）と `claude-tag`（claude.com へ転送）。
+`claude-ship` カテゴリ（`claude-ship`、`pr-steward*`、`approvals*`、`ship-command*` の 15 ページ）は 2026-12-26 に要点をまとめて新規収録した。PR Steward と Claude Approvals は public beta（Team / Enterprise）。収録していないページは `claude-tag`（claude.com へ転送）。
 
 ## ディレクトリ構成
 
@@ -67,6 +66,23 @@ skills/anthropic-claude-code-deploy/
       gitlab-ci-cd.md
       slack.md
       ultrareview.md
+    claude-ship/
+      README.md
+      claude-ship.md
+      pr-steward.md
+      pr-steward-setup.md
+      pr-steward-pull-requests.md
+      pr-steward-security.md
+      pr-steward-troubleshooting.md
+      approvals.md
+      approvals-setup.md
+      approvals-pull-requests.md
+      approvals-github-rules.md
+      approvals-policy.md
+      approvals-classifiers.md
+      approvals-troubleshooting.md
+      ship-command.md
+      ship-command-troubleshooting.md
     headless-environments/
       README.md
       cloud-environments.md
@@ -129,6 +145,9 @@ skills/anthropic-claude-code-deploy/
 | Code Review の概要、Owner 向けセットアップ（GitHub App・review level・Review runs）、REVIEW.md / CLAUDE.md によるカスタマイズを知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | PR 上の Code Review findings の読み方・comment command（@claude review always 等）、コストと spend limit、トラブルシュートを知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | ローカル /code-review、/eval-builder による評価、ultrareview（claude ultrareview・--post・非対話実行）を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
+| Claude Ship の設定、PR Steward（自動修正 push）の導入・操作・権限・トラブル対処を知りたい | claude-ship | [references/claude-ship/README.md](references/claude-ship/README.md) |
+| Claude Approvals の `.claude/approvals.yml`・classifier・GitHub ルールとの関係・`/claude-approvals` を知りたい | claude-ship | [references/claude-ship/README.md](references/claude-ship/README.md) |
+| `/ship` `/steward` で PR を開き・監視する手順とトラブル対処を知りたい | claude-ship | [references/claude-ship/README.md](references/claude-ship/README.md) |
 | 終了した旧 Slack 連携（Claude Code in Slack）と Claude Tag への案内を知りたい | cicd | [references/cicd/README.md](references/cicd/README.md) |
 | headless mode でのプログラム実行、cloud environments のペア環境設定、devcontainer 導入を知りたい | headless-environments | [references/headless-environments/README.md](references/headless-environments/README.md) |
 | 自己ホストインフラで Claude Code cloud session を実行する runner 構成・identity 検証・本番デプロイ・end-to-end テスト・self-hosted Agent Proxy（認証情報・request hook）を知りたい | self-hosted-environments | [references/self-hosted-environments/README.md](references/self-hosted-environments/README.md) |

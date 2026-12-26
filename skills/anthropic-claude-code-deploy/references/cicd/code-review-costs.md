@@ -49,12 +49,13 @@ Analytics sections:
 - A repository added from the admin page starts at **After every push**, the setting that runs the most reviews.
 - `@claude review always` in Once or Manual mode opts the PR into push-triggered reviews (extra cost per push thereafter); in Every-push mode it doesn't change per-push cost. `@claude review` runs a single review. Drafts and fork PRs are skipped by automatic reviews, so pushes there add no reviews.
 - Pilot: set a monthly spend limit, enable a few representative repositories with Once or Manual, then after several reviews open `https://claude.ai/analytics/code-review`, select the week or month when most of the pilot's reviews ran, and read each repository's **Avg \$/run** value in the **Repository breakdown** table (estimated average cost, before credits, of the reviews Claude posted). The average moves with PR size and review level.
-- To pay for fewer reviews where PR Steward pushes fixes, you can skip Code Review on its pushes.
+- To pay for fewer reviews where PR Steward pushes fixes, you can skip Code Review on its pushes: with Code Review and PR Steward both on, turn on the **Skip reviews of Steward's own pushes** switch in **Organization settings > Claude Ship**, for the organization (under the **Steward** switch) or for one repository (**Edit**; overrides the organization's setting). Without it, each of those pushes can start a billed review. Skipped commits can merge unreviewed, because a required **Claude Code Review** check still passes; require an approval after each push first. A billed review can still start if one is already queued or running, or if someone else's commit is unreviewed.
 - Code Review skips reviews when the Code Review spend limit (resets next billing period), the organization spend limit, or the usage credits balance runs out, and also when what's left is less than the expected cost of one review. Developers see a PR comment naming the cause and linking to usage settings.
 - The Code Review cost card shows an amount only for the current month. Analytics costs can differ from your invoice (estimated at list price, before discounts or credits, and only for reviews Claude posted on a PR); use your Anthropic bill for accurate spend.
 
 - Source: https://code.claude.com/docs/en/code-review-costs.md, fetched 2026-11-14; the pilot step re-checked 2026-12-23
 - Source: https://code.claude.com/docs/en/changelog.md, fetched 2026-12-23
+- Source: https://code.claude.com/docs/en/pr-steward-setup.md, retrieved 2026-12-26 (skip switch)
 - Source: https://code.claude.com/docs/en/code-review-costs.md, retrieved 2026-12-26 (only the PR Steward item was added, so `last verified` is unchanged)
 
 ## Related
@@ -62,4 +63,5 @@ Analytics sections:
 - [Code Review](./code-review.md)
 - [Set up Code Review](./code-review-setup.md)
 - [Read and request reviews on a pull request](./code-review-pull-requests.md)
+- [Set up PR Steward](../claude-ship/pr-steward-setup.md)
 - [Troubleshoot Code Review](./code-review-troubleshooting.md)
