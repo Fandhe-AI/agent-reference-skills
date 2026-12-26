@@ -77,7 +77,8 @@ skills/dgx-spark/
       tailscale.md
       vscode.md
       hpc-sdk.md
-      ...（他 36 ページ、計 51 ページ）
+      cupynumeric.md
+      ...（他 36 ページ、計 52 ページ）
     release-notes/
       README.md
       release-notes.md
