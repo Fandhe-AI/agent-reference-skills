@@ -69,7 +69,7 @@ export default defineConfig(() => {
 ## Notes
 
 - Source: https://github.com/kubb-labs/plugins/tree/@kubb/plugin-client@6.9.2/examples/mcp — `examples/mcp` of kubb-labs/plugins at tag `@kubb/plugin-client@6.9.2` (commit a20bfa6e7ab9381c104b94b9e57b500662dcd8a8, fetched 2026-12-26) (`kubb.config.ts`, `package.json`). `catalog:` / `workspace:*` are monorepo specifiers; replace with real versions outside the repo
-- Versions outside the monorepo (the releases published with the pinned tags): `kubb` `^5.42.0` (catalog range at the tag), `@kubb/adapter-oas` `^5.42.0` (catalog range at the tag), `@kubb/plugin-ts` 6.0.15, `@kubb/plugin-axios` 6.10.1, `@kubb/plugin-mcp` 5.9.15, `@kubb/plugin-zod` 5.14.4; `@kubb/parser-ts` (no pinned version recorded) and `typescript`: use your project's version
+- Versions outside the monorepo (the releases published with the pinned tags): `kubb` `^5.42.0` (catalog range at the tag), `@kubb/adapter-oas` `^5.42.0` (catalog range at the tag), `@kubb/plugin-ts` 6.0.15, `@kubb/plugin-axios` 6.10.1, `@kubb/plugin-mcp` 5.9.15, `@kubb/plugin-zod` 5.14.4; `@kubb/parser-ts` `^5.42.0` (catalog range at the tag); `typescript`: use your project's version
 - The example passes `parsers: [parserTs(), parserTsx()]` explicitly (a custom `parsers` array replaces the default set) and registers `pluginAxios` instead of the v4 `pluginClient({ client: 'fetch' })`. `baseURL` is set on the client plugin, not on `pluginMcp`
 - The package declares `node >=22.22`
 

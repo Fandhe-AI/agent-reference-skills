@@ -25,7 +25,9 @@ Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメ�
 - **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）。
 - **examples / samples / scripts の更新**（取得日 2026-12-26）: `references/examples/`（`@kubb/plugin-client@6.9.2`）、`samples/programmatic-build.md` と `scripts/`（kubb 5.43.0）。
 - **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `plugins/core.md`。
-- **公式 docs に差分が無いページ**: `parsers/`（`packages/parser-ts` / `parser-md` の docs は kubb 5.40.0 と 5.43.0 で同一。ページの出典表記は 5.40.0）。`samples/` の他のファイルは今回再照合していない。
+- **公式 docs に差分が無いページ**: `parsers/`（`packages/parser-ts` / `parser-md` の docs は kubb 5.40.0 と 5.43.0 で同一。ページの出典表記は 5.40.0）。
+- **上の箇条と下の「未追従 / 未収録」に無い `references/` のページは無い**（v4 専用の `examples/solid-query.md` / `svelte-query.md` は未変更）。
+- `samples/` の `programmatic-build.md` 以外は今回再照合していない。
 
 **未追従 / 未収録**:
 
