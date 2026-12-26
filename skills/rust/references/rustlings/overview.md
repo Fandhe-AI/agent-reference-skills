@@ -33,7 +33,7 @@ cd rustlings
 rustlings
 ```
 
-The `init` command clones the exercise files into the current directory. All subsequent commands are run from inside that directory.
+The `init` command writes the exercise files into a new `rustlings/` directory. All subsequent commands are run from inside that directory.
 
 Requires Rust 1.88 or later (edition 2024). Recommended editor: VS Code with rust-analyzer (workspace integrates via `Cargo.toml`).
 
@@ -61,7 +61,6 @@ In the exercise list (`l`), press `s` or `/` to search by name. Press `c` to jum
 |---------|-------------|
 | `rustlings run <exercise>` | Compile and run a specific exercise by name |
 | `rustlings hint <exercise>` | Print the hint for a specific exercise |
-| `rustlings list` | List all exercises with their completion status |
 | `rustlings reset <exercise>` | Reset an exercise file to its original state |
 | `rustlings check-all` | Verify all exercises in batch (exits with status code) |
 | `rustlings --manual-run` | Start watch mode without auto-rerun on save |
@@ -93,8 +92,8 @@ Exercises live in the `exercises/` directory, organized into numbered subdirecto
 | 18 | `iterators` | §13.2–13.4 |
 | 19 | `smart_pointers` | §15, §16.3 |
 | 20 | `threads` | §16.1–16.3 |
-| 21 | `macros` | §19.6 |
-| 22 | `clippy` | §21.4 |
+| 21 | `macros` | §20.5 |
+| 22 | `clippy` | Appendix D |
 | 23 | `conversions` | — |
 
 Each category folder contains multiple numbered `.rs` files (e.g., `variables1.rs`, `variables2.rs`, …). The `intro` category exists to verify the toolchain is working before the real exercises begin.
@@ -122,8 +121,10 @@ After completing an exercise, a corresponding solution file becomes available fo
 - Since v6.0.0, the `// I AM NOT DONE` comment marker is no longer used. Progress is tracked by the CLI; press `n` to advance to the next exercise when done.
 - The `clippy` category exercises require passing `cargo clippy` lints, not just compilation. Clippy lints are also surfaced across all exercises (not only in the clippy category).
 - The `conversions` category covers `From`/`Into`, `TryFrom`/`TryInto`, `FromStr`, and `AsRef`/`AsMut` — it has no direct single TRPL chapter mapping.
-- Lints added in v6.3.0 forbid unsafe code, unstable features, `todo!()`, empty loops, infinite loops, and memory leaks across all exercises.
+- Exercise lints added in v6.3.0: `forbid` for `unsafe_code`, `unstable_features`, `todo` and `empty_loop`; `deny` for `infinite_loop` and `mem_forget`.
 - Minimum supported Rust version: **1.88** (Rust edition 2024, since v6.5.0).
+- Source: https://rustlings.rust-lang.org/ (pinned: https://github.com/rust-lang/rustlings/tree/2af9e89ba536fad01aa828b06e0ac2174bad0f6d, the v6.5.0 release tag, retrieved 2026-12-26). Unreleased changes on `main` are not included.
+- Condensed summary of the official site and repository.
 
 ## Official References
 

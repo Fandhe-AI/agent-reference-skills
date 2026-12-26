@@ -45,6 +45,8 @@ for sig in signals.forever() {
 - When using `tokio`, enable `signal-hook`'s `tokio-support` feature to get a `futures::Stream` of signals instead of a blocking iterator.
 - On a second Ctrl+C, the typical convention is to exit immediately regardless of cleanup state.
 - Windows: use [Console Handlers](https://docs.microsoft.com/en-us/windows/console/console-control-handlers) or Structured Exception Handling rather than POSIX signals.
+- Source: https://rust-cli.github.io/book/in-depth/signals.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/in-depth/signals.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

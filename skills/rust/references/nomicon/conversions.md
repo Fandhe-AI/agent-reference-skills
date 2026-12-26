@@ -12,7 +12,7 @@ let r: &i32 = &mut x;  // coercion applied automatically
 // Cast with `as` (explicit, superset of coercions)
 let a: u32 = 300u32;
 let b = a as u8;        // truncates to 44; infallible at runtime
-let p: *const i32 = &a as *const i32 as *const u32 as *const i32;
+let p: *const i32 = &a as *const u32 as *const i32;
 
 // Transmute (bit-level reinterpretation, extremely dangerous)
 use std::mem;
@@ -65,6 +65,8 @@ Coercions are implicit type weakenings that occur in specific contexts (function
 - Prefer `T::from(x)`, `x.try_into()`, or `From`/`Into` traits for semantic conversions.
 - Prefer `f32::from_bits` / `f32::to_bits` over transmute for float↔integer conversions.
 - Transmute is "the most horribly unsafe thing you can do in Rust." Find another way first.
+- Source: https://doc.rust-lang.org/nomicon/conversions.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/conversions.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -56,6 +56,7 @@ Two simultaneous `&mut` references to the same variable are not allowed.
 let mut v = vec![1];
 let a = &mut v;
 let b = &mut v; // error[E0499]
+a.push(2);
 ```
 
 ---
@@ -97,7 +98,7 @@ struct Ref<'a> { x: &'a bool } // ok
 **E0515 — cannot return reference to local variable**
 Returning a reference to a value that will be dropped at the end of the function.
 ```rust
-fn bad() -> &i32 {
+fn bad<'a>() -> &'a i32 {
     let x = 42;
     &x // error[E0515]
 }
@@ -190,8 +191,9 @@ impl Greet for Bot {} // error[E0046]: missing `hello`
 
 - The compiler often suggests a fix directly in the error output. Read it before consulting the index.
 - `rustc --explain <CODE>` works offline and always matches the installed compiler version.
-- The `error_codes` book is also available locally via `rustup doc --reference` (scroll to "Error codes").
+- The `error_codes` book is also available locally via `rustup doc --error-codes`.
 - Some codes (e.g., E0001, E0002) are historical and now rarely emitted; others like E0382, E0308, E0277 are among the most frequently encountered.
+- Source: https://doc.rust-lang.org/error_codes/index.html (pinned: https://github.com/rust-lang/rust/tree/1.101.0/compiler/rustc_error_codes/src/error_codes, retrieved 2026-12-26)
 
 ## Related
 

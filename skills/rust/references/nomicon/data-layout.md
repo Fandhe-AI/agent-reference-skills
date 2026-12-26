@@ -46,9 +46,11 @@ enum Tag { A, B, C }
 - **Alignment**: every type has an alignment ≥ 1 that is a power of 2. A type's size is always a multiple of its alignment.
 - **No layout stability across compilations**: `repr(Rust)` layout is not guaranteed to be the same between compiler versions or even between different monomorphizations of the same generic type.
 - **Null pointer optimization (niche optimization)**: `Option<&T>`, `Option<Box<T>>`, etc. are the same size as the pointer because the `None` variant is encoded as a null pointer. Using `repr(u*)` on an enum suppresses this optimization.
-- **`repr(packed)` risks**: taking a reference to a packed field can cause a misaligned reference — **Undefined Behavior**. Accessing packed fields through raw pointers is safer.
+- **`repr(packed)` risks**: creating a reference to a misaligned packed field is **Undefined Behavior**; the compiler rejects doing so (E0793). Accessing packed fields through raw pointers is safer.
 - **`repr(transparent)` constraint**: exactly one non-zero-sized field; zero-sized fields are allowed alongside it.
 - For FFI, prefer `repr(C)` and use tools like `rust-bindgen` / `cbindgen` to generate bindings automatically.
+- Source: https://doc.rust-lang.org/nomicon/data.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/data.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

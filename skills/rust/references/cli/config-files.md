@@ -36,10 +36,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Notes
 
+- The book's example calls `confy::load("my_app")` (an older `confy` API); the code above uses the two-argument form of `confy` 0.5.
 - `confy::load("app_name", None)` reads from a platform-appropriate path (e.g. `~/.config/my_app/default.toml` on Linux via XDG).
 - The config struct must implement `Default` (used when no file exists), `Serialize`, and `Deserialize`.
 - `confy` stores configs as TOML by default; it creates the file with default values on first run.
 - For more complex needs (env vars, layered config, CLI override), consider the [`config`](https://docs.rs/config) crate.
+- Source: https://rust-cli.github.io/book/in-depth/config-files.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/in-depth/config-files.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

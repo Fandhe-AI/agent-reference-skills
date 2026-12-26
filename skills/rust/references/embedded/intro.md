@@ -33,6 +33,8 @@ Examples use the **STM32F3DISCOVERY** board (ARM Cortex-M4F).
 - Code examples: MIT or Apache 2.0 license
 - Prose/images: Creative Commons CC-BY-SA v4.0
 - Available translations: Japanese, Chinese
+- Source: https://doc.rust-lang.org/embedded-book/intro/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/intro, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

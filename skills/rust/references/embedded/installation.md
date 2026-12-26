@@ -44,10 +44,14 @@ Used to create new projects from templates. Linux may require `libssl-dev` and `
 ### macOS
 ```bash
 # Homebrew
-brew install armmbed/formulae/arm-none-eabi-gcc openocd qemu
+brew install arm-none-eabi-gdb
+brew install openocd
+brew install qemu
 
 # MacPorts
-port install arm-none-eabi-gcc openocd qemu
+sudo port install arm-none-eabi-gcc
+sudo port install openocd
+sudo port install qemu
 ```
 
 ### Windows
@@ -67,6 +71,8 @@ cargo build --target thumbv7em-none-eabihf
 
 - The `thumbv7em-none-eabihf` target is recommended for the STM32F3DISCOVERY board
 - `cargo-binutils` replaces the need for separate `arm-none-eabi-binutils`
+- Source: https://doc.rust-lang.org/embedded-book/intro/install.html (pinned: https://github.com/rust-embedded/book/blob/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/intro/install.md, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

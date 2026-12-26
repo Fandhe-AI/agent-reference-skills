@@ -106,6 +106,8 @@ fn main() -> ! {
 - PAC types prevent register access before peripheral is enabled (compile-time safety)
 - `unsafe` is required for raw pointer access but not for PAC/HAL APIs
 - Board crates are most convenient for beginners but tie code to specific hardware
+- Source: https://doc.rust-lang.org/embedded-book/peripherals/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/peripherals, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

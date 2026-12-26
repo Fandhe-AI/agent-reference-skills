@@ -32,7 +32,7 @@ fn rust_eh_personality() {}
 // Required: panic handler
 #[panic_handler]
 fn panic_handler(_info: &PanicInfo) -> ! {
-    core::intrinsics::abort()
+    core::intrinsics::abort_immediate()
 }
 ```
 
@@ -73,6 +73,8 @@ libc = { version = "0.2", default-features = false }
   #[global_allocator]
   static A: MyAllocator = MyAllocator;
   ```
+- Source: https://doc.rust-lang.org/nomicon/beneath-std.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/beneath-std.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

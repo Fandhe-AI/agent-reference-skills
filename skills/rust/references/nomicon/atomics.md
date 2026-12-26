@@ -50,6 +50,8 @@ C++20's `consume` ordering is intentionally **not exposed** in Rust due to compi
 - **Platform differences**: x86/x64 is strongly ordered — weaker orderings are often free and incorrect code may pass tests. ARM and RISC-V are weakly ordered — bugs will surface. Test on weakly-ordered hardware.
 - **`AcqRel` for RMW**: on a `compare_exchange` or `fetch_add` that acts as both a load and a store, `AcqRel` provides both semantics in one operation.
 - Standalone `fence(Acquire)` pairs with `fence(Release)` or a `Release` store; it is more coarse-grained than per-operation ordering but sometimes clearer (e.g., in `Arc::drop`).
+- Source: https://doc.rust-lang.org/nomicon/atomics.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/atomics.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

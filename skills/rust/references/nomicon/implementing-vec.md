@@ -14,7 +14,7 @@ pub struct Vec<T> {
     len: usize,
 }
 
-// Must be declared manually because NonNull<T> is covariant (not Send/Sync by itself)
+// Must be declared manually: NonNull<T> is neither Send nor Sync
 unsafe impl<T: Send> Send for Vec<T> {}
 unsafe impl<T: Sync> Sync for Vec<T> {}
 ```
@@ -117,6 +117,8 @@ impl<T> DerefMut for Vec<T> {
 - **Exception safety for `insert`/`remove`**: shifts using `ptr::copy` must update length only after the copy succeeds so that a panic in a `Clone` impl doesn't expose uninitialized slots.
 - **IntoIter** stores both a `start` pointer and an `end` pointer (or count) and must implement `Drop` to free the remaining unread elements plus the buffer.
 - **Drain** sets `Vec::len` to 0 immediately so that `mem::forget` on the `Drain` guard leaks elements but leaves the `Vec` in a valid (empty) state — the "leak amplification" pattern.
+- Source: https://doc.rust-lang.org/nomicon/vec/vec.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/vec/vec.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

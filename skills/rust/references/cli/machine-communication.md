@@ -41,6 +41,8 @@ for line in stdin.lock().lines() {
 - `serde_json::json!` macro is handy for ad-hoc output; for typed output derive `serde::Serialize` on your structs and use `serde_json::to_string`.
 - TSV (tab-separated values) is a simpler alternative when output is homogeneous rows.
 - ripgrep's `--json` flag (line-delimited JSON with a `type` field per message) is a good real-world model to follow.
+- Source: https://rust-cli.github.io/book/in-depth/machine-communication.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/in-depth/machine-communication.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

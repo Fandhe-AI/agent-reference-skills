@@ -57,6 +57,8 @@ static HEAP: BumpPointerAlloc = BumpPointerAlloc {
 ### OOM Handler
 
 ```rust
+#![feature(alloc_error_handler)]
+
 #[alloc_error_handler]
 fn on_oom(_layout: Layout) -> ! {
     cortex_m::asm::bkpt();
@@ -96,8 +98,10 @@ assert_eq!(xs.pop(), Some(42));
 
 - `HashMap` and `HashSet` from `std` require a secure RNG for hash randomization and are not available in `no_std`
 - For real-time or safety-critical systems, prefer `heapless` to guarantee deterministic behavior
-- The `alloc` crate is stabilized but requires `#![feature(alloc_error_handler)]` for the OOM handler in some Rust versions
+- The `alloc` crate is stable, but the `#[alloc_error_handler]` attribute is unstable and requires `#![feature(alloc_error_handler)]`
 - `heapless::spsc::Queue` provides a lock-free single-producer single-consumer queue, useful for ISR-to-main communication
+- Source: https://doc.rust-lang.org/embedded-book/collections/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/collections, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

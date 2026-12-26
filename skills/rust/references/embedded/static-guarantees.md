@@ -93,6 +93,8 @@ pub fn set_direction(&mut self, is_output: bool) -> Result<(), ()> {
 - Ownership rules apply: consuming `self` in a transition prevents reuse of the old state
 - This pattern appears throughout `embedded-hal` GPIO traits
 - The `Send` and `Sync` traits extend these guarantees to multi-threaded/interrupt contexts
+- Source: https://doc.rust-lang.org/embedded-book/static-guarantees/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/static-guarantees, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

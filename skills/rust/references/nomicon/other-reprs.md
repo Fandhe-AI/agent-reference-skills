@@ -51,12 +51,14 @@ struct WireFormat { tag: u8, value: u32 }
   ```
 - **`repr(transparent)` constraints**: exactly one non-zero-sized field (ZST companions allowed). The layout guarantee is only part of the public ABI if the inner field is `pub`. Used by `UnsafeCell<T>` to guarantee transmutability.
 - **`repr(packed)` is dangerous**:
-  - Taking a reference (`&`) to a packed field may produce a **misaligned reference — UB** on most architectures.
+  - Creating a reference (`&`) to a misaligned packed field is **Undefined Behavior**; the compiler rejects doing so (E0793).
   - x86 penalizes misaligned loads with performance; ARM may fault on them.
-  - Only use when you have strict memory-footprint requirements, and access fields only through raw pointer reads.
+  - Only use when you have strict memory-footprint requirements, and access fields by value (copy them out) or through raw pointers with `read_unaligned`.
 - **`repr(C)` for enums**: guarantees the discriminant type follows C rules. ZSTs remain zero-sized (unlike C++).
 - **`repr(C)` for FFI**: required for structs and enums passed across `extern "C"` boundaries. Use `rust-bindgen` / `cbindgen` to auto-generate layouts.
 - **`repr(align(n))`** use cases: padding array elements to cache-line boundaries to prevent false sharing in concurrent code; meeting hardware alignment requirements.
+- Source: https://doc.rust-lang.org/nomicon/other-reprs.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/other-reprs.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

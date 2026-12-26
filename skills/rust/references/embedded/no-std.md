@@ -55,6 +55,8 @@ fn panic(_info: &PanicInfo) -> ! {
 - The `alloc` crate (heap collections) requires implementing `GlobalAlloc`
 - `libstd`'s runtime (stack-overflow guard, CLI argument handling, main-thread spawn) is not available
 - Linker scripts must be provided explicitly (e.g., via `cortex-m-rt` crate's `link.x`)
+- Source: https://doc.rust-lang.org/embedded-book/intro/no-std.html (pinned: https://github.com/rust-embedded/book/blob/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/intro/no-std.md, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

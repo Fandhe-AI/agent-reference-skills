@@ -96,6 +96,8 @@ const APP: () = {
 - `Peripherals::take()` panics if called twice; this is intentional to enforce single ownership
 - Once a peripheral is owned, borrow checker enforces `&` / `&mut` rules on hardware access
 - `&self` methods → read-only hardware access; `&mut self` methods → read-write hardware access
+- Source: https://doc.rust-lang.org/embedded-book/peripherals/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/peripherals, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

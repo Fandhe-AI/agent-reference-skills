@@ -34,6 +34,8 @@ fn main() -> Result<()> {
 - `Box<dyn std::error::Error>` as the `main` return type is sufficient for simple tools; `anyhow::Result` adds error context chaining.
 - `anyhow::Context::with_context` attaches a lazily-evaluated message and preserves the original error as the "cause".
 - For libraries, prefer `thiserror` so callers can match on specific error variants; `anyhow` is better suited for application (binary) error handling.
+- Source: https://rust-cli.github.io/book/tutorial/errors.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/tutorial/errors.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -81,8 +81,7 @@ impl<T> Drop for Arc<T> {
 }
 ```
 
-**Why Release + Acquire fence rather than `AcqRel` on `fetch_sub`?**
-A single `AcqRel` on the last `fetch_sub` would not synchronize with earlier `Release` decrements from other threads. The `Acquire` fence after confirming `rc == 1` ensures all previous thread's `Release` stores are visible before deallocation.
+**Why the fence?** It prevents reordering of the use of the data and the deletion of the data: the `Release` decrements synchronize with this `Acquire` fence, so every use of the data happens before it is deleted.
 
 ## UnsafeCell and Mutex (overview)
 
@@ -122,7 +121,9 @@ impl<T> Drop for MutexGuard<'_, T> {
 - **Do not use `*mut T` directly for shared ownership**: it is invariant over `T` and does not carry ownership information for the drop-checker. Use `NonNull<T>` + `PhantomData`.
 - **`UnsafeCell` is the only legal interior mutability primitive**: casting `&T` to `*mut T` without `UnsafeCell` is UB because the optimizer assumes `&T` is immutable.
 - **`Mutex` is `!Sync` for `T: !Send`**: even though `&Mutex<T>` only exposes `&T` normally, the `DerefMut` through the guard exposes `&mut T` across threads, which requires `T: Send`.
-- Memory ordering in `Arc::drop` must use a fence rather than `AcqRel` on `fetch_sub` because `AcqRel` only synchronizes with the immediately preceding `Release` from another thread, not all earlier ones.
+- `Arc::drop` uses a `Release` decrement and then an `Acquire` fence only when the count reaches zero.
+- Source: https://doc.rust-lang.org/nomicon/arc-mutex/arc.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/arc-mutex/arc.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 
