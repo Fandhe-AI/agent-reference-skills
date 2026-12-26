@@ -1,22 +1,20 @@
 # plugin-zod: Compiled schemas
 
-Set `compile` to wrap generated schemas in `z.compile(...)` to speed up validation. Also shows which schemas stay on the interpreter. Requires Zod 4.5 or later.
-
 ## Signature / Usage
+
+Set `compile` to wrap generated schemas in `z.compile(...)` for faster validation, and see which schemas stay on the interpreter. Needs Zod 4.5 or later.
 
 ### Turn on compile
 
-With `true`, a part that cannot be compiled falls back to the interpreter. With `{ strict: true }`, Zod throws for it instead, except in the [schemas that stay uncompiled](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas#schemas-that-stay-uncompiled), which Kubb does not wrap.
+With `true`, a part that cannot be compiled falls back to the interpreter. With `{ strict: true }`, Zod throws for it instead, except in the [schemas that stay uncompiled](#schemas-that-stay-uncompiled), which Kubb does not wrap.
 
-```typescript
+```typescript [kubb.config.ts]
 import { pluginZod } from '@kubb/plugin-zod'
 
 pluginZod({ compile: true })
 ```
 
-`src/gen/zod/petSchema.ts`:
-
-```typescript
+```typescript [src/gen/zod/petSchema.ts]
 export const petSchema = z.compile(
   z.object({
     id: z.int(),
@@ -35,16 +33,16 @@ Kubb leaves these schemas without `z.compile(...)`:
 
 ### Coerced and int64 fields
 
-`format: int64` schemas typed as `bigint`, the adapter default, are always coerced. Other schemas are coerced only when [`coercion`](https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion) covers them.
+`format: int64` schemas typed as `bigint`, the adapter default, are always coerced. Other schemas are coerced only when [`coercion`](./zod-coercion.md) covers them.
 
 - An object or array with a coerced field is still compiled. Zod runs that field on its interpreter.
-- To compile an `int64` schema, set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter.
+- To compile an `int64` schema, set [`integerType: 'number'`](../adapters/adapter-oas.md#integertype) on the adapter.
 
-For every option value, see [`compile`](https://kubb.dev/extensions/kubb-labs/plugin-zod/options#compile).
+For every option value, see [`compile`](../plugins/plugin-zod.md#compile).
 
 ## Notes
 
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas (`@kubb/plugin-zod@5.14.0`, kubb-labs/plugins tag `@kubb/plugin-zod@5.14.0`, retrieved 2026-12-10)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/compiled-schemas (`packages/plugin-zod/docs/guides/compiled-schemas.md` of `@kubb/plugin-zod@5.14.4`, retrieved 2026-12-26)
 
 ## Related
 

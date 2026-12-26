@@ -1,22 +1,30 @@
 # @kubb/plugin-redoc
 
-A plugin that generates a single HTML page documenting an OpenAPI specification with Redoc (based on the plugin-redoc 5.2.19 docs).
-
-The whole specification is embedded in the page, so it can be published to any static host without a build. Viewing needs a network connection (it loads a pinned Redoc bundle from jsDelivr with SRI hash verification, and fonts from Google Fonts).
-
 ## Signature / Usage
 
-### Installation
+The Redoc plugin generates one Redoc HTML page with your OpenAPI spec embedded. Publish it to any static host without a build step.
 
-```bash
-npm install --save-dev @kubb/plugin-redoc
-```
+> [!NOTE]
+> Viewing the page needs network access. It loads a pinned Redoc bundle from jsDelivr, checked with a Subresource Integrity hash, and fonts from Google Fonts.
 
-No other plugins or packages are needed. The specification is read through the default OpenAPI adapter `adapterOas`, and it can also be read from other adapters that return an OpenAPI 3 / Swagger 2 document (5.2.19 or later; before that only `adapterOas`).
+### Setup
 
-### Configuration example
+- No other plugins or packages are needed.
+- The adapter must produce a document with a string `openapi` or `swagger` field, as the default `adapterOas` does. Otherwise the build fails with `KUBB_ADAPTER_REQUIRED`.
 
-```typescript
+### Options worth knowing
+
+| Option                                                                                 | Default       | What it does                                                                                             |
+| -------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------- |
+| [`output.path`](#outputpath) | `'docs.html'` | Path of the HTML file, relative to the root `output.path`. End it with `.html`, because it names a file. |
+
+The plugin has no other options.
+
+### Example
+
+This config writes the page to `src/gen/docs.html`, titled with the spec's `info.title`.
+
+```typescript [kubb.config.ts]
 import { defineConfig } from 'kubb/config'
 import { pluginRedoc } from '@kubb/plugin-redoc'
 
@@ -29,22 +37,50 @@ export default defineConfig({
 })
 ```
 
-A single file is written to `src/gen/docs.html`.
-
 ## Options / Props
 
-The only option of `pluginRedoc()` is `output`. It does not accept the [common plugin options](https://kubb.dev/docs/5.x/reference/plugin-options).
+`pluginRedoc()` takes one option, the path of the HTML file it writes. It takes none of the [shared plugin options](../reference/plugin-options.md).
 
-| Option | Type | Default | Description |
-|-----------|-----|----------|------|
-| `output` | `{ path: string }` | `{ path: 'docs.html' }` | Output location of the generated Redoc HTML file |
-| `output.path` | `string` | `'docs.html'` | File path of the HTML, relative to the global `output.path`. Unlike most plugins, it points to a single file, not a directory. End it with `.html` (otherwise it is written to the exact path without an extension) |
+| Option                         | Purpose                         | Default                 |
+| ------------------------------ | ------------------------------- | ----------------------- |
+| [`output`](#output)            | Where the HTML file is written. | `{ path: 'docs.html' }` |
+| ↳ [`output.path`](#outputpath) | File path of the HTML page.     | `'docs.html'`           |
+
+### Option details
+
+#### output
+
+Unlike the shared `output` option, it takes only `path`.
+
+|          |                         |
+| -------- | ----------------------- |
+| Type     | `{ path: string }`      |
+| Required | `false`                 |
+| Default  | `{ path: 'docs.html' }` |
+
+##### output.path
+
+File path of the HTML page, resolved against the root `output.path`. It names a file, not a folder.
+
+|          |               |
+| -------- | ------------- |
+| Type     | `string`      |
+| Required | `false`       |
+| Default  | `'docs.html'` |
+
+| `output.path`      | Root `output.path` | Writes                                      |
+| ------------------ | ------------------ | ------------------------------------------- |
+| `'docs.html'`      | `'./src/gen'`      | `src/gen/docs.html`                         |
+| `'api/index.html'` | `'./src/gen'`      | `src/gen/api/index.html`                    |
+| `'docs'`           | `'./src/gen'`      | `src/gen/docs`, a file without an extension |
 
 ## Notes
 
-- `output.path` is resolved against the global `output.path` (`src/gen/docs.html` in the example above). It is not `./docs/index.html` from the root as in the old example
 - Migration (5.2.2 → 5.2.19): the page starts with `<!DOCTYPE html>` (to avoid quirks mode), and the file name follows `output.path`. The OpenAPI document can be read from adapters other than `adapterOas` (it still fails with `KUBB_ADAPTER_REQUIRED` if the document is not OpenAPI 3 / Swagger 2). `@kubb/adapter-oas` is no longer a peer dependency (`@kubb/plugin-redoc` CHANGELOG.md)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-redoc/options (`@kubb/plugin-redoc@5.2.19`, `packages/plugin-redoc/docs/options.md` at tag `@kubb/plugin-redoc@5.2.19` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10). End `output.path` with the `.html` extension (otherwise the file has no extension)
+- Migration (5.2.19 → 5.2.22): the CHANGELOG records no option change for this plugin (dependency and Kubb updates, docs).
+- Carried over from the previous revision of this page (`@kubb/plugin-redoc@5.2.19`), not re-checked against the current docs: `output.path` is resolved against the global `output.path` (`src/gen/docs.html` in the example above). It is not `./docs/index.html` from the root as in the old example
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-redoc/overview (`packages/plugin-redoc/docs/overview.md` of `@kubb/plugin-redoc@5.2.22`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-redoc/options (`packages/plugin-redoc/docs/options.md` of `@kubb/plugin-redoc@5.2.22`, retrieved 2026-12-26)
 
 ## Related
 
