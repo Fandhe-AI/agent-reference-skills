@@ -1,16 +1,16 @@
 ---
 name: apple-distribution
 description: >
-  App Store Connect API 4.6.1 (REST) アプリ配布リファレンス。JWT 認証, Retention Messaging, Apps, Builds, Bundle IDs,
-  Certificates, Devices, Provisioning Profiles, TestFlight (Beta Groups / Testers), Sandbox Testers,
-  App Review, In-App Purchases, Subscriptions, Promotional Offers, Sales Reports, Webhooks,
-  Xcode Cloud, Alternative Distribution, Game Center, Custom Product Pages, Phased Release, Analytics。
+  App Store Connect API 4.6.1 (REST) アプリ配布リファレンス。JWT 認証,Retention Messaging,Apps,Builds,Bundle IDs,
+  Certificates,Devices,Provisioning Profiles,TestFlight (Beta Groups / Testers),Sandbox Testers,
+  App Review,App Replacement,In-App Purchases,Subscriptions,Promotional Offers,Sales Reports,Webhooks,
+  Xcode Cloud,Alternative Distribution,Game Center,Custom Product Pages,Phased Release,Analytics。
 user-invocable: false
 ---
 
 本スキルは **App Store Connect API (REST)** を中心としたアプリ配布・収益化のリファレンスです。JWT 認証から TestFlight ベータ配布、In-App Purchases・Subscriptions の管理、売上レポートの取得まで網羅しています。
 
-対象バージョン: App Store Connect API 4.6.1（2026-11-18 公開、2026-12-10 取得。変更は multiseat の招待ホスト・ボリューム価格帯・価格変更プレビュー・年齢レーティング属性で、`release-notes.md` / `apps.md` / `app-infos.md` / `subscriptions.md` に反映。4.6 は 2026-11-14 取得、4.5.1 以前のページは 2026-10-16 取得のまま、Apple DocC JSON 出典: https://developer.apple.com/documentation/appstoreconnectapi ）。2026-12-24 に OpenAPI 仕様 4.6.1（https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip ）と照合し、食い違う記述を修正。
+対象バージョン: App Store Connect API 4.6.1（2026-11-18 公開、2026-12-10 取得。変更は multiseat の招待ホスト・ボリューム価格帯・価格変更プレビュー・年齢レーティング属性で、`release-notes.md` / `apps.md` / `app-infos.md` / `subscriptions.md` に反映。4.6 は 2026-11-14 取得、4.5.1 以前のページは 2026-10-16 取得のまま、Apple DocC JSON 出典: https://developer.apple.com/documentation/appstoreconnectapi ）。2026-12-24 に OpenAPI 仕様 4.6.1（https://developer.apple.com/sample-code/app-store-connect/app-store-connect-openapi-specification.zip ）と照合し、食い違う記述を修正。`app-replacement/` は App Store Connect API ではなく配布時の entitlement で、2026-12-26 取得（iOS / iPadOS。リファレンスは 27.1、告知は 27.2 以降と記載）。
 
 ## ディレクトリ構成
 
@@ -18,6 +18,9 @@ user-invocable: false
 skills/apple-distribution/
   SKILL.md
   references/
+    app-replacement/          # App Replacement entitlement (App Store Connect API の外)
+      README.md
+      app-replacement.md
     asc-api-core/
       README.md
       creating-api-keys.md
@@ -142,6 +145,7 @@ skills/apple-distribution/
 
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
+| 旧アプリの利用者を新アプリへ移行する (App Replacement entitlement) | app-replacement | [references/app-replacement/README.md](references/app-replacement/README.md) |
 | API キーの作成・失効、JWT トークン生成、レート制限、リリースノート | asc-api-core | [references/asc-api-core/README.md](references/asc-api-core/README.md) |
 | Apps・App Infos・App Store Versions の取得・更新 | asc-api-core | [references/asc-api-core/README.md](references/asc-api-core/README.md) |
 | Builds の一覧取得・管理、Bundle IDs / Certificates / Devices / Profiles の操作 | asc-api-core | [references/asc-api-core/README.md](references/asc-api-core/README.md) |
