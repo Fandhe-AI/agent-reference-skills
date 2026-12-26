@@ -19,7 +19,7 @@ kubb validate ./schema.graphql --config ./kubb.config.ts
 
 | Situation                                                                       | Adapter                                       |
 | ------------------------------------------------------------------------------- | --------------------------------------------- |
-| A config is [found](../reference/configuration.md) or passed | Each config entry's adapter.                  |
+| A config is [found](../reference/configuration.md#search-order) or passed | Each config entry's adapter.                  |
 | No config, or a found config fails to load                                      | `@kubb/adapter-oas`, for OpenAPI and Swagger. |
 | A `--config` file fails to load                                                 | None. The command stops.                      |
 
@@ -43,7 +43,7 @@ Outside an interactive terminal, Kubb prints [plain output](./generate.md#plain-
 
 | Argument  | What it does                                                                                           |
 | --------- | ------------------------------------------------------------------------------------------------------ |
-| `<input>` | Required. Path, URL, or git input of the spec. See [`input`](../reference/configuration.md). |
+| `<input>` | Required. Path, URL, or git input of the spec. See [`input`](../reference/configuration.md#input). |
 
 ### Options
 

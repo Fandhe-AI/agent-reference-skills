@@ -40,13 +40,13 @@ Without ids, `kubb add` lists the registry extensions the project has not instal
 
 ### Required plugins
 
-`kubb add` adds only the ids you pass. The preview's `Needs` line lists the manifest's `dependencies` and a plugin for each [`requires`](../kit/manifest.md) capability. Each one is marked `✓ installed` when the config calls it, or `missing`. A plugin the config calls that provides the capability under any option counts.
+`kubb add` adds only the ids you pass. The preview's `Needs` line lists the manifest's `dependencies` and a plugin for each [`requires`](../kit/manifest.md#requires) capability. Each one is marked `✓ installed` when the config calls it, or `missing`. A plugin the config calls that provides the capability under any option counts.
 
 When something is missing, the summary says `Plugin configured; dependencies missing` and names it. Add it with `kubb add`. To add both at once, pass both ids, such as `kubb add plugin-ts plugin-zod`.
 
 ### Runtime libraries
 
-Some plugins generate code that imports a library, such as `zod`, and list it in their manifest's [`runtimeDependencies`](../kit/manifest.md). After the plugins install, `kubb add` installs each listed library the project's `dependencies` and `devDependencies` lack, as a regular dependency, because the app ships it.
+Some plugins generate code that imports a library, such as `zod`, and list it in their manifest's [`runtimeDependencies`](../kit/manifest.md#runtimedependencies). After the plugins install, `kubb add` installs each listed library the project's `dependencies` and `devDependencies` lack, as a regular dependency, because the app ships it.
 
 - A library the project already lists keeps its version. Kubb warns when it is outside the plugin's range.
 - When two plugins list one library, the narrower range wins, such as `^4.2.0` over `^4.0.0`. Partly overlapping ranges install what both allow. Without overlap, the plugin you asked for wins, with a warning.

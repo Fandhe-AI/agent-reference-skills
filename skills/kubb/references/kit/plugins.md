@@ -93,7 +93,7 @@ export const pluginExample = defineExtension<PluginExample>({
 | `plugin`, `config`, `options` | `{ name, meta }`, `Config`, `TOptions`    | The plugin being set up, the resolved config (`useConfig()`), and the user's options (`useOptions()`).     |
 
 > [!WARNING]
-> `addTemplate`, `setResolver`, `addMacro`, `setMacros`, `setPrinter`, and `provide` work only in a plugin defined with `defineExtension` from `kubb/kit`. `setOptions()`, `useOptions()`, and `injectFile()` work only in `setup` and `kubb:plugin:setup`, and throw [`KUBB_NO_CONTEXT`](../reference/diagnostics.md) anywhere else. [Composables](./context.md#composables) lists where the others work.
+> `addTemplate`, `setResolver`, `addMacro`, `setMacros`, `setPrinter`, and `provide` work only in a plugin defined with `defineExtension` from `kubb/kit`. `setOptions()`, `useOptions()`, and `injectFile()` work only in `setup` and `kubb:plugin:setup`, and throw [`KUBB_NO_CONTEXT`](../reference/diagnostics.md#kubb_no_context) anywhere else. [Composables](./context.md#composables) lists where the others work.
 
 #### Printer
 

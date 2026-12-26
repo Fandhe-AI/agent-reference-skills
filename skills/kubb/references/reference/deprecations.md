@@ -4,7 +4,25 @@
 
 Kubb v6 removes these APIs, which still work in v5.
 
-Snippet taken from https://kubb.dev/docs/5.x/reference/kit#casing:
+Snippet taken from https://kubb.dev/docs/5.x/reference/kit/plugins#plugin-definition:
+
+```typescript [plugin-example.ts]
+import { addTemplate, createResolver, defineExtension, defineTemplate, type PluginType, setResolver } from 'kubb/kit'
+
+type PluginExample = PluginType<'plugin-example', { prefix?: string }, { prefix: string }>
+const resolver = createResolver({ pluginName: 'plugin-example' })
+const template = defineTemplate({ kind: 'Operation', render: () => [] })
+
+export const pluginExample = defineExtension<PluginExample>({
+  kind: 'plugin',
+  meta: { name: 'plugin-example', version: '1.0.0' },
+  setup(options) {
+    setResolver(resolver)
+    addTemplate(template)
+    return { prefix: options.prefix ?? '' }
+  },
+})
+```
 
 ## Options / Props
 
@@ -95,6 +113,7 @@ v6 types a template's `ctx.printer` as possibly `undefined`, as at runtime witho
 
 ## Notes
 
+- Exception to "still work in v5": calling a helper that moved from `@kubb/core` to the kit (such as `defineResolver` or `addGenerator`) by its old `@kubb/core` import fails with `KUBB_MOVED_TO_KIT` (see [diagnostics](./diagnostics.md)). Import it from `kubb/kit`.
 - Migration (5.20 → 5.40): this page is new; it is not in the 5.20.0 docs. The items were introduced roughly as follows: `defineTemplate` / `addTemplate` and the deprecation of `defineGenerator` / `addGenerator` (5.23.5, #4741), the move of resolver / generator / macro helpers from `@kubb/core` to `@kubb/kit` (5.23.2, #4698), the deprecation of `File.Source` and the addition of `Code` / `Raw` / `Origin` (5.23.3, #4725), the deprecation of `driver.inputNode` and `runHook` (5.29.0, #4833, #4837), and the addition of `ast.ref` / `ast.graph` / `ast.schema` and others (#4583). The other rows of the tables come from the docs diff 5.20 → 5.40
 - Source: https://kubb.dev/docs/5.x/reference/deprecations (`docs/5.x/reference/deprecations.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 

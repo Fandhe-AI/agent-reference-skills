@@ -37,7 +37,7 @@ An npm pin installs as `<package>@<version>`, a GitHub release pin as `github:<o
 | What                 | Where the commands find it                                                                                                                                                                                                        |
 | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Installed extensions | `dependencies` and `devDependencies` in the current folder's `package.json`.                                                                                                                                                      |
-| Config file          | `--config`, or [the config search](../reference/configuration.md). With several entries, `add` and `remove` edit the first.                                                                           |
+| Config file          | `--config`, or [the config search](../reference/configuration.md#how-kubb-loads-a-config). With several entries, `add` and `remove` edit the first.                                                                           |
 | Package manager      | `npm`, `pnpm`, `yarn`, or `bun`, from `packageManager`, a lockfile, or the `npm` default. Extensions install as dev dependencies, [runtime libraries](../commands/add.md#runtime-libraries) as dependencies. |
 
 ### Environment variables
@@ -63,7 +63,7 @@ An npm pin installs as `<package>@<version>`, a GitHub release pin as `github:<o
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `0`   | Success.                                                                                                                                               |
 | `1`   | Failure, or out of date for [`kubb generate --check`](../commands/generate.md#exit-codes).                                               |
-| `2`   | A flag, argument, or environment variable is missing or invalid. See [`KUBB_INVALID_ARGUMENT`](../reference/diagnostics.md). |
+| `2`   | A flag, argument, or environment variable is missing or invalid. See [`KUBB_INVALID_ARGUMENT`](../reference/diagnostics.md#kubb_invalid_argument). |
 | `130` | Ctrl+C or `SIGINT`.                                                                                                                                    |
 | `143` | `SIGTERM`.                                                                                                                                             |
 

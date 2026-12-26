@@ -79,7 +79,7 @@ A plugin's `hooks` map gets the hooks from `kubb:setup:end` to `kubb:build:end`:
 - Kubb adds the listeners during setup and removes them when the build ends. They never get the `lifecycle` and `generation` hooks or the output passes.
 - Kubb calls the plugin's own `kubb:plugin:setup` directly.
 - Each listener gets a [context](./context.md#where-code-runs) as `this`.
-- When one throws, Kubb reports [`KUBB_PLUGIN_FAILED`](../reference/diagnostics.md) for its plugin, and the others still run and write files.
+- When one throws, Kubb reports [`KUBB_PLUGIN_FAILED`](../reference/diagnostics.md#kubb_plugin_failed) for its plugin, and the others still run and write files.
 - `.generate()` and the bundler plugins skip `kubb:lifecycle:start`.
 
 #### Visit hooks

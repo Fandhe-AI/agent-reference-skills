@@ -42,7 +42,7 @@ export const parserText = defineExtension({
 
 ### Parser selection
 
-When two parsers in [`parsers`](../reference/configuration.md) register one extension, the last wins. When none handles an extension, Kubb joins the file's sources as is.
+When two parsers in [`parsers`](../reference/configuration.md#parsers) register one extension, the last wins. When none handles an extension, Kubb joins the file's sources as is.
 
 ## Options / Props
 

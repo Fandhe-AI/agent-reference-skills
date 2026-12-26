@@ -31,7 +31,7 @@ The list needs a terminal. Without ids, `--yes` or a run outside a terminal, suc
 
 ### What it removes
 
-`kubb remove` drops the call and its unused import, and leaves the generated files on disk. With [`output.clean`](../reference/configuration.md), the next `kubb generate` removes them.
+`kubb remove` drops the call and its unused import, and leaves the generated files on disk. With [`output.clean`](../reference/configuration.md#outputclean), the next `kubb generate` removes them.
 
 | It refuses to remove                   | Why, and the fix                       |
 | -------------------------------------- | -------------------------------------- |
@@ -39,7 +39,7 @@ The list needs a terminal. Without ids, `--yes` or a run outside a terminal, suc
 | The last parser                        | A config needs at least one.           |
 | An extension another plugin depends on | Remove that plugin first.              |
 
-A plugin that only [`requires`](../kit/manifest.md) a capability does not block removing the plugin that provides it. Check that another plugin in the config still provides it.
+A plugin that only [`requires`](../kit/manifest.md#requires) a capability does not block removing the plugin that provides it. Check that another plugin in the config still provides it.
 
 Only plugins that run count, so a plugin Kubb Studio switched off does not block.
 

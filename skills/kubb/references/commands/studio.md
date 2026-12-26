@@ -55,7 +55,7 @@ KUBB_STUDIO_PAIRING_CODE=kubb_pair_... npx kubb studio start --allow-write --all
 - Pairing again from the same person, MCP client, and project folder gets the same runner and a new token.
 - Once the worker starts, the CLI prints the runner ID for `kubb_generate`.
 
-When Studio refuses the code, or later rejects the token, the CLI prints [`KUBB_STUDIO_REFUSED`](../reference/diagnostics.md), forgets any token, and exits with code `1`:
+When Studio refuses the code, or later rejects the token, the CLI prints [`KUBB_STUDIO_REFUSED`](../reference/diagnostics.md#kubb_studio_refused), forgets any token, and exits with code `1`:
 
 | Studio answers                   | Why                                                          | Fix                                                  |
 | -------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------- |

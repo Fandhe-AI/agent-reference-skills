@@ -35,15 +35,15 @@ Type: `Output`
 
 Where and how the plugin writes files, such as `output: { path: 'models', barrel: { type: 'named' }, banner: '/* eslint-disable */' }`. Default: set by each plugin, such as `{ path: 'types', barrel: { type: 'named' } }` on `@kubb/plugin-ts`.
 
-Type: `string` (required)
+**`output.path`** — Type: `string` (required)
 
 The plugin's folder or file, resolved inside the root `output.path`. Default: set by each plugin.
 
-Type: `'directory' | 'file'`
+**`output.mode`** — Type: `'directory' | 'file'`
 
 How the plugin lays out its files. Default: `'file'` when `output.path` has an extension, `'directory'` otherwise, so set `'directory'` only for a folder name with a dot, such as `'clients.v2'`.
 
-Type: `string | ((meta: BannerMeta) => string)`
+**`output.footer`** — Type: `string | ((meta: BannerMeta) => string)`
 
 Text at the bottom of every generated file, with the same values as [`output.banner`](#outputbanner). Pair `banner: '/* eslint-disable */'` with `footer: '/* eslint-enable */'` to scope a lint disable to each file. Default: none.
 
@@ -105,11 +105,11 @@ Type: `{ type: 'tag' | 'path', name?: (context: { group: string }) => string }`
 
 Puts each operation's files in a `{output.path}/{groupName}/` subfolder, such as `src/gen/types/pet/` for `group: { type: 'tag' }`. Default: no grouping.
 
-Type: `'tag' | 'path'` (required)
+**`group.type`** — Type: `'tag' | 'path'` (required)
 
 What sets each operation's group.
 
-Type: `(context: { group: string }) => string`
+**`group.name`** — Type: `(context: { group: string }) => string`
 
 Turns the group value into the folder name, also the aggregation file suffix. ``({ group }) => `${group}Api` `` writes `petApi/`. Default: the value in camelCase, so `pet store` becomes `petStore`.
 
