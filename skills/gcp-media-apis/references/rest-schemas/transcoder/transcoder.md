@@ -537,7 +537,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `entropyCoder` | string | The entropy coder to use. The default is `cabac`. Supported entropy coders: - `cavlc` - `cabac` |
 | `frameRate` | number (double) | Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. |
 | `frameRateConversionStrategy` | string enum | Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. Values: `FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED`, `DOWNSAMPLE`, `DROP_DUPLICATE`. |
-| `gopDuration` | string (google-duration) | Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to \[`segmentDuration`\](#SegmentSettings), and \[`segmentDuration`\](#SegmentSettings) must be divisible by `gopDuration`. |
+| `gopDuration` | string (google-duration) | Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to `segmentDuration`, and `segmentDuration` must be divisible by `gopDuration`. |
 | `gopFrameCount` | integer (int32) | Select the GOP size based on the specified frame count. Must be greater than zero. |
 | `heightPixels` | integer (int32) | The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. |
 | `hlg` | H264ColorFormatHLG | Optional. HLG color format setting for H264. |
@@ -564,7 +564,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `enableTwoPass` | boolean | Use two-pass encoding strategy to achieve better video quality. H265CodecSettings.rate_control_mode must be `vbr`. The default is `false`. |
 | `frameRate` | number (double) | Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. |
 | `frameRateConversionStrategy` | string enum | Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. Values: `FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED`, `DOWNSAMPLE`, `DROP_DUPLICATE`. |
-| `gopDuration` | string (google-duration) | Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to \[`segmentDuration`\](#SegmentSettings), and \[`segmentDuration`\](#SegmentSettings) must be divisible by `gopDuration`. |
+| `gopDuration` | string (google-duration) | Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to `segmentDuration`, and `segmentDuration` must be divisible by `gopDuration`. |
 | `gopFrameCount` | integer (int32) | Select the GOP size based on the specified frame count. Must be greater than zero. |
 | `hdr10` | H265ColorFormatHDR10 | Optional. HDR10 color format setting for H265. |
 | `heightPixels` | integer (int32) | The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. |
@@ -748,7 +748,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `individualSegments` | boolean | Required. Create an individual segment file. The default is `false`. |
-| `segmentDuration` | string (google-duration) | Duration of the segments in seconds. The default is `6.0s`. Note that `segmentDuration` must be greater than or equal to \[`gopDuration`\](#videostream), and `segmentDuration` must be divisible by \[`gopDuration`\](#videostream). |
+| `segmentDuration` | string (google-duration) | Duration of the segments in seconds. The default is `6.0s`. Note that `segmentDuration` must be greater than or equal to `gopDuration`, and `segmentDuration` must be divisible by `gopDuration`. |
 
 ### `SpriteSheet` fields
 
@@ -816,7 +816,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `crfLevel` | integer (int32) | Target CRF level. Must be between 10 and 36, where 10 is the highest quality and 36 is the most efficient compression. The default is 21. \*\*Note:\*\* This field is not supported. |
 | `frameRate` | number (double) | Required. The target video frame rate in frames per second (FPS). Must be less than or equal to 120. |
 | `frameRateConversionStrategy` | string enum | Optional. Frame rate conversion strategy for desired frame rate. The default is `DOWNSAMPLE`. Values: `FRAME_RATE_CONVERSION_STRATEGY_UNSPECIFIED`, `DOWNSAMPLE`, `DROP_DUPLICATE`. |
-| `gopDuration` | string (google-duration) | Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to \[`segmentDuration`\](#SegmentSettings), and \[`segmentDuration`\](#SegmentSettings) must be divisible by `gopDuration`. |
+| `gopDuration` | string (google-duration) | Select the GOP size based on the specified duration. The default is `3s`. Note that `gopDuration` must be less than or equal to `segmentDuration`, and `segmentDuration` must be divisible by `gopDuration`. |
 | `gopFrameCount` | integer (int32) | Select the GOP size based on the specified frame count. Must be greater than zero. |
 | `heightPixels` | integer (int32) | The height of the video in pixels. Must be an even integer. When not specified, the height is adjusted to match the specified width and input aspect ratio. If both are omitted, the input height is used. For portrait videos that contain horizontal ASR and rotation metadata, provide the height, in pixels, per the horizontal ASR. The API calculates the width per the horizontal ASR. The API detects any rotation metadata and swaps the requested height and width for the output. |
 | `hlg` | Vp9ColorFormatHLG | Optional. HLG color format setting for VP9. |
@@ -839,6 +839,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 - Generated from the Discovery document(s) v1 of `transcoder` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/transcoder.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/transcoder.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
+- Adapted from the Discovery document: the descriptions of `gopDuration` and `segmentDuration` contain links with in-page anchors written for the official reference page (`#SegmentSettings`, `#videostream`); they are written as the code span alone, without the link.
 - Source: https://transcoder.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related
