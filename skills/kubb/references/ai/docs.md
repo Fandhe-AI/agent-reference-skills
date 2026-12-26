@@ -1,53 +1,55 @@
 # Give AI assistants the Kubb docs
 
-Context7 or `llms.txt` / `llms-full.txt` let an AI assistant read the latest Kubb documentation, so it writes a correct `kubb.config.ts` for v5.
-
 ## Signature / Usage
 
-| Option | Works with | Context it loads |
-| --- | --- | --- |
-| Context7 | Assistants with the Context7 MCP server or skill | The pages that match the prompt |
-| `llms.txt` | Assistants that read a URL or pasted text | An index, or all the docs in one file |
+An assistant that reads the current docs writes a `kubb.config.ts` for Kubb v5.
 
 ### Context7
 
-Context7 indexes the Kubb docs under the library ID `/kubb-labs/kubb`. Setup asks you to pick your assistant.
+[Context7](https://context7.com) loads the pages that match your prompt from two libraries:
 
-```shell
+| Library ID           | Holds                                     |
+| -------------------- | ----------------------------------------- |
+| `/kubb-labs/kubb`    | Core docs: configuration, CLI, `kubb/kit` |
+| `/kubb-labs/plugins` | Each official plugin's options and guides |
+
+#### Set up Context7
+
+Run the setup, pick your assistant, and choose MCP or the docs skill:
+
+```shell [Terminal]
 npx ctx7 setup
 ```
 
-Connect Context7 over MCP or install its docs skill, depending on your choice. Put `use context7` in the prompt. The library ID lets you skip the library lookup.
+#### Ask with Context7
 
-```text
+Include `use context7` in your prompt. Naming the library IDs skips the search:
+
+```text [Prompt]
 Create a kubb.config.ts that generates TypeScript types, a Fetch client, and React Query hooks
-from ./petStore.yaml. Use Context7 library /kubb-labs/kubb.
+from ./petStore.yaml. Use Context7 libraries /kubb-labs/kubb and /kubb-labs/plugins.
 ```
+
+> [!TIP]
+> Add a rule to your assistant's instructions to use Context7 for Kubb questions.
 
 ### llms.txt
 
-| File | Holds |
-| --- | --- |
-| `https://kubb.dev/llms.txt` | A table of contents with a one-line description per page |
-| `https://kubb.dev/llms-full.txt` | All the docs in one file |
+Any assistant that reads URLs can use these files:
 
-Use the full file when you want everything covered.
+| File                                                               | Holds                                        |
+| ------------------------------------------------------------------ | -------------------------------------------- |
+| [`https://kubb.dev/llms-full.txt`](https://kubb.dev/llms-full.txt) | The complete docs in one file                |
+| [`https://kubb.dev/llms.txt`](https://kubb.dev/llms.txt)           | One line per page, for small context windows |
 
-```text
+```text [Prompt]
 Read https://kubb.dev/llms-full.txt and answer questions about Kubb.
-```
-
-Use the index when the context is small, and let the assistant fetch the pages it needs.
-
-```text
-Use https://kubb.dev/llms.txt to find relevant pages, then read them.
 ```
 
 ## Notes
 
-- Consider adding a rule to the assistant's instructions to use Context7 for every Kubb question.
 - Migration (5.20 → 5.40): the former `ai/context7` and `ai/llmstxt` pages were merged into this one page. The tables and prompts are unchanged ([context7.md](./context7.md) / [llmstxt.md](./llmstxt.md) are kept as a record of the old paths).
-- Source: https://kubb.dev/docs/5.x/ai/docs (kubb@5.40.0, docs/5.x/ai/docs.md, retrieved 2026-12-10)
+- Source: https://kubb.dev/docs/5.x/ai/docs (`docs/5.x/ai/docs.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

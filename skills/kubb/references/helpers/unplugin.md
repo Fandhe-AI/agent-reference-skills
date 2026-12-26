@@ -1,51 +1,53 @@
 # unplugin-kubb
 
-Kubb コード生成を複数のビルドツールに統合するユニバーサルプラグイン（unplugin ベース）。Vite、webpack、Rollup、Rolldown、Rspack、esbuild、Farm、Nuxt、Astro に対応（kubb@5.20.0 の `packages/unplugin-kubb/README.md` と docs 5.x integrations/* に準拠）。`unplugin-kubb` は `kubb` に同梱され、docs は `kubb/<bundler>` から import する。
+## Signature / Usage
 
-Kubb generates once, when the first build starts. Watch rebuilds and later builds that share the plugin reuse that output, so restart the build after you change your spec. Vite, Nuxt, and Astro generate during builds only, not in their development servers. A missing `config` or a failed generation fails the build.
+`unplugin-kubb` ships with `kubb` and runs your `kubb.config.ts` when a build starts.
 
-## インストール
+| Tool                                                    | Import          | Config file          |
+| ------------------------------------------------------- | --------------- | -------------------- |
+| [Vite](https://kubb.dev/docs/5.x/integrations/build-tools/vite)         | `kubb/vite`     | `vite.config.ts`     |
+| [webpack](https://kubb.dev/docs/5.x/integrations/build-tools/webpack)   | `kubb/webpack`  | `webpack.config.ts`  |
+| [Rspack](https://kubb.dev/docs/5.x/integrations/build-tools/rspack)     | `kubb/rspack`   | `rspack.config.ts`   |
+| [Rollup](https://kubb.dev/docs/5.x/integrations/build-tools/rollup)     | `kubb/rollup`   | `rollup.config.ts`   |
+| [Rolldown](https://kubb.dev/docs/5.x/integrations/build-tools/rolldown) | `kubb/rolldown` | `rolldown.config.ts` |
+| [esbuild](https://kubb.dev/docs/5.x/integrations/build-tools/esbuild)   | `kubb/esbuild`  | `build.ts`           |
+| [Farm](https://kubb.dev/docs/5.x/integrations/build-tools/farm)         | `kubb/farm`     | `farm.config.ts`     |
+| [Nuxt](https://kubb.dev/docs/5.x/integrations/build-tools/nuxt)         | `kubb/nuxt`     | `nuxt.config.ts`     |
+| [Astro](https://kubb.dev/docs/5.x/integrations/build-tools/astro)       | `kubb/astro`    | `astro.config.mjs`   |
 
-docs 5.x は `kubb` と必要なプラグインをインストールする（統合は `kubb` に同梱）。
+> [!IMPORTANT]
+> Kubb does not run in the Vite, Nuxt, or Astro dev server. Run `kubb generate` before starting one.
 
-```bash
-npm install -D kubb @kubb/plugin-ts typescript
-```
+### How the build runs Kubb
 
-パッケージ README は単体の `unplugin-kubb` を案内している。
+- It applies the `defineConfig` [defaults](../reference/configuration.md#defaults) and runs `output.format`, `lint`, and `postGenerate`.
+- It prints only the summary, not `json` or `file` reports.
+- Watch rebuilds reuse the first output, so restart after changing the spec or config.
+- A Kubb failure fails the build.
 
-```bash
-npm install -D unplugin-kubb @kubb/core
-```
+### Import a spec as a module
 
-## 設定オプション
+Importing a config's `input` or any `*.openapi.yaml`/`.yml` file returns every plugin's output as one module, without files, even in the Vite dev server.
 
-### `config`
+- It uses the config whose `input` is that spec, else the first config without `input`.
+- Code a plugin writes to a separate file, such as a client runtime, is excluded.
+- An `input` file loads whatever its name, such as `api.openapi.json`, but [openapi-import](../integrations/openapi-import.md) cannot type a `.json` import.
 
-- **Type**: `UserConfig` (`{ config?: UserConfig }`)
-- **Required**: `false`
-- **Description**: Kubb generation config (input, output, plugins, etc.). Import a shared `kubb.config.ts` and pass it. `config` is a single object; the array and function forms that `defineConfig` accepts are not allowed. If omitted, the plugin looks for `kubb.config.*` as the CLI does and builds every config that has an `input`
+### Generate code from your API spec with Vite
 
-## import パス
+`kubb/vite` runs your `kubb.config.ts` once, before `vite build` continues. Build tool plugins covers the `config` option and how the build runs Kubb.
 
-| ビルドツール | docs 5.x（`kubb` 同梱） | パッケージ README（単体） |
-|-------------|----------------------|---------------------|
-| Vite | `kubb/vite` | `unplugin-kubb/vite` |
-| webpack | `kubb/webpack` | `unplugin-kubb/webpack` |
-| Rollup | `kubb/rollup` | `unplugin-kubb/rollup` |
-| Rolldown | `kubb/rolldown` | `unplugin-kubb/rolldown` |
-| Rspack | `kubb/rspack` | `unplugin-kubb/rspack` |
-| esbuild | `kubb/esbuild` | `unplugin-kubb/esbuild` |
-| Farm | `kubb/farm` | `unplugin-kubb/farm` |
-| Nuxt（module） | `kubb/nuxt` | `unplugin-kubb/nuxt` |
-| Astro | `kubb/astro` | `unplugin-kubb/astro` |
+> [!IMPORTANT]
+> Kubb runs on `vite build` only, not in the dev server. Run `kubb generate` before `vite dev`.
 
-## ビルドツール別の統合例
+#### Install Kubb and your plugins
 
-### Vite
+Follow [Installation](../getting-started/installation.md).
 
-```typescript
-// vite.config.ts
+#### Add Kubb to `vite.config.ts`
+
+```typescript [vite.config.ts]
 import kubb from 'kubb/vite'
 import { defineConfig } from 'vite'
 import config from './kubb.config.ts'
@@ -55,7 +57,42 @@ export default defineConfig({
 })
 ```
 
-### Rollup
+#### Run the build
+
+Run `vite build`.
+
+### Generate code from your API spec with webpack
+
+`kubb/webpack` runs your `kubb.config.ts` once, before the webpack build continues. Build tool plugins covers the `config` option and how the build runs Kubb.
+
+#### Install Kubb and your plugins
+
+Follow [Installation](../getting-started/installation.md).
+
+#### Add Kubb to `webpack.config.ts`
+
+```typescript [webpack.config.ts]
+import kubb from 'kubb/webpack'
+import config from './kubb.config.ts'
+
+export default {
+  plugins: [kubb({ config })],
+}
+```
+
+#### Run the build
+
+Run `webpack`.
+
+### Generate code from your API spec with Rollup
+
+`kubb/rollup` runs your `kubb.config.ts` once, before the Rollup build continues. Build tool plugins covers the `config` option and how the build runs Kubb.
+
+#### Install Kubb and your plugins
+
+Follow [Installation](../getting-started/installation.md), and add `@rollup/plugin-typescript`, `tslib`, and `typescript` as dev dependencies to compile `src/index.ts` and `rollup.config.ts`.
+
+#### Add Kubb to `rollup.config.ts`
 
 ```typescript [rollup.config.ts]
 import typescript from '@rollup/plugin-typescript'
@@ -68,35 +105,23 @@ export default {
 }
 ```
 
-### Rolldown
+Add `rollup.config.ts` to `include` in `tsconfig.json`, such as `"include": ["src/**/*", "rollup.config.ts"]`, so the TypeScript plugin compiles it.
 
-```typescript [rolldown.config.ts]
-import kubb from 'kubb/rolldown'
-import { defineConfig } from 'rolldown'
-import config from './kubb.config.ts'
+#### Run the build
 
-export default defineConfig({
-  input: 'src/index.ts',
-  plugins: [kubb({ config })],
-})
-```
+Run `rollup -c rollup.config.ts --configPlugin typescript`. `--configPlugin typescript` compiles the config, since Rollup loads only `.js`, `.mjs`, and `.cjs` configs by default.
 
-### webpack / Rspack
+### Generate code from your API spec with esbuild
 
-```typescript [webpack.config.ts]
-import kubb from 'kubb/webpack'
-import config from './kubb.config.ts'
+`kubb/esbuild` runs your `kubb.config.ts` once, before the esbuild build continues. Build tool plugins covers the `config` option and how the build runs Kubb.
 
-export default {
-  plugins: [kubb({ config })],
-}
-```
+#### Install Kubb and your plugins
 
-Rspack has the same shape with `import kubb from 'kubb/rspack'` (`rspack.config.ts`).
+Follow [Installation](../getting-started/installation.md).
 
-### esbuild
+#### Add Kubb to `build.ts`
 
-```typescript
+```typescript [build.ts]
 import { build } from 'esbuild'
 import kubb from 'kubb/esbuild'
 import config from './kubb.config.ts'
@@ -109,10 +134,69 @@ await build({
 })
 ```
 
-### Farm
+#### Run the build
 
-```typescript
-// farm.config.ts
+Run your build script, such as `node build.ts`.
+
+### Generate code from your API spec with Rolldown
+
+`kubb/rolldown` runs your `kubb.config.ts` once, before the Rolldown build continues. Build tool plugins covers the `config` option and how the build runs Kubb.
+
+#### Install Kubb and your plugins
+
+Follow [Installation](../getting-started/installation.md).
+
+#### Add Kubb to `rolldown.config.ts`
+
+```typescript [rolldown.config.ts]
+import kubb from 'kubb/rolldown'
+import { defineConfig } from 'rolldown'
+import config from './kubb.config.ts'
+
+export default defineConfig({
+  input: 'src/index.ts',
+  plugins: [kubb({ config })],
+})
+```
+
+#### Run the build
+
+Run `rolldown -c`.
+
+### Generate code from your API spec with Rspack
+
+`kubb/rspack` runs your `kubb.config.ts` once, before `rspack build` continues. Build tool plugins covers the `config` option and how the build runs Kubb.
+
+#### Install Kubb and your plugins
+
+Follow [Installation](../getting-started/installation.md).
+
+#### Add Kubb to `rspack.config.ts`
+
+```typescript [rspack.config.ts]
+import kubb from 'kubb/rspack'
+import config from './kubb.config.ts'
+
+export default {
+  plugins: [kubb({ config })],
+}
+```
+
+#### Run the build
+
+Run `rspack build`.
+
+### Generate code from your API spec with Farm
+
+`kubb/farm` runs your `kubb.config.ts` once, before `farm build` continues. Build tool plugins covers the `config` option and how the build runs Kubb.
+
+#### Install Kubb and your plugins
+
+Follow [Installation](../getting-started/installation.md).
+
+#### Add Kubb to `farm.config.ts`
+
+```typescript [farm.config.ts]
 import { defineConfig } from '@farmfe/core'
 import kubb from 'kubb/farm'
 import config from './kubb.config'
@@ -122,12 +206,24 @@ export default defineConfig({
 })
 ```
 
-### Nuxt
+#### Run the build
 
-Vite・webpack・Rspack の各ビルダーで動作する。
+Run `farm build`.
 
-```typescript
-// nuxt.config.ts
+### Generate code from your API spec with Nuxt
+
+`kubb/nuxt` runs your `kubb.config.ts` once, in the client build, which runs before the server build. Build tool plugins covers the `config` option and how the build runs Kubb.
+
+> [!IMPORTANT]
+> The module works with the Vite, webpack, and Rspack builders, and skips `nuxt dev`. Run `kubb generate` before you start the dev server.
+
+#### Install Kubb and your plugins
+
+Follow [Installation](../getting-started/installation.md).
+
+#### Add Kubb to `nuxt.config.ts`
+
+```typescript [nuxt.config.ts]
 import config from './kubb.config'
 
 export default defineNuxtConfig({
@@ -135,10 +231,24 @@ export default defineNuxtConfig({
 })
 ```
 
-### Astro
+#### Run the build
 
-```typescript
-// astro.config.mjs
+Run `nuxt build`.
+
+### Generate code from your API spec with Astro
+
+`kubb/astro` runs your `kubb.config.ts` once, before `astro build` continues. Build tool plugins covers the `config` option and how the build runs Kubb.
+
+> [!IMPORTANT]
+> The integration adds the Vite plugin to Astro, so Kubb runs on `astro build` only. Run `kubb generate` before `astro dev`.
+
+#### Install Kubb and your plugins
+
+Follow [Installation](../getting-started/installation.md).
+
+#### Add Kubb to `astro.config.mjs`
+
+```js [astro.config.mjs]
 import { defineConfig } from 'astro/config'
 import kubb from 'kubb/astro'
 import config from './kubb.config'
@@ -148,38 +258,33 @@ export default defineConfig({
 })
 ```
 
-### Vue CLI
+#### Run the build
 
-```javascript
-// vue.config.js
-const kubb = require('unplugin-kubb/webpack')
+Run `astro build`.
 
-module.exports = {
-  configureWebpack: {
-    plugins: [kubb({ config: { /* ...UserConfig */ } })],
-  },
-}
-```
+## Options / Props
+
+### The `config` option
+
+**`config`** — Type: `UserConfig`
+
+One config object, not an array or a function. Without it, the plugin loads `kubb.config.ts` like the CLI and builds each config that has an `input`.
 
 ## Notes
 
-- Partial update (5.40 → 5.42, retrieved 2026-12-23): only the parts named here follow kubb@5.42.0; the rest of the page is as retrieved at the version in its Source line. The bundler defaults bullet was updated: reporters were removed (5.41.6, #5012).
-- Source inconsistency: the official build-tools page of kubb@5.42.0 still says the integrations print "not `json` or `file` reports", although reporters were removed (5.41.6). This page follows docs/5.x/reference/configuration.md ("print only the run summary").
-- The Vite / Nuxt / Astro integrations generate **at build time only**. Run `kubb generate` before starting the dev server (importing a spec as a module also works in the Vite dev server). Watch rebuilds reuse the first output, so restart the build when you change the spec or `kubb.config.ts`. If Kubb fails, the build fails
-- バンドラー連携は `defineConfig` と同じ既定値を適用し、ビルド中に `output.format` / `output.lint` / `output.postGenerate` を実行する。サマリーのみを表示する。`config` を省略すると連携は CLI と同様に `kubb.config.ts` を読み込み、`*.openapi.yaml` の import も使える（overview の "Import a spec" と integrations の openapi-import ページを参照）
 - Migration (5.11 → 5.20): the 5.11.0 docs said bundler integrations apply fewer defaults than the CLI and run no `output.postGenerate`; the 5.20.0 docs state the opposite as above. The changelog records `unplugin-kubb` honoring `output.format`, `output.lint` and `output.postGenerate` (#4196) and applying the `defineConfig` defaults with a printed summary (5.9.4, #4293); it also records `kubb()` without a `config` option loading `kubb.config.ts` (5.12.6, #4402). Official bundler pages now import the config as `./kubb.config.ts` for Vite / Rollup / Rolldown / esbuild; the webpack / Rspack / Farm / Nuxt / Astro pages still say `./kubb.config` (kept verbatim)
-- Source: https://kubb.dev/docs/5.x/integrations/build-tools (docs/5.x/integrations/build-tools.md and integrations/build-tools/*.md of kubb@5.40.0, retrieved 2026-12-10)
 - Migration (5.20 → 5.40): The official pages moved from `integrations/<tool>` to `integrations/build-tools/<tool>`, and `integrations/overview` became the entry point for Studio / CI / Build tools / openapi-import / AI assistants. The webpack / Rspack examples import `./kubb.config.ts` (5.20.0 had `./kubb.config`). The Rollup example is used together with `@rollup/plugin-typescript`. The esbuild config file is `build.ts`. If `config` is omitted, every config with an `input` is built (`UnpluginKubbOptions.config` is `config?: UserConfig`, `packages/unplugin-kubb/src/unpluginFactory.ts`, 5.12.6 #4402). Change history: `unplugin-kubb` was fixed in 5.34.0 to load the config `input` as a spec also through symlinked paths (such as `/var` on macOS) (#4916), and in 5.30.0 so that an `enum` inside a function compiles to an object (#4880).
-- Import a spec as a module: importing the config's `input` file, or a `*.openapi.yaml` / `*.openapi.yml`, gives the output of all plugins as one module (no files are written, and it works in the Vite dev server).
-
-  ```ts [src/pets.ts]
-  import { type Pet, petStatusEnum } from './petStore.openapi.yaml'
-  ```
-
-  The config whose `input` matches is used (otherwise the first config without an `input`). Code that plugins write to other files, such as the client runtime, is not included in the module. For `tsc` and editor types, add the official openapi-import (`/docs/5.x/integrations/openapi-import`). openapi-import provides no types for `.json` imports.
-- Vue CLI の節は 5.20.0 の README と docs 5.x のどちらにも記載がない（旧版ページ由来で残している）。Vue CLI は webpack ベースのため `webpack` 統合と同じ書き方になる想定
-- Rolldown と Farm は v5 で追加された統合
-- v5 では config は `kubb/config` の `defineConfig`、`input` は直接指定（`input: { path }` は `KUBB_LEGACY_INPUT`）
+- Source inconsistency: the build-tools page of `kubb@5.43.0` still says the integrations print "not `json` or `file` reports", although reporters were removed (5.41.6, #5012).
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools (`docs/5.x/integrations/build-tools.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/vite (`docs/5.x/integrations/build-tools/vite.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/webpack (`docs/5.x/integrations/build-tools/webpack.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/rollup (`docs/5.x/integrations/build-tools/rollup.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/esbuild (`docs/5.x/integrations/build-tools/esbuild.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/rolldown (`docs/5.x/integrations/build-tools/rolldown.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/rspack (`docs/5.x/integrations/build-tools/rspack.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/farm (`docs/5.x/integrations/build-tools/farm.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/nuxt (`docs/5.x/integrations/build-tools/nuxt.md` of `kubb@5.43.0`, retrieved 2026-12-26)
+- Source: https://kubb.dev/docs/5.x/integrations/build-tools/astro (`docs/5.x/integrations/build-tools/astro.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 

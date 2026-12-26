@@ -117,6 +117,7 @@ export const pluginExample = defineExtension<PluginExample>({
 
 - Migration (5.20 → 5.40): the page moved from `explanation/architecture` to `introduction/architecture`. It now documents templates (`defineTemplate`, v5.23.5, #4741) instead of generators, adds the Lifecycle, Dependencies and ordering, and Choose an extension sections, and links macros / printers / resolvers to `how-to/customize`. The statement "the 3.2 document is not validated" no longer appears, and the Storage section adds that Kubb skips files whose content has not changed. `OperationsNode` was added in v5.24.0 (#4748).
 - Migration (5.11 → 5.20): the default parsers now claim `.js` / `.jsx` / `.markdown` in addition to `.ts` / `.tsx` / `.md`, and the OpenAPI adapter reads OpenAPI 3.2 without validating it (docs diff 5.11 → 5.20)
+- The former `explanation/extensions` page (extension model and plugin list) now redirects to the Plugins section of this architecture page (merged in #4634). Which extension to use is under "Choose an extension" above; the plugin list is in [introduction](../getting-started/introduction.md).
 - Source: https://kubb.dev/docs/5.x/introduction/architecture (`docs/5.x/introduction/architecture.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related

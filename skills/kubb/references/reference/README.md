@@ -10,5 +10,4 @@
 | Kit API (`kubb/kit`) | プラグイン・adapter・parser・storage を書くためのツールキット（docs 5.x…） | [kit-api.md](./kit-api.md) |
 | Permissions | Kubb Studio が `kubb studio` を動かすマシン上でできることを個別に許可する仕組み… | [permissions.md](./permissions.md) |
 | Shared plugin options | 全 generator plugin が受け付ける共通オプション（`output` / `group` / `include`… | [plugin-options.md](./plugin-options.md) |
-| Extension registry | レビュー済みの plugin / adapter / parser を列挙する Kubb extension registry の… | [registry.md](./registry.md) |
 | Security (`security` option) | `kubb.config.ts` の `security` オプション。spec の `$ref` が読めるローカルファイルとホストを決める… | [security.md](./security.md) |

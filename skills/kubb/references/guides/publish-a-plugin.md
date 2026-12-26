@@ -155,6 +155,7 @@ Checks [validate the record and the docs](../kit/manifest.md#manifest-validation
 ## Notes
 
 - Migration (5.20 → 5.40): the page now also covers submitting to the registry, the review, and weekly version bumps; the standalone `how-to/submit-to-the-registry` page no longer exists upstream (see [submit-to-the-registry.md](./submit-to-the-registry.md)). The official `package.json` example adds `repository`; the 5.40 page adds that `exports` should list `kubb-extension.json` and `package.json`, and a "Less common cases" section "Registry checks" (the registry reads `kubb-extension.json` and `docs/` from the npm tarball or GitHub release, plus `package.json` for a GitHub release).
+- The former `reference/registry` page (record format and self-hosting a registry) was removed upstream (#4640); its URL redirects to the [extension list](https://kubb.dev/extensions), which does not carry that content. `KUBB_REGISTRY` is described in the [commands reference](https://kubb.dev/docs/5.x/reference/commands).
 - Source: https://kubb.dev/docs/5.x/how-to/publish-a-plugin (`docs/5.x/how-to/publish-a-plugin.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
