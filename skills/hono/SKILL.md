@@ -15,7 +15,7 @@ Hono — Web Standards ベースの軽量・高速 Web フレームワーク。
 マルチランタイム（Cloudflare Workers, Deno, Bun, Node.js 等）で動作する。
 API 設計・ミドルウェア選定・ルーティング実装時に参照する。
 
-対象 Hono v5.0.5（2026-12-22、npm `latest`。v5.0.0 は 2026-12-08。ESM only・Node.js 22.12 以上）/ ランタイムアダプター @hono/* 1.0.x（docs: honojs/website 7b9e9a7, 2026-12-23（未変更ページの出典は b82c004））。v5 で追加された `hono/handler`・`hono/jsx/signal`、削除された `app.mount()` / `app.fire()` / `hono/<runtime>` アダプター等は `references/guides/migrating-to-v5.md` と各ページ Notes（`v5:`）に記載し、v4.13.x（`latest-4` は 4.13.28。セキュリティ修正のみ、2027 年 4 月末まで）での扱いも Notes に残す。セキュリティ修正の影響版と修正版は該当ページの Notes（`Security (GHSA-...)`）に記載。`samples/` `scripts/` は v4 / v5 共通のコードを中心とし、`defineHandler()` 前提の sample は未追従。
+対象 Hono v5.0.5（2026-12-22、npm `latest`。v5.0.0 は 2026-12-08。ESM only・Node.js 22.12 以上）/ ランタイムアダプター @hono/* 1.0.x（docs: honojs/website fd04aed, 2026-12-26（未変更ページの出典は 7b9e9a7 / b82c004））。v5 で追加された `hono/handler`・`hono/jsx/signal`、削除された `app.mount()` / `app.fire()` / `hono/<runtime>` アダプター等は `references/guides/migrating-to-v5.md` と各ページ Notes（`v5:`）に記載し、v4.13.x（`latest-4` は 4.13.28。セキュリティ修正のみ、2027 年 4 月末まで）での扱いも Notes に残す。セキュリティ修正の影響版と修正版は該当ページの Notes（`Security (GHSA-...)`）に記載。`samples/` `scripts/` は v4 / v5 共通のコードを中心とし、`defineHandler()` 前提の sample は未追従。
 
 ## ディレクトリ構成
 
