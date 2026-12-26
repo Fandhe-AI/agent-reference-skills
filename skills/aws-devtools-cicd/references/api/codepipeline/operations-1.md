@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json
 ---
 
 # AWS CodePipeline operations (codepipeline)
@@ -100,7 +100,7 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 - HTTP: `POST /` with `X-Amz-Target: CodePipeline_20150709.CreatePipeline`
 - CLI: `aws codepipeline create-pipeline`
 - boto3: `create_pipeline` (client `codepipeline`)
-- IAM actions: `codepipeline:CreatePipeline`, `codepipeline:TagResource`, `codestar-connections:PassConnection`, `iam:PassRole`
+- IAM actions: `codepipeline:CreatePipeline`, `codepipeline:TagResource`, `codeconnections:PassConnection`, `codestar-connections:PassConnection`, `iam:PassRole`
 
 Request (`CreatePipelineInput`):
 
@@ -1025,7 +1025,7 @@ Errors: [`ActionTypeNotFoundException`](shapes-1.md#actiontypenotfoundexception)
 - HTTP: `POST /` with `X-Amz-Target: CodePipeline_20150709.UpdatePipeline`
 - CLI: `aws codepipeline update-pipeline`
 - boto3: `update_pipeline` (client `codepipeline`)
-- IAM actions: `codepipeline:UpdatePipeline`, `codestar-connections:PassConnection`, `iam:PassRole`
+- IAM actions: `codepipeline:UpdatePipeline`, `codeconnections:PassConnection`, `codestar-connections:PassConnection`, `iam:PassRole`
 
 Request (`UpdatePipelineInput`):
 
@@ -1043,11 +1043,11 @@ Errors: [`InvalidActionDeclarationException`](shapes-1.md#invalidactiondeclarati
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/codepipeline/2015-07-09/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html (Service Authorization Reference, retrieved 2026-12-26 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/93adfcc4416bbc214dd719b54710844bd8b16394/botocore/data/codepipeline/2015-07-09/service-2.json (botocore 1.45.8: tag object `8b3527426eb0010989a84c5932a38b68700aa79c`, commit `93adfcc4416bbc214dd719b54710844bd8b16394`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/codepipeline/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/codepipeline/index.html (AWS CLI v2 command reference 2.44.8, retrieved 2026-12-26). CLI commands are shown only when the reference lists them.
 
 ## Related
 
