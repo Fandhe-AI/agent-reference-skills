@@ -21,7 +21,7 @@ Before you submit:
 | Public surfaces only | hooks, middleware, `ctx.register_*`, provider plugins, Desktop plugin SDK; never patch Hermes code or Desktop markup |
 | Local validation passes | checks manifest / `requires_hermes`, loading, declared `capabilities`, `config_schema`, `requires_env`, Python dependencies, install security scan, `desktop surface`, `no core override` |
 
-Admission rules (summary of the 18 mirrored rules):
+Admission rules (summary of rules 1-18; rules 19-21 are in Notes):
 
 | # | Rule |
 |---|------|
