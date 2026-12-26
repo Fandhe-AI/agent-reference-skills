@@ -114,6 +114,7 @@ skills/aws-cloudformation/
 - boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.7（版はページごと。Apache-2.0）の `cloudcontrol/2021-09-30/service-2.json` と `cloudformation/2010-05-15/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `cloudcontrol`・`cloudformation` ページ
 - 訂正（`Corrected from the official docs`）と食い違い（`Source inconsistency`）の根拠: AWS CloudFormation API Reference（`https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/`、取得 2026-12-02・2026-12-03・2026-12-04・2026-12-17、CC BY-SA 4.0）
+- 最新版との照合: 2026-12-26 に `aws/api-models-aws` の commit `2db75858fb10` の tree と手書きガイドの現行 `.md` twin・`llms.txt` を照合し、反映すべき差分なし（ガイドは twin の追加行の確認が中心で、Template Reference の `llms.txt` は未確認。消えた hooks 5 ページは 404 のまま。ページの版表記・pin は取得元のまま）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 

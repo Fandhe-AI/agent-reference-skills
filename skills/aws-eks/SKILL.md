@@ -85,6 +85,7 @@ skills/aws-eks/
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.7（取得 2026-12-23。ページごと）の `eks-auth`・`eks` ページに載るコマンドのみ
 - ポリシー例: Amazon EKS User Guide の `https://docs.aws.amazon.com/eks/latest/userguide/security-iam-id-based-policy-examples.html`（`eks.md`。twin の取得 2026-12-01）、同ガイドの `pod-id-agent-setup.html`（`eks-auth.md`）と `eks-mcp-getting-started.html`（`eks-mcp.md`。`aws iam create-policy` コマンドの一部）（いずれも取得 2026-12-24）（コードは MIT-0）
 - 手書きガイドは未収録
+- 最新版との照合: 2026-12-26 に `aws/api-models-aws` の commit `2db75858fb10` の tree と Service Authorization Reference の `full.md`（同日取得）を比較し、担当モデル・prefix に差分なし（ページの版表記・pin は取得元のまま）
 
 ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
 
