@@ -110,6 +110,8 @@ Operations that stream their response, such as `text/event-stream` or JSON Lines
 
 ## Notes
 
+- The `@kubb/mcp` package and the `kubb mcp` command were removed from Kubb (5.32.0, core changelog #4895). The server on this page is a different thing: `@kubb/plugin-mcp` generates it, and it does not use `kubb mcp`.
+- Distinction: this page covers generating an MCP server from OpenAPI. For MCP client configuration (`.mcp.json` and so on) see the `anthropic-claude-code-extend` skill; for the MCP specification see the `mcp-spec` skill.
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-mcp/guides/server (`packages/plugin-mcp/docs/guides/server.md` of `@kubb/plugin-mcp@5.9.15`, retrieved 2026-12-26)
 
 ## Related

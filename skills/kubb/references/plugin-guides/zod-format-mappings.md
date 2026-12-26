@@ -65,10 +65,13 @@ These keywords print a `z.refine` check in both APIs:
 
 To change a call, replace its printer handler, as [Customize generated schemas](./zod-customization.md) shows.
 
-Snippet taken from https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/coercion:
+Snippet taken from https://kubb.dev/extensions/kubb-labs/plugin-zod/guides/customization:
 
 ```typescript [kubb.config.ts]
-pluginZod({ coercion: { numbers: true } })
+pluginZod({
+  inferred: true,
+  resolver: { schema: { typeName: (name) => 'Api' + name } },
+})
 ```
 
 ## Notes
