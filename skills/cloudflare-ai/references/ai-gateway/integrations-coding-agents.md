@@ -50,7 +50,7 @@ OpenAI Codex (`~/.codex/cloudflare-aig.config.toml`, then `codex --profile cloud
 
 ```toml
 model_provider = "cloudflare-ai-gateway"
-model = "gpt-5.5"
+model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
 
 [model_providers.cloudflare-ai-gateway]
@@ -91,7 +91,7 @@ GitHub Copilot CLI (REST API, default gateway only):
 export COPILOT_PROVIDER_TYPE="openai"
 export COPILOT_PROVIDER_BASE_URL="https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1"
 export COPILOT_PROVIDER_API_KEY="<CF_API_TOKEN>"
-export COPILOT_MODEL="openai/gpt-4.1"
+export COPILOT_MODEL="openai/gpt-6.2-sol"
 ```
 
 Gemini CLI (Access-protected custom domain):
@@ -108,7 +108,7 @@ Pi (built-in `cloudflare-ai-gateway` provider):
 export CLOUDFLARE_API_KEY="<CLOUDFLARE_API_KEY>"
 export CLOUDFLARE_ACCOUNT_ID="<CLOUDFLARE_ACCOUNT_ID>"
 export CLOUDFLARE_GATEWAY_ID="default"
-pi --provider cloudflare-ai-gateway --model "claude-sonnet-4-6"
+pi --provider cloudflare-ai-gateway --model "claude-sonnet-5-5"
 ```
 
 ## Options / Props
@@ -116,7 +116,7 @@ pi --provider cloudflare-ai-gateway --model "claude-sonnet-4-6"
 | Agent | Endpoint / base URL | Credential | Notes |
 |-------|--------------------|-----------|-------|
 | Claude Code | `.../<GATEWAY_ID>/anthropic` | `cf-aig-authorization` via `ANTHROPIC_CUSTOM_HEADERS`; `ANTHROPIC_API_KEY` placeholder or your own Anthropic key | Needs Anthropic Messages API; Bedrock/Vertex via BYOK |
-| OpenAI Codex | `.../<GATEWAY_ID>/openai` | `CLOUDFLARE_API_KEY` env var (Cloudflare token), Unified Billing | `wire_api = "responses"` only (OpenAI Responses models such as `gpt-5.5`); `base_url` is not env-expanded |
+| OpenAI Codex | `.../<GATEWAY_ID>/openai` | `CLOUDFLARE_API_KEY` env var (Cloudflare token), Unified Billing | `wire_api = "responses"` only (OpenAI Responses models such as `gpt-6.3-astra`); `base_url` is not env-expanded |
 | OpenCode | `.../anthropic/v1`, `/openai`, `/google-ai-studio/v1beta`, `/grok/v1` | `CF_AIG_TOKEN` env var in `cf-aig-authorization` header; empty `apiKey` | Per-key alias via `cf-aig-byok-alias` header |
 | GitHub Copilot CLI | `https://api.cloudflare.com/client/v4/accounts/<ACCOUNT_ID>/ai/v1` | Cloudflare API token in `COPILOT_PROVIDER_API_KEY` | Cannot send custom headers, so uses the default gateway; needs tool calling + streaming, 128k+ context advised; `COPILOT_PROVIDER_MAX_PROMPT_TOKENS` / `COPILOT_PROVIDER_MAX_OUTPUT_TOKENS` for unknown models |
 | Gemini CLI | custom domain `/google-ai-studio` | Access token in `GEMINI_API_KEY` | No API key helper; refresh token on expiry |
@@ -124,6 +124,7 @@ pi --provider cloudflare-ai-gateway --model "claude-sonnet-4-6"
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/, https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/claude-code/, https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/openai-codex/, https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/opencode/, https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/github-copilot-cli/, https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/gemini-cli/, https://developers.cloudflare.com/ai-gateway/integrations/coding-agents/pi/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Prerequisites common to most: an authenticated gateway and gateway token with `Run` permission, account ID, and either Unified Billing credits or stored provider keys (BYOK, `default` alias unless `cf-aig-byok-alias` is set).
 - Credentials as environment variables: `export` in an interactive shell can end up in shell history and process listings; prefer your shell profile with restricted permissions, a secret manager, or the agent's own env-injection mechanism, and never commit them. Use short-lived Access tokens where supported.
 - Claude Code cannot use `/ai/v1/chat/completions` or `/ai/run`; it needs an Anthropic-compatible endpoint (Anthropic, Bedrock, or Vertex). With Access, point `ANTHROPIC_BASE_URL` at the custom domain and let `apiKeyHelper` fetch the token via `cloudflared`; the first request opens an IdP login and `cf.user_id` is attached. Claude Code's own settings are covered by the anthropic-claude-code skill.

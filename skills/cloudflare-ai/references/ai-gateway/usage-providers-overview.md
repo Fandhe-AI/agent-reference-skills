@@ -20,7 +20,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/anthropic/v1
  --header 'anthropic-version: 2023-06-01' \
  --header 'Content-Type: application/json' \
  --data  '{
-    "model": "claude-sonnet-4-5",
+    "model": "claude-sonnet-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "What is Cloudflare?"}
@@ -36,7 +36,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
   --header 'cf-aig-authorization: Bearer {CF_AIG_TOKEN}' \
   --header 'Content-Type: application/json' \
   --data '{
-  	"model": "gpt-5.1",
+  	"model": "gpt-6.2-sol",
   	"input": [
     	{
       	"role": "user",
@@ -86,6 +86,7 @@ curl -X POST https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/open
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/usage/providers/, https://developers.cloudflare.com/ai-gateway/usage/providers/openai/, https://developers.cloudflare.com/ai-gateway/usage/providers/anthropic/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - When a stored key or Unified Billing is used, remove provider authorization headers; sending one forwards its value to the provider. Credential precedence is documented in [features-unified-billing.md](./features-unified-billing.md).
 - Anthropic Messages: provider key must be in `x-api-key`; `Authorization: Bearer` is not recognized as provider credentials there.
 - Provider-native endpoints work for these providers; for the OpenAI-compatible unified endpoint see [usage-chat-completion.md](./usage-chat-completion.md), for providers not listed see [configuration-custom-providers.md](./configuration-custom-providers.md).

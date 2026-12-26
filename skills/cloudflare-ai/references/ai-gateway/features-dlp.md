@@ -41,11 +41,9 @@ curl "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-gateway/gatew
 
 Handling blocks in a Worker:
 
-`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```ts
 try {
-  const res = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+  const res = await env.AI.run('@cf/google/gemma-4-26b-a4b-it', {
     prompt: userInput
   }, {
     gateway: {id: 'your-gateway-id'}
@@ -100,6 +98,7 @@ try {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/features/dlp/, https://developers.cloudflare.com/ai-gateway/features/dlp/set-up-dlp/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Enable: gateway > **Firewall** tab > Data Loss Prevention On > **Add Policy**. Predefined profile families: Financial Information, PII, Government Identifiers, Healthcare Information, and custom profiles (managed in the Zero Trust DLP dashboard). Profiles are shared account-level objects with Cloudflare One DLP; policies and logs are separate (AI Gateway dashboard and logs). No Gateway proxy or TLS decryption is required.
 - Inspection scope: text of request and response bodies (including tool call arguments/results in JSON). Base64 content, external URLs, and binary multipart parts are not inspected.
 - Streaming: with response scanning on, the full streamed response is buffered before scanning, so time-to-first-token latency rises. Request-only scanning (Check = Request) does not buffer. Use separate gateways for latency-sensitive traffic.
@@ -107,7 +106,6 @@ try {
 - Policies are gateway-wide; there is no per-request header to select profiles or bypass DLP. Use separate gateways for different policies (e.g. per-tenant).
 - Start with Flag before Block. Filter logs with **DLP Action** (FLAG/BLOCK). Log fields: DLP Action, Policies Matched, Profiles Matched, Entries Matched, Check.
 - Troubleshooting: if DLP is not triggering, verify the toggle and that profiles fit your test data; for unexpected blocking, review the logs for the triggered profiles.
-- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

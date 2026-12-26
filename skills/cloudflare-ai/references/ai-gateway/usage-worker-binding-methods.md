@@ -25,7 +25,7 @@ binding = "AI"
 
 ```ts
 const resp = await env.AI.run(
-	"openai/gpt-4.1-mini",
+	"openai/gpt-6-luna",
 	{
 		messages: [{ role: "user", content: "tell me a joke" }],
 	},
@@ -92,7 +92,7 @@ const openaiUrl = await gateway.getUrl("openai");
 - `getUrl()` lets OpenAI / Vercel AI SDK clients point at the gateway: `new OpenAI({ baseURL: await env.AI.gateway("my-gateway").getUrl("openai") })` (provide the API key from a secret binding, e.g. `env.OPENAI_API_KEY`, not a literal). The same applies to `createOpenAI` / `createAnthropic` from the vercel-ai-sdk skill's packages.
 - Binding requests are pre-authenticated within the account.
 - Third-party models: pass the model's input object directly as the second argument to `env.AI.run()`; do not wrap it in an `input` field (AI Gateway rejects fields the model does not accept). Binding errors may only show `7003: User Input Error`; see the 7003 entry in [reference-troubleshooting.md](./reference-troubleshooting.md).
-- Source: https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/ (pin 34d908a / fetched 2026-11-14).
+- Source: https://developers.cloudflare.com/ai-gateway/usage/worker-binding-methods/ (pin 34d908a / fetched 2026-11-14). Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 
 ## Related
 

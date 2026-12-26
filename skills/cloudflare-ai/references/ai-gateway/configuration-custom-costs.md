@@ -16,7 +16,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
   --header 'Content-Type: application/json' \
   --header 'cf-aig-custom-cost: {"per_token_in":0.000001,"per_token_out":0.000002,"per_cache_read_token":0.0000001,"per_cache_write_token":0.0000005}' \
   --data ' {
-        "model": "gpt-4o-mini",
+        "model": "gpt-6-luna",
         "messages": [
           {
             "role": "user",
@@ -37,6 +37,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/openai/chat/
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/configuration/custom-costs/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Applies only to requests whose responses include token counts; otherwise no cost is calculated.
 - No limit on decimal places.
 - Cache-token pricing is optional; specify at least one cache rate to enable it. If only one is given the other defaults to `per_token_in`. If both are omitted, cache-token counts are ignored.

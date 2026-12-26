@@ -17,7 +17,7 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/anthropic/v1
  --header 'anthropic-version: 2023-06-01' \
  --header 'Content-Type: application/json' \
  --data  '{
-    "model": "claude-sonnet-4-5",
+    "model": "claude-sonnet-5-6",
     "max_tokens": 1024,
     "messages": [
       {"role": "user", "content": "What is Cloudflare?"}
@@ -108,6 +108,7 @@ curl "https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_name}/google-ai
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/usage/providers/anthropic/, https://developers.cloudflare.com/ai-gateway/usage/providers/bedrock/, https://developers.cloudflare.com/ai-gateway/usage/providers/vertex/, https://developers.cloudflare.com/ai-gateway/usage/providers/google-ai-studio/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - `cf-aig-authorization` authenticates to AI Gateway; the `Authorization` header (or provider key header) carries upstream credentials. With BYOK, AWS/Google credentials stay in the gateway and requests need only `cf-aig-authorization`.
 - Anthropic SDK: set `x-api-key` explicitly when supplying your own key; setting `Authorization` to `null` removes the SDK-generated bearer header. Error `2044` explains missing provider credentials (see [reference-troubleshooting.md](./reference-troubleshooting.md)).
 - Vertex: use a specific region such as `us-central1` or `us-east4`, not `global` (limited model support). Passing raw service-account JSON on every request is for testing or when BYOK is not possible; prefer BYOK so private keys do not live in client code. The source JSON sample uses placeholders only.

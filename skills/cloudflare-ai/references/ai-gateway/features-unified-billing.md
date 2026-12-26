@@ -12,7 +12,7 @@ AI binding:
 
 ```typescript
 const resp = await env.AI.run(
-	"openai/gpt-4.1-mini",
+	"openai/gpt-6-luna",
 	{
 		messages: [{ role: "user", content: "What is Cloudflare?" }],
 	},
@@ -31,9 +31,15 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "messages": [{"role": "user", "content": "What is Cloudflare?"}]
   }'
+```
+
+With the Cloudflare CLI (`cf`), after `cf auth login` (the request is billed to your Unified Billing credits):
+
+```sh
+cf ai run openai/gpt-6-luna --body '{ "messages": [{ "role": "user", "content": "What is Cloudflare?" }] }'
 ```
 
 ## Options / Props
@@ -61,7 +67,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 ## Notes
 
 - Fee: 5% on credits purchased (a $100 purchase is charged $105); provider inference pricing is passed through without markup. For high-volume workloads and Enterprise accounts, Cloudflare offers volume discounts on token spend, invoiced billing with no service fee, and higher rate limits (see [reference-pricing.md](./reference-pricing.md)). Self-serve credits must be bought with a non-prepaid credit or debit card; PayPal, Apple Pay, and Google Pay are not supported, even when linked to a card. Add the card directly in **Billing** and set it as the primary payment method (if the primary method is PayPal, Apple Pay, or Google Pay, make the card primary). If the dashboard shows a permission notice, ask the account administrator for access to purchase credits and configure auto top-up. If prompted, complete the bank's card verification before enabling auto top-up. Balance may rarely go negative; Cloudflare then charges the card on file at the start of the following month.
-- Source: https://developers.cloudflare.com/ai-gateway/features/unified-billing/ (pin 41582ade / fetched 2026-12-23).
+- Source: https://developers.cloudflare.com/ai-gateway/features/unified-billing/ (pin 41582ade / fetched 2026-12-23). Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Prerequisites: credits loaded (dashboard AI Gateway > Credits Available > Manage > Top-up credits; optional auto top-up with threshold and amount), authenticated gateway, and Workers AI Billing set to Unified billing to use credits for Workers AI.
 - Credential precedence: (1) provider key on the request (BYOK and Unified Billing not consulted), (2) stored BYOK key under the `default` alias, (3) Unified Billing if fallback is allowed. If none applies and fallback is disabled, error `2044` is returned.
 - Anthropic Messages needs the key in `x-api-key`; `Authorization: Bearer` is not recognized there and does not prevent stored-key lookup or Unified Billing fallback.

@@ -47,8 +47,8 @@ Create or replace an alias (`POST` / `PUT`; name without `custom/`):
 {
 	"name": "support-fast",
 	"models": [
-		{ "model": "openai/gpt-4.1-nano", "providers": ["openai"] },
-		{ "model": "anthropic/claude-sonnet-4.6", "providers": ["anthropic"] }
+		{ "model": "openai/gpt-6-luna", "providers": ["openai"] },
+		{ "model": "anthropic/claude-sonnet-5.6", "providers": ["anthropic"] }
 	],
 	"routing": {
 		"algorithm": "preferred"
@@ -91,7 +91,7 @@ Path prefix `/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}`;
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (cloudflare-docs production 41582ade, retrieved 2026-12-23); changelog https://developers.cloudflare.com/changelog/post/2026-11-04-model-aliases/.
+- Source: https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/ (cloudflare-docs production 41582ade, retrieved 2026-12-23); changelog https://developers.cloudflare.com/changelog/post/2026-11-04-model-aliases/. Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Dashboard: gateway > **Routing** > **Create alias**; enter a name (the dashboard adds `custom/`), pick models (drag to order; **Add model** for fallbacks), choose a routing algorithm. Renaming changes the name the application must request. Config changes can take time to reach other locations; a request may use a cached alias configuration while it refreshes.
 - Prerequisites: a gateway with authentication on, plus Unified Billing or stored provider keys for the models. Create a Cloudflare API token with the **AI Gateway Run** and **AI Gateway Edit** permissions: Run lets you call aliases through the REST API, and Edit lets you create and manage them. Not every catalog model is available as an alias target.
 - Routing options supplied with a request override the alias's saved algorithm. Only models and providers that support the request format and pass gateway checks are eligible; fallback does not bypass authentication, billing, or gateway policies.

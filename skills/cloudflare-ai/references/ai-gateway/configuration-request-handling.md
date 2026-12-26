@@ -16,7 +16,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "Content-Type: application/json" \
   --header "cf-aig-request-timeout: 5000" \
   --data '{
-    "model": "openai/gpt-4.1-mini",
+    "model": "openai/gpt-6-luna",
     "messages": [{"role": "user", "content": "What is Cloudflare?"}]
   }'
 ```
@@ -32,6 +32,7 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/configuration/request-handling/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Timeout is measured to the first part of the response, so a streaming response that starts in time is awaited.
 - On the final retry attempt the gateway waits until the request completes regardless of duration.
 - Dynamic routes also offer per-model timeouts and retries, conditional routing, rate limiting, and budget limiting through a visual interface. Gateway-level retries can be set in gateway settings.

@@ -10,8 +10,6 @@ AI Gateway is available on all plans; core features (dashboard analytics, cachin
 
 Snippet taken from https://developers.cloudflare.com/ai-gateway/get-started/
 
-Adapted (not in the official docs): the official example uses `@cf/moonshotai/kimi-k2.6`, retired on 2026-11-20 (requests fail with HTTP `410` / error `5028`); replaced with `@cf/zai-org/glm-5.3`.
-
 ```bash
 # Run `wrangler auth token` to get an auth token to replace $CLOUDFLARE_API_TOKEN,
 # and `wrangler whoami` to replace $CLOUDFLARE_ACCOUNT_ID.
@@ -20,8 +18,13 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
   --header "cf-aig-gateway-id: default" \
   --header "Content-Type: application/json" \
   --data '{
-    "model": "@cf/zai-org/glm-5.3",
-    "messages": [{"role": "user", "content": "What is Cloudflare?"}]
+    "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+    "messages": [
+      {
+        "role": "user",
+        "content": "What is Cloudflare?"
+      }
+    ]
   }'
 ```
 
@@ -49,11 +52,11 @@ curl -X POST "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Enterprise customers can negotiate custom volume discounts, invoiced billing, and higher rate limits; contact your Cloudflare account team or Cloudflare Sales.
 - Volume discounts apply to committed inference spend through Unified Billing and Workers AI, across supported third-party providers in the model catalog and Workers AI inference billed alongside third-party model spend; rates and terms are defined in the Enterprise agreement.
-- Source: https://developers.cloudflare.com/ai-gateway/reference/pricing/ and https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/ (pin 41582ade / fetched 2026-12-23).
+- Source: https://developers.cloudflare.com/ai-gateway/reference/pricing/ and https://developers.cloudflare.com/ai-gateway/reference/pricing/enterprise/ (pin 41582ade / fetched 2026-12-23). Changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Legacy Logs storage behavior: see [observability-legacy-logs.md](./observability-legacy-logs.md).
-- Adapted from the official docs: the retired `@cf/moonshotai/kimi-k2.6` was replaced with `@cf/zai-org/glm-5.3`, a recommended replacement in https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23). `@cf/zai-org/glm-5.3` requires the Workers Paid plan or prepaid AI Gateway credits.
 
 ## Related
 

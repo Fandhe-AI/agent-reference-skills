@@ -10,8 +10,6 @@ Gateway endpoints for Workers AI and providers with non-OpenAI schemas: Cohere, 
 
 Workers AI through a binding with gateway options:
 
-`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```ts
 export interface Env {
 	AI: Ai;
@@ -20,7 +18,7 @@ export interface Env {
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const response = await env.AI.run(
-			"@cf/meta/llama-3.1-8b-instruct",
+			"@cf/google/gemma-4-26b-a4b-it",
 			{
 				prompt: "Why should you use Cloudflare for your AI inference?",
 			},
@@ -105,12 +103,12 @@ curl https://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}/parallel/v1/
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/usage/providers/workersai/, https://developers.cloudflare.com/ai-gateway/usage/providers/cohere/, https://developers.cloudflare.com/ai-gateway/usage/providers/huggingface/, https://developers.cloudflare.com/ai-gateway/usage/providers/replicate/, https://developers.cloudflare.com/ai-gateway/usage/providers/fal/, https://developers.cloudflare.com/ai-gateway/usage/providers/ideogram/, https://developers.cloudflare.com/ai-gateway/usage/providers/cartesia/, https://developers.cloudflare.com/ai-gateway/usage/providers/elevenlabs/, https://developers.cloudflare.com/ai-gateway/usage/providers/deepgram/, https://developers.cloudflare.com/ai-gateway/usage/providers/parallel/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Provider tokens in examples are placeholders; read them from environment variables or secrets and omit them entirely when BYOK or Unified Billing supplies the key.
 - Corrected from the official docs: closing quote added to the Cartesia body.
 - Fal: only use `x-fal-target-url` with URLs you control or trust; do not let end users choose the target through your own front end, since it makes the gateway forward requests to arbitrary Fal hosts.
 - Workers AI model names, rate limits, and local-dev charges are covered in [integrations-workers-ai-binding.md](./integrations-workers-ai-binding.md) and the Workers AI category ([overview.md](../workers-ai/overview.md)).
 - Parallel Search API example is in [usage-web-search.md](./usage-web-search.md).
-- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

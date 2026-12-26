@@ -12,8 +12,6 @@ Adapted (not in the official docs): the official non-realtime snippet is wrapped
 
 Non-realtime (`wss://gateway.ai.cloudflare.com/v1/{account_id}/{gateway_id}`):
 
-`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```javascript
 import WebSocket from "ws";
 
@@ -33,7 +31,7 @@ ws.on("open", () => {
 			request: {
 				eventId: "my-request",
 				provider: "workers-ai",
-				endpoint: "@cf/meta/llama-3.1-8b-instruct",
+				endpoint: "@cf/google/gemma-4-26b-a4b-it",
 				headers: {
 					Authorization: `Bearer ${process.env.WORKERS_AI_TOKEN}`,
 					"Content-Type": "application/json",
@@ -107,7 +105,7 @@ ws.on("open", () => {
 	ws.send(
 		JSON.stringify({
 			type: "response.create",
-			model: "gpt-5",
+			model: "gpt-6.2-sol",
 			input: [
 				{
 					type: "message",
@@ -166,6 +164,7 @@ const ws = new WebSocket(
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-gateway/usage/websockets-api/, https://developers.cloudflare.com/ai-gateway/usage/websockets-api/non-realtime-api/, https://developers.cloudflare.com/ai-gateway/usage/websockets-api/realtime-api/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Authentication: a Cloudflare API token with the AI Gateway Run permission. New gateways require authentication; for an existing gateway with authentication off, turn it on. Use headers in non-browser environments; browsers use the `sec-websocket-protocol` subprotocol list (`cf-aig-authorization.<token>`, `xi-api-key.<key>`, `fal-api-key.<key>`).
 - Do not put provider API keys in the URL query string. The official Google AI Studio and Cartesia examples append `?api_key=<...>` to the URL; URLs are commonly logged. Store those keys with BYOK instead (then only `cf-aig-authorization` is required) or use a header/subprotocol where the provider accepts it.
 - Provider keys can be configured with BYOK on the gateway; the `cf-aig-authorization` header is still required.
@@ -174,7 +173,6 @@ const ws = new WebSocket(
 - OpenAI Responses over WebSockets: `/ai/v1/responses` on `api.cloudflare.com` does not accept WebSocket connections; use `gateway.ai.cloudflare.com` or a custom domain. Supports Unified Billing and standard credential precedence; send your own key in `Authorization`, or in the `openai-insecure-api-key.<openai_api_key>` subprotocol from a browser. A stored BYOK key must use the `default` alias (no `cf-aig-byok-alias` over WebSockets).
 - Auto Router does not support the WebSockets API.
 - Provider realtime protocols (OpenAI Realtime, Gemini Live) belong to openai-realtime-audio and google-gemini-api.
-- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 
