@@ -47,9 +47,52 @@ Shows all event tracing: the framework emits events as it builds frames, draws s
 - Track Paints: shows render object paint events.
 - More debugging options (enabled by default; toggle off to diagnose): Render Clip layers, Render Opacity layers, Render Physical Shape layers. If raster time significantly decreases with a layer disabled, excessive use of that effect might contribute to the jank.
 
+### Set tracing options in code
+
+The options in the enhance tracing dropdown are reset
+every time your app restarts.
+To keep one of them on while you work on a performance problem,
+set the matching debug flag in your app's `main()` function
+before calling `runApp()`:
+
+| DevTools option                      | Debug flag                                 |
+| ------------------------------------ | ------------------------------------------ |
+| **Trace widget builds**              | [`debugProfileBuildsEnabled`](https://api.flutter.dev/flutter/widgets/debugProfileBuildsEnabled.html)            |
+| **Trace user-created widget builds** | [`debugProfileBuildsEnabledUserWidgets`](https://api.flutter.dev/flutter/widgets/debugProfileBuildsEnabledUserWidgets.html) |
+| **Trace layouts**                    | [`debugProfileLayoutsEnabled`](https://api.flutter.dev/flutter/rendering/debugProfileLayoutsEnabled.html)           |
+| **Trace paints**                     | [`debugProfilePaintsEnabled`](https://api.flutter.dev/flutter/rendering/debugProfilePaintsEnabled.html)            |
+
+```dart
+import 'package:flutter/foundation.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+
+void main() {
+  if (!kReleaseMode) {
+    debugProfileBuildsEnabled = true;
+    debugProfileLayoutsEnabled = true;
+    debugProfilePaintsEnabled = true;
+  }
+  runApp(const MyApp());
+}
+```
+
+These flags have the same overhead as the DevTools options,
+so remove them when you're done.
+They work in debug and profile mode, and are ignored in release mode.
+
+### Turn off rendering layers in code
+
+To turn off these layers from code instead, set
+[`debugDisableClipLayers`](https://api.flutter.dev/flutter/rendering/debugDisableClipLayers.html), [`debugDisableOpacityLayers`](https://api.flutter.dev/flutter/rendering/debugDisableOpacityLayers.html), or
+[`debugDisablePhysicalShapeLayers`](https://api.flutter.dev/flutter/rendering/debugDisablePhysicalShapeLayers.html) to `true`
+in your app's `main()` function.
+These flags only take effect in debug mode.
+
 ## Notes
 
 - Flutter DevTools performance view (Dart) is distinct from React DevTools (react skill).
+- Source: https://docs.flutter.dev/tools/devtools/performance (flutter/website `a7db6b4`, fetched 2026-12-26).
 
 ## Related
 
