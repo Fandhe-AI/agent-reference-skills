@@ -64,7 +64,7 @@ const plugin = {
 - `esbuild.supported` is not supported by Oxc (see oxc-project/oxc#15373).
 - Standard Decorators: before Oxc 0.164.0 / Rolldown 1.6.0 / Vite 8.4.6, standard decorators were not supported and Babel or SWC plugins were the suggested workaround. They are now supported and those plugins can be removed.
 - The guide says to set `oxc.exclude: []` to transform standard decorators in dev in JS files.
-- From the source at tag `v8.4.6` (not verified by running): `oxcPlugin` defaults `include` to `/\.(m?ts|[jt]sx)$/` and `exclude` to `/\.js$/`, so `oxc.exclude: []` alone does not add `.js` files; `oxc.include` also has to match them. See https://github.com/vitejs/vite/blob/v8.4.6/packages/vite/src/node/plugins/oxc.ts
+- `.js` files need more than that setting: see the source note in [oxc / esbuild](../config-shared/oxc-esbuild.md).
 - Source: https://vite.dev/guide/migration#javascript-transforms-by-oxc (docs at tag `v8.4.6`, fetched 2026-12-26)
 - esbuild fallbacks: `esbuild` is no longer directly used by Vite and is now an optional dependency. A plugin that uses `transformWithEsbuild` requires `esbuild` installed as a `devDependency`. `transformWithEsbuild` is deprecated and will be removed; migrate to `transformWithOxc`.
 - Migration (v7 -> v8): see also `config-dev/optimize-deps-rolldown-esbuild-options.md`, `config-shared/oxc-esbuild.md` and `javascript-api/transform-with-oxc-esbuild.md`.
