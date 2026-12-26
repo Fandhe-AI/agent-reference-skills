@@ -376,5 +376,6 @@ Keep your plugin ID and storage layout. Regenerate the manifest locally and comp
 - [SDK reference: Middleware](./python-sdk-middleware.md)
 - [SDK reference: Gateway platforms](./python-sdk-platform.md)
 - [SDK reference: Model provider profile](./python-sdk-provider-profile.md)
+- [SDK reference: Provider interfaces](./python-sdk-providers.md)
 - [SDK reference: Approvals, prompts and session settings](./python-sdk-surface.md)
 - [SDK reference: Testing a plugin offline](./python-sdk-testing.md)

@@ -44,6 +44,7 @@
 | Python plugin SDK: Middleware | Middleware declarations in the Python plugin SDK (beta). | [python-sdk-middleware.md](./python-sdk-middleware.md) |
 | Python plugin SDK: Gateway platforms | Gateway platforms declarations in the Python plugin SDK (beta). | [python-sdk-platform.md](./python-sdk-platform.md) |
 | Python plugin SDK: Model provider profile | Model provider profile declarations in the Python plugin SDK (beta). | [python-sdk-provider-profile.md](./python-sdk-provider-profile.md) |
+| Python plugin SDK: Provider interfaces | Provider interfaces declarations in the Python plugin SDK (beta). | [python-sdk-providers.md](./python-sdk-providers.md) |
 | Python plugin SDK: Approvals, prompts and session settings | Approvals, prompts and session settings declarations in the Python plugin SDK (beta). | [python-sdk-surface.md](./python-sdk-surface.md) |
 | Python plugin SDK: Testing a plugin offline | Testing a plugin offline declarations in the Python plugin SDK (beta). | [python-sdk-testing.md](./python-sdk-testing.md) |
 | Plugin-served skill catalogs | Expose a plugin catalog in Skills with provider-owned consent and installation (experimental). | [skill-catalog-provider.md](./skill-catalog-provider.md) |
