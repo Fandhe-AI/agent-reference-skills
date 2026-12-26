@@ -41,7 +41,7 @@ The runner keeps recent generations up to the [`KUBB_RUNNER_MAX_GENERATIONS`](..
 - Migration (5.40 → 5.42): the old flags `--allow-install` / `--allow-save-input` / `--allow-read-ast` were removed and no longer work (5.41.6, #5010). Use `--allow-add` / `--allow-input-edit` / `--allow-read-input`.
 - Migration (5.20 → 5.40): the 5.20 page used `--allow-install` / `--allow-save-input` / `--allow-read-ast`. The new names are `--allow-add` (formerly `--allow-install`), `--allow-input-edit` (formerly `--allow-save-input`) and `--allow-read-input` (formerly `--allow-read-ast`). `--allow-update` / `--allow-remove` keep the same names. The renames from 5.35 on are not in the docs changelog (which ends at v5.34.0); they come from the docs diff 5.20 → 5.40 and the `@kubb/cli` dist. `--allow-file-refs` was removed in 5.29.0 and replaced by the `security` option (#4842)
 - Migration (5.20 → 5.40): Kubb Studio calls an agent a runner. The `Agent*` exports were renamed to `Runner*`, and `KUBB_AGENT_MAX_GENERATIONS` to `KUBB_RUNNER_MAX_GENERATIONS`. To upgrade, rename the environment variable and redo `kubb studio pair` in each project (#4918, 5.34.0)
-- Source: https://kubb.studio/docs/runners/permissions (retrieved 2026-12-23; converted from the rendered page, which has no version pin). The former https://kubb.dev/docs/5.x/reference/permissions answers with a 301 redirect to it.
+- Source: https://kubb.studio/docs/runners/permissions (retrieved 2026-12-26; converted from the rendered page, which has no version pin). The former https://kubb.dev/docs/5.x/reference/permissions answers with a 301 redirect to it.
 
 ### Each runner type
 
