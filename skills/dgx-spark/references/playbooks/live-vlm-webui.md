@@ -62,6 +62,7 @@ In **VLM API Configuration**, set **API Base URL** to `http://localhost:11434/v1
 ## Notes
 
 - Requires a webcam available to the browser, Python 3.10 or later, a Chromium-based browser or Firefox, and direct network connectivity to the hardware platform (WebRTC does not work through an SSH TCP tunnel; analysis fails with `InvalidStateError`).
+- The web UI is served on the network at port 8090: use it on a trusted network and limit access to the browser machine with your firewall. `hostname -I` can list several addresses; pick the one the browser can reach.
 - Accept the self-signed certificate exception only after confirming that the address belongs to your hardware platform.
 - A model that appears in the list but fails with HTTP 500 and `unknown model architecture: 'mllama'` cannot be loaded by the installed Ollama runner: switch to a compatible vision model such as `gemma3:4b`.
 - To compare another model, pick one from the Live VLM WebUI list of vision-language models or Ollama's vision models, check that it fits in memory, run `ollama pull <MODEL_NAME>`, then restart the analysis.

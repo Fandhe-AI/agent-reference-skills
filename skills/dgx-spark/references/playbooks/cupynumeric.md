@@ -96,6 +96,8 @@ ss -tulpn | grep 2049
 
 On the **client node** (`$CLIENT_IP`):
 
+Adapted (not in the official docs): `_netdev,nofail` was added to the `/etc/fstab` options so that boot does not wait on or fail because of the NFS server.
+
 ```bash
 ## 1. Install NFS client tools
 sudo apt install nfs-common -y
@@ -114,7 +116,7 @@ mount | grep nfs
 nfsstat -m
 
 ## 5. Enable automatic mount at boot (optional)
-echo "${SERVER_IP}:/home/${USER}/shared ${HOME}/shared nfs4 defaults 0 0" | sudo tee -a /etc/fstab
+echo "${SERVER_IP}:/home/${USER}/shared ${HOME}/shared nfs4 defaults,_netdev,nofail 0 0" | sudo tee -a /etc/fstab
 ```
 
 Install Miniforge into the share, on the **server node**:
@@ -166,6 +168,8 @@ conda env list
 
 Validate the installation on **each node**:
 
+Adapted (not in the official docs): `raise` was added to both `except` blocks so that a failed check exits with a non-zero status.
+
 ```bash
 cat > test_cupynumeric.py << 'EOF'
 import numpy as np
@@ -180,8 +184,10 @@ try:
     print("cuPyNumeric basic test passed")
 except ImportError as e:
     print(f"Failed to import cuPyNumeric: {e}")
+    raise
 except Exception as e:
     print(f"Error during test: {e}")
+    raise
 EOF
 ```
 
@@ -265,7 +271,7 @@ conda remove --name cupynumeric --all -y
 - Clone the examples repository at the release tag that matches the installed package (`conda list cupynumeric`), not `main`; otherwise examples can fail with `ImportError` for missing symbols.
 - If `mpirun` hangs: check SSH to both interconnect IPs (including self), the firewall rules, and that each interconnect interface has only one IP.
 - Rollback: remove the NFS export / mount and the `cupynumeric` conda environment; manage or remove the interconnect through the same path used to create the cluster.
-- Adapted from the official docs: a `less` inspect step was added for the Miniforge installer and it is removed with `rm`; variable expansions were double-quoted; the firewall rules were limited to `IB_SUBNET`; the examples are cloned under the shared folder; the `<version-tag>` placeholder was quoted; the commented shared-folder deletion was removed.
+- Adapted from the official docs: a `less` inspect step was added for the Miniforge installer and it is removed with `rm`; variable expansions were double-quoted; the firewall rules were limited to `IB_SUBNET`; the examples are cloned under the shared folder; the `<version-tag>` placeholder was quoted; the commented shared-folder deletion was removed; `_netdev,nofail` was added to the `/etc/fstab` line; the test script re-raises errors.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-cupynumeric/README.md (commit c2de3ce, 2026-12-18; README Last Updated 08/12/2026)
 
 ## Related
