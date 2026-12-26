@@ -109,10 +109,10 @@ skills/aws-cognito/
 
 出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
 
-- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。`models/cognito-identity-provider/service/2016-04-18/`・`models/cognito-identity/service/2014-06-30/`・`models/cognito-sync/service/2014-06-30/`
-- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cognito-idp.html`・`list_cognito-identity.html`・`list_cognito-sync.html`。`references/iam-actions/` も同じ）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）
-- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `cognito-idp` / `cognito-identity` / `cognito-sync` の `service-2.json` から `xform_name` で導出
-- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `cognito-idp` / `cognito-identity` / `cognito-sync` ページに載るコマンドのみ
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `2db75858fb106a3570a7f936172e785c7b2f12c1` または `5f67801665323ce243c208079783ed895324e99a`（ページごと）（Apache-2.0）。`models/cognito-identity-provider/service/2016-04-18/`・`models/cognito-identity/service/2014-06-30/`・`models/cognito-sync/service/2014-06-30/`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_cognito-idp.html`・`list_cognito-identity.html`・`list_cognito-sync.html`。`references/iam-actions/` も同じ）の Markdown twin `full.md`、取得 2026-12-01、2026-12-23 または 2026-12-26（ページごと）（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15 または 1.45.8（版はページごと。Apache-2.0）の `cognito-idp` / `cognito-identity` / `cognito-sync` の `service-2.json` から `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）または 2.44.8（取得 2026-12-26。ページごと）の `cognito-idp` / `cognito-identity` / `cognito-sync` ページに載るコマンドのみ
 - 手書きガイド: Amazon Cognito Developer Guide（`https://docs.aws.amazon.com/cognito/latest/developerguide/`）の Markdown twin、取得 2026-12-11・2026-12-24（ページごと。各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
 
