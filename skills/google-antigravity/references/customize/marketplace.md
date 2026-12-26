@@ -95,12 +95,14 @@ Using installed plugins:
 
 - Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE.
 - Antigravity App: open **Plugins > Marketplace** (the **Plugins** tab is below **Automations** in the left sidebar; labeled **Customizations** in earlier 2.x releases), click a plugin card to inspect details, then **Add** (or **+** next to a plugin). Toggling a plugin that needs an API key or workspace URL on in **Plugins > Installed** opens a setup dialog; OAuth 2.0 plugins open your browser to sign in when their tools connect, and show a **Sign in required** badge until you do. Use the **⋮** menu beside an installed plugin to enable, disable, configure, or **Uninstall**. If a deep link names a plugin ID not in the catalog, the App opens the **Marketplace** browse tab.
+- Antigravity Mobile: **Settings > Manage plugins** (Android) or **Settings > Plugins** (iOS and iPadOS) manages connections for **Remote** or a paired Remote Control computer, with **Browse** and **Installed** views. On **Remote**, OAuth Marketplace plugins require a personal Google Account, and **Google Cloud: Antigravity Apps** requires Google AI Pro or Google AI Ultra. Tap a plugin to see its status (**Connected**, **Installed**, or **Needs reconnect**), enable or disable it, or **Connect**; invoke installed plugin skills from the composer with `/`.
+- A disabled plugin that requires setup, such as MCP configuration variables or a sidecar permission review, prompts you before it is enabled.
 - Plugins installed in the App automatically sync to the CLI's **Installed** tab.
 - CLI `/plugin` (alias `/plugins`): **Discover** tab (search; **Install from local directory**; Enter shows description, included components, marketplace name, and version; Ctrl + S installs or uninstalls; an installed plugin gets a green dot `●`) and **Installed** tab (search, Space to enable/disable with a prompt for required MCP `variables`, Enter for details including skills, MCP servers, rules, agents, marketplace name, local installation path, and version; Ctrl + S uninstalls).
 - Marketplaces: `antigravity-plugins-official` (Google plugins; the default for a bare `<plugin-name>`) and `antigravity-plugins-partners` (partner plugins). Install from your shell requires being signed in to `agy`.
 - Browse the full catalog in marketplace-catalog.md. To publish your own plugin see plugin-validation-and-publishing.md.
 - The Antigravity Marketplace is a separate catalog from Claude Code plugin marketplaces (anthropic-claude-code-extend), OpenAI Codex plugins (openai-codex), OpenCode (opencode-usage), and Gemini CLI extensions (google-gemini-cli).
-- Source: https://antigravity.google/docs/marketplace (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/marketplace (retrieved 2026-12-26)
 
 ## Related
 

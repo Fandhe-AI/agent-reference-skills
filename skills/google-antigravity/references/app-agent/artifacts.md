@@ -23,7 +23,8 @@ Artifacts are primarily generated during the agent's Planning mode and are acces
 
 ### Reviewing artifacts across surfaces
 
-- Antigravity App: the desktop app features a visual sidebar and review pane optimized for displaying, organizing, and managing rich artifacts. You can inspect interactive plans, review visual code diffs, and play back browser recordings of the agent's UI actions directly within the app. You can open interactive widgets that the agent builds, for example with `/generative_ui`, and use them in the side panel.
+- Antigravity App: the desktop app features a visual sidebar and review pane optimized for displaying, organizing, and managing rich artifacts. You can inspect interactive plans, review visual code diffs, read PDFs in the built-in viewer, and play back audio, video, and browser recordings (up to 200 MB per streamed file) directly in the side panel. On rendered Markdown artifacts, **Export as PDF** is in the artifact header's overflow menu, and **Refresh** in the header reloads the latest contents after external edits. You can open interactive widgets that the agent builds, for example with `/generative_ui`, and use them in the side panel.
+- Antigravity Mobile (Android, iOS, iPadOS): renders Markdown plans, code, LaTeX math, carousels, interactive HTML embeds, inline PDFs, inline video, zoomable images, and **Review Changes** unified diffs natively, with export via native **Save** or **Share**. Unfolded Android foldables, Android tablets, unfolded iPhone Duo, and iPad show artifacts and diffs in a persistent right-hand inspector. You can add inline **Comments** on Markdown artifacts or tap **Quote** on agent responses; for inline diff line comments, open the synced conversation in the desktop App.
 - Antigravity CLI: you manage artifacts using a fast, keyboard-driven review panel. When the agent generates or modifies files that require your approval, a notification appears in your terminal status bar.
 
 ### Interactive steering and feedback
@@ -33,7 +34,7 @@ Depending on your configuration, the agent pauses at intermediate milestones and
 - Steering the agent: if an artifact (such as an implementation plan) doesn't align with your goal, you can provide inline text feedback to steer the agent's thinking in the proper direction before it modifies any local files.
 - Granular control: this approval loop ensures that you remain in the driver's seat, allowing the agent to operate with high autonomy while maintaining strict human-in-the-loop validation.
 
-- Source: https://antigravity.google/docs/artifacts (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/artifacts (retrieved 2026-12-26)
 
 ## Related
 

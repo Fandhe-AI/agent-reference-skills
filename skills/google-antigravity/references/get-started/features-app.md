@@ -20,6 +20,10 @@ Interface layout is switched in **Settings** > **General** > **Interface Layout*
 
 With a personal Google Account, switch between the **Knowledge Work** layout (focused on conversation, documents, artifacts, and folder outputs) and the **Software Engineering** layout (with Git worktrees, change review, terminals, and subagent cards) in **Settings** > **General** > **Interface Layout** (`v2.30.0+`). Both interface layouts share the same agent, models, permissions, skills, MCP servers, and plugins.
 
+### Left sidebar
+
+The left sidebar groups conversations by status, supports pinning workspaces and conversations, and includes an inline **Plugins** section. Open **Customize Sidebar** to configure **Auto Pin**, sorting, activity filters, and optional badges such as **Pull Requests**. To reorder a focused sidebar row, press Option + Shift + ↑ / ↓ (macOS) or Alt + Shift + ↑ / ↓ (Windows and Linux).
+
 ### Conversations outside of projects
 
 Start quick, one-off conversations outside of any project. These sessions run in a local scratch folder. They have their own settings and permissions in addition to inheriting from global permissions.

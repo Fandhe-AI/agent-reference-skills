@@ -65,6 +65,12 @@ A permission preset controls how agent actions (terminal commands, file access, 
 - In the CLI, non-workspace access: in `auto` mode in `v1.5.14+`, reading outside-workspace files, safe edits in other version-controlled repositories, and non-replacing additions on safe, non-hidden, non-system paths are already allowed, while other outside-workspace writes still require `allowNonWorkspaceAccess` or a `write_file` allow rule.
 - Antigravity permissions, terminal sandbox, and `--dangerously-skip-permissions` here belong to Google Antigravity, which is a separate product from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex), and OpenCode (opencode-usage).
 
+### Antigravity Mobile
+
+Antigravity Mobile enforces the same permission boundaries as Remote Agents or your paired Remote Control workstation and surfaces pending decisions as approval cards and **Needs you** push notifications. Choose **Request Review** (iOS and iPadOS) / **Request review** (Android) or **Turbo**, plus **Auto** on paired Remote Control hosts where sandboxed Auto is supported, per conversation in the mobile composer, or set the default **Remote** preset under **Settings** > **Permissions** (new **Remote** conversations default to **Turbo**).
+
+Permission rule actions (including `download_url`), exact-match command rules, and plugin permissions and trusted CLIs are covered in permissions.md and on the source page.
+
 ### Change your permission preset (Antigravity App)
 
 - For all projects: **Settings** > **Permissions** > **Permission Preset** (**This Computer** if remote agents are available to you).
@@ -81,7 +87,7 @@ Gemini Enterprise accounts managed through **Settings > AI developer tools** in 
 | Agent non-workspace file access | Allows the agent to view and edit files outside of the active project folders. By default, the agent only has access to the folders inside your project and the application's local app data directory `~/.gemini/antigravity/` (which contains artifacts, knowledge items, and more). Enforcing this boundary protects your local sensitive data; enable non-workspace access with caution. |
 | Terminal sandbox mode | When enabled, shell commands execute inside the sandbox without access to sensitive system paths or unauthorized networks. Configure globally in application preferences or override per project. |
 
-- Source: https://antigravity.google/docs/agent-settings (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/agent-settings (retrieved 2026-12-26)
 
 ## Related
 
