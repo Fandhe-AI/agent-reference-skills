@@ -13,7 +13,7 @@ npm install -D typescript vite vite-plugin-singlefile @types/express @types/cors
 
 `server.ts`:
 
-Adapted (not in the official docs): the server binds to `127.0.0.1` only.
+Adapted (not in the official docs): the server binds to `127.0.0.1` only, and `cors()` plus a check before `originValidation` accept only the full origins in `allowedOrigins`; add the origin of each browser host that must call the server.
 
 ```typescript
 // server.ts
@@ -84,7 +84,16 @@ function createServer() {
 
 // Expose the MCP server over HTTP
 const expressApp = express();
-expressApp.use(cors());
+const allowedOrigins = ["http://localhost:3001"];
+expressApp.use(cors({ origin: allowedOrigins }));
+expressApp.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && !allowedOrigins.includes(origin)) {
+    res.status(403).end();
+    return;
+  }
+  next();
+});
 // Reject browser requests from any other site
 expressApp.use(originValidation(["localhost", "claude.ai"]));
 expressApp.use(express.json());
@@ -135,7 +144,7 @@ getTimeBtn.addEventListener("click", async () => {
 ## Notes
 
 - Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa5ff743903c20d5e6af50f16eeb0418705ea063/docs/extensions/apps/build.mdx (`main` commit `aa5ff74`, retrieved 2026-12-26; unversioned site path `/extensions/`). The tutorial also shows `mcp-app.html`, `package.json`, `tsconfig.json` and `vite.config.ts` (Vite with `vite-plugin-singlefile` bundles the UI into one HTML file); see the source URL.
-- Change from the official tutorial: a `127.0.0.1` bind was added to match the localhost-bind SHOULD in the spec (basic/transports/streamable-http, Security Warning). Origin validation is the tutorial's own `originValidation(["localhost", "claude.ai"])`: `cors()` is left permissive as published, and browser requests from any other site are rejected by `originValidation`, so do not remove that middleware. In `@modelcontextprotocol/express` 2.0.3, `originValidation` compares only the hostname of the `Origin` header (not the scheme or port, so any `localhost` port passes) and lets a request without an `Origin` header through (checked in the published package, https://registry.npmjs.org/@modelcontextprotocol/express/2.0.3, and `validateOriginHeader` of `@modelcontextprotocol/server` 2.6.0, retrieved 2026-12-26). It is not authentication. Beyond local testing, do not rely on `originValidation` alone: pass `cors()` an explicit list of the full origins (scheme, host and port) of the browser hosts that call the server, reject any other full origin when ports must be separated, and add authentication.
+- Change from the official tutorial: a `127.0.0.1` bind, a `cors()` allowlist and a full-origin check (403 on mismatch) were added to match the localhost-bind SHOULD and the Origin-validation MUST in the spec (basic/transports/streamable-http, Security Warning). The tutorial itself uses `cors()` with no options and `originValidation(["localhost", "claude.ai"])`. In `@modelcontextprotocol/express` 2.0.3, `originValidation` compares only the hostname of the `Origin` header (checked in the published package, https://registry.npmjs.org/@modelcontextprotocol/express/2.0.3, retrieved 2026-12-26). Neither check is authentication: a request without an `Origin` header passes both.
 - The UI resource is rendered in a secure iframe with a deny-by-default CSP; unbundled assets require CSP configuration.
 - MCP Apps (official extension: `ui://` resources, `_meta.ui.resourceUri`, `@modelcontextprotocol/ext-apps`) is distinct from the OpenAI Apps SDK (`window.openai`, ChatGPT-specific `_meta`), covered by openai-apps-sdk.
 - Tutorial code is otherwise reproduced as published; SDK protocol-version support is not stated in the source.

@@ -73,9 +73,9 @@ function createServer() {
 }
 ```
 
-Expose it over HTTP. `createMcpHandler` calls `createServer` once per request, and `originValidation` rejects browser requests from other sites.
+Expose it over HTTP. `createMcpHandler` calls `createServer` once per request, and `originValidation` rejects browser requests whose hostname is not listed.
 
-Adapted (not in the official docs): the server binds to `127.0.0.1` only.
+Adapted (not in the official docs): the server binds to `127.0.0.1` only, and `cors()` plus a check before `originValidation` accept only the full origins in `allowedOrigins`; add the origin of each browser host that must call the server.
 
 ```typescript
 import cors from "cors";
@@ -83,7 +83,16 @@ import express from "express";
 
 // Expose the MCP server over HTTP
 const expressApp = express();
-expressApp.use(cors());
+const allowedOrigins = ["http://localhost:3001"];
+expressApp.use(cors({ origin: allowedOrigins }));
+expressApp.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && !allowedOrigins.includes(origin)) {
+    res.status(403).end();
+    return;
+  }
+  next();
+});
 // Reject browser requests from any other site
 expressApp.use(originValidation(["localhost", "claude.ai"]));
 expressApp.use(express.json());
@@ -147,9 +156,7 @@ getTimeBtn.addEventListener("click", async () => {
 - Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa5ff743903c20d5e6af50f16eeb0418705ea063/docs/extensions/apps/build.mdx (`main` commit `aa5ff74`, retrieved 2026-12-26; unversioned site path `/extensions/`). Signatures are as shown in the quickstart; the full SDK reference is on the ext-apps docs site and is not reproduced here.
 - Prerequisite: Node.js 20 or higher. The UI is rendered in a secure iframe with a deny-by-default CSP; bundle assets into the HTML (the tutorial uses `vite-plugin-singlefile`) or configure CSP.
 - Runtime caveat: the upstream snippet uses `import.meta.dirname`, which is only available from Node.js 20.11 / 21.2; on earlier 20.x releases use `path.dirname(fileURLToPath(import.meta.url))` (from `node:url`) instead.
-- As published, `cors()` allows any origin; the rejection of browser requests from other sites comes from `originValidation`, so do not remove that middleware.
-- In `@modelcontextprotocol/express` 2.0.3, `originValidation` compares only the hostname of the `Origin` header (not the scheme or port, so any `localhost` port passes) and lets a request without an `Origin` header through (checked in the published package, https://registry.npmjs.org/@modelcontextprotocol/express/2.0.3, and `validateOriginHeader` of `@modelcontextprotocol/server` 2.6.0, retrieved 2026-12-26). It is not authentication.
-- Beyond local testing, do not rely on `originValidation` alone: pass `cors()` an explicit list of the full origins (scheme, host and port) of the browser hosts that call the server, reject any other full origin when ports must be separated, and add authentication.
+- As published, the tutorial uses `cors()` with no options and relies on `originValidation`, which in `@modelcontextprotocol/express` 2.0.3 compares only the hostname of the `Origin` header (checked in the published package, https://registry.npmjs.org/@modelcontextprotocol/express/2.0.3, retrieved 2026-12-26); the full-origin allowlist above is an addition. Neither check is authentication: a request without an `Origin` header passes both.
 - In the sample, `app.callServerTool()` is called from a user interaction (click) after `app.connect()`; `app.ontoolresult` is registered before the host pushes the initial tool result.
 - The `App` class additionally provides methods for logging, opening URLs, and updating the model's context with structured data.
 - Testing requires a host that supports MCP Apps (e.g., Claude via a custom connector, or the ext-apps `basic-host` example). For a custom connector through a tunnel, append `/mcp` to the tunnel URL.
