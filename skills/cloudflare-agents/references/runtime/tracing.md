@@ -474,9 +474,9 @@ Add these to the `invoke_agent` and `chat` spans. Add `gen_ai.request.model`, `g
 - Pricing: agent traces are billed under Cloudflare Observability pricing and count toward your account's shared ingestion and storage allowances. Traces have seven-day retention.
 - Limitations: use agent traces for debugging and observability; they are not a complete or lossless record of a conversation. Payload data is subject to span size limits (long messages, reasoning, tool definitions, arguments, and results may be truncated; limits may change). The `otlp` binding accepts agent spans only; send other custom spans with the Workers custom spans API.
 - Workers traces and observability configuration themselves: cloudflare-workers / cloudflare-wrangler.
-- Source: https://developers.cloudflare.com/agents/runtime/observability/tracing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/runtime/observability/tracing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - Source: https://developers.cloudflare.com/changelog/post/2026-12-17-agent-tracing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
-- Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.0 (release notes, fetched 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
+- Source: https://github.com/cloudflare/agents/releases/tag/agents%400.37.0 (release notes, fetched 2026-12-23)
 
 ## Related
 
