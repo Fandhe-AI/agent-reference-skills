@@ -31,6 +31,7 @@ for await response in AskCenter.shared.responses(for: SignificantAppUpdateTopic.
 | `shared`, `responses(for:)` | iOS / iPadOS / Mac Catalyst / macOS / visionOS 26.2 | Shared instance; registers the topic type and returns responses. |
 | `ask(_:in:)` (`UIViewController`) | iOS / iPadOS / visionOS 26.2 | Asks the person to send the question to a parent or guardian. |
 | `ask(_:in:)` (`NSWindow`) | macOS 26.2 | Same on macOS. |
+| `askSignificantChangePermission(for:permissionFlow:in:)` | iOS / iPadOS / visionOS 27.0 (`UIViewController`), macOS 27.0 (`NSWindow`) | Requests significant app update permission with a given flow and returns a `PermissionResult`. See [Significant change](./significant-change.md). |
 | `AskError.unknown` / `communicationLimitsNotEnabled` / `contactSyncNotSetup` / `invalidQuestion` | 26.1 (iOS / iPadOS / Mac Catalyst / macOS / visionOS) | Errors when asking to send a question. |
 | `AskError.notAvailable` | 26.2 | No description on the page. In the sandbox, thrown for adult users. |
 | `AskError.systemError(underlyingError:)` | 26.1 | Deprecated: the underlying error is now propagated directly. The page gives no deprecation version. |
