@@ -219,6 +219,8 @@ For the Sunburst and Flare models in both GPT-Image-2.6 and GPT-Image-2.5, the q
 
 Estimated output tokens and Standard cost per image, excluding inputs and partial images.
 
+The dollar amounts correspond to $30.00 per 1M image output tokens, the Standard image output rate that the pricing page lists for `gpt-image-2`, `gpt-image-2.5-sunburst` / `-flare` and `gpt-image-2.6-sunburst` / `-flare` (https://developers.openai.com/api/docs/pricing, retrieved 2026-12-26).
+
 | Model family | Quality | 1024 × 1024 | 1536 × 1024 or 1024 × 1536 |
 | --- | --- | --- | --- |
 | GPT-Image-2 | low | 196 tokens · $0.00588 | 158 tokens · $0.00474 |
