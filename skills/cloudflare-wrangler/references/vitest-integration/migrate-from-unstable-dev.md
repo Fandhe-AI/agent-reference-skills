@@ -55,11 +55,11 @@ Types:
 
 ```diff
 - import { unstable_dev } from "wrangler";
-- import type { UnstableDevWorker } from "wrangler";
+- import type { Unstable_DevWorker } from "wrangler";
 + import worker from "src/index.ts";
 
   describe("Worker", () => {
--   let worker: UnstableDevWorker;
+-   let worker: Unstable_DevWorker;
     ...
   });
 ```
@@ -71,9 +71,9 @@ Types:
 - The previous `unstable_dev` config option (`await unstable_dev("src/index.ts", { config: "wrangler.toml" });`) becomes `wrangler.configPath` in the Vitest config.
 - Service worker format is not supported; migrate to ES modules first (https://developers.cloudflare.com/workers/reference/migrate-to-module-workers/).
 - Adapted from the official docs: the "Before" example's callback is `async` here; the official page uses `await` inside a non-async arrow function.
-- Remove `UnstableDevWorker` imports; define types per write-your-first-test.
+- Remove `Unstable_DevWorker` imports; define types per write-your-first-test.
 - The official page now says `@cloudflare/vitest-plugin` isolates local storage per test file by default (it previously said per-test storage).
-- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-unstable-dev/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/migration-guides/migrate-from-unstable-dev/ (cloudflare-docs production `e254aca`, fetched 2026-12-10; the type name follows production `f49b5fc50`, fetched 2026-12-26)
 
 ## Related
 

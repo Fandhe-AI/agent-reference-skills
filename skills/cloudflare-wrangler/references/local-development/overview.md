@@ -349,13 +349,15 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 - Billing: remote binding operations incur standard operational costs (KV operations, R2 storage/operations, AI requests, D1 usage).
 - Network latency applies to remote bindings.
 - The doc's API heading anchors reference `experimental_maybeStartOrUpdateProxySession` / `maybeStartOrUpdateRemoteProxySession` inconsistently; the example imports `maybeStartOrUpdateRemoteProxySession` from `wrangler`.
-- Inbound TCP and gRPC (Local development page, `connect` listener): to receive raw TCP connections locally, export a `connect()` handler and configure a TCP listener in the Wrangler configuration. Exporting the handler alone does not create a listener; the port comes from this configuration. Connect TCP or gRPC clients to `localhost:8788`:
+- Inbound TCP and gRPC (Local development page, `connect` listener): if your Worker implements a gRPC service in a `fetch()` handler, [test it with gRPC-Web](https://developers.cloudflare.com/workers/runtime-apis/grpc/#test-locally-with-grpc-web) on the development server's HTTP port. You only need a TCP listener if your Worker handles the raw connection. To receive raw TCP connections locally, export a `connect()` handler and configure a TCP listener. Exporting the handler alone does not create a listener; the port comes from this configuration. Connect TCP clients to `localhost:8788`:
 
 ```jsonc
 {
 	"connect": [{ "protocol": "tcp", "port": 8788 }],
 }
 ```
+
+The same page also shows the `cloudflare.config.ts` form used by `cf` (`triggers.connect({ protocol: "tcp", port: 8788 })`; see the cloudflare-cli skill).
 
 - Browser Run (updated): by default, local development runs Puppeteer, Playwright, Chrome DevTools Protocol (CDP), and `.quickAction()` calls against local Chrome with limited feature support (https://developers.cloudflare.com/browser-run/faq/#does-local-development-support-all-browser-run-features). Use a remote binding to access Cloudflare's managed Browser Run service. This supersedes the earlier statement in this page that Browser Run has no local simulation.
 - Media Transformations has no local simulation: use `remote: true` to transform videos while your Worker runs locally.
@@ -372,7 +374,8 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 - Remote-binding defaults: Workers AI and Media Transformations use remote resources by default; if you omit `remote`, Wrangler warns, and `remote: true` suppresses the warning. Vectorize and mTLS require `remote: true` to connect (omitting it warns and does not connect). Wrangler rejects `remote: false` for Workers AI, Media Transformations, Vectorize, and mTLS because none have a local simulation (Images does have one). Browser Run, Vectorize, mTLS, and Images: `remote: true` is recommended.
 - Hyperdrive: set `remote: true` to use your deployed Hyperdrive configuration while your Worker runs locally; to connect directly to a database instead, configure `localConnectionString` without `remote: true`.
 - For automated tests that must run completely offline without Cloudflare credentials or remote usage charges, see "Offline and local binding support" in `../vitest-integration/vitest-overview.md`.
-- Source: https://developers.cloudflare.com/workers/local-development/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
+- The official page also says you can start the development server with the Cloudflare CLI (`cf dev`, see the cloudflare-cli skill).
+- Source: https://developers.cloudflare.com/workers/local-development/ (cloudflare-docs production `f49b5fc50`, fetched 2026-12-26)
 
 ## Related
 

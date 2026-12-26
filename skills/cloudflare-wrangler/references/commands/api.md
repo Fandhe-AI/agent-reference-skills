@@ -189,10 +189,10 @@ Single Worker example:
 
 ```ts
 import { unstable_dev } from "wrangler";
-import type { UnstableDevWorker } from "wrangler";
+import type { Unstable_DevWorker } from "wrangler";
 
 describe("Worker", () => {
-	let worker: UnstableDevWorker;
+	let worker: Unstable_DevWorker;
 
 	beforeAll(async () => {
 		worker = await unstable_dev("src/index.ts", {
@@ -218,11 +218,11 @@ Multi-Worker example. You can test Workers that call other Workers. In the examp
 
 ```ts
 import { unstable_dev } from "wrangler";
-import type { UnstableDevWorker } from "wrangler";
+import type { Unstable_DevWorker } from "wrangler";
 
 describe("multi-worker testing", () => {
-	let childWorker: UnstableDevWorker;
-	let parentWorker: UnstableDevWorker;
+	let childWorker: Unstable_DevWorker;
+	let parentWorker: Unstable_DevWorker;
 
 	beforeAll(async () => {
 		childWorker = await unstable_dev("src/child-worker.js", {
@@ -545,7 +545,7 @@ Return type: a `Promise` resolving to:
 - `createTestHarness()` now has its integration-test guide under the test server pages (`../miniflare/test-harness-overview.md`, which also covers the `@cloudflare/test-server` package for `cloudflare.config.ts` projects). Wrangler 4.177.0 still exports `createTestHarness` and `TestHarnessOptions` / `TestHarness` (checked in the published `wrangler-dist/cli.d.ts`).
 - The remote bindings proxy API section moved here from the local development page in the 2026-12-10 revision (anchors `#startremoteproxysession`, `#unstable_convertconfigbindingstostartworkerbindings`, `#maybestartorupdateremoteproxysession`).
 - wrangler 4.176.0: if `getPlatformProxy` fails to start after opening a remote bindings session (for example, because a binding's options are invalid), the session is closed before the error is rethrown. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.176.0
-- Source: https://developers.cloudflare.com/workers/wrangler/api/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/workers/wrangler/api/ (cloudflare-docs production `f49b5fc50`, fetched 2026-12-26)
 
 ## Related
 
