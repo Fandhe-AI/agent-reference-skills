@@ -89,6 +89,8 @@ reference-updater は `mode=apply` 時に `references/` の**既存ファイル�
 - **reference-linter（subagent_type: reference-linter、model: haiku）** — 更新ファイルの references 本文・samples/scripts 本文・各 README 索引・SKILL.md frontmatter のフォーマット準拠を確認させる（渡すパラメータ: `skill_dir`）
 - **skill-structure-validator（subagent_type: skill-structure-validator、model: haiku）** — SKILL.md とディレクトリ構造が skill-anatomy 準拠かを確認させる（渡すパラメータ: `skill_dir`）
 
+description を変えたら、main が `python3 -I .github/scripts/check_skill_description.py <library>` を実行して終了コード 0 を確かめる（description を扱うエージェントは Bash を持たない）。PR 本文の文字数・バイト数は、commit 済みファイルに対する出力を写す。
+
 指摘事項は内容に応じて該当 Agent に差し戻し、修正後に再検証する。
 
 - references 本文（既存ファイルの不備）→ **reference-updater**
@@ -112,6 +114,7 @@ reference-updater は `mode=apply` 時に `references/` の**既存ファイル�
 - [ ] reference-updater による差分検出が完了していることを確認する
 - [ ] mode=apply 時: `git diff skills/<library>/` で差分が適用されていることを確認する
 - [ ] reference-linter と skill-structure-validator の検証が PASS していることを確認する
+- [ ] `python3 -I .github/scripts/check_skill_description.py <library>` が終了コード 0 であることを確認する
 - [ ] CLAUDE.md が最新のスキル構成を反映していることを確認する（構成変更があった場合）
 
 ## 注意事項

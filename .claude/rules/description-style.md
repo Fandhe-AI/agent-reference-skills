@@ -31,34 +31,21 @@ Codex は導入スキル数に応じて description を切り詰めて一覧表�
   - 例: `react-hook-form` → RHF
 - 英語 API 名・パッケージ名はそのまま英語で記載する
 - 冗長な助詞・繋ぎ言葉を避け、語の密度を上げる
-- 長さ: 上限 400 字、目安 300〜380 字（改行・連続空白を 1 空白に畳んだ文字数で数える）
+- 長さ: 上限 400 字、目安 300〜380 字（改行・連続空白を 1 空白に畳んだ文字数）。測定は `python3 -I .github/scripts/check_skill_description.py <name>`
 - 先頭 160 字に disambiguator（製品名・言語・版）・主用途・最重要 API / 別名を収める。補助キーワードはその後ろ
 - 「〜とは別」等の距離線は末尾に置いてよいが、Codex で切り詰められると消える前提で書く（本体の棲み分けは per-page `## Notes` が担う）
 
 ## YAML の落とし穴
 
-`#` を含む語・`#` で始まる語はそのままだと YAML コメント扱いになり description が途切れる。
-クォートするか表現を変えて保護する。`:` の連続にも注意（値と誤認される）。
+1 行形式の値では、空白の後の `#` 以降がコメントになって途中で消え、`: ` はエラーになる。`>` ブロックスカラーの中の `#` `:` は本文として残る。
 
 ```yaml
-# 悪い例 — `#` 以降がコメントになり内容が消える
-description: >
-  React Hook Form のバリデーション。# useState を使わない制御非依存設計。
+# 悪い例 — ` #` 以降が消える
+description: React Hook Form のバリデーション。 # useState を使わない設計。
 
-# 良い例 — 表現を変えて保護
+# 良い例 — ブロックスカラーを使う
 description: >
-  React Hook Form のバリデーション。useState 不要の制御非依存設計。
-  register, useForm, useController, FormProvider
-```
-
-```yaml
-# 悪い例 — `:` の連続で値と誤認
-description: >
-  対応: zod, yup, joi スキーマ
-
-# 良い例 — 語順変更で回避
-description: >
-  zod / yup / joi スキーマ対応。バリデーション統合。
+  React Hook Form のバリデーション。# useState を使わない設計。
 ```
 
 ## 良い例 / 悪い例
