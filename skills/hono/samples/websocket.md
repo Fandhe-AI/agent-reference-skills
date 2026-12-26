@@ -59,7 +59,9 @@ app.get(
   '/ws',
   upgradeWebSocket(() => ({
     onMessage(event, ws) {
-      ws.send(event.data)
+      if (typeof event.data === 'string') {
+        ws.send(event.data)
+      }
     },
   }))
 )
