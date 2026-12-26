@@ -258,4 +258,4 @@ The following [UpdateUserPoolDomain](https://docs.aws.amazon.com/cognito-user-id
 - [Configuring a user pool domain](./cognito-user-pools-assign-domain.md)
 - [Using the Amazon Cognito prefix domain for managed login](./cognito-user-pools-assign-domain-prefix.md)
 - [Apply branding to managed login pages](./managed-login-branding.md)
-- [The branding editor and customizing managed login](./managed-login-brandingeditor.md)
+- [Branding editor](./managed-login-brandingeditor.md)

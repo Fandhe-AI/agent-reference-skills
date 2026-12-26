@@ -174,6 +174,9 @@ A sending authorization policy allows or denies access based on the account reso
 
 **Example Sending authorization policy**  
 The following example sending authorization policy grants Amazon Cognito a limited ability to use an Amazon SES verified identity. Amazon Cognito can only send email messages when it does so on behalf of both the user pool in the `aws:SourceArn` condition and the account in the `aws:SourceAccount` condition.  
+
+*Regions with Amazon SES*
+
 Your sending authorization policy in the user pool Region or alternate Region must permit the Amazon Cognito service principal to send email messages. Refer to the [Regions table](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html#ses-regions-table) for more information. If your **User pool Region** matches at least one value in **Amazon SES Region**, configure your sending authorization policy with the global service principal in the following example.    
 
 ```json
@@ -205,6 +208,9 @@ Your sending authorization policy in the user pool Region or alternate Region mu
     ]
 }
 ```
+
+*Opt-in Regions without Amazon SES*
+
 Amazon SES isn't available in all opt-in AWS Regions where Amazon Cognito is available. Middle East (UAE) is an example, and can only send emails with verified identities in Europe (Frankfurt) (`eu-central-1`). In user pools with the default email configuration, Amazon Cognito also sends email messages with a verified identity in each of two Regions. In the case of Middle East (UAE), the additional Region is Europe (London). You must update the sending authorization policy in both Regions.  
 Your sending authorization policy in each of the alternate Regions must permit the Amazon Cognito service principal in the user pool opt-in Region to send email messages. Refer to the [Regions table](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html#ses-regions-table) for more information. If your Region is marked as **Alternate Region**, configure your sending authorization policies with the Regional service principal as in the following example. Replace the example Region identifier {{me-central-1}} with the required Region ID as needed.    
 
@@ -294,7 +300,7 @@ Omit this procedure if you want to use the default Amazon Cognito email configur
 ## Notes
 
 - Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
-- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
+- Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; tab titles are written as italic labels; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: this page describes the email settings of Amazon Cognito user pools. The custom email sender Lambda trigger is on the Custom email sender page of this category, and AWS Lambda itself is covered by the `aws-lambda` skill.
 - Distinction: IAM policies, including the Amazon SES sending authorization policy, are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
 

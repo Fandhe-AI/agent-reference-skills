@@ -121,4 +121,4 @@ To remove a style from an app client without replacing it, send a [DisassociateM
 - [Configuring a user pool domain](./cognito-user-pools-assign-domain.md)
 - [Using the Amazon Cognito prefix domain for managed login](./cognito-user-pools-assign-domain-prefix.md)
 - [Using your own domain for managed login](./cognito-user-pools-add-custom-domain.md)
-- [The branding editor and customizing managed login](./managed-login-brandingeditor.md)
+- [Branding editor](./managed-login-brandingeditor.md)

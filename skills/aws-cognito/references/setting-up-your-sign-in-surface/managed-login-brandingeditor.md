@@ -2,7 +2,7 @@
 source: https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-brandingeditor.html
 ---
 
-# The branding editor and customizing managed login
+# Branding editor
 
 ## Signature / Usage
 

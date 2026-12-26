@@ -91,4 +91,4 @@ Your domain is shown on the **Domain name** page of the Amazon Cognito console. 
 - [Configuring a user pool domain](./cognito-user-pools-assign-domain.md)
 - [Using your own domain for managed login](./cognito-user-pools-add-custom-domain.md)
 - [Apply branding to managed login pages](./managed-login-branding.md)
-- [The branding editor and customizing managed login](./managed-login-brandingeditor.md)
+- [Branding editor](./managed-login-brandingeditor.md)
