@@ -44,7 +44,7 @@ Worked example (10,000 vectors of 768 dimensions queried 30,000 times per month)
 ## Notes
 
 - Source: https://developers.cloudflare.com/vectorize/platform/pricing/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
-- An index with 10,000 vectors of 768 dimensions each and 30,000 queries in a month uses `(30,000 + 10,000) * 768 = 30,720,000` queried dimensions and `10,000 * 768 = 7,680,000` stored dimensions. Both totals fit within the Workers Paid allowances and exceed the Workers Free limits.
+- The official page gives this example: an index with 10,000 vectors of 768 dimensions each and 30,000 queries in a month uses `(30,000 + 10,000) * 768 = 30,720,000` queried dimensions and `10,000 * 768 = 7,680,000` stored dimensions. Both totals fit within the Workers Paid allowances and exceed the Workers Free limits.
 - Recomputed with the formula above: Experiment 5.76M queried dims x $0.01/M + 1.92M stored dims x $0.05/100M = $0.0576 + $0.00096 = $0.0586 (about $0.06); Scaling 57.6M -> $0.576 + 19.2M -> $0.0096 = $0.5856 (about $0.59); Production 192M -> $1.92 + 38.4M -> $0.0192 = $1.9392 (about $1.94); Large 576M -> $5.76 + 192M -> $0.096 = $5.856 (about $5.86); XL 2.304B -> $23.04 + 768M -> $0.384 = $23.424 (about $23.42). The 768-dim, 10,000-vector, 30,000-query example gives 30,720,000 queried dims and 7,680,000 stored dims, about $0.31 / month before the included allocation (matches the source).
 - "Queried dimensions" count stored vectors plus queries: the source example `(10000 + 100) * 384` = 3,878,400 (3.878 million).
 - Not billed for CPU, memory, or active index hours; no data transfer / egress charge.

@@ -53,8 +53,7 @@ export default {
 				res = await fetch(url, {
 					headers: {
 						// GitHub API requires a User-Agent header
-						"User-Agent":
-							"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
+						"User-Agent": "cf-fn-calling-example-app",
 					},
 				}).then((res) => res.json());
 			} catch (error) {
@@ -141,6 +140,7 @@ Response field (`response.choices[0].message`):
 
 ## Notes
 
+- Adapted from the official docs: the example sends a browser-style `User-Agent` string to the GitHub API; an application name (`cf-fn-calling-example-app`) is used here.
 - Treat tool arguments as untrusted model output: validate or encode them before using them in URLs or queries.
 - Look for models with the function calling property in the model catalog, for example `@cf/google/gemma-4-26b-a4b-it`. Embedded function calling with `@cloudflare/ai-utils` needs a model that returns the top-level `tool_calls` output shape, such as `@cf/ibm-granite/granite-4.0-h-micro`.
 - Embedded function calling (execute function code alongside inference) is Workers-only and described separately. A demo app: https://github.com/craigsdennis/lightbulb-moment-tool-calling/blob/main/src/index.ts
