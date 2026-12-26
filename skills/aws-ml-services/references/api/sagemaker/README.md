@@ -13,7 +13,7 @@
 | `BatchDeleteClusterNodes` | Deletes specific nodes within a SageMaker HyperPod cluster. | [operations-1.md](operations-1.md#batchdeleteclusternodes) |
 | `BatchDescribeModelPackage` | This action batch describes a list of versioned model packages | [operations-1.md](operations-1.md#batchdescribemodelpackage) |
 | `BatchRebootClusterNodes` | Reboots specific nodes within a SageMaker HyperPod cluster using a soft recovery mechanism. | [operations-1.md](operations-1.md#batchrebootclusternodes) |
-| `BatchReplaceClusterNodes` | Replaces specific nodes within a SageMaker HyperPod cluster with new hardware. | [operations-1.md](operations-1.md#batchreplaceclusternodes) |
+| `BatchReplaceClusterNodes` | Replaces specific nodes within a SageMaker HyperPod cluster with new instances. | [operations-1.md](operations-1.md#batchreplaceclusternodes) |
 | `CreateAIBenchmarkJob` | Creates a benchmark job that runs performance benchmarks against inference infrastructure using a predefined AI ... | [operations-1.md](operations-1.md#createaibenchmarkjob) |
 | `CreateAIRecommendationJob` | Creates a recommendation job that generates intelligent optimization recommendations for generative AI inference ... | [operations-1.md](operations-1.md#createairecommendationjob) |
 | `CreateAIWorkloadConfig` | Creates a reusable AI workload configuration that defines datasets, data sources, and benchmark tool settings for ... | [operations-1.md](operations-1.md#createaiworkloadconfig) |

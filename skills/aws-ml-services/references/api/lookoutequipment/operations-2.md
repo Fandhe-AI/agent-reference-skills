@@ -106,6 +106,7 @@ Example from the model (`smithy.api#examples` of `UpdateRetrainingScheduler`, li
 
 ## Notes
 
+- Removed upstream: `aws/api-models-aws` deleted the model of this service on 2026-12-23 (commit `5a881b5bf0022038e67ffbe69fe93e12b4338f82`, https://github.com/aws/api-models-aws/commit/5a881b5bf0022038e67ffbe69fe93e12b4338f82). This page is kept as generated from commit `5f67801665323ce243c208079783ed895324e99a` and is not regenerated from later commits.
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lookoutequipment/service/2020-12-15/lookoutequipment-2020-12-15.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `UpdateLabelGroup` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "End of support notice: On October 7, 2026, AWS ended support for Amazon Lookout for Equipment. For more information, see https://aws.amazon.com/products/lifecycle/", since "2026-10-07").
 - Deprecated: the operation `UpdateModel` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "End of support notice: On October 7, 2026, AWS ended support for Amazon Lookout for Equipment. For more information, see https://aws.amazon.com/products/lifecycle/", since "2026-10-07").

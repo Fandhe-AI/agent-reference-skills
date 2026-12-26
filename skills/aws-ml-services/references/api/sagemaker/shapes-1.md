@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json
 ---
 
 # Amazon SageMaker Service data types (sagemaker) (part 1/12)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `sagemaker`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L358-L368 (shape `AICapacityReservationPreference`, lines 358-368 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json#L358-L368 (shape `AICapacityReservationPreference`, lines 358-368 of the model file, verbatim):
 
 ```json
     "com.amazonaws.sagemaker#AICapacityReservationPreference": {
@@ -1466,7 +1466,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/sagemaker/service/2017-07-24/sagemaker-2017-07-24.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Deprecated: members of the data type `AIRecommendationInstanceType`: `ML_P3_2XLARGE` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "ml.p3.\* is deprecated in SageMaker and no longer deployable; requests are rejected.", since "2026-07-01"); `ML_P3_8XLARGE` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "ml.p3.\* is deprecated in SageMaker and no longer deployable; requests are rejected.", since "2026-07-01"); `ML_P3_16XLARGE` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "ml.p3.\* is deprecated in SageMaker and no longer deployable; requests are rejected.", since "2026-07-01").
 
 ## Related
