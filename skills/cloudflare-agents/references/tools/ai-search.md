@@ -36,7 +36,7 @@ const instance = this.env.AI_SEARCH.get("my-instance");
 
 const response = await instance.chatCompletions({
 	messages: [{ role: "user", content: "How do I deploy an Agent?" }],
-	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+	model: "@cf/zai-org/glm-4.7-flash",
 	ai_search_options: {
 		retrieval: {
 			max_num_results: 5,
@@ -77,6 +77,7 @@ remote = true
 
 ## Notes
 
+- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Use AI Search when an agent should search product docs, support content, user files, or internal knowledge bases, retrieve chunks before calling a model, or rely on managed indexing.
 - AI Search itself (instances, indexing, Workers binding reference) is a separate product covered by the cloudflare-ai skill (ai-search; https://developers.cloudflare.com/ai-search/); this page covers only the agent tool.
 - The `@callable()` decorator is shown in the official JavaScript example as well; decorator syntax needs a build step that supports it.

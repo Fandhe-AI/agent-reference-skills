@@ -180,13 +180,13 @@ const workersAi = streamText({
 
 const openai = createOpenAI({ apiKey: this.env.OPENAI_API_KEY });
 const viaOpenAI = streamText({
-	model: openai.chat("gpt-4o"),
+	model: openai.chat("gpt-6.2-sol"),
 	messages: await convertToModelMessages(this.messages),
 });
 
 const anthropic = createAnthropic({ apiKey: this.env.ANTHROPIC_API_KEY });
 const viaAnthropic = streamText({
-	model: anthropic("claude-sonnet-4-20250514"),
+	model: anthropic("claude-sonnet-5-6"),
 	messages: await convertToModelMessages(this.messages),
 });
 ```
@@ -446,7 +446,7 @@ Streaming and storage controls:
 - AI SDK concepts (`prepareStep`, `wrapLanguageModel`, `generateObject`, `ToolLoopAgent`, preliminary tool results) belong to the vercel-ai-sdk skill.
 - Placeholders (defined elsewhere in an application): `pruneMessages` (exported by `ai`), `agent`, `getToken`, `ai`, `cheapModel`, `expensiveModel`, `searchTool`, `analyzeTool`, `summarizeTool`, `baseModel`, `myModel`, `researchModel`, `orchestratorModel`, `webSearchTool`.
 - The snippets are consecutive excerpts, not one file; JS variants from the source are omitted.
-- Source: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/agent-class/communication-channels/chat/chat-agents/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ## Related
 

@@ -19,7 +19,7 @@ import { generateText } from "ai";
 export class MyAgent extends Think<Env> {
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 		);
 	}
 
@@ -81,7 +81,7 @@ export class SmallModelAgent extends Think<Env> {
 - Message storage: Think splits a message larger than one SQLite row across several rows and reads it back whole, so it never cuts a stored message short. Your limit is the Durable Object's storage: check the size of what clients send, and keep files in the workspace with a reference to the file in the message.
 - Media eviction: the bytes are written to the workspace at the path in the marker, with their real type. The workspace `read` tool can read images, so when the model needs the image again it reads the path from the marker. Eviction is visible to the model on purpose.
 - Prompt caching: providers cache a prompt up to the first byte that differs from an earlier request. The system prompt is frozen (see think-context.md) and each turn's first request extends the previous one, unless a mechanism in the table rewrites the history. Read-time truncation keeps at least the four most recent messages whole and moves its cutoff in steps of `truncationStep` messages; a cutoff that moved on every turn would rewrite the end of the cached prefix on every turn, which costs more than it saves. With `Infinity`, pair it with compaction so the context stays bounded.
-- Source: https://developers.cloudflare.com/agents/harnesses/think/sessions/ (cloudflare-docs production 9849621, fetched 2026-12-09)
+- Source: https://developers.cloudflare.com/agents/harnesses/think/sessions/ (cloudflare-docs production 9849621, fetched 2026-12-09); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - Distinction: the underlying `Sessions` API is in the runtime category of this skill; this page is the Think-specific settings over it.
 
 ## Related

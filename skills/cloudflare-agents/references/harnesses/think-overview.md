@@ -16,7 +16,7 @@ import { routeAgentRequest } from "agents";
 export class MyAgent extends Think<Env> {
 	getModel() {
 		return createAI({ binding: this.env.AI })(
-			"@cf/deepseek-ai/deepseek-v4.1-flash-1017",
+			"@cf/deepseek-ai/deepseek-v4.1-flash-1214",
 		);
 	}
 }
@@ -143,7 +143,7 @@ With `tracing` set, Think records messages, system instructions, tool definition
 - Think's design is inspired by Pi. Example (Agent Skills as plain files in the Workspace, with scripts run through `exec`): https://github.com/cloudflare/agents/tree/main/examples/computer-skills.
 - The `routeAgentRequest(request, env)` example is unauthenticated; add `onBeforeConnect` / `onBeforeRequest` checks before exposing a Think agent (routing-authentication reference).
 - Distinction: `Agent`, `AIChatAgent`, Sessions, `subAgent()`, fibers (`startFiber`/`runFiber`) are documented in the sibling agent-class and runtime categories of this skill. Workers AI models come from the cloudflare-ai skill (workers-ai; https://developers.cloudflare.com/workers-ai/); AI SDK provider packages and their native APIs belong to the provider skills (e.g. `vercel-ai-sdk`, `openai-api-core`, `anthropic-api-core`).
-- Source: https://developers.cloudflare.com/agents/harnesses/think/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23)
+- Source: https://developers.cloudflare.com/agents/harnesses/think/ (cloudflare-docs production 548ef49a0, fetched 2026-12-23); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 
 ### runTurn examples
 

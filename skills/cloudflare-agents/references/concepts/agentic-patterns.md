@@ -16,7 +16,7 @@ import { generateText, generateObject } from "ai";
 import { z } from "zod";
 
 export default async function generateMarketingCopy(input: string) {
-  const model = openai("gpt-4o");
+  const model = openai("gpt-6.2-sol");
 
   // First step: Generate marketing copy
   const { text: copy } = await generateText({
@@ -74,7 +74,8 @@ export default async function generateMarketingCopy(input: string) {
 
 ## Notes
 
-- Only the prompt-chaining sample is reproduced verbatim; the other four patterns are summarized (the official page has full samples for each). The samples use `@ai-sdk/openai` models (`gpt-4o`, `o1`, ...) as in the official page; the AI SDK itself is covered by the vercel-ai-sdk skill.
+- Source: see the frontmatter `source` URL(s); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Only the prompt-chaining sample is reproduced verbatim; the other four patterns are summarized (the official page has full samples for each). The samples use `@ai-sdk/openai` models (`gpt-6.2-sol`, `gpt-6-luna`) as in the official page; the AI SDK itself is covered by the vercel-ai-sdk skill.
 - Interpolating user-supplied text into prompts (as these samples do) allows prompt injection; do not give such calls privileged tools.
 - Related durable patterns: human-in-the-loop, long-running agents, workflows.
 
