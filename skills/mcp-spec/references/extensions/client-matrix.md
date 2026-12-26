@@ -30,6 +30,7 @@ Declare support in the `extensions` field of the `io.modelcontextprotocol/client
 | OAuth Client Credentials | `io.modelcontextprotocol/oauth-client-credentials` | Machine-to-machine auth without interactive user login |
 | Enterprise-Managed Authorization | `io.modelcontextprotocol/enterprise-managed-authorization` | Centralized access control via enterprise IdP |
 | Skills over MCP | `io.modelcontextprotocol/skills` | Discover skills and read their instructions and supporting files |
+| Tasks | `io.modelcontextprotocol/tasks` | Asynchronous task execution for long-running operations |
 | Events | `io.modelcontextprotocol/events` | Subscribe to upstream events and receive them by poll, push or webhook |
 
 ## Options / Props
@@ -104,7 +105,7 @@ Platforms that manage or route connections between MCP clients and servers.
 
 ## Notes
 
-- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/client-matrix.mdx (`main` commit `fb2bcf7`, retrieved 2026-12-23; unversioned site path `/extensions/`). The list is community-maintained; "yes" corresponds to a check mark in the source table and "-" to an empty cell. Implementation links are on the source page.
+- Source: https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/aa5ff743903c20d5e6af50f16eeb0418705ea063/docs/extensions/client-matrix.mdx (`main` commit `aa5ff74`, retrieved 2026-12-26; unversioned site path `/extensions/`). The list is community-maintained; "yes" corresponds to a check mark in the source table and "-" to an empty cell. Implementation links are on the source page.
 - An Events entry that names delivery modes means the client supports only those modes out of poll, push and webhook; clients marked with a check support all three. Most of these implementations predate SEP-3415 reaching Final and track the draft specification.
 - Auth extension support is tracked separately from the core MCP authorization features (DCR, CIMD); check each extension's specification and the ext-auth repository for the latest status.
 - Steps to add extension support to a client: review the extension specification (ext-auth / ext-apps repositories), declare support in `_meta` and read the server's `extensions` from `server/discover`, implement the extension's protocol requirements, then submit a PR to update the matrix.
