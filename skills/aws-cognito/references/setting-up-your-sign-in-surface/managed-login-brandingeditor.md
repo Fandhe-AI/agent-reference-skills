@@ -34,7 +34,7 @@ Configure styles for headers, footers, and individual UI elements.
 
 ### Text and localization
 
-You can't modify or localize text in the branding editor. Instead, add a `lang` query parameter to the URL that you distribute to users. This parameters causes your managed login pages to be localized into one of several available languages. For more information, see [Managed login localization](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization). 
+You can't modify or localize text in the branding editor. Instead, add a `lang` query parameter to the URL that you distribute to users. This parameters causes your managed login pages to be localized into one of several available languages. For more information, see [Managed login localization](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-localization.html). 
 
 ### Quick setup
 

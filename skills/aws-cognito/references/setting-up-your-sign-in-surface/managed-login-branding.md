@@ -9,7 +9,7 @@ source: https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-set-up
 You might want to provide a consistent user experience between your authentication service and your application. You can accomplish this goal either with custom forms and back-end API operations in an AWS SDK, or with managed login. Managed login and the classic hosted UI are web front ends for the component of your application that serves authentication with user pools. You can make these pages fit your brand with custom logos, backgrounds, and styles. You have two customization options: the *branding editor* for managed login, and *hosted UI (classic) branding* for the hosted UI. You can choose your preferred experience in the Amazon Cognito console and with user pool API operations.
 
 > [!NOTE]
-> The branding editor and the classic branding experience modify the visual properties of your hosted authentication service. Currently, you can't modify the text that's displayed on your managed login pages, except to apply localization into one of several languages. For more information about localization, see [Managed login localization](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization).
+> The branding editor and the classic branding experience modify the visual properties of your hosted authentication service. Currently, you can't modify the text that's displayed on your managed login pages, except to apply localization into one of several languages. For more information about localization, see [Managed login localization](https://docs.aws.amazon.com/cognito/latest/developerguide/managed-login-localization.html).
 
 ### Choose a branding experience and assign styles
 
