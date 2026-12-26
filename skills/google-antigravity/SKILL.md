@@ -1,11 +1,11 @@
 ---
 name: google-antigravity
 description: >
-  Google Antigravity (agy CLI / Antigravity App / SDK / IDE 拡張、Gemini CLI の後継) の
+  Google Antigravity (agy CLI/Antigravity App/SDK/IDE 拡張、Gemini CLI の後継) の
   利用・拡張リファレンス。Agent Skills (Antigravity), MCP サーバー連携,
   Python SDK (google-antigravity), rules (AGENTS.md), Antigravity hook 設定,
-  plugin / marketplace, subagent, headless mode, ACP, sandbox / permissions,
-  企業向け SSO・VPC-SC, themes, Knowledge Work, Gemini CLI / Claude Code / Codex からの移行。
+  Antigravity Apps, plugin/marketplace, subagent, headless mode, ACP, sandbox/permissions,
+  企業 SSO・VPC-SC, themes, Knowledge Work, Gemini CLI/Claude Code/Codex からの移行。
   Gemini CLI (gemini) 自体・Gemini API とは別。
 user-invocable: false
 ---
@@ -13,12 +13,12 @@ user-invocable: false
 # google-antigravity
 
 Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つのサーフェス（Antigravity App、CLI `agy`、IDE 拡張、Python SDK）が共通のエージェントハーネスで動く。
-インストール・認証・モデル・料金・企業向け設定、App のエージェント機能（artifacts・browser・plan・swarm・remote agents・voice mode 等）、rules / Agent Skills (Antigravity) / subagent / hook / MCP サーバー連携 / plugin / marketplace / permissions / sandbox、CLI のコマンド・headless・ACP、Python SDK（`google-antigravity`）、IDE 拡張（VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse ほか）、学習ガイド、Gemini CLI・Claude Code・Codex・Cursor からの移行を収録する。
+インストール・認証・モデル・料金・企業向け設定、App のエージェント機能（artifacts・browser・plan・swarm・remote agents・voice mode 等）、rules / Agent Skills (Antigravity) / subagent / hook / MCP サーバー連携 / plugin / marketplace / permissions / sandbox、CLI のコマンド・headless・ACP、Python SDK（`google-antigravity`）、IDE 拡張（VS Code / JetBrains / Visual Studio / Zed / Xcode / Eclipse ほか）、Antigravity Apps（Remote Agents からの Web アプリ公開）、学習ガイド、Gemini CLI・Claude Code・Codex・Cursor からの移行を収録する。
 
 ## 対象バージョン
 
 - 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま。2026-12-26 は公式で表に行の追加・変更が見つかったページと版表記を更新し、未収録だった 10 ページを追加し、続けて公式の現行の英語原文との本文の差を機械で抽出し、候補を読んで事実・条件・手順・対応範囲の差を反映。全ページの通読ではなく、言い回しの差は残る）
-- 未収録: Antigravity Apps（`antigravity.google/docs/apps`、Cloud Run への無料公開）は新しい題材のため収録していない（他ページの言及のみ）
+- Antigravity Apps（`references/apps/`）は `antigravity.google/docs/apps` の 1 ページを 6 ページに分けて収録（2026-12-26 取得。スクリーンショットは収録外）
 - SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`
 - 最新版は次のとおり（changelog ページと GitHub Releases の記載）
   - Antigravity App: v2.43.1（2026-12-24）
@@ -39,6 +39,12 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 - `mcp-spec` — MCP プロトコル仕様そのものを担当。本スキルは Antigravity から MCP サーバーへ接続する設定・運用と SDK 側の MCP 設定のみ
 - 配布先パスの重なり: Antigravity のワークスペーススキルの置き場所 `<workspace-root>/.agents/skills/` は、`npx skills add -a codex` / `-a opencode` がスキルを導入するパスと同じ（出典 `references/customize/skill-locations.md`）。そこに導入されたスキルは Antigravity からも見える、と同ページに記載がある
 
+## app-agent と apps の読み分け
+
+- `references/app-agent/` — App / Mobile のエージェント機能と実行環境。Remote Agents そのもの（起動、リソース、環境変数、権限、制限）はこちら
+- `references/apps/` — Antigravity Apps。Remote Agents で作った Web アプリ・サイト・API の公開と運用（Google Cloud 接続、Starter Tier の上限、`.cloud.run` ドメイン、Firebase / Firestore バックエンド、公開の不具合）
+- MCP Apps（`ui://` の対話 UI）は名前が似た別機能で、`references/customize/` の担当
+
 ## ディレクトリ構成
 
 ```text
@@ -48,6 +54,8 @@ skills/google-antigravity/
     get-started/            # 38 ページ: overview, install-*, authenticate-*, models, plans, enterprise-*, cheatsheet-*, changelog-*, troubleshooting, gemini-team-plans, business-options, gemini-admin-console
       README.md
     app-agent/              # 36 ページ: artifacts, browser-*, plan, swarm, remote-agents*, remote-control*, voice-mode*, dynamic-workflows, mobile-* ほか
+      README.md
+    apps/                   # 6 ページ: overview, getting-started, example-prompts, limits-and-backends, manage-and-domains, troubleshooting
       README.md
     customize/              # 45 ページ: rules*, agent-skills, skill-locations, *subagent*, hook*, mcp*, plugin*, marketplace*, permissions*, workspace-trust, sandbox*, settings-*, themes-*
       README.md
@@ -120,6 +128,7 @@ skills/google-antigravity/
 | App の artifacts・implementation plan・walkthrough・review changes・browser 操作を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
 | swarm / teamwork・fork・boost・sidecars・projects・dynamic workflows を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
 | remote agents・remote control・SSH・voice mode・Jupyter notebooks を設定したい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
+| Antigravity Apps で Web アプリを公開・運用したい（Cloud Run、`.cloud.run` ドメイン、Starter Tier の上限、Google Sign-In / Firestore、公開の不具合） | apps | [references/apps/README.md](references/apps/README.md) |
 | rules・Agent Skills (Antigravity)・Agent Skills (Antigravity) の置き場所 (`.agents/skills/`) を設定したい | customize | [references/customize/README.md](references/customize/README.md) |
 | subagent・hook・MCP サーバー連携（設定・認証・OAuth・MCP Apps）を設定したい | customize | [references/customize/README.md](references/customize/README.md) |
 | plugin の作成・検証・公開・marketplace を扱いたい | customize | [references/customize/README.md](references/customize/README.md) |

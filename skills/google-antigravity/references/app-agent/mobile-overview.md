@@ -48,7 +48,7 @@ Run autonomous tasks in an isolated, Google-managed cloud sandbox without keepin
 
 - Start new runs against connected GitHub repositories and branches—or launch a standalone cloud run without a project—directly from your Android phone, foldable, or tablet, iPhone, iPhone Duo, or iPad, and continue existing cloud projects.
 - Follow live tool calls, test runs, interactive HTML and `localhost` previews, browser subagent frames, and summaries in real time while away from your desk.
-- Build and publish live full-stack web apps to Google Cloud Run (up to 10 no-cost apps per Google Cloud Starter Tier project with `.cloud.run` domains) using [Antigravity Apps](https://antigravity.google/docs/apps) on Google AI Pro and Google AI Ultra personal accounts.
+- Build and publish live full-stack web apps to Google Cloud Run (up to 10 no-cost apps per Google Cloud Starter Tier project with `.cloud.run` domains) using [Antigravity Apps](../apps/overview.md) on Google AI Pro and Google AI Ultra personal accounts.
 - Continue the exact same conversation when you return to the desktop Antigravity App, CLI, or web dashboard.
 
 See [Remote Agents](https://antigravity.google/docs/remote-agents/?tab=mobile) for plan eligibility and cloud sandbox details.
