@@ -113,6 +113,7 @@ Several ids are added in turn, each after the plugins it needs, with its own pre
 - Migration (5.40 → 5.42): `kubb add` adds only the ids you pass and warns about a missing required plugin instead of adding it (5.41.6, #5010). Extensions can declare `requires` / `provides` capabilities (5.41.0, #4972). `kubb search` / `kubb list` were removed (5.41.7, #5030).
 - Migration (5.20 → 5.40): multiple ids, and a searchable multi-select list when no id is given (5.33.1, #4909). Installation of `runtimeDependencies` (5.33.0, #4902). camelCase flags were removed in 5.34.0 (#4921).
 - Migration (5.11 → 5.20): `kubb add` writes parsers into `kubb.config.ts` (5.13.1 changelog, @kubb/cli, #4431) and gains `--dry-run`; since 5.13.1 it stops before installing a parser when there is no config (#4435). The registry-search prompt now shows the id and filters on id, display name and description.
+- The official `[Output]` sample above still shows `Needs     plugin-zod + adding`, which does not match the current text ("adds only the ids you pass"). It is kept verbatim.
 - Source: https://kubb.dev/docs/5.x/reference/commands/add (`docs/5.x/reference/commands/add.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related

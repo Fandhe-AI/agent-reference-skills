@@ -40,13 +40,6 @@ An npm pin installs as `<package>@<version>`, a GitHub release pin as `github:<o
 | Config file          | `--config`, or [the config search](../reference/configuration.md). With several entries, `add` and `remove` edit the first.                                                                           |
 | Package manager      | `npm`, `pnpm`, `yarn`, or `bun`, from `packageManager`, a lockfile, or the `npm` default. Extensions install as dev dependencies, [runtime libraries](../commands/add.md#runtime-libraries) as dependencies. |
 
-### Global flags
-
-| Flag        | Alias | What it does                                   |
-| ----------- | ----- | ---------------------------------------------- |
-| `--help`    | `-h`  | Print help. `kubb --help` lists every command. |
-| `--version` | `-v`  | Print the CLI version.                         |
-
 ### Environment variables
 
 | Variable                         | Read by                       | What it does                                                                                                                            |
@@ -73,6 +66,15 @@ An npm pin installs as `<package>@<version>`, a GitHub release pin as `github:<o
 | `2`   | A flag, argument, or environment variable is missing or invalid. See [`KUBB_INVALID_ARGUMENT`](../reference/diagnostics.md). |
 | `130` | Ctrl+C or `SIGINT`.                                                                                                                                    |
 | `143` | `SIGTERM`.                                                                                                                                             |
+
+## Options / Props
+
+### Global flags
+
+| Flag        | Alias | What it does                                   |
+| ----------- | ----- | ---------------------------------------------- |
+| `--help`    | `-h`  | Print help. `kubb --help` lists every command. |
+| `--version` | `-v`  | Print the CLI version.                         |
 
 ## Notes
 
