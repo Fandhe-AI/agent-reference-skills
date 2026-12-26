@@ -65,7 +65,9 @@ claude -p "Continue that review" --resume "$session_id"
 ### Background tasks at exit
 
 - After Claude's turn finishes and stdin closes, `claude -p` waits for background commands, subagents and workflows, Monitor watches, and pending self-paced `/loop` wakeups.
-- Unless a main-conversation background command is still running, Claude Code stops remaining work after 10 minutes of continuous idle waiting and drops its partial result. Change the cap with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS`; `0` waits without a cap. A Monitor watch times out five minutes after Claude starts it by default.
+- By default, Claude Code stops background work 10 minutes after Claude's most recent turn and discards that work's partial results. Work can continue past the cap while a self-paced `/loop` wakeup is pending or a background command from the main conversation is running. Change the cap with `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` in milliseconds; `0` waits without a cap.
+- With the default `--input-format text`, Claude Code waits for each self-paced `/loop` wakeup until the loop ends, even past the 10-minute cap. To cap other background work while a wakeup is pending, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` explicitly (for example `600000`).
+- A Monitor watch times out five minutes after Claude starts it by default.
 - A background command the main conversation started is awaited until it exits or hits its time limit, then Claude takes one more turn. Reaching `--max-budget-usd` stops the remaining background work.
 - With `text` output each turn's result is printed (before v2.1.295 only the last); `json` prints the last turn's result. After five seconds of waiting, stderr (if a terminal) gets a `Waiting for background work to finish` line.
 - A subagent's long command that moved to the background can outlive the run (exit 0 before it finishes); raise `BASH_DEFAULT_TIMEOUT_MS`, e.g. `BASH_DEFAULT_TIMEOUT_MS=300000 claude -p "<prompt>"`, and for a background subagent command over 10 minutes also raise the 10-minute cap.
@@ -114,6 +116,7 @@ claude -p "Run the test suite in the background and report the result" \
 ```
 
 - Source: https://code.claude.com/docs/en/headless.md, fetched 2026-12-23
+- Source: https://code.claude.com/docs/en/headless.md, retrieved 2026-12-26 (only the background-wait items were re-checked, so `last verified` is unchanged)
 
 ## Related
 
