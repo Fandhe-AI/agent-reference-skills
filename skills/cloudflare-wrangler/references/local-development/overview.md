@@ -8,8 +8,6 @@ Build, run, and test Worker code locally with Miniflare (a simulator running you
 
 ## Signature / Usage
 
-You can also start the development server with the Cloudflare CLI (`cf dev`, see the cloudflare-cli skill).
-
 ```sh
 npx wrangler dev
 # or, with the Cloudflare Vite plugin
@@ -359,7 +357,7 @@ All Worker code is uploaded to a temporary preview environment on Cloudflare, an
 }
 ```
 
-With `cloudflare.config.ts` (`cf`):
+The same page shows the `cloudflare.config.ts` form (used by `cf`) of this listener:
 
 ```ts
 import { defineConfig, triggers } from "cf/config";
@@ -390,6 +388,7 @@ export default defineConfig({
 - Remote-binding defaults: Workers AI and Media Transformations use remote resources by default; if you omit `remote`, Wrangler warns, and `remote: true` suppresses the warning. Vectorize and mTLS require `remote: true` to connect (omitting it warns and does not connect). Wrangler rejects `remote: false` for Workers AI, Media Transformations, Vectorize, and mTLS because none have a local simulation (Images does have one). Browser Run, Vectorize, mTLS, and Images: `remote: true` is recommended.
 - Hyperdrive: set `remote: true` to use your deployed Hyperdrive configuration while your Worker runs locally; to connect directly to a database instead, configure `localConnectionString` without `remote: true`.
 - For automated tests that must run completely offline without Cloudflare credentials or remote usage charges, see "Offline and local binding support" in `../vitest-integration/vitest-overview.md`.
+- The official page also says you can start the development server with the Cloudflare CLI (`cf dev`, see the cloudflare-cli skill).
 - Source: https://developers.cloudflare.com/workers/local-development/ (cloudflare-docs production `f49b5fc50`, fetched 2026-12-26)
 
 ## Related
