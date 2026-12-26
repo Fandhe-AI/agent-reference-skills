@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sdk/docs/install-sdk
 
 # Install the Google Cloud CLI
 
-Recommended method to install and initialize the Google Cloud CLI (gcloud CLI), then run a few core commands to verify the installation. The page documents version 596.0.1.
+Recommended method to install and initialize the Google Cloud CLI (gcloud CLI), then run a few core commands to verify the installation. The page documents version 596.0.2.
 
 ## Signature / Usage
 
@@ -14,9 +14,9 @@ Requires Python 3.11 to 3.15. The x86_64 and Arm Linux packages include a bundle
 
 | Platform | Package name | Size | SHA256 Checksum |
 |---|---|---|---|
-| Linux 64-bit (x86_64) | google-cloud-cli-linux-x86_64.tar.gz | 87.9 MB | 77015f376a25d58a628cb6ccffd7f3341a62a09739d1a42689820a9e2c996eec |
-| Linux 64-bit (Arm) | google-cloud-cli-linux-arm.tar.gz | 85.7 MB | df309ba08d44cfbe285636084bb0cfe6bb55ca0e1e13f670507bfa6865eabaa0 |
-| Linux 32-bit (x86) | google-cloud-cli-linux-x86.tar.gz | 55.6 MB | f68ffd974b1f90da2da2a4ffc09b722d275a3253a129002a47303c268b8b4f03 |
+| Linux 64-bit (x86_64) | google-cloud-cli-linux-x86_64.tar.gz | 87.9 MB | 1463a5740280ca7c2a039a914e038878a3b551e21d05bdde320cb7e05b9bbd8e |
+| Linux 64-bit (Arm) | google-cloud-cli-linux-arm.tar.gz | 85.7 MB | 20fa7c022f76f3c67f7370aae26d472892cd16599757d8c5ce4f8957fe4f88bf |
+| Linux 32-bit (x86) | google-cloud-cli-linux-x86.tar.gz | 55.6 MB | 0beddee22e8b07a95fc9a1434924341e9195b6da391771c2db4d07efd7b319e3 |
 
 Download (replace the package name with the one for your configuration), extract, then run the installer from the folder you extracted:
 
@@ -188,9 +188,9 @@ Requires Python 3.11 to 3.15 (check with `python3 -V` or `python -V`); the insta
 
 | Platform | Package | Size | SHA256 Checksum |
 |---|---|---|---|
-| macOS 64-bit (x86_64) | google-cloud-cli-darwin-x86_64.tar.gz | 55.7 MB | d60e328fe01afbd066af90ad52899f7c6e3d6975f2c58ea8ce78e5e3d9a6b5cb |
-| macOS 64-bit (ARM64, Apple silicon) | google-cloud-cli-darwin-arm.tar.gz | 55.6 MB | b58014d0fc52d2af7db36da0333565478bdb43bae1e0687f770f7fe6281411a2 |
-| macOS 32-bit (x86) | google-cloud-cli-darwin-x86.tar.gz | 54.1 MB | 1bf716a3f86f689526b8ae54b6cabea3473046d3e459eed7d3c2d3c83d8a677a |
+| macOS 64-bit (x86_64) | google-cloud-cli-darwin-x86_64.tar.gz | 55.7 MB | 67ac52dd81a83d2e004eb36e69d1a47040cdc10bbbb8f65f59102f4fdc27c92a |
+| macOS 64-bit (ARM64, Apple silicon) | google-cloud-cli-darwin-arm.tar.gz | 55.6 MB | dd1e1c862f1a317063c8230c5ce307cc6ba1f7e656d41a4c4c42fd1a4b40bdf0 |
+| macOS 32-bit (x86) | google-cloud-cli-darwin-x86.tar.gz | 54.1 MB | 7bf5cd1654b5148a3e8451f73f6689f8100abd455a406e69c2ac111f581fb666 |
 
 Replace `FILE_NAME` with the package name for your platform:
 
@@ -288,7 +288,7 @@ gcloud help compute instances create
 - Adapted from the official docs: the Linux and macOS archive downloads use `curl -fLO` instead of the official `curl -O https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/...` so that an HTTP error stops the download.
 - The two `RUN` lines are Dockerfile instructions (shown as `docker` fences), not shell commands. They call `curl` and `gpg` (or `apt-key`) without installing them, so the base image must already have `curl` and `gnupg`.
 - The `libxcrypt-compat.x86_64` step applies to x86_64 hosts; the source page shows no aarch64 package for this step (not verified on aarch64).
-- The SHA256 checksums are those the official page showed on the retrieval date for the versionless file names (`google-cloud-cli-<platform>.tar.gz`), which always serve the latest release; after a new release they no longer match. Compare against the checksum currently shown on the official page, or use the pinned 596.0.1 archives and checksums listed in [downloads-versioned-archives.md](./downloads-versioned-archives.md).
+- The SHA256 checksums are those the official page showed on the retrieval date for the versionless file names (`google-cloud-cli-<platform>.tar.gz`), which always serve the latest release; after a new release they no longer match. Compare against the checksum currently shown on the official page, or use the pinned 596.0.2 archives and checksums listed in [downloads-versioned-archives.md](./downloads-versioned-archives.md).
 - Python 3.10 is deprecated and the minimum supported version is 3.11 (release 596.0.0, 2026-12-15): https://docs.cloud.google.com/sdk/docs/release-notes
 - Scheduled, per the same release (596.0.0): support for 32-bit platforms (the 32-bit packages above) is to be dropped by the end of January 2027, and from February 2027 the gcloud CLI is to use only its managed Python interpreter, regardless of `CLOUDSDK_PYTHON`, `CLOUDSDK_BQ_PYTHON`, and `CLOUDSDK_GSUTIL_PYTHON`.
 - Scheduled (release 595.0.0, 2026-12-08): after March 2027 `gsutil` is no longer to be included in the default installation package; migrate to `gcloud storage` or install `gsutil` from PyPI.
@@ -298,8 +298,8 @@ gcloud help compute instances create
 - If you use Compute Engine, the gcloud CLI may already be installed on some OS images; if you run a modern Ubuntu with Snap and want automatic updates, see downloads-snap.
 - The page lists `google-cloud-cli-terraform-tools` for APT (Debian/Ubuntu) and `google-cloud-cli-terraform-validator` for RPM and Chromebook, as in the source.
 - Service account keys for `gcloud auth activate-service-account` and Application Default Credentials (ADC) / Workload Identity Federation concepts belong to the `gcp-foundation` skill.
-- Source: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-24)
-- Source: https://docs.cloud.google.com/sdk/docs/install-sdk (retrieved 2026-12-24; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/docs/release-notes (retrieved 2026-12-26)
+- Source: https://docs.cloud.google.com/sdk/docs/install-sdk (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

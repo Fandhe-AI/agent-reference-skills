@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sdk/docs/install-sdk
 
 # Install, Initialize and Verify
 
-Copy-paste commands for installing the Google Cloud CLI (gcloud CLI 596.0.1 docs), running `gcloud init`, verifying the installation, configuring a proxy, and uninstalling.
+Copy-paste commands for installing the Google Cloud CLI (gcloud CLI 596.0.2 docs), running `gcloud init`, verifying the installation, configuring a proxy, and uninstalling.
 
 ## Signature / Usage
 
@@ -321,7 +321,7 @@ find ~/Library/Caches/ -type d -name "google-cloud-sdk" -prune -exec rm -r {} +
 - Credentials and ADC design (service account keys, Workload Identity Federation, impersonation) belong to the `gcp-foundation` skill. Language-specific client libraries belong to the `gcp-client-libraries` skill.
 - `gcloud init` modifies your active configuration; see config.md for named configurations.
 - Package and archive names, checksums, and supported OS versions are in the install page; this file keeps one representative command per method.
-- Source: https://docs.cloud.google.com/sdk/docs/install-sdk (retrieved 2026-12-24)
+- Source: https://docs.cloud.google.com/sdk/docs/install-sdk (retrieved 2026-12-26)
 - Source: https://docs.cloud.google.com/sdk/docs/downloads-interactive (retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/sdk/docs/downloads-snap (retrieved 2026-12-24)
 - Source: https://docs.cloud.google.com/sdk/docs/proxy-settings (retrieved 2026-11-14)
