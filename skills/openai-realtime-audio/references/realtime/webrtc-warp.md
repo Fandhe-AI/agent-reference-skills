@@ -78,6 +78,7 @@ GPT-Live session request body (`POST /v1/live/sessions`, channel created with `i
 
 ## Notes
 
+- GPT-Live Instant Connect: include the same `transport.dcid` when preparing a connection or refreshing its ticket; use an integer from `0` through `65534` that matches the ID of the channel created before the offer, and apply the answer only when the user starts the conversation. Changing the channel ID or switching to a standard channel on refresh creates a replacement ticket. Source: https://developers.openai.com/api/docs/guides/realtime-webrtc-warp (fetched 2026-12-26).
 - WARP, SPED, and SNAP are IETF Internet-Drafts, so their specifications and client support may change. The optimizations can be used individually.
 - GPT-Live and the Realtime API use the same WebRTC optimizations; they differ in how the negotiated data-channel ID is sent when creating a session.
 - GPT-Live: keep `transport.type` as `webrtc`; do not send `dcid` as a URL query parameter (GPT-Live rejects query parameters). Apply the returned `transport.sdp` as the remote answer and wait for `session.started`; do not send `session.start` on the data channel.

@@ -90,14 +90,15 @@ Endpoints:
 | Endpoint | Path | Notes |
 |----------|------|-------|
 | Primary WebSocket | `WS /v1/live/sessions` | Send audio and control events; send `session.start` first, wait for `session.started` before audio |
-| Sideband WebSocket | `WS /v1/live/sessions/{session_id}/attach` | Attaching does not create a session or replay earlier events (general API reference); exception: for SIP calls, the sideband replays call-progress events from the preceding 3 seconds, so attach immediately after creation and deduplicate by `event_id` (see sip.md); receives reflected input and output audio; do not send `session.start` or `session.input_audio.append`; no required first message; for Responses delegation, tool choice can be updated but the delegation type cannot change |
+| Sideband WebSocket | `WS /v1/live/sessions/{session_id}/attach` | Attaching does not create a session. On each attach the sideband first replays events from the preceding 3 seconds (conversation events, call-progress events, and reflected audio; server-controls and SIP guides), then continues with new events. Deduplicate by `event_id` (reflected audio events have none; see sip.md for calls); receives reflected input and output audio; do not send `session.input_audio.append`; do not send `session.start`, except to start an Instant Connect session prepared without `session`; otherwise no required first message; for Responses delegation, tool choice can be updated but the delegation type cannot change |
 | Fork WebSocket | `WS /v1/live/sessions/{session_id}/fork` | Starts a new session from stored state; send `session.start` with an overrides object; do not supply a new model; omitted settings (including `store`) are inherited; may override Responses delegation settings, storage, and the new WebSocket audio format; frontend client permissions apply only to WebRTC forks |
 
-Client events (primary and fork list all; sideband omits `session.start`):
+Client events (primary and fork list all except `session.warm`; the sideband omits `session.start`, except when it starts an Instant Connect session prepared without `session`):
 
 | Event | Notes |
 |-------|-------|
-| `session.start` | Starts the session on primary / fork (not on sideband) |
+| `session.start` | Starts the session on primary / fork; on the sideband only for an Instant Connect session prepared without `session` |
+| `session.warm` | Instant Connect only, sent on the sideband while history is still loading; wait for `session.warmed`, then send `session.start` (see [Server-side controls](./server-controls.md)) |
 | `session.update` | Update supported settings |
 | `session.input_audio.append` | Primary and fork only |
 | `session.input_audio.mute` / `session.input_audio.unmute` | Control incoming audio |
@@ -115,6 +116,7 @@ Server events:
 | `transport.ringing` / `transport.answered` / `transport.failed` | SIP call progress |
 | `transport.dtmf.received` / `transport.dtmf.send` | SIP keypad notifications |
 | `session.started` / `session.updated` | Resolved session configuration |
+| `session.warmed` | Acknowledges `session.warm` (Instant Connect server start); it does not reset the 30-second initialization timer |
 | `session.resumed` / `session.paused` | WebRTC standby: inference ready (including first wake) / idle timeout paused inference |
 | `session.input_audio.muted` / `session.input_audio.unmuted` | Mute acknowledgments |
 | `session.output_audio.fixture.playing` / `session.output_audio.fixture.played` | Fixture playback |
@@ -133,6 +135,8 @@ Server events:
 ## Notes
 
 - Updated 2026-12-23: the `session.start` / `session.started` examples follow the current API reference.
+- Replay scope: the voice-server-controls and voice-sip guides (retrieved 2026-12-26) apply the 3-second replay to every sideband attach, while the sideband-websocket API reference describes attaching as not replaying earlier events. This index follows the guides.
+- Updated 2026-12-26: `session.warm` / `session.warmed` were added for Instant Connect. `live.transport.connected` is a project webhook, not a WebSocket event: OpenAI sends it when a client activates a ticket or you create a WebRTC session with `POST /v1/live/sessions`, and its `data.session_id` identifies the session. Source: https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#start-an-instant-connect-session-from-your-server (retrieved 2026-12-26).
 - Authenticate from your backend with the API key; keep the key on your server.
 - `session.delegation.created` contains metadata, not the task text. `delegation.id` is used as `delegation_id` when replying to client-owned work or correlating backend events; `response_id` is omitted for client delegations.
 - `error.client_event_id` identifies the client command that caused the error, when supplied.

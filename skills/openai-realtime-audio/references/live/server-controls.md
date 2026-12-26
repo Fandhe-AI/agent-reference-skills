@@ -4,7 +4,7 @@ Attach your application server to an existing GPT-Live WebRTC or SIP session ove
 
 ## Signature / Usage
 
-Attach URL (authenticate with `Authorization: Bearer $OPENAI_API_KEY`, include the same connection headers used to create the session; do not send `session.start` again):
+Attach URL (authenticate with `Authorization: Bearer $OPENAI_API_KEY`, include the same connection headers used to create the session; do not send `session.start` again, except when starting an Instant Connect session prepared without `session`, below):
 
 ```text
 wss://api.openai.com/v1/live/sessions/{session_id}/attach
@@ -23,6 +23,22 @@ export function sendUpdate(connection) {
   });
 }
 ```
+
+### Start an Instant Connect session from your server
+
+Use this flow to load private history after the user connects (see [webrtc.md](./webrtc.md) for preparing the ticket). The webhook provides the session ID; the `session.started` event signals readiness.
+
+1. Create a project webhook endpoint for `live.transport.connected`. OpenAI sends this event when a client activates a ticket or you create a WebRTC session with `POST /v1/live/sessions`; preparing or refreshing a ticket doesn't trigger it.
+2. Prepare the ticket with a project key with Live API write access and omit `session` entirely. Link a unique reference to the user, conversation, and startup mode in the optional `app` object when you create or refresh the ticket, for example `"app": {"ref": "attempt_42"}`.
+3. Verify the webhook signature, deduplicate deliveries, and acknowledge promptly. The event includes `data.session_id`, `data.type` (`"webrtc"`), and any metadata in `data.app`. Continue only if the attempt is still authorized and your server needs to start the session.
+4. Open the sideband with `data.session_id` and a key with Live API write access from the same project. On `503`, retry briefly with backoff. Listen for errors and disconnects before sending commands.
+
+You have up to 30 seconds from the start of initialization to supply the session configuration and history; receiving `session.warmed` doesn't reset the timer.
+
+- History is ready: send one `session.start` with your model and settings in `session`, and any history in `session.input`.
+- History is still loading: first send `session.warm` with the model and other startup settings (such as voice, delegation, and standby) in `session`, omitting `session.input` even if empty. Wait for `session.warmed`, then send `session.start` with a `session` object containing only the optional `input` and `instructions` fields.
+
+In both cases only the sideband receives `session.started` and `session.closed`. Relay the status to your application without forwarding the history, and tell it to close the peer connection when your server receives `session.closed`. If OpenAI rejects `session.start` after `session.warmed`, the error may go only to your server, so notify the application.
 
 ## Options / Props
 
@@ -47,6 +63,8 @@ Reflected audio on a sideband (base64 raw mono PCM16LE at 24 kHz regardless of p
 ## Notes
 
 - Session ID source: WebRTC or outbound SIP uses `session.id` from the `POST /v1/live/sessions` response; inbound SIP uses `data.session_id` from the webhook after accepting. Use the ID unchanged, including its prefix, and verify your app is authorized for it.
+- With Instant Connect a sideband is optional if `session` was supplied when preparing the connection; if it was omitted, the server must start the session over the sideband. Session ID source: `data.session_id` from the `live.transport.connected` webhook (with automatic startup the browser can also read `session.id` from `session.started`); the ticket's `id` is only for refreshes.
+- A sideband first replays events from the preceding 3 seconds, then continues with new events; deduplicate replayed events by `event_id` (reflected audio events have none), especially after reconnecting.
 - Sideband versus data channel: use the browser data channel for captions and local UI; use a sideband when transcripts are processed on the server (guardrails, sentiment analysis, speculative tool calls). With a primary WebSocket connection, use that connection directly. Responses delegation also works without a sideband.
 - Assign one owner (browser or backend) per action; if both connections receive a function-call event, execute it once. Same for context updates and `response.create`.
 - Send microphone audio only through the primary connection; the sideband only receives reflected audio. Reflected input is pre-mute and does not confirm model consumption; reflected output can have gaps and does not show when the caller heard it.
@@ -56,7 +74,7 @@ Reflected audio on a sideband (base64 raw mono PCM16LE at 24 kHz regardless of p
 - Checking speech before playback requires your own buffering and output VAD or noise gate; GPT-Live provides none. Buffering adds latency and discarded speech remains in model context.
 - Finish cleanly: register the `session.closed` handler before sending `session.close`, keep the WebRTC connection, data channel, and sideband open while pending work drains, save final usage; if the connection fails first, record finalization as incomplete.
 - Distinct from the Realtime API sideband.
-- Source: https://developers.openai.com/api/docs/guides/voice-server-controls
+- Source: https://developers.openai.com/api/docs/guides/voice-server-controls (Instant Connect sections fetched 2026-12-26)
 
 ## Related
 
