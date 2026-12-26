@@ -180,7 +180,10 @@ A cookie parameter with the OpenAPI 3.2 `cookie` style passes `styles: { cookie:
     .filter(([, value]) => value != null)
     .map(([name, value]) => `${name}=${encodeURIComponent(String(value))}`)
     .join('; ')
+  // `Headers` matches names in any case, so a caller's `content-type` or `authorization` still wins.
   const headers = new Headers(config.headers as Record<string, string>)
+  if (config.body !== undefined && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json')
+  // On the server this adds to the caller's cookies. Browsers drop a script-set `Cookie` header and send their own.
   if (cookie) headers.set('Cookie', [headers.get('Cookie'), cookie].filter(Boolean).join('; '))
   ```
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-client/guides/write-your-client (`packages/plugin-client/docs/guides/write-your-client.md` of `@kubb/plugin-client@6.9.2`, retrieved 2026-12-26)

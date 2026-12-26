@@ -15,18 +15,16 @@ user-invocable: false
 Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Kubb v5 stable 5.43.0（kubb-labs/kubb タグ `kubb@5.43.0`、取得日 2026-12-26）。ページごとの追従版は下の「追従状況」を参照。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（commit `a20bfa6`、取得日 2026-12-26）: plugin-ts 6.0.15、plugin-client 6.9.2、plugin-fetch / plugin-axios 6.10.1、plugin-zod 5.14.4、plugin-react-query 5.14.14、plugin-vue-query 5.14.14、plugin-swr 5.12.14、plugin-msw 6.4.7、plugin-faker 5.6.16、plugin-mcp 5.9.15、plugin-cypress 5.5.15、plugin-redoc 5.2.22。examples はタグ `@kubb/plugin-client@6.9.2`（commit `a20bfa6`、v4 専用の solid-query / svelte-query を除く）。
+対象 Kubb v5 stable 5.43.0（kubb-labs/kubb タグ `kubb@5.43.0`、取得日 2026-12-26）。ページごとの追従版は下の「追従状況」を参照。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（commit `a20bfa6`、取得日 2026-12-26）: plugin-ts 6.0.15、plugin-client 6.9.2、plugin-fetch / plugin-axios 6.10.1、plugin-zod 5.14.4、plugin-react-query 5.14.14、plugin-vue-query 5.14.14、plugin-swr 5.12.14、plugin-msw 6.4.7、plugin-faker 5.6.16、plugin-mcp 5.9.15、plugin-cypress 5.5.15、plugin-redoc 5.2.22。examples はタグ `@kubb/plugin-client@6.9.2`（commit `a20bfa6`、v3 / v4 専用の solid-query / svelte-query / generators を除く）。
 
 追従状況（2026-12-26 時点）:
 
 - **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/`、`integrations/` の overview / gitlab / openapi-import、`ai/` の overview / docs / context7 / llmstxt、`kit/` の generators 以外、`reference/` の kit-api / configuration / deprecations / diagnostics / jsx / plugin-options / security、`getting-started/`、`guides/`、`adapters/adapter-oas.md`、`plugins/plugin-barrel.md`。
 - **プラグインの新しい pin に追従済み**（取得日 2026-12-26、commit `a20bfa6`）: `plugins/` の plugin-ts 6.0.15 / plugin-client 6.9.2 / plugin-axios・plugin-fetch 6.10.1 / plugin-react-query・plugin-vue-query 5.14.14 / plugin-zod 5.14.4 / plugin-faker 5.6.16 / plugin-msw 6.4.7 / plugin-swr 5.12.14 / plugin-mcp 5.9.15 / plugin-cypress 5.5.15 / plugin-redoc 5.2.22。`plugin-guides/zod-compiled-schemas.md`（plugin-zod 5.14.4）も追従済み。`plugin-guides/` は各プラグインの新しい pin に追従済み。
-- **kubb.studio のページに追従**（版 pin なし、取得日 2026-12-26）: `integrations/` の studio / github-actions / ci、`reference/github-actions.md`。
-- **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）。
+- **kubb.studio のページに追従**（版 pin なし、取得日 2026-12-26）: `integrations/` の studio / github-actions / ci、`reference/github-actions.md`、`ai/studio.md`、`reference/permissions.md`。
 - **examples / samples / scripts の更新**（取得日 2026-12-26）: `references/examples/`（`@kubb/plugin-client@6.9.2`）、`samples/programmatic-build.md` と `scripts/`（kubb 5.43.0）。
-- **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `plugins/core.md`。
-- **公式 docs に差分が無いページ**: `parsers/`（`packages/parser-ts` / `parser-md` の docs は kubb 5.40.0 と 5.43.0 で同一。ページの出典表記は 5.40.0）。
-- **上の箇条と下の「未追従 / 未収録」に無い `references/` のページは無い**（v4 専用の `examples/solid-query.md` / `svelte-query.md` は未変更）。
+- **公式 docs に差分が無いことを確認して版を上げたページ**（2026-12-26）: `parsers/`（`packages/parser-ts` / `parser-md` の docs は kubb 5.40.0 と 5.43.0 で同一）、`plugins/core.md`（`packages/core/README.md` の差分は reporter の削除だけで反映済み）。
+- **上の箇条と下の「未追従 / 未収録」に無い `references/` のページは無い**（v3 / v4 専用の `examples/solid-query.md` / `svelte-query.md` / `generators.md` は未変更）。
 - `samples/` の `programmatic-build.md` 以外は今回再照合していない。
 
 **未追従 / 未収録**:
