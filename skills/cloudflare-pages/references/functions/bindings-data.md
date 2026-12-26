@@ -170,7 +170,7 @@ export interface Env {
 }
 ```
 
-Hyperdrive config bound as `HYPERDRIVE` (requires `nodejs_compat`). Adapted (not in the official docs): fixes the malformed `Response.json` call in the catch block (the official code is a syntax error) and returns a generic error message instead of `e.message`; see Notes.
+Hyperdrive config bound as `HYPERDRIVE` (requires `nodejs_compat`).
 
 ```jsonc
 {
@@ -188,7 +188,7 @@ compatibility_flags = [ "nodejs_compat" ]
 compatibility_date = "2026-11-03"
 ```
 
-Adapted (not in the official docs): the catch block logs the error and returns a fixed message instead of `e.message`.
+Adapted (not in the official docs): the catch block logs the error and returns a fixed message instead of `e.message`; see Notes.
 
 ```ts
 import postgres from "postgres";
