@@ -40,7 +40,7 @@ myObject = nil
 - Unlike `withObservationTracking(_:onChange:)`, this overload delivers immediate, non-coalesced events and can observe `didSet` and `deinit`. The non-options form behaves like this one with `.willSet` only.
 - `event.matches(_:)` works for `willSet` / `didSet` events, not `deinit`.
 - Available: iOS 27.0+, iPadOS 27.0+, Mac Catalyst 27.0+, macOS 27.0+, tvOS 27.0+, visionOS 27.0+, watchOS 27.0+ (SE-0506, Implemented in Swift 6.4)
-- Source: https://developer.apple.com/documentation/observation/withobservationtracking(options:_:onchange:) ; swift-evolution commit f006bf3cf2594bdd4a972f9126f93bd1743ed524
+- Source: https://developer.apple.com/documentation/observation/withobservationtracking(options:_:onchange:) ; swift-evolution commit d0aae69cad105358714847c79c2d4be5f16019fb
 
 ## Related
 

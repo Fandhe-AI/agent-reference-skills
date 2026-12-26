@@ -64,7 +64,7 @@ _ = withObservationTracking(options: [.willSet, .didSet, .deinit]) {
 - Token: dropping it or calling `cancel()` unregisters the continuous observation.
 - The event-kind example is from SE-0506; a `default` branch is added because `Event.Kind` is a struct, not an enum.
 - This is an advanced API aimed at middleware and widget-system infrastructure; most code should use `@Observable` and `Observations`.
-- Source: https://developer.apple.com/documentation/observation/observationtracking ; SE-0506, swift-evolution commit f006bf3cf2594bdd4a972f9126f93bd1743ed524
+- Source: https://developer.apple.com/documentation/observation/observationtracking ; SE-0506, swift-evolution commit d0aae69cad105358714847c79c2d4be5f16019fb
 
 ## Related
 

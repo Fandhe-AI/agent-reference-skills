@@ -52,7 +52,7 @@ extension String {
 - `UnicodeScalarIterator` and `CharacterIterator` are non-escapable, so they cannot conform to `IteratorProtocol`.
 - Conforms to `BitwiseCopyable` and `ContiguousBytes`.
 - Introduced by SE-0464 (status: Implemented, Swift 6.2). `String.init(copying:)` creates a `String` from a `UTF8Span` without re-validating.
-- Source: https://developer.apple.com/documentation/swift/utf8span ; SE-0464, swift-evolution commit f006bf3cf2594bdd4a972f9126f93bd1743ed524
+- Source: https://developer.apple.com/documentation/swift/utf8span ; SE-0464, swift-evolution commit d0aae69cad105358714847c79c2d4be5f16019fb
 
 ## Related
 
