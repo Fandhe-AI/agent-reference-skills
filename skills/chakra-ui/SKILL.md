@@ -5,13 +5,14 @@ description: >
   別名: Chakra, chakra, chakra-ui。
   コンポーネント (Button, Input, Modal, Drawer, Toast, Menu, Tabs, Tooltip, Command, Kbd 等)、
   レイアウト、フォーム、オーバーレイ、チャート、テーマ、レシピ、
-  スタイルプロップ、レスポンシブ、ダークモード、Chakra UI Pro ブロック。
+  スタイルプロップ、レスポンシブ、ダークモード、Chakra UI Pro ブロック、
+  hooks (useDisclosure, useBreakpointValue, useMediaQuery, useControllableState, useAsyncList)。
 user-invocable: false
 ---
 
 # Chakra UI v3 リファレンス
 
-Chakra UI v3 公式ドキュメントを網羅したスキル。対象版は `@chakra-ui/react` 3.38.0（タグ `@chakra-ui/react@3.38.0`）。タグ後の公式 docs の訂正（ブレークポイント値、Next.js の `EmotionRegistry`、textarea の iOS 注記、Recharts のリンク）は `main` の commit `acb492e`（2026-12-26 取得）を参照。Command（コマンドメニュー）は `references/components/overlays/command.md`。
+Chakra UI v3 公式ドキュメントを網羅したスキル。対象版は `@chakra-ui/react` 3.38.0（タグ `@chakra-ui/react@3.38.0`）。タグ後の公式 docs の訂正（ブレークポイント値、Next.js の `EmotionRegistry`、textarea の iOS 注記、Recharts のリンク）は `main` の commit `acb492e`（2026-12-26 取得）を参照。Command（コマンドメニュー）は `references/components/overlays/command.md`。hooks は `references/hooks/`（公式の Utilities の hook ページ 10 件。`main` の commit `ad10f4a`、2026-12-26 取得。3.38.0 で export 済みのものに限る。公式ページの無い `useForceUpdate` / `useHotkeys` / `useLiveRef` / `useSafeLayoutEffect` などは未収録）。
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定すること。
 
 ## ディレクトリ構成
@@ -84,6 +85,18 @@ skills/chakra-ui/
       design-tokens/
       compositions/
       customization/
+    hooks/
+      README.md
+      use-async-list.md
+      use-breakpoint.md
+      use-callback-ref.md
+      use-const.md
+      use-controllable-state.md
+      use-disclosure.md
+      use-element-rect.md
+      use-media-query.md
+      use-previous.md
+      use-update-effect.md
     blocks/
       README.md
       ai.md
@@ -176,6 +189,7 @@ skills/chakra-ui/
 | チャートの表示、BarChart/LineChart/PieChart、useChart、データ可視化 | charts | [references/charts/README.md](references/charts/README.md) |
 | スタイルプロップ、レスポンシブデザイン、ダークモード、CSS 変数、Chakra Factory | styling | [references/styling/README.md](references/styling/README.md) |
 | デザイントークン、レシピ、スロットレシピ、カスタマイズ、defineConfig | theming | [references/theming/README.md](references/theming/README.md) |
+| hooks（useDisclosure / useBreakpoint / useBreakpointValue / useMediaQuery / useControllableState / useCallbackRef / useConst / usePrevious / useUpdateEffect / useElementRect / useAsyncList） | hooks | [references/hooks/README.md](references/hooks/README.md) |
 | UI ブロックテンプレート（ヒーロー、ナビバー、フッター等、要 CHAKRA_PRO_API_KEY） | blocks | [references/blocks/README.md](references/blocks/README.md) |
 | 典型的な使い方（Provider 設定、ダークモード、フォーム、ダイアログ等） | samples | [samples/README.md](samples/README.md) |
 | インストール・CLI コマンド、コード生成、マイグレーション、テスト、MCP | scripts | [scripts/README.md](scripts/README.md) |
