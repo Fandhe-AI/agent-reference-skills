@@ -35,7 +35,8 @@ Adds Nitro and a production start script. Source: https://github.com/TanStack/ro
 
 ## Next.js migration codemod (experimental, third-party)
 
-> **警告**: `next-to-tanstack-start` は第三者 (Codemod) 公開の codemod。TanStack は保守しておらず、出力も検証していない。適用は別ブランチで行い、元の Next.js アプリを比較用に実行できる状態で残すこと。
+> [!WARNING]
+> `next-to-tanstack-start` is a third-party codemod published through Codemod. TanStack does not maintain it and has not validated its output. Apply it on a separate branch and keep the original Next.js app runnable for comparison.
 
 Requires Node 22 or newer and a clean Git tree (Next.js 16 App Router apps). Start with the report, which does not change your source or install dependencies:
 
