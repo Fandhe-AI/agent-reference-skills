@@ -42,7 +42,11 @@
   モデルか決まらない記述は照合せず件数だけ出す
 - ライセンスと帰属表示（aws-skills-phase0.md 0-6 のユーザー決定、LICENSE.draft.md）: LICENSE.md が
   "# License and attribution (<skill>)" で始まり、1〜5 章の見出しと "AWS does not endorse this skill." を含む。
-  --license-draft <LICENSE.draft.md> を渡すと、{{SKILL}} を置き換えた草案とバイト単位で一致することも見る。SKILL.md に
+  版（botocore 1.45.8 / 1.45.7 / 1.44.15）は references の api / iam-actions / cli-waiters / services のページ（pin の SHA・
+  botocore の版・SAR の取得日）で決め、渡したフラグに依らない。これらのページが 1 つも無いスキルは references 全体の
+  pin の SHA・botocore の版で決める（取得日は見ない。どれも無ければ 1.44.15）。全文は、その版の草案（--license-draft / --prev-license-draft / --prev2-license-draft）の {{SKILL}} を
+  置き換えたものとバイト単位で比べる。その版の草案が渡されていなければ、別の版の草案で代用せず「草案との全文一致は未検査」を
+  NG にする（黙って合格にしない）。SKILL.md に
   「## 出典・ライセンス・改変」節があり、その中に [LICENSE.md](LICENSE.md)・docs.aws.amazon.com・CC BY-SA 4.0・MIT-0・
   Apache-2.0・「改変内容」・"AWS does not endorse this skill" がある（試行 PR 1〜4 の SKILL.md の節の形）
 - 型の定義（2026-12-02、試行 PR #1510 の Codex P2: エラー構造体からしか参照されない ValidationExceptionField や
@@ -697,23 +701,33 @@ def license_problems(d, name):
     t = open(lp, encoding='utf-8').read()
     if not t.startswith(f'# License and attribution ({name})\n'):
         out.append('LICENSE.md の 1 行目が "# License and attribution (<skill>)" でない')
+    # 版はページの中身だけで決める（渡した草案のフラグで変えない）。
     # 新 pin の SHA がどの references ページにも無いスキル（未追従）は、直前の草案と botocore 版の見出しを要求する
     # SAR の取得日だけが新しいページは、モデルと botocore の版が変わらないので直前の草案のままにする
     gen = [open(f, encoding='utf-8').read() for g_ in ('api', 'iam-actions', 'cli-waiters', 'services')
            for f in glob.glob(os.path.join(d, 'references', g_, '**', '*.md'), recursive=True)]
-    if PREV_LIC_DRAFT is None or any(m_ in t_ for t_ in gen for m_ in (MODEL_PIN, 'botocore 1.45.8')):
-        draft, ver = LIC_DRAFT, '1.45.8'
-    elif any(m_ in t_ for t_ in gen for m_ in (PREV_MODEL_PIN, 'botocore 1.45.7', 'retrieved 2026-12-23', 'retrieved 2026-12-26')):
-        draft, ver = PREV_LIC_DRAFT, '1.45.7'
+    dates = ('retrieved 2026-12-23', 'retrieved 2026-12-26')
+    if not gen:
+        # 生成ページの無いスキル（手書きガイドだけ）は references 全体の pin の SHA・botocore の版で決める。手書きガイドの取得日は
+        # SAR の取得日ではないので見ない
+        gen = [open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(d, 'references', '**', '*.md'), recursive=True)]
+        dates = ()
+    if any(m_ in t_ for t_ in gen for m_ in (MODEL_PIN, 'botocore 1.45.8')):
+        ver = '1.45.8'
+    elif any(m_ in t_ for t_ in gen for m_ in (PREV_MODEL_PIN, 'botocore 1.45.7') + dates):
+        ver = '1.45.7'
     else:
-        # --prev2-license-draft が無ければ直前の草案と比べ、一致しなければ指摘になる
-        draft, ver = PREV2_LIC_DRAFT if PREV2_LIC_DRAFT is not None else PREV_LIC_DRAFT, '1.44.15'
+        ver = '1.44.15'
+    draft, flag = {'1.45.8': (LIC_DRAFT, '--license-draft'), '1.45.7': (PREV_LIC_DRAFT, '--prev-license-draft'),
+                   '1.44.15': (PREV2_LIC_DRAFT, '--prev2-license-draft')}[ver]
     for h in [x.replace('1.45.8', ver) for x in LIC_HEADS]:
         if not re.search('^' + re.escape(h) + '$', t, re.M):
             out.append(f'LICENSE.md に見出し {h!r} なし')
     if 'AWS does not endorse this skill.' not in t:
         out.append('LICENSE.md に "AWS does not endorse this skill." なし')
-    if draft is not None and t != draft.replace('{{SKILL}}', name):
+    if draft is None:
+        out.append(f'LICENSE.md と botocore {ver} の草案との全文一致は未検査（{flag} が無い）')
+    elif t != draft.replace('{{SKILL}}', name):
         out.append('LICENSE.md が LICENSE.draft.md（{{SKILL}} を置換）と一致しない')
     sp = os.path.join(d, 'SKILL.md')
     if os.path.exists(sp):
