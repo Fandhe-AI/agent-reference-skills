@@ -134,7 +134,6 @@ Containers (Paid, billed per 10 ms active): memory 25 GiB-hours/month + $0.00000
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/workers/platform/pricing/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Vectorize example: an index with 10,000 vectors of 768 dimensions and 30,000 queries in a month uses `(30,000 + 10,000) * 768 = 30,720,000` queried dimensions and `10,000 * 768 = 7,680,000` stored dimensions; both fit within the Workers Paid allowances and exceed the Workers Free limits.
 - Pages Functions are billed as Workers.
 - SQLite-backed Durable Objects: on Workers Paid, rows read, rows written and stored data are billed after included usage; Workers Free has separate storage limits. On Workers Free, if the account exceeds its daily limit for rows read or written, SQLite-backed Durable Objects cannot start until the limits reset, and requests that need to start an object fail even if they do not access storage.
@@ -143,7 +142,7 @@ Containers (Paid, billed per 10 ms active): memory 25 GiB-hours/month + $0.00000
 - Details for KV, D1, R2, Hyperdrive: see the cloudflare-storage skill. Queues, Workflows, Durable Objects: the cloudflare-stateful skill (https://developers.cloudflare.com/queues/platform/pricing/, https://developers.cloudflare.com/workflows/reference/pricing/, https://developers.cloudflare.com/durable-objects/platform/pricing/). Vectorize: the cloudflare-ai skill. Containers: the cloudflare-sandbox-containers skill (https://developers.cloudflare.com/containers/platform/pricing/).
 - Only requests that hit a Worker count; Workers run before the cache, so cached requests still incur costs.
 
-- Control usage costs: set a Workers spending limit to block new invocations at a spending threshold ([spend-management.md](./spend-management.md)). The limit counts request and CPU charges after included usage, excludes the subscription fee, and can interrupt every Worker on your account. For email without blocking usage, configure an email alert (https://developers.cloudflare.com/billing/manage/spend-management/cli/#create-an-email-alert). Durable Objects and other products have separate charges. Source: https://developers.cloudflare.com/workers/platform/pricing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24)
+- Control usage costs: set a Workers spending limit to block new invocations at a spending threshold ([spend-management.md](./spend-management.md)). The limit counts request and CPU charges after included usage, excludes the subscription fee, and can interrupt every Worker on your account. For email without blocking usage, configure an email alert (https://developers.cloudflare.com/billing/manage/spend-management/cli/#create-an-email-alert). Durable Objects and other products have separate charges. Source: https://developers.cloudflare.com/workers/platform/pricing/ (cloudflare-docs production 548ef49a0, fetched 2026-12-24); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 
 ## Related
 
