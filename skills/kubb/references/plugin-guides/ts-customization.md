@@ -1,16 +1,14 @@
 # plugin-ts: Customization
 
-Customize the generated types: prefix TypeScript names, change how schema types are printed, and remove descriptions.
-
 ## Signature / Usage
 
-Start from the [TypeScript plugin example](https://kubb.dev/extensions/kubb-labs/plugin-ts#example) and apply the following to its `pluginTs()`.
+Prefix TypeScript names, change how a schema type prints, and remove descriptions through `pluginTs()` in your [TypeScript plugin configuration](../plugins/plugin-ts.md#example).
 
 ### Prefix type names
 
-Override `resolver.name`, calling `resolverTs.name` first to keep the plugin's PascalCase rule:
+Call `resolverTs.name` inside `resolver.name` to keep the PascalCase rule.
 
-```typescript
+```typescript [kubb.config.ts]
 import { pluginTs, resolverTs } from '@kubb/plugin-ts'
 
 pluginTs({
@@ -22,60 +20,24 @@ pluginTs({
 })
 ```
 
-Before:
-
-```typescript
-export type Pet = { name: string }
-```
-
-After:
-
-```typescript
-export type ApiPet = { name: string }
-```
-
-The file name changes only when you also override `resolver.file`. For all [resolver members](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#resolver-members), see the official options page.
+`Pet` becomes `ApiPet`. File names change only with a `resolver.file` override. See every [resolver member](../plugins/plugin-ts.md#resolver-members).
 
 ### Map schema types
 
-Replace a [printer handler](https://kubb.dev/extensions/kubb-labs/plugin-ts/options#printer). Each handler returns the TypeScript type as a string:
+Each [printer handler](../plugins/plugin-ts.md#printer) returns the TypeScript type as a string.
 
-```typescript
-import { pluginTs } from '@kubb/plugin-ts'
-
+```typescript [kubb.config.ts]
 pluginTs({
   printer: {
     nodes: {
-      date() {
-        return 'Date'
-      },
-      integer() {
-        return 'bigint'
-      },
+      date: () => 'Date',
+      integer: () => 'bigint',
     },
   },
 })
 ```
 
-Before:
-
-```typescript
-export type Pet = {
-  birthday?: string
-  age?: number
-}
-```
-
-After:
-
-```typescript
-export type Pet = {
-  birthday?: Date
-  age?: bigint
-}
-```
-
-Each schema has its own dedicated handler:
+`birthday?: string` becomes `birthday?: Date`, and `age?: number` becomes `age?: bigint`. Each schema has its own handler:
 
 | Schema                                  | Handler                               |
 | --------------------------------------- | ------------------------------------- |
@@ -84,12 +46,14 @@ Each schema has its own dedicated handler:
 | `integer`, `format: int32` or no format | `integer`                             |
 | `integer`, `format: int64`              | `bigint`, already `bigint` by default |
 
+> [!WARNING]
+> A handler that returns a TypeScript compiler node is deprecated and is removed in the next major. Until then, it needs `@kubb/parser-ts` and `typescript` 5 or 6, or `@typescript/typescript6` next to TypeScript 7. Without `@kubb/parser-ts`, the build stops and tells you to install it.
+
 ### Remove descriptions
 
-Remove schema descriptions with a [macro](https://kubb.dev/docs/5.x/reference/plugin-options#macros):
+Clear schema descriptions with a [macro](../reference/plugin-options.md#macros).
 
-```typescript
-import { pluginTs } from '@kubb/plugin-ts'
+```typescript [kubb.config.ts]
 import { defineMacro } from 'kubb/kit'
 
 const dropDescriptions = defineMacro({
@@ -104,34 +68,13 @@ const dropDescriptions = defineMacro({
 pluginTs({ macros: [dropDescriptions] })
 ```
 
-Before:
-
-```typescript
-export type Pet = {
-  /**
-   * @description The name of the pet
-   * @type string
-   */
-  name: string
-}
-```
-
-After:
-
-```typescript
-export type Pet = {
-  name: string
-}
-```
+The `@description` JSDoc disappears, and the OpenAPI document stays unchanged. The macro also works with `pluginZod`, with [one exception](./zod-customization.md#remove-descriptions).
 
 ## Notes
 
-- The OpenAPI document is unchanged. The same macro also works with `pluginZod` (with an exception; see Remove descriptions in zod-customization)
-- Handlers that return compiler nodes are deprecated and will be removed in the next major version. Until then they need `@kubb/parser-ts` and `typescript` 5 / 6 (`@typescript/typescript6` for TypeScript 7); without `@kubb/parser-ts` the build stops with an error prompting you to install it
 - Migration (5.11 → 5.20): `ast.defineMacro` from `kubb/kit` is now imported as `defineMacro`; printer handlers return type strings instead of `ts.factory` nodes
 - Migration (v5 → v6): `operations` now defaults to `'inline'`, so `@kubb/plugin-ts` writes only schema types; see [ts-migrate-to-v6](./ts-migrate-to-v6.md) (6.0.0 CHANGELOG)
-- Source inconsistency: the Remove descriptions "Before" example keeps `@type string` in the property comment, but the 6.0.0 CHANGELOG says property comments no longer end with `@type`. The example is kept as published
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization (`@kubb/plugin-ts@6.0.12`, kubb-labs/plugins tag `@kubb/plugin-ts@6.0.12`, retrieved 2026-12-10)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-ts/guides/customization (`packages/plugin-ts/docs/guides/customization.md` of `@kubb/plugin-ts@6.0.15`, retrieved 2026-12-26)
 
 ## Related
 
