@@ -49,6 +49,8 @@ enum List<T> {
 | Function pointer `fn(T) -> U` | Coercion target for function items and non-capturing closures |
 | Closure | Unique anonymous type capturing its environment |
 
+Since 1.101, `Fn` traits are implemented for safe functions of any ABI.
+
 ### Pointer Types
 
 | Type | Description |
@@ -77,6 +79,7 @@ enum List<T> {
 | `i32`, `u32`, `f32`, `char` | 4 |
 | `i64`, `u64`, `f64` | 8 |
 | `i128`, `u128` | 16 |
+| `!` | 0 |
 | `isize`, `usize`, pointers | Platform (4 or 8) |
 
 ### `#[repr]` Attribute
@@ -177,7 +180,7 @@ let x = "hello".parse::<i32>();
 
 ### Never type (stable in 1.100)
 
-The never type `!` can be used in any type position (before 1.100 it could only appear as a function return type). Expressions of type `!` can be coerced into any type. The standard library type `Infallible` is a type alias for `!`. The never type fallback is `!` on all editions.
+The never type `!` can be used in any type position (before 1.100 it could only appear as a function return type). Expressions of type `!` can be coerced into any type. The standard library type `Infallible` is a type alias for `!`. The never type fallback is `!` on all editions. `!` has a size of 0 and an alignment of 1.
 
 ```rust
 fn always_ok() -> Result<u32, !> {
@@ -185,8 +188,9 @@ fn always_ok() -> Result<u32, !> {
 }
 ```
 
-- Source: https://doc.rust-lang.org/reference/types/never.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/types/never.md, reference@e24eecf, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/reference/types/never.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/types/never.md, reference@3989fe9, retrieved 2026-12-26)
 - Release note: https://github.com/rust-lang/rust/blob/1.100.0/RELEASES.md ("Stabilize never type", `Infallible` is now a type alias to `!`, never type fallback changed to `!` on all editions)
+- Release note: https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (`Fn` traits for safe functions of any ABI)
 
 ## Related
 

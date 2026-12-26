@@ -61,6 +61,7 @@ Creating values that violate their type's validity invariant:
 | `&T`, `Box<T>` | Aligned, non-null, non-dangling, points to a valid `T` |
 | Wide references/boxes | Correct metadata (vtable for `dyn Trait`; valid `usize` for `[T]`) |
 | `NonNull<T>`, `NonZero<T>` | Must be non-null/non-zero |
+| `MaybeUninit<T>` | Always valid, regardless of the requirements of `T` |
 
 ### 8. Reading Uninitialized Memory
 
@@ -113,7 +114,7 @@ const _: usize = unsafe { (&raw const ptr as *const usize).read() };
 - Run programs under [`miri`](https://github.com/rust-lang/miri) to detect many forms of UB dynamically.
 - Read [The Rustonomicon](https://doc.rust-lang.org/nomicon/) before writing `unsafe` Rust.
 - In the Reference at 1.100 the zero-size and `isize::MAX` points are stated as notes implied by the dangling definition (earlier versions stated them as separate rules).
-- Source: https://doc.rust-lang.org/reference/behavior-considered-undefined.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/behavior-considered-undefined.md, reference@e24eecf, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/reference/behavior-considered-undefined.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/behavior-considered-undefined.md, reference@3989fe9, retrieved 2026-12-26)
 
 ## Related
 

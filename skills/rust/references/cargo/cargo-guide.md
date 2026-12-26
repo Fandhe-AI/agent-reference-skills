@@ -111,6 +111,18 @@ For verifying newest dependencies:
 cargo update && cargo test
 ```
 
+A stale lockfile negates the benefits of committing it. An example CI job to check for stale lockfiles using GitHub Actions:
+
+```yaml
+jobs:
+  lockfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: rustup update stable && rustup default stable
+      - run: cargo update --workspace --locked
+```
+
 ## Working on an Existing Package
 
 ```bash
@@ -135,6 +147,10 @@ Cargo stores downloaded data in `$CARGO_HOME` (default: `~/.cargo/`):
 - Enable the `sccache` compiler cache via `RUSTC_WRAPPER=sccache`
 - Use `[profile.dev.package."*"]` to optimize specific slow dependencies
 - Reduce `codegen-units` in `[profile.release]` for smaller binaries at cost of build time
+
+## Notes
+
+- Source: https://doc.rust-lang.org/cargo/guide/continuous-integration.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/guide/continuous-integration.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ## Related
 

@@ -84,7 +84,7 @@ If foreign unwinding (e.g., C++ exceptions) propagates past `main`, the process 
 ## Notes
 
 - Source files use `.rs` extension.
-- Source (shebang rules): https://doc.rust-lang.org/reference/shebang.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/shebang.md, reference@e24eecf, retrieved 2026-11-14)
+- Source (shebang rules): https://doc.rust-lang.org/reference/shebang.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/shebang.md, reference@3989fe9, retrieved 2026-12-26)
 - `include!` applies source preprocessing (BOM removal, CRLF normalization, shebang removal); `include_str!` and `include_bytes!` do not.
 
 ## Related

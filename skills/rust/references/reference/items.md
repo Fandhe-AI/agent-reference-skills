@@ -218,7 +218,7 @@ enum E {
 
 `unsafe extern "custom"` functions (stable in 1.100) are described in abi.md.
 
-- Source: https://doc.rust-lang.org/reference/items/enumerations.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/items/enumerations.md, reference@e24eecf, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/reference/items/enumerations.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/items/enumerations.md, reference@3989fe9, retrieved 2026-12-26)
 
 ## Related
 

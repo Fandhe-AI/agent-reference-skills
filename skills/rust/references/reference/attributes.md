@@ -103,6 +103,7 @@ Unsafe attributes: `export_name`, `link_section`, `naked`, `no_mangle`.
 
 ### Code Generation
 - **`inline`** — hint to inline the function
+- **`optimize`** — `#[optimize(size)]`, `#[optimize(speed)]` or `#[optimize(none)]` hints how to optimize an individual function or closure (stable since 1.101)
 - **`cold`** — hint that the function is rarely called
 - **`naked`** *(unsafe)* — suppress function prologue/epilogue
 - **`no_builtins`** — disable certain built-in function substitutions
@@ -162,8 +163,19 @@ Recognized tool namespaces: `clippy`, `rustfmt`, `diagnostic`, `miri`, `rust_ana
 
 - Inner attributes are only allowed in specific positions: crate root, module bodies, block expressions, function bodies, `extern` blocks, and inside `impl`/`trait`.
 - Attributes on generic parameters and function parameters are supported in limited contexts.
+- Since 1.101 it is an error if it is ambiguous whether an attribute refers to a tool attribute or an attribute macro, and `#![no_implicit_prelude]` no longer suppresses tool attributes.
+- Since 1.101 non-literal expressions in `doc` attributes on macro calls are rejected, and `#[no_link]` produces a future compatibility warning.
 - The `cold` attribute may not be applied to an `extern "custom"` function. A naked function whose assembly does not follow a known ABI should be declared `extern "custom"`.
-- Source: https://doc.rust-lang.org/reference/attributes/codegen.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/e24eecf97b0c9a6dbac67191098204dc8a190aaa/src/attributes/codegen.md, reference@e24eecf, retrieved 2026-11-14)
+- Source (`optimize`, `inline(always)`): https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (Version 1.101.0, 2026-12-24); https://github.com/rust-lang/rust/blob/1.101.0/compiler/rustc_attr_parsing/src/attributes/codegen_attrs.rs (`OptimizeParser`)
+- Source: https://doc.rust-lang.org/reference/attributes/codegen.html (pinned: https://raw.githubusercontent.com/rust-lang/reference/3989fe91f1a601b51684a582ad17b2503f221787/src/attributes/codegen.md, reference@3989fe9, retrieved 2026-12-26)
+
+### `optimize` and `inline(always)` (1.101)
+
+`size` and `speed` hint the optimization goal of `#[optimize]`; `none` reduces optimizations (similar to `-C opt-level=0`). The attribute also applies to closures defined inside the annotated function.
+
+Since 1.101, `#[inline(always)]` may be combined with `#[target_feature(enable = "...")]` (previously a hard error). The Reference pinned here still says the combination is not allowed.
+
+On RISC-V, the `d` target feature also enables `f`, and `f` also enables `zicsr`.
 
 ## Related
 

@@ -50,6 +50,14 @@ target-dir = "target"
 rustflags = ["-C", "link-arg=-fuse-ld=lld"]
 rustdocflags = ["…"]
 incremental = true
+profile = "dev"                   # build using the specified profile (ignored by `cargo install`)
+```
+
+`build.profile` (string; default `"test"` if `cargo test` else `"dev"`; env `CARGO_BUILD_PROFILE`) is the default profile to compile with. `--release` or `--profile` override it. Respected as of 1.100 (MSRV).
+
+```toml
+[build]
+profile = "debug"
 ```
 
 ### `[http]`
@@ -68,12 +76,14 @@ multiplexing = true               # HTTP/2
 ```toml
 [net]
 retry = 3
-git-fetch-with-cli = true         # use system git instead of libgit2
+git-fetch-with-cli = true         # use the `git` executable instead of the built-in Git support
 offline = true
 
 [net.ssh]
 known-hosts = ["..."]
 ```
+
+`net.git-fetch-with-cli` defaults to auto-detect. As of 1.101 Cargo fetches with the `git` CLI by default when `git` is installed, and falls back to the built-in Git support with a warning when `git` is not found.
 
 ### `[registry]` and `[registries]`
 
@@ -159,6 +169,7 @@ vcs = "git"             # "git" | "hg" | "pijul" | "fossil" | "none"
 
 [install]
 root = "/usr/local"     # cargo install destination
+profile = "release"     # build using the specified profile
 
 [doc]
 browser = "firefox"
@@ -169,6 +180,19 @@ frequency = "always"    # "always" | "never"
 [cache]
 auto-clean-frequency = "1 day"
 ```
+
+`install.profile` (string; default `"release"`; env `CARGO_INSTALL_PROFILE`) is the default profile for `cargo install`. `--debug` or `--profile` override it. Respected as of 1.100 (MSRV).
+
+```toml
+[install]
+profile = "tool"
+
+[profile.tool]
+inherits = "release"
+lto = true
+```
+
+`profile.<name>.trim-paths` (string; env `CARGO_PROFILE_<name>_TRIM_PATHS`): see [reference-profiles.md](./reference-profiles.md).
 
 ## Environment Variable Overrides
 
@@ -208,8 +232,9 @@ token = "…"
 - Cargo does NOT read config files from individual crate directories when invoked from a workspace root.
 - The `.cargo/config.toml` file closest to the project takes precedence over parent directories.
 - `resolver.incompatible-publish-age` (`allow` \| `deny`, default `deny`; env `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE`), `registries.<name>.min-publish-age` (env `CARGO_REGISTRIES_<name>_MIN_PUBLISH_AGE`) and `registry.global-min-publish-age` (default `"0"`; env `CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE`) control which recently published versions the resolver ignores; see reference-resolver.md. Registries that do not support `pubtime` ignore `min-publish-age`.
-- Source: https://doc.rust-lang.org/cargo/reference/config.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/3acc79c0c841844675bc53a605922dbfc441e750/doc/book/src/reference/config.md, cargo@3acc79c, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/cargo/reference/config.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/config.md, cargo@6b5fa47, retrieved 2026-12-26)
 - `CARGO_ENCODED_RUSTFLAGS` uses the `0x1f` (ASCII unit separator) delimiter instead of spaces — useful when flags may contain spaces.
+- Source (git CLI default, 1.101): https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (Compatibility Notes)
 
 ## Related
 

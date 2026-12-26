@@ -42,6 +42,8 @@ Config keys from `.cargo/config.toml` can be overridden via environment:
 ```bash
 CARGO_BUILD_JOBS=4
 CARGO_BUILD_TARGET=aarch64-unknown-linux-gnu
+CARGO_BUILD_PROFILE=release
+CARGO_INSTALL_PROFILE=release
 CARGO_HTTP_TIMEOUT=60
 CARGO_NET_OFFLINE=true
 CARGO_REGISTRY_TOKEN=mytoken
@@ -100,7 +102,7 @@ let target = std::env::var("TARGET").unwrap();
 
 | Variable | Description |
 |----------|-------------|
-| `OUT_DIR` | Directory where build script should write output |
+| `OUT_DIR` | Directory where build script should write output. Set during execution of the build script and compilation of the crate, not at runtime |
 | `TARGET` | Target triple being compiled for |
 | `HOST` | Host triple (where Cargo is running) |
 | `CARGO_MANIFEST_DIR` | Package source directory |
@@ -109,6 +111,8 @@ let target = std::env::var("TARGET").unwrap();
 | `OPT_LEVEL` | Optimization level (`0`–`3`, `s`, `z`) |
 | `NUM_JOBS` | Parallelism level |
 | `CARGO_MAKEFLAGS` | GNU Make jobserver parameters |
+| `CARGO_TRIM_PATHS_SCOPE` | Value of the `trim-paths` profile option; build scripts should accept a comma-separated list of scopes |
+| `CARGO_TRIM_PATHS_REMAP` | `<from>=<to>` remap pairs Cargo passes to the compiler, joined by the platform path separator; empty when `trim-paths` is `"none"` |
 
 ### Feature and Configuration Variables
 
@@ -154,8 +158,10 @@ Cargo sets these so tests and examples can find shared libraries:
 - Do NOT use `cfg!()` or `#[cfg()]` in build scripts — they reflect the **host**, not the target. Use `CARGO_CFG_*` variables instead.
 - `RUSTFLAGS` is applied to all crates; use `CARGO_ENCODED_RUSTFLAGS` when flags contain spaces.
 - Build script variables like `TARGET` are NOT available in regular crate compilation.
+- Rust 1.101 stops `OUT_DIR` from leaking into `cargo run` (it had leaked since 1.77.0).
 - Rust 1.100 added `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE` (see `resolver.incompatible-publish-age`), `CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE` and `CARGO_REGISTRIES_<name>_MIN_PUBLISH_AGE` to the Cargo environment variable reference.
-- Source: https://doc.rust-lang.org/cargo/reference/environment-variables.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/3acc79c0c841844675bc53a605922dbfc441e750/doc/book/src/reference/environment-variables.md, cargo@3acc79c, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/cargo/reference/environment-variables.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/environment-variables.md, cargo@6b5fa47, retrieved 2026-12-26)
+- Source (`OUT_DIR` and `cargo run`, 1.101): https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (Compatibility Notes)
 
 ## Related
 

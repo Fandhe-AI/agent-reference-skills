@@ -53,7 +53,7 @@ Changing the version requirement in `Cargo.toml` invalidates the lock entry and 
 
 ```toml
 [package]
-resolver = "2"   # or in [workspace]
+resolver = "3"   # or in [workspace]
 ```
 
 | Version | Default for | Key behavior |
@@ -70,6 +70,8 @@ Does NOT unify features in these cases:
 - **Dev-dependencies**: not unified with regular dependencies unless building tests/benchmarks
 
 ### Resolver v3
+
+MSRV: `"2"` requires 1.51+, `"3"` requires 1.84+.
 
 Changes `resolver.incompatible-rust-versions` default from `allow` to `fallback` — the resolver prefers versions compatible with your declared `rust-version`.
 
@@ -153,7 +155,7 @@ foo = { path = "../foo" }   # valid: bar only needs foo for its tests
 - Avoid `*` on crates.io and overly broad bounds (`>=2.0`).
 - Use `=` version pinning for tightly coupled crate pairs (library + proc-macro).
 - The `links` field in `Cargo.toml` ensures only one copy of a native library is linked per build.
-- Source (Publish Age): https://doc.rust-lang.org/cargo/reference/resolver.html#publish-age (pinned: https://raw.githubusercontent.com/rust-lang/cargo/3acc79c0c841844675bc53a605922dbfc441e750/doc/book/src/reference/resolver.md, cargo@3acc79c, retrieved 2026-11-14); introduced in the 1.100.0 release notes (RFC 3923 dependency cooldowns).
+- Source (Publish Age): https://doc.rust-lang.org/cargo/reference/resolver.html#publish-age (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/resolver.md, cargo@6b5fa47, retrieved 2026-12-26); introduced in the 1.100.0 release notes (RFC 3923 dependency cooldowns).
 
 ### Publish Age (stable since 1.100)
 
@@ -170,6 +172,7 @@ global-min-publish-age = "7 days" # The time span allowed for registry packages 
 ```
 
 `min-publish-age` accepts an integer followed by "seconds", "minutes", "hours", "days", "weeks", or "months", or `"0"` to allow all packages (default `"0"`). It can be overridden per registry with `registries.<name>.min-publish-age`. See reference-config.md.
+- Source: https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/resolver.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ## Related
 

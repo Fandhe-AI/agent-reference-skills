@@ -173,6 +173,9 @@ fn f() -> i32 { return 0; }
 ## Notes
 
 - Statements accept outer `cfg` and lint attributes.
+- Since 1.101, `#[cfg]` on an expression is rejected when removing the expression would leave invalid syntax, even if the predicate is currently `true`.
+- Since 1.101, a match guard can no longer mutate a place being matched on by first assigning to one of its fields or elements, and nested slice index expressions can no longer replace an indexed-into slice mid-indexing by first assigning to one of its elements.
+- Source (1.101 changes): https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (Compatibility Notes)
 - `ExpressionWithBlock` as a statement must have type `()` or be followed by `;`.
 - The `format_args!` and `pin!` macros extend the lifetime of their temporary arguments beyond the statement.
 

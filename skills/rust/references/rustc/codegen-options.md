@@ -103,6 +103,7 @@ Boolean options accept: `y` / `yes` / `on` / `true` to enable, `n` / `no` / `off
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `incremental` | path | — | Enable incremental compilation; path to incremental files dir |
+| `embed-metadata` | bool | true | Include full metadata in `rlib` / `dylib`; with `no` only stub metadata is stored (use `--emit=metadata` for the full `.rmeta`); stable since 1.101 |
 | `embed-bitcode` | bool | true | Embed LLVM bitcode in object files (required for LTO) |
 | `extra-filename` | string | — | Suffix appended to output filenames |
 | `force-frame-pointers` | bool | — | Force use of frame pointers |
@@ -118,6 +119,8 @@ Boolean options accept: `y` / `yes` / `on` / `true` to enable, `n` / `no` / `off
 - `incremental` is not recommended for release builds as it inhibits certain optimizations.
 - `soft-float` is deprecated and unsound on `*eabihf` targets.
 - `tune-cpu` is currently only effective on x86 targets.
+
+- Source: https://doc.rust-lang.org/rustc/codegen-options/index.html#embed-metadata (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.101.0/src/doc/rustc/src/codegen-options/index.md, retrieved 2026-12-26)
 
 ## Related
 

@@ -47,6 +47,8 @@ Marks a trait to appear in the "Notable traits" dialog in generated docs (used b
 pub trait MyTrait {}
 ```
 
+Types implementing the trait also get a badge at the top of their page. Set its color with `#[doc(notable_trait(color="red"))]` using one of: grey, red, green, yellow, blue, magenta, cyan, transparent.
+
 Tracking issue: [#45040](https://github.com/rust-lang/rust/issues/45040)
 
 ### `#[doc(masked)]`
@@ -130,6 +132,7 @@ Makes methods implemented through wrapper types (e.g., `Pin<&mut T>`) appear in 
 - All `-Z unstable-options` features require a nightly compiler.
 - Unstable attributes require the corresponding `#![feature(...)]` declaration.
 - These features may change or be removed in any nightly release.
+- Source: https://doc.rust-lang.org/rustdoc/unstable-features.html (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.101.0/src/doc/rustdoc/src/unstable-features.md, retrieved 2026-12-26)
 
 ## Related
 

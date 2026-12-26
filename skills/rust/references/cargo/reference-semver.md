@@ -93,6 +93,41 @@ pub trait Trait { fn foo(&self); }  // added non-defaulted method
 | Adding `#[repr(C)]` (was default repr) | Minor |
 | Adding `#[repr(<int>)]` to enum | Minor |
 
+`repr(align)`: raising a type's alignment above `N` of a `repr(packed(N))` type containing it would make references to that field unaligned, which is not allowed.
+
+```rust,ignore
+// MAJOR CHANGE
+
+///////////////////////////////////////////////////////////
+// Before
+pub struct Aligned {
+    pub a: i32,
+}
+
+///////////////////////////////////////////////////////////
+// After
+#[repr(align(8))] // added
+pub struct Aligned {
+    pub a: i32,
+}
+
+///////////////////////////////////////////////////////////
+// Example usage that will break.
+use updated_crate::Aligned;
+
+#[repr(packed(4))]
+pub struct Packed {
+    f1: Aligned,
+}
+
+fn main() {
+    let p = Packed {
+        f1: Aligned { a: 123 },
+    };
+    let f1 = &p.f1; // Error: reference to field of packed struct is unaligned
+}
+```
+
 ## Functions
 
 | Change | Classification |
@@ -130,6 +165,10 @@ pub trait Trait { fn foo(&self); }  // added non-defaulted method
 - Use `pub(crate)` or private fields to allow future additions without major bumps.
 - Document your MSRV with `rust-version` in `Cargo.toml`.
 - The "semver trick" — for a point release that breaks a type: publish the old version re-exporting the new type — allows both versions to coexist.
+
+## Notes
+
+- Source: https://doc.rust-lang.org/cargo/reference/semver.html#repr-align-add (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/semver.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ## Related
 

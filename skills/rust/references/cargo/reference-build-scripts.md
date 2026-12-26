@@ -32,7 +32,7 @@ Output is saved to `target/debug/build/<pkg>/output`. View it with `cargo build 
 
 As of 1.100 Cargo uses a new layout for intermediate build artifacts: `<build-dir>/debug/build/` holds build step results, including compilation artifacts and build script output, while the build-cache chapter no longer lists `<build-dir>/debug/deps/`. The layout is not a stable interface; tools that inspect the build directory should use Cargo's JSON messages to locate build artifacts. The exact path above may differ from the pre-1.100 layout (the official docs do not spell out per-package output paths).
 
-- Source: https://doc.rust-lang.org/cargo/reference/build-cache.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/3acc79c0c841844675bc53a605922dbfc441e750/doc/book/src/reference/build-cache.md, cargo@3acc79c, retrieved 2026-11-14)
+- Source: https://doc.rust-lang.org/cargo/reference/build-cache.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/build-cache.md, cargo@6b5fa47, retrieved 2026-12-26)
 - Source: https://github.com/rust-lang/rust/blob/1.100.0/RELEASES.md (Cargo section)
 
 ## Cargo Instructions (stdout)
@@ -179,10 +179,13 @@ cc = "1.0"
 
 - Build scripts only access `[build-dependencies]`, not `[dependencies]`.
 - `OUT_DIR` is not cleaned between builds; scripts must manage their own cleanup if needed.
+- `OUT_DIR` is set during execution of the build script and compilation of the crate, but is not available at runtime.
+- If a build script introduces absolute paths into built artifacts (such as by invoking a compiler), it can read `CARGO_TRIM_PATHS_SCOPE` and `CARGO_TRIM_PATHS_REMAP` to sanitize them consistently with the `trim-paths` profile setting (for example via `cc`'s `-ffile-prefix-map`).
 - The order of `cargo::` instructions affects the order of arguments to `rustc`/linker.
 - Use `cargo::rustc-check-cfg` for every custom cfg to avoid the `unexpected_cfgs` lint (required since Rust 1.80).
 - Do NOT use `cfg!()` or `#[cfg()]` in build scripts — they check the **host**, not the target. Use `CARGO_CFG_*` env vars instead.
 - Build script output is invisible by default; use `cargo build -vv` to see it.
+- Source: https://doc.rust-lang.org/cargo/reference/environment-variables.html#environment-variables-cargo-sets-for-build-scripts (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/environment-variables.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ## Related
 

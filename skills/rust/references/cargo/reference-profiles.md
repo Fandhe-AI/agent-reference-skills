@@ -26,6 +26,7 @@ panic = "unwind"        # "unwind" | "abort"
 incremental = true
 codegen-units = 256     # parallel codegen units (higher = faster compile, less optimization)
 rpath = false
+trim-paths = "none"      # "none" | "object" | "all"
 ```
 
 ## Default Values
@@ -40,6 +41,7 @@ debug-assertions = true
 overflow-checks = true
 incremental = true
 codegen-units = 256
+trim-paths = "none"
 ```
 
 **release profile:**
@@ -52,6 +54,7 @@ debug-assertions = false
 overflow-checks = false
 incremental = false
 codegen-units = 16
+trim-paths = "none"
 ```
 
 ## Custom Profiles
@@ -112,6 +115,8 @@ cargo build --release     # uses release
 cargo build --profile release-lto  # uses custom profile
 ```
 
+The default profile can be changed with the `build.profile` config (`cargo install` uses `install.profile`); see [reference-config.md](./reference-config.md).
+
 ## Notes
 
 - Profile settings in `Cargo.toml` only apply when that manifest is the workspace root. Dependency profile settings are ignored.
@@ -119,6 +124,38 @@ cargo build --profile release-lto  # uses custom profile
 - `lto = true` ("fat" LTO) produces smaller, faster binaries at the cost of much longer link times.
 - For generics-heavy code, `opt-level = 1` for dependencies may be better than 0 (improves sharing of generic instantiations).
 - String-based debug values (`"none"`, `"limited"`, `"full"`) require Rust 1.71+.
+- Source: https://doc.rust-lang.org/cargo/reference/profiles.html#trim-paths (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/profiles.md, cargo@6b5fa47, retrieved 2026-12-26)
+
+### Trim Paths
+
+Stable since Rust 1.101. `trim-paths` controls the scope of path sanitization in build outputs, and is `"none"` for all profiles by default.
+
+| Value | Effect |
+|-------|--------|
+| `"none"` | Disables path sanitization |
+| `"object"` | Sanitizes paths embedded in compiled executables and libraries |
+| `"all"` | Sanitizes paths in all supported locations, including compiler diagnostics |
+
+```toml
+[profile.dev]
+trim-paths = "all"
+
+[profile.release]
+trim-paths = "object"
+```
+
+- With `"all"`, some remapped paths in diagnostics (including compiler JSON messages) may not resolve to local files, which can affect editors and other tools.
+- The exact remap prefixes are unspecified and may change across Cargo versions. Tools that map embedded paths back to local sources should consume the unremap files.
+- When the `object` scope is active and debuginfo is enabled, Cargo writes an unremap file (`*.trim-paths.json`) beside each final artifact. It contains absolute paths of your system, so you might want to exclude it when distributing artifacts.
+- Remapping is best effort: linkers may add paths that rustc cannot remap. On macOS, the following keeps OSO entries out of the executable (the dSYM bundle still contains absolute paths):
+
+```toml
+[profile.release]
+debug = true
+trim-paths = "object"
+split-debuginfo = "packed"
+strip = "debuginfo"
+```
 
 ## Common Recipes
 
