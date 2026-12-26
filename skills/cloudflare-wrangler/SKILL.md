@@ -16,6 +16,7 @@ Wrangler CLI・設定ファイル (wrangler.jsonc / wrangler.toml)・ローカ�
 ## 対象バージョン
 
 - 出典: developers.cloudflare.com（公式 Markdown twin）。docs にタグが無いため `cloudflare/cloudflare-docs` production SHA `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466` と取得日 2026-12-24 で pin（旧 pin `e254aca` / 2026-12-10、`34d908a` / 2026-11-14。今回更新・再確認していないページの Source は旧 pin のまま（全ページの逐語再照合はしていない）。例中の `compatibility_date: 2026-11-03` は公式例の値のまま）
+- 2026-12-26 追従: production `f49b5fc508f04a2397764b2a5e27b3d723f01464` との差分（`71961e3c3` 起点）のうち収録範囲を反映（`Unstable_DevWorker` / MSW の `SetupServer` / `globalSetup` の `TestProject` の型名訂正、flagship の `rollout` / `split` の説明、ローカル開発の `cf dev` と gRPC-Web・TCP listener）。該当ページの `Source:` 行に記載し、他のページは再取得していない
 - wrangler 4.177.0（npm latest、旧 pin 4.172.1。Node.js 22.19.0 以上。miniflare 依存 5.20261217.1＝miniflare の npm latest と一致）。公式 docs に載っていないリリースノートのみ根拠の差分（`ratelimits` の `scope`、Containers の image `jurisdictions`、`wrangler init` の挙動等）は該当ページの Notes に記載
 - @cloudflare/vite-plugin 2.2.3（v2。v1 から v2 への移行は `vite-plugin/v2-migration.md`、既存 Worker への導入は `existing-worker.md`。他の vite-plugin ページは v1 記述のまま＝一部未追従。peer の vite は ^7 または ^8）
 - @cloudflare/vitest-plugin 1.13.2（Vitest 4.1 以降と 5 に対応。公式移行ガイドに「`@cloudflare/vitest-plugin` replaces `@cloudflare/vitest-pool-workers`」と明記。旧パッケージ 0.23.0。`/config` サブパスは無く、ヘルパーはパッケージルートから import）

@@ -395,9 +395,9 @@ Flags `--local` / `--remote` / `--persist-to` (local flag store) apply to all `f
 - Flagship binding runtime usage belongs to the cloudflare-workers skill.
 - Each command also accepts the global flags; see the global flags page.
 - wrangler 4.173.0: `flags rollout` and `flags split` only change the percentage rules they own and never modify, remove, or re-prioritise rules that have conditions. `rollout` updates the flag's single percentage rule in place (or appends one after all existing rules); `split` replaces all existing percentage rules, placing the new split after all kept targeting rules. The confirmation prompt is gone, so `--json` no longer requires `--force`, and `--force` / `-y` were removed from both commands. Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.173.0
-- Docs vs release notes: the official page's prose still says `rollout` and `split` require `--force` with `--json` when replacing targeting rules; its flag tables no longer list `--force` for them.
+- The docs describe the same behavior: `rollout` keeps the bucketing attribute of the rule it updates unless you pass `--by`, and returns an error if the flag has several percentage rules (such as those created by `split`). Both commands return an error instead of adding rules after a rule that already serves all traffic. `rollout` and `split` do not prompt, so they do not accept `--force`.
 - wrangler 4.174.0: `--rule`, `--add-rule`, `--rule-json` and `--add-rule-json` accept the `has` and `not_has` operators, which check whether an array-valued context attribute does or does not contain a single value (one string, number or boolean). Source: https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.174.0
-- Source: https://developers.cloudflare.com/workers/wrangler/commands/flagship/ (cloudflare-docs production `71961e3`, fetched 2026-12-24)
+- Source: https://developers.cloudflare.com/workers/wrangler/commands/flagship/ (cloudflare-docs production `f49b5fc50`, fetched 2026-12-26)
 
 ## Related
 

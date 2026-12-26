@@ -110,8 +110,8 @@ declare module "vitest" {
 }
 
 // global-setup.ts
-import type { GlobalSetupContext } from "vitest/node";
-export default function ({ provide }: GlobalSetupContext) {
+import type { TestProject } from "vitest/node";
+export default function ({ provide }: TestProject) {
 	// Runs inside Node.js, could start server here...
 	provide("port", 1337);
 	return () => {
@@ -205,7 +205,7 @@ export default defineConfig({
 });
 ```
 
-- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/testing/vitest-integration/configuration/ (cloudflare-docs production `e254aca`, fetched 2026-12-10; the `globalSetup` type follows production `f49b5fc50`, fetched 2026-12-26)
 
 ## Related
 

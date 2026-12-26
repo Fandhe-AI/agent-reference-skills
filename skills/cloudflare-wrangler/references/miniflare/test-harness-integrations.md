@@ -54,7 +54,7 @@ Playwright fixture (sets `baseURL`, exposes MSW and the harness, resets after ea
 ```ts
 import { test as base, expect } from "@playwright/test";
 import { http, HttpResponse } from "msw";
-import { setupServer, type SetupServerApi } from "msw/node";
+import { setupServer, type SetupServer } from "msw/node";
 import { createTestHarness, type TestHarness } from "wrangler";
 
 type TestFixtures = {
@@ -62,7 +62,7 @@ type TestFixtures = {
 };
 
 type WorkerFixtures = {
-	network: SetupServerApi;
+	network: SetupServer;
 	server: TestHarness;
 };
 
@@ -129,7 +129,7 @@ test("renders a user profile", async ({ page, network }) => {
 
 - MSW intercepts the Worker's outbound `fetch()` requests (the harness proxies them through Node's `fetch`); Playwright verifies end-to-end browser flows.
 - Test runner APIs (describe/it/expect): see the vitest skill.
-- Source: https://developers.cloudflare.com/workers/testing/test-server/integrations/ (cloudflare-docs production `e254aca`, fetched 2026-12-10)
+- Source: https://developers.cloudflare.com/workers/testing/test-server/integrations/ (cloudflare-docs production `e254aca`, fetched 2026-12-10; the MSW type name follows production `f49b5fc50`, fetched 2026-12-26)
 
 ## Related
 
