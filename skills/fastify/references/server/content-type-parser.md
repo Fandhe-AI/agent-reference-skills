@@ -60,6 +60,7 @@ fastify.post('/hello', (request, reply) => {
   reply.send(request.raw)
 })
 ```
+- Migration (v5 → v6): a custom parser does not widen what a route with `schema.body.content` accepts: a request whose content type is not a key of the map is rejected with `415` before the parser runs. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/ContentTypeParser.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

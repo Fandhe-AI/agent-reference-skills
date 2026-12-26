@@ -47,7 +47,7 @@ Deprecation codes:
 
 - FSTSEC001 already existed in `lib/warnings.js` at v5.12.1 but was undocumented. The security codes documentation, FSTSEC002 and FSTSEC003 were added in v5.12.6.
 - For header name case handling in headers schemas (FSTSEC002 / FSTSEC003), see `validation-serialization/schema-basics.md`.
-- Migration (v5 → v6): `FSTDEP022`, `FSTDEP023`, `FSTDEP024`, `FSTDEP025` and `FSTWRN004` are removed, and no deprecation code is active. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Warnings.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): `FSTDEP022`, `FSTDEP023`, `FSTDEP024`, `FSTDEP025` and `FSTWRN004` are removed, and no deprecation code is active. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/Warnings.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

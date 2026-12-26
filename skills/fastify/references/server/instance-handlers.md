@@ -34,7 +34,7 @@ fastify.setErrorHandler(function (error, request, reply) {
 - `fastify.errorHandler` logs at `error` level for `statusCode >= 500` and `info`/`error` otherwise per the default formatter shown in the source.
 - Avoid calling `setErrorHandler` multiple times in the same scope; see `allowErrorHandlerOverride` in `factory-options.md` (default `true`, scheduled to become `false`).
 - Stream-reply error handlers must explicitly set `Content-Type` if it differs from the route's normal response type, or serialization fails with a `500`.
-- Migration (v5 → v6): calling `setErrorHandler` twice in the same scope throws `FST_ERR_ERROR_HANDLER_ALREADY_SET` by default (`allowErrorHandlerOverride: false`). (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Server.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): calling `setErrorHandler` twice in the same scope throws `FST_ERR_ERROR_HANDLER_ALREADY_SET` by default (`allowErrorHandlerOverride: false`). (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/Server.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

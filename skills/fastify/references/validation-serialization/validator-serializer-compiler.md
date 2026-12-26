@@ -91,6 +91,7 @@ fastify.post('/the/url', {
 - Fastify's error messages (via `schemaErrorFormatter`) are tuned for `ajv`; using a different validation library may produce odd or incomplete messages unless the compiler's errors mimic `ajv`'s shape, or a custom `errorHandler` is used (see Schema Error Handling).
 - For per-`httpPart` Ajv customization (`schemaController` / bucket), see [Ajv Configuration](./ajv-configuration.md) and the Server reference's schema controller section (same skill, `server` category).
 - Community plugins integrating alternative JSON Schema validators are listed on the official [Ecosystem](https://fastify.dev/docs/latest/Guides/Ecosystem/) page.
+- Migration (v5 → v6): the `contentType` passed to custom validator and serializer compilers is the normalized essence media type, not the schema key as written. A custom serializer factory receives `schemaController.serializerOptions` as its second argument. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Guides/Migration-Guide-V6.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

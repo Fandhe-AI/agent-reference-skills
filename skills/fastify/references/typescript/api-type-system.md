@@ -149,7 +149,7 @@ All hook handler types share the generics `<RawServer, RawRequest, RawReply, Req
 - `onErrorHookHandler`'s `done` callback does not accept an error argument, unlike the other lifecycle hooks.
 - `Request`'s constructor (`lib/request.js`) initializes `this.body = undefined`; `onRequest`/`preParsing` see `request.body` as `undefined`, not `null`.
 - `Reference/TypeScript.md`'s prose for `onSendHookHandler` lists only `string, Buffer, stream, or null`; `Reference/Hooks.md`'s `onSend` section additionally allows `ReadableStream` and `Response`. The table above follows the fuller `Hooks.md` list since `OnSendPayload` itself is an unconstrained generic (`unknown` by default) and the allowed set is a documentation-level (not type-level) constraint.
-- Migration (v5 → v6): the types `FastifyPlugin`, `FastifyRequestContext`, `FastifyReplyContext` and `ValidationResult` (use `FastifySchemaValidationError`) listed on this page are removed, as are `FastifyLoggerInstance` (use `FastifyBaseLogger`) and `ResSerializerReply`. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/fastify.d.ts (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): the types `FastifyPlugin`, `FastifyRequestContext`, `FastifyReplyContext` and `ValidationResult` (use `FastifySchemaValidationError`) listed on this page are removed, as are `FastifyLoggerInstance` (use `FastifyBaseLogger`) and `ResSerializerReply`. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/fastify.d.ts (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

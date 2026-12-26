@@ -51,7 +51,7 @@ reply
 - Compiled serialization functions are cached based on the schema's object reference. If a schema is mutated after compiling, the cached function will not detect the change and the previously compiled function is reused. Create a new schema object (e.g. `Object.assign({}, schema1)`) instead of mutating in place to benefit from caching correctly.
 - Buffers, streams, and strings (unless a serializer is set) are already considered serialized and do not need `.serializer()` applied inside a handler.
 - Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Reply.md (tag v5.12.10, fetched 2026-12-23)
-- Migration (v5 → v6): when `compileSerializationSchema` is called without `httpStatus` / `contentType`, a custom `SerializerCompiler` receives `undefined` for them instead of `null`. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/lib/reply.js (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): when `compileSerializationSchema` is called without `httpStatus` / `contentType`, a custom `SerializerCompiler` receives `undefined` for them instead of `null`. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/lib/reply.js (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

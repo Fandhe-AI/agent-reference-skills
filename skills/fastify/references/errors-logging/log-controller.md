@@ -108,7 +108,7 @@ or override `isLogDisabled` as well.
 
 - Pass the instance through the `logController` factory option. The top-level `disableRequestLogging` and `requestIdLogLabel` options are deprecated.
 - Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Server.md (tag v5.12.10, fetched 2026-12-23)
-- Migration (v5 → v6): the top-level `disableRequestLogging` and `requestIdLogLabel` options no longer exist, so `logController` is the only way to set them. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Server.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): the top-level `disableRequestLogging` and `requestIdLogLabel` options no longer exist, so `logController` is the only way to set them. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/Server.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 
