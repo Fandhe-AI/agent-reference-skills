@@ -71,7 +71,7 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 
 | Name | Description |
 |------|-------------|
-| `set <scope> [identifier] --amount / --refresh-period / --message / --default / --json` | Create or update a budget; `--amount` in dollars (min 1); `--refresh-period` default `monthly`; `--message <TEXT>` is the optional reason for the change (up to 500 characters), recorded in the team's activity log and shown as `Reason`; identifier is project name or ID, key name or ID (a shared name errors, use the ID), or member email / username / user ID (none for `team` or a default) |
+| `set <scope> [identifier] --amount / --increase / --refresh-period / --message / --default / --json` | Create or update a budget; `--amount` in dollars (min 1), or `--increase <USD>` to add to a team, project, or user budget (not with `--amount`); `--refresh-period` default `monthly`; `--message <TEXT>` is the optional reason for the change (up to 500 characters), recorded in the team's activity log and shown as `Reason`; identifier is project name or ID, key name or ID (a shared name errors, use the ID), or member email / username / user ID (none for `team` or a default) |
 | `list --scope-type <team\|project\|user\|api-key> / --defaults / -n, --limit / --next / --json` | List budgets or the team's default budgets; `--next` takes the previous page's cursor |
 | `inspect <scope> [identifier] --default / --json` | Show a budget |
 | `remove <scope> [identifier] --confirm-name <NAME> / --message / --default / --json` | Remove a budget (`--message` is the optional reason, up to 500 characters, recorded in the team's activity log); a project, key, or member covered by a default falls back to it |

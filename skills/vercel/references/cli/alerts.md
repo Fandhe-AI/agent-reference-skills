@@ -44,9 +44,9 @@ vercel alerts audit-log export ag_abc123 --scope my-team --output ./audit-log.cs
 |--------|----------|-------------|
 | `--duration <duration>` | `mute` | `1m` to `365d` or `forever`; default `24h` |
 | `--detection <detection>` | `mute` | Mute one detection pattern (default: all patterns of the group) |
-| `--confirm-name <group>` | both | Confirm the group ID after reviewing the preview |
-| `--effects-digest <digest>` | both | Agents must pass the digest from the preview after a person approves; if effects change, get approval again |
-| `--json` | both | Structured output |
+| `--confirm-name <group>` | `mute`, `unmute` | Confirm the group ID after reviewing the preview |
+| `--effects-digest <digest>` | `mute`, `unmute` | Agents must pass the digest from the preview after a person approves; if effects change, get approval again |
+| `--json` | all four | Structured output |
 
 ### audit-log export \<group\>
 
