@@ -44,7 +44,7 @@ Per-task fields: `goal`, `context`, `images` (up to 8 local paths / `http(s)` / 
 | Key | Default | Description |
 |-----|---------|-------------|
 | `max_iterations` | `null` (unlimited) | Optional cap on tool-calling turns per child; same values as `agent.max_turns` (a positive integer caps; `null`, `"unlimited"`, `"none"`, `"inf"`, `0` or `-1` mean no limit). A capped child that exhausts it returns `exit_reason: max_iterations`, `truncated: true` |
-| `max_concurrent_children` | 10 | Parallel children per batch (floor 1, no ceiling); larger batches return a tool error unless `max_tasks_per_call` is raised |
+| `max_concurrent_children` | 10 | Parallel children per batch (floor 1, no ceiling); larger batches return a tool error unless `max_tasks_per_call` (default 0 = this value) is raised; `max_cost_usd_per_call` (default 0 = no ceiling) stops starting queued tasks after that spend |
 | `independent_completions` | false | Results land per completion unit / group instead of one message per call (start a new session after changing) |
 | `worktree_isolation` | false | Per-child git worktree `<repo>/.worktrees/subagent-<id>` on branch `hermes-subagent/subagent-<id>` |
 | `max_spawn_depth` | 1 | Tree depth (1 = flat, every child is a leaf; 2 lets children spawn leaf grandchildren) |
