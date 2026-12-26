@@ -14,8 +14,10 @@ user-invocable: false
 TanStack Table (`@tanstack/react-table`) v9 の公式ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象: `@tanstack/react-table` / `@tanstack/table-core` 9.3.7 (2026-12-22)
-出典: タグ `@tanstack/react-table@9.3.7`（commit `32ff83b`）、リリース https://github.com/TanStack/table/releases/tag/%40tanstack/react-table%409.3.7
+対象: `@tanstack/react-table` / `@tanstack/table-core` 9.3.8 (2026-12-25)
+出典: 各ページはタグ `@tanstack/react-table@9.3.7`（commit `32ff83b`）、版の確認はタグ `@tanstack/react-table@9.3.8`（commit `1c9b275`）、最新リリース https://github.com/TanStack/table/releases/tag/%40tanstack/react-table%409.3.8
+
+9.3.7 → 9.3.8 は描画・行選択・行展開の性能とメモリ使用量の改善（[CHANGELOG](https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.8/packages/table-core/CHANGELOG.md)）。公開型定義（`table-core` / `react-table` の `.d.ts`）と docs に差分が無いため、各ページの Source は 9.3.7 のまま。
 
 ## ディレクトリ構成
 

@@ -37,10 +37,12 @@ import { useLegacyTable, getCoreRowModel, getSortedRowModel } from '@tanstack/re
 - All `reference/legacy` exports are fully distilled as individual pages under `legacy-v8/` (this skill's v8-compatibility category); this page only indexes them by export name for discoverability from the React-adapter angle.
 - `createTableHook`/`Subscribe`/`AppTable*` (typed-component-factory pattern) are not distilled as separate per-item pages here — they are an advanced opt-in layer on top of `useTable`; consult the source page (`framework/react/reference/index/index`) directly if needed.
 - Non-React frameworks (Solid/Vue/Svelte/Angular/etc.) expose the same `table-core` surface through their own adapter entry point (`createTable`, `injectTable`, ...) instead of `useTable`.
-- 9.3.7 depends on `@tanstack/react-store` `^0.11.4`, and its `@tanstack/table-core` depends on `@tanstack/store` `^0.11.3`.
+- 9.3.7 and 9.3.8 depend on `@tanstack/react-store` `^0.11.4`, and their `@tanstack/table-core` depends on `@tanstack/store` `^0.11.3`.
 - Source: https://github.com/TanStack/table/blob/%40tanstack/react-table%409.3.7/packages/react-table/src/legacy.ts
 - Source: https://registry.npmjs.org/@tanstack/react-table/9.3.7
 - Source: https://registry.npmjs.org/@tanstack/table-core/9.3.7
+- Source: https://registry.npmjs.org/@tanstack/react-table/9.3.8
+- Source: https://registry.npmjs.org/@tanstack/table-core/9.3.8
 
 ## Related
 
