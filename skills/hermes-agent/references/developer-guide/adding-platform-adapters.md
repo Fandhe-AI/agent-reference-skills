@@ -147,7 +147,8 @@ Reference implementations:
 - For platforms with tight callback deadlines, acknowledge immediately and deliver the reply proactively via API.
 - Run a parity audit against an established platform (search for files mentioning the reference platform vs the new one) before completing a new platform PR.
 - Optional keywords added to the standalone sender later are forwarded only to a sender that declares them (by name or through `**kwargs`), so a sender written to the older signature keeps working: `notify=True` (cron's `cron.delivery.notify`: this delivery should ring even under a quiet notification mode) is one; Telegram's sender takes it. The bundled platforms use this same hook: Telegram's out-of-process sender is `plugins/platforms/telegram/standalone.py::standalone_send` and Signal's is `plugins/platforms/signal/standalone.py`; core reaches them only through the platform registry.
-- Source: https://hermesagent.com/docs/developer-guide/adding-platform-adapters (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: `ctx.register_platform` is deprecated for new Python plugins; use `plugin.platform(...)` with `Platform` and `PlatformAdapter` (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API. The built-in path for core contributors is unchanged.
+- Source: https://hermesagent.com/docs/developer-guide/adding-platform-adapters (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Authorization fields for chat platforms
 

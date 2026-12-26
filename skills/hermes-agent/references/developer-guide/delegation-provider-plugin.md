@@ -91,7 +91,8 @@ Route keys: `model`, `provider`, `base_url`, `api_key`, `api_mode`, `request_ove
 - A session routes on the backend its `delegate_task` schema was built from (pinned with the session's tools); a save or hand edit of `delegation.backend` applies from the next session (`/new`), or at the next turn with `apply_now=True` (`/delegation <backend> --now`, one prompt-cache break).
 - `task_parameters` and `description` must be deterministic for a given `config` (prompt caching). All arguments and returns are plain JSON, so providers run unchanged under `plugins.isolation: host`.
 - Testing: load the plugin through real discovery against a temporary `HERMES_HOME` and assert on `tools.registry.registry.get_definitions({"delegate_task"})` and `agent.subagents.spawn.delegate_task(...)`; `tests/tools/test_delegation_backends.py` is a complete example.
-- Source: https://hermesagent.com/docs/developer-guide/delegation-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: `ctx.register_delegation_provider` is deprecated for new Python plugins; use `plugin.provider(...)` with `DelegationProvider` (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API.
+- Source: https://hermesagent.com/docs/developer-guide/delegation-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 

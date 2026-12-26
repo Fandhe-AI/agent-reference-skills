@@ -101,7 +101,8 @@ Response envelope: search success `{"success": True, "data": {"web": [{"title", 
 - `is_available()` must not make network calls (runs on every `hermes tools` paint). Use `pm.available("extra-name")` there and `pm.ensure_import("extra-name")` in the operation; report `InstallError`. Third-party plugins declare their own dependencies in manifest or `pyproject.toml`.
 - Reference implementations: `brave_free/` (API-key search-only template), `ddgs/` (no-key, lazy-installs SDK), `firecrawl/` (search + extract + crawl), `searxng/` (self-hosted, no auth), `xai/` (LLM-backed search reusing existing credentials via `hermes_cli/auth_xai.py`).
 - The official example uses `from plugins.web.my_backend.provider import ...`, which only resolves for bundled directories with an underscore name (same shape as bundled `brave_free`). User plugins in `~/.hermes/plugins/web/<name>/` are loaded under the `hermes_plugins` namespace, so use the relative import (v0.22.2).
-- Source: https://hermesagent.com/docs/developer-guide/web-search-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1: `ctx.register_web_search_provider` is deprecated for new Python plugins; use `plugin.provider(...)` with `WebSearchProvider` (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API.
+- Source: https://hermesagent.com/docs/developer-guide/web-search-provider-plugin (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 

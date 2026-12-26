@@ -99,7 +99,8 @@ Core surfaces driven by provider attributes:
 - Environment object contract: `execute(command, cwd="", timeout=None, ...)` returns `{"output": str, "returncode": int}` (v1.0.8; `cwd` and `get_temp_dir()` refer to paths inside the environment); `cleanup()` is called on session teardown / idle reaping. Existing subclasses of `BaseEnvironment` remain supported; new providers do not need to subclass core implementations.
 - If the sandbox is resumed by name (durable VM), set `session_isolated_when_nonpersistent = True` so each session gets its own sandbox under `terminal.container_persistent: false`.
 - Mirrors the Browser Provider Plugins guide (same registration flow and scope semantics).
-- Source: https://hermesagent.com/docs/developer-guide/terminal-environment-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- v1.1.1: `ctx.register_terminal_environment_provider` is deprecated for new Python plugins; use `plugin.provider(...)` with `TerminalEnvironmentProvider` (see the [Python SDK guide](./python-sdk-guide.md)). Existing plugins keep loading, and this page documents their API.
+- Source: https://hermesagent.com/docs/developer-guide/terminal-environment-plugin (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

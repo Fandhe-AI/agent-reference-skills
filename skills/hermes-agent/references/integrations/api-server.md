@@ -38,6 +38,7 @@ curl http://localhost:8642/v1/chat/completions \
 | GET | `/v1/runs/{run_id}` | Poll run state |
 | GET | `/v1/runs/{run_id}/events` | SSE stream of progress and lifecycle events |
 | POST | `/v1/runs/{run_id}/stop` | Interrupt a run (`{"status": "stopping"}`, settles as `cancelled`) |
+| POST | `/v1/runs/{run_id}/cancel` | Withdraw a still-`queued` run (200, `"status": "cancelled"`, `"reason": "withdrawn"`; 409 `run_not_cancellable` otherwise); advertised as `features.run_cancel` |
 | POST | `/v1/runs/{run_id}/approval` | Resolve a pending approval (advertised as `run_approval`); canonical runs need `request_id`, `execution_generation`, `choice` |
 | POST | `/v1/runs/{run_id}/clarify` | Answer a canonical clarification (`request_id`, `execution_generation`, `answer`) |
 | POST | `/v1/runs/{run_id}/resolve-unknown` | Acknowledge a run in non-terminal `unknown` status after an owner restart (`admission_id`, `execution_generation`); advertised as `features.run_unknown_resolution` only when the canonical session authority is active |
@@ -125,13 +126,30 @@ Per-request model selection (accepted on `/v1/chat/completions`, `/v1/responses`
 - Limitations: stored responses persist in SQLite (max 100, LRU eviction); no file upload; `/v1/models` advertises a stable alias.
 - Proxy mode: another gateway with `GATEWAY_PROXY_URL` pointing here forwards all messages to this server's agent.
 - The `tool.started` / `tool.completed` / `tool.failed` events carry `tool_call_id` when the runtime supplies one: pair a completion with its start by that id, not by tool name.
-- Source: https://hermesagent.com/docs/user-guide/features/api-server (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
+- Source: https://hermesagent.com/docs/user-guide/features/api-server (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 
 - Browser-extension control is removed: `POST /v1/browser-control/register`, `GET /v1/browser-control/ws`, the `/v1/artifacts/*` routes, dashboard `browser.controller.*` RPCs and the `browser.extension_control` config key no longer exist (they routed the old `browser_navigate` / `browser_click` tools; browser automation is now `browser_exec` over CDP). Upgrading drops a leftover `browser.extension_control` block from `config.yaml`. To drive a browser you already run, set `browser.cdp_url` or use `/browser connect`.
 - `Idempotency-Key` on Chat Completions / Responses: the v0.22 "cached by key for 5 minutes" description now applies only to legacy mode; canonical mode uses durable admission identity (see above).
 - API server no longer runs its own agent on a session owned by another surface; it now refuses with 409 `permission_denied`.
+
+### Busy sessions: `if_busy`
+
+A run aimed at a `session_id` whose turn is still running waits in that session's queue. `if_busy` on `POST /v1/runs` chooses, for that one request, what happens instead (feature-detect `features.run_if_busy` in `GET /v1/capabilities`):
+
+| `if_busy` | Session busy with your own run | `delivery` in the 202 |
+| --- | --- | --- |
+| absent | the run waits its turn (no `delivery` field) | — |
+| `queue` | the run waits its turn | `queued` |
+| `steer` | the text joins the running turn at its next tool boundary; this run settles `completed` with that turn | `steered` |
+| `interrupt` | the running turn is stopped (its run settles `cancelled`) and this run keeps its FIFO queue position | `interrupted` |
+
+- An idle session answers `delivery: "started"`. `steer` / `interrupt` only act on a running turn started with the same API credential and profile; otherwise, or for image input, they fall back to `queued`. A run carrying its own `instructions`, `model`, `conversation_history`, author or options also stays `queued`.
+- `delivery` says where the run actually is; `GET /v1/runs/{run_id}` and an exact `Idempotency-Key` retry return the same value. `if_busy` is part of the idempotency fingerprint (a different value is `409 idempotency_key_conflict`); any other value is `400 invalid_if_busy`.
+- An accepted `steer` consumed by the running turn settles with it: `completed`, or `cancelled` with `"steer_evidence"` (`"consumed"`, `"needs_confirmation"` or `"unknown"`) if the turn is interrupted after the text reached it. An unconsumed correction returns to its FIFO place and runs as its own turn.
+- `display.busy_input_mode` governs chat surfaces only; it never changes `/v1/runs`.
+- A `stop` that arrives after the turn finished answers the run's current state instead of `stopping`. A request body may be up to 10 MB; a message inside an accepted request reaches the agent whole.
 
 ## Related
 

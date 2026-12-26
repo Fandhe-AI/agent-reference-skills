@@ -93,7 +93,8 @@ Agent-level tools intercepted by `agent/tool_executor.py` before `handle_functio
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/agent-loop (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23)
+- v1.1.1 retry receipts: each recovery episode (invalid tool-call arguments, unknown tool names, provider retry waits) prints one line when it ends (CLI and `status_callback`) and the turn result lists them under `retry_receipts`: `cause` (`invalid_tool_args` / `invalid_tool_name` / `provider_delay`), `attempts`, `discarded_chars` / `delivered_chars` (counts only), `waited_s`, `resolution` (`repaired` / `exhausted` / `stopped`). Tool arguments that are not a JSON object get two recovery rounds (nine responses), then the turn ends with `failure_reason: malformed_tool_call`.
+- Source: https://hermesagent.com/docs/developer-guide/agent-loop (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - v1.0.2: the default for `delegation.max_iterations` is unlimited (earlier docs said 50 or 250).
 - Interruptible calls: `_interruptible_api_call()` runs the HTTP call in a background thread while the main thread waits on response / interrupt event / timeout. On interrupt the API thread is abandoned and no partial response enters history.
 - Iteration budget: default 500 (`agent.max_turns`); subagents get independent budgets from `delegation.max_iterations`, parsed by the same `resolve_turn_limit` as `agent.max_turns` (default unlimited; a positive integer caps). At 100% the agent stops and returns a summary.

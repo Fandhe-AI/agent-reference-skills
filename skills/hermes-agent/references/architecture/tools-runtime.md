@@ -61,7 +61,8 @@ Terminal backends: local, docker, ssh, modal, daytona, vercel_sandbox, plus plug
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/developer-guide/tools-runtime (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1: `agent/tool_dispatch_helpers.py::_plan_tool_batch_segments` takes `trace=[]` to record why calls were serialized or split (index and reason code, never arguments or paths; the live dispatcher logs it at debug level). Malformed arguments are judged per call id: if broken JSON is only in calls whose well-formed siblings are no-effect reads, the reads run and each broken call gets a "not executed" result; if a sibling may have side effects the whole answer is retried. On the streaming route a call counts as cut off only when the stream ended without a finish reason or the arguments do not end in `}` or `]`.
+- Source: https://hermesagent.com/docs/developer-guide/tools-runtime (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - `check_fn` examples: API key present, service running, dependency installed (e.g. `browser-harness` importable for `browser_exec`, replacing the former `playwright` binary check).
 - Discovery: `tools/schemas.py` calls `discover_builtin_tools()` on import, which imports every module in the `_TOOL_MODULES` list in order; nothing is scanned at startup (v1.0.2; v0.23.1 scanned `tools/*.py` with AST parsing). `scripts/check_tool_discovery.py` (part of `just check`) fails when a module with a top-level `registry.register()` call is missing from the list or a listed module registers nothing. MCP tools (`tools.mcp.manager.discover_mcp_tools()`) and plugin tools (`hermes_cli.plugins.discover_plugins()`) are discovered afterwards.
 - A registration shadowing a tool from a different toolset is rejected unless `override=True`; plugin overrides of built-ins also need `plugins.entries.<plugin_id>.allow_tool_override: true`.

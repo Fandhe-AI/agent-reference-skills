@@ -115,7 +115,7 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 ## Notes
 
 - Not the web-dashboard plugin SDK (`window.__HERMES_PLUGIN_SDK__` with `manifest.json`) and not Python CLI/gateway plugins; only the backend `plugin_api.py` namespace (`/api/plugins/<id>`) is shared with the dashboard SDK.
-- Disk plugins load uncompiled: JSX does not parse, use `jsx()` / `jsxs()` or `React.createElement`. Only `@hermes/plugin-sdk`, `react`, `react/jsx-runtime` resolve. Module evaluation has a 10 s deadline (put waiting inside `register()`).
+- Disk plugins load uncompiled: JSX does not parse, use `jsx()` / `jsxs()` or `React.createElement`. Runtime plugins can import `@hermes/plugin-sdk`, `@hermes/plugin-sdk/status`, `react`, `react/jsx-runtime` and `react/jsx-dev-runtime`; other imports are rejected. For a single status chip: `import { defineStatus } from '@hermes/plugin-sdk/status'` and `export default defineStatus({ id: 'sync', label: 'Connected' })`. Module evaluation has a 10 s deadline (put waiting inside `register()`).
 - Hot reload: the app watches `desktop-plugins/`; if a plugin does not appear use the palette command Reload desktop plugins and `hermes logs gui -f`.
 - Disabled plugins stay disabled; users toggle under Capabilities > Plugins; `defaultEnabled: false` ships an opt-in plugin.
 - Unified package: a `desktop/plugin.js` inside the agent package is copied to `$HERMES_HOME/desktop-plugins/<id>/` with a `.hermes-package.json` marker, refreshed on Rescan / `hermes plugins update` / restart. Develop from a checkout linked into `plugins/`; editing the installed package in place does nothing until refreshed.
@@ -139,7 +139,7 @@ SDK export groups: host, plugin contract types, area constants, area payload typ
 - v1.0.3: an installed unified package (catalog, Git URL, `file://`) is refreshed when any file of its desktop half differs from the copy or its `plugin.yaml` version changed (v1.0.2: when the source `plugin.js` was newer), and something asks (Rescan, install/update, restart). Only the live file watch stays linked-only.
 - v1.0.3: `<SandboxedFrame src="https://app.example.com" siteOrigin />` keeps an `https:` page's own origin (adds `allow-same-origin` to the frame's tokens) for hosted web apps that need their own `localStorage` / IndexedDB; ignored for `data:`, `http:` and an `src` on the app's own origin. Give it only to a site you trust as much as your plugin; older hosts ignore the prop (check `typeof sdk.frameSandboxFor === 'function'`).
 - v1.0.3: new Helpers exports `useActiveComposerClaim` (with the `ComposerFeature` / `ComposerInsertMode` types), `useSurfaceDictation`, `DictationStrip`, `OVERLAY_SURFACE_SELECTOR`, `isEditableTarget`, `isImeComposing`, and `useI18nConfigStatus`; `useI18n` also returns `isLoadingConfig` / `configLoadError`.
-- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/developer-guide/desktop-plugin-sdk (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Two shells: classic and the redesign
 

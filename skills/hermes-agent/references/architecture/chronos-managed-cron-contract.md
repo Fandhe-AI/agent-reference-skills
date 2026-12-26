@@ -53,7 +53,8 @@ The `cron.chronos.*` keys are read from the root Hermes home's `config.yaml` for
 - If `callback_url` or `portal_url` is blank, or there is no Nous login, the built-in ticker is used instead.
 - A `403 invalid_client` on `provision` (the token is a plain `hermes-cli` user login, not the hosted bootstrap session or an `agent:*` client) logs one warning and falls back to the built-in ticker for the rest of the process. A `hermes auth` re-login replaces the bootstrap session and only NAS can re-mint one.
 - Chronos serves single-profile hosts only; with more than one profile the built-in ticker runs and armed one-shots are cancelled.
-- Source: https://hermesagent.com/docs/developer-guide/chronos-managed-cron-contract (v1.0.8, retrieved 2026-12-24; condensed)
+- v1.1.1: the agent keeps no record of what NAS holds; it asks for the full armed list only from a cold provider before reconcile. `GET /api/cron/jobs` only marks external-scheduler jobs (`external_scheduler: true`, single-profile host where the built-in ticker has not run lately) and loads no provider or NAS call.
+- Source: https://hermesagent.com/docs/developer-guide/chronos-managed-cron-contract (v1.0.8, retrieved 2026-12-24; condensed; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 
