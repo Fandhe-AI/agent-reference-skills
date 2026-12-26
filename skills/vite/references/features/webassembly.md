@@ -96,7 +96,7 @@ const mod = await import.source('./example.wasm')
 - Modules are compiled with the JS String Builtins and Imported String Constants proposals enabled, matching the WebAssembly/ES Module Integration loader.
 - Source phase imports (Vite 8.4+, TC39 source phase imports proposal) return the `WebAssembly.Module` and leave instantiation to you, so you can satisfy the module's own imports and instantiate it as many times as needed. The docs state that this will be the recommended alternative to `?init` once TypeScript 7.1 is released as stable.
 - For SSR builds only Node.js compatible runtimes are supported: direct `.wasm` imports, source phase imports, and `.wasm?init` rely on `node:fs`.
-- Source: https://vite.dev/guide/features#webassembly (docs at tag `v8.4.5`, fetched 2026-12-23)
+- Source: https://vite.dev/guide/features#webassembly (docs at tag `v8.4.6`, fetched 2026-12-26)
 
 ## Related
 

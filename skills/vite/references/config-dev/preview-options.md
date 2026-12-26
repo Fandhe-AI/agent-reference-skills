@@ -35,7 +35,7 @@ export default defineConfig({
 
 ## Notes
 
-- Source: https://vite.dev/config/preview-options#preview-headers (docs at tag `v8.4.5`, fetched 2026-12-23)
+- Source: https://vite.dev/config/preview-options#preview-headers (docs at tag `v8.4.6`, fetched 2026-12-26)
 
 ## Related
 

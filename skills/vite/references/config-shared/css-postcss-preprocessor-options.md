@@ -47,8 +47,8 @@ export default defineConfig({
 - Supported pre-processors: `sass` / `scss` (uses `sass-embedded` if installed, otherwise `sass`; `sass-embedded` recommended for performance), `less`, `styl` / `stylus` (only `define` supported, passed as an object).
 - `additionalData`: if it includes actual styles (not just variables), those styles are duplicated in the final bundle. Since the same code is prepended to files in different directories, relative paths do not resolve correctly; use absolute paths or aliases.
 - `css.preprocessorMaxWorkers`: depending on the preprocessor options, Vite may run preprocessors on the main thread even if not set to `0`.
-- `dev.sourcemap`: Experimental (feedback for `dev.sourcemap.css`). In the 8.3.8 docs this option was documented as `css.devSourcemap` (`boolean`, default `false`); the 8.4.5 docs list it as `dev.sourcemap` instead, and the 8.4.5 `vite` package (`dist/node/index.d.ts`) marks `css.devSourcemap` as `@deprecated Use \`dev.sourcemap.css\` instead.`
-- Source: https://vite.dev/config/shared-options#dev-sourcemap (docs at tag `v8.4.5`, fetched 2026-12-23)
+- `dev.sourcemap`: Experimental (feedback for `dev.sourcemap.css`). In the 8.3.8 docs this option was documented as `css.devSourcemap` (`boolean`, default `false`); the 8.4.6 docs list it as `dev.sourcemap` instead, and the 8.4.6 `vite` package (`dist/node/index.d.ts`) marks `css.devSourcemap` as `@deprecated Use \`dev.sourcemap.css\` instead.`
+- Source: https://vite.dev/config/shared-options#dev-sourcemap (docs at tag `v8.4.6`, fetched 2026-12-26)
 
 ## Related
 

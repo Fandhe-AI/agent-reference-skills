@@ -26,7 +26,7 @@ export default defineConfig({
 - Relative base: if the base path is not known in advance, set `"base": "./"` or `"base": ""`. This makes all generated URLs relative to each file.
 - Relative bases require `import.meta` support. For browsers that do not support `import.meta`, use the `legacy` plugin (@vitejs/plugin-legacy).
 - In browser builds using formats such as IIFE or UMD, Vite can use `document.baseURI` as a fallback base when resolving relative asset URLs. An HTML `<base href>` can therefore affect where those URLs resolve; keep the document base under your application's control.
-- Source: https://vite.dev/guide/build#public-base-path (docs at tag `v8.4.5`, fetched 2026-12-23)
+- Source: https://vite.dev/guide/build#public-base-path (docs at tag `v8.4.6`, fetched 2026-12-26)
 - For advanced base path control, see advanced-base-options.md.
 
 ## Related

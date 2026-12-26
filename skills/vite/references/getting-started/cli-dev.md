@@ -41,7 +41,7 @@ vite [root]
 - `--experimentalBundle` is documented as highly experimental.
 - Process locks: `vite`, `vite build`, and `vite preview` create lock files in the `lock` subdirectory of `cacheDir`. If a lock belongs to another running process with the same command, project root, config file, and mode, Vite exits; pass `--bypass-lock` to run another instance.
 - The documented `--configLoader` values are `bundle` and `native`.
-- Source inconsistency: the Vite 8.4.5 `vite` package (`dist/node/index.d.ts`, `dist/node/chunks/node.js`) still accepts `configLoader: "runner"`, but logs a warning that the `runner` loader is deprecated and will be removed in Vite 9; the docs and `--help` no longer list it.
+- Source inconsistency: the Vite 8.4.6 `vite` package (`dist/node/index.d.ts`, `dist/node/chunks/node.js`) still accepts `configLoader: "runner"`, but logs a warning that the `runner` loader is deprecated and will be removed in Vite 9; the docs and `--help` no longer list it.
 
 ## Related
 

@@ -11,8 +11,8 @@ user-invocable: false
 
 # Vite
 
-対象バージョン Vite v8.4.5 (GitHub tag `vitejs/vite` `v8.4.5` = npm latest, published 2026-12-21; fetched 2026-12-23)。v8.4.2 から v8.4.5 の docs 差分（`preview.headers` の既定値・`server.sourcemapIgnoreList` の `ignoreList` 表記・GitHub Pages workflow の Action pin）を反映済み。これ以前に v8.3.8 から 8.4.0〜8.4.2 の docs 差分 12 ファイル（8.4 ブログ・`server.fs.strict: 'extended'`・`addSafeModule`・`environment.manifest`・`--bypass-lock`・Wasm source phase import・`dev.sourcemap` ほか）を反映済み。
-本文の出典は `raw.githubusercontent.com/vitejs/vite/v8.4.5/docs/**`。`main` は使用しない（タグ後の docs 変更が混入するため）。vite.dev のページと `.md` twin は `main` からデプロイされるため、source URL とアンカー実測にのみ使用している。
+対象バージョン Vite v8.4.6 (GitHub tag `vitejs/vite` `v8.4.6` = npm latest, published 2026-12-24; fetched 2026-12-26)。v8.4.5 から v8.4.6 の docs 差分は `guide/migration.md` の Standard Decorators 対応のみで、反映済み。v8.4.2 から v8.4.5 の docs 差分（`preview.headers` の既定値・`server.sourcemapIgnoreList` の `ignoreList` 表記・GitHub Pages workflow の Action pin）を反映済み。これ以前に v8.3.8 から 8.4.0〜8.4.2 の docs 差分 12 ファイル（8.4 ブログ・`server.fs.strict: 'extended'`・`addSafeModule`・`environment.manifest`・`--bypass-lock`・Wasm source phase import・`dev.sourcemap` ほか）を反映済み。
+本文の出典は `raw.githubusercontent.com/vitejs/vite/v8.4.6/docs/**`。`main` は使用しない（タグ後の docs 変更が混入するため）。vite.dev のページと `.md` twin は `main` からデプロイされるため、source URL とアンカー実測にのみ使用している。
 
 ## ディレクトリ構成
 

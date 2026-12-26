@@ -216,7 +216,7 @@ export default function importedChunks(
 - JS chunks list static and dynamic imports (keys mapping to other manifest chunks) and their CSS and asset files.
 - Recommended tag order for a backend generating HTML from an entry: (1) `<link rel="stylesheet">` for each file in the entry chunk's `css` list; (2) recursively follow the entry's `imports` and include a stylesheet link for each imported chunk's `css`; (3) a tag for the entry chunk's `file` (`<script type="module">` for JS, `<link rel="stylesheet">` for CSS); (4) optionally `<link rel="modulepreload">` for each imported JS chunk's `file`, recursively.
 - Experimental `build.chunkImportMap`: the import map is output to `importmap.json` in the output directory; inject the `<script type="importmap">` tag before any `<script type="module">` or `<link rel="modulepreload">` tags.
-- Source: https://vite.dev/guide/backend-integration (docs at tag `v8.4.5`, fetched 2026-12-23)
+- Source: https://vite.dev/guide/backend-integration (docs at tag `v8.4.6`, fetched 2026-12-26)
 - This is the Vite side of the integration. HTTP server frameworks that render the HTML (fastify, hono, go-echo, fandhe-backend) are covered by their own skills.
 
 ## Related

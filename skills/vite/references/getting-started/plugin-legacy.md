@@ -1,5 +1,5 @@
 ---
-source: https://github.com/vitejs/vite/tree/v8.4.5/packages/plugin-legacy
+source: https://github.com/vitejs/vite/tree/v8.4.6/packages/plugin-legacy
 ---
 
 # @vitejs/plugin-legacy
