@@ -7,7 +7,7 @@
 | Effect Integration | Integrates Better Auth with an Effect HTTP server. | [effect.md](./effect.md) |
 | Electron Integration | Integrates Better Auth into Electron desktop apps via the system browser, keeping security boundaries between main and renderer processes, using the `@better-auth/electron` package. | [electron.md](./electron.md) |
 | Elysia Integration | Integrates Better Auth with Elysia, a web framework running on Bun. | [elysia.md](./elysia.md) |
-| Encore Integration | Integrates Better Auth with Encore, a TypeScript framework with automated infrastructure and observability. | [encore.md](./encore.md) |
+| Encore Integration | Integrates Better Auth with the Encore Cloud SDK using Express 5 to handle `/api/auth/*` and protect routes. | [encore.md](./encore.md) |
 | Expo Integration | Enables authentication in Expo (React Native) cross-platform apps via the `@better-auth/expo` plugin. | [expo.md](./expo.md) |
 | Express Integration | Integrates Better Auth with Express.js: handler mounting, CORS, and session retrieval. | [express.md](./express.md) |
 | Fastify Integration | Integrates Better Auth with Fastify: handler mounting, CORS, and session retrieval. | [fastify.md](./fastify.md) |
