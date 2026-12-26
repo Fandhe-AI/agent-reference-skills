@@ -5,7 +5,7 @@ description: >
 user-invocable: false
 ---
 
-対象: TypeScript SDK `inngest` v4.28.1（npm latest、2026-12-18 リリース）／公式ドキュメント https://www.inngest.com/docs-markdown/（取得日 2026-12-24、公式サイトのソース `inngest/website` の `607ee2d69` まで）。2026-10-16 以降の公式差分を commit 単位で照合して反映した（全ページの全文照合ではない。各ページの取得日は Notes を参照）。
+対象: TypeScript SDK `inngest` v4.28.1（npm latest、2026-12-18 リリース）／公式ドキュメント https://www.inngest.com/docs-markdown/（取得日 2026-12-24、公式サイトのソース `inngest/website` の `fd63bca` まで。`607ee2d69` からの `pages/docs` の差分は rollbacks の説明 1 文だけで、2026-12-26 に反映）。2026-10-16 以降の公式差分を commit 単位で照合して反映した（全ページの全文照合ではない。各ページの取得日は Notes を参照）。
 
 未追従: Labs Agents の overview / quick-start 以外（threads / inboxes / models / custom-models / tools / sandboxes / call-tools-from-sandboxes / agent-teams / skills / workers / reliability / observability / reference / reference-sandboxes / recipes）、`labs/ci`（`@inngest/ci`）、`patterns/*`、Python / Go、v3 リファレンス、getting-started。
 

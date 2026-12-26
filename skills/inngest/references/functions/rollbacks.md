@@ -36,6 +36,8 @@ inngest.createFunction(
 - A `.catch()` chained on `step.run(...)` can perform a compensating rollback step, e.g. `step.run("create-row", ...).catch((err) => step.run("rollback-row-creation", ...))`, so partial side effects from a failed step can be undone.
 - Since each `step.run()` call is a separate durable checkpoint, rollback/fallback logic composed this way remains resilient to timeouts and transient errors on each individual attempt.
 - Non-critical steps can simply be given an empty `.catch()` to ignore their failure without affecting the rest of the function.
+- In a TypeScript `catch` block that compensates for a failed step, rethrowing the error leaves the function failed after compensation, while returning instead ends it as successful. With neither, the function continues past the `catch` block.
+- Source: https://www.inngest.com/docs-markdown/durable-execution/guides-and-advanced/error-handling/rollbacks (retrieved 2026-12-26; used for the rethrow / return behavior only)
 
 ## Related
 
