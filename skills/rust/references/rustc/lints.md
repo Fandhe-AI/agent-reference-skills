@@ -94,14 +94,18 @@ rustc -W help
 
 `let_underscore_drop_guard` (deny-by-default, new in 1.101) lints `let _ = expr;` or `_ = expr` that ignores a `DropGuard`, which runs its closure immediately.
 
+Adapted (not in the official docs): wrapped in `fn main`, which rustdoc adds implicitly to the official doctest.
+
 ```rust,compile_fail
 use std::mem::DropGuard;
 
-// The closure runs immediately instead of at the end of the scope,
-// which is probably not intended.
-let _ = DropGuard::new((), |_| {
-    println!("cleaning up");
-});
+fn main() {
+    // The closure runs immediately instead of at the end of the scope,
+    // which is probably not intended.
+    let _ = DropGuard::new((), |_| {
+        println!("cleaning up");
+    });
+}
 ```
 
 If you want to extend the expression's lifetime to the end of the scope, assign an underscore-prefixed name (such as `_foo`) to the expression.
@@ -112,6 +116,7 @@ If you want to extend the expression's lifetime to the end of the scope, assign 
 - `--cap-lints allow` is commonly used in dependencies to suppress all warnings from third-party crates.
 - `--force-warn` cannot be set via source attributes; only via CLI.
 - `#[expect]` is useful for documenting intentionally suppressed lints and detecting when a lint no longer fires.
+- The `let_underscore_drop_guard` example is adapted from the lint documentation by adding `fn main`.
 
 - Source: https://github.com/rust-lang/rust/blob/1.101.0/compiler/rustc_lint/src/let_underscore.rs; https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md
 

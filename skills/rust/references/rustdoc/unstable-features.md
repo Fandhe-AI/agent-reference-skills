@@ -132,6 +132,7 @@ Makes methods implemented through wrapper types (e.g., `Pin<&mut T>`) appear in 
 - All `-Z unstable-options` features require a nightly compiler.
 - Unstable attributes require the corresponding `#![feature(...)]` declaration.
 - These features may change or be removed in any nightly release.
+- Source: https://doc.rust-lang.org/rustdoc/unstable-features.html (pinned: https://raw.githubusercontent.com/rust-lang/rust/1.101.0/src/doc/rustdoc/src/unstable-features.md, retrieved 2026-12-26)
 
 ## Related
 

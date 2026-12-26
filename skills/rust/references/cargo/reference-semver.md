@@ -166,6 +166,10 @@ fn main() {
 - Document your MSRV with `rust-version` in `Cargo.toml`.
 - The "semver trick" — for a point release that breaks a type: publish the old version re-exporting the new type — allows both versions to coexist.
 
+## Notes
+
+- Source: https://doc.rust-lang.org/cargo/reference/semver.html#repr-align-add (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/semver.md, cargo@6b5fa47, retrieved 2026-12-26)
+
 ## Related
 
 - [reference-specifying-dependencies.md](./reference-specifying-dependencies.md)

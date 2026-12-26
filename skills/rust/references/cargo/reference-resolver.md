@@ -172,6 +172,7 @@ global-min-publish-age = "7 days" # The time span allowed for registry packages 
 ```
 
 `min-publish-age` accepts an integer followed by "seconds", "minutes", "hours", "days", "weeks", or "months", or `"0"` to allow all packages (default `"0"`). It can be overridden per registry with `registries.<name>.min-publish-age`. See reference-config.md.
+- Source: https://doc.rust-lang.org/cargo/reference/resolver.html#resolver-versions (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/resolver.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ## Related
 

@@ -234,6 +234,7 @@ token = "…"
 - `resolver.incompatible-publish-age` (`allow` \| `deny`, default `deny`; env `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE`), `registries.<name>.min-publish-age` (env `CARGO_REGISTRIES_<name>_MIN_PUBLISH_AGE`) and `registry.global-min-publish-age` (default `"0"`; env `CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE`) control which recently published versions the resolver ignores; see reference-resolver.md. Registries that do not support `pubtime` ignore `min-publish-age`.
 - Source: https://doc.rust-lang.org/cargo/reference/config.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/config.md, cargo@6b5fa47, retrieved 2026-12-26)
 - `CARGO_ENCODED_RUSTFLAGS` uses the `0x1f` (ASCII unit separator) delimiter instead of spaces — useful when flags may contain spaces.
+- Source (git CLI default, 1.101): https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (Compatibility Notes)
 
 ## Related
 

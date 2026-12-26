@@ -96,6 +96,10 @@ Utilities for interoperating with C and other native code.
 | `std::ffi` | `CStr` / `CString` for C strings (`CStr::display`, 1.101+); `OsStr` / `OsString` for OS strings | https://doc.rust-lang.org/std/ffi/ |
 | `std::os::raw` | C-compatible primitive type aliases (`c_int`, `c_char`, `c_void`, …) | https://doc.rust-lang.org/std/os/raw/ |
 
+## Notes
+
+- Source (1.101 additions): https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md ("Stabilized APIs" of Version 1.101.0)
+
 ## Related
 
 - [overview.md](./overview.md)

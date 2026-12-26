@@ -124,27 +124,6 @@ The default profile can be changed with the `build.profile` config (`cargo insta
 - `lto = true` ("fat" LTO) produces smaller, faster binaries at the cost of much longer link times.
 - For generics-heavy code, `opt-level = 1` for dependencies may be better than 0 (improves sharing of generic instantiations).
 - String-based debug values (`"none"`, `"limited"`, `"full"`) require Rust 1.71+.
-
-## Common Recipes
-
-Faster test compilation with optimized dependencies:
-
-```toml
-[profile.dev.package."*"]
-opt-level = 2
-```
-
-Minimal release binary size:
-
-```toml
-[profile.release]
-opt-level = "z"
-lto = true
-codegen-units = 1
-strip = "symbols"
-panic = "abort"
-```
-
 - Source: https://doc.rust-lang.org/cargo/reference/profiles.html#trim-paths (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/profiles.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ### Trim Paths
@@ -176,6 +155,26 @@ debug = true
 trim-paths = "object"
 split-debuginfo = "packed"
 strip = "debuginfo"
+```
+
+## Common Recipes
+
+Faster test compilation with optimized dependencies:
+
+```toml
+[profile.dev.package."*"]
+opt-level = 2
+```
+
+Minimal release binary size:
+
+```toml
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
 ```
 
 ## Related

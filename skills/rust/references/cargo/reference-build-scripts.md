@@ -185,6 +185,7 @@ cc = "1.0"
 - Use `cargo::rustc-check-cfg` for every custom cfg to avoid the `unexpected_cfgs` lint (required since Rust 1.80).
 - Do NOT use `cfg!()` or `#[cfg()]` in build scripts — they check the **host**, not the target. Use `CARGO_CFG_*` env vars instead.
 - Build script output is invisible by default; use `cargo build -vv` to see it.
+- Source: https://doc.rust-lang.org/cargo/reference/environment-variables.html#environment-variables-cargo-sets-for-build-scripts (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/environment-variables.md, cargo@6b5fa47, retrieved 2026-12-26)
 
 ## Related
 

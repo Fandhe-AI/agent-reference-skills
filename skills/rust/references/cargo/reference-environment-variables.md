@@ -161,6 +161,7 @@ Cargo sets these so tests and examples can find shared libraries:
 - Rust 1.101 stops `OUT_DIR` from leaking into `cargo run` (it had leaked since 1.77.0).
 - Rust 1.100 added `CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE` (see `resolver.incompatible-publish-age`), `CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE` and `CARGO_REGISTRIES_<name>_MIN_PUBLISH_AGE` to the Cargo environment variable reference.
 - Source: https://doc.rust-lang.org/cargo/reference/environment-variables.html (pinned: https://raw.githubusercontent.com/rust-lang/cargo/6b5fa4792519f6f5da5af5cc67d7f00ae8170532/doc/book/src/reference/environment-variables.md, cargo@6b5fa47, retrieved 2026-12-26)
+- Source (`OUT_DIR` and `cargo run`, 1.101): https://github.com/rust-lang/rust/blob/1.101.0/RELEASES.md (Compatibility Notes)
 
 ## Related
 
