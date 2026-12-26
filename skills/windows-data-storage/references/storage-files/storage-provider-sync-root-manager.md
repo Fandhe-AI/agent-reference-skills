@@ -51,6 +51,7 @@ StorageProviderSyncRootManager.Unregister(info.Id);
 | `StorageProviderSyncRootInfo.AllowPinning` | `bool` | Enables the "Always keep on this device" / pin-offline UI for items under the root. |
 | `StorageProviderSyncRootInfo.ShowSiblingsAsGroup` | `bool` | Groups sibling sync roots together under one entry in File Explorer's nav pane. |
 | `StorageProviderSyncRootInfo.RecycleBinUri` | `Uri` | URI of the provider's own cloud recycle bin. |
+| `StorageProviderSyncRootInfo.ShowSystemDeleteConfirmation` | `bool` | Experimental. Whether Windows shows its delete confirmation dialog for deletes in the sync root (default `true`). Set before `Register`. |
 
 ## Notes
 
@@ -58,6 +59,8 @@ StorageProviderSyncRootManager.Unregister(info.Id);
 - The registered provider must also implement placeholder I/O callbacks via the Cloud Filter API (`CfRegisterSyncRoot` family, Win32) or the higher-level `CldApi`/`Windows.Storage.Provider` callback interfaces (`IStorageProviderItemPropertySource`, etc.) to actually hydrate/dehydrate file content — `StorageProviderSyncRootManager` only handles the registration/metadata side.
 - `StorageFile`/`StorageFolder`'s `IsAvailable` property (see StorageFile) reflects whether a placeholder under a registered sync root is locally available or needs to be downloaded.
 - Several sibling types in `Windows.Storage.Provider` (`StorageProviderError`, `StorageProviderStatus`, `IStorageProviderHandlerFactory`, `IStorageProviderStatusSource`) are documented as superseded — prefer `StorageProviderStatusUI`/`IStorageProviderStatusUISource` and related "UI" types for status/flyout scenarios.
+- `ShowSystemDeleteConfirmation` is marked `ExperimentalAttribute` with prerelease information that may change; it requires Windows 11, version 26H1 (10.0.28000.0), so check `ApiInformation.IsPropertyPresent` before setting it. Set it to `false` if your provider shows its own delete confirmation experience; the provider is then responsible for any confirmation, undo, restore, or recovery experience. It does not change how items are deleted, synchronized, restored, or recycled.
+- Source: https://learn.microsoft.com/en-us/uwp/api/windows.storage.provider.storageprovidersyncrootinfo.showsystemdeleteconfirmation (retrieved 2026-12-26; only the `ShowSystemDeleteConfirmation` entry was checked on this date)
 
 ## Related
 

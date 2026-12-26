@@ -130,6 +130,6 @@ skills/windows-data-storage/
 | 動作する実装例を見たい | samples | [samples/README.md](samples/README.md) |
 | NuGet パッケージの導入コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
 
-出典: learn.microsoft.com (en-us) Windows apps docs、2026-10-16 取得（再取得分は 2026-12-23: `windows-app-sdk-save-picker.md`、`windows-app-sdk-file-management.md`、`windows-app-sdk-pickers.md`（API reference の出典は 2026-11-14）、`scripts/install.md` の `winsqlite3.dll` の節。EF Core と Microsoft.Data.Sqlite が必要とする .NET の版は 2026-12-24 に確認）。2026-12-23 に windows-dev-docs `9faccce` までの差分を確認。
+出典: learn.microsoft.com (en-us) Windows apps docs、2026-10-16 取得（再取得分は 2026-12-23: `windows-app-sdk-save-picker.md`、`windows-app-sdk-file-management.md`、`windows-app-sdk-pickers.md`（API reference の出典は 2026-11-14）、`scripts/install.md` の `winsqlite3.dll` の節。2026-12-26 は `storage-provider-sync-root-manager.md` の `ShowSystemDeleteConfirmation` だけを追記。EF Core と Microsoft.Data.Sqlite が必要とする .NET の版は 2026-12-24 に確認）。2026-12-23 に windows-dev-docs `9faccce` までの差分を確認。
 
 このスキルは Windows App SDK / WinRT のファイル・設定・データ保存 API のみを扱う。コントロール UI は windows-winui-controls、ライフサイクル・ウィンドウ・通知は windows-app-sdk が担当し、いずれもここでは扱わない。共有業務データの認証付きサービス層（ID / API 呼び出し）もこのスキルの範囲外。
