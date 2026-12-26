@@ -81,6 +81,7 @@ Kubb always refuses these files, even with `read: true`:
 ## Notes
 
 - Migration (5.20 → 5.40): `security` was added in 5.29.0 (#4842). `kubb studio --allow-file-refs` was removed in the same release; use `security: { read: { allow: [...] } }` instead (changelog v5.29.0)
+- No Kubb Studio permission can change the `security` option (see [permissions](./permissions.md)).
 - Source inconsistency: for `net.allow`, the official page also lists an IP address, while the doc comment of `SecurityNet` in `packages/core/src/harness/types.ts` at `kubb@5.43.0` lists only `host`, `*.host` and `host:port`.
 - Source: https://kubb.dev/docs/5.x/reference/security (`docs/5.x/reference/security.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
