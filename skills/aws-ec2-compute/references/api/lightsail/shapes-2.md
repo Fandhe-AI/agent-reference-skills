@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json
 ---
 
 # Amazon Lightsail data types (lightsail) (part 2/3)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `lightsail`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json#L21836-L21846 (shape `RelationalDatabaseEngine`, lines 21836-21846 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json#L21848-L21858 (shape `RelationalDatabaseEngine`, lines 21848-21858 of the model file, verbatim):
 
 ```json
     "com.amazonaws.lightsail#RelationalDatabaseEngine": {
@@ -242,6 +242,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 | `fromInstanceName` | string | no | pattern `^\w[\w\-]*\w$` | The unique name of the source instance from which the disk (system volume) snapshot was created. |
 | `fromInstanceArn` | string | no | pattern `\S` | The Amazon Resource Name (ARN) of the source instance from which the disk (system volume) snapshot was created. |
 | `isFromAutoSnapshot` | boolean | no |  | A Boolean value indicating whether the snapshot was created from an automatic snapshot. |
+| `fullSnapshotSizeInBytes` | long | no |  | The full size of the disk snapshot, in bytes. This is the total amount of data stored for the snapshot, including the data that it references from earlier snapshots of the same disk.<br>Important:<br>This is not the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.<br>This value is not returned while the snapshot is being created. |
 
 ### Domain
 
@@ -442,6 +443,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 | `fromBundleId` | string | no |  | The bundle ID from which you created the snapshot (`micro_x_x`). |
 | `isFromAutoSnapshot` | boolean | no |  | A Boolean value indicating whether the snapshot was created from an automatic snapshot. |
 | `sizeInGb` | integer | no |  | The size in GB of the SSD. |
+| `fullSnapshotSizeInBytes` | long | no |  | The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots of the same disk.<br>Important:<br>This is not the incremental size of the snapshot. This is the full snapshot size and represents the size of all the blocks that were written to the source volume at the time the snapshot was created.<br>This value is not returned while the snapshot is being created. |
 
 ### KeyPair
 
@@ -1456,7 +1458,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Deprecated: members of the data type `Disk`: `attachmentState` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message); `gbInUse` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
 
 ## Related

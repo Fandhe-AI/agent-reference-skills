@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json
 ---
 
 # Amazon Lightsail data types (lightsail) (part 1/3)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `lightsail`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json#L602-L612 (shape `AppCategory`, lines 602-612 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json#L602-L612 (shape `AppCategory`, lines 602-612 of the model file, verbatim):
 
 ```json
     "com.amazonaws.lightsail#AppCategory": {
@@ -469,7 +469,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `image` | string | no |  | The name of the image used for the container.<br>Container images sourced from your Lightsail container service, that are registered and stored on your service, start with a colon (`:`). For example, if your container service name is `container-service-1`, the container image label is `mystaticsite`, and you want to use the third (`3`) version of the registered container image, then you should specify `:container-service-1.mystaticsite.3`. To use the latest version of a container image, specify `latest` instead of a version number (for example, `:container-service-1.mystaticsite.latest`). Lightsail will automatically use the highest numbered version of the registered container image.<br>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, `nginx:latest` or `nginx`. |
+| `image` | string | no |  | The name of the image used for the container.<br>Container images sourced from your Lightsail container service, that are registered and stored on your service, start with a colon (`:`). For example, if your container service name is `container-service-1`, the container image label is `mystaticsite`, and you want to use the third (`3`) version of the registered container image, then you should specify `:container-service-1.mystaticsite.3`. To use the latest version of a container image, specify `latest` instead of a version number (for example, `:container-service-1.mystaticsite.latest`). Lightsail will automatically use the highest numbered version of the registered container image.<br>Container images sourced from a public registry like Docker Hub don't start with a colon. For example, `nginx:latest` or `nginx`.<br>Important:<br>The container image must be built for the `linux/amd64` platform, because Amazon Lightsail container services run on the `x86_64` architecture. An image built for another platform fails to start, and the deployment fails. |
 | `command` | list<string> | no |  | The launch command for the container. |
 | `environment` | map<string, string> | no |  | The environment variables of the container. |
 | `ports` | map<string, [ContainerServiceProtocol](shapes-1.md#containerserviceprotocol)> | no |  | The open firewall ports of the container. |
@@ -1449,7 +1449,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/lightsail/service/2016-11-28/lightsail-2016-11-28.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Deprecated: members of the data type `DomainEntry`: `options` is marked deprecated in the Smithy model (`smithy.api#deprecated`, no message).
 
 ## Related

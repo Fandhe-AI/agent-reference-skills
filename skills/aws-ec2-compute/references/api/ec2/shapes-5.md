@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud data types (ec2) (part 5/15)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `ec2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L83804-L83814 (shape `ImageBlockPublicAccessDisabledState`, lines 83804-83814 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json#L83804-L83814 (shape `ImageBlockPublicAccessDisabledState`, lines 83804-83814 of the model file, verbatim):
 
 ```json
     "com.amazonaws.ec2#ImageBlockPublicAccessDisabledState": {
@@ -1477,10 +1477,56 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 | `r8gb.metal-48xl` |  |
 | `m9gd.medium` |  |
 | `trn2u.48xlarge` |  |
+| `t9g.nano` |  |
+| `t9g.micro` |  |
+| `t9g.small` |  |
+| `t9g.medium` |  |
+| `g7.metal` |  |
+| `trn3.48xlarge` |  |
+| `i9g.large` |  |
+| `i9g.xlarge` |  |
+| `i9g.2xlarge` |  |
+| `i9g.4xlarge` |  |
+| `i9g.8xlarge` |  |
+| `i9g.12xlarge` |  |
+| `i9g.16xlarge` |  |
+| `i9g.24xlarge` |  |
+| `i9g.48xlarge` |  |
+| `i9g.metal-48xl` |  |
+| `i9ge.large` |  |
+| `i9ge.xlarge` |  |
+| `i9ge.2xlarge` |  |
+| `i9ge.3xlarge` |  |
+| `i9ge.6xlarge` |  |
+| `i9ge.12xlarge` |  |
+| `i9ge.18xlarge` |  |
+| `i9ge.24xlarge` |  |
+| `i9ge.48xlarge` |  |
+| `i9ge.metal-48xl` |  |
+| `x9g.medium` |  |
+| `x9g.large` |  |
+| `x9g.xlarge` |  |
+| `x9g.2xlarge` |  |
+| `x9g.4xlarge` |  |
+| `x9g.12xlarge` |  |
+| `x9g.24xlarge` |  |
+| `x9g.48xlarge` |  |
+| `x9g.metal-48xl` |  |
+| `x9gd.medium` |  |
+| `x9gd.large` |  |
+| `x9gd.xlarge` |  |
+| `x9gd.2xlarge` |  |
+| `x9gd.4xlarge` |  |
+| `x9gd.12xlarge` |  |
+| `x9gd.24xlarge` |  |
+| `x9gd.48xlarge` |  |
+| `x9gd.metal-48xl` |  |
+| `p7-verarubin.88xlarge` |  |
+| `p7-rubin.48xlarge` |  |
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 
 ## Related
 

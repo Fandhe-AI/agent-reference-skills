@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json
 ---
 
 # Amazon Elastic Compute Cloud operations (ec2) (part 18/19)
@@ -35,7 +35,7 @@ Request (`ReplaceNetworkAclEntryRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ReplaceNetworkAclEntry`, lines 129291-129306 of the model file, verbatim): To replace a network ACL entry
+Example from the model (`smithy.api#examples` of `ReplaceNetworkAclEntry`, lines 129567-129582 of the model file, verbatim): To replace a network ACL entry
 
 ```json
           {
@@ -89,7 +89,7 @@ Request (`ReplaceRouteRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ReplaceRoute`, lines 129560-129568 of the model file, verbatim): To replace a route
+Example from the model (`smithy.api#examples` of `ReplaceRoute`, lines 129836-129844 of the model file, verbatim): To replace a route
 
 ```json
           {
@@ -126,7 +126,7 @@ Response (`ReplaceRouteTableAssociationResult`):
 | `NewAssociationId` | string |  | The ID of the new association. |
 | `AssociationState` | [RouteTableAssociationState](shapes-9.md#routetableassociationstate) |  | The state of the association. |
 
-Example from the model (`smithy.api#examples` of `ReplaceRouteTableAssociation`, lines 129721-129731 of the model file, verbatim): To replace the route table associated with a subnet
+Example from the model (`smithy.api#examples` of `ReplaceRouteTableAssociation`, lines 129997-130007 of the model file, verbatim): To replace the route table associated with a subnet
 
 ```json
           {
@@ -232,7 +232,7 @@ Response (`RequestSpotFleetResponse`):
 |---|---|---|---|
 | `SpotFleetRequestId` | string |  | The ID of the Spot Fleet request. |
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130490-130519 of the model file, verbatim): To request a Spot fleet in the subnet with the lowest price
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130766-130795 of the model file, verbatim): To request a Spot fleet in the subnet with the lowest price
 
 ```json
           {
@@ -267,7 +267,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 13049
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130520-130551 of the model file, verbatim): To request a Spot fleet in the Availability Zone with the lowest price
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130796-130827 of the model file, verbatim): To request a Spot fleet in the Availability Zone with the lowest price
 
 ```json
           {
@@ -304,7 +304,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 13052
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130552-130585 of the model file, verbatim): To launch Spot instances in a subnet and assign them public IP addresses
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130828-130861 of the model file, verbatim): To launch Spot instances in a subnet and assign them public IP addresses
 
 ```json
           {
@@ -343,7 +343,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 13055
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130586-130617 of the model file, verbatim): To request a Spot fleet using the diversified allocation strategy
+Example from the model (`smithy.api#examples` of `RequestSpotFleet`, lines 130862-130893 of the model file, verbatim): To request a Spot fleet using the diversified allocation strategy
 
 ```json
           {
@@ -412,7 +412,7 @@ Response (`RequestSpotInstancesResult`):
 |---|---|---|---|
 | `SpotInstanceRequests` | list<[SpotInstanceRequest](shapes-14.md#spotinstancerequest)> |  | The Spot Instance requests. |
 
-Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 130676-130698 of the model file, verbatim): To create a one-time Spot Instance request
+Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 130952-130974 of the model file, verbatim): To create a one-time Spot Instance request
 
 ```json
           {
@@ -440,7 +440,7 @@ Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 1
           },
 ```
 
-Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 130699-130718 of the model file, verbatim): To create a one-time Spot Instance request
+Example from the model (`smithy.api#examples` of `RequestSpotInstances`, lines 130975-130994 of the model file, verbatim): To create a one-time Spot Instance request
 
 ```json
           {
@@ -547,7 +547,7 @@ Request (`ResetImageAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ResetImageAttribute`, lines 132337-132345 of the model file, verbatim): To reset the launchPermission attribute
+Example from the model (`smithy.api#examples` of `ResetImageAttribute`, lines 132613-132621 of the model file, verbatim): To reset the launchPermission attribute
 
 ```json
           {
@@ -579,7 +579,7 @@ Request (`ResetInstanceAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ResetInstanceAttribute`, lines 132404-132412 of the model file, verbatim): To reset the sourceDestCheck attribute
+Example from the model (`smithy.api#examples` of `ResetInstanceAttribute`, lines 132680-132688 of the model file, verbatim): To reset the sourceDestCheck attribute
 
 ```json
           {
@@ -629,7 +629,7 @@ Request (`ResetSnapshotAttributeRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `ResetSnapshotAttribute`, lines 132576-132584 of the model file, verbatim): To reset a snapshot attribute
+Example from the model (`smithy.api#examples` of `ResetSnapshotAttribute`, lines 132852-132860 of the model file, verbatim): To reset a snapshot attribute
 
 ```json
           {
@@ -941,7 +941,7 @@ Response (`Reservation`):
 | `Groups` | list<[GroupIdentifier](shapes-3.md#groupidentifier)> |  | Not supported. |
 | `Instances` | list<[Instance](shapes-14.md#instance)> |  | The instances. |
 
-Example from the model (`smithy.api#examples` of `RunInstances`, lines 136282-136316 of the model file, verbatim): To launch an instance
+Example from the model (`smithy.api#examples` of `RunInstances`, lines 136558-136592 of the model file, verbatim): To launch an instance
 
 ```json
           {
@@ -1147,7 +1147,7 @@ Response (`StartInstancesResult`):
 |---|---|---|---|
 | `StartingInstances` | list<[InstanceStateChange](shapes-4.md#instancestatechange)> |  | Information about the started instances. |
 
-Example from the model (`smithy.api#examples` of `StartInstances`, lines 143649-143672 of the model file, verbatim): To start a stopped EC2 instance
+Example from the model (`smithy.api#examples` of `StartInstances`, lines 143925-143948 of the model file, verbatim): To start a stopped EC2 instance
 
 ```json
           {
@@ -1270,7 +1270,7 @@ Response (`StopInstancesResult`):
 |---|---|---|---|
 | `StoppingInstances` | list<[InstanceStateChange](shapes-4.md#instancestatechange)> |  | Information about the stopped instances. |
 
-Example from the model (`smithy.api#examples` of `StopInstances`, lines 144113-144136 of the model file, verbatim): To stop a running EC2 instance
+Example from the model (`smithy.api#examples` of `StopInstances`, lines 144389-144412 of the model file, verbatim): To stop a running EC2 instance
 
 ```json
           {
@@ -1347,7 +1347,7 @@ Response (`TerminateInstancesResult`):
 |---|---|---|---|
 | `TerminatingInstances` | list<[InstanceStateChange](shapes-4.md#instancestatechange)> |  | Information about the terminated instances. |
 
-Example from the model (`smithy.api#examples` of `TerminateInstances`, lines 146061-146084 of the model file, verbatim): To terminate an EC2 instance
+Example from the model (`smithy.api#examples` of `TerminateInstances`, lines 146337-146360 of the model file, verbatim): To terminate an EC2 instance
 
 ```json
           {
@@ -1418,7 +1418,7 @@ Request (`UnassignPrivateIpAddressesRequest`):
 
 Response: none
 
-Example from the model (`smithy.api#examples` of `UnassignPrivateIpAddresses`, lines 151343-151352 of the model file, verbatim): To unassign a secondary private IP address from a network interface
+Example from the model (`smithy.api#examples` of `UnassignPrivateIpAddresses`, lines 151619-151628 of the model file, verbatim): To unassign a secondary private IP address from a network interface
 
 ```json
           {
@@ -1459,16 +1459,16 @@ Response (`UnassignPrivateNatGatewayAddressResult`):
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/ec2/service/2016-11-15/ec2-2016-11-15.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: input members of the operation `ReportInstanceStatus`: `Description` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This member has been deprecated").
 - Deprecated: input members of the operation `RequestSpotInstances`: the model description of `BlockDurationMinutes` says "Deprecated.".
 - Deprecated: the model description of the operation `RestoreAddressToClassic` says "This action is deprecated.".
 - Deprecated: input members of the operation `RunInstances`: `ElasticGpuSpecification` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Specifying Elastic Graphics accelerators is no longer supported on the RunInstances API.", since "2024-01-08"); `ElasticInferenceAccelerators` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "Specifying Elastic Inference accelerators is no longer supported on the RunInstances API.", since "2024-01-08").
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html (Service Authorization Reference, retrieved 2026-12-26 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
 - Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `RestoreAddressToClassic`: `ec2:RestoreAddressToClassic` (linked to https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RestoreAddressToClassic.html).
-- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://github.com/boto/botocore/blob/93adfcc4416bbc214dd719b54710844bd8b16394/botocore/data/ec2/2016-11-15/service-2.json (botocore 1.45.8: tag object `8b3527426eb0010989a84c5932a38b68700aa79c`, commit `93adfcc4416bbc214dd719b54710844bd8b16394`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/ec2/index.html (AWS CLI v2 command reference 2.44.8, retrieved 2026-12-26). CLI commands are shown only when the reference lists them.
 
 ## Related
 
