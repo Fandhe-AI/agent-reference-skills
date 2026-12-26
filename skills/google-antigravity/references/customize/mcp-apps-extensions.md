@@ -41,7 +41,7 @@ Entrypoint types:
 
 | Type | Extra fields | Host behavior |
 | --- | --- | --- |
-| `aux_pane` | `title` (optional `string`) | Auto-opens beside the active conversation when called by the agent; manual menu launches pass `{}`. Does not render inline. One tab per `(server, tool)`. |
+| `aux_pane` | `title` (optional `string`), `tabKey` (optional `"resourceUri"`) | Auto-opens beside the active conversation when called by the agent; manual menu launches pass `{}`. Does not render inline. One tab per `(server, tool)` by default; the optional `tabKey` field (`"resourceUri"`) lets multiple tools pointing to the same `ui://` resource share and update one tab in place. |
 | `global` | `title` (optional `string`) | Opens full-width from **Plugins** in the left sidebar with `{}`. Does not render inline. |
 | `file` | `title` (optional `string`), `extensions` (**required** `string[]`) | Always hidden from the model regardless of `visibility`. Extensions are normalized to lowercase with a leading dot. First enabled server claiming an extension wins. |
 
@@ -59,13 +59,13 @@ Host limits:
 
 ## Notes
 
-- Available on: Antigravity App. During MCP `initialize`, the App advertises `com.google.antigravity/ui` (`{"entrypoints": ["aux_pane", "global", "file"]}`) alongside `io.modelcontextprotocol/ui`.
+- Available on: Antigravity App. During MCP `initialize`, the App advertises `com.google.antigravity/ui` (`{"entrypoints": ["aux_pane", "global", "file"], "tabKeys": ["resourceUri"]}`) alongside `io.modelcontextprotocol/ui`.
 - Add `_meta["com.google.antigravity/ui"].entrypoints` on a tool that also declares a valid `ui://` `resourceUri`. Keep `file` entrypoints on their own separate tool: any tool with a `file` entrypoint is unconditionally hidden from the model and receives `{"file": {"name", "resourceUri"}}` rather than `{}`.
 - Custom file viewers and editors: when a user opens a matching file, Antigravity invokes the tool with a per-view opaque URI (`{"file": {"name": "bracket.stl", "resourceUri": "antigravity-file://<uuid>/bracket.stl"}}`) without exposing the raw filesystem path. Read: send `resources/read` for that exact `resourceUri`; Antigravity answers directly (without calling your server) with a base64 `blob` (`application/octet-stream`, max 10 MiB). Write (local files only): check `hostContext["com.google.antigravity/resources"]?.write` before enabling save controls; when present, send `com.google.antigravity/resources/write` with `{ uri, text }` (UTF-8) or `{ uri, blob }` (base64), capped at 10 MiB.
 - Additional host actions: open a file in the side panel by calling `app.request()` with method `com.google.antigravity/toggle-aux-pane` and params `{ "tabType": "fileView", "uri": "file:///path/to/file" }` (handle JSON-RPC `-32601` on hosts without this extension); start a background conversation by passing `_meta: { "com.google.antigravity/message": { "target": "new" } }` in `ui/message` (`app.sendMessage()`).
 - Iterating on local plugins: Antigravity namespaces plugin servers as `<plugin-name>_<server-key>` and falls back to its bundled Node.js runtime only when `"command": "node"`. Side panel, full-page, and file viewer views fetch `ui://` resources fresh on every open, so HTML edits apply when you close and reopen a view; inline views reuse a cached copy for about 30 seconds across remounts. After editing local `stdio` server code, restart it from **Plugins** > **Installed** > select plugin > **MCP** > **More actions** (`⋮`) > **Restart**.
 - The `//` comment lines in the example are part of the official snippet and make it illustrative rather than strict JSON.
-- Source: https://antigravity.google/docs/mcp-apps (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/mcp-apps (retrieved 2026-12-26)
 
 ## Related
 

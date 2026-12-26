@@ -64,6 +64,11 @@ Press ←/→ to switch between views.
 
 - Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web. Git source control (status, diffs, staging, discarding, committing, and pushing) also works in projects connected to GitHub repositories in Remote Agents from the Antigravity App and `antigravity.google.com`.
 
+### Antigravity Mobile
+
+- Tap **Review Changes** on a turn summary card to inspect the unified diff of files the agent modified, in both Remote Agents and Remote Control sessions. Phones open a dedicated diff sheet; Android foldables and tablets, iPhone Duo, and iPad show a two-pane split inspector.
+- To request follow-up edits, select a message passage and tap **Quote**, or send a prompt. Inline diff line comments and Git stage, commit, and push actions are available when you open the synced conversation in the desktop App or the CLI (`/diff`).
+
 ### Antigravity App: open the Review pane
 
 - In the **Overview** panel, click **Review**. If the panel is hidden, click **Toggle Overview Panel** at the top right of the conversation, or press Cmd + Option + O on macOS or Ctrl + Alt + O on Windows and Linux.
@@ -95,7 +100,7 @@ Press ←/→ to switch between views.
 
 - Type `/diff` in the prompt box and press Enter. The viewer opens in the **All Changes** view. Select a file and press Enter to open its diff, and press Esc to go back.
 - To give the agent feedback, open a file's diff, move the cursor to a line, press C, type your comment, and press Enter. When you exit `/diff` with unsent comments, the **Unsent Comments** screen appears: press Y to send the comments to the agent as your next prompt, or N to exit without sending them.
-- Source: https://antigravity.google/docs/review-changes (retrieved 2026-12-23)
+- Source: https://antigravity.google/docs/review-changes (retrieved 2026-12-26)
 
 ## Related
 

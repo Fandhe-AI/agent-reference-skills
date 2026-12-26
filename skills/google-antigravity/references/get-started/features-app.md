@@ -24,6 +24,10 @@ With a personal Google Account, switch between the **Knowledge Work** layout (fo
 
 The left sidebar groups conversations by status, supports pinning workspaces and conversations, and includes an inline **Plugins** section. Open **Customize Sidebar** to configure **Auto Pin**, sorting, activity filters, and optional badges such as **Pull Requests**. To reorder a focused sidebar row, press Option + Shift + ↑ / ↓ (macOS) or Alt + Shift + ↑ / ↓ (Windows and Linux).
 
+- **Conversation navigator**: in multi-turn conversations, a navigator rail displays turn groups with AI-generated chapter titles so you can jump between sections; after scrolling down, click **Scroll to Top** to return to the start.
+- **Conversation-only revert**: when reverting to an earlier turn, you can revert only the conversation history and keep your workspace file edits.
+- **Prompt deep links**: open the app with a pre-filled prompt using `antigravity://open?prompt=<text>`.
+
 ### Conversations outside of projects
 
 Start quick, one-off conversations outside of any project. These sessions run in a local scratch folder. They have their own settings and permissions in addition to inheriting from global permissions.

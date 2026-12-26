@@ -91,10 +91,10 @@ agy conversations compact --delete-backups 0f6f107f-c720-4c9a-8e12-7d4b1f9a2c08 
 
 | Flag / Argument | Default | Description |
 | --- | --- | --- |
-| `--older-than <duration>` | — | Match conversations older than the specified duration (for example, `30d`, `2w`, `24h`). |
+| `--older-than <duration>` | — | Match conversations older than the specified duration (for example, `30d`, `2w`, `24h`). Supports `d` (days), `w` (weeks), and standard duration units (`h`, `m`, `s`). Evaluated against the latest modification time across a main conversation and its subagents. |
 | `--keep-recent <N>` | `0` | Always keep the `<N>` most recently modified main conversations (and their subagents), even if they match other filters. |
-| `--min-size <size>` | — | Match conversations whose combined on-disk footprint is at least this size (for example, `50MB`, `500KB`, `1GB`, `1.5GB`). |
-| `[id...]` | — | One or more full conversation IDs or unambiguous ID prefixes. Cannot be combined with rule filters. |
+| `--min-size <size>` | — | Match conversations whose combined on-disk footprint is at least this size (for example, `50MB`, `500KB`, `1GB`, `1.5GB`; supports `B`, `KB`/`KiB`, `MB`/`MiB`, `GB`/`GiB` in base-1024 units). Evaluated against the total size of a main conversation and all of its descendant subagents. |
+| `[id...]` | — | One or more full conversation IDs (from `agy conversations list`) or unambiguous ID prefixes. If a prefix matches multiple conversations, pass a longer prefix. Cannot be combined with rule filters. |
 | `--dry-run` | `false` | Preview matched conversations and active skips without deleting or modifying any files on disk. |
 | `--yes`, `-y` | `false` | Skip the interactive `[y/N]` confirmation prompt. Required when running non-interactive commands unless `--dry-run` is set. |
 
@@ -102,17 +102,17 @@ agy conversations compact --delete-backups 0f6f107f-c720-4c9a-8e12-7d4b1f9a2c08 
 
 | Flag / Argument | Default | Description |
 | --- | --- | --- |
-| `[id...]` | — | Optional full conversation IDs or unambiguous prefixes. Required with `--undo`; optional with `--delete-backups` (omit to delete all backups). |
+| `[id...]` | — | Optional full conversation IDs or unambiguous prefixes. For compaction, targets only these conversations (ignoring the 10 MB threshold). Required with `--undo`; optional with `--delete-backups` (omit to delete all backups). |
 | `--dry-run` | `false` | Preview matched conversations or backups without modifying disk. |
 | `--undo` | `false` | Restore the specified conversation IDs from their pre-compact backups. Mutually exclusive with `--delete-backups`. |
-| `--delete-backups` | `false` | Permanently delete pre-compact backups (all backups, or only the specified IDs). Mutually exclusive with `--undo`. |
+| `--delete-backups` | `false` | Permanently delete pre-compact backups (all backups, or only the specified IDs) so disk space is freed. Once deleted, compaction cannot be undone. Mutually exclusive with `--undo`. |
 | `--yes`, `-y` | `false` | Skip the interactive `[y/N]` confirmation prompt. Required when running non-interactive commands unless `--dry-run` is set. |
 
 ## Notes
 
 - `agy conversations compact` is different from the in-session `/compact` command, which summarizes prompt context inside a live session.
 - Without IDs, `compact` selects idle SQLite conversations of at least 10 MB that were not modified in the last 10 minutes, are not open in another process, and have no pre-compact backup.
-- Source: https://antigravity.google/docs/cli/conversations (retrieved 2026-12-07)
+- Source: https://antigravity.google/docs/cli/conversations (retrieved 2026-12-26)
 
 ## Related
 
