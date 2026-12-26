@@ -1,451 +1,194 @@
 # plugin-axios: Server-sent events
 
-An operation that returns `text/event-stream` returns a stream of typed events instead of a `RequestResult`. The event types come from the OpenAPI document, and the runtime in `.kubb/sse.ts` parses the stream according to the WHATWG event stream specification.
-
 ## Signature / Usage
 
-Each event on the wire has up to 4 fields and ends with a blank line:
+Consume typed server-sent events and JSON Lines with the generated Axios client, and stop, resume, or handle errors.
 
-| Field   | Meaning                                                                          |
-| ------- | -------------------------------------------------------------------------------- |
-| `event` | The event name. `message` when the server sends none.                            |
-| `data`  | The payload. Parsed as JSON when it is valid JSON, and kept as text otherwise.   |
-| `id`    | The last event ID. It carries over to later events and resumes a dropped stream. |
-| `retry` | The reconnect delay in milliseconds.                                             |
+### How Kubb detects a stream
 
-### Pick a shape
+Kubb generates a stream call when the success response declares only a stream content type:
 
-Kubb reads the stream's item schema in one of two shapes, decided by the item's properties:
+| The success response declares                                                              | Each item                                      |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------------- |
+| `text/event-stream`, and the item schema declares `event` or `data`                        | `TypedEvent<Item>`, narrowed by `event.event`  |
+| `text/event-stream`, with any other item schema                                            | `ServerSentEvent<Item>`, with `Item` in `data` |
+| `application/jsonl`, `application/x-ndjson`, `application/json-seq`, or a `+json-seq` type | `Item`, one per line                           |
 
-- `event`: for several named events, such as `message_delta` and `ping`. The item declares `event` or `data`, and the stream yields `TypedEvent<Item>` (see Typed events)
-- `data`: for a single payload across all events, such as a `PetEvent` feed. The item declares neither, and the stream yields `ServerSentEvent<Item>` (see Payload only)
+An `application/json-seq` record must fit on one line. With `text/event-stream` next to another content type, Kubb generates a normal call instead. See [JSON or an event stream](#json-or-an-event-stream).
 
-`examples/advanced` shows both shapes. `streamOrderEvents` is the event-typed one and `streamPetEvents` the payload-typed one.
+OpenAPI 3.2 puts the schema of one event or line on `itemSchema`, here with named events:
 
-### Typed events
-
-In OpenAPI 3.2, put a `oneOf` member per event name in `itemSchema`, with a `const` on `event`. `data` points to the payload schema with `$ref`. A `data` string described with `contentMediaType: application/json` and `contentSchema` is also typed and parsed as that schema:
-
-```yaml
+```yaml [petStore.yaml]
 /chat:
   post:
     operationId: streamChat
     responses:
       '200':
-        description: One event per oneOf member
         content:
           text/event-stream:
             itemSchema:
               type: object
               required: [event]
-              properties:
-                data: { type: string }
-                event: { type: string }
-                id: { type: string }
-                retry: { type: integer, minimum: 0 }
               oneOf:
-                - type: object
-                  required: [event, data]
-                  properties:
-                    event: { type: string, const: message_delta }
+                - properties:
+                    event: { const: message_delta }
                     data: { $ref: '#/components/schemas/MessageDelta' }
-                - type: object
-                  required: [event]
-                  properties:
-                    event: { type: string, const: ping }
-                    data: { type: string }
+                - properties:
+                    event: { const: ping }
 ```
 
-In OpenAPI 3.0 / 3.1, put the same `oneOf` in `schema`, with a `discriminator` on `event`. Kubb reads the `schema` as a single event.
+For a payload only, set `itemSchema: { $ref: '#/components/schemas/PetEvent' }`, and add `schema: { type: string }` for tools that do not read `itemSchema`. For JSON Lines, put the `itemSchema` under `application/jsonl`. In OpenAPI 3.0 and 3.1, put the item schema on `schema` instead, with a `discriminator` on `event` for typed events.
 
-An example stream:
+When an event's `data` is a string with `contentMediaType: application/json` and a `contentSchema`, Kubb types and parses it as that schema.
 
-```text
-event: message_delta
-id: 1
-data: {"text": "Hel"}
-
-event: ping
-data: keep-alive
-
-```
-
-This stream yields two events. The `id` carries over to the second:
+### The generated function
 
 ```typescript
-{ event: 'message_delta', id: '1', data: { text: 'Hel' } }
-{ event: 'ping', id: '1', data: 'keep-alive' }
+export function streamChat<ThrowOnError extends boolean = true>(
+  options: StreamOptions<StreamChatOptions, ThrowOnError> = {},
+): Unwrappable<StreamResult<StreamChatResponses, ThrowOnError, TypedEvent<SuccessOf<StreamChatResponses>>>>
 ```
 
-Kubb generates one union member per event name:
+A `StreamResult` has the `RequestResult` fields of the first connection, plus `stream` and `lastEventId`, and iterates its items. [Stream Server-Sent Events and JSON Lines](./client-streaming.md#type-each-item) in `@kubb/plugin-client` explains the item type argument.
 
-```typescript
-export type StreamChatStatus200 =
-  | { data: MessageDelta; event: 'message_delta'; id?: string; retry?: number }
-  | { data?: string; event: 'ping'; id?: string; retry?: number }
-```
+| Setting                       | The call returns                                                                                                    |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Default                       | `Unwrappable<StreamResult<…>>`                                                                                      |
+| `returnType: 'data'`          | `Promise<UnwrappedStreamResult<…>>`: the items, or the full result with `throwOnError: false`                       |
+| The response declares headers | The `…WithHeaders` variant of either type, such as `StreamResultWithHeaders`, so `headers.get` suggests their names |
 
-A `switch` on `event` narrows `data` in each `case`:
+A call also takes these stream options:
 
-```typescript
-import { streamChat } from './gen/clients/streamChat'
+| Option         | What it does                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| `terminator`   | Ends the stream when an event's `data`, or a JSON line, equals this value, such as `[DONE]`.   |
+| `transform`    | Maps each server-sent event before validation. Not for JSON Lines.                             |
+| `maxEventSize` | The most characters in one event or line. Default `16 * 1024 * 1024`. `Infinity` turns it off. |
+| `signal`       | An `AbortSignal` that ends the request and the loop.                                           |
 
-const { stream } = await streamChat({ body: { prompt: 'Hi' } })
+> [!NOTE]
+> In the browser, a stream call switches to the axios fetch adapter, because the default XHR adapter buffers the whole body. An `adapter` you set on the call or on `getAxiosInstance()` is kept. In Node.js, the axios http adapter streams the body, with its proxy and agent settings.
 
-for await (const event of stream) {
-  switch (event.event) {
-    case 'message_delta':
-      render(event.data.text) // MessageDelta
-      break
-    case 'ping':
-      break
-  }
+### Consume items
+
+```typescript [Typed events]
+for await (const event of await streamChat({ body: { prompt: 'Hi' }, terminator: '[DONE]' })) {
+  if (event.event === 'message_delta') render(event.data.text) // MessageDelta
 }
 ```
 
-The stream yields every event the server sends. An event name the document does not declare reaches the `default` of the `switch`, and with `validator: 'zod'` the event schema rejects it, like any other response that does not match the document.
-
-### Payload only
-
-Point `itemSchema` at the payload. Put `schema: { type: string }` alongside it so tools that read OpenAPI 3.0 / 3.1 accept it:
-
-```yaml
-/pet/{petId}/events:
-  get:
-    operationId: streamPetEvents
-    responses:
-      '200':
-        description: Server-Sent Events stream of pet changes
-        content:
-          text/event-stream:
-            schema:
-              type: string
-            itemSchema:
-              $ref: '#/components/schemas/PetEvent'
+```typescript [Payload only]
+const { stream } = await streamPetEvents({ path: { petId: 1 } })
+for await (const { data } of stream) console.info(data.type) // PetEvent
 ```
 
-In OpenAPI 3.0 / 3.1, a `schema` without `event` / `data` properties gives the same shape.
-
-An example stream:
-
-```text
-data: {"type": "updated", "pet": {"id": 1, "name": "Rex"}}
-
-data: {"type": "deleted", "pet": {"id": 1, "name": "Rex"}}
-
+```typescript [JSON Lines]
+for await (const entry of await streamLogs()) console.info(entry.level) // LogEntry
 ```
 
-This stream yields two events. The server sends no `event`, so each is named `message`:
+With `returnType: 'data'`, the call resolves to the items.
 
-```typescript
-{ event: 'message', data: { type: 'updated', pet: { id: 1, name: 'Rex' } } }
-{ event: 'message', data: { type: 'deleted', pet: { id: 1, name: 'Rex' } } }
-```
+An undeclared event falls through your checks, so declare heartbeat and `error` events too. An unnamed event takes `message`. The `id` carries over to later events, and `retry` holds the reconnect hint.
 
-Each event is a `ServerSentEvent<PetEvent>`:
+With `validator: 'zod'`, each item is validated: the whole event for typed events, `data` for a payload, and each line for JSON Lines. To keep going past a failing item, return `{ value }` from `onValidationError`.
 
-```typescript
-type ServerSentEvent<TData> = { data: TData; event: string; id?: string; retry?: number }
-```
+### Stop, abort, and resume
 
-Read `data` directly from each event. The result also carries the native `response` of the first connection:
+- `break` out of the loop to stop. The runtime cancels the reader and releases the connection.
+- Pass `signal` to stop from outside. The call or the loop rejects with the signal's reason.
+- A dropped connection ends the loop with the transport's error, unless [`retry`](./axios-base-url.md) is set.
 
-```typescript
-import { streamPetEvents } from './gen/clients/streamPetEvents'
-
-const { stream, response } = await streamPetEvents({ path: { petId: 1 } })
-console.info(response.status) // 200
-
-for await (const { data } of stream) {
-  console.info(data.type, data.pet.name) // PetEvent
-}
-```
-
-### JSON Lines
-
-An operation whose success content types are only JSON sequences (`application/jsonl` / `application/x-ndjson` / `application/json-seq`) streams one item per line. Each line is parsed as JSON, and the loop receives an item whenever a line arrives, without waiting for the whole body. An `application/json-seq` record must fit on one line, and a record spanning several lines fails to parse.
-
-Point `itemSchema` at the schema of one line:
-
-```yaml
-/logs:
-  get:
-    operationId: streamLogs
-    responses:
-      '200':
-        description: One LogEntry per line
-        content:
-          application/jsonl:
-            itemSchema:
-              $ref: '#/components/schemas/LogEntry'
-```
-
-In OpenAPI 3.0 / 3.1, the `schema` of these media types describes one line.
-
-An example stream:
-
-```text
-{"level": "info", "message": "started"}
-{"level": "warn", "message": "slow"}
-```
-
-The call puts the declared media types in `Accept`. A line ending may be CRLF, CR or LF, blank lines are skipped, and a final line without a newline is counted. A line that is not valid JSON throws `ValidationError` from the loop (before 6.6.0 it was `SyntaxError`).
-
-Each item is a `LogEntry` without an event wrapper:
-
-```typescript
-import { streamLogs } from './gen/clients/streamLogs'
-
-for await (const entry of await streamLogs()) {
-  console.info(entry.level, entry.message) // LogEntry
-}
-```
-
-`terminator` / `maxEventSize` / `signal` work per line. `transform` applies only to Server-Sent Events. With `validator: 'zod'`, the validator runs on each line. JSON Lines has no event ID, so `lastEventId` stays empty.
-
-### Stream options
-
-Pass it to the call alongside the request parameters:
-
-| Option         | What it does                                                                                                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `terminator`   | Ends the stream when `data` equals this value, such as `[DONE]`. Without it, the sentinel reaches your loop, or fails the `validator` when it does not match the event schema. |
-| `transform`    | Maps each event before validation, for example to camelCase its keys.                                                                                                          |
-| `maxEventSize` | Largest event in characters. A larger one throws a `RangeError`. Defaults to `16 * 1024 * 1024`. Set `Infinity` to turn it off.                                                |
-| `signal`       | An `AbortSignal` that ends the request and the loop.                                                                                                                           |
-| `eventShape`   | What the validator checks: `data` for the payload, `event` for the whole event. Generated calls set it.                                                                        |
-
-To stop reading, `break` out of the loop. The runtime cancels the reader and releases the connection.
-
-### Validate events
-
-With the plugin option `validator: 'zod'`, the validator runs on the whole event for typed events and on `data` for payload streams. A failed event calls `onValidationError`. Returning `{ value }` continues, and returning nothing makes the loop throw `ValidationError` (formerly `ParseError`):
-
-```typescript
-const { stream } = await streamChat({
-  body,
-  onValidationError: (error, { value }) => {
-    console.warn(error.issues)
-    return { value }
-  },
-})
-```
-
-Set `validate: false` on the call or the client to skip it.
-
-### Read the response headers
-
-A stream result also carries the response `headers`, like a normal result. When the response declares headers such as `X-Request-ID`, the call returns `StreamResultWithHeaders`, and `headers.get` completes those names for the narrowed `status`:
-
-```typescript
-const result = await streamChat({ body: { prompt: 'Hi' } })
-
-console.info(result.headers.get('X-Request-ID'))
-```
-
-### Resume after a drop
-
-- `break` out of the loop to stop. The runtime cancels the reader and releases the connection
-- Pass `signal` to stop from outside, and the call or the loop rejects with the signal's reason
-- When the connection drops, the loop ends with the transport's error, unless [`retry`](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#retry-a-failed-call) is set
-
-With `retry` set, the runtime retries a failed connection and reopens a dropped `text/event-stream` with a `Last-Event-ID` header. The limit counts consecutive failures, and the count starts over when the stream delivers an event. A failed reopen is thrown from the loop (even with `throwOnError: false`). A stream that has finished and JSON Lines streams are not reopened. `streamChat` is a `POST`, so it must be included in `retry.methods`:
+With `retry`, the runtime retries a failed connect and reopens a dropped `text/event-stream` with a `Last-Event-ID` header. The limit counts failures in a row, and resets after each delivered event. A failed reopen throws from the loop, also with `throwOnError: false`. The runtime does not reopen a stream that ends, or a JSON Lines stream. `streamChat` is a `POST`, so `retry.methods` has to name it:
 
 ```typescript
 for await (const event of await streamChat({ body, retry: { limit: 3, methods: ['POST'] } })) render(event)
 ```
 
-To resume manually, remove `retry` and send a new call with a `Last-Event-ID` header. `lastEventId` is the `id` of the last event the server completed. Declare `Last-Event-ID` as a header parameter of the operation so the call accepts it in `headers`. Adapted (not in the official docs): the example takes a `signal`, passes it to the call, and rethrows instead of retrying once the signal is aborted:
+To resume by hand, leave `retry` off and send a new call with a `Last-Event-ID` header, declared as a header parameter in the spec. `lastEventId` is the `id` of the last event the server completed:
 
 ```typescript
-import { ResponseError } from './gen/.kubb/client'
-import { ValidationError } from './gen/.kubb/standardSchema'
-
-async function* resumeChat(signal?: AbortSignal, attempts = 3) {
+async function* resumeChat(attempts = 3) {
   let lastEventId = ''
 
   for (let attempt = 1; ; attempt++) {
     try {
-      const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {}, signal })
+      const result = await streamChat({ body, headers: lastEventId ? { 'Last-Event-ID': lastEventId } : {} })
       for await (const event of result) {
         lastEventId = result.lastEventId
         yield event
       }
       return
     } catch (error) {
-      if (signal?.aborted || attempt === attempts || ResponseError.is(error) || error instanceof ValidationError) throw error
+      if (attempt === attempts || ResponseError.is(error) || error instanceof ValidationError) throw error
     }
   }
 }
 
-const controller = new AbortController()
-
-for await (const event of resumeChat(controller.signal)) render(event)
+for await (const event of resumeChat()) render(event)
 ```
 
-The loop rethrows the last failure, so a stream cut off midway never looks complete. `ResponseError` and `ValidationError` are rethrown immediately, because retrying does not fix them and would skip the failed event. If you pass `signal`, the abort reason is likewise rethrown. An error in `render` is thrown outside the generator and is not retried. `lastEventId` stays empty until the server sends an `id`, and an empty `id:` field clears it. An `id` containing a NULL character is ignored. Each event carries the server's `retry` hint as `retry`.
+The loop rethrows the last failure, so a cut stream never looks complete. It rethrows a `ResponseError` or `ValidationError` at once, because a retry would skip the failing event. Rethrow your abort reason the same way. An error from `render` is thrown outside the generator, so it is never retried.
+
+#### Event IDs when you resume
+
+- `lastEventId` is empty until the server sends an `id`, and an empty `id:` clears it. After a clear, the resume loop sends no `Last-Event-ID`.
+- A connection that drops before its first event keeps the ID from the connection before.
+- A JSON Lines stream has no event IDs.
+- With `returnType: 'data'`, the items carry no `lastEventId`, so pass `throwOnError: false` to get the full result.
 
 ### Handle errors
 
-A non-2xx response throws `ResponseError` from the call or the loop:
+| What happens                                | Where it fails                                                                                     |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| Non-2xx response                            | The call throws a `ResponseError`.                                                                 |
+| Non-2xx response with `throwOnError: false` | The call resolves with `status` and `error`. `data` is `undefined`, and the stream yields nothing. |
+| 2xx response whose body is not a stream     | The call throws a `TypeError` with the body as its `cause`.                                        |
+| 2xx response with an empty body             | No error. The stream is empty.                                                                     |
+| Dropped connection or abort                 | The loop throws.                                                                                   |
+| An item fails its schema                    | The loop throws a `ValidationError`, unless `onValidationError` returns `{ value }`.               |
+| An event is larger than `maxEventSize`      | The loop throws a `RangeError`.                                                                    |
+| A JSON line is not valid JSON               | The loop throws a `SyntaxError`.                                                                   |
 
-```typescript
-import { ResponseError } from './gen/.kubb/client'
-
-try {
-  const { stream } = await streamChat({ body })
-  for await (const event of stream) render(event)
-} catch (error) {
-  if (!ResponseError.is(error)) throw error
-  console.error('stream rejected', error.status)
-}
-```
-
-With `throwOnError: false`, like a normal call, the call resolves instead of throwing. The result has `status` and the `error` body, `data` is `undefined`, and the stream yields nothing. Check `data` to tell them apart. An empty error body sets `error` to `{ status, statusText }`. Checking `status` narrows `error` to the body the document declares for that status:
-
-```typescript
-const result = await streamChat({ body, throwOnError: false })
-if (!result.data) console.error('stream rejected', result.status, result.error)
-else for await (const event of result.data) render(event)
-```
-
-Like a normal call, `.unwrap()` resolves to the events. A failed call rejects with `ResponseError` by default, and with the `error` body when `throwOnError: false`:
-
-```typescript
-for await (const event of await streamChat({ body }).unwrap()) render(event)
-```
-
-A stream call that receives a JSON error body parses it like any other call. A 2xx response that is not an event stream (such as a JSON body) throws a `TypeError` carrying the body in `cause`, and an empty 2xx response ends with an empty stream. An operation that declares another content type next to `text/event-stream` or JSON Lines types becomes a normal call (see JSON or an event stream).
-
-Declare heartbeats and `error` events in the document, and handle each in a `case` of the `switch`.
+An error thrown from the loop skips `client.interceptors.error`, except a failed `retry` reopen that gets an error status or a body that is not a stream. In a response interceptor on a stream call, `data` is the raw body stream. `.unwrap()` resolves to the items, as on a regular call.
 
 ### JSON or an event stream
 
-Some APIs, such as Wikimedia EventStreams, declare the same response as both `application/json` and `text/event-stream`. Kubb generates a normal call that returns a `RequestResult` for these. The call sends `Accept: text/event-stream`, so the server streams events. To ask for JSON, pass `contentType: { response: 'application/json' }`. Wikimedia returns a never-ending JSON Lines body for JSON, so also pass `parseAs: 'stream'` and read `result.data` with `parseJsonLines({ stream: result.data })` from `.kubb/client`. Otherwise the call waits forever for the endless body.
-
-Check the result's `contentType`. For `text/event-stream`, `data` is a raw `ReadableStream<Uint8Array>`, which you pass to `parseEventStream` from `.kubb/client` to read the events:
+When `text/event-stream` sits next to another success type, such as `application/json`, Kubb generates a normal call that sends `Accept: text/event-stream`. Pass `contentType: { response: 'application/json' }` to ask for JSON. When the server streams, `data` is the raw `ReadableStream<Uint8Array>`. Read it with `parseEventStream`, or with `parseJsonLines({ stream })` for JSON Lines:
 
 ```typescript
-import { parseEventStream } from './gen/.kubb/client'
-import { getV2StreamRecentchange } from './gen/clients/getV2StreamRecentchange'
-
-const result = await getV2StreamRecentchange({ signal })
-
-if (result.contentType === 'text/event-stream') {
-  for await (const { data } of parseEventStream(result.data)) render(data)
-} else {
-  render(result.data) // the JSON body
-}
-```
-
-To get a stream result with `lastEventId`, send the same request with `client.stream`. It throws a `TypeError` if the server answers with JSON:
-
-```typescript
-import { client } from './gen/.kubb/client'
-
-const result = await client.stream({ method: 'GET', url: '/v2/stream/recentchange', eventShape: 'data', signal })
-for await (const event of result) render(event.data)
+if (result.contentType === 'text/event-stream') for await (const { data } of parseEventStream(result.data)) render(data)
 ```
 
 ### Stream with the client
 
-`client.stream(config)` goes through the same interceptors and transport as `client(config)`. For a 2xx, it reads the body item by item and validates each item with `validator.response`. A non-2xx body is decoded whole, so `error` stays a value. Type it with the responses record, `ThrowOnError`, and the item type (the default is `ServerSentEvent` wrapping the success body):
+`client.stream(config)` sends a stream request by hand, with the same interceptors and transport as `client(config)`, and validates each item with `validator.response`:
 
 Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it.
 
 ```typescript
-import { client, type SuccessOf } from './gen/.kubb/client'
-import type { StreamLogsResponses } from './gen/types/StreamLogs'
-
-const result = await client.stream<StreamLogsResponses, true, SuccessOf<StreamLogsResponses>>({ method: 'GET', url: '/logs' })
+const result = await client.stream<StreamLogsResponses, true, SuccessOf<StreamLogsResponses>>({
+  method: 'GET',
+  url: '/logs',
+  contentType: { response: 'application/jsonl' },
+})
 ```
 
-To stream another format, register a `stream` handler as in [Configure serialization](https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/serialization#add-a-media-type).
+- Without `contentType.response` or an `Accept` header, `client.stream` sends `Accept: text/event-stream`.
+- The item type defaults to `ServerSentEvent` around the success body.
+- Pass `eventShape` and `rawData` as a generated call does. [Read the stream fields](./client-streaming.md#read-the-stream-fields) in `@kubb/plugin-client` explains both. Without `rawData`, `data` is parsed as JSON when it parses.
+- To stream another format, register a `stream` handler, as [Add a media type](./axios-serialization.md#add-a-media-type) shows.
 
-### Return only the events
-
-With the plugin option `returnType: 'data'`, a stream call returns the events, just as a normal call returns only the body:
-
-```typescript
-import { pluginAxios } from '@kubb/plugin-axios'
-
-pluginAxios({ returnType: 'data' })
-```
-
-Both modes read the same events. A comparison for one call:
-
-|                                                | `returnType: 'full'` (default)                                 | `returnType: 'data'`                                           |
-| ---------------------------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------- |
-| The call returns                               | `Unwrappable<StreamResult<…>>`                                 | `Promise<UnwrappedStreamResult<…>>`                            |
-| Call it                                        | `const result = await streamPetEvents({ path: { petId: 1 } })` | `const events = await streamPetEvents({ path: { petId: 1 } })` |
-| Loop over the events                           | `for await (const event of result.stream)`                     | `for await (const event of events)`                            |
-| Other ways to loop                             | `result`, `result.data`, or `.unwrap()`                        | none                                                           |
-| `event.data`                                   | `PetEvent`                                                     | `PetEvent`                                                     |
-| A failed call, by default                      | throws a `ResponseError`                                       | throws a `ResponseError`                                       |
-| With `throwOnError: false`                     | the full result                                                | the full result, as in `'full'`                                |
-| `status`, `headers`, `response`, `lastEventId` | available                                                      | only with `throwOnError: false`                                |
-
-Loop over the events the call resolves:
-
-```typescript
-import { streamOrderEvents } from './gen/clients/streamOrderEvents'
-import { streamPetEvents } from './gen/clients/streamPetEvents'
-
-const events = await streamOrderEvents({ path: { orderId: 7 } })
-
-for await (const event of events) {
-  if (event.event === 'order_placed') render(event.data) // Order
-}
-
-for await (const { data } of await streamPetEvents({ path: { petId: 1 } })) {
-  console.info(data.type) // PetEvent
-}
-```
-
-A failed call throws `ResponseError` before the first event, and a disconnect is thrown from the loop:
-
-```typescript
-import { ResponseError } from './gen/.kubb/client'
-
-try {
-  for await (const event of await streamPetEvents({ path: { petId: 1 } })) render(event)
-} catch (error) {
-  if (!ResponseError.is(error)) throw error
-  console.error('stream rejected', error.status)
-}
-```
-
-With `throwOnError: false`, as with a normal call in this mode, the call returns the full result. The events are `data` for a 2xx, and checking `status` narrows `error`:
-
-```typescript
-const result = await streamPetEvents({ path: { petId: 1 }, throwOnError: false })
-
-if (!result.data) console.error('stream rejected', result.status, result.error)
-else for await (const event of result.data) render(event)
-```
-
-Events alone carry neither `response` nor `lastEventId`. To resume a dropped stream, use the default `returnType: 'full'`, or get the full result with `throwOnError: false`.
-
-### The runtime files
-
-`.kubb/sse.ts` holds `parseEventStream` / `parseJsonLines` and the media types `eventStream` / `jsonLines` / `streamMediaTypes`. The types `ServerSentEvent` / `TypedEvent` / `EventStreamOptions` / `StreamOptions` / `StreamResult` / `StreamResultWithHeaders` are in `.kubb/core.ts`. A stream operation takes `StreamOptions` and returns `StreamResult` (`StreamResultWithHeaders` when the response declares headers). These types are the stream versions of `Options` / `RequestResult` / `RequestResultWithHeaders`. `.kubb/client.ts` re-exports `sse.ts`, so import everything from the client. Kubb regenerates these files on every run, so do not edit them:
-
-```typescript
-import type { ServerSentEvent } from './gen/.kubb/client'
-```
+Import every stream helper and type, such as `parseEventStream` and `StreamResult`, from `.kubb/client`. Do not edit the `.kubb/` files, because Kubb rewrites them on each run. The parsers follow the WHATWG event stream rules.
 
 ## Notes
 
-- Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it
-- Adapted (not in the official docs): the manual `resumeChat` example accepts a `signal`, passes it to `streamChat`, and rethrows when `signal.aborted` so aborts are not retried
-- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids such as `petId` become `number`. The default is `bigint`, and calls then pass `1n`
-- JSON Lines (`application/jsonl` / `application/x-ndjson` / `application/json-seq`) was added in 6.0. The query plugins and `@kubb/plugin-mcp` generate no hooks for JSON Lines operations, just as for event streams
 - Migration (5.x → 6.0): `toEventStream(call, { shape })` is replaced by `client.stream({ ...config, eventShape })`, and `EventStreamResult` / `EventStreamCall` are gone in favor of `StreamResult` named with the responses record and the event type, such as `StreamResult<StreamPetsResponses, true, ServerSentEvent<PetEvent>>` (a stream typed with `TypedEvent<…>` stays the same); `ServerSentEvent`, `TypedEvent`, and `StreamResult` moved from `.kubb/sse.ts` to `.kubb/client.ts` (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (5.x → 6.0): an operation whose only success content type is JSON Lines now returns a `StreamResult` with one parsed item per line (it used to return the whole body as one string); a stream response that declares headers returns `StreamResultWithHeaders`, or `UnwrappedStreamResultWithHeaders` with `returnType: 'data'`; a stream call sends `Accept: text/event-stream` (or the JSON Lines media type); an aborted call or stream rejects with the signal's reason (migrate-to-v6)
 - Migration (5.12 → 5.13): a successful stream call with a body that is not a stream, such as a JSON body, throws a `TypeError` with the body as its `cause`, and an event the server ends without a blank line is dropped, as browser `EventSource` does, so end every event with a blank line (migrate-to-v6, "From 5.12 or earlier")
 - Migration (6.0.1 → 6.8.4): the official guide was reorganized (How Kubb detects a stream / Stop, abort, and resume / Handle errors / JSON or an event stream / Stream with the client), and the resume example now retries a failed reconnect and rethrows the last failure, without skipping events after a validation / render error (6.7 series). The `retry` option can reopen a dropped `text/event-stream` with `Last-Event-ID` (6.3.0). A 2xx whose body is not a stream gives a `TypeError` carrying the body in `cause`, an event over `maxEventSize` gives a `RangeError`, an invalid JSON line gives `ValidationError` (changed from `SyntaxError` in 6.6.0), and an item that does not match the schema gives `ValidationError` (unless `onValidationError` returns `{ value }`). Errors inside the loop skip `client.interceptors.error`, except when a failed `retry` reopen gets an error status or a non-stream body
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events (`@kubb/plugin-axios@6.8.4`, `packages/plugin-axios/docs/guides/server-sent-events.md` at tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
-- Resolved in 6.8.4: the reconnect example now assigns `lastEventId = result.lastEventId` directly, so an empty `id:` field resets the resume position as described above
+- Adapted (not in the official docs): `StreamLogsResponses` is only generated with `pluginTs({ operations: 'export' })`; the `@kubb/plugin-ts` 6 default `'inline'` does not emit it
+- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: JSON Lines (`application/jsonl` / `application/x-ndjson` / `application/json-seq`) was added in 6.0. The query plugins and `@kubb/plugin-mcp` generate no hooks for JSON Lines operations, just as for event streams
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/server-sent-events (`packages/plugin-axios/docs/guides/server-sent-events.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 

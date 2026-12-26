@@ -1,105 +1,79 @@
 # plugin-axios: Calling operations
 
-The generated client takes request options grouped per operation and returns a typed `RequestResult` by default.
-
 ## Signature / Usage
 
-Pass parameters under `path` / `query` / `headers` / `cookies` / `body`, matching the OpenAPI operation.
+Call a generated function, read its typed result, and set per-call options.
+
+### Call an operation
+
+Pass each request part the operation declares under its own key: `path`, `query`, `headers`, `cookies`, or `body`. An operation without required parameters takes no argument:
 
 ```typescript
-import { getPetById } from './gen/clients/getPetById'
+const { data } = await getPetById({ path: { petId: 1 } }) // the parsed pet
 
-const { data } = await getPetById({ path: { petId: 1 } })
-//      ^ the parsed pet, typed from the 200 response
+await updatePet({ path: { petId: 1 }, headers: { 'X-Request-ID': 'r-1' }, body: { name: 'Rex' } })
+await getStatus()
 ```
 
-Each key appears only if the operation declares it. Path keys keep the spec's names (`{pet-id}` becomes `path: { 'pet-id': 1 }`). With [`pathParamsCasing: 'camelcase'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#pathparamscasing) on the adapter (`@kubb/adapter-oas` 5.20.0 or later), you can pass `petId`.
+The examples set [`integerType: 'number'`](../adapters/adapter-oas.md#integertype). With the default `bigint`, an `int64` id takes `1n`. For the shared keys and `pathParamsCasing`, see [Call operations](./client-calling-operations.md) in `@kubb/plugin-client`. A `matrix` path parameter keeps its spec name.
 
 ### Read the result
 
-A resolved call returns a `RequestResult` discriminated by the numeric `status`:
+A call resolves to a `RequestResult`, a union narrowed by `status`:
 
 ```typescript
 type RequestResult = {
   status: number
-  data: TData // the parsed success body, undefined on an error result
-  error: TError // the parsed error body, undefined on a success result
-  contentType: string | undefined // the response media type, without parameters
-  headers: Headers // the response headers
-  request: AxiosRequestConfig // the native request config
-  response: AxiosResponse // the native response
+  data: TData // success body, undefined on an error
+  error: TError // error body, undefined on a success
+  contentType: string | undefined // without parameters
+  headers: Headers // `get` suggests the declared names
+  request: AxiosRequestConfig // native
+  response: AxiosResponse // native
 }
 ```
 
-When `throwOnError` is `true` (the generated default), the call always resolves successfully, so you can read `data` directly:
-
-```typescript
-const result = await getPetById({ path: { petId: 1 } })
-
-console.info(result.headers.get('x-ratelimit-remaining')) // suggests the declared header names
-if (result.status === 200) console.info(result.data)
-```
-
-For an operation with several success statuses, narrow by `status`.
+With the default `throwOnError: true`, a resolved call is a success. With several success statuses, check `result.status === 200` before reading `data`.
 
 ### Unwrap the success body
 
-`.unwrap()` returns only the success body (awaiting directly returns the full result).
+`.unwrap()` resolves to the success body. On a non-2xx response it throws a `ResponseError`, or with `throwOnError: false` rejects with the error body:
 
 ```typescript
 const pet = await getPetById({ path: { petId: 1 } }).unwrap()
-//    ^ the parsed pet
 ```
 
-For a non-2xx response, `.unwrap()` throws the same `ResponseError` as a plain await when `throwOnError: true` (the default), and rejects with the parsed error body when it is `false`. To get only the body for every call, set [`returnType: 'data'`](https://kubb.dev/extensions/kubb-labs/plugin-axios/options#returntype) on the plugin.
+For the body from every call, set [`returnType: 'data'`](../plugins/plugin-axios.md#returntype) on the plugin.
 
 ### Set the content type
 
-When an operation accepts / returns several media types, specify `contentType` on the call. A string, or `request` as `Content-Type` and `response` as `Accept`:
+For an operation with several content types, a `contentType` string or `request` sets `Content-Type`, and `response` sets `Accept`:
 
 ```typescript
 await uploadAvatar({ path: { petId: 1 }, body: avatarBlob, contentType: 'image/png' })
-```
-
-```typescript
 await getPet({ path: { petId: 1 }, contentType: { request: 'application/json', response: 'application/xml' } })
 ```
 
-An operation that declares only one content type is built in, and a multipart upload needs only the body, as in `uploadFile({ path: { petId: '123' }, body: { file: pngBlob } })`.
+### Pass native axios options
 
-### Pass native client options
-
-Pass native axios settings (`timeout` / `proxy` / `maxRedirects` / `decompress` / `onUploadProgress`) in `options`:
-
-```typescript
-await getPetById({ path: { petId: 1 }, options: { timeout: 5_000 } })
-```
-
-Set shared defaults with `client.setConfig({ options })`. Per-call options take precedence. Kubb controls serialization and HTTP error handling.
+Pass `options` for axios settings such as `timeout`, `proxy`, `maxRedirects`, `decompress`, or `onUploadProgress`, for example `options: { timeout: 5_000 }`. `client.setConfig({ options })` sets defaults, and per-call options win. Kubb keeps control of the URL, method, headers, body, and status handling, as [Use a custom transport](./axios-transport.md#send-through-your-own-axios-instance) lists.
 
 ### Build a URL without sending
 
-`client.getUrl` builds the URL with the same base URL, path interpolation and query serialization as the request:
+`client.getUrl` builds the URL a request would use, with the same base URL and serialization:
 
 ```typescript
-import { client } from './gen/.kubb/client'
-
-const url = client.getUrl({
-  url: '/pets/{petId}',
-  path: { petId: 1 },
-  query: { fields: 'name' },
-})
-// https://api.example.com/v1/pets/1?fields=name
+const url = client.getUrl({ url: '/pets/{petId}', path: { petId: 1 }, query: { fields: 'name' } })
+// https://petstore.swagger.io/v2/pets/1?fields=name
 ```
 
 ## Notes
 
-- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids such as `petId` become `number`. The default is `bigint`, and calls then pass `1n`
-- `headers` is the response `Headers` (the key after `contentType`). For an operation that declares headers, `get` completes those names, and values stay strings
-- `request` is an `AxiosRequestConfig` and `response` is an `AxiosResponse` (the plugin-fetch version uses native `Request` / `Response`). Read headers with `result.headers.get('x-...')` (`response.headers['x-...']` also reads the native value)
 - Migration (5.x → 6.0): every result and thrown `ResponseError` now carries the response's `Headers` as `headers`; a `responseType` on a call is replaced by `parseAs`; a call to an operation with its own `servers` goes to that server unless `baseURL` is passed on the call (6.0.0 CHANGELOG and migrate-to-v6)
 - Migration (6.0.1 → 6.8.4): the generated client's `.kubb/client.ts` exports `createAxios` (6.7.7 / 6.8.0). Path key casing can be changed with the adapter's `pathParamsCasing`. The result's `headers` completes declared header names (`@kubb/plugin-axios` CHANGELOG.md)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations (`@kubb/plugin-axios@6.8.4`, `packages/plugin-axios/docs/guides/calling-operations.md` at tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10)
+- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: `headers` is the response `Headers` (the key after `contentType`). For an operation that declares headers, `get` completes those names, and values stay strings
+- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: `request` is an `AxiosRequestConfig` and `response` is an `AxiosResponse` (the plugin-fetch version uses native `Request` / `Response`). Read headers with `result.headers.get('x-...')` (`response.headers['x-...']` also reads the native value)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/calling-operations (`packages/plugin-axios/docs/guides/calling-operations.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 

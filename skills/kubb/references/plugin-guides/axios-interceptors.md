@@ -1,107 +1,77 @@
 # plugin-axios: Interceptors
 
-Register handlers on `client.interceptors.request` / `.response` / `.error` to apply behavior across calls. A handler receives the resolved request, the decoded result, or the error the call ended up with.
-
 ## Signature / Usage
 
-### Run before the send
+`client.interceptors` has three stacks. Each handler gets the previous handler's value and returns the next, or nothing to keep it:
 
-Request handlers run after URL construction, serialization and authentication. Return the modified request:
+| Stack      | Runs                                                      | Gets and returns                                                                                                         |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `request`  | Before the send.                                          | The [`ResolvedRequest`](./axios-transport.md#write-a-transport-function). |
+| `response` | After decoding, before the status check and validator.    | A `DecodedResponse`: `data`, `status`, `statusText`, `headers`, `contentType`, `request`, and `response`.                |
+| `error`    | On any failure, including aborts and a `ValidationError`. | The error, or another error to throw.                                                                                    |
 
 ```typescript
-import { client } from './gen/.kubb/client'
-
 client.interceptors.request.use((request) => {
   request.headers['X-Request-ID'] = crypto.randomUUID()
   return request
 })
-```
-
-The handler receives a `ResolvedRequest` (`url` / `method` / `headers` / `body` / `signal` / `credentials` / `options` / `stream`).
-
-### Run after the send
-
-Response handlers run after the body is decoded and before the status check and the validator, so a JSON body is already parsed. For `client.stream` calls, `data` is the raw body stream. The handler receives a `DecodedResponse` (`data` / `status` / `statusText` / `headers` / `contentType` / `request` / `response`):
-
-```typescript
-client.interceptors.response.use((result) => {
-  console.info(`${result.status} ${result.contentType}`)
-  return result
-})
-```
-
-### React to an error
-
-Error handlers receive every failure: a `ResponseError` for a non-2xx status, network errors, aborts and `ValidationError`. Narrow with `ResponseError.is`:
-
-```typescript
-import { client, ResponseError } from './gen/.kubb/client'
-
-client.interceptors.error.use((error) => {
-  if (ResponseError.is(error) && error.status === 401) scheduleTokenRefresh()
-})
-```
-
-If a handler returns a different error (such as a domain error), the call throws that instead. Each handler receives the error returned by the previous one. A handler that returns nothing keeps the error:
-
-```typescript
-class NotFoundError extends Error {}
 
 client.interceptors.error.use((error) => {
   if (ResponseError.is(error) && error.status === 404) return new NotFoundError(error.message)
 })
 ```
 
-### Add, replace, and remove handlers
+Handlers run in registration order, and `use` returns an id for `eject(id)` and `update(id, handler)`.
 
-`use` registers a handler and returns an id. `eject` removes it and `update` replaces the function.
-
-```typescript
-const id = client.interceptors.request.use((request) => request)
-
-client.interceptors.request.update(id, (request) => {
-  request.headers['X-Trace'] = 'on'
-  return request
-})
-
-client.interceptors.request.eject(id)
-```
-
-### Where to set them
-
-Handlers registered on the shared `client` apply to all operations. `client.createClient(config)` returns an instance with the same config and no handlers. `client.extend(config)` returns an instance that runs the parent's handlers (including ones added later) before its own:
-
-```typescript
-import { client } from './gen/.kubb/client'
-
-const admin = client.extend({ headers: { 'X-Role': 'admin' } })
-admin.interceptors.request.use((request) => request) // runs after the handlers on client
-await getPetById({ path: { petId: 1 }, client: admin })
-```
+With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it.
 
 ### Native axios interceptors
 
-If you need the native `InternalAxiosRequestConfig` / `AxiosResponse` / `AxiosError`, register axios interceptors on `getAxiosInstance()`:
+For the native `InternalAxiosRequestConfig`, `AxiosResponse`, or `AxiosError`, register on `getAxiosInstance()`:
 
 ```typescript
-import { getAxiosInstance } from './gen/.kubb/client'
-
 getAxiosInstance().interceptors.request.use((config) => {
   config.headers.set('traceparent', currentTraceparent())
   return config
 })
 ```
 
+Native request interceptors run after the `client.interceptors.request` handlers, in reverse order of registration, as axios runs them. Native response interceptors see the raw bytes, before Kubb decodes them. An instance you pass to `createAxiosTransport` keeps its own interceptors.
+
+Retries are off by default. Set `retry` on the client or a call, where it merges per field. A number sets `limit`, and `false` sends the call once:
+
+```typescript
+client.setConfig({ retry: { limit: 3, delay: (retryCount) => 1000 * retryCount } })
+
+await createOrder({ body, retry: { methods: ['POST'] } })
+await chargeCard({ body, retry: false })
+```
+
+| Option        | What it does                                                                                                | Default                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `limit`       | How many times the call is sent again.                                                                      | `2`                                                |
+| `methods`     | The methods that are safe to send twice.                                                                    | `GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`, `TRACE` |
+| `statusCodes` | The statuses that are retried.                                                                              | `408`, `429`, `500`, `502`, `503`, `504`           |
+| `delay`       | `(retryCount) => milliseconds` to wait. `retryCount` starts at 1.                                           | Exponential from 300 ms with jitter, up to 30 s    |
+| `shouldRetry` | `({ request, response, error, retryCount })` returns `true`, `false`, or `undefined` for the default check. | The status and error check                         |
+| `onRetry`     | Runs before each wait, with the same context plus `delay`.                                                  | None                                               |
+
+The client retries a status in `statusCodes` and any transport error, including its `timeout`. These rules hold even when `shouldRetry` returns `true`:
+
+- `POST` and `PATCH` are retried only when `methods` names them.
+- A stream request body is never retried.
+- A `Retry-After` header sets the wait. When it asks for more than a minute, the call is not retried.
+- An aborted `signal` stops the wait and the retries.
+- Request interceptors and `auth` run once, so every retry sends the same headers.
+
+A stream call uses `retry` to [reopen the stream](./axios-server-sent-events.md#stop-abort-and-resume).
+
 ## Notes
 
-- With `throwOnError: false`, a documented non-2xx response resolves and the error handler does not run, so check `error` on the returned result. An error inside a stream loop is thrown from the loop, and the error handler is skipped
-- An abort whose reason is not an `Error` (such as `abort('canceled')`) does not reach the error handler
-- Handlers run in registration order (in v5, axios request handlers ran in reverse order)
-- The examples set [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so `int64` ids become `number`. The default is `bigint`, and calls then pass `1n`
-- Native axios interceptors run after the `client.interceptors` request handlers, in reverse order of registration, and response interceptors see the raw bytes. An instance wrapped with `createAxiosTransport` keeps its own interceptors (see the axios-transport page for custom transports)
 - Migration (5.x → 6.0): `client.interceptors` handlers now receive the core objects (`ResolvedRequest`, `DecodedResponse`, and the error a call ends with) instead of native axios objects; move native handlers to `getAxiosInstance().interceptors` or rewrite them for the resolved request; request handlers now run in registration order (axios ran them in reverse); a network error arrives as the native `AxiosError` (migrate-to-v6). Also: response handlers now receive a `DecodedResponse` (the shape `TransportResult` had) after the body is decoded, and `ResolvedRequest` carries `stream` in place of `responseType`; `client.interceptors.error` handlers now also get network errors, aborts, and validation errors, so narrow with `ResponseError.is` before reading `status`, and each handler gets the error the previous one returned (6.0.0 CHANGELOG and migrate-to-v6)
-- Retry: `retry` is off by default. Set it on the client or on a single call; a number is the number of resends. An object takes `limit` (default 2) / `methods` (`GET` / `HEAD` / `OPTIONS` / `PUT` / `DELETE` / `TRACE`) / `statusCodes` (408 / 429 / 500 / 502 / 503 / 504) / `delay` (exponential from 300 ms with jitter, capped at 30 seconds) / `shouldRetry` / `onRetry`. `POST` / `PATCH` are retried only when included in `methods`, stream bodies are not resent, a `Retry-After` above 1 minute is not retried, and request interceptors and the `auth` resolver run only once. `false` sends the call once (added in 6.3.0; see Retry a failed call in the official configure-requests page for details)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#add-interceptors (`@kubb/plugin-axios@6.8.4`, `packages/plugin-axios/docs/guides/configure-requests.md` at tag `@kubb/plugin-axios@6.8.4` (commit `6ad1803`) of `kubb-labs/plugins`, retrieved 2026-12-10). The official pages `authentication` / `base-url` / `interceptors` were merged into `configure-requests` in 6.0.4 (`@kubb/plugin-axios` CHANGELOG.md); this page corresponds to the relevant sections (Add interceptors / Native axios interceptors / Interceptor order)
+- Carried over from the previous revision of this page (`@kubb/plugin-axios@6.8.4`), not re-checked against the current docs: An abort whose reason is not an `Error` (such as `abort('canceled')`) does not reach the error handler
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#add-interceptors (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#retry-a-failed-call (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 
