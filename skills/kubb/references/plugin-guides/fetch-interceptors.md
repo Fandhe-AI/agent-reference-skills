@@ -1,118 +1,65 @@
 # plugin-fetch: Interceptors
 
-Register handlers on `client.interceptors.request` / `.response` / `.error` to apply behavior across calls. A handler receives the resolved request, the decoded result, or the error a call ended with. Also covers `retry` for failed calls.
-
 ## Signature / Usage
 
-### Add interceptors
+`client.interceptors` has three stacks. Each handler gets the previous handler's value and returns the next, or nothing to keep it:
 
-`client.interceptors` has three stacks. Each handler gets the value the one before it returned:
-
-| Stack      | Runs                                                                         | Gets              | Returns                                        |
-| ---------- | ---------------------------------------------------------------------------- | ----------------- | ---------------------------------------------- |
-| `request`  | After the URL, body, and auth are built, before the send.                    | `ResolvedRequest` | The request, or nothing to keep it.            |
-| `response` | After the body is decoded, before the status check and validator.            | `DecodedResponse` | The result, or nothing to keep it.             |
-| `error`    | When a call fails: `ResponseError`, network error, abort, `ValidationError`. | The error         | Another error to throw, or nothing to keep it. |
-
-**request**
+| Stack      | Runs                                                      | Gets and returns                                                                                                         |
+| ---------- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `request`  | Before the send.                                          | The [`ResolvedRequest`](./fetch-transport.md#write-a-transport-function). |
+| `response` | After decoding, before the status check and validator.    | A `DecodedResponse`: `data`, `status`, `statusText`, `headers`, `contentType`, `request`, and `response`.                |
+| `error`    | On any failure, including aborts and a `ValidationError`. | The error, or another error to throw.                                                                                    |
 
 ```typescript
 client.interceptors.request.use((request) => {
   request.headers['X-Request-ID'] = crypto.randomUUID()
   return request
 })
-```
-
-**response**
-
-```typescript
-client.interceptors.response.use((result) => {
-  console.info(`${result.status} ${result.contentType}`)
-  return result
-})
-```
-
-**error**
-
-```typescript
-import { client, ResponseError } from './gen/.kubb/client'
-
-class NotFoundError extends Error {}
 
 client.interceptors.error.use((error) => {
-  if (ResponseError.is(error) && error.status === 401) scheduleTokenRefresh()
   if (ResponseError.is(error) && error.status === 404) return new NotFoundError(error.message)
 })
 ```
 
-`ResolvedRequest` has `url`, `method`, `headers`, `body`, `signal`, `credentials`, `options`, and `stream`. `DecodedResponse` has `data`, `status`, `statusText`, `headers`, `contentType`, `request`, and `response`.
+Handlers run in registration order, and `use` returns an id for `eject(id)` and `update(id, handler)`.
 
-Handlers run in the order you register them. `use` returns an id for `eject` and `update`:
-
-```typescript
-const id = client.interceptors.request.use((request) => request)
-client.interceptors.request.update(id, (request) => ({ ...request, headers: { ...request.headers, 'X-Trace': 'on' } }))
-client.interceptors.request.eject(id)
-```
-
-> [!NOTE]
-> With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it. An error thrown while the `for await` loop reads a stream also skips the error handlers, except a failed `retry` reopen that gets an error status or a body that is not a stream.
-
-Next, [use a custom transport](./fetch-transport.md).
+With `throwOnError: false`, a non-2xx response resolves, so no error handler runs for it.
 
 ### Retry a failed call
 
-Retries are off by default. Set `retry` on the client or on one call. A number is how many times a failed call is sent again:
+Retries are off by default. Set `retry` on the client or a call, where it merges per field. A number sets `limit`, and `false` sends the call once:
 
 ```typescript
-import { client } from './gen/.kubb/client'
-
-client.setConfig({ retry: 2 })
+client.setConfig({ retry: { limit: 3, delay: (retryCount) => 1000 * retryCount } })
 
 await createOrder({ body, retry: { methods: ['POST'] } })
 await chargeCard({ body, retry: false })
 ```
 
-A call's `retry` merges per field over the client's, and `false` sends that call once. Pass an object for more control:
+| Option        | What it does                                                                                                | Default                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| `limit`       | How many times the call is sent again.                                                                      | `2`                                                |
+| `methods`     | The methods that are safe to send twice.                                                                    | `GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`, `TRACE` |
+| `statusCodes` | The statuses that are retried.                                                                              | `408`, `429`, `500`, `502`, `503`, `504`           |
+| `delay`       | `(retryCount) => milliseconds` to wait. `retryCount` starts at 1.                                           | Exponential from 300 ms with jitter, up to 30 s    |
+| `shouldRetry` | `({ request, response, error, retryCount })` returns `true`, `false`, or `undefined` for the default check. | The status and error check                         |
+| `onRetry`     | Runs before each wait, with the same context plus `delay`.                                                  | None                                               |
 
-| Option        | What it does                                                                         | Default                                            |
-| ------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------- |
-| `limit`       | How many times the call is sent again.                                               | `2`                                                |
-| `methods`     | The methods that are safe to send twice.                                             | `GET`, `HEAD`, `OPTIONS`, `PUT`, `DELETE`, `TRACE` |
-| `statusCodes` | The statuses that are retried.                                                       | `408`, `429`, `500`, `502`, `503`, `504`           |
-| `delay`       | `(retryCount) => milliseconds` to wait. `retryCount` starts at 1.                    | Exponential from 300 ms with jitter, up to 30 s    |
-| `shouldRetry` | `({ request, response, error, retryCount })` returns `true`, `false`, or `undefined` | The status and error check                         |
-| `onRetry`     | Runs before each wait, with the same context plus `delay`.                           | None                                               |
-
-```typescript
-client.setConfig({
-  retry: {
-    limit: 3,
-    delay: (retryCount) => 1000 * retryCount,
-    shouldRetry: ({ response }) => (response?.headers.get('x-no-retry') === 'true' ? false : undefined),
-    onRetry: ({ retryCount, delay }) => console.warn(`Retry ${retryCount} in ${delay} ms`),
-  },
-})
-```
-
-The client retries a status in `statusCodes` and any error the transport throws. These rules apply even when `shouldRetry` returns `true`:
+The client retries a status in `statusCodes` and any transport error. These rules hold even when `shouldRetry` returns `true`:
 
 - `POST` and `PATCH` are retried only when `methods` names them.
-- A stream body is never retried, because it cannot be read twice.
+- A stream request body is never retried.
 - A `Retry-After` header sets the wait. When it asks for more than a minute, the call is not retried.
 - An aborted `signal` stops the wait and the retries.
-- The request interceptors and the `auth` resolver run once, so every retry sends the same headers.
+- Request interceptors and `auth` run once, so every retry sends the same headers.
 
-A streaming call uses the same `retry`. See [Stop, abort, and resume](./fetch-server-sent-events.md).
+A stream call uses `retry` to [reopen the stream](./fetch-server-sent-events.md#stop-abort-and-resume).
 
 ## Notes
 
-- The official docs merged the old `interceptors` guide into `configure-requests` (kubb.dev redirects `/plugin-fetch/guides/interceptors` to `configure-requests#add-interceptors` with a 301). To keep existing links working, this skill keeps "Add interceptors" and "Retry a failed call" on this page. For `client.createClient` / `client.extend`, see the "Where settings apply" table in [fetch-base-url](./fetch-base-url.md)
-- `retry` is an opt-in setting added in 6.3.0 (`@kubb/plugin-fetch` 6.3.0 CHANGELOG). It is disabled by default, and `POST` / `PATCH` are retried only when listed in `retry.methods`
-- The 6.0.1 guide used `error.name === 'AbortError'` and `return error` in the error-handler example. The 6.8.4 guide says a handler that returns nothing keeps the error
-- The example sets [`integerType: 'number'`](https://kubb.dev/extensions/kubb-labs/adapter-oas/options#integertype) on the adapter, so an `int64` id becomes `number`. The default is `bigint`
 - Migration (5.x → 6.0): response handlers now receive a `DecodedResponse` (the shape `TransportResult` had) after the body is decoded, and `ResolvedRequest` carries `stream` in place of `responseType`; `client.interceptors.error` handlers now also get network errors, aborts, and validation errors, so narrow with `ResponseError.is` before reading `status`, and each handler gets the error the previous one returned (6.0.0 CHANGELOG and migrate-to-v6)
-- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#add-interceptors (text of the `@kubb/plugin-fetch@6.8.4` tag, `packages/plugin-fetch/docs/guides/configure-requests.md`; the live kubb.dev page was ahead of the tag when retrieved 2026-12-10)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#add-interceptors (`packages/plugin-fetch/docs/guides/configure-requests.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)
+- Source: https://kubb.dev/extensions/kubb-labs/plugin-fetch/guides/configure-requests#retry-a-failed-call (`packages/plugin-fetch/docs/guides/configure-requests.md` of `@kubb/plugin-fetch@6.10.1`, retrieved 2026-12-26)
 
 ## Related
 
