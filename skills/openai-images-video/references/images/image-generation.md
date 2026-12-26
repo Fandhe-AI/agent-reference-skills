@@ -168,7 +168,7 @@ when available.
 
 ### GPT-Image-2.6 options
 
-Source: https://developers.openai.com/api/docs/guides/image-generation#gpt-image-26 (retrieved 2026-11-14).
+Source: https://developers.openai.com/api/docs/guides/image-generation#gpt-image-26 (retrieved 2026-11-14; SVG output re-checked 2026-12-26).
 
 - **Complexity**: the `complexity` request field controls how much the image model plans before rendering. Lower complexity can suit focused edits, such as changing a background or a sign; higher complexity can help with dense text, complex layouts, and relationships between objects, but can increase latency and introduce unwanted changes. Supported levels for Sunburst and Flare are `low`, `medium`, and `high`; omitted means `high`. The separate `quality` setting controls rendering quality. Adjusting complexity has no separate fee.
 - **SVG output**: with a supported image model and project access, set `output_format: "svg"` on `POST /v1/images/generations` or `POST /v1/images/edits`. Edits require raster input: upload a PNG, JPEG, or WebP image, or reference one in a JSON request. Set `n` to `1`. Omit streaming, partial images, and `output_compression`. If your project has SVG model selection enabled, specify the author model with `svg.model` (`svg[model]` for multipart uploads); otherwise omit `svg`. The API creates a reference image (controlled by `quality`) and uses it to produce the SVG. Decode `data[0].b64_json` as base64 and save the UTF-8 XML bytes with a `.svg` extension. The document contains static vector content: no scripts, external resources, or embedded raster images.

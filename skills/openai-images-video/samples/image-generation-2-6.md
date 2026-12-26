@@ -82,7 +82,7 @@ with open("lantern.gif", "wb") as f:
 - SVG: `n` must be 1; no streaming, partial images, or `output_compression`; available on generations and edits (edits require PNG, JPEG, or WebP input).
 - GIF: `frame_count` 2-16 (default 9), `frame_duration_ms` 20-2000 rounded to 10 ms (default 200); no streaming, partial images, or custom `output_compression`.
 - The SVG / GIF snippet is not an official example; check the field limits in `references/images/image-generation.md` before use.
-- Source: https://developers.openai.com/api/docs/guides/image-generation (retrieved 2026-11-14).
+- Source: https://developers.openai.com/api/docs/guides/image-generation (retrieved 2026-11-14; SVG edit support re-checked 2026-12-26).
 
 ## Related
 
