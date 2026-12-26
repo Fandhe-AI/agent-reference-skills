@@ -246,6 +246,7 @@ Populated when a Quota or SpikeArrest policy executes. For SpikeArrest use `rate
 - The `current` variable can be viewed in the Apigee UI's Trace view.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/variables-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
 - `ai`: proxies with `<ProxyOperationMode>LLM</ProxyOperationMode>` also get read-only `ai.llm.request.*` variables; see [llm-proxies-overview.md](../apigee-policies-ai-llm/llm-proxies-overview.md).
+- Apigee hybrid 1.17.9 (stated in the release notes; this reference page does not list it): the `actualTargetTlsKeyExchange` flow variable reports the negotiated key exchange of the outbound TLS connection to the target. Source: https://docs.cloud.google.com/apigee/docs/hybrid/release-notes (2026-12-23, v1.17.9; retrieved 2026-12-26; CC BY 4.0).
 
 ## Related
 

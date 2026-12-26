@@ -105,6 +105,7 @@ Example for `api.timeout` (milliseconds, added to `HTTPProxyConnection`; cannot 
 - Omitted from the tables' inline samples: the `use.proxy.host.header.with.target.uri` and `HTTPHeader.*` XML snippets.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/endpoint-properties-reference (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the TargetEndpoint example uses `<URL>http://mocktarget.apigee.net</URL>` with `<Property name="retain.queryparams">apikey</Property>`, which forwards the API key to the target over plain HTTP. The example uses `https://` and retains the non-secret parameter `environment` (the `retain.queryparams` row of the source names `apikey,environment` as an example list).
+- Apigee hybrid 1.17.9 (stated in the release notes; this reference page does not list it): Message Processor outbound TLS 1.3 connections to targets offer post-quantum key exchange (`X25519MLKEM768`) by default and automatically fall back to classical TLS when a target rejects or doesn't respond to it. To opt out a single target endpoint, set the target connection property `allow.pqc.key.exchange` to `false`. HTTP/2 target connections time out after 10 seconds if the TLS handshake doesn't complete and `connect.timeout.millis` is greater than `10000` or set to `0`. The Message Processor-wide settings are in the gcp-apigee-ops skill. Source: https://docs.cloud.google.com/apigee/docs/hybrid/release-notes (2026-12-23, v1.17.9; retrieved 2026-12-26; CC BY 4.0).
 
 ## Related
 
