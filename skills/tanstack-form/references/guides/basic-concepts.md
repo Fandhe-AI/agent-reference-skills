@@ -299,6 +299,7 @@ Alternatively, use `<button type="button">` and call `form.reset()`.
 ## Notes
 
 - Source: https://github.com/TanStack/form/blob/@tanstack/react-form@1.33.6/docs/framework/react/guides/basic-concepts.md (tag @tanstack/react-form@1.33.6, commit 9e4588b; retrieved 2026-12-23)
+- Source (the Yup promise note): https://github.com/TanStack/form/blob/2b46221c71ecb8585596d75353ce1d7f63461d8d/docs/framework/react/guides/validation.md (commit 2b46221, added after the 1.33.6 tag; retrieved 2026-12-26)
 - The official text says there are "four states" in the metadata and then lists the five above.
 - The dirty state is persistent (as in Angular forms and Vue FormKit): a field stays dirty after being reverted. React Hook Form, Formik, and Final Form use a non-persistent model; `!isDefaultValue` recreates it.
 - Array fields are created with `mode="array"` and offer `pushValue`, `removeValue`, `swapValues`, `moveValue`, `insertValue`, `replaceValue`, and `clearValues`.
