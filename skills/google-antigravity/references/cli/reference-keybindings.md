@@ -97,6 +97,7 @@ These keys are active during confirmation prompts.
 - Available on: Antigravity CLI. A fuller table of defaults is in settings-and-tips.md.
 - Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
 - Tables with added or changed rows re-synced with https://antigravity.google/docs/cli/reference (retrieved 2026-12-26).
+- The chat-only rewind picker in inline mode (`Esc` twice) was added in `v1.5.19+`; the official table no longer carries that annotation.
 
 ## Related
 
