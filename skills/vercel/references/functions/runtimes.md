@@ -42,7 +42,7 @@ Specify via `functions` property in `vercel.json` (this list is not on the curre
 | Multi-region (Pro) | 3 regions |
 | Multi-region (Enterprise) | All regions |
 | Isolation boundary | microVM |
-| `/tmp` scratch space | 500 MB (read-only filesystem) |
+| `/tmp` scratch space | Writable, up to 500 MB (the rest of the filesystem is read-only) |
 | Concurrency | Scales automatically based on demand |
 | Cache (build artifacts) | Up to 100 MB per runtime |
 | Env vars total per deployment | 64 KB |

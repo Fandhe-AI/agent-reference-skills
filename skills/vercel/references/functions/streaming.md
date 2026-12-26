@@ -21,7 +21,7 @@ export async function GET() {
 }
 ```
 
-In Next.js create the route under `app/` even if the rest of the project uses the Pages Router. For a standalone function, use `api/chat-example.ts`.
+In Next.js create the route under `app/` even if the rest of the project uses the Pages Router. For a standalone function, use `api/chat-example.ts` instead and request `/api/chat-example`.
 
 ```bash
 curl --no-buffer http://localhost:3000/api/streaming-example
