@@ -98,6 +98,7 @@ Client events (primary and fork list all; sideband omits `session.start`):
 | Event | Notes |
 |-------|-------|
 | `session.start` | Starts the session on primary / fork (not on sideband) |
+| `session.warm` | Instant Connect only, sent on the sideband while history is still loading; wait for `session.warmed`, then send `session.start` (see [Server-side controls](./server-controls.md)) |
 | `session.update` | Update supported settings |
 | `session.input_audio.append` | Primary and fork only |
 | `session.input_audio.mute` / `session.input_audio.unmute` | Control incoming audio |
@@ -115,6 +116,7 @@ Server events:
 | `transport.ringing` / `transport.answered` / `transport.failed` | SIP call progress |
 | `transport.dtmf.received` / `transport.dtmf.send` | SIP keypad notifications |
 | `session.started` / `session.updated` | Resolved session configuration |
+| `session.warmed` | Acknowledges `session.warm` (Instant Connect server start); it does not reset the 30-second initialization timer |
 | `session.resumed` / `session.paused` | WebRTC standby: inference ready (including first wake) / idle timeout paused inference |
 | `session.input_audio.muted` / `session.input_audio.unmuted` | Mute acknowledgments |
 | `session.output_audio.fixture.playing` / `session.output_audio.fixture.played` | Fixture playback |
@@ -133,6 +135,7 @@ Server events:
 ## Notes
 
 - Updated 2026-12-23: the `session.start` / `session.started` examples follow the current API reference.
+- Updated 2026-12-26: `session.warm` / `session.warmed` were added for Instant Connect. `live.transport.connected` is a project webhook, not a WebSocket event: OpenAI sends it when a client activates a ticket or you create a WebRTC session with `POST /v1/live/sessions`, and its `data.session_id` identifies the session. Source: https://developers.openai.com/api/docs/guides/voice-server-controls?api=live#start-an-instant-connect-session-from-your-server (retrieved 2026-12-26).
 - Authenticate from your backend with the API key; keep the key on your server.
 - `session.delegation.created` contains metadata, not the task text. `delegation.id` is used as `delegation_id` when replying to client-owned work or correlating backend events; `response_id` is omitted for client delegations.
 - `error.client_event_id` identifies the client command that caused the error, when supplied.
