@@ -17,6 +17,7 @@ Tauri v2。版 pin は次のとおり。
 - @tauri-apps/api 2.13.0（2026-12-23 時点の最新。2.13.1 は未公開。`event` / `core` / `image` は差分なし）
 - @tauri-apps/cli 2.13.1（2.13.0 との差は CLI ソース差分で確認し、フラグの表示は `ios xcode-script` の隠し `--force-color` のみ変化。2.13.0 は macOS arm64 バイナリの `--help` を 2.12.4 と実測比較し全サブコマンドで同一。Linux の `--bundles` に `pacman` が加わる）
 - 公式ドキュメント: tauri-docs の v2 ブランチ、commit 6856fac（取得日 2026-12-23、i18n は使わず en のみ）。e79774e → 6856fac で en の変更があったページのうちスキルに対応するページを反映（ページ全体を照合していないページは Source 行に範囲を併記）。ed0786e → e79774e で en の変更があったページ（develop / learn / plugin / start / distribute / reference 配下）のうちスキルに対応するページを更新し、変更の無いページの `docs @ 32f68c5` / `ed0786e` 表記は据え置き（未追従ではなく差分なし）
+- tauri-docs の追加追従: 6856fac → dd740a7（取得日 2026-12-26）の en の差分 2 ページ（`concept/size` の `trim-paths`、`learn/system-tray` の実行時更新）を `references/getting-started/app-size.md` と `samples/system-tray.md` に反映
 - 公式プラグイン: plugins-workspace の各 v2 タグ（プラグインごとに最新タグ。2026-12-10 時点で dialog 2.9.0 / fs 2.8.0 / http 2.10.0 / sql 2.7.0 / persisted-scope 2.5.0 / websocket 2.5.1 / window-state 2.5.1 に更新、他は据え置き。タグは各ページの `## Notes` の Source 行を参照）
 
 除外: Tauri v3 alpha と Tauri v1。

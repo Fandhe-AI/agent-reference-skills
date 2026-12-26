@@ -21,13 +21,16 @@ lto = true # Enables link-time-optimizations.
 opt-level = "s" # Prioritizes small binary size. Use `3` if you prefer speed.
 panic = "abort" # Higher performance by disabling panic handlers.
 strip = true # Ensures debug symbols are removed.
+trim-paths = "all" # Removes potentially privileged information from your binaries. Needs Rust 1.101+.
 ```
 
 Nightly toolchain (run with `cargo +nightly build`; `cargo-features` must be a top-level key of the package manifest, placed before `[package]`):
 
+Adapted (not in the official docs): the official block omits `cargo-features`; `profile-rustflags` is still declared here, and `trim-paths` is not because it is stable since Rust 1.101.
+
 ```toml
 # src-tauri/Cargo.toml
-cargo-features = ["profile-rustflags", "trim-paths"]
+cargo-features = ["profile-rustflags"]
 
 [profile.dev]
 incremental = true # Compile your binary in smaller steps.
@@ -76,7 +79,8 @@ Cargo profile options highlighted by the page (not a complete reference):
 - Requires `tauri@2.4`, `tauri-build@2.1`, `tauri-plugin@2.1` and `tauri-cli@2.4`.
 - It does not account for ACLs added dynamically at runtime.
 - Under the hood, `tauri-cli` communicates with `tauri-build` and the build scripts of `tauri` and `tauri-plugin` through the environment variable `REMOVE_UNUSED_COMMANDS` (set to the project directory, usually `src-tauri`) so they generate a list of allowed commands from the ACL, which the `generate_handler` macro uses. This is an implementation detail with no stability guarantee.
-- The source omits the `cargo-features = ["profile-rustflags", "trim-paths"]` declaration that nightly Cargo requires for these profile keys.
+- The source omits the `cargo-features` declaration that nightly Cargo requires for `rustflags` in a profile (`profile-rustflags`). `profile.trim-paths` was stabilized in Rust 1.101.0 (https://github.com/rust-lang/rust/releases/tag/1.101.0); older toolchains do not accept it without `cargo-features = ["trim-paths"]` on nightly.
+- Source: https://v2.tauri.app/concept/size/ (tauri-docs `dd740a7`, fetched 2026-12-26).
 - Tauri capabilities / permissions (ACL) are Tauri's own system, unrelated to Claude Code permissions (anthropic-claude-code-admin) or MCP capabilities (mcp-spec). Cargo profiles themselves are covered by the rust skill.
 
 ## Related
