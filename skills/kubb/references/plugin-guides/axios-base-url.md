@@ -28,6 +28,7 @@ When an OpenAPI 3.2 server has a `name`, `.kubb/client.ts` exports its URL in `s
 
 ## Notes
 
+- A `${...}` interpolation in the plugin `baseURL` option becomes a template literal in the generated code, so it reads the environment at runtime ([plugin options](../plugins/plugin-axios.md#baseurl)).
 - Migration (5.x → 6.0): a `servers` entry on a path or operation is now that operation's default `baseURL`; a `baseURL` on the call still wins (6.0.0 CHANGELOG)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#set-the-base-url (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-axios/guides/configure-requests#which-server-a-call-picks (`packages/plugin-axios/docs/guides/configure-requests.md` of `@kubb/plugin-axios@6.10.1`, retrieved 2026-12-26)
