@@ -15,7 +15,7 @@ slash commands・output styles、subagents / agent teams / agent view / workflow
 scheduled tasks、hooks、plugins / plugin marketplace、MCP 設定、channels（`--channels` /
 `claude/channel` push events）、built-in tools（advisor / ultrareview 含む）をカバーする。
 
-対象: Claude Code 2.1.357（npm `latest`。`stable` は 2.1.352、2026-12-23 時点）まで。ページ先頭の `last verified` はページ全体を照合した日（2026-12-23 / 2026-12-10 / 2026-11-14 / 2026-10-17 / 2026-08-07）。2026-12-23 の更新は 2.1.341 以降の差分反映（hooks / mcp / channels / subagents・workflows / skills-commands / plugins / mods / tools、新規 code-mode）。全体を再照合したのは advisor と code-mode のみで、他は変更点だけを確認（各ページの `## Notes` の Source 行）。agent-teams / agent-view / agents / scheduled-tasks / desktop-scheduled-tasks / routines-fire / mcp-quickstart などは再照合していない。
+対象: Claude Code 2.1.358（npm `latest`。`stable` は 2.1.352、2026-12-26 時点）まで。2026-12-26 は hooks / mods の interface / routines / managed-mcp の一部の項目のみ反映。ページ先頭の `last verified` はページ全体を照合した日（2026-12-23 / 2026-12-10 / 2026-11-14 / 2026-10-17 / 2026-08-07）。2026-12-23 の更新は 2.1.341 以降の差分反映（hooks / mcp / channels / subagents・workflows / skills-commands / plugins / mods / tools、新規 code-mode）。全体を再照合したのは advisor と code-mode のみで、他は変更点だけを確認（各ページの `## Notes` の Source 行）。agent-teams / agent-view / agents / scheduled-tasks / desktop-scheduled-tasks / routines-fire / mcp-quickstart などは再照合していない。
 
 CLI 本体（インストール・設定・セッション）は `anthropic-claude-code`、Agent SDK の Skills / MCP /
 subagents / hooks は `anthropic-agent-sdk`、Claude API 側の Agent Skills / Skills API / MCP connector は

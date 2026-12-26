@@ -45,7 +45,7 @@ curl -X POST https://api.anthropic.com/v1/claude_code/routines/$ROUTINE_ID/fire 
 ## Notes
 
 - Naming: the official page now titles this feature "scheduled tasks" (cloud scheduled task, formerly a routine). The earlier name remains in some app labels (**Routines**, **New routine**), `claude.ai/code/routines`, the `/routines` alias of `/schedule`, the `/fire` endpoint, its beta header, the `<routine-fire-payload>` tag and the org-settings toggle **Scheduled tasks (Was Routines)** / **Routines**. Available on Pro, Max, Ultra, Team and Enterprise.
-- Routines run autonomously as full cloud sessions with no permission-mode picker. Each run's new session starts in auto mode unless auto mode is unavailable (then it keeps the mode it launched in); a run still stops and waits for an answer on actions that prompt even in auto mode (e.g. an ask rule) or after repeated blocks hit auto mode's thresholds, and the prompt is answered from the run's session on the detail page. A run that continues a project thread keeps the thread's permission mode.
+- Routines run autonomously as full cloud sessions with no permission-mode picker. Each run's new session starts in auto mode unless auto mode is unavailable (then it keeps the mode it launched in); a run can still stop and wait for an answer: actions that prompt even in auto mode (e.g. an ask rule) do so, and once blocks reach auto mode's repeated-block thresholds a permission prompt can appear in the run's session. You answer it from the run on the task's detail page. A run that continues a project thread keeps the thread's permission mode.
 - The routine's saved prompt is delivered as an authorized assigned task, not untrusted input; `text` sent via API `/fire` or **Run now** arrives wrapped in a `<routine-fire-payload>` block labeled untrusted, and the prompt must explicitly reference it to act on it.
 - Belong to the individual claude.ai account (not shared with teammates); actions via GitHub/connectors appear as that user.
 - Compare with `/loop` (session-scoped, local) and Desktop scheduled tasks (local, file access) — see scheduled-tasks.md.
@@ -79,6 +79,7 @@ curl -X POST https://api.anthropic.com/v1/claude_code/routines/$ROUTINE_ID/fire 
 - Source: https://code.claude.com/docs/en/routines.md (retrieved 2026-11-14)
 - Source: https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md (2.1.352, retrieved 2026-12-23; only the items above that changed were re-checked, so last verified is unchanged)
 - Source: https://code.claude.com/docs/en/changelog.md (2.1.317, 2.1.323, 2.1.325, retrieved 2026-11-14)
+- Source: https://code.claude.com/docs/en/routines.md (retrieved 2026-12-26; only the permission-prompt item was re-checked, so `last verified` is unchanged)
 
 ## Related
 
