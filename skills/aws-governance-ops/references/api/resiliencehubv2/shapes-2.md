@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
 ---
 
 # AWS Resilience Hub V2 data types (resiliencehubv2) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `resiliencehubv2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L14440-L14446 (shape `SystemCreatedMetadata`, lines 14440-14446 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L14505-L14511 (shape `SystemCreatedMetadata`, lines 14505-14511 of the model file, verbatim):
 
 ```json
     "com.amazonaws.resiliencehubv2#SystemCreatedMetadata": {
@@ -21,6 +21,19 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 ```
 
 ## Options / Props
+
+### AttributedResource
+
+- Kind: structure
+- A resource that a dependency's DNS queries are attributed to.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `identifier` | string | yes |  | The identifier of the resource, such as its ARN. For a VPC, this is the VPC ID. |
+| `resourceType` | string | yes |  | The CloudFormation resource type of the resource, such as `AWS::Lambda::Function`. |
+| `awsRegion` | string | yes | length 6..; pattern `^[a-z]{2}-((iso[a-z]{0,1}-)\|(gov-)){0,1}[a-z]+-[0-9]$` | The AWS Region of the resource. |
+| `name` | string | no |  | The name of the resource. The response includes this member only for the following resource types:<br>- For an `AWS::AutoScaling::AutoScalingGroup` resource, this member contains the name of the Auto Scaling group.<br>- For an `AWS::EC2::Instance` resource, this member contains the ID of the Amazon EC2 instance.<br>- For an `AWS::EC2::VPC` resource, this member contains the ID of the VPC.<br>- For an `AWS::Lambda::Function` resource, this member contains the name of the AWS Lambda function. |
+| `queryCount` | long | yes |  | The number of DNS queries for the dependency that are attributed to the resource over the query range. |
 
 ### EdgePropertySummary
 
@@ -1314,7 +1327,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 
 ## Related
 
