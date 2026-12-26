@@ -32,7 +32,8 @@ pdftoppm -jpeg -r 150 -f 92 -l 94 document.pdf "${TMPDIR:-/tmp}/page"
 - PDF conversion reads the text layer only. When over 20% of pages (or 10+ pages) yield no text, `read_file` prepends an `EXTRACTION COVERAGE WARNING` listing unreadable page ranges, each labeled with the last text extracted before it. Recovery: render a few pages with `pdftoppm` and use `vision_analyze`; for many pages use the `pdf` skill (marker-pdf, ~3-5 GB install).
 - Detection uses poppler's `pdftotext`; if poppler is missing, extraction still works and the coverage check is silently skipped.
 - Upstream example uses unquoted `$TMPDIR/page`; quoted with a `/tmp` fallback here.
-- Source: https://hermesagent.com/docs/user-guide/features/document-extraction (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23)
+- v1.1.1: Excel sheets are extracted with every row and all columns up to `XFD`, except sheets over 20 million grid cells, which keep the first columns (at least 256) and say how many are missing.
+- Source: https://hermesagent.com/docs/user-guide/features/document-extraction (pinned to v1.0.3, retrieved 2026-12-13; updated to v1.0.8, 2026-12-23; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 

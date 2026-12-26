@@ -4,7 +4,7 @@ Skills are on-demand knowledge documents following the agentskills.io open stand
 
 ## Desktop install links
 
-Skill cards on the Hermes Marketplace (https://hermesagent.com/marketplace) have an **Install in Hermes** button that opens Hermes Desktop with a source-qualified target (`official/...` for optional skills, `clawhub/...` for ClawHub, an explicit repository path for bundled skills). The card's CLI command uses the same target:
+Skill cards on the Hermes Marketplace (https://hermesagent.com/marketplace) have an **Install in Hermes** button that opens Hermes Desktop with a source-qualified target (`official/...` for optional skills, an explicit repository path for bundled skills). The card's CLI command uses the same target:
 
 ```text
 hermes://skill/install?identifier=official%2Fsecurity%2F1password
@@ -181,18 +181,19 @@ hermes skills reset skill-name --restore   # Restore a bundled skill to baseline
 | Source | Description | Trust |
 |--------|-------------|-------|
 | `official` | Built-in optional skills | Automatic |
-| `skills-sh` | Vercel's public directory | Community |
+| `skills-sh` | Vercel's public directory | Excluded since v1.1.1 (refused) |
 | `well-known` | URL discovery via `/.well-known/skills/index.json` | Community |
 | `github` | Direct repo installs | Trusted for the listed trusted repos (such as `openai/skills`), otherwise Community |
-| `clawhub`, `lobehub`, `browse-sh` | Community marketplaces | Community |
+| `lobehub`, `browse-sh` | Community marketplaces | Community |
+| `clawhub` | ClawHub marketplace | Excluded since v1.1.1 (refused) |
 | Direct HTTPS URL (`url`) | `SKILL.md` plus explicitly referenced support files; name resolved from frontmatter, URL slug, prompt, or `--name` | Community |
 
-Identifiers are source-qualified (e.g. `official/security/1password`, `clawhub/...`). Unfiltered searches use a cached centralized index and fall back to a live query of skills.sh, ClawHub, LobeHub, and well-known endpoints (max 8 seconds) when it has no match.
+Identifiers are source-qualified (e.g. `official/security/1password`). Unfiltered searches use a cached centralized index and fall back to a live query of LobeHub and well-known endpoints (max 8 seconds) when it has no match.
 
 ```bash
 hermes skills browse              # Browse all hub skills (official first)
 hermes skills browse --source official
-hermes skills search kubernetes --source skills-sh
+hermes skills search kubernetes
 hermes skills install openai/skills/k8s
 hermes skills check    # detect upstream updates
 hermes skills update   # reinstall changed skills
@@ -262,7 +263,9 @@ Skills surface as slash commands (`/skill-name`) and respond to natural language
 - Locking one skill: `hermes curator lock <skill>` (or the lock switch in Desktop) keeps it readable and auto-loadable, but `skill_manage`, `write_file`, `patch` and `terminal` all refuse to change it in every kind of session; your own edits still work. See the curator page, "Locking a skill". `skills.guard_agent_created` is a content scanner, independent of the write-approval gate.
 - Conditional activation example (v0.23.1): a curl-based search skill declaring `fallback_for_toolsets: [web]` stays hidden while the web toolset is available and appears only when it is disabled (the v0.22.2 example used the built-in `duckduckgo-search` skill).
 - Vendor skill repos listed in v0.23.1 as install sources and `trusted`: `wandb/skills`, `qdrant/skills`, `pinecone-io/skills`, `makenotion/skills`, `Airtable/skills`, `Shopify/Shopify-AI-Toolkit`. Official optional skill identifiers are now exemplified by `official/security/1password` and `official/mcp/fastmcp`.
-- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: Hermes refuses the `skills.sh` directory and ClawHub for search, browse, install, inspect, snapshot import, agent lookup and update checks; previously installed skills keep working. Install by the plain GitHub `owner/repo/skill` identifier.
+- v1.1.1: a reviewed revocation list blocks installing, updating and loading listed skills (`--force` / `--yes` do not override); installed ones are disabled, not deleted, and `hermes skills uninstall <name>` removes them. The list ships with Hermes and is also fetched online (cache `~/.hermes/cache/revoked-skills.json`). If a revoked skill ever ran, treat the computer as compromised and rotate passwords and API keys from a clean device.
+- Source: https://hermesagent.com/docs/user-guide/features/skills (pinned to v1.0.3, retrieved 2026-12-13; example skill names updated to v1.0.8, 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - v1.0.3: the official `hermes skills reset` examples use `himalaya` instead of `google-workspace` (v1.0.2 used `google-workspace`), because `google-workspace` is no longer a bundled skill in v1.0.3 (it moved to the optional skills; `hermes skills install official/productivity/google-workspace`). The reset commands themselves are unchanged. The `/skills reset himalaya` slash form is the same command in chat.
 
 ### v1.0.8 additions

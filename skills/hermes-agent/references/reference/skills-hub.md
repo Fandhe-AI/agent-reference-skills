@@ -35,20 +35,21 @@ See the catalog pages for the current per-category lists (e.g. `apple`, `autonom
 Identifiers are source-qualified:
 
 - **official**: optional skills shipped with Hermes (`official/<category>/<skill>`, e.g. `hermes skills install official/security/1password`); not active by default.
-- **skills-sh**: Vercel's public skills.sh directory.
+- **skills-sh**: Vercel's public skills.sh directory; excluded since v1.1.1 (refused).
 - **well-known**: skills served from `/.well-known/skills/index.json` on a website.
 - **github**: direct repo/path installs and custom taps.
-- **clawhub** (`clawhub/...`), **lobehub**, **browse-sh**: community marketplaces.
+- **lobehub**, **browse-sh**: community marketplaces. **clawhub** is excluded since v1.1.1 (refused).
 - **url**: direct HTTP(S) `SKILL.md` URL.
 - Built-in: bundled skills copied into `~/.hermes/skills/` on install; restore a missing one with `hermes skills reset <name> --restore`.
 
 ## Notes
 
 - The `claude-marketplace` source was removed (v2026.8.3 release notes, the v0.20.0-era release).
-- The website's per-skill "Install in Hermes" button uses `official/` and `clawhub/` prefixed targets (see the Skills feature page).
+- The website's per-skill "Install in Hermes" button uses `official/` prefixed targets or an explicit repository path (`clawhub/` targets are no longer accepted) (see the Skills feature page).
 - Telegram deployments are limited to 100 commands per bot; disable unused skills via `hermes skills config` to stay within this limit.
 - Skills are stored per-profile and are fully isolated between profiles.
-- Source: https://hermesagent.com/docs/reference/skills-catalog, https://hermesagent.com/docs/reference/optional-skills-catalog and https://hermesagent.com/docs/user-guide/features/skills (catalog counts updated to v1.0.8 on 2026-12-24)
+- v1.1.1: the `skills.sh` directory and ClawHub are excluded: search, browse, install, inspect, snapshot import and update checks refuse them. Already-installed skills keep working. Use the plain GitHub `owner/repo/skill` identifier.
+- Source: https://hermesagent.com/docs/reference/skills-catalog, https://hermesagent.com/docs/reference/optional-skills-catalog and https://hermesagent.com/docs/user-guide/features/skills (catalog counts updated to v1.0.8 on 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ## Related
 

@@ -57,7 +57,8 @@ BROWSERBASE_PROJECT_ID=your-project-id-here
 | `browser.cdp_url` / `BROWSER_CDP_URL` | string | Persistent CDP endpoint; enables `browser_cdp` and `browser_dialog` |
 | `browser.auto_local_for_private_urls` | bool | Default on; local Chromium sidecar for private/loopback/LAN URLs when a cloud provider is set |
 | `security.allow_private_urls` / legacy `browser.allow_private_urls` | bool | Hands private URLs to the cloud provider when auto-routing is off (usually useless) |
-| `browser.use_real_profile` | bool | Default false; snapshot your active browser profile under `~/.hermes/browser-profile/<browser>/` |
+| `browser.use_real_profile` | bool | Default false; snapshot one browser profile (default: your default browser's last-used one) under `~/.hermes/browser-profile/` |
+| `browser.real_profile_browser` | string | `chrome`, `chromium`, `brave`, `brave-origin` or `edge`; empty = system default |
 | `browser.real_profile_pin` | string | Pin snapshot source to a profile directory name (e.g. `"Profile 2"`); a missing pin yields a fresh browser plus a message naming it, never a silent fallback |
 | `browser.real_profile_autoclose` | bool | Offer to close the browser holding the profile lock (always asks first) |
 | `browser.dialog_policy` | string | `must_respond` (default) / `auto_dismiss` / `auto_accept` |
@@ -118,7 +119,8 @@ browser_cdp(method="Runtime.evaluate",
 - Real-profile browsing, cookie loss: your browser may delete the copied cookies when it starts on the copy (it cannot decrypt them because the copy's encryption key differs, e.g. Chrome's app-bound cookie encryption on Windows). Hermes checks the started copy's cookie jar against the snapshot, stops a copy that lost them and says so; to browse signed in, start your browser with a debugging port and attach it with `/browser connect`.
 - Limitations: cloud sessions expire per provider plan; cloud sessions consume credits (local Chromium and `/browser connect` are free); Lightpanda has no screenshots and one page per session; no terminal, no `browser_exec`.
 - Prefer `web_search` / `web_extract` for simple retrieval; use the browser to interact (click, fill forms, dynamic content).
-- Source: https://hermesagent.com/docs/user-guide/features/browser (pinned to v1.0.3, retrieved 2026-12-13)
+- v1.1.1: Hermes Desktop has the same switch in **Settings → Browser**; `hermes browser profiles` lists installed browsers and profiles. A new choice applies at the next browser session (the old copy is closed and its logins deleted once unused). The same fresh-browser fallback applies when settings or the last-used profile cannot be read; that browser never uses `browser.user_data_dir`, and with a cloud browser configured Hermes runs nothing if the only other local browser keeps its own sign-ins.
+- Source: https://hermesagent.com/docs/user-guide/features/browser (pinned to v1.0.3, retrieved 2026-12-13; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Migration (v0.22 -> v0.23)
 

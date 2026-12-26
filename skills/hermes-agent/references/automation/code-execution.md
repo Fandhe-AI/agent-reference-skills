@@ -42,12 +42,13 @@ code_execution:
 |----------|-------|
 | Timeout | 300s; SIGTERM, then SIGKILL after 5s grace |
 | Stdout | 50 KB (head-and-tail inline; full text saved to `~/.hermes/cache/exec/`) |
-| Stderr | 10 KB (included on non-zero exit) |
+| Stderr | 10 KB from subprocesses (included in the output; past the limit the start is kept with a notice) |
 | Tool calls | 50 per execution; further calls return an error without running |
 
 ## Notes
 
-- Source: https://hermesagent.com/docs/user-guide/features/code-execution (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: stdout over 50 KB, including what subprocesses print, is shown head-and-tail with the full text saved under `~/.hermes/cache/exec/`.
+- Source: https://hermesagent.com/docs/user-guide/features/code-execution (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - Approvals (new in v0.23): gateway sessions approve a script as a whole before it runs. In a local CLI, TUI, Desktop or ACP session, a turn you typed gets no whole-script prompt: Python-level file and process operations in the script run unprompted and only its `terminal()` calls ask. Injected and automation turns keep the whole-script prompt.
 - Use it for 3+ tool calls with processing logic between them, bulk filtering, loops. Use `terminal` for simple shell commands, builds, test suites, interactive/background processes.
 - Limits: execution uses the current configuration, but the tool description shows the limits in effect when Hermes built it, so start a new session after editing them. Use a positive integer for `timeout` (local and remote kernels handle zero differently).

@@ -820,11 +820,13 @@ delegation:
   api_key: ""     # API key for base_url (omitted = the parent agent's key on the parent's own origin, else the key resolved for that URL)
   max_iterations: null        # Tool-calling turns per child; null = unlimited (default), same values as agent.max_turns
   max_concurrent_children: 10 # Parallel children per batch and concurrent background units (floor 1, no ceiling; was 3 in v0.23.1)
+  max_tasks_per_call: 0                     # Longest tasks list per call; above max_concurrent_children the rest queue and start as slots free. 0 = max_concurrent_children (longer lists refused).
+  max_cost_usd_per_call: 0                  # Stop starting a call's queued children once its finished ones spent this much (USD, estimated). 0 = no ceiling.
   resumable_ttl_hours: 48     # A child stopped by a restart, crash or provider failure stays continuable (delegate_task action=continue) this long
   max_resumable: 32           # Per agent, how many such children keep their worktree pinned
   auto_resume: false          # Opt-in: the gateway resumes children stopped by a limit or a restart/crash, at most twice each; spends tokens unattended
   auto_resume_deadline_minutes: 360  # With auto_resume: give up this long after a child's first stop
-  prefix_stagger_seconds: 0   # Prompt-cache warm-up for batches; N (max 60) only caps the wait for the first child's first streamed response; 0 = off
+  prefix_stagger_seconds: 0                 # Prompt-cache warm-up for batches: siblings start when their cache group's first child's response starts streaming; N (max 60) only caps that wait, it is not a fixed stagger. 0 = off.
   gateway_mode: auto          # Gateway sessions: auto | inline | background
 ```
 
@@ -870,7 +872,12 @@ Defaults:
 ## Notes
 
 - Corrected: the official page gives `--pids-limit 256`; v1.0.8 passes `2048` (`_DEFAULT_PIDS_LIMIT` in `terminal_backends/docker.py`), and `_build_security_args` there also adds `SETUID` / `SETGID` by default, which the official list omits.
-- Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: agent commands on Linux and macOS start with `nice -n 10` (a lower share, not a limit; install the gateway as a service so restarts from scripts do not inherit it). Background commands, cron and kanban workers each get a memory limit of RAM minus 2 GiB or 10% (half of RAM under 4 GiB); `TERMINAL_LOCAL_MEMORY_MAX_MB` in `.env` can only lower it.
+- v1.1.1: leaving `hygiene_max_turn_hold_seconds` unset lets a text turn proceed while a local in-place compression finishes in the background; a set value keeps the bounded wait. An unfinished prepared summary no longer blocks automatic compaction when the request still fits. A queued steer that stalls is reported by queue ID (read, sent but unanswered, unconfirmed or not yet read), and `prompt.receipt` returns `steer_evidence`.
+- v1.1.1: `privacy.private_account_usage: true` shows account detail in gateway `/usage`, `/billing` and `/topup` only in the owner's private chat.
+- v1.1.1: prompt-cache warm-up for delegation batches groups children by provider, model, profile, credential, system prompt and tools; each group waits only on its own first child.
+- v1.1.1: `webapp.isolate_listener` (Linux, `127.0.0.1`, fixed port) lets a separate process accept new connections; `hermes gateway restart --listener-only` replaces only that process.
+- Source: https://hermesagent.com/docs/user-guide/configuration (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - This page is a condensed digest; the v1.0.3 source is much larger. Only the changes since v0.23.1 (v1.0.0, v1.0.2 and v1.0.3) are folded in above and below.
 
 ### Credentials written by Hermes (v1.0)
@@ -916,6 +923,7 @@ The gateway can serve the Desktop workspace in a browser on its own listener (se
 ```yaml
 webapp:
   enabled: false     # true: the gateway serves the Webapp (set automatically by `hermes webapp`)
+  isolate_listener: false  # Linux, fixed 127.0.0.1 port only
   host: 127.0.0.1    # 127.0.0.1, ::1, localhost, 0.0.0.0, ::, or one IP of this machine (remote binds require sign-in)
   port: 9120         # fixed, so the browser's address stays the same across gateway restarts
   public_url: ""     # the https:// address a reverse proxy or tunnel serves the Webapp at (sign-in required)

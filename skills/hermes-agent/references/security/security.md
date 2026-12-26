@@ -531,7 +531,7 @@ Before `write_file` or `patch` touches disk, Hermes checks the target against a 
 - Always blocked (v1.0.0 also denies `/dev/`, `/proc/`, `/sys/` and the google-workspace skill's `google_token.json`, `google_client_secret.json`, `google_oauth_pending.json`; see Changes in v1.0.0): OS credential stores (`~/.ssh/`, `~/.aws/`, `~/.kube/`, `/etc/sudoers`, `~/.netrc`), Hermes secret stores under `HERMES_HOME` (`.env`, `.anthropic_oauth.json`, `auth/google_oauth.json`, `vault/`, `browser-profile/`, `mcp-tokens/`, `pairing/`, Bitwarden and 1Password caches (`bws_cache.json`, `bws_cache.enc.json`, `op_cache.json`), the Photon sidecar token `photon-sidecar.json`), and Windows NT/device-namespace paths (`\??\...`, `\\.\...`, `\\?\UNC\...`, `\\?\GLOBALROOT...`; rejected for reads and writes). `auth.json`, `config.yaml`, `webhook_subscriptions.json` are read-denied but writable. Project-local `.env`, `.env.local`, `.env.production`, `.envrc` are read-denied anywhere but writable.
 - `~/.ssh/config` is approval-gated (once/session/always), not hard-blocked; private keys and `authorized_keys` stay blocked. Non-interactive callers fail closed.
 - `HERMES_WRITE_SAFE_ROOT` (optional; set to `/opt/data` in the official Docker image; multiple roots separated by `:` on Unix, `;` on Windows) restricts writes to listed prefixes. Do not set it casually: it blocks `~/.hermes/cron/jobs.json` and other Hermes state. Use `cronjob_manage`, `hermes cron`, or `/cron` instead of patching `jobs.json`.
-- Defense-in-depth only: the `terminal` tool runs as the same OS user and can still overwrite denied paths. `display.file_mutation_verifier` (default on) appends a verifier footer; trust it over the assistant's summary.
+- Defense-in-depth only: the `terminal` tool runs as the same OS user and can still overwrite denied paths.
 
 ## Environment Variable Passthrough
 
@@ -598,7 +598,12 @@ The SSH connection details live in `.env`, not `config.yaml`, so they aren't che
 ## Notes
 
 - Corrected: the official page gives `--pids-limit 256`; v1.0.8 passes `2048` (`_DEFAULT_PIDS_LIMIT` in `terminal_backends/docker.py`).
-- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- v1.1.1: `approvals.tools` sets per-tool `allow` / `ask` / `deny` rules (fnmatch names, optional `(argument=glob)`; strictest match wins; unknown or malformed values block). `ask` fires even under `--yolo` / `approvals.mode: off` and blocks where nobody can answer; `deny` beats every bypass. Preview with `hermes approvals test --tool <name> --args <json>`. A broken `config.yaml` that might declare `deny` or `tools` blocks terminal commands until fixed.
+- v1.1.1: `/approvals preapproved` makes one chat run only already-authorized actions: anything that would ask is refused at once and listed. It cannot be enabled while approvals are bypassed, and the TUI and Desktop picker refuse it.
+- v1.1.1: shared chats: `shared_chat_always: false` (default `true`) removes **Always Allow** where `approvers` is narrowed or `approvers_only` is on. Every prompt states why it asked; an expired prompt that offered **Always** can still save its rule with `approval.save_rule` (the command stays refused). `command_allowlist` is now re-read before each approval check, so hand edits apply without a restart.
+- v1.1.1: connected-app approvals show recipients, the acting account and what was not read; grants cover the same action, recipients and account only, and `OUTCOME_UNKNOWN` means check before resending.
+- v1.1.1: URL safety: with `HTTPS_PROXY` / `HTTP_PROXY` / `ALL_PROXY` set, a hostname this machine cannot resolve is allowed through to the proxy, so the proxy must block internal destinations. This is an exception to the "DNS failures are treated as blocked" statement above. Cloud metadata names, literal private IPs and locally resolved blocked names are still refused. File-tool refusals are reported in the tool result (the file-mutation verifier footer is gone).
+- Source: https://hermesagent.com/docs/user-guide/security (pinned to v1.0.3, retrieved 2026-12-13; some facts updated to v1.0.8 on 2026-12-23; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 
 ### Changes in v1.0.0
 

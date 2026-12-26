@@ -6,7 +6,7 @@
 | Browser | Browser automation toolset with multiple backends: Browser Use cloud, Browserbase, Firecrawl, Camofox, Lightpanda, local Chromium-family via CDP, and local Chromium through `agent-browser`. | [browser.md](./browser.md) |
 | Built-in Plugins | Plugins bundled in the Hermes repository under `<repo>/plugins/<name>/`. | [built-in-plugins.md](./built-in-plugins.md) |
 | Codex App-Server Runtime (optional) | Opt-in runtime that hands `openai/*`, `openai-codex/*` and named custom provider turns to the Codex CLI app-server. | [codex-app-server-runtime.md](./codex-app-server-runtime.md) |
-| Computer Use | Hermes can drive the desktop (click, type, scroll, drag) in the background on macOS, Windows and Linux without moving your cursor or changing focus. | [computer-use.md](./computer-use.md) |
+| Computer Use | Hermes can click, type, scroll and drag on macOS, Windows and Linux; notebook programs use the foreground by default. | [computer-use.md](./computer-use.md) |
 | Context Files | Hermes recognises several context file types. Only one project context type loads per session (first-match priority). | [context-files.md](./context-files.md) |
 | Context References | Type `@` followed by a reference to inject content into a message. | [context-references.md](./context-references.md) |
 | Passwords & Logins | The agent signs into sites, pays and fills addresses without ever seeing a password. | [credential-vault.md](./credential-vault.md) |

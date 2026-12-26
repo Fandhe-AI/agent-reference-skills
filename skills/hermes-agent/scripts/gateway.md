@@ -174,9 +174,11 @@ cron ジョブを起動する route（`--cron-job`）では、`--batch-window` �
 
 ## 注記
 
+v1.1.1 の追加: `hermes gateway restart --listener-only` は Linux の Webapp 接続受付プロセス（`webapp.isolate_listener: true`）だけを入れ替える。使えない場合はサービス再起動に切り替えず失敗する。
+
 v1.0.0 の変更: `hermes gateway tickets (--probe | --serve) [--json]` が追加された（SSH 越しに gateway の HTTP API を転送ポートで呼ぶクライアント向け。`--probe` は JSON 1 行を出力し gateway には触れない。`--serve` は起動中 gateway の endpoint を示す hello 行を出力し、stdin の各行 `{"id": ..., "purpose": "native-http"}` に対して使い捨てチケットを 1 行で返す。gateway は起動しない）。`hermes webhook subscribe` は `--signature generic|github|gitlab|linear` を受け付け（新規ルートの既定は `generic`、更新時は省略すると既存の固定を保持）、HMAC シークレットはマスク表示でフル値は `webhook_subscriptions.json` に保存される。`hermes gateway restart` は idle になった時点で再起動する（待機中の処理を `agent.restart_after_turn_timeout` 秒ごとに警告）。
 
 v0.23 で追加・変更されたコマンド: `hermes gateway ensure` / `attach`、`stop` / `restart` の `-y` / `--yes` と `restart --detach`（いずれも `reference/cli-commands` の `hermes gateway` 節）。TUI と古典 CLI は同じ attach 経路でプロファイルの共有 gateway に接続する。
 
-- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
+- Source: https://hermesagent.com/docs/reference/cli-commands (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24; v1.0.8 -> v1.1.1 differences applied 2026-12-26)
 - Source: https://hermesagent.com/docs/user-guide/tui (pinned to v1.0.3, retrieved 2026-12-13; v1.0.3 -> v1.0.8 differences reviewed 2026-12-24)
