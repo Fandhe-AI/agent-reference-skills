@@ -98,7 +98,7 @@ npx skills add Fandhe-AI/agent-reference-skills --skill react-router -g
 | [apple-swift](skills/apple-swift/) | Swift — 標準ライブラリ, 並行処理 (async/await, actor, Task), プロトコル & ジェネリクス, Observation |
 | [apple-swiftui](skills/apple-swiftui/) | SwiftUI — View, レイアウト, 状態管理 (@State / @Binding), ナビゲーション, モディファイア, アニメーション |
 | [apple-data](skills/apple-data/) | SwiftData / Core Data / Foundation / Combine — 永続化, データフロー, ネットワーク |
-| [apple-app-services](skills/apple-app-services/) | StoreKit / CloudKit / WidgetKit / Notifications / MapKit / HealthKit / Sign in with Apple |
+| [apple-app-services](skills/apple-app-services/) | StoreKit / CloudKit / WidgetKit / Notifications / MapKit / HealthKit / Sign in with Apple / Declared Age Range / PermissionKit |
 | [apple-uikit](skills/apple-uikit/) | UIKit — UIViewController, ビュー/コントロール, UICollectionView / UITableView, Auto Layout |
 | [apple-appkit](skills/apple-appkit/) | AppKit — NSApplication, NSWindow, ビュー/コントロール, NSTableView / NSCollectionView |
 | [apple-graphics](skills/apple-graphics/) | Metal / Core Animation / Core Graphics / Core Image / SpriteKit / SceneKit |
@@ -106,9 +106,9 @@ npx skills add Fandhe-AI/agent-reference-skills --skill react-router -g
 | [apple-spatial](skills/apple-spatial/) | RealityKit / ARKit / visionOS — 空間コンピューティング |
 | [apple-media](skills/apple-media/) | AVFoundation 再生 / キャプチャ / オーディオ / PhotoKit |
 | [apple-ml](skills/apple-ml/) | Core ML / Create ML / Vision / Natural Language / Speech — オンデバイス機械学習 |
-| [apple-distribution](skills/apple-distribution/) | App Store Connect API / TestFlight / In-App Purchase |
+| [apple-distribution](skills/apple-distribution/) | App Store Connect API / TestFlight / In-App Purchase / App Replacement |
 | [apple-intelligence](skills/apple-intelligence/) | Apple Intelligence — Foundation Models (LanguageModelSession, Generable, Tool), Private Cloud Compute, Evaluations, Image Playground, apple-fm-sdk (Python) |
-| [apple-app-intents](skills/apple-app-intents/) | App Intents — AppIntent, AppEntity, EntityQuery, App Shortcuts, App Schemas, Spotlight (IndexedEntity), Visual Intelligence, SiriKit 移行 |
+| [apple-app-intents](skills/apple-app-intents/) | App Intents — AppIntent, AppEntity, EntityQuery, App Shortcuts, App Schemas, Spotlight (IndexedEntity), Visual Intelligence, SiriKit 移行, Siri Evaluations |
 
 ### Android プラットフォーム
 
@@ -140,7 +140,7 @@ Jetpack Compose 系の 3 スキル（`android-compose-*`）は `androidx.compose
 | [windows-app-sdk](skills/windows-app-sdk/) | Windows App SDK — AppInstance / アクティベーション, AppWindow / タイトルバー, AppNotification, MRT Core, ウィジェット, 配置とリリースチャネル |
 | [windows-design](skills/windows-design/) | Fluent Design ガイドライン — レイアウト / 角丸 / 影, カラー / Mica / Acrylic, タイポグラフィ / アイコン, モーション, ナビゲーション / コマンド, アクセシビリティ |
 | [windows-data-storage](skills/windows-data-storage/) | ファイル・設定・データ — Windows.Storage, ApplicationData, FileOpenPicker / FolderPicker, JSON / XML, SQLite |
-| [windows-platform-integration](skills/windows-platform-integration/) | OS 統合 — デバイス / センサー, ネットワーク, 入力 / ポインター / インク, グローバリゼーション, 資格情報 / Windows Hello, クリップボード / 共有 / ジャンプリスト |
+| [windows-platform-integration](skills/windows-platform-integration/) | OS 統合 — デバイス / センサー, ネットワーク, 入力 / ポインター / インク, グローバリゼーション, 資格情報 / Windows Hello, クリップボード / 共有 / ジャンプリスト, MXC (Microsoft Execution Containers) |
 | [windows-graphics-media](skills/windows-graphics-media/) | グラフィックス・メディア — Direct2D / DirectWrite, Direct3D 11/12 / DXGI, Composition / Visual, MediaCapture / 画面キャプチャ, MediaPlayer / AudioGraph |
 | [windows-ai](skills/windows-ai/) | Windows AI — Windows AI Foundry (Phi Silica, OCR, Imaging), Windows ML / ONNX Runtime, Foundry Local, MCP / App Actions, DirectML |
 | [windows-packaging-publish](skills/windows-packaging-publish/) | パッケージング・公開 — MSIX, パッケージ ID, App Installer / 配置, SignTool / Azure Artifact Signing (旧 Trusted Signing), Microsoft Store / Partner Center |
@@ -157,7 +157,7 @@ Claude Code 系 6 スキルは code.claude.com、Claude API 系 6 スキルは p
 | [anthropic-claude-code-surfaces](skills/anthropic-claude-code-surfaces/) | Claude Code サーフェス — Desktop (Mac / Windows / Linux), VS Code / JetBrains 拡張, web / mobile |
 | [anthropic-claude-code-extend](skills/anthropic-claude-code-extend/) | Claude Code 拡張 — Agent Skills (SKILL.md), subagents, hooks, MCP, plugins, routines |
 | [anthropic-claude-code-admin](skills/anthropic-claude-code-admin/) | Claude Code 管理 — permissions, sandboxing, enterprise 設定, analytics / OpenTelemetry |
-| [anthropic-claude-code-deploy](skills/anthropic-claude-code-deploy/) | Claude Code デプロイ — Bedrock / Vertex / Foundry 経由, apps gateway, LLM gateway, GitHub Actions / GitLab CI/CD, headless / devcontainer |
+| [anthropic-claude-code-deploy](skills/anthropic-claude-code-deploy/) | Claude Code デプロイ — Bedrock / Vertex / Foundry 経由, apps gateway, LLM gateway, GitHub Actions / GitLab CI/CD, headless / devcontainer, Claude Ship (PR Steward / Claude Approvals) |
 | [anthropic-agent-sdk](skills/anthropic-agent-sdk/) | Claude Agent SDK — TypeScript / Python, query, カスタムツール, MCP, subagents, sessions |
 | [anthropic-api-core](skills/anthropic-api-core/) | Claude API — Messages API, streaming, batches, files, structured outputs, prompt caching |
 | [anthropic-api-tools-mcp](skills/anthropic-api-tools-mcp/) | Claude API ツール — tool use, server tools (web search / code execution / computer use), Skills API, MCP connector |
@@ -172,7 +172,7 @@ openai-agents は MCP を消費する側、openai-apps-sdk は MCP サーバー�
 
 | スキル | 説明 |
 | -------- | ------ |
-| [openai-api-core](skills/openai-api-core/) | OpenAI API — Responses API / structured outputs / streaming / webhooks / 公式 SDK |
+| [openai-api-core](skills/openai-api-core/) | OpenAI API — Responses API / Decisions API / structured outputs / streaming / webhooks / 公式 SDK |
 | [openai-agents](skills/openai-agents/) | OpenAI Agents SDK — built-in tools / MCP / handoffs / guardrails / tracing |
 | [openai-realtime-audio](skills/openai-realtime-audio/) | OpenAI Realtime API — WebRTC / WebSocket / SIP, STT / TTS |
 | [openai-images-video](skills/openai-images-video/) | OpenAI 画像生成 — gpt-image / vision（Sora は 2026-09-24 終了、履歴のみ） |
@@ -197,7 +197,7 @@ opencode-usage は OpenCode 本体の利用（設定・権限・セッション�
 | -------- | ------ |
 | [google-gemini-api](skills/google-gemini-api/) | Google Gemini API (aistudio.google.com/docs) — Interactions API, generateContent, Google GenAI SDK, Live API, Managed Agents, function calling / grounding, Veo / Nano Banana, Batch API |
 | [google-gemini-cli](skills/google-gemini-cli/) | Google Gemini CLI v0.74.1 — gemini コマンド, settings.json, GEMINI.md, extensions, Agent Skills, MCP, hooks, headless, ACP, sandbox, policy engine |
-| [google-antigravity](skills/google-antigravity/) | Google Antigravity (Gemini CLI の後継) — agy CLI, Antigravity App, Python SDK (google-antigravity), IDE 拡張, rules / skills / subagents / hooks / MCP / plugins, Gemini CLI からの移行 |
+| [google-antigravity](skills/google-antigravity/) | Google Antigravity (Gemini CLI の後継) — agy CLI, Antigravity App, Antigravity Apps, Python SDK (google-antigravity), IDE 拡張, rules / skills / subagents / hooks / MCP / plugins, Gemini CLI からの移行 |
 | [firebase-auth-ai](skills/firebase-auth-ai/) | Firebase Authentication / App Check / AI Logic / Extensions — Web JS SDK / Admin Node.js SDK, signInWithPopup, onAuthStateChanged, verifyIdToken, custom claims, session cookie, blocking functions, TOTP MFA, getAI |
 | [firebase-data](skills/firebase-data/) | Firebase データ系 — Cloud Firestore / Realtime Database / Cloud Storage / SQL Connect / Security Rules（Web modular / Admin Node.js / REST / CLI）, onSnapshot, runTransaction, onValue, uploadBytes, Security Rules テスト |
 | [firebase-hosting-functions](skills/firebase-hosting-functions/) | Cloud Functions for Firebase (2nd gen, Node.js) / Hosting / App Hosting / Emulator Suite / Firebase CLI — onCall, onDocumentCreated, onObjectFinalized, defineSecret, httpsCallable, firebase.json, firebase deploy, プロジェクト管理, 1st gen からの移行 |
@@ -256,7 +256,7 @@ mcp-spec はプロトコル仕様そのもの、mcp-sdk は MCP 公式 SDK、ホ
 | [tanstack-form](skills/tanstack-form/) | TanStack Form v1 — ヘッドレス型安全フォーム, useForm, form.Field, validators, useAppForm / createFormHook, Standard Schema, SSR |
 | [react-hook-form](skills/react-hook-form/) | React Hook Form v7 — useForm, register, Controller, バリデーション |
 | [react-flow](skills/react-flow/) | React Flow — ノード, エッジ, カスタムノード, レイアウト |
-| [chakra-ui](skills/chakra-ui/) | Chakra UI v3 — コンポーネント, テーマ, レシピ, スタイルプロップ |
+| [chakra-ui](skills/chakra-ui/) | Chakra UI v3 — コンポーネント, テーマ, レシピ, スタイルプロップ, hooks |
 | [ark-ui](skills/ark-ui/) | Ark UI — headless / unstyled コンポーネント (Chakra v3 の Zag.js 基盤), asChild, RootProvider, collections |
 | [tailwindcss](skills/tailwindcss/) | Tailwind CSS v4 — @theme / @utility / @custom-variant, CSS-first 設定, @tailwindcss/vite / postcss / cli, variants, v3 移行 |
 | [shadcn-ui](skills/shadcn-ui/) | shadcn/ui — コピー配布型 React コンポーネント (Base UI / Radix + Tailwind CSS), shadcn CLI, components.json, registry, AI Elements |
