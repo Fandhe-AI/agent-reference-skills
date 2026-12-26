@@ -16,7 +16,7 @@ user-invocable: false
 TanStack Start (`@tanstack/react-start`) の API ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 `@tanstack/react-start` 1.170.1 (npm `latest`、2026-12-05 公開。1.169 系は初の stable)。docs は TanStack/router のタグ `release-2026-12-05-1858` (commit `b8fbe03`、取得日 2026-12-10) に pin。旧 pin `release-2026-11-08-0104` 比の `docs/start` の差分は 4 ファイル (guide/testing 新規、server-functions のカスタム ID、migrate-from-next-js の pnpm 12、config.json) のみで、差分の無いページは旧 pin 時点の内容のまま (一部ページの Source 行は旧タグ `release-2026-11-08-0104` を指すが本文は新 pin と同一)。
+対象 `@tanstack/react-start` 1.170.3 (npm `latest`、2026-12-23 公開。1.169 系は初の stable)。docs は TanStack/router のタグ `release-2026-12-23-1819` (commit `e3bf958`、取得日 2026-12-26) に pin。旧 pin `release-2026-12-05-1858` 比の `docs/start` の差分は 3 ファイル (server-entry-point の streaming 選択、hosting の Railway 節の改稿、migrate-from-next-js の codemod 追記) のみで反映済み。差分の無いページは旧 pin 時点の内容のまま (一部ページの Source 行は旧タグ `release-2026-11-08-0104` / `release-2026-12-05-1858` を指すが、その後の `docs/start` の変更は上記と `release-2026-12-05-1858` で追従した分のみ)。
 ルーティングは tanstack-router スキル、`useQuery` / `QueryClient` 自体は tanstack-query スキルを参照（本スキルは Start 側の SSR 連携のみ）。
 
 ## ディレクトリ構成

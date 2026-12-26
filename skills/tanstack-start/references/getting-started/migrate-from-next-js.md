@@ -93,6 +93,37 @@ If a loader depends on search state, declare the values in `loaderDeps`. Validat
 | `/saved`                   | Signed-out users reach sign-in; private HTML is not shared-cacheable |
 | `/sitemap.xml`             | Public pages only                                                    |
 
+### Addendum: automate a first pass (experimental)
+
+> [!WARNING]
+> `next-to-tanstack-start` is a new third-party codemod published through [Codemod](https://codemod.com/blog/next-to-tanstack-start). TanStack does not maintain it and has not validated its output. Treat it as an optional starting point, not a replacement for the steps above.
+
+The [codemod](https://app.codemod.com/registry/next-to-tanstack-start) targets Next.js 16 App Router applications. It needs Node 22 or newer and a clean Git tree. Start with its report, which lists blockers and review items without changing your source or installing dependencies:
+
+```sh
+npx codemod@latest next-to-tanstack-start --param reportOnly=true
+```
+
+In a monorepo, add `--param app=apps/web` to select the application. You can use the report to cross-check your inventory even if you migrate by hand or with a coding agent.
+
+To apply the migration, work on a separate branch and keep the original Next.js app runnable for comparison:
+
+```sh
+npx codemod@latest next-to-tanstack-start
+```
+
+The run asks before executing shell commands. Coding agents should get the user's approval before applying the migration or passing `--approve=shell --no-interactive`. If the codemod refuses an application, resolve the reported reason instead of bypassing it.
+
+After it runs, read `src/start/REPORT.md` and check these areas yourself:
+
+- **Compatibility code:** Calls it cannot convert keep using generated stand-ins for `next/*` under `src/start`. Some of that code depends on Start internals. Replace stand-ins with Router and Start APIs where you can, and retest before upgrading the TanStack versions it pins.
+- **Server Components:** Async Server Components use Start's experimental [RSC support](../server/server-components.md). Move them to loaders and server functions if you do not want that dependency.
+- **Caching:** `"use cache"`, `cacheLife`, and `cacheTag` no longer cache anything, and affected functions may not be reported individually. Search for them and choose a replacement for each.
+- **Server Actions:** Inline actions do not run, forms do not submit an action before hydration, and production error text can reach the browser. Check authorization inside every action.
+- **Unconverted features:** Pages Router pages are not moved, and `next/image` becomes a plain `<img>` without optimization.
+
+Then run the same contract checks against both apps, and follow the cutover steps above. A successful build does not show that behavior was preserved.
+
 ## Notes
 
 - Page rewritten for 1.169: the earlier step-by-step (`npm uninstall next` + Vite config + conversion list) was replaced by the 12-section flow above.
@@ -105,6 +136,7 @@ If a loader depends on search state, declare the values in `loaderDeps`. Validat
 - Next.js cache directives, revalidation, and `generateStaticParams` do not carry across automatically; use static prerendering only for suitable public routes and review ISR against the host's behavior.
 - If the app relies heavily on React Server Components, read Comparison and the Server Components guide first; Start's RSC support is experimental and opt-in.
 - This is about migrating *into* TanStack Start; it does not document `nextjs-app` skill's own APIs.
+- Source: https://github.com/TanStack/router/blob/release-2026-12-23-1819/docs/start/framework/react/migrate-from-next-js.md (tag `release-2026-12-23-1819`, `@tanstack/react-start` 1.170.3, fetched 2026-12-26) (section: Addendum)
 
 ## Related
 

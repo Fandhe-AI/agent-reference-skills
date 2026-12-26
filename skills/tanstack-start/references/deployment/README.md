@@ -13,5 +13,5 @@ Vercel プラットフォーム自体の API / CLI は `vercel` スキルを参�
 | Node.js / Docker | Running a built TanStack Start app on a plain Node.js server or in a Docker container. The shape depends on Vite or Rsbuild. | [node-docker.md](./node-docker.md) |
 | Observability | Monitoring, tracing, and debugging patterns for a TanStack Start app: built-in logging/middleware patterns plus integration points for external tools. | [observability.md](./observability.md) |
 | Production Checklist | Checks to run against the production build and the public hostname; a passing dev server does not verify the adapter, runtime environment, or CDN. | [production-checklist.md](./production-checklist.md) |
-| Railway | Official Hosting Partner. Instant, zero-configuration deployments by following the Nitro instructions, then connecting the repository on railway.com. | [railway.md](./railway.md) |
+| Railway | Official Hosting Partner. Runs TanStack Start as a Node.js service: TanStack CLI Railway option for new apps, Nitro plus a `start` script for existing Vite apps. | [railway.md](./railway.md) |
 | Vercel | Deploy a TanStack Start app to Vercel by following the Nitro instructions, then using Vercel's one-click deployment. | [vercel.md](./vercel.md) |
