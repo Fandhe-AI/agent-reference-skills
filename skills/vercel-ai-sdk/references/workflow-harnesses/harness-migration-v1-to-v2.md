@@ -30,16 +30,18 @@ const agent = new HarnessAgent({
   id: 'coding-assistant',
   harness: claudeCode,
   world: createWorld(),
-  getSandboxSession: async ({ sandboxId }) => {
+  getSandboxSession: async ({ sandboxId, abortSignal, getSandboxTemplate }) => {
     try {
-      return await resumeVercelNetworkSandboxSession({ sandboxId });
+      return await resumeVercelNetworkSandboxSession({
+        sandboxId,
+        abortSignal,
+      });
     } catch {
       return createVercelNetworkSandboxSession({
         sandboxId,
+        abortSignal,
         runtime: 'node24',
-        template: await createHarnessSandboxTemplate({
-          harnesses: [claudeCode],
-        }),
+        template: await getSandboxTemplate(),
       });
     }
   },
@@ -102,7 +104,7 @@ new HarnessAgent({
 - `@ai-sdk/workflow-harness` is deprecated and does **not** work with `HarnessV2` adapters (it throws if given a `HarnessV2` agent).
 - Existing V1 sessions (`resumeFrom` / `continueFrom` state persisted from V1) are not compatible with V2 and cannot be resumed with a `HarnessV2` adapter. Finish or discard stored V1 sessions and start new sessions after upgrading.
 - In Next.js, wrap `next.config.ts` with `withDurableHarnessAgent` from `@ai-sdk/harness/next` to expose the background queue handler route.
-- An instantiated `sandboxSession` passed to `createSession()` is only used within that process; for durable background drives only its `sandboxId` is stored. `agent.getSandboxTemplate()` remains available for pre-bootstrapped snapshots.
+- An instantiated `sandboxSession` passed to `createSession()` is only used within that process; for durable background drives only its `sandboxId` is stored. `agent.getSandboxTemplate()` remains available for pre-bootstrapped snapshots; inside `getSandboxSession` use the `getSandboxTemplate()` argument (`@ai-sdk/harness` 2.0.14).
 
 ### Adapter options moved to HarnessAgent
 
@@ -139,9 +141,9 @@ Background drives reconstruct `HarnessAgent` from its constructor in any process
 
 - Stability: harness packages are experimental.
 - V2 adapters: AI SDK, Claude Code, Codex, fx, OpenCode, Pi. Still on `HarnessV1` (the official page says they will be migrated soon): Cline, Cursor, Deep Agents, GitHub Copilot, Grok Build, and the ACP adapter. With those adapters keep using the V1 API.
-- `HarnessAgent` in `@ai-sdk/harness` 2.0.13 accepts both kinds of adapter; with a V1 adapter `createSession({ sandboxSession })` is required. `HarnessAgentSession` for V2 carries only the handle (`sessionId`, `sandboxId`, `runId`, ...); `destroy()`, `detach()`, `stop()`, `suspendTurn()` and `readHistory()` exist only on the V1 side (package source).
-- `resumeFrom` on a V2 agent is for non-durable mode only; passing it in durable mode throws (`@ai-sdk/harness` 2.0.13 source).
-- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/migrating-from-v1-to-v2 (ai@7.1.19, retrieved 2026-12-24)
+- `HarnessAgent` in `@ai-sdk/harness` 2.0.14 accepts both kinds of adapter; with a V1 adapter `createSession({ sandboxSession })` is required. `HarnessAgentSession` for V2 carries only the handle (`sessionId`, `sandboxId`, `runId`, ...); `destroy()`, `detach()`, `stop()`, `suspendTurn()` and `readHistory()` exist only on the V1 side (package source).
+- `resumeFrom` on a V2 agent is for non-durable mode only; passing it in durable mode throws (`@ai-sdk/harness` 2.0.14 source).
+- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/migrating-from-v1-to-v2 (ai@7.1.20, retrieved 2026-12-26)
 
 ## Related
 
