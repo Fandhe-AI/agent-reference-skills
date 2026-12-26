@@ -17,7 +17,7 @@ AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナ�
 - `noex-text.tsv` は、全ガイドの全ページを確かめても例が無かった prefix の「No policy example」の行（確かめたガイドを名指しする）。`noex.tsv` の `kind`・`own_pages`・取得日は `pick` が候補として見た範囲の記録で、全ページの調査は反映しない。載っている prefix のページの文は `noex-text.tsv` を正とする。`gen_iam.py` は `pinned.tsv` と `noex-text.tsv` を `picks.tsv` と同じディレクトリから読む（無ければ使わない）。
 - 作り直した結果と収録版の既知の差（2026-12-24、`--pinned` も渡した全件の実行）: `elasticfilesystem` の行は、同じ内容の twin が `9b0d6effcaf95018.md`（取得日 2026-12-23）になる。`iam-no-example.txt` の `backup-external` の行の文言も一致しない。`noex.tsv` は一致する。`flagged.tsv` は `finops-agent` の 1 行が増える。
 
-- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）、`tools/run_checks.sh` が秘密情報ゲートの異常終了と対象 0 件を成功や要確認として扱わないようにしたこと、`tools/secret_gate.py` が差分の見出しと追加行を hunk の行数で分けるようにしたこと（どちらも自己テストは `tools/selftest_fail_closed.py`）
+- 中身は作業時のファイルを無加工でコピーしたもの（コード・メモ・表とも編集なし）。例外は下記「パスのプレースホルダー」の置き換えと、リポジトリ側だけで入った #3033 の `tools/check_skills.py` の変更（スキル直下の補助ファイル `coverage.md`・`layout.md`・`task-map.md`・`freshness.md` を日本語の検査から外し、件数の照合に含める）を gen85 の版に当て直したこと（作業ディレクトリの `check_skills.py` には入っていない）、`tools/check_skills.py` のライセンス検査が求める版を、渡した草案のフラグではなくスキルのページの中身で決めるようにしたこと（下の「直前までの pin の LICENSE 草案」）、`tools/run_checks.sh` が秘密情報ゲートの異常終了と対象 0 件を成功や要確認として扱わないようにしたこと、`tools/secret_gate.py` が差分の見出しと追加行を hunk の行数で分けるようにしたこと（どちらも自己テストは `tools/selftest_fail_closed.py`）
 - 配布スキル（`skills/`）ではなく、`npx skills add` の対象外
 - このディレクトリから直接実行する想定ではない。下記の手順で `_/tools/aws/` へ戻してから使う
 
@@ -70,6 +70,8 @@ shasum -a 256 _/tools/aws/data/botocore-1.45.8-handlers.py.txt
 ### 直前までの pin の LICENSE 草案（`tools/run_checks.sh` → `check_skills.py --prev-license-draft`・`--prev2-license-draft`）
 
 `LICENSE.draft.prev.md`（1 世代前: botocore 1.45.7）と `LICENSE.draft.prev2.md`（2 世代前: botocore 1.44.15）は、その pin の `aws-*/LICENSE.md` のスキル名を `{{SKILL}}` に戻したもの。新しい pin のページが 1 つも無いスキルの `LICENSE.md` は、該当する世代の草案と照合する。収録しない。
+
+`check_skills.py` が求める版は、`references/` の `api`・`iam-actions`・`cli-waiters`・`services` のページ（pin の SHA・botocore の版・SAR の取得日）で決まり、渡したフラグでは変わらない。これらのページが無いスキルは、`references/` 全体の pin の SHA・botocore の版で決まる（取得日は見ない。どれも無ければ 1.44.15）。その版の草案が渡されていなければ「草案との全文一致は未検査」が NG になる（見出しと `AWS does not endorse this skill.` の有無は検査する）。`--license-draft` だけを渡す `unit_tree.py`・`guide_check_unit.py` でも同じ。
 
 ```bash
 git show d150ecfff98b:skills/aws-iam/LICENSE.md | sed '1s/(aws-iam)/({{SKILL}})/' > _/tools/aws/LICENSE.draft.prev.md
