@@ -31,17 +31,22 @@ Adapted (not in the official docs): the source also sets `Environment="OLLAMA_OR
 Environment="OLLAMA_HOST=0.0.0.0:11434"
 ```
 
-```bash
-sudo systemctl daemon-reload
-sudo systemctl restart ollama
-```
+Restrict port 11434 to the workstation before restarting the service:
 
-If using a firewall, open port 11434:
-
-Adapted (not in the official docs): the source opens the port to any client (`sudo ufw allow 11434/tcp`); limited to the workstation.
+Adapted (not in the official docs): the source opens the port to any client (`sudo ufw allow 11434/tcp`) only "if using a firewall", after the restart; here the rule is limited to the workstation and comes first.
 
 ```bash
 sudo ufw allow from WORKSTATION_IP to any port 11434 proto tcp
+sudo ufw status
+```
+
+The rule has no effect while `ufw` is inactive: before exposing the API, make sure a firewall is active (allow SSH first) or use a network where only the workstation can reach the port.
+
+Reload and restart the service, then verify from the workstation:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl restart ollama
 ```
 
 ```bash
@@ -94,7 +99,7 @@ models:
 - If memory use is too high, stop other models or containers (check with `nvidia-smi`) or use `gpt-oss:20b`.
 - Cleanup: `sudo systemctl stop ollama`, remove the overrides under `/etc/systemd/system/ollama.service.d/` and the Continue `config.yaml` entries.
 - Estimated time 30 minutes (longer on first run); risk Low.
-- Adapted from the official docs: the install one-liner (`curl | sh`) was split into download, inspect, and run steps; `OLLAMA_ORIGINS=*` was removed from the service override; the firewall rule was limited to `WORKSTATION_IP`.
+- Adapted from the official docs: the install one-liner (`curl | sh`) was split into download, inspect, and run steps; `OLLAMA_ORIGINS=*` was removed from the service override; the firewall rule was limited to `WORKSTATION_IP`, moved before the restart and followed by `sudo ufw status`.
 - Source: https://github.com/NVIDIA/dgx-spark-playbooks/blob/c2de3ce/nvidia/playbook-vibe-coding/README.md (commit c2de3ce, 2026-12-18; README Last Updated 07/31/2026)
 
 ## Related
