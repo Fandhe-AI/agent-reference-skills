@@ -73,7 +73,7 @@ user-invocable: {user-invocable}
 
 - `SKILL.md` が `skill-anatomy.md` の構成に準拠し、`name` が `skill_dir` のディレクトリ名と一致する
 - マッピング表が references の全カテゴリと存在する `samples/`・`scripts/` を網羅し、ツリー内のパスが実在する
-- `description` が `description-style.md` に準拠している
+- `description` が `description-style.md` に準拠。文字数は呼び出し元が `check_skill_description.py` で測る
 
 ## 参照ルール
 

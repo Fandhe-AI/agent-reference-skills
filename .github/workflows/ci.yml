@@ -59,6 +59,14 @@ jobs:
       - name: Validate skill structure
         run: bash .github/scripts/check-skill-structure.sh
 
+      # description の上限（400 字）と frontmatter の形。検査の範囲と限界は check_skill_description.py の冒頭。
+      # 読むのは上で展開した skills/*/SKILL.md と .github/scripts だけ。
+      - name: Test the skill description check
+        run: python3 -I .github/scripts/test_check_skill_description.py
+
+      - name: Check skill descriptions
+        run: python3 -I .github/scripts/check_skill_description.py
+
   # --------------------------------------------------
   # skill-tests（vendored スキルと skills/make の node:test 回帰テスト）
   # --------------------------------------------------

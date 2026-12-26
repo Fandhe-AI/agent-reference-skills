@@ -110,6 +110,8 @@ skill-author は自身で description を最適化せず、最適化が必要な
 - **reference-linter（subagent_type: reference-linter、model: haiku）** — references 本文・samples/scripts 本文・各 README 索引・SKILL.md frontmatter のフォーマット準拠を確認させる（渡すパラメータ: `skill_dir`）
 - **skill-structure-validator（subagent_type: skill-structure-validator、model: haiku）** — SKILL.md とディレクトリ構造が skill-anatomy 準拠かを確認させる（渡すパラメータ: `skill_dir`）
 
+description を変えたら、main が `python3 -I .github/scripts/check_skill_description.py <library>` を実行して終了コード 0 を確かめる（description を扱うエージェントは Bash を持たない）。PR 本文の文字数・バイト数は、commit 済みファイルに対する出力を写す。
+
 指摘事項は内容に応じて該当 Agent に差し戻し、修正後に再検証する。
 
 - references 本文の不備 → **reference-researcher**
@@ -134,6 +136,7 @@ skill-author は自身で description を最適化せず、最適化が必要な
 - [ ] `ls skills/<library>/references/` 配下に各カテゴリの references と `README.md` が存在することを確認する
 - [ ] samples / scripts を生成した場合は `ls skills/<library>/samples/` `ls skills/<library>/scripts/` の存在を、スキップした場合は SKILL.md のツリー・マッピング表に当該行が含まれていないことを確認する
 - [ ] reference-linter と skill-structure-validator の検証が PASS していることを確認する
+- [ ] `python3 -I .github/scripts/check_skill_description.py <library>` が終了コード 0 であることを確認する
 - [ ] CLAUDE.md の「Current Skills」一覧に `<library>` が追加されていることを確認する
 
 ## 注意事項
