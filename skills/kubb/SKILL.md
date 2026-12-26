@@ -19,14 +19,14 @@ Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメ�
 
 追従状況（2026-12-26 時点）:
 
-- **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/cli.md`、`kit/` の generators 以外、`reference/` の kit-api / configuration / deprecations / diagnostics / jsx / plugin-options / security。
+- **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/cli.md`、`kit/` の generators 以外、`reference/` の kit-api / configuration / deprecations / diagnostics / jsx / plugin-options / security、`getting-started/` の installation / introduction / quick-start / telemetry、`guides/`（`migrate-from-hey-api.md` を除く）。
 - **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）、`scripts/` の cli / generate / mcp。
-- **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `plugins/core.md`、`guides/migration-guide.md`、`ai/overview.md`、`getting-started/` の installation / troubleshooting、`integrations/overview.md`、`helpers/unplugin.md`。`reference/registry.md` は削除コマンドの記述のみ修正。
+- **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `plugins/core.md`、`ai/overview.md`、`getting-started/troubleshooting.md`、`integrations/overview.md`、`helpers/unplugin.md`。`reference/registry.md` は削除コマンドの記述のみ修正。
 - **5.40.0 のまま**: 上記以外の `references/`（`adapters/adapter-oas.md`、`integrations/` の overview 以外、`reference/github-actions.md` を含む）とプラグイン関連ページ。`integrations/` の studio / ci / github-actions と `reference/github-actions.md` の公式ページは kubb.studio へ移転済み。`integrations/studio.md` の「旧 `--allow-*` フラグは引き続き動く」は古い記述（5.41.6 で削除）。
 
 **未追従 / 未収録**:
 
-- 本文が旧 pin（kubb 5.20.0）のままのページ: `getting-started/quick-start.md`、`guides/tutorial.md`、`ai/claude.md` / `ai/claude-desktop.md` / `ai/mcp.md`（5.40.0 docs に存在しない）、`helpers/mcp.md`・`commands/mcp.md`（`kubb mcp` 削除済み）、`reference/registry.md`（5.40.0 docs に無い）、`helpers/unplugin.md` の一部、`plugins/overview.md` の出典（5.20.0 の explanation/extensions）。`kit/generators.md`（kubb 5.20.0 の本文。公式は Templates へ移行済みのため `kit/templates.md` を優先）。
+- 本文が旧 pin（kubb 5.20.0）のままのページ: `ai/claude.md` / `ai/claude-desktop.md` / `ai/mcp.md`（5.40.0 docs に存在しない）、`helpers/mcp.md`・`commands/mcp.md`（`kubb mcp` 削除済み）、`reference/registry.md`（5.40.0 docs に無い）、`helpers/unplugin.md` の一部、`plugins/overview.md` の出典（5.20.0 の explanation/extensions）。`kit/generators.md`（kubb 5.20.0 の本文。公式は Templates へ移行済みのため `kit/templates.md` を優先）。
 - `samples/`（`programmatic-build.md` の出典は kubb@5.20.0）と `scripts/install.md`（kubb 5.20.0 基準、plugin-swr 5.9.1 を含む）は旧 pin のまま。
 - `@kubb/plugin-solid-query` / `@kubb/plugin-svelte-query` は v4 系（最終 4.39.3）のみで v5 リリースなし（`examples/solid-query.md` / `examples/svelte-query.md` は v4 専用）。
 - `@kubb/plugin-ky`（0.7.4）と `@kubb/plugin-valibot`（0.4.13）は kubb-labs/plugins に存在するが専用ページは無い（`plugin-client` / `plugin-react-query` 等の `client: 'ky'` / `validator: 'valibot'` の記述内でのみ言及）。
