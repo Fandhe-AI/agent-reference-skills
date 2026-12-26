@@ -201,6 +201,18 @@ Inside the TUI:
 rm ~/.gemini/antigravity-cli/keybindings.json
 ```
 
+### Launch the browser web UI (`--hub`)
+
+Requires `v1.6.0` or later. Source: https://antigravity.google/docs/cli/hub (retrieved 2026-12-26).
+
+```bash
+agy --hub
+```
+
+```bash
+agy --hub --hub-port 8080
+```
+
 ## Options / Props
 
 Startup flags for `agy`:

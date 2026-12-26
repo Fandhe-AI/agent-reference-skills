@@ -18,3 +18,4 @@
 | Build a 3D pop-out poster studio | Guide to building a Nano Banana 3 layered poster studio with `/rewind` (Undo), `/btw`, and `/copy btw` | [build-3d-pop-out-poster-studio.md](./build-3d-pop-out-poster-studio.md) |
 | Draft a launch brief from messy files | Knowledge Work guide: turn four sample files into a cited brief, refine with inline comments, and share it | [draft-a-launch-brief.md](./draft-a-launch-brief.md) |
 | Build an interactive quarterly review hub | Knowledge Work guide: build a 4-tab review hub with Drive, Sheets, and Gmail plugins, `/generative_ui`, and `/learn` | [build-interactive-quarterly-review.md](./build-interactive-quarterly-review.md) |
+| Build and host a shareable main street | Guide: build and publish a web app with Remote Agents and Antigravity Apps | [build-cozy-main-street.md](./build-cozy-main-street.md) |

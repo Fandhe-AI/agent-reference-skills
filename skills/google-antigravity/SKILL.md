@@ -17,7 +17,7 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 
 ## 対象バージョン
 
-- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま。2026-12-26 は公式で表に行の追加・変更が見つかったページと版表記を更新）
+- 出典: `antigravity.google/docs` の `.md` twin。URL に版が無いため、スキル全体の基準日は 2026-12-23。ページごとの取得日は各ページの `## Notes` が正（2026-12-23 に全ページを公式と照合し、食い違いのあったページだけ取得日を更新した。無かったページは 2026-12-07 のまま。2026-12-26 は公式で表に行の追加・変更が見つかったページと版表記を更新し、未収録だった 10 ページを追加）
 - SDK: `google-antigravity`（PyPI）v0.1.24、Python 3.10+、Apache-2.0、Alpha（`0.1.x`）。出典は `references/sdk/overview.md` と `references/sdk/reference-modules.md`
 - 最新版は次のとおり（changelog ページと GitHub Releases の記載）
   - Antigravity App: v2.43.1（2026-12-24）
@@ -44,21 +44,21 @@ Google Antigravity の利用・設定・拡張・SDK リファレンス。4 つ�
 skills/google-antigravity/
   SKILL.md
   references/
-    get-started/            # 34 ページ: overview, install-*, authenticate-*, models, plans, enterprise-*, cheatsheet-*, changelog-*
+    get-started/            # 38 ページ: overview, install-*, authenticate-*, models, plans, enterprise-*, cheatsheet-*, changelog-*, troubleshooting, gemini-team-plans, business-options, gemini-admin-console
       README.md
-    app-agent/              # 33 ページ: artifacts, browser-*, plan, swarm, remote-agents*, remote-control*, voice-mode*, dynamic-workflows ほか
+    app-agent/              # 36 ページ: artifacts, browser-*, plan, swarm, remote-agents*, remote-control*, voice-mode*, dynamic-workflows, mobile-* ほか
       README.md
     customize/              # 45 ページ: rules*, agent-skills, skill-locations, *subagent*, hook*, mcp*, plugin*, marketplace*, permissions*, workspace-trust, sandbox*, settings-*, themes-*
       README.md
-    cli/                    # 47 ページ: headless*, acp, agent-view, shared-local-server, reference-*, command-*, conversations, modes, statusline
+    cli/                    # 48 ページ: hub, headless*, acp, agent-view, shared-local-server, reference-*, command-*, conversations, modes, statusline
       README.md
     sdk/                    # 65 ページ: quickstart, builtin-tools, custom-tools, hook*, policy-*, workflow*, *subagent*, local-models-*, reference-*
       README.md
     ide/                    # 20 ページ: vscode, jetbrains, visual-studio, zed, xcode, eclipse, android-studio, acp*, browser
       README.md
-    learn/                  # 16 ページ: overview, prompting, context-and-tokens, how-agents-work, verification-and-guardrails, choosing-*, extending-antigravity, working-remotely, permissions-and-unattended-runs, knowledge-work, draft-a-launch-brief, build-*
+    learn/                  # 17 ページ: overview, prompting, context-and-tokens, how-agents-work, verification-and-guardrails, choosing-*, extending-antigravity, working-remotely, permissions-and-unattended-runs, knowledge-work, draft-a-launch-brief, build-*
       README.md
-    migration/              # 9 ページ: import-from-claude-code / codex / cursor, gemini-cli-migration, workflows-to-skills
+    migration/              # 10 ページ: jules, import-from-claude-code / codex / cursor, gemini-cli-migration, workflows-to-skills
       README.md
   samples/                  # 16 ファイル
     README.md
@@ -112,6 +112,9 @@ skills/google-antigravity/
 |--------|---------|------------|
 | 4 サーフェス（App / CLI / IDE 拡張 / SDK）の全体像・Gemini 4 系モデル・料金プラン・FAQ を知りたい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | インストール・認証（Google ログイン / Gemini API キー / 企業 SSO）・チートシート・changelog を確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| Gemini Team プラン・業務向けの契約形態・Gemini admin console・App の起動 / サインイン不具合を確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
+| Antigravity Mobile（Android / iOS）の導入・操作を知りたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
+| `agy --hub` のブラウザー UI を使いたい | cli | [references/cli/README.md](references/cli/README.md) |
 | 企業向けのサインイン・モデル・ネットワーク・管理設定を確認したい | get-started | [references/get-started/README.md](references/get-started/README.md) |
 | App の artifacts・implementation plan・walkthrough・review changes・browser 操作を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
 | swarm / teamwork・fork・boost・sidecars・projects・dynamic workflows を使いたい | app-agent | [references/app-agent/README.md](references/app-agent/README.md) |
@@ -133,6 +136,6 @@ skills/google-antigravity/
 | プロンプティング・コンテキスト / トークン・エージェントの仕組み・検証とガードレールを学びたい | learn | [references/learn/README.md](references/learn/README.md) |
 | サーフェス・拡張方法・エージェントパターン・リモート手段・権限と無人実行の選び方を知りたい | learn | [references/learn/README.md](references/learn/README.md) |
 | Knowledge Work レイアウトの使い方（ブリーフ作成・四半期レビュー・Google Workspace 連携）や Build guide（3D ワールド・オッズゲーム・ポスタースタジオ）を試したい | learn | [references/learn/README.md](references/learn/README.md) |
-| Gemini CLI・Claude Code・Codex・Cursor の設定を Antigravity へ移行したい | migration | [references/migration/README.md](references/migration/README.md) |
+| Gemini CLI・Claude Code・Codex・Cursor・Jules の設定を Antigravity へ移行したい | migration | [references/migration/README.md](references/migration/README.md) |
 | 典型的な使い方（SDK エージェント・rules・Agent Skill・hook・MCP・plugin・headless）を知りたい | samples | [samples/README.md](samples/README.md) |
 | インストール・認証・CLI 起動・headless・plugin・ACP・企業ネットワークのコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |

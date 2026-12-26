@@ -11,3 +11,4 @@
 | Cursor .mdc rules to Antigravity rules | Maps `.mdc` frontmatter to Antigravity rule triggers | [cursor-mdc-rules-mapping.md](./cursor-mdc-rules-mapping.md) |
 | Migrate from workflows to skills | Migrate legacy workflows to Agent skills with `/migrate-workflows` or by hand | [workflows-to-skills.md](./workflows-to-skills.md) |
 | Migrating from Gemini CLI | Convert Gemini CLI configs, import extensions as plugins, adapt skill paths, and reformat MCP config | [gemini-cli-migration.md](./gemini-cli-migration.md) |
+| Migrate from Jules | Move Jules repositories, setup scripts, memories, environment variables, and scheduled tasks to Antigravity | [jules.md](./jules.md) |
