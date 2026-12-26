@@ -27,7 +27,7 @@ error KUBB_REF_NOT_FOUND: Could not find a definition for #/components/schemas/P
 ## Notes
 
 - Migration (5.40 → 5.42): the `--reporter json` example was removed with reporters (5.41.6, #5012).
-- Migration (5.20 → 5.40): the former `ai/` list of the Claude Code plugin, `kubb mcp` and the Claude Desktop steps became the table above when 5.32.0 removed them (#4895). The records of the removed pages are claude.md / mcp.md.
+- Migration (5.20 → 5.40): the former `ai/` list of the Claude Code plugin, `kubb mcp` and the Claude Desktop steps became the table above when 5.32.0 removed them (#4895).
 - Source: https://kubb.dev/docs/5.x/ai (`docs/5.x/ai.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related

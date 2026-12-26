@@ -27,7 +27,7 @@ flowchart LR
 
 ## Notes
 
-- Migration (5.20 → 5.40): The official overview became a page of only cards and diagrams, the three cards CI snapshots / GitHub Actions / GitLab CI were merged into "CI builds", and an AI assistants card was added. The "experimental" label for openapi-import is not in the 5.40.0 card text. The "Import a spec" section below and the import paths keep the 5.20.0 overview's wording (not in the 5.40.0 overview); for the latest, see the openapi-import page and the official build-tools pages. Not recorded individually in the changelog
+- Migration (5.20 → 5.40): The official overview became a page of only cards and diagrams, the three cards CI snapshots / GitHub Actions / GitLab CI were merged into "CI builds", and an AI assistants card was added. The "experimental" label for openapi-import is not in the 5.40.0 card text. Spec import is described in [openapi-import](./openapi-import.md). Not recorded individually in the changelog
 - Migration (5.11 → 5.20): the 5.11.0 docs said bundler integrations apply fewer defaults than the CLI (no Markdown parser, no reporters, no `output.postGenerate`); the 5.20.0 docs state the opposite for defaults and `postGenerate` as above. The changelog records generating once per build in every bundler (5.9.0, #4266) and the `kubb generate` summary after a build (5.9.4, #4293), but not the defaults change itself.
 - Source: https://kubb.dev/docs/5.x/integrations/overview (`docs/5.x/integrations/overview.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 

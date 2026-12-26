@@ -130,7 +130,7 @@ on:
 1. Merge the workflow to the default branch.
 1. In Studio, turn on Send releases to GitHub in the project's Edit dialog. A GitHub account owner must accept the App's actions: write permission.
 
-```shell
+```yaml
 # NPM_TOKEN holds an npm token with publish rights.
 - if: inputs.build-id != ''
   uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -142,7 +142,7 @@ on:
     NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
 
-```shell
+```yaml
 # AWS_ROLE_ARN trusts GitHub OIDC and can write to the bucket.
 - if: inputs.build-id != ''
   uses: aws-actions/configure-aws-credentials@61815dcd50bd041e203e49132bacad1fd04d2708 # v5

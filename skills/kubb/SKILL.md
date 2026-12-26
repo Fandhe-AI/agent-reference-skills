@@ -19,7 +19,7 @@ Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメ�
 
 追従状況（2026-12-26 時点）:
 
-- **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/`、`integrations/`（`ci.md` を除く）、`reference/github-actions.md`、`ai/` の overview / docs / context7 / llmstxt、`kit/` の generators 以外、`reference/` の kit-api / configuration / deprecations / diagnostics / jsx / plugin-options / security、`getting-started/`、`guides/`（`migrate-from-hey-api.md` を除く）。
+- **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/`、`integrations/` の overview / gitlab / openapi-import、`ai/` の overview / docs / context7 / llmstxt、`kit/` の generators 以外、`reference/` の kit-api / configuration / deprecations / diagnostics / jsx / plugin-options / security、`getting-started/`、`guides/`（`migrate-from-hey-api.md` を除く）。
 - **kubb.studio のページに追従**（版 pin なし、取得日 2026-12-26）: `integrations/` の studio / github-actions、`reference/github-actions.md`。
 - **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）、`scripts/` の cli / generate / mcp。
 - **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `plugins/core.md`。
@@ -212,7 +212,7 @@ skills/kubb/
 | タスク | カテゴリ | 参照 README |
 |--------|---------|------------|
 | インストール、初期設定、クイックスタート | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
-| トラブルシューティング、テレメトリー設定 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
+| テレメトリー設定 | getting-started | [references/getting-started/README.md](references/getting-started/README.md) |
 | kubb.config.ts のトップレベルオプション・デフォルト値（`security` を含む） | reference | [references/reference/README.md](references/reference/README.md)（configuration） |
 | 複数プラグイン共通のオプション | reference | [references/reference/README.md](references/reference/README.md)（plugin-options） |
 | TypeScript 型・API クライアント（plugin-client 自前クライアント / Fetch / Axios）生成 | plugins | [references/plugins/README.md](references/plugins/README.md) |
