@@ -36,20 +36,8 @@ applies_to に列挙したスキルは代表例である。コードやファイ
 
 ## 完了宣言の書き方
 
-証拠を明示して宣言する。例:
+証拠を明示して宣言する（例は `docs/rules/verification/completion-examples.md`）。
 
-```
-検証結果: `npm test` を実行。全22件パス、失敗0件（終了コード0）。
-```
-
-```
-検証結果: `cargo test` を実行。test result: ok. 18 passed; 0 failed。
-```
+PR 本文・報告の実測値（字数・件数・サイズ等）は commit 後のファイルを測った出力から写す。変更前後を並べるときはどちらかを明記する。
 
 証拠が不十分な場合は「未検証」と明記し、実行が必要なコマンドを列挙する。
-
-## 関連ルール
-
-- `./debugging.md` — 修正前の根本原因調査規約
-- `./security.md` — セキュリティ観点での完了条件
-- `./conventional-commits.md` — コミット前の品質確認

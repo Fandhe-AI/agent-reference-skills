@@ -4,6 +4,7 @@
 import contextlib
 import importlib.util
 import io
+import json
 import os
 import subprocess
 import tempfile
@@ -30,6 +31,12 @@ user-invocable: false
 """
 
 
+KEYS = ["name", "description", "user-invocable"]
+# 自己テストはリポジトリの設定を読まず、ここの値を使う（どのリポジトリでも結果が同じになる）
+STRICT = {"error_over": 400, "warn_over": None, "required_keys": KEYS, "optional_keys": []}
+LOOSE = {"error_over": 1024, "warn_over": 400, "required_keys": KEYS, "optional_keys": ["model", "tools"]}
+
+
 def skill(description="description: >\n  説明", before="name: x", after="user-invocable: false"):
     parts = [part for part in ("---", before, description, after, "---") if part is not None]
     return "\n".join(parts) + "\n\n# x\n"
@@ -37,13 +44,13 @@ def skill(description="description: >\n  説明", before="name: x", after="user-
 
 class CheckText(unittest.TestCase):
     def assert_ok(self, text, length=None):
-        errors, actual = check.check_text(text)
+        errors, actual = check.check_text(text, STRICT)
         self.assertEqual(errors, [])
         if length is not None:
             self.assertEqual(actual, length)
 
     def assert_ng(self, text, fragment):
-        errors, _ = check.check_text(text)
+        errors, _ = check.check_text(text, STRICT)
         self.assertTrue(any(fragment in error for error in errors), errors)
 
     def test_limit(self):
@@ -66,6 +73,8 @@ class CheckText(unittest.TestCase):
             self.assert_ok(skill(f"description: {value}"), 5)
         self.assert_ok(skill("description: 'it''s'"), 4)
         self.assert_ok(skill('description: "a \\"b\\" #c" # note'), 8)
+        self.assert_ok(skill('description: "a"\t# note'), 1)
+        self.assert_ok(skill("description: 'a' \t# note"), 1)
         self.assert_ok(skill("description: C#"), 2)
         self.assert_ng(skill("description: " + "a" * 401), "401 字")
         self.assert_ok(skill().replace("\n", "\r\n"), 2)
@@ -80,9 +89,17 @@ class CheckText(unittest.TestCase):
         self.assert_ng(skill("description: >\n  a\n # b"), "字下げが浅い")
         self.assert_ng(skill("description: >\n  a\n# b\n  c"), "コメント行")
 
+    def test_non_string(self):
+        for value in ("true", "False", "yes", "off", "123", "-1", "1.5", "1e3", "0x1f", ".inf", "1:30",
+                      "2026-12-26", "2026-12-26T10:00:00Z"):
+            self.assert_ng(skill(f"description: {value}"), "文字列にならない")
+            self.assert_ok(skill(f'description: "{value}"'), len(value))
+        for value in ("123 件", "true story", "1.5.2", "2026-12-26 版の説明"):
+            self.assert_ok(skill(f"description: {value}"), len(value))
+
     def test_empty(self):
         for value in (">", ">\n", '""', "''", "~", "null", '"  "', ""):
-            errors, _ = check.check_text(skill(f"description: {value}"))
+            errors, _ = check.check_text(skill(f"description: {value}"), STRICT)
             self.assertTrue(errors, value)
 
     def test_keys(self):
@@ -104,6 +121,7 @@ class CheckText(unittest.TestCase):
             'description: "a\\nb"',
             'description: "a" b',
             "description: [a]",
+            "description: :a",
             "description: -\ta",
             "description: ?\ta",
             "description: &x a",
@@ -115,13 +133,68 @@ class CheckText(unittest.TestCase):
             "description: a\x0bb",
             "description: a\rb",
         ):
-            errors, _ = check.check_text(skill(bad))
+            errors, _ = check.check_text(skill(bad), STRICT)
             self.assertTrue(errors, bad)
         self.assert_ng(skill(before="name:\n  x"), "1 行で書く")
 
 
+    def test_other_values(self):
+        def errors(value):
+            return check.check_text(skill(after=f"user-invocable: true\ntools: {value}"), LOOSE)[0]
+
+        for value in ("sonnet", "[Bash, Read, Write]", "[]", '"<a> [--b \\"c\\"]"', "'a: b'", "a # note", "a:b"):
+            self.assertEqual(errors(value), [], value)
+        for value in ('"a\\n\\u3042\\x41\\/"', "[a, b,]", "[ a b ]"):
+            self.assertEqual(errors(value), [], value)
+        for value in ('"a\\q"', '"\\x4"', "[,]", "[a,,b]", "[- a]", "[*a]", ":a",
+                      '"abc', "'abc", "[a", "[a] [b]", "a: b", "a:", "- a", "{a}", ">", "|", '"a" b'):
+            self.assertTrue(errors(value), value)
+
+
+def write_config(directory, config):
+    path = os.path.join(directory, "config.json")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(config if isinstance(config, str) else json.dumps(config))
+    return path
+
+
+class Config(unittest.TestCase):
+    def test_bad(self):
+        def changed(**fields):
+            return {**STRICT, **fields}
+
+        bad = [
+            "", "[]", "{", '{"error_over": 1, "error_over": 400}',
+            json.dumps(STRICT)[:-1] + ', "error_over": 9}',
+            {key: value for key, value in STRICT.items() if key != "warn_over"},
+            changed(extra=1),
+            changed(error_over=0), changed(error_over=-1), changed(error_over=True),
+            changed(error_over=400.0), changed(error_over="400"), changed(error_over=None),
+            changed(warn_over=0), changed(warn_over=400), changed(warn_over=True),
+            changed(required_keys=[]), changed(required_keys=["name"]), changed(required_keys="name"),
+            changed(required_keys=KEYS + ["name"]), changed(optional_keys=["name"]),
+            changed(optional_keys=[1]), changed(optional_keys=None),
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            for config in bad:
+                with self.assertRaises(check.BadConfig, msg=config):
+                    check.load_config(write_config(directory, config))
+            with self.assertRaises(check.BadConfig):
+                check.load_config(os.path.join(directory, "missing.json"))
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                code = check.main(["--root", directory, "--config", os.path.join(directory, "x")])
+            self.assertEqual(code, 1)
+            self.assertIn("::error::skill-description-config.json", output.getvalue())
+
+    def test_good(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for config in (STRICT, LOOSE):
+                self.assertEqual(check.load_config(write_config(directory, config)), config)
+
+
 class Main(unittest.TestCase):
-    def run_main(self, files, *names):
+    def run_main(self, files, *names, config=STRICT):
         with tempfile.TemporaryDirectory() as root:
             for name, data in files.items():
                 os.makedirs(os.path.join(root, "skills", name))
@@ -130,23 +203,34 @@ class Main(unittest.TestCase):
                         handle.write(data)
             output = io.StringIO()
             with contextlib.redirect_stdout(output):
-                code = check.main(["--root", root, *names])
+                code = check.main(["--root", root, "--config", write_config(root, config), *names])
             return code, output.getvalue()
 
     def test_pass_and_fail(self):
         good = skill().encode()
         code, output = self.run_main({"a": good, "b": good})
         self.assertEqual(code, 0)
-        self.assertIn("checked 2 skill(s), 0 failed", output)
+        self.assertIn("checked 2 skill(s), 0 failed, 0 warned", output)
         code, output = self.run_main({"a": good, "apple-app-services": PR_4682.encode()})
         self.assertEqual(code, 1)
         self.assertIn("::error file=skills/apple-app-services/SKILL.md::", output)
+
+    def test_warning(self):
+        def run(length):
+            data = skill("description: >\n  " + "a" * length).encode()
+            return self.run_main({"a": data}, config=LOOSE)
+
+        for length, code, warned in ((400, 0, 0), (401, 0, 1), (1024, 0, 1), (1025, 1, 0)):
+            actual, output = run(length)
+            self.assertEqual(actual, code, length)
+            self.assertIn(f"{warned} warned", output)
+            self.assertEqual("::warning file=skills/a/SKILL.md::" in output, bool(warned), length)
 
     def test_no_targets(self):
         self.assertEqual(self.run_main({})[0], 1)
         self.assertEqual(self.run_main({"a": None})[0], 1)
         with tempfile.TemporaryDirectory() as root, contextlib.redirect_stdout(io.StringIO()):
-            self.assertEqual(check.main(["--root", root]), 1)
+            self.assertEqual(check.main(["--root", root, "--config", write_config(root, STRICT)]), 1)
 
     def test_unreadable(self):
         self.assertEqual(self.run_main({"a": b"\xff\xfe"})[0], 1)
@@ -176,10 +260,12 @@ class Main(unittest.TestCase):
                     command += ["-c", item]
                 subprocess.run([*command, *args], check=True, capture_output=True)
 
+            config = write_config(root, STRICT)
+
             def show():
                 output = io.StringIO()
                 with contextlib.redirect_stdout(output):
-                    self.assertEqual(check.main(["--root", root, "a"]), 0)
+                    self.assertEqual(check.main(["--root", root, "--config", config, "a"]), 0)
                 return output.getvalue()
 
             git("init", "-q")
