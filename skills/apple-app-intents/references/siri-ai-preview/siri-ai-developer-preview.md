@@ -56,7 +56,7 @@ struct AddToCart: AppIntent {
 - That API is additive, so code that supports the preview (for example `ToolIntent`, `GenerableEntity` and an `IntentAuthenticationPolicy` for app entity properties) can be included in builds for external TestFlight testers or the App Store. In those installs the system ignores it, and Siri AI works with the app as it does outside the preview.
 - Siri can only find custom content and perform custom actions that an app makes explicitly available using App Intents. Custom content is shown in card snippets the app provides (see CardSnippet in system-integration).
 - For complex multi-step tasks, Siri may need extra guidance; the preview adds app skills (see the orchestrating page).
-- Verification features: the Siri Integration Advisor in Xcode and the Siri Evaluations framework (scripted requests to Siri). Siri Evaluations is a separate framework that is out of scope for this skill: https://developer.apple.com/documentation/sirievaluations
+- Verification features: the Siri Integration Advisor in Xcode and the Siri Evaluations framework (scripted requests to Siri). See [Evaluating your app’s integration with Siri](../siri-evaluations/evaluating-siri-integration.md).
 - Intents that conform to a primary-domain app schema (for example the messages domain) are already available to Siri; see app-schemas.
 - Source: https://developer.apple.com/documentation/appintents/siri-ai-developer-preview (fetched 2026-12-23, topic list read from the page JSON)
 
