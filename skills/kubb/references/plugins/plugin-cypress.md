@@ -39,6 +39,8 @@ export default defineConfig({
 })
 ```
 
+Adapted (not in the official docs): the type imports from `../types/GetPetById` assume `pluginTs({ operations: 'export' })`; with the default `'inline'`, `@kubb/plugin-ts` writes only schema types and consumers print operation types inline.
+
 ```typescript [src/gen/cypress/getPetById.ts]
 import type { GetPetByIdOptions, GetPetByIdResponse } from '../types/GetPetById'
 
@@ -95,9 +97,11 @@ Base URL that Kubb writes into each helper's request URL, so it needs no runtime
 
 - Migration (5.3.1 → 5.5.12): in the 5.4 series `resolver` accepts an array of patches, `cypressGenerator` was removed, and the `cypressOperation` template is registered with `addTemplate` (the output is the same). Strings from the OpenAPI document (backticks, backslashes and `$` in paths, etc.) stay as text in the generated code. Generated code for real specs that failed to compile was fixed. Kubb `^5.27.1` is required (`@kubb/plugin-cypress` CHANGELOG.md)
 - Migration (v4 → v5): a request helper takes the grouped `*Options` followed by an unchanged `Partial<Cypress.RequestOptions>`. `dataReturnType` was removed, and helpers return the body as a `Cypress.Chainable<T>`. HTTP methods are uppercase, and imports use the `*Options` / `*Response` names. The shapes of `baseURL` / `exclude` / `include` / `override` are unchanged. There is no validator option
+- Migration (v4 → v5): `paramsType` / `pathParamsType` / `paramsCasing` / `contentType` / `generators` were removed, and `transformers.name` was replaced by `resolver`.
 - Migration (5.5.12 → 5.5.15): the CHANGELOG records no option change for this plugin (dependency and Kubb updates, docs).
 - Carried over from the previous revision of this page (`@kubb/plugin-cypress@5.5.12`), not re-checked against the current docs: The Petstore spec declares both JSON and XML for most responses, so keep JSON with `contentType`. Without it, the response body is typed `Pet \| string`. An `int64` such as `petId` is `bigint` (for example `1n`) with the default adapter, but `number` with `integerType: 'number'`
 - Carried over from the previous revision of this page (`@kubb/plugin-cypress@5.5.12`), not re-checked against the current docs: `baseURL` is the value Kubb writes into each helper's request URL, so no runtime configuration is needed. The adapter's server URL is not used (5.5.12 docs)
+- Adapted (not in the official docs): the type imports from `../types/GetPetById` assume `pluginTs({ operations: 'export' })`; with the default `'inline'`, `@kubb/plugin-ts` writes only schema types and consumers print operation types inline
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-cypress/overview (`packages/plugin-cypress/docs/overview.md` of `@kubb/plugin-cypress@5.5.15`, retrieved 2026-12-26)
 - Source: https://kubb.dev/extensions/kubb-labs/plugin-cypress/options (`packages/plugin-cypress/docs/options.md` of `@kubb/plugin-cypress@5.5.15`, retrieved 2026-12-26)
 
