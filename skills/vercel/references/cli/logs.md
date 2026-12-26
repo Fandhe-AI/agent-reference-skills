@@ -41,7 +41,7 @@ vercel logs runtime --query 'level:error' --json | jq 'select(.type == "log") | 
 | `--next` | `-N` | Continue a previous query using the cursor (keeps team, project, filter, time window) |
 | `--json` | | One JSON object per line: `{"type":"log"\|"request"\|"invocation","data":<event>}`, final line is a `summary` |
 | `--fields <FIELDS>` | | With `--json`, comma-separated fields to select (repeatable; `--help` on the subcommand lists them) |
-| `--records-only` | | With `--json`, one unwrapped record per line; summary and warnings go to stderr. Repeat with `--fields` on `--next` |
+| `--records-only` | | With `--json`, one unwrapped record per line; summary and warnings go to stderr. When continuing with `--next`, pass `--fields` and `--records-only` again to keep the same output format |
 | `--follow` | `-f` | Deprecated: prints a warning and returns query results instead of streaming |
 
 ## Notes

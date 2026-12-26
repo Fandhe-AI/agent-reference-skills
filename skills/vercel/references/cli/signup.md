@@ -21,7 +21,9 @@ vercel signup --email user@example.com
 - If you already have a Vercel account, use `vercel login` instead.
 - The command asks for your email address, then opens the sign-up page in your browser, where you create the account with that email.
 - Run `vercel whoami` to confirm the account you are signed in as.
+- Release notes (vercel@69.1.0): `vercel signup` (like `vercel login`) refuses `VERCEL_TOKEN`
 - Source: https://vercel.com/docs/cli/signup (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-26)
 
 ## Related
 
