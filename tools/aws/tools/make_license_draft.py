@@ -3,7 +3,7 @@
 使い方: python3 -I make_license_draft.py <lic dir（$A/lic）> <api-models-aws dir> <out（$A/LICENSE.draft.md）> [--skills <root>]
 --skills <root> を渡すと <root>/aws-*/LICENSE.md に {{SKILL}} を置き換えて書く（既存の LICENSE.md は上書きする）。
 2026-12-01 改訂（ユーザー決定 6）: SAR JSON は使わない（4 節を「使っていない」に）。SAR の Markdown（docs、CC BY-SA）
-と botocore 1.45.7（Apache-2.0、NOTICE を verbatim）を足した。botocore の LICENSE.txt は 3 節の Apache License 2.0 と
+と botocore（Apache-2.0、NOTICE を verbatim。現在の版は 1.45.8 で、1.45.7・1.44.15 のページも残る）を足した。botocore の LICENSE.txt は 3 節の Apache License 2.0 と
 空白と末尾の "END OF TERMS AND CONDITIONS" 行だけが違う（diff -w で確認）ので、本文は 3 節の 1 回だけ載せる。
 ライセンス本文は取得したファイルからそのまま写す（MIT-0 は github.com/aws/mit-0 の MIT-0、Apache-2.0 は
 api-models-aws の LICENSE、NOTICE は api-models-aws の NOTICE）。{{SKILL}} はスキル名に置き換えて使う。"""
@@ -12,11 +12,12 @@ lic, models, out = sys.argv[1:4]
 mit0 = open(os.path.join(lic, 'aws__mit-0__master__MIT-0'), encoding='utf-8').read().rstrip('\n')
 apache = open(os.path.join(models, 'LICENSE'), encoding='utf-8').read().rstrip('\n')
 notice = open(os.path.join(models, 'NOTICE'), encoding='utf-8').read().rstrip('\n')
-bc_notice = open(os.path.join(lic, 'boto__botocore__1.45.7__NOTICE'), encoding='utf-8').read().rstrip('\n')
+bc_notice = open(os.path.join(lic, 'boto__botocore__1.45.8__NOTICE'), encoding='utf-8').read().rstrip('\n')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from md_ops import BOTOCORE_TAG_OBJ, BOTOCORE_COMMIT  # noqa: E402
-PIN = 'b62fee37db08daa9e8155b8217b59c755bf40ea0'
-PREV_PIN = '5f67801665323ce243c208079783ed895324e99a'  # 内容差分の無いサービスのページはこの pin のまま
+PIN = '2db75858fb106a3570a7f936172e785c7b2f12c1'
+PREV_PIN = 'b62fee37db08daa9e8155b8217b59c755bf40ea0'
+PREV2_PIN = '5f67801665323ce243c208079783ed895324e99a'  # 内容差分の無いサービスのページはこの pin のまま
 T = f"""# License and attribution ({{{{SKILL}}}})
 
 This skill combines material from several sources under different terms. Each page names its source in the
@@ -55,7 +56,7 @@ license text, as published at https://github.com/aws/mit-0 (file `MIT-0`, retrie
 ## 3. Content generated from aws/api-models-aws: Apache-2.0
 
 Pages under `references/api/` are generated from the Smithy models in https://github.com/aws/api-models-aws at the
-commit named on each page, `{PIN}` or `{PREV_PIN}`,
+commit named on each page, `{PIN}`, `{PREV_PIN}` or `{PREV2_PIN}`,
 licensed under the Apache License, Version 2.0.
 
 - Changes: the Smithy JSON AST was converted into Markdown tables; `smithy.api#documentation` HTML was converted to
@@ -75,13 +76,15 @@ licensed under the Apache License, Version 2.0.
 {apache}
 ```
 
-## 4. boto3 method names from boto/botocore 1.45.7: Apache-2.0
+## 4. boto3 method names from boto/botocore 1.45.8: Apache-2.0
 
 The "boto3" lines of the pages under `references/api/` give, for each operation that appears in
-`botocore/data/<client>/<version>/service-2.json` of https://github.com/boto/botocore at tag `1.45.7` (tag object
+`botocore/data/<client>/<version>/service-2.json` of https://github.com/boto/botocore at tag `1.45.8` (tag object
 `{BOTOCORE_TAG_OBJ}`, commit `{BOTOCORE_COMMIT}`), the method name that botocore's `xform_name` makes from the
-operation name. Pages whose source lines name botocore `1.44.15` use that tag instead (tag object
-`5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`). botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at that commit is the
+operation name. Pages whose source lines name botocore `1.45.7` use that tag instead (tag object
+`e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`), and pages that name
+`1.44.15` use that tag (tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit
+`ba3471b9469e977642d72aea8df476b4dd26b2d1`). botocore is licensed under the Apache License, Version 2.0 (its `LICENSE.txt` at that commit is the
 license text in section 3; the two files differ only in whitespace and a final "END OF TERMS AND CONDITIONS" line).
 
 - NOTICE file of boto/botocore at that commit (verbatim):

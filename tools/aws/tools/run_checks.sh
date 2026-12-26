@@ -1,6 +1,6 @@
 #!/bin/bash
 # 生成物 1 つに全検査を新規実行し、結果を <checks dir> に書く（2026-12-02）。markdownlint は npx（ネットワーク）なので別に実行する。
-# 使い方: bash run_checks.sh <gen dir> <checks dir（新規）> <stub dir（新規）> <api-models-aws> <base dir（比較の基準、例 $S/base13）> <prev gen>
+# 使い方: bash run_checks.sh <gen dir> <checks dir（新規）> <stub dir（新規）> <gen dir>.models <base dir（比較の基準、例 $S/base13）> <prev gen>
 set -u
 G="$1"; C="$2"; ST="$3"; M="$4"; BASE="$5"; PREV="$6"
 A="$(cd "$(dirname "$0")/.." && pwd)"
@@ -8,8 +8,10 @@ mkdir -p "$C"
 : > "$C/exits.txt"
 python3 -I "$A/tools/make_stub_skills.py" "$G" "$ST" --skip-dirs OUT > "$C/stub.txt" 2>&1
 python3 -I "$A/tools/check_skills.py" "$ST" 'aws-*' --expect-prefix 'AWS (Amazon Web Services) の' --iam-no-example "$A/iam-no-example.txt" \
-  --models "$M" --license-draft "$A/LICENSE.draft.md" --prev-license-draft "$A/LICENSE.draft.prev.md" --fence-audit "$M" "$A/data/iam-twins" --self-test-request-lines --self-test-type-defs --self-test-dup-actions --self-test-notes-dup --self-test-availability --self-test-deprecation --botocore-handlers "$A/data/botocore-1.45.7-handlers.py.txt" --self-test-botocore-handlers --iam-notes "$A/data/iam_notes.tsv" --self-test-iam-notes > "$C/check_skills.txt" 2>&1
+  --models "$M" --license-draft "$A/LICENSE.draft.md" --prev-license-draft "$A/LICENSE.draft.prev.md" --prev2-license-draft "$A/LICENSE.draft.prev2.md" --fence-audit "$M" "$A/data/iam-twins" --self-test-request-lines --self-test-type-defs --self-test-dup-actions --self-test-notes-dup --self-test-availability --self-test-deprecation --botocore-handlers "$A/data/botocore-1.45.8-handlers.py.txt" --self-test-botocore-handlers --iam-notes "$A/data/iam_notes.tsv" --self-test-iam-notes > "$C/check_skills.txt" 2>&1
 echo "check_skills exit $?" >> "$C/exits.txt"
+python3 -I "$A/tools/pin_pages_selftest.py" > "$C/pin_pages_selftest.txt" 2>&1
+echo "pin_pages_selftest exit $?" >> "$C/exits.txt"
 python3 -I "$A/tools/check_op_actions.py" "$G" "$A/data/sar_full.md" "$M" --self-test > "$C/check_op_actions.txt" 2>&1
 echo "check_op_actions exit $?" >> "$C/exits.txt"
 python3 -I "$A/tools/check_doc_tokens.py" "$G" "$M" --self-test > "$C/check_doc_tokens.txt" 2>&1
