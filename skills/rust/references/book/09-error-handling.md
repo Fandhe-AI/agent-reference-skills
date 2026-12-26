@@ -10,8 +10,11 @@ panic!("crash and burn");
 // Out-of-bounds access also panics
 let v = vec![1, 2, 3];
 v[99]; // thread 'main' panicked: index out of bounds
+```
 
-// Get a backtrace
+Get a backtrace:
+
+```bash
 RUST_BACKTRACE=1 cargo run
 ```
 
@@ -114,6 +117,8 @@ impl Guess {
 - Use `expect` over `unwrap` in production: the message aids debugging.
 - `?` enables clean, linear error-propagation code without deeply nested `match`.
 - `Box<dyn Error>` in `main` is a convenient trait object for any error type.
+- Source: https://doc.rust-lang.org/book/ch09-00-error-handling.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch09-00-error-handling.md and the rest of chapter 9, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

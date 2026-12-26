@@ -56,15 +56,23 @@ let mut map = HashMap::new(); // idiomatic for types
 // Rename with as
 use std::io::Result as IoResult;
 
-// Re-export with pub use
-pub use crate::front_of_house::hosting;
-
 // Nested paths
 use std::{cmp::Ordering, io};
-use std::io::{self, Write};
 
 // Glob (use sparingly)
 use std::collections::*;
+```
+
+Nested path that includes the parent itself (`self`):
+
+```rust
+use std::io::{self, Write};
+```
+
+Re-exporting with `pub use`, used in place of a plain `use`:
+
+```rust
+pub use crate::front_of_house::hosting;
 ```
 
 ## Splitting Modules Across Files
@@ -91,6 +99,8 @@ pub use crate::front_of_house::hosting;
 - The module tree mirrors a filesystem; modules can be inline or in separate files.
 - Glob imports (`use x::*`) reduce clarity and may cause conflicts — prefer explicit imports.
 - For very large projects, use Cargo workspaces (Chapter 14).
+- Source: https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md and the rest of chapter 7, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

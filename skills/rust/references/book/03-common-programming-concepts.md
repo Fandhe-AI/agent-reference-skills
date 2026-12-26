@@ -95,6 +95,8 @@ for n in (1..4).rev() { println!("{n}"); }
 - Array out-of-bounds access panics at runtime (memory-safe).
 - `if` conditions must be `bool` — Rust does not auto-convert numbers to booleans.
 - `for` is preferred over `while` with indices: safer and often faster.
+- Source: https://doc.rust-lang.org/book/ch03-00-common-programming-concepts.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch03-00-common-programming-concepts.md and the rest of chapter 3, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

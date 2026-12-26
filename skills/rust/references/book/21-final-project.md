@@ -75,7 +75,7 @@ impl ThreadPool {
 
 struct Worker {
     id: usize,
-    thread: Option<thread::JoinHandle<()>>,
+    thread: thread::JoinHandle<()>,
 }
 
 impl Worker {
@@ -87,7 +87,7 @@ impl Worker {
                 Err(_)  => { println!("Worker {id} shutting down."); break; }
             }
         });
-        Worker { id, thread: Some(thread) }
+        Worker { id, thread }
     }
 }
 ```
@@ -99,11 +99,9 @@ impl Drop for ThreadPool {
     fn drop(&mut self) {
         drop(self.sender.take()); // close channel → workers receive Err and exit loop
 
-        for worker in &mut self.workers {
+        for worker in self.workers.drain(..) {
             println!("Shutting down worker {}", worker.id);
-            if let Some(thread) = worker.thread.take() {
-                thread.join().unwrap(); // wait for each worker to finish
-            }
+            worker.thread.join().unwrap(); // wait for each worker to finish
         }
     }
 }
@@ -129,11 +127,12 @@ fn main() {
 | Decision | Rationale |
 |----------|-----------|
 | Fixed thread pool size | Prevents DoS via unlimited thread spawning |
-| `mpsc::channel` for jobs | Multiple producers (main) → one receiver per worker |
+| `mpsc::channel` for jobs | Multiple producers, single consumer: all workers share the one receiver |
 | `Arc<Mutex<Receiver>>` | Shared ownership + mutual exclusion for lock safety |
 | `FnOnce + Send + 'static` | Jobs execute once; cross-thread safe; no borrowed data |
 | Lock released before `job()` | Release lock after `recv()` so other workers aren't blocked during execution |
 | `Option<Sender>` + `take()` | Allows cleanly closing channel in `Drop` |
+| `workers.drain(..)` | Moves each `Worker` out so its `JoinHandle` can be joined |
 
 ## Notes
 
@@ -141,6 +140,8 @@ fn main() {
 - The `while let Ok(job) = ...` pattern would hold the mutex lock during job execution, blocking other workers. The `let job = ...; job()` pattern releases it first.
 - Port 7878 is "rust" on a telephone keypad.
 - For production servers, use an existing crate (e.g., Hyper, Axum) instead of this manual implementation.
+- Source: https://doc.rust-lang.org/book/ch21-00-final-project-a-web-server.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch21-00-final-project-a-web-server.md and the rest of chapter 21, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

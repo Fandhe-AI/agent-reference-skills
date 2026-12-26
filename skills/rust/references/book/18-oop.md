@@ -125,7 +125,9 @@ impl Post {
 - Rust does not support classical inheritance (no `extend` / base classes).
 - Default trait method implementations provide code reuse similar to inheritance.
 - The type-state pattern is idiomatic Rust — prefer it over the OOP state pattern when possible.
-- Object safety rules: a trait can be used as a trait object only if its methods don't have generic type parameters and don't return `Self`.
+- Dyn compatibility (formerly "object safety") rules decide whether a trait can be used as a trait object; for example, its dispatchable methods can't have generic type parameters or return `Self`.
+- Source: https://doc.rust-lang.org/book/ch18-00-oop.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch18-00-oop.md and the rest of chapter 18, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

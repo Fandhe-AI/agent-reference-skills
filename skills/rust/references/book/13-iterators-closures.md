@@ -119,6 +119,8 @@ impl Iterator for Counter {
 - Iterators are generally as fast as or faster than manual loops (zero-cost abstraction via inlining).
 - `collect()` requires a type annotation (e.g., `Vec<_>`) because it can produce many collection types.
 - Returning a closure: use `impl Fn(i32) -> i32` for a single type, or `Box<dyn Fn(i32) -> i32>` when multiple different closures may be returned.
+- Source: https://doc.rust-lang.org/book/ch13-00-functional-features.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch13-00-functional-features.md and the rest of chapter 13, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -39,7 +39,7 @@ impl Point<f32> {
 pub trait Summary {
     fn summarize(&self) -> String;           // required method
     fn preview(&self) -> String {            // default implementation
-        format!("{}...", &self.summarize()[..20])
+        String::from("(Read more...)")
     }
 }
 
@@ -130,7 +130,9 @@ where
 - Generic type parameters and lifetime parameters share the same `<>` bracket.
 - Lifetime annotations do **not** change how long references live; they describe relationships.
 - Most lifetimes are inferred; annotations are needed only when relationships are ambiguous.
-- Traits must be in scope to call their methods (e.g., `use rand::Rng`).
+- Traits must be in scope to call their methods (e.g., `use rand::prelude::*;` for `rand`'s `random_range`).
+- Source: https://doc.rust-lang.org/book/ch10-00-generics.html (pinned: https://github.com/rust-lang/book/blob/2771df165f092a4fbb9f46b5b2e7450f19010adb/src/ch10-00-generics.md and the rest of chapter 10, book@2771df1, retrieved 2026-12-26)
+- Condensed summary of the chapter; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 
