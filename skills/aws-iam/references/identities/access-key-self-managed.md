@@ -118,10 +118,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_
 
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access-key-self-managed.html (Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access-key-self-managed.md; retrieved 2026-12-02; guide Document history latest entry 2026-12-01)
 - Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys_required-permissions.html (retrieved 2026-12-02): the source page has no code, so a snippet from a related page of this skill is borrowed; the page covers how IAM users manage their own access keys, and the borrowed fence is the policy that grants these permissions.
-- Figure not reproduced: the source page has an image (AWS Management Console Security credentials link); the steps above describe the same screen.
-- Figure not reproduced: the source page has an image (AWS Management Console Security credentials link); the steps above describe the same screen.
-- Figure not reproduced: the source page has an image (AWS Management Console Security credentials link); the steps above describe the same screen.
-- Figure not reproduced: the source page has an image (AWS Management Console Security credentials link); the steps above describe the same screen.
+- Figure not reproduced: the source page shows the same image (AWS Management Console Security credentials link) in 4 places, once in each console procedure above (create, deactivate, activate, delete); the steps above describe the same screen.
 
 ## Related
 
