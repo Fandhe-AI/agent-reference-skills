@@ -11,7 +11,7 @@ user-invocable: false
 
 # Chakra UI v3 リファレンス
 
-Chakra UI v3 公式ドキュメントを網羅したスキル。対象版は `@chakra-ui/react` 3.38.0（タグ `@chakra-ui/react@3.38.0`）。Command（コマンドメニュー）は `references/components/overlays/command.md`。
+Chakra UI v3 公式ドキュメントを網羅したスキル。対象版は `@chakra-ui/react` 3.38.0（タグ `@chakra-ui/react@3.38.0`）。タグ後の公式 docs の訂正（ブレークポイント値、Next.js の `EmotionRegistry`、textarea の iOS 注記、Recharts のリンク）は `main` の commit `acb492e`（2026-12-26 取得）を参照。Command（コマンドメニュー）は `references/components/overlays/command.md`。
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定すること。
 
 ## ディレクトリ構成

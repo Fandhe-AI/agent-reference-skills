@@ -46,7 +46,7 @@ const chart = useChart({ data, series })
 - To fully replace the tooltip, write a custom component that accepts `TooltipProps` (`active`, `payload`, `label`) instead of using `Chart.Tooltip`.
 - Set `cursor={false}` on `<Tooltip>` to remove the default hover-highlight overlay behind the cursor.
 - This is the chart tooltip from `@chakra-ui/charts`, distinct from the general-purpose UI `Tooltip` documented at [components/overlays/tooltip.md](../components/overlays/tooltip.md) (`@chakra-ui/react`); the two are not interchangeable.
-- Built on Recharts [Tooltip](https://recharts.org/en-US/api/Tooltip); refer to it for props not covered above.
+- Built on Recharts [Tooltip](https://recharts.github.io/en-US/api/Tooltip); refer to it for props not covered above.
 
 ## Related
 

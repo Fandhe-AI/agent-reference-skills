@@ -95,7 +95,7 @@ export const RadarChartBasic = () => {
 - `PolarAngleAxis` defines the category labels around the perimeter.
 - `PolarRadiusAxis` renders the radial scale lines; hide it with `tick={false}` for a cleaner look.
 - Multiple `<Radar>` elements can be rendered for comparative visualization.
-- Built on Recharts [RadarChart](https://recharts.org/en-US/api/RadarChart).
+- Built on Recharts [RadarChart](https://recharts.github.io/en-US/api/RadarChart).
 
 ## Related
 

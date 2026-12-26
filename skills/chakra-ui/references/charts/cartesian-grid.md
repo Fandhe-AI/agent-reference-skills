@@ -33,7 +33,7 @@ const chart = useChart({ data, series })
 
 ## Notes
 
-- `CartesianGrid` is a Recharts component. For the full API, refer to the [Recharts CartesianGrid](https://recharts.org/en-US/api/CartesianGrid) documentation.
+- `CartesianGrid` is a Recharts component. For the full API, refer to the [Recharts CartesianGrid](https://recharts.github.io/en-US/api/CartesianGrid) documentation.
 - Use `chart.color("border.muted")` for the stroke to automatically adapt to light/dark mode.
 - Setting `vertical={false}` is a common pattern to show only horizontal lines for a cleaner chart.
 

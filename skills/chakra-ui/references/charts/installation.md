@@ -45,7 +45,7 @@ export const MyChart = () => {
 
 ## Notes
 
-- Charts are built on top of [Recharts](https://recharts.org). For advanced usage, refer to the Recharts documentation.
+- Charts are built on top of [Recharts](https://recharts.github.io/). For advanced usage, refer to the Recharts documentation.
 - The `Chart` namespace component (`Chart.Root`, `Chart.Tooltip`, `Chart.Legend`, etc.) integrates with Chakra UI's theming system.
 - Charts automatically support light/dark mode through Chakra UI's color tokens.
 

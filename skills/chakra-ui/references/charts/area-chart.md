@@ -94,7 +94,7 @@ export const AreaChartBasic = () => {
 - Use `stackId="a"` on all `<Area>` elements to create a stacked area chart.
 - Use `Chart.Tooltip` and `Chart.Legend` for themed tooltip and legend.
 - For gradient fills, use `Chart.Gradient` inside an SVG `<defs>` block and reference its `id` in the `fill` prop.
-- Built on Recharts [AreaChart](https://recharts.org/en-US/api/AreaChart).
+- Built on Recharts [AreaChart](https://recharts.github.io/en-US/api/AreaChart).
 
 ## Related
 
