@@ -80,7 +80,7 @@ export default {
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/workers/runtime-apis/response/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
+- Source: https://developers.cloudflare.com/workers/runtime-apis/response/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26; the rest of the page follows the pins listed in SKILL.md.
 - `Response` implements the `Body` mixin of the Fetch API, hence the body-reading methods above.
 - Corrected from the official docs: the official page lists `json()` and `redirect()` (the ones that create new responses) under "Instance methods", but they are static methods (`Response.json(...)`, `Response.redirect(...)`). Only the Body mixin `json()` (parses the body) is an instance method. They were moved to a "Static methods" table.
 - Corrected from the official docs: the `FixedLengthStream` example below uses `writer.close()`; the official page's `writer.end()` does not exist on `WritableStreamDefaultWriter`.
