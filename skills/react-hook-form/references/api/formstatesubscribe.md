@@ -7,8 +7,13 @@ Renderless component (Since 7.68.0) providing the same functionality as `useForm
 ```tsx
 import { useForm, FormState } from "react-hook-form"
 
+type FormValues = {
+  foo: string
+  bar: string
+}
+
 const App = () => {
-  const { register, control } = useForm()
+  const { register, control } = useForm<FormValues>()
 
   return (
     <div>
@@ -57,7 +62,7 @@ const App = () => {
 
 - The `render` function receives the same Proxy as `useFormState`, so it subscribes only to the state you read in it.
 - Pass `name` to limit updates to one field or one section of the form.
-- Source: https://react-hook-form.com/docs/useformstate/formstate (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useformstate/formstate (documentation master 13edd13, fetched 2026-12-26)
 
 ## Related
 

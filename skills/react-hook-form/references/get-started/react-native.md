@@ -1,6 +1,6 @@
 # React Native
 
-You get the same performance boost and enhancements in React Native. To integrate with an input component, wrap it with `Controller`.
+You get the same performance boost and enhancements in React Native. To integrate with an input component, wrap it with `Controller`. See the [React Native guide](../integrations/react-native.md) for focus handling, numeric inputs, TypeScript, and testing.
 
 ## Signature / Usage
 

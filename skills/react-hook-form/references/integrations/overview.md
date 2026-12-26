@@ -17,6 +17,7 @@ React Hook Form works with schema validators, controlled UI components, and mode
 - [Next.js](./nextjs.md) — App Router Client Components, Server Actions, and server-side validation.
 - [shadcn/ui](./shadcn-ui.md) — `Field`, controlled components, Zod, and accessible errors.
 - [React 19](./react-19.md) — form actions, progressive enhancement, and `useActionState`.
+- [React Native](./react-native.md) — `Controller` with `TextInput`, focus between fields, and tests.
 
 ### Choose the right API
 
@@ -36,6 +37,7 @@ Snippet taken from https://react-hook-form.com/integrations/resolvers :
 ```tsx
 import { useForm } from "react-hook-form"
 import { libraryResolver } from "@hookform/resolvers/library"
+import { schema } from "./schema"
 
 const form = useForm({
   resolver: libraryResolver(schema),
@@ -45,7 +47,7 @@ const form = useForm({
 ## Notes
 
 - The snippet above is borrowed from the resolvers page because the overview page has no code of its own.
-- Source: https://react-hook-form.com/integrations (documentation master 7126dbe, fetched 2026-12-23)
+- Source: https://react-hook-form.com/integrations (documentation master 13edd13, fetched 2026-12-26)
 - Index page for the integration guides; each linked guide has its own page in this category.
 
 ## Related
@@ -56,3 +58,4 @@ const form = useForm({
 - [nextjs](./nextjs.md)
 - [shadcn-ui](./shadcn-ui.md)
 - [react-19](./react-19.md)
+- [react-native](./react-native.md)

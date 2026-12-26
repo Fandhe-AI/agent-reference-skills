@@ -19,6 +19,7 @@ Every adapter follows the same integration pattern:
 ```tsx
 import { useForm } from "react-hook-form"
 import { libraryResolver } from "@hookform/resolvers/library"
+import { schema } from "./schema"
 
 const form = useForm({
   resolver: libraryResolver(schema),
@@ -71,7 +72,7 @@ For detailed working examples, see the dedicated [Zod guide](./zod.md) and [Yup 
 
 ## Notes
 
-- Source: https://react-hook-form.com/integrations/resolvers (documentation master 7126dbe, fetched 2026-12-23)
+- Source: https://react-hook-form.com/integrations/resolvers (documentation master 13edd13, fetched 2026-12-26)
 - The `@hookform/resolvers` package adapts schema libraries; the schema libraries' own APIs (for example Zod) are outside this skill, see the zod skill for Zod.
 
 ## Related

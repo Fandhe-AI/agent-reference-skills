@@ -6,6 +6,7 @@ Updates `defaultValues` and recomputes `dirtyFields`/`isDirty` against the new b
 
 ```tsx
 import { useForm } from "react-hook-form"
+import { saveToServer } from "./api"
 
 interface FormValues {
   firstName: string
@@ -66,7 +67,7 @@ resetDefaultValues(serverValues, {
 - Current form values (what the user typed) are never modified by this method; only the internal baseline used to compute dirty state changes.
 - `dirtyFields` and `isDirty` are recomputed against the new baseline unless `keepDirty` is set.
 - Do not call `resetDefaultValues` inside a `subscribe` callback; it updates subscribed state and can re-trigger the callback in an infinite loop (carried over from the previous version of this page; not stated in the official docs).
-- Source: https://react-hook-form.com/docs/useform/resetdefaultvalues (documentation master c0511c9, fetched 2026-11-14)
+- Source: https://react-hook-form.com/docs/useform/resetdefaultvalues (documentation master 13edd13, fetched 2026-12-26)
 
 ### Tips
 

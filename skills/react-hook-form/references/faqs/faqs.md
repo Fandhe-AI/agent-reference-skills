@@ -153,6 +153,20 @@ Use `register` for native inputs and custom components that expose a DOM `ref`. 
 
 Use `Controller` or `useController` when a component is controlled through `value` and `onChange`, such as many component-library selects, date pickers, and autocomplete controls. Do not spread both `register` and `field` onto the same input; `Controller` already registers it.
 
+### Should I use reset or setValue?
+
+Use `reset` when the form should start again from known data. Use `setValue` when one field changes but the form is still being edited.
+
+| API                                                      | Changes                              | Default values                       | Dirty state and errors                                       |
+| -------------------------------------------------------- | ------------------------------------ | ------------------------------------ | ------------------------------------------------------------ |
+| [`reset(values)`](../api/useform-reset.md)                   | The whole form                       | Replaced by `values`                 | Cleared, unless you pass a `keep*` option                    |
+| [`resetField`](../api/useform-resetfield.md)                 | One field, back to its default value | Kept, unless you pass `defaultValue` | Cleared for that field                                       |
+| [`setValue`](../api/useform-setvalue.md)                     | One field                            | Kept                                 | Unchanged, unless you pass `shouldDirty` or `shouldValidate` |
+| [`setValues`](../api/useform-setvalues.md)                   | Several fields at once               | Kept                                 | Unchanged, unless you pass the same options                  |
+| [`resetDefaultValues`](../api/useform-resetdefaultvalues.md) | No current values                    | Replaced                             | Dirty state is compared against the new defaults             |
+
+After a successful save, call `reset(savedData)` so the saved data becomes the new clean state. To load data that arrives later, prefer the [`values`](../api/useform.md) option.
+
 ### How do I use Zod, Yup, or another schema library?
 
 Install `@hookform/resolvers` with your schema library and pass its resolver to `useForm`:
@@ -432,6 +446,36 @@ const { register, trigger } = useForm({
 
 When one field's validation depends on another, list it in `deps` so both fields re-validate together. For rules that span the whole form, use the form-level `validate` option.
 
+### How do I check that two passwords match?
+
+Compare the values in the confirmation field's `validate` rule. Then list the confirmation field in the password field's [`deps`](../api/useform-register.md), so it is checked again when the password changes. Without `deps`, a user who types the confirmation first keeps seeing "Passwords don't match" after fixing the password:
+
+```tsx
+const {
+  register,
+  getValues,
+  formState: { errors },
+} = useForm({ defaultValues: { password: "", confirmPassword: "" } })
+
+<input
+  type="password"
+  {...register("password", {
+    required: "Enter a password.",
+    deps: "confirmPassword",
+  })}
+/>
+<input
+  type="password"
+  {...register("confirmPassword", {
+    validate: (value) =>
+      value === getValues("password") || "Passwords don't match.",
+  })}
+/>
+{errors.confirmPassword && <p role="alert">{errors.confirmPassword.message}</p>}
+```
+
+`deps` runs when the password field itself is validated: after the first submit with the default mode, or on every change with `mode: "onChange"`. With `onChange`, the message can appear under the confirmation field while the user is still typing the password, before they reach it. Don't call [`trigger`](../api/useform-trigger.md) from a `validate` function to get the same effect, because validating would then start another validation. With a schema, compare the fields in a refinement on the object, such as Zod's `.refine()` with `path: ["confirmPassword"]`.
+
 ### How do I show progress during async validation?
 
 Read `isValidating` from `formState` for the whole form, or `validatingFields` (since 7.51.0) for a single field:
@@ -531,7 +575,7 @@ Do not wrap `render()` in `act()` just to hide the warning. See the complete tes
 
 - The official page also shows a JS tab for the "How to share ref usage?" example (same code without type annotations); only the TS version is kept here.
 - The reference-style Japanese summary that earlier versions of this page held (performance, form-reset table, Formik size table) was replaced by the redesigned official page; the Formik / Redux Form size figures are no longer in the official text.
-- Source: https://react-hook-form.com/faqs (documentation master 522f555, fetched 2026-12-10)
+- Source: https://react-hook-form.com/faqs (documentation master 13edd13, fetched 2026-12-26)
 - In the manual-validation example (verbatim), the unregistered `lastName` input never updates the form value on its own, so call `setValue` for every change and use `setError` only for the forbidden value; otherwise `onSubmit` can run with a stale value.
 - In the shared-ref example (verbatim), assigning `input.value = ""` only changes the DOM and does not update React Hook Form's internal value or dirty state; use `setValue` or `resetField` to clear a value and keep the shared ref for focus or scroll.
 

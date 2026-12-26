@@ -83,7 +83,7 @@ Return:
 - Controlled field array: merge `watch("fieldArray")` into `fields` (`{ ...field, ...watchFieldArray[index] }`).
 
 - If you only need to display values from the array, such as a live total, read them with [`useWatch`](./usewatch.md) (`useWatch({ control, name: "fieldArray" })`) in a child component instead, so only that component re-renders.
-- Source: https://react-hook-form.com/docs/usefieldarray (documentation master 7126dbe, fetched 2026-12-23)
+- Source: https://react-hook-form.com/docs/usefieldarray (documentation master 13edd13, fetched 2026-12-26)
 
 ### Nested Field Array
 
@@ -198,6 +198,45 @@ return fields.map((field, index) => (
   <div key={field.key}>
     <span>{field.id}</span> {/* your record's id */}
     <input {...register(`items.${index}.name`)} />
+  </div>
+))
+```
+
+#### A row's field stays required after the checkbox that makes it optional is checked
+
+- Why: A field's own rule runs on its own value. It does not look at other fields in the row. A schema field such as `middleName: z.string().min(1)`, or `required: true` in `register`, keeps failing whatever the checkbox says. A refinement added to the row object can't cancel an error the field's own rule already reported.
+- Fix: Move the condition to where both values are visible. With a schema, check the row as a whole and attach the error to the field with `path`:
+
+```javascript
+const child = z
+  .object({ hasNoMiddleName: z.boolean(), middleName: z.string() })
+  .refine((child) => child.hasNoMiddleName || child.middleName.trim() !== "", {
+    message: "Enter a middle name.",
+    path: ["middleName"],
+  })
+
+const schema = z.object({ children: z.array(child) })
+```
+
+With built-in rules, read the row from the form values in `validate`. Add `deps` to the checkbox, so the field is checked again when the checkbox changes:
+
+```javascript
+fields.map((field, index) => (
+  <div key={field.id}>
+    <input
+      type="checkbox"
+      {...register(`children.${index}.hasNoMiddleName`, {
+        deps: `children.${index}.middleName`,
+      })}
+    />
+    <input
+      {...register(`children.${index}.middleName`, {
+        validate: (value, values) =>
+          values.children[index].hasNoMiddleName ||
+          value.trim() !== "" ||
+          "Enter a middle name.",
+      })}
+    />
   </div>
 ))
 ```

@@ -110,7 +110,7 @@ const onSubmit: SubmitHandler<FormOutput> = (data) => {
 
 - To run a different action for each submit button, read `event.nativeEvent.submitter` from the second argument of `onValid`. See [Multiple submit buttons](../advanced/multiple-submit-buttons.md).
 - For submitting with React Server Actions or `useActionState`, see [Server Actions](../advanced/server-actions.md). To test your submit flow, see [Testing Form](../advanced/testing-form.md).
-- Source: https://react-hook-form.com/docs/useform/handlesubmit (documentation master 7126dbe, fetched 2026-12-23)
+- Source: https://react-hook-form.com/docs/useform/handlesubmit (documentation master 13edd13, fetched 2026-12-26)
 
 ### Tips
 
@@ -164,6 +164,17 @@ const onSubmit = async (data) => {
   errors.root?.server && <p role="alert">{errors.root.server.message}</p>
 }
 ```
+
+#### ESLint reports `Cannot access refs during render` on `handleSubmit(onSubmit)`
+
+- Why: The `react-hooks/refs` rule, part of the recommended config in `eslint-plugin-react-hooks` 7, reports a ref passed to a function during render, because that function might read it right away. `onSubmit={handleSubmit(onSubmit)}` calls `handleSubmit` during render. If `onSubmit` reads a ref, such as `signatureRef.current`, the rule can't tell that `onSubmit` only runs later, when the form is submitted.
+- Fix: Call `handleSubmit` inside the event handler, so the call no longer happens during render:
+
+```javascript
+<form onSubmit={(event) => handleSubmit(onSubmit)(event)}>
+```
+
+The form behaves the same.
 
 ### Changes since v7.90
 
