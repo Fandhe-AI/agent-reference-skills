@@ -71,7 +71,7 @@ TravelPlanningExample.
 - App skills use a subset of the Agent Skills format: only the `name` and `description` frontmatter fields and a Markdown body. Siri supports no other frontmatter fields and no supporting files such as scripts or references.
 - Distinct from Claude Code Agent Skills and from this repository's skills: an Apple app skill is a `SKILL.md` inside `Skills.skillsbundle` that Siri reads on a device; it is not loaded by Claude Code, Codex or OpenCode.
 - Write the body informally (for example "call the get weather tool first" rather than naming `GetWeatherIntent`), do not repeat what intent and entity titles and descriptions already say.
-- Verify on a device (not the Simulator) or through TestFlight internal testers; try requests that match the skill's `description`, and the app name while the app is in the background. Siri Evaluations lets you automate such checks (a separate framework, out of scope for this skill: https://developer.apple.com/documentation/sirievaluations).
+- Verify on a device (not the Simulator) or through TestFlight internal testers; try requests that match the skill's `description`, and the app name while the app is in the background. Siri Evaluations lets you automate such checks (see [Evaluating your app’s integration with Siri](../siri-evaluations/evaluating-siri-integration.md)).
 - iOS 27.3+ context; the article page carries no platform metadata. Apple states that during the Siri AI Developer Preview the App Intents API and Siri functionality may change.
 - Source: https://developer.apple.com/documentation/appintents/orchestrating-complex-actions-with-app-skills (fetched 2026-12-23)
 
