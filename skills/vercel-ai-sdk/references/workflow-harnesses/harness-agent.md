@@ -15,7 +15,10 @@ npm i @ai-sdk/harness @ai-sdk/harness-claude-code @ai-sdk/sandbox-vercel @workfl
 Give the agent a stable `id`, a `world` for durability, and a `getSandboxSession` callback that resolves the sandbox from its `sandboxId`:
 
 ```ts
-import { HarnessAgent } from '@ai-sdk/harness/agent';
+import {
+  HarnessAgent,
+  type HarnessAgentSandboxSessionResolver,
+} from '@ai-sdk/harness/agent';
 import { claudeCode } from '@ai-sdk/harness-claude-code';
 import {
   createVercelNetworkSandboxSession,
@@ -25,13 +28,21 @@ import { createWorld } from '@workflow/world-local';
 
 export const world = createWorld();
 
-export async function getSandboxSession({ sandboxId }: { sandboxId: string }) {
+export const getSandboxSession: HarnessAgentSandboxSessionResolver = async ({
+  sandboxId,
+  abortSignal,
+  getSandboxTemplate,
+}) => {
   try {
-    return await resumeVercelNetworkSandboxSession({ sandboxId });
+    return await resumeVercelNetworkSandboxSession({ sandboxId, abortSignal });
   } catch {
-    return createVercelNetworkSandboxSession({ sandboxId });
+    return createVercelNetworkSandboxSession({
+      sandboxId,
+      abortSignal,
+      template: await getSandboxTemplate(),
+    });
   }
-}
+};
 
 export const agent = new HarnessAgent({
   id: 'coding-assistant',
@@ -88,7 +99,7 @@ for await (const part of result.fullStream) {
 | `id` | Stable identifier for registering a durable agent (required with `world`). |
 | `harness` | Harness adapter instance (e.g. `claudeCode`). |
 | `world` | Durable World backend (e.g. `@workflow/world-vercel` or `@workflow/world-local`). |
-| `getSandboxSession` | Callback resolving the sandbox session from `{ sandboxId }`. |
+| `getSandboxSession` | Callback resolving or creating the sandbox session from `{ sandboxId, abortSignal, getSandboxTemplate }`. |
 | `model` | Model identifier used by the harness runtime. |
 | `reasoning` | Reasoning effort level (`'low'`, `'medium'`, `'high'`, etc.). |
 | `providerOptions` | Additional AI SDK provider-specific options forwarded to model requests. |
@@ -414,7 +425,7 @@ const agent = new HarnessAgent({
 | `onSession` | Runs once per session before the first turn. |
 | `trustPolicy` | Whether repo-checked-in agent instructions (`workDirAgentInstructions`), skills (`workDirAgentSkills`), or harness settings (`workDirHarnessSettings`) in `workDir` are trusted. All default to `false`. |
 
-To avoid reinstalling harness binaries or re-running `onBootstrap` on every new sandbox, pass `agent.getSandboxTemplate()` when creating a pre-bootstrapped snapshot (for example inside `getSandboxSession`). The template captures the adapter's bootstrap recipe and `onBootstrap`, keyed by `bootstrapHash`.
+To avoid reinstalling harness binaries or re-running `onBootstrap` on every new sandbox, pass `await getSandboxTemplate()` from the `getSandboxSession` callback (or `await agent.getSandboxTemplate()` outside the callback) when creating a sandbox. The template captures the adapter's bootstrap recipe and `onBootstrap`, keyed by `bootstrapHash`.
 
 ### Non-durable mode
 
@@ -432,11 +443,18 @@ import {
 
 const agent = new HarnessAgent({
   harness: claudeCode,
-  getSandboxSession: async ({ sandboxId }) => {
+  getSandboxSession: async ({ sandboxId, abortSignal, getSandboxTemplate }) => {
     try {
-      return await resumeVercelNetworkSandboxSession({ sandboxId });
+      return await resumeVercelNetworkSandboxSession({
+        sandboxId,
+        abortSignal,
+      });
     } catch {
-      return createVercelNetworkSandboxSession({ sandboxId });
+      return createVercelNetworkSandboxSession({
+        sandboxId,
+        abortSignal,
+        template: await getSandboxTemplate(),
+      });
     }
   },
 });
@@ -476,8 +494,9 @@ console.log(second.text);
 - Session logs and rotated credentials are stored in the `world`. If the World implementation does not encrypt storage by default, configure encryption on it.
 - With `HarnessV1` adapters the V1 API still applies; see [Migrating from V1 to V2](./harness-migration-v1-to-v2.md).
 - The stop-condition example is verbatim from the official page and imports `stepCountIs`, which `ai` keeps as a deprecated alias of `isStepCount`.
-- Source inconsistency: this page lists `auth` as `'auto'`, `'ai-gateway'`, `'direct'`, or a custom resolver, while the migration guide also lists `'login'` and an object form. The `@ai-sdk/harness` 2.0.13 types accept the modes `'auto'`, `'ai-gateway'`, `'direct'`, `'login'`, an object (`mode`, `provider`, `env`, `readHostUserCredentials`, `onCredentialsRefresh`), or a resolver function.
-- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-agent (ai@7.1.19, retrieved 2026-12-24)
+- Source inconsistency: this page lists `auth` as `'auto'`, `'ai-gateway'`, `'direct'`, or a custom resolver, while the migration guide also lists `'login'` and an object form. The `@ai-sdk/harness` 2.0.14 types accept the modes `'auto'`, `'ai-gateway'`, `'direct'`, `'login'`, an object (`mode`, `provider`, `env`, `readHostUserCredentials`, `onCredentialsRefresh`), or a resolver function.
+- Since `@ai-sdk/harness` 2.0.14 the `getSandboxSession` callback also receives `getSandboxTemplate` (type `HarnessAgentSandboxSessionResolver`, exported from `@ai-sdk/harness/agent`). It resolves to `undefined` when neither the harness nor `sandboxConfig.onBootstrap` requires bootstrap preparation (package source).
+- Source: https://ai-sdk.dev/docs/ai-sdk-harnesses/harness-agent (ai@7.1.20, retrieved 2026-12-26)
 - Distance: for Claude Code / Codex CLIs themselves see anthropic-claude-code* / anthropic-agent-sdk / openai-codex; for the in-memory loop agent see openai-agents or `ToolLoopAgent` in this skill.
 
 ## Related

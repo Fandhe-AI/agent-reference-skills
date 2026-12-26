@@ -14,12 +14,12 @@ TypeScript 向け LLM アプリ開発ツールキット `ai`（AI SDK Core / UI 
 
 ## 対象バージョン
 
-- `ai` **7.1.19**（npm latest、取得日 2026-12-24。旧 pin 7.1.4 = 2026-12-09、7.0.173 = 2026-11-13）
-- GitHub タグ `vercel/ai` の `ai@7.1.19`（commit `a57710c493348f2f5f67140938910ea2d23fbfee`）
-- 原本: `raw.githubusercontent.com/vercel/ai/ai@7.1.19/` 配下の `content/{docs,providers,cookbook}/**/*.mdx`
-- 同タグ時点の関連パッケージ: `@ai-sdk/react` 4.0.215 / `@ai-sdk/rsc` 3.0.210 / `@ai-sdk/workflow` 2.0.141 / `@ai-sdk/harness` 2.0.13 / `@ai-sdk/harness-claude-code` 2.0.13 / `@ai-sdk/harness-codex` 2.0.13 / `@ai-sdk/harness-ai-sdk` 1.0.13 / `@ai-sdk/sandbox-vercel` 1.0.225 / `@ai-sdk/tui` 1.0.210 / `@ai-sdk/mcp` 2.0.122 / `@ai-sdk/devtools` 1.0.113 / `@ai-sdk/provider` 4.0.43 / `@ai-sdk/provider-utils` 5.0.99 / `@ai-sdk/gateway` 4.0.180 / `@ai-sdk/openai` 4.0.144 / `@ai-sdk/anthropic` 4.0.128 / `@ai-sdk/google` 4.0.149 / `@ai-sdk/amazon-bedrock` 5.0.172 / `@ai-sdk/openai-compatible` 3.0.112
-- サイト URL（`ai-sdk.dev`）に版指定は無い。取得日 2026-10-16（7.0.173 追従分は 2026-11-14、7.1.4 追従分は 2026-12-10、7.1.19 追従分は 2026-12-24）。各ページの `source:` は版なしの `ai-sdk.dev` パス
-- 7.1.19 で本文が変わらなかったページの Notes の `Source: ... (ai@7.0.173)` / `(ai@7.1.4, ...)` は未更新のまま（内容は 7.1.19 と同一）
+- `ai` **7.1.20**（npm latest、取得日 2026-12-26。旧 pin 7.1.19 = 2026-12-24、7.1.4 = 2026-12-09、7.0.173 = 2026-11-13）
+- GitHub タグ `vercel/ai` の `ai@7.1.20`（commit `f4c3032cce263d949347549d5e4d0404d63e91c5`）
+- 原本: `raw.githubusercontent.com/vercel/ai/ai@7.1.20/` 配下の `content/{docs,providers,cookbook}/**/*.mdx`
+- 同タグ時点の関連パッケージ: `@ai-sdk/react` 4.0.216 / `@ai-sdk/rsc` 3.0.211 / `@ai-sdk/workflow` 2.0.142 / `@ai-sdk/harness` 2.0.14 / `@ai-sdk/harness-claude-code` 2.0.14 / `@ai-sdk/harness-codex` 2.0.14 / `@ai-sdk/harness-ai-sdk` 1.0.14 / `@ai-sdk/sandbox-vercel` 1.0.226 / `@ai-sdk/tui` 1.0.211 / `@ai-sdk/mcp` 2.0.122 / `@ai-sdk/devtools` 1.0.114 / `@ai-sdk/provider` 4.0.43 / `@ai-sdk/provider-utils` 5.0.99 / `@ai-sdk/gateway` 4.0.180 / `@ai-sdk/openai` 4.0.144 / `@ai-sdk/anthropic` 4.0.128 / `@ai-sdk/google` 4.0.149 / `@ai-sdk/amazon-bedrock` 5.0.172 / `@ai-sdk/openai-compatible` 3.0.112
+- サイト URL（`ai-sdk.dev`）に版指定は無い。取得日 2026-10-16（7.0.173 追従分は 2026-11-14、7.1.4 追従分は 2026-12-10、7.1.19 追従分は 2026-12-24、7.1.20 追従分は 2026-12-26）。各ページの `source:` は版なしの `ai-sdk.dev` パス
+- 7.1.20 で本文（`content/`）が変わったのは `harness-agent` と V1 → V2 移行の 2 ページのみ。ほかのページの Notes の `Source: ... (ai@7.0.173)` / `(ai@7.1.4, ...)` / `(ai@7.1.19, ...)` は未更新のまま（内容は 7.1.20 と同一）
 - 未収録・未追従のプロバイダー: xai / azure / google-vertex / groq / deepgram / elevenlabs / klingai など個別ページを持たないものの 7.1 系の変更、7.1.19 で増えた Inworld / Meta / deAPI と OpenAI 互換 5 件の詳細（索引ページに名前と URL のみ）
 - 未収録の harness アダプター: Pi / OpenCode / fx / Cline / Cursor / Deep Agents / GitHub Copilot / Grok Build / ACP は個別ページなし（V1 / V2 の区分は `harness-adapters.md`）
 
