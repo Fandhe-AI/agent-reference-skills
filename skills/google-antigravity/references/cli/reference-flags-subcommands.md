@@ -80,6 +80,7 @@ Run `agy <subcommand>` commands directly from your shell:
 - Available on: Antigravity CLI.
 - Source: https://antigravity.google/docs/cli/reference (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
 - Tables with added or changed rows re-synced with https://antigravity.google/docs/cli/reference (retrieved 2026-12-26).
+- The official startup flag table no longer carries some version annotations that earlier revisions of this page showed: `--mode=auto` needs `v1.3.5+` on macOS and Linux and `v1.4.4+` on Windows, and the `--sandbox` behavior described applies from `v1.4.4+`.
 
 ## Related
 

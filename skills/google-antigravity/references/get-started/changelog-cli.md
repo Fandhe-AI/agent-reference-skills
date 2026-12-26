@@ -15,7 +15,7 @@ Snippet taken from https://antigravity.google/docs/changelog (inline code spans 
 ~/.agents/skills
 ```
 
-The newest entry on the changelog page is v1.5.30 (December 12, 2026); GitHub Releases already lists v1.6.3 (December 23, 2026), see Notes. Release notes are also available in the terminal with the `/changelog` command (see the CLI cheat sheet).
+The newest entry on the changelog page is v1.5.30 (December 12, 2026); GitHub Releases already lists v1.6.4 (December 24, 2026), see Notes. Release notes are also available in the terminal with the `/changelog` command (see the CLI cheat sheet).
 
 ## Options / Props
 

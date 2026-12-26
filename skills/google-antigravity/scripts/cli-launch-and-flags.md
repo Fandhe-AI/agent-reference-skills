@@ -243,6 +243,7 @@ Standalone subcommands: `agy acp`, `agy agents` (`agent`), `agy agentview`, `agy
 - Antigravity CLI (`agy`) is Google's product and is separate from Claude Code (anthropic-claude-code-* skills), OpenAI Codex (openai-codex), OpenCode (opencode-usage), and the Gemini CLI (`gemini`).
 - Source: https://antigravity.google/docs/cli/reference, https://antigravity.google/docs/models, https://antigravity.google/docs/cli/agent-view, https://antigravity.google/docs/cli/commands/effort, https://antigravity.google/docs/cli/commands/usage, https://antigravity.google/docs/cli/commands/changelog, https://antigravity.google/docs/cli/commands/agents, https://antigravity.google/docs/cli/commands/statusline, https://antigravity.google/docs/cli/statusline, https://antigravity.google/docs/getting-started, https://antigravity.google/docs/sandbox, https://antigravity.google/docs/settings, https://antigravity.google/docs/cli/modes, https://antigravity.google/docs/projects, https://antigravity.google/docs/cli/commands/resume, https://antigravity.google/docs/plugins (retrieved 2026-12-23)
 - The startup flag table was re-synced with https://antigravity.google/docs/cli/reference (retrieved 2026-12-26), including `--hub` / `--hub-port` (`v1.6.0+`).
+- The official startup flag table no longer carries some version annotations that earlier revisions of this file showed: `--mode=auto` needs `v1.3.5+` on macOS and Linux and `v1.4.4+` on Windows, and the `--sandbox` behavior described applies from `v1.4.4+`. `--server` and `--no-server` need `v1.6.0+`.
 
 ## Related
 

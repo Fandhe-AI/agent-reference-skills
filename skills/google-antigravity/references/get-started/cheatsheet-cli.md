@@ -142,6 +142,7 @@ Available in the CLI (not the App); **Available on** notes when a command also w
 - Antigravity CLI (`agy`) is a separate product from Gemini CLI (`gemini`, google-gemini-cli skill), Claude Code, OpenAI Codex (openai-codex) and OpenCode (opencode-usage); its slash commands, modes and permissions are Antigravity's own.
 - Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-23)
 - Tables with added or changed rows re-synced with https://antigravity.google/docs/cheatsheet (retrieved 2026-12-26).
+- The chat-only rewind picker in inline mode (`Esc` twice) was added in `v1.5.19+`; the official table no longer carries that annotation.
 
 ## Related
 
