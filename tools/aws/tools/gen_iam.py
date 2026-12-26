@@ -26,7 +26,7 @@ from sar_md import parse, parse_sections, unlink  # noqa: E402
 from clean_twin import POLICY_WS  # noqa: E402
 
 A = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SAR_DATE = '2026-12-23'      # data/sar_full.md と data/sar_llms.txt の取得日
+SAR_DATE = '2026-12-26'      # data/sar_full.md と data/sar_llms.txt の取得日
 TWIN_DATE = '2026-12-01'     # data/iam-twins/ の初回取得日。pick の取得日は picks.tsv の retrieved 列（pick_date()）
 
 

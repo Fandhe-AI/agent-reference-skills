@@ -8,8 +8,8 @@
 <out>/<skill>/references/api/README.md（担当は service_map.M。OUT は <out>/OUT/）
 
 2026-12-01 改訂（ユーザー決定 6、aws-skills-phase0.md「試行前のユーザー決定」と main の判断）:
-- 公開物は SAR の Markdown・api-models-aws・botocore 1.45.7 だけから作る。SAR JSON は読まない。
-  IAM action 欄は md_ops.opmap（SAR Markdown の「API operations defined by」節）、boto3 欄は botocore 1.45.7 の
+- 公開物は SAR の Markdown・api-models-aws・botocore 1.45.8 だけから作る。SAR JSON は読まない。
+  IAM action 欄は md_ops.opmap（SAR Markdown の「API operations defined by」節）、boto3 欄は botocore 1.45.8 の
   service-2.json に operation があるときの xform_name(op, '_')。JSON との差は data/not_published.tsv の件数だけを Notes に書く。
 - 公式例（smithy.api#examples）は operation ごとに全件を 1 例 1 fence で、operation の節の中に載せる。
   秘密情報ゲートで要確認になる例は載せずに件数を Notes に書く（gate_ok。既定は許可リスト限定、--review-gate-examples で要確認の有無だけ）。
@@ -44,10 +44,10 @@ from md_ops import BOTOCORE_COMMIT, BOTOCORE_TAG_OBJ  # noqa: E402
 from doc_tags import KNOWN as KNOWN_TAGS  # noqa: E402
 DATA = os.path.join(os.path.dirname(HERE), 'data')
 LIMIT = 1500  # 1 ページの行数の上限（_/tools/gcp/gen_machine.py の LIMIT と同じ。main の判断 2026-12-01）
-PIN = 'aws/api-models-aws@b62fee37db08daa9e8155b8217b59c755bf40ea0'
-PIN_DATE = '2026-12-22'          # api-models-aws の pin コミットの日付
-SAR_DATE = '2026-12-23'          # SAR Markdown（data/sar_full.md）と CLI v2 コマンドリファレンスの取得日
-CLI_VER = '2.44.7'               # CLI v2 コマンドリファレンスの版（cli_ref_commands.tsv の出典）
+PIN = 'aws/api-models-aws@2db75858fb106a3570a7f936172e785c7b2f12c1'
+PIN_DATE = '2026-12-23'          # api-models-aws の pin コミットの日付
+SAR_DATE = '2026-12-26'          # SAR Markdown（data/sar_full.md）と CLI v2 コマンドリファレンスの取得日
+CLI_VER = '2.44.8'               # CLI v2 コマンドリファレンスの版（cli_ref_commands.tsv の出典）
 EX_CAP = 60                      # shapes ページの snippet が長いかどうかの集計用（例の掲載には上限を設けない）
 
 
@@ -56,7 +56,7 @@ _first_cap = re.compile('(.)([A-Z][a-z]+)')
 _end_cap = re.compile('([a-z0-9])([A-Z])')
 _special = re.compile('[A-Z]{2,}s$')
 _XCACHE = {}
-# botocore 1.45.7 の botocore/__init__.py 36〜211 行（_xform_cache の辞書リテラル）の写し
+# botocore 1.45.8 の botocore/__init__.py 36〜211 行（_xform_cache の辞書リテラル）の写し
 _cache_txt = os.path.join(DATA, 'botocore_xform_cache.py.txt')
 if os.path.exists(_cache_txt):
     for name, sep, val in re.findall(r"\(\s*'(\w+)',\s*'([_-])',?\s*\):\s*'([\w-]+)'",
@@ -1292,7 +1292,7 @@ def request_line(model, osid):
     return None, None
 
 
-# 2026-12-20（gen118）: botocore 1.45.7 の botocore/handlers.py が `creating-client-class.<serviceId をハイフン化した名前>` で
+# 2026-12-20（gen118）: botocore 1.45.8 の botocore/handlers.py が `creating-client-class.<serviceId をハイフン化した名前>` で
 # クライアントのメソッドを消す operation（docstring "Operation requires h2 which is currently unsupported in Python"）。
 # service-2.json には operation があるが boto3 のメソッドは無い。キーは (ハイフン化した serviceId, メソッド名)、値は handlers.py の関数名。
 # 全件は handlers.py の `del class_attributes[...]`（5 件）。tools/check_skills.py が handlers.py の写しから独立に検査する。
@@ -1316,7 +1316,7 @@ def boto_removed_note(row, names):
     if not hit:
         return []
     return ['- boto3: ' + ' | '.join(
-        f"`{n}`: botocore 1.45.7 `botocore/handlers.py` (https://github.com/boto/botocore/blob/{BOTOCORE_COMMIT}/botocore/handlers.py) "
+        f"`{n}`: botocore 1.45.8 `botocore/handlers.py` (https://github.com/boto/botocore/blob/{BOTOCORE_COMMIT}/botocore/handlers.py) "
         f"deletes the client method `{xform(n, '_')}` when the client class is created (`{f}`, registered for "
         f"`creating-client-class.{row['sdkId'].replace(' ', '-').lower()}`; docstring \"Operation requires h2 which is currently "
         "unsupported in Python\"), so the operation is in `service-2.json` but the boto3 client has no such method"
@@ -1324,9 +1324,9 @@ def boto_removed_note(row, names):
 
 
 def boto_line(model, name, boto_names, row):
-    """boto3 欄（botocore 1.45.7 の service-2.json に operation があり、botocore がメソッドを消さないときだけ xform_name の名前）と、出典のパス。"""
+    """boto3 欄（botocore 1.45.8 の service-2.json に operation があり、botocore がメソッドを消さないときだけ xform_name の名前）と、出典のパス。"""
     if not boto_names:
-        return 'not listed (no boto3 client for this service in botocore 1.45.7)', []
+        return 'not listed (no boto3 client for this service in botocore 1.45.8)', []
     got, paths, removed = [], [], []
     for bn in boto_names:
         s = BOTO.service(bn, row.get('version'))
@@ -1342,8 +1342,8 @@ def boto_line(model, name, boto_names, row):
             else:
                 got.append(f"`{xform(name, '_')}` (client `{bn}`)")
     if not got and removed:
-        return (f"not listed (botocore 1.45.7 removes the client method {', '.join(removed)}; see Notes)"), paths
-    return (', '.join(got) if got else 'not listed in botocore 1.45.7'), paths
+        return (f"not listed (botocore 1.45.8 removes the client method {', '.join(removed)}; see Notes)"), paths
+    return (', '.join(got) if got else 'not listed in botocore 1.45.8'), paths
 
 
 def alias_note(model_id, row):
@@ -1482,7 +1482,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
         else:
             b.append('- CLI: ' + (', '.join(f'`{c}`' for c in clis) if clis else
                                   f'not listed in the AWS CLI v2 command reference ({CLI_VER})'))
-        # boto3: botocore 1.45.7 の service-2.json にある operation だけ xform_name で（SAR JSON は使わない）
+        # boto3: botocore 1.45.8 の service-2.json にある operation だけ xform_name で（SAR JSON は使わない）
         bl, bp = boto_line(model, name, boto_names, row)
         bc_paths.update(bp)
         STATS['boto_listed' if bl.startswith('`') else 'boto_not_listed'] += 1
@@ -1490,7 +1490,7 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
             abl, abp = boto_line(model, name, boto_for(al, None), al)
             if abl.startswith('`'):
                 bc_paths.update(abp)
-                bl = (f"not listed for this model (no botocore 1.45.7 client has serviceId `{row['sdkId']}`); {abl} "
+                bl = (f"not listed for this model (no botocore 1.45.8 client has serviceId `{row['sdkId']}`); {abl} "
                       f"serves this operation under model `{al['id']}` (botocore serviceId `{al['sdkId']}`)")
         b.append('- boto3: ' + bl)
         # IAM actions: SAR Markdown の「API operations defined by」節（md_ops.opmap）
@@ -1623,8 +1623,8 @@ def generate(model_path, model_id, cli_ns, row, boto_names, removals, out_root, 
                                                       for l in b_) else ''),
               ] + refined_note(model_id, [nm for _b, _o, nm, _w in pg]) + added_note(model_id, [nm for _b, _o, nm, _w in pg]) + added_drop_note(model_id, [nm for _b, _o, nm, _w in pg]) + [
               '- Source: ' + (', '.join(f'https://github.com/boto/botocore/blob/{BOTOCORE_COMMIT}/{p_}' for p_ in sorted(bc_paths))
-                              or 'https://github.com/boto/botocore/tree/1.45.7/botocore/data (no client directory for this service)') +
-              f' (botocore 1.45.7: tag object `{BOTOCORE_TAG_OBJ}`, commit `{BOTOCORE_COMMIT}`; Apache-2.0). boto3 '
+                              or 'https://github.com/boto/botocore/tree/1.45.8/botocore/data (no client directory for this service)') +
+              f' (botocore 1.45.8: tag object `{BOTOCORE_TAG_OBJ}`, commit `{BOTOCORE_COMMIT}`; Apache-2.0). boto3 '
               'method names are botocore\'s `xform_name(operation, "_")` for operations present in that file.',
               ] + review_lines(model_id, [o_ for _b, o_, _n, _w in pg] + [model.sh[o_][k_]['target'] for _b, o_, _n, _w in pg for k_ in ('input', 'output')
                                           if k_ in model.sh[o_] and not model.sh[o_][k_]['target'].startswith('smithy.api#')]) + [
@@ -1756,7 +1756,9 @@ def pin_pages(pin, items, name_of, size_of, cap, byte_cap, label):
     for k, pg in enumerate(pages, 1):
         old = size.get(k, (0, 0))
         spill = []
-        while len(pg) > 1 and ((total(pg, 0) > cap and total(pg, 0) > old[0]) or
+        # 2026-12-26: 末尾が 1 節でほぼ 1 ページ分の節（ec2 の InstanceType）は移さない（移すと、その節だけのページの fence が
+        # モデルの節全体になり 1 万行を超える）。そのページは上限を少し超える
+        while len(pg) > 1 and size_of(pg[-1])[0] <= cap * 0.9 and ((total(pg, 0) > cap and total(pg, 0) > old[0]) or
                                (byte_cap is not None and total(pg, 1) > byte_cap and total(pg, 1) > old[1])):
             spill.insert(0, pg.pop())
         moved += spill

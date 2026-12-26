@@ -9,6 +9,8 @@ AWS スキル（`aws-*`）の作業ディレクトリ `_/tools/aws/` のスナ�
 
 2026-12-24 に、`data/errata.tsv`・`review_notes.tsv`・`iam_notes.tsv`、`data/iam-twins/` の `picks.tsv`・`noex.tsv`・`links-extra.tsv`・`exclude-fences.tsv`、`iam-no-example.txt`、`tools/gen_ops.py` を作業ディレクトリの版にそろえた（`data/iam-twins/` と `iam-no-example.txt` は gen131 の版ではなくこの日の版）。同じ日の 2 回目の同期で、`review_notes.tsv`・`iam_notes.tsv`・`picks.tsv`・`noex.tsv`・`iam-no-example.txt` を更新し、`unpublished.tsv` から例の見つかった 3 行を除き、`data/iam-twins/pinned.tsv`・`noex-text.tsv` と、これらを読む `tools/gen_iam.py`・`iam_twins.py`・`fence_audit.py`・`verify_twin_snippets.py` を加えた。
 
+2026-12-26 に、生成器と検査を次の pin へ更新した（下の「pin した出典」）。`skills/aws-*` は内容差分のある 8 スキルのサービスだけを再生成したため、2 世代前までの pin のページが残る。あわせて、上流が削除したモデル（`data/removed_models.tsv`: `proton`・`lookoutequipment`）のページを残す `tools/retain_removed.py`、ほぼ 1 ページ分の節を別ページへ移さない `gen_ops.pin_pages` の修正と `tools/pin_pages_selftest.py` を加えた。`data/errata.tsv` には cognito の 2 operation の行を足した（照合する写しは `data/errata-src/` に置く）。
+
 - `noex.tsv` の `none` は「SAR の "using IAM" リンク先とそのリンク 1 段、IAM User Guide」しか見ていない。「サービス自身の docs に例が無い」の根拠にする前に、そのサービスの全ガイドの全ページを確かめ、見つかったページは `links-extra.tsv` に足して選び直す。
 - `iam_twins.py pick` には `--extra-links`・`--exclude-fences`・`--alias`・`--unpublished`・`--successor` に加えて `--indented-fences amplify,amplifygen3,backup,cloudsearch` を渡す（`backup` の例は字下げした fence）。収録の `picks.tsv`・`noex.tsv` は 1 回の実行の出力ではない（2026-12-23 に増えた prefix などは別に選んで追記した）。収録の `plan.tsv` にはその prefix の一部が無く、そのまま渡すと `backup-external` で止まる。下の差は、使う `sar_full.md` から `iam_twins.py plan` で作り直した `<plan.tsv>` を渡した結果。
 - `pinned.tsv` は、手で選んで Service Authorization Reference と照合した例（列 `prefix`・`url`・`start`・`end`・`sha256`・`label`・`lang`・`strip`）。`iam_twins.py pick --pinned data/iam-twins/pinned.tsv` で渡すと、その prefix は自動で選ばずこの行範囲を使う（本文の sha256 が変わっているか、秘密情報の検査 `allowlisted_only` を通らなければ止まる）。`label` は identity-based でない例や断片の説明、`lang` は fence の言語、`strip` の `line-numbers` は twin が付けた行番号だけを除く指定。
@@ -57,23 +59,24 @@ PY
 
 ### botocore の handlers.py の写し（`tools/run_checks.sh` → `tools/check_skills.py --botocore-handlers`）
 
-`data/botocore-1.45.7-handlers.py.txt`（69,306 B・1,803 行）は `boto/botocore` のタグ 1.45.7 の `botocore/handlers.py` を無加工で写したもの。収録しない。sha256 は `0a0391888da1f8b3778a04ae7545fb8e4d57e3dc8a0df77115f6745bafcf947d`（2026-12-23 にタグの raw と一致を確認）。
+`data/botocore-1.45.8-handlers.py.txt`（69,306 B・1,803 行）は `boto/botocore` のタグ 1.45.8 の `botocore/handlers.py` を無加工で写したもの。収録しない。sha256 は `0a0391888da1f8b3778a04ae7545fb8e4d57e3dc8a0df77115f6745bafcf947d`（2026-12-26 に タグの raw と一致を確認）。
 
 ```bash
-curl -sSL --fail -o _/tools/aws/data/botocore-1.45.7-handlers.py.txt \
-  https://raw.githubusercontent.com/boto/botocore/1.45.7/botocore/handlers.py
-shasum -a 256 _/tools/aws/data/botocore-1.45.7-handlers.py.txt
+curl -sSL --fail -o _/tools/aws/data/botocore-1.45.8-handlers.py.txt \
+  https://raw.githubusercontent.com/boto/botocore/1.45.8/botocore/handlers.py
+shasum -a 256 _/tools/aws/data/botocore-1.45.8-handlers.py.txt
 ```
 
-### 直前の pin の LICENSE 草案（`tools/run_checks.sh` → `check_skills.py --prev-license-draft`）
+### 直前までの pin の LICENSE 草案（`tools/run_checks.sh` → `check_skills.py --prev-license-draft`・`--prev2-license-draft`）
 
-`LICENSE.draft.prev.md` は、再生成前の `aws-*/LICENSE.md` のスキル名を `{{SKILL}}` に戻したもの。新しい pin のページが 1 つも無いスキルの `LICENSE.md` はこの草案と照合する。収録しない。2026-12-23 の再生成前の main から作る。
+`LICENSE.draft.prev.md`（1 世代前: botocore 1.45.7）と `LICENSE.draft.prev2.md`（2 世代前: botocore 1.44.15）は、その pin の `aws-*/LICENSE.md` のスキル名を `{{SKILL}}` に戻したもの。新しい pin のページが 1 つも無いスキルの `LICENSE.md` は、該当する世代の草案と照合する。収録しない。
 
 ```bash
-git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | sed '1s/(aws-iam)/({{SKILL}})/' > _/tools/aws/LICENSE.draft.prev.md
+git show d150ecfff98b:skills/aws-iam/LICENSE.md | sed '1s/(aws-iam)/({{SKILL}})/' > _/tools/aws/LICENSE.draft.prev.md
+git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | sed '1s/(aws-iam)/({{SKILL}})/' > _/tools/aws/LICENSE.draft.prev2.md
 ```
 
-`run_checks.sh` の実行には、この草案と上の `handlers.py` の写しの両方が要る。
+`run_checks.sh` の実行には、この 2 つの草案と上の `handlers.py` の写しが要る。
 
 ## パスのプレースホルダー
 
@@ -114,10 +117,10 @@ git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | se
 
 | 出典 | pin | 用途 |
 | --- | --- | --- |
-| `aws/api-models-aws`（Smithy JSON AST） | commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`（`tools/gen_ops.py` の `PIN`）。直前の pin `5f67801665323ce243c208079783ed895324e99a`（2026-11-30）のページも残る | `references/api/`、`aws-services-index` |
-| Service Authorization Reference の Markdown twin `full.md` と `llms.txt` | 取得 2026-12-23（`https://docs.aws.amazon.com/service-authorization/latest/reference/full.md`）。直前の取得 2026-12-01 のページも残る | `references/iam-actions/`、IAM action の対応 |
-| `boto/botocore` 1.45.7（直前の pin 1.44.15 のページも残る） | `service-2.json`（boto3 メソッド名）、`waiters-2.json`（waiter の照合）、`botocore/__init__.py` の `_xform_cache` | `gen_ops.py`・`gen_cli_waiters.py` |
-| AWS CLI v2 command reference | 2.44.7、取得 2026-12-23（直前の 2.42.7、取得 2026-12-01 のページも残る） | CLI コマンド名（`cli_commands_v2.txt`）、`aws-cli` の waiter ページ |
+| `aws/api-models-aws`（Smithy JSON AST） | commit `2db75858fb106a3570a7f936172e785c7b2f12c1`（`tools/gen_ops.py` の `PIN`）。直前の pin `b62fee37db08daa9e8155b8217b59c755bf40ea0` と `5f67801665323ce243c208079783ed895324e99a`（2026-11-30）のページも残る | `references/api/`、`aws-services-index` |
+| Service Authorization Reference の Markdown twin `full.md` と `llms.txt` | 取得 2026-12-26（`https://docs.aws.amazon.com/service-authorization/latest/reference/full.md`）。直前の取得 2026-12-23・2026-12-01 のページも残る | `references/iam-actions/`、IAM action の対応 |
+| `boto/botocore` 1.45.8（直前の pin 1.45.7・1.44.15 のページも残る） | `service-2.json`（boto3 メソッド名）、`waiters-2.json`（waiter の照合）、`botocore/__init__.py` の `_xform_cache` | `gen_ops.py`・`gen_cli_waiters.py` |
+| AWS CLI v2 command reference | 2.44.8、取得 2026-12-26（直前の 2.44.7・2.42.7 のページも残る。`aws-cli` の waiter ページは 2.44.7 のまま） | CLI コマンド名（`cli_commands_v2.txt`）、`aws-cli` の waiter ページ |
 | サービス自身の docs の IAM ポリシー例（Markdown twin） | 初回取得 2026-12-01（`gen_iam.py` の `TWIN_DATE`）、追加取得 2026-12-14〜17・2026-12-23〜24。ページに書く取得日は `data/iam-twins/picks.tsv` の `retrieved` 列 | `iam-actions` ページの `Snippet taken from` |
 | 手書きガイドの Markdown twin（docs.aws.amazon.com） | 取得 2026-12-02 + 各ガイドの Document history の日付（`data/guides/_doc_history.tsv`、`data/guides/sources.tsv`） | 手書きガイド |
 | npm `aws-cdk-lib` 2.278.0 の jsii アセンブリ | tarball SHA-256 `a4617464cad788ebbbd58fcdc856f4391c28494d985ad6bad18dc7c501f3f6ec`（`decisions-guides.md`） | `aws-cdk` のモジュール README |
@@ -125,9 +128,9 @@ git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | se
 
 ### 再生成の流れ
 
-1. 復元手順のあと、「除外したもの」を pin どおりに取り直す（`api-models-aws` の clone、botocore 1.45.7、SAR の `full.md` / `llms.txt` / JSON、IAM ポリシー例の twin、CLI リファレンス）
-2. `PIN_ROOT="$(git rev-parse --show-toplevel)/skills" bash tools/gen_all.sh <api-models-aws> <botocore data dir> <空の out dir> [<topo skills file>]` で生成する（`PIN_ROOT` は main のページにある operation・型を同じページに置くための指定。未指定ではページ割りを固定せず全件を詰め直すため、追従の再生成では必ず指定する。waiter のページは `gen_cli_waiters.py ... --split-from <リポジトリのルート>` で固定する。4 番目の引数は shapes ページを型の依存順に割り付けるスキルの一覧。`gen_all.sh` の冒頭のコメント参照）
-3. `bash tools/run_checks.sh <gen dir> <checks dir> <stub dir> <api-models-aws> <base dir> <prev gen>` で検査する（`base` / `prev` は比較の基準。初回は main の `skills/` の写しを渡す）。markdownlint は別に実行する
+1. 復元手順のあと、「除外したもの」を pin どおりに取り直す（`api-models-aws` の clone（削除されたモデルを戻すため履歴が要る）、botocore 1.45.8、SAR の `full.md` / `llms.txt` / JSON、IAM ポリシー例の twin、CLI リファレンス）
+2. `PIN_ROOT="$(git rev-parse --show-toplevel)/skills" bash tools/gen_all.sh <api-models-aws> <botocore data dir> <空の out dir> [<topo skills file>]` で生成する（`PIN_ROOT` は main のページにある operation・型を同じページに置くための指定。未指定ではページ割りを固定せず全件を詰め直すため、追従の再生成では必ず指定する。waiter のページは `gen_cli_waiters.py ... --split-from <リポジトリのルート>` で固定する。4 番目の引数は shapes ページを型の依存順に割り付けるスキルの一覧。`gen_all.sh` の冒頭のコメント参照）。`gen_all.sh` は `data/removed_models.tsv` のモデルを足した `<out dir>.models` を作って生成し、そのページは main の内容に削除の 1 行を足したものにする
+3. `bash tools/run_checks.sh <gen dir> <checks dir> <stub dir> <out dir>.models <base dir> <prev gen>` で検査する（`base` / `prev` は比較の基準。初回は main の `skills/` の写しを渡す）。markdownlint は別に実行する
 4. `skills/aws-*` と差分を取り、変わったページを `unit_tree.py` で PR 単位に組み立てる（unit 一覧は `plan_units.py` で作り直す）
 
 ### `run_checks.sh` を通すまで
@@ -136,14 +139,14 @@ git show 368886548afa9300d2cafa498559ab10bf788c9d:skills/aws-iam/LICENSE.md | se
 `tools/` と `data/`・`topo-skills.txt`・`iam-no-example.txt` は同じ版でそろえる（生成器だけが新しいと、`gen_iam.py` が `noex.tsv` に無い prefix で止まる）。
 
 1. 復元手順
-2. `api-models-aws` の clone と checkout、`botocore` の wheel の展開（`botocore/data` を `_/tools/aws/data/botocore-1.45.7` へ置く）、上の `handlers.py` と `LICENSE.draft.prev.md`
+2. `api-models-aws` の clone と checkout、`botocore` の wheel の展開（`botocore/data` を `_/tools/aws/data/botocore-1.45.8` へ置く）、上の `handlers.py` と 2 つの LICENSE 草案
 3. `_/tools/aws/data/botocore_xform_cache.py.txt`: wheel の `botocore/__init__.py` から `sed -n '36,211p'` で写す
 4. `_/tools/aws/lic/`（`make_license_draft.py` の入力）:
 
 ```bash
 mkdir -p _/tools/aws/lic && cd _/tools/aws/lic
 curl -sSL --fail -o aws__mit-0__master__MIT-0 https://raw.githubusercontent.com/aws/mit-0/master/MIT-0
-curl -sSL --fail -o boto__botocore__1.45.7__NOTICE https://raw.githubusercontent.com/boto/botocore/1.45.7/NOTICE
+curl -sSL --fail -o boto__botocore__1.45.8__NOTICE https://raw.githubusercontent.com/boto/botocore/1.45.8/NOTICE
 curl -sSL --fail -o boto__boto3__1.45.7__NOTICE https://raw.githubusercontent.com/boto/boto3/1.45.7/NOTICE
 curl -sSL --fail -o aws-cdk-lib.tgz https://registry.npmjs.org/aws-cdk-lib/-/aws-cdk-lib-2.278.0.tgz
 tar -xzOf aws-cdk-lib.tgz package/NOTICE > aws-cdk-lib__2.278.0__NOTICE
@@ -156,8 +159,8 @@ cd -
 ```bash
 A="$PWD/_/tools/aws"; W=$(mktemp -d)
 mkdir -p "$W/base" && cp -Rp skills/aws-* "$W/base/"
-PIN_ROOT="$PWD/skills" bash "$A/tools/gen_all.sh" <api-models-aws> "$A/data/botocore-1.45.7" "$W/out" "$A/topo-skills.txt"
-bash "$A/tools/run_checks.sh" "$W/out" "$W/checks" "$W/stub" <api-models-aws> "$W/base" "$W/base"
+PIN_ROOT="$PWD/skills" bash "$A/tools/gen_all.sh" <api-models-aws> "$A/data/botocore-1.45.8" "$W/out" "$A/topo-skills.txt"
+bash "$A/tools/run_checks.sh" "$W/out" "$W/checks" "$W/stub" "$W/out.models" "$W/base" "$W/base"
 cat "$W/checks/exits.txt"
 ```
 
@@ -179,9 +182,9 @@ cat "$W/checks/exits.txt"
 | `data/iam-twins/tw/`（約 24 MB）・`refetch-20261202/`・`manifest.tsv`（約 385 KB）・`fetch*.tsv`（`fetch-20261214.tsv`〜`fetch-20261217.tsv` の追加取得を含む）・`redirects-raw.tsv`・`bad1*` | IAM ポリシー例の twin の取得物と取得記録 | `iam_twins.py plan` → `fetch_twins.sh <fetch.tsv> <out dir> <manifest.tsv>` → `iam_twins.py links` → `iam_twins.py pick`（docstring 参照。並列 4 まで、429 は `--retry` で待つ）。選択結果の `picks.tsv`・`noex.tsv`・`plan.tsv`・`links.tsv`・`alias.tsv`・`flagged.tsv`・`redirects.tsv` と、`pick` の入力の判断表 `links-extra.tsv`・`exclude-fences.tsv`・`unpublished.tsv`・`successor.tsv`・`pinned.tsv`、`gen_iam.py` が読む `noex-text.tsv` は収録。追加取得の取得日は `fetch_twins.sh` に環境変数 `RETRIEVED` で渡す |
 | `data/guides/`（約 190 MB。下の 4 表を除く。波 2・3 の `w2/<skill>/` を含む） | 手書きガイドの llms.txt・twin・TOC・整形結果・棚卸しの出力 | `guide_inventory.py <A>` → `guide_fetch.py fetch|dochist|clean <A>` → `guide_scope_v3.py` → `guide_units.py`（波 2・3 は `guide_w2.py`）。収録したのは `sources.tsv`・`_doc_history.tsv`・`_guides.tsv`・`boto3/listing-1.45.7.tsv` |
 | `data/errata-src/`（約 1.9 MB） | errata・`data/iam_notes.tsv` の根拠として取得した docs ページ | `check_errata.py` と `gen_iam.py`（iam_notes の evidence の照合）が使う。`data/errata.tsv` と `data/iam_notes.tsv` の URL から取り直す |
-| `data/botocore-1.45.7/`（約 24 MB） | PyPI の wheel `botocore-1.45.7-py3-none-any.whl` の `botocore/data` の写し（`gen_all.sh` の 2 番目の引数） | `pip download botocore==1.45.7 --no-deps` で取り直して展開する（wheel の sha256 は PyPI の digest と照合） |
+| `data/botocore-1.45.8/`（約 24 MB） | PyPI の wheel `botocore-1.45.8-py3-none-any.whl` の `botocore/data` の写し（`gen_all.sh` の 2 番目の引数） | `pip download botocore==1.45.8 --no-deps` で取り直して展開する（wheel の sha256 は PyPI の digest と照合） |
 | `data/gh/` | GitHub の PR 一覧・GraphQL 応答（GCP の先例の調査） | 不要（`gh api` で取り直せる） |
-| `data/botocore_xform_cache.py.txt`・`data/cli_v2_removals.py.txt` | 上流ソースの写し（botocore 1.45.7 の `botocore/__init__.py` 36〜211 行、awscli の CLI v2 removals） | pin した版のソースから同じ範囲を写す（`gen_ops.py` はファイルが無いと特例・削除なしで動くため、再生成前に必ず置く） |
+| `data/botocore_xform_cache.py.txt`・`data/cli_v2_removals.py.txt` | 上流ソースの写し（botocore 1.45.8 の `botocore/__init__.py` 36〜211 行、awscli の CLI v2 removals） | pin した版のソースから同じ範囲を写す（`gen_ops.py` はファイルが無いと特例・削除なしで動くため、再生成前に必ず置く） |
 | `data/cli-code-examples/`・`data/managed-policy-ref/` | `guide_check_unit.py` が照合に使う docs ページの写し | docs から取り直す（`guide_check_unit.py` の docstring 参照） |
 | `cli_ref_commands.tsv`（684 KB） | CLI v2 リファレンスの索引から作る大きな派生表（`gen_ops.py` が読む） | `cli_ref_list.py <html dir> cli_ref_commands.tsv`（CLI v2 リファレンス 461 名前空間の索引ページを取り直してから） |
 | `LICENSE.draft.md`・`LICENSE.draft.aws-cdk.md`・`LICENSE.draft.aws-sdk-python.md`・`lic/` | `make_license_draft.py` の出力と、その入力のライセンス本文の取得物 | `lic/` に pin した各上流の LICENSE / NOTICE を取り直して `make_license_draft.py`（`--extra`）を実行する。`skills/aws-*/LICENSE.md` のスキル名を `{{SKILL}}` に戻しても作れる |

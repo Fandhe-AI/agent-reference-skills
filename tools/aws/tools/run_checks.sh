@@ -8,7 +8,7 @@ mkdir -p "$C"
 : > "$C/exits.txt"
 python3 -I "$A/tools/make_stub_skills.py" "$G" "$ST" --skip-dirs OUT > "$C/stub.txt" 2>&1
 python3 -I "$A/tools/check_skills.py" "$ST" 'aws-*' --expect-prefix 'AWS (Amazon Web Services) の' --iam-no-example "$A/iam-no-example.txt" \
-  --models "$M" --license-draft "$A/LICENSE.draft.md" --prev-license-draft "$A/LICENSE.draft.prev.md" --fence-audit "$M" "$A/data/iam-twins" --self-test-request-lines --self-test-type-defs --self-test-dup-actions --self-test-notes-dup --self-test-availability --self-test-deprecation --botocore-handlers "$A/data/botocore-1.45.7-handlers.py.txt" --self-test-botocore-handlers --iam-notes "$A/data/iam_notes.tsv" --self-test-iam-notes > "$C/check_skills.txt" 2>&1
+  --models "$M" --license-draft "$A/LICENSE.draft.md" --prev-license-draft "$A/LICENSE.draft.prev.md" --prev2-license-draft "$A/LICENSE.draft.prev2.md" --fence-audit "$M" "$A/data/iam-twins" --self-test-request-lines --self-test-type-defs --self-test-dup-actions --self-test-notes-dup --self-test-availability --self-test-deprecation --botocore-handlers "$A/data/botocore-1.45.8-handlers.py.txt" --self-test-botocore-handlers --iam-notes "$A/data/iam_notes.tsv" --self-test-iam-notes > "$C/check_skills.txt" 2>&1
 echo "check_skills exit $?" >> "$C/exits.txt"
 python3 -I "$A/tools/check_op_actions.py" "$G" "$A/data/sar_full.md" "$M" --self-test > "$C/check_op_actions.txt" 2>&1
 echo "check_op_actions exit $?" >> "$C/exits.txt"

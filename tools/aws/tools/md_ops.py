@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""公開物に載せる operation → IAM action 対応と boto3 名を、SAR の Markdown と botocore 1.45.7 だけから作る（2026-12-01）。
+"""公開物に載せる operation → IAM action 対応と boto3 名を、SAR の Markdown と botocore 1.45.8 だけから作る（2026-12-01）。
 
 ユーザー決定 6（aws-skills-phase0.md「試行前のユーザー決定」）: SAR JSON はライセンス記載が無いため手元の照合だけに使い、
-公開物は SAR の Markdown（CC-BY-SA-4.0）・api-models-aws（Apache-2.0）・botocore 1.45.7（Apache-2.0）から作る。
+公開物は SAR の Markdown（CC-BY-SA-4.0）・api-models-aws（Apache-2.0）・botocore 1.45.8（Apache-2.0）から作る。
 このモジュールは SAR JSON を読まない（引数にも取らない）。JSON との差の件数は sar_json_counts.py が別に数える。
 
 呼び出し元: gen_ops.py（operation ページの「IAM actions:」「boto3:」行）、gen_iam.py（prefix ごとの operation 表）、
@@ -16,7 +16,7 @@ operation → IAM action（SAR Markdown の「API operations defined by <service
 - どのモデルにも割り当たらない項目は捨てる（UNRESOLVED に記録）。operation 名だけで推測して割り当てる変種（以前の A2）は
   JSON との照合で正誤を確かめられない対応を足すため使わない。
 
-boto3 名: botocore 1.45.7 の data/<client>/<version>/service-2.json(.gz) の operations にその operation があれば
+boto3 名: botocore 1.45.8 の data/<client>/<version>/service-2.json(.gz) の operations にその operation があれば
 xform_name(op, '_')（gen_ops.xform。botocore の正規表現と _xform_cache の写し）。client のディレクトリはモデルの boto3 名で、
 metadata.serviceId がモデルの sdkId と一致することを確かめる（models.py が cli 列を作ったときと同じ突合）。"""
 import os, re, csv, json, gzip, collections, sys
@@ -31,11 +31,11 @@ ADD_DROP = {}       # (モデル, prefix) -> data/added_drop.tsv の行
 ADD_DROPPED = {}    # (モデル, operation) -> [(外した action, リンク)]
 UNATTR = {}       # gen97: (モデル, operation) -> [(帰属できず外した action, [この節の題名], [(定義している別の節の題名, アンカー, リンク)])]
 DROPPED = set()   # data/refine_drop.tsv の (モデル, operation)。gen_ops.refined_note が別 operation の権限だと書き添える
-BOTOCORE_VER = '1.45.7'
-BOTOCORE_TAG_OBJ = 'e15e6d897a32b07eaad1bc46ad59e1cc2ede079a'   # refs/tags/1.45.7 の tag object
-BOTOCORE_COMMIT = 'a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd'    # その tag object が指す commit（git/tags API で確認）
+BOTOCORE_VER = '1.45.8'
+BOTOCORE_TAG_OBJ = '8b3527426eb0010989a84c5932a38b68700aa79c'   # refs/tags/1.45.8 の tag object
+BOTOCORE_COMMIT = '93adfcc4416bbc214dd719b54710844bd8b16394'    # その tag object が指す commit（git/tags API で確認）
 SAR_MD_URL = 'https://docs.aws.amazon.com/service-authorization/latest/reference/full.md'
-SAR_MD_DATE = '2026-12-23'
+SAR_MD_DATE = '2026-12-26'
 
 
 def model_keys(row, boto):
@@ -300,7 +300,7 @@ def refine(md, rows, mops, boto_of, auth, sections=None):
 
 
 class Botocore:
-    """botocore 1.45.7 の data ディレクトリ（wheel を展開したもの。tag の raw と sts / lambda で一致を確認済み）。"""
+    """botocore 1.45.8 の data ディレクトリ（wheel を展開したもの。tag の raw と sts / lambda で一致を確認済み）。"""
 
     def __init__(self, data_dir):
         self.d = data_dir

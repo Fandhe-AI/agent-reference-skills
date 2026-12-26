@@ -100,11 +100,12 @@ DP_PAGES = None
 if '--deprecation-pages' in sys.argv:
     DP_PAGES = {l.strip() for l in open(sys.argv[sys.argv.index('--deprecation-pages') + 1], encoding='utf-8') if l.strip()}
 IAM_NOTES_FILE = sys.argv[sys.argv.index('--iam-notes') + 1] if '--iam-notes' in sys.argv else None
-MODEL_PIN = 'b62fee37db08daa9e8155b8217b59c755bf40ea0'
+MODEL_PIN = '2db75858fb106a3570a7f936172e785c7b2f12c1'
 # 2026-12-23: 内容差分のあるサービスだけを repin するため、直前の pin のページも許す（版の許容。全ページが新 pin に
 # なったら、この定数・MODEL_PINS・operations ページの botocore 1.44.15 の boto3 行の許容・--prev-license-draft を消す）
-PREV_MODEL_PIN = '5f67801665323ce243c208079783ed895324e99a'
-MODEL_PINS = (MODEL_PIN, PREV_MODEL_PIN)
+PREV_MODEL_PIN = 'b62fee37db08daa9e8155b8217b59c755bf40ea0'
+PREV2_MODEL_PIN = '5f67801665323ce243c208079783ed895324e99a'
+MODEL_PINS = (MODEL_PIN, PREV_MODEL_PIN, PREV2_MODEL_PIN)
 RL_PRE = re.compile(r'^Generated example \(not in the official docs\): the request line of `([^`]+)`, built from .+; '
                     r'no values or body\.( HTTP version omitted: this operation streams events in both directions, which requires HTTP/2\.)?$')
 _MCACHE = {}
@@ -536,8 +537,9 @@ def bh_page_problems(rel, body, model_file, table):
         line, fn = b.group(1), table.get((ev, _snake(op)))
         if fn:
             # 1.44.15 の表記は、直前の pin のままのページだけに許す
-            old = ('not listed (botocore 1.44.15 removes the client method',) if re.search(r'^source: \S*/' + PREV_MODEL_PIN + '/', body, re.M) else ()
-            if not line.startswith(('not listed (botocore 1.45.7 removes the client method',) + old):
+            old = (('not listed (botocore 1.45.7 removes the client method',) if re.search(r'^source: \S*/' + PREV_MODEL_PIN + '/', body, re.M) else
+                   ('not listed (botocore 1.44.15 removes the client method',) if re.search(r'^source: \S*/' + PREV2_MODEL_PIN + '/', body, re.M) else ())
+            if not line.startswith(('not listed (botocore 1.45.8 removes the client method',) + old):
                 out.append(f'{op}: botocore deletes the client method `{_snake(op)}` ({fn}) but the boto3 line is "{line[:60]}"')
             if not any(f'`{op}`' in l and f'`{fn}`' in l and 'botocore/handlers.py' in l for l in nlines):
                 out.append(f'{op}: no "- boto3:" Notes line naming `{op}`, `{fn}` and botocore/handlers.py')
@@ -672,12 +674,15 @@ LIC_DRAFT = open(sys.argv[sys.argv.index('--license-draft') + 1], encoding='utf-
     if '--license-draft' in sys.argv else None
 PREV_LIC_DRAFT = open(sys.argv[sys.argv.index('--prev-license-draft') + 1], encoding='utf-8').read() \
     if '--prev-license-draft' in sys.argv else None
+# 2026-12-26: 2 世代前の pin（5f67801・botocore 1.44.15）のページだけのスキルに求める草案
+PREV2_LIC_DRAFT = open(sys.argv[sys.argv.index('--prev2-license-draft') + 1], encoding='utf-8').read() \
+    if '--prev2-license-draft' in sys.argv else None
 JA = re.compile(r'[\u3040-\u30ff\u3400-\u9fff\uff01-\uff60]')
 # SKILL.md が 30KB を超えるとき探索ガイドの節を移すスキル直下の補助ファイル（skill-anatomy.md「補助ファイル」）。日本語の検査から外す。references/ 配下の同名ファイルは外さない
 COMPANION_MD = ('coverage.md', 'layout.md', 'task-map.md', 'freshness.md')
 LIC_HEADS = ['## 1. AWS documentation text: CC BY-SA 4.0', '## 2. Code from the AWS documentation: MIT-0',
              '## 3. Content generated from aws/api-models-aws: Apache-2.0',
-             '## 4. boto3 method names from boto/botocore 1.45.7: Apache-2.0',
+             '## 4. boto3 method names from boto/botocore 1.45.8: Apache-2.0',
              '## 5. Service Authorization Reference JSON: not used']
 ATTR_NEED = ['[LICENSE.md](LICENSE.md)', 'docs.aws.amazon.com', 'CC BY-SA 4.0', 'MIT-0', 'Apache-2.0', '改変内容',
              'AWS does not endorse this skill']
@@ -693,12 +698,16 @@ def license_problems(d, name):
     if not t.startswith(f'# License and attribution ({name})\n'):
         out.append('LICENSE.md の 1 行目が "# License and attribution (<skill>)" でない')
     # 新 pin の SHA がどの references ページにも無いスキル（未追従）は、直前の草案と botocore 版の見出しを要求する
-    old_only = PREV_LIC_DRAFT is not None and not any(
-        any(m_ in t_ for m_ in (MODEL_PIN, 'botocore 1.45.7', 'retrieved 2026-12-23'))
-        for t_ in (open(f, encoding='utf-8').read() for g_ in ('api', 'iam-actions', 'cli-waiters', 'services')   # 生成ディレクトリだけを見る(手書きページの取得日で判定が変わらないように)
-                   for f in glob.glob(os.path.join(d, 'references', g_, '**', '*.md'), recursive=True)))
-    draft = PREV_LIC_DRAFT if old_only else LIC_DRAFT
-    for h in ([x.replace('1.45.7', '1.44.15') for x in LIC_HEADS] if old_only else LIC_HEADS):
+    gen = [open(f, encoding='utf-8').read() for g_ in ('api', 'iam-actions', 'cli-waiters', 'services')
+           for f in glob.glob(os.path.join(d, 'references', g_, '**', '*.md'), recursive=True)]
+    if PREV_LIC_DRAFT is None or any(m_ in t_ for t_ in gen for m_ in (MODEL_PIN, 'botocore 1.45.8', 'retrieved 2026-12-26')):
+        draft, ver = LIC_DRAFT, '1.45.8'
+    elif any(m_ in t_ for t_ in gen for m_ in (PREV_MODEL_PIN, 'botocore 1.45.7', 'retrieved 2026-12-23')):
+        draft, ver = PREV_LIC_DRAFT, '1.45.7'
+    else:
+        # --prev2-license-draft が無ければ直前の草案と比べ、一致しなければ指摘になる
+        draft, ver = PREV2_LIC_DRAFT if PREV2_LIC_DRAFT is not None else PREV_LIC_DRAFT, '1.44.15'
+    for h in [x.replace('1.45.8', ver) for x in LIC_HEADS]:
         if not re.search('^' + re.escape(h) + '$', t, re.M):
             out.append(f'LICENSE.md に見出し {h!r} なし')
     if 'AWS does not endorse this skill.' not in t:
@@ -1387,8 +1396,8 @@ if BH_FILE:
 if '--self-test-botocore-handlers' in sys.argv and MODELS and BH_FILE:
     _lx = os.path.join(MODELS, 'models/lex-runtime-v2/service/2020-08-07/lex-runtime-v2-2020-08-07.json')
     _qb = os.path.join(MODELS, 'models/qbusiness/service/2023-11-27/qbusiness-2023-11-27.json')
-    _ln = ('not listed (botocore 1.45.7 removes the client method `start_conversation` (client `lexv2-runtime`); see Notes)')
-    _nt = ('- boto3: `StartConversation`: botocore 1.45.7 `botocore/handlers.py` (https://example.invalid) deletes the client method '
+    _ln = ('not listed (botocore 1.45.8 removes the client method `start_conversation` (client `lexv2-runtime`); see Notes)')
+    _nt = ('- boto3: `StartConversation`: botocore 1.45.8 `botocore/handlers.py` (https://example.invalid) deletes the client method '
            '`start_conversation` when the client class is created (`remove_lex_v2_start_conversation`)')
     _pg = lambda sec, notes: '\n'.join(['## Options / Props', ''] + sec + ['', '## Notes', ''] + notes + ['', '## Related', ''])
     _rp = 'references/api/lex-runtime-v2/operations-1.md'
