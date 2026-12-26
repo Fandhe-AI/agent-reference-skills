@@ -153,7 +153,8 @@ return subscribe({
 
 - Why: A new subscription is being created on each render, or an effect creates one without removing the previous subscription.
 
-One subscription can also run more than once for a single change when you select several `formState` keys. For example, with `{ values: true, isDirty: true }`, the first change to a clean form runs the callback once for the new value and once for `isDirty` becoming `true`.
+  One subscription can also run more than once for a single change when you select several `formState` keys. For example, with `{ values: true, isDirty: true }`, the first change to a clean form runs the callback once for the new value and once for `isDirty` becoming `true`.
+
 - Fix: Create the subscription in an effect and return the unsubscribe function. Select only the `formState` keys you need, and debounce work that must run once per change, such as a save:
 
 ```javascript

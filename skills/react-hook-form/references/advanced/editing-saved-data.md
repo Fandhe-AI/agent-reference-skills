@@ -245,7 +245,6 @@ For each conflict, show both values and let the user choose. To take the server'
 
 Fields that depend on each other, such as a country and a state, can be valid separately but invalid together after a merge. Treat such fields as a group: if the user edited any field in the group and the server changed any other, report a conflict instead of merging them.
 
-
 #### Edits made while a save is in progress
 
 The example above resets the form to the saved record after the save succeeds. Anything the user typed while the request was in flight is replaced. If saving takes long enough for that to matter, make the values that were sent the new defaults with [`resetDefaultValues`](../api/useform-resetdefaultvalues.md) instead. It keeps what is on screen, and leaves errors and touched fields alone:

@@ -220,7 +220,7 @@ errors.email?.message // ❌ undefined
 
 #### The browser's "Please include an '@'…" message appears after the first keystroke
 
-- Why: With [`shouldUseNativeValidation`](#shouldUseNativeValidation), React Hook Form calls the input's `reportValidity()` every time it validates the field. With `mode: "onChange"`, that is every keystroke, so the browser shows its message for an email address the user hasn't finished typing. The mode applies to the whole form; it can't be set per field.
+- Why: With `shouldUseNativeValidation`, React Hook Form calls the input's `reportValidity()` every time it validates the field. With `mode: "onChange"`, that is every keystroke, so the browser shows its message for an email address the user hasn't finished typing. The mode applies to the whole form; it can't be set per field.
 - Fix: Use the default `mode: "onSubmit"`. Messages then appear when the user first submits, and update as they type after that:
 
 ```javascript
