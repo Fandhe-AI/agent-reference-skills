@@ -38,6 +38,21 @@ A `SchemaNode` narrows by its `type`. `ast.schema.types` lists every value.
 | Scalar     | `string`, `number`, `integer`, `bigint`, `boolean`, `null`, `any`, `unknown`, `void`, `never` | `integer` prints as `number`.                                                      |
 | Special    | `ref`, `date`, `datetime`, `time`, `uuid`, `email`, `url`, `ipv4`, `ipv6`, `blob`             | `blob` is binary data, with `contentMediaType` and `contentEncoding` in `content`. |
 
+### Less common cases
+
+#### Schema search cache
+
+A `cache` passed to `ast.schema.find` reuses answers across schemas. Keep one per predicate and `follow` value.
+
+```typescript [find-cache.ts]
+import { ast } from 'kubb/kit'
+
+const dateCache = new WeakMap<ast.SchemaNode, ast.SchemaNode | null>()
+ast.schema.find(schema, { follow: ['ref'], cache: dateCache, predicate: (node) => node.type === 'date' })
+```
+
+## Options / Props
+
 ### `ast.factory`
 
 `ast.factory` builds typed nodes with defaults filled in, instead of object literals.
@@ -211,19 +226,6 @@ Options passed to `this.transform` or `this.base` apply over `this.options` to t
 
 > [!IMPORTANT]
 > The built-in templates collect those imports. A custom template must call `printer.drainImports()` after printing.
-
-### Less common cases
-
-#### Schema search cache
-
-A `cache` passed to `ast.schema.find` reuses answers across schemas. Keep one per predicate and `follow` value.
-
-```typescript [find-cache.ts]
-import { ast } from 'kubb/kit'
-
-const dateCache = new WeakMap<ast.SchemaNode, ast.SchemaNode | null>()
-ast.schema.find(schema, { follow: ['ref'], cache: dateCache, predicate: (node) => node.type === 'date' })
-```
 
 ## Notes
 

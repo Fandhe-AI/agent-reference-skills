@@ -59,6 +59,7 @@ When two parsers in [`parsers`](../reference/configuration.md) register one exte
 
 ## Notes
 
+- `defineParser` is deprecated and removed in Kubb v6 (see [deprecations](../reference/deprecations.md)). Use `defineExtension` with `kind: 'parser'`.
 - Migration (5.20 → 5.40): `inline` is now a function `(files) => InlineResult`; the `InlineLanguage` object form is deprecated and removed in Kubb v6 (`reference/deprecations.md`). `find` is new on the 5.40 page and in the `@kubb/core` type definitions. `defineConfig` adds `parserTs()`, `parserTsx()`, and `parserMd()` when the config sets no `parsers`; a non-empty `parsers` array replaces them, an empty one keeps them. `defineParser` is removed in v6.
 - Migration (5.11 → 5.20): `Parser` gains the optional `inline` member, added with inline sources in v5.14.0 (changelog: "Add inline sources ... The parser for the file's extension supplies the language rules through the new `inline` member"). A parser whose `extNames` is `undefined` no longer acts as a catch-all fallback: it is registered for no extension (docs diff 5.11 → 5.20).
 - Source: https://kubb.dev/docs/5.x/reference/kit/parsers (`docs/5.x/reference/kit/parsers.md` of `kubb@5.43.0`, retrieved 2026-12-26)

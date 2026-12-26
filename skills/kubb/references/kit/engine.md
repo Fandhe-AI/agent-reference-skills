@@ -4,6 +4,8 @@
 
 `createKubb` from `kubb` runs Kubb from code with the same defaults as `defineConfig`, so a [config](../reference/configuration.md) generates the same files as the CLI.
 
+## Options / Props
+
 ### `createKubb`
 
 ```typescript [Signature]

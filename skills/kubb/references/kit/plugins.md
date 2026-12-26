@@ -35,6 +35,45 @@ export const pluginExample = defineExtension<PluginExample>({
 
 `PluginType<TName, TOptions, TResolvedOptions, TResolver, TPrinter>` from `kubb/kit` types the plugin: what users pass, what `setup` returns, `ctx.resolver` (default `Resolver`), and `ctx.printer`. Core's `PluginType` takes only the first three.
 
+### Less common cases
+
+#### Provide
+
+`provide(name, factory, { priority })` offers a resolver under a shared name, which a template reads with [`from(name)`](./templates.md#from-and-code) without naming its plugin: `provide('types', () => getResolver('plugin-types'))`.
+
+- The provider with the highest `priority`, `0` by default, wins. On a tie, the first stays.
+- Kit calls `factory` once, on first use, so it can call `getResolver`.
+- A name a plugin in the config already uses fails with `KUBB_PLUGIN_FAILED`.
+- `getResolver(name)` returns the provider's resolver unchanged, for plain names without imports.
+
+To type `getResolver` and `from(name)`, add the plugin to `Kubb.PluginRegistry` and each provided name to `Kubb.ProvideRegistry`:
+
+```typescript
+declare global {
+  namespace Kubb {
+    interface PluginRegistry {
+      'plugin-types': PluginTypes
+    }
+    interface ProvideRegistry {
+      types: ResolverTypes
+    }
+  }
+}
+```
+
+#### Memo caches
+
+`this.memo(key, compute)` in a resolver computes each value once per build. To type its value, register the key's `prefix:` and value type in `Kubb.MemoRegistry`. Outside a build, `memo(store, key, compute)` caches in a store the caller owns: a `Map`, a `WeakMap`, or `memo.create()`, which frees an entry with its key under `{ weak: true }` and empties when full under `{ max }`.
+
+```typescript [patterns.ts]
+import { memo } from 'kubb/kit'
+
+const patterns = memo.create<string, RegExp>({ max: 1000 })
+export const toRegExp = (pattern: string) => memo(patterns, pattern, () => new RegExp(pattern))
+```
+
+## Options / Props
+
 ### Setup context
 
 `KitSetupContext` is the `kubb` argument of `setup`, the `ctx` of `kubb:plugin:setup`, `this` in both, and `useKubb()` there. Each member is also a composable from `kubb/kit`, so helpers that `setup` calls can use them, also after an `await`.
@@ -92,45 +131,9 @@ export type ResolvedOptions = ResolvedPluginOptions<ResolvedOptions> & { prefix:
 
 Type the constant with `satisfies`: `export const pluginZodName = 'plugin-zod' satisfies PluginZod['name']`.
 
-### Less common cases
-
-#### Provide
-
-`provide(name, factory, { priority })` offers a resolver under a shared name, which a template reads with [`from(name)`](./templates.md#from-and-code) without naming its plugin: `provide('types', () => getResolver('plugin-types'))`.
-
-- The provider with the highest `priority`, `0` by default, wins. On a tie, the first stays.
-- Kit calls `factory` once, on first use, so it can call `getResolver`.
-- A name a plugin in the config already uses fails with `KUBB_PLUGIN_FAILED`.
-- `getResolver(name)` returns the provider's resolver unchanged, for plain names without imports.
-
-To type `getResolver` and `from(name)`, add the plugin to `Kubb.PluginRegistry` and each provided name to `Kubb.ProvideRegistry`:
-
-```typescript
-declare global {
-  namespace Kubb {
-    interface PluginRegistry {
-      'plugin-types': PluginTypes
-    }
-    interface ProvideRegistry {
-      types: ResolverTypes
-    }
-  }
-}
-```
-
-#### Memo caches
-
-`this.memo(key, compute)` in a resolver computes each value once per build. To type its value, register the key's `prefix:` and value type in `Kubb.MemoRegistry`. Outside a build, `memo(store, key, compute)` caches in a store the caller owns: a `Map`, a `WeakMap`, or `memo.create()`, which frees an entry with its key under `{ weak: true }` and empties when full under `{ max }`.
-
-```typescript [patterns.ts]
-import { memo } from 'kubb/kit'
-
-const patterns = memo.create<string, RegExp>({ max: 1000 })
-export const toRegExp = (pattern: string) => memo(patterns, pattern, () => new RegExp(pattern))
-```
-
 ## Notes
 
+- `definePlugin` is deprecated and removed in Kubb v6 (see [deprecations](../reference/deprecations.md)). Use `defineExtension` with `kind: 'plugin'`.
 - Migration (5.20 → 5.40): `addGenerator` and `defineGenerator` are deprecated in favor of `defineTemplate` and `addTemplate` (v5.23.5, #4741; removed in Kubb v6 per `reference/deprecations.md`). `setMacros` is deprecated and `addMacro(...macros)` takes several macros (v5.23.5, #4742). `setPrinter` was added in v5.23.2 (#4701), `provide` / `from` / `code` in v5.23.2 (#4719), and `PluginOptions` / `ResolvedPluginOptions` are exported from v5.23.0 (#4679). The `kubb` argument of `setup` is documented as `KitSetupContext` (the `@kubb/kit` type definitions extend core's `KubbPluginSetupContext` with the kit composables as methods); the 5.20 docs named `KubbPluginSetupContext`. The kit type definitions still list the deprecated `addGenerator` method on that context.
 - Source: https://kubb.dev/docs/5.x/reference/kit/plugins (`docs/5.x/reference/kit/plugins.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 

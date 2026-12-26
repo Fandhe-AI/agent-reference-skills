@@ -55,6 +55,7 @@ export const adapterCustom = defineExtension<AdapterFactoryOptions<'custom', { s
 ## Notes
 
 - Migration (5.42 → 5.43): Kubb runs the macros an adapter returns in `macros` on the parsed node before any plugin reads it (5.43.0, #5051).
+- `createAdapter` is deprecated and removed in Kubb v6 (see [deprecations](../reference/deprecations.md)). Use `defineExtension` with `kind: 'adapter'`.
 - Migration (5.20 → 5.40): the `security` config option was added in v5.29.0 (#4842); the changelog does not link it to `harness` or to the `parse` return shape, so those two changes are taken from the 5.40 docs and `@kubb/core` type definitions. `parse` now returns `{ node, document, sources }` for that one call; `Adapter.document` and `Adapter.sources` (which follow the last `parse()`) are deprecated and removed in v6 (see `reference/deprecations.md`). Kubb still runs an adapter that returns a bare `InputNode` and then reads the deprecated `document` and `sources`. The `fileRefs` option of `parse` is replaced by `harness` (read `$ref` files with `harness.read`, URLs with `harness.fetch`); `validate` also takes `harness`. The old docs listed `fileRefs`; the 5.40 `@kubb/core` type definitions (`AdapterParseOptions`) contain only `signal` and `harness`.
 - Source: https://kubb.dev/docs/5.x/reference/kit/adapters (`docs/5.x/reference/kit/adapters.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 

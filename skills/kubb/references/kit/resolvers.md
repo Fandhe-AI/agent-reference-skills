@@ -70,6 +70,8 @@ resolver.resolveName({ key: ['operation', 'POST', '/containers', 'body'], name: 
 
 `Resolver.merge(base, ...patches)` layers [patches](#resolver-overrides) over `base` in order and returns a new resolver. A top-level `name` replaces, while `file` and each namespace merge per member, so overriding `query.name` keeps the base `query.keyName`. Type a patch with `ResolverPatch<T>` to check `this` and the namespaces against the target.
 
+## Options / Props
+
 ### Reusable resolver parts
 
 A resolver part, such as one namespace or a `file` rule, merges into any plugin's resolver. `defineResolver(part)` types `this` as the full resolver plus the part, with no runtime effect. Name exports `resolver<Name>`. Spread parts into `createResolver`, or pass `setResolver([resolverReactQuery, resolverHook])`, where later parts win per method.

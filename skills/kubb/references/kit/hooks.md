@@ -14,8 +14,6 @@ kubb.hooks.hook('kubb:plugin:end', ({ plugin, duration }) => {
 })
 ```
 
-### Firing order
-
 ### Generation run
 
 Only `.generate()` fires these, not `.build()` or `.safeBuild()`, and only the CLI fires `lifecycle`.

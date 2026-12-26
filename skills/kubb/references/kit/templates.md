@@ -42,6 +42,8 @@ export const zodSchema = defineTemplate({
 })
 ```
 
+## Options / Props
+
 ### `TemplateContext`
 
 In `render`, `this`, `ctx`, and `useKubb()` are the same template context, as [Context](./context.md#where-code-runs) explains. Setup-only composables such as `addTemplate` report `KUBB_NO_CONTEXT` there.

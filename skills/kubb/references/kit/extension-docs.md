@@ -4,6 +4,15 @@
 
 An extension's `docs/` folder, next to the [extension manifest](./manifest.md), becomes its pages on kubb.dev. The registry reads it from the pinned version's npm tarball or GitHub release, so list `docs` in `package.json` `files`.
 
+Snippet taken from https://kubb.dev/docs/5.x/how-to/publish-a-plugin#write-the-docs:
+
+```tree
+docs/
+├── overview.md      required
+├── options.md       optional, option reference
+└── guides/<id>.md   optional, one per task
+```
+
 ### Files
 
 | File                  | Page under `/extensions/<owner>/<slug>` | Required |

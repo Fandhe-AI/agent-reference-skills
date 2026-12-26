@@ -44,6 +44,8 @@ export const memoryStorage = createStorage(() => {
 })
 ```
 
+## Options / Props
+
 ### `Storage` interface
 
 Every member is required. Keys are absolute file paths. Kubb skips `writeItem` for unchanged content.
