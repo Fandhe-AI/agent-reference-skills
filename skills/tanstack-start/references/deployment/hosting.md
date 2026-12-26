@@ -26,7 +26,7 @@ export default defineConfig({
 | --- | --- | --- |
 | `cloudflare-workers` (Official Partner) | Vite with `@cloudflare/vite-plugin` and `wrangler` | [cloudflare-workers.md](./cloudflare-workers.md) |
 | `netlify` (Official Partner) | Vite with `@netlify/vite-plugin-tanstack-start` | [netlify.md](./netlify.md) |
-| `railway` (Official Partner) | Follow the Nitro instructions, then connect the repository | [railway.md](./railway.md) |
+| `railway` (Official Partner) | Node.js service: CLI `--deployment railway` (new app) or Nitro plus a `start` script (existing Vite app) | [railway.md](./railway.md) |
 | `nitro` | Agnostic layer for a wide range of hosts via `nitro/vite` | [nitro.md](./nitro.md) |
 | `vercel` | Follow the Nitro instructions | [vercel.md](./vercel.md) |
 | `node-server` | Node.js / Docker (Vite via Nitro; Rsbuild via a fetch-style server entry) | [node-docker.md](./node-docker.md) |

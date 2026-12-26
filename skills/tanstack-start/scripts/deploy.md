@@ -50,11 +50,17 @@ New projects are auto-configured by the Netlify CLI on first `netlify deploy`; a
 
 ## Railway (official partner)
 
-Railway deployment is zero-config: follow the Nitro setup below, push to a GitHub repository, then connect the repository on railway.com. Railway auto-detects build settings and deploys — no additional CLI commands are documented.
+Railway runs TanStack Start as a Node.js service. For a new app, the TanStack CLI's Railway option adds Nitro and a production start script:
+
+```bash
+npx @tanstack/cli@latest create my-app --deployment railway
+```
+
+For an existing Vite app, follow the Nitro setup below and add a `start` script that runs `node .output/server/index.mjs`. For an Rsbuild app, follow the Node.js / Docker section below. Then push the app to GitHub, connect the repository to a Railway service (Railpack installs dependencies, runs the build script and starts the app), and generate a public domain in the service's networking settings. See [railway.md](../references/deployment/railway.md). Source: https://github.com/TanStack/router/blob/release-2026-12-23-1819/docs/start/framework/react/guide/hosting.md (tag `release-2026-12-23-1819`, fetched 2026-12-26)
 
 ## Nitro / Vercel
 
-Underlying build/deploy layer for Vercel, Railway, Node.js, and Bun targets. Vercel and Railway deploy via this same Nitro setup with no host-specific CLI documented — Vercel via its one-click deployment process (its own platform CLI is out of scope here; see the `vercel` skill), Railway via connecting the repository as above.
+Underlying build/deploy layer for Vercel, Railway, Node.js, and Bun targets. Vercel deploys via this same Nitro setup through its one-click deployment process (its own platform CLI is out of scope here; see the `vercel` skill). Railway uses it for existing Vite apps, as above.
 
 ```bash
 npm install nitro

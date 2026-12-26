@@ -44,6 +44,52 @@ export default createServerEntry({
 })
 ```
 
+### Choosing when to stream the page
+
+> **Experimental:** The `ssr.streaming` policy, request override and `shouldStream` API are experimental and subject to change.
+
+By default, `defaultStreamHandler` can send the page shell to browsers while suspended content is loading. It waits for the rendered page for detected bots. Set `ssr: { streaming: { render: false } }` on `createStartHandler` to wait for every request, or use a callback to decide per page.
+
+In this example, the handler allows an early shell for requests with `x-app-render: progressive`. The custom `fetch` overrides that policy for `/preview`, which always waits for the rendered page, even when the header is present.
+
+```ts
+import {
+  createStartHandler,
+  defaultStreamHandler,
+} from '@tanstack/react-start/server'
+import { createServerEntry } from '@tanstack/react-start/server-entry'
+
+const handle = createStartHandler({
+  handler: defaultStreamHandler,
+  ssr: {
+    streaming: ({ request }) =>
+      request.headers.get('x-app-render') === 'progressive'
+        ? { render: true }
+        : undefined,
+  },
+})
+
+export default createServerEntry({
+  fetch(request, opts) {
+    if (new URL(request.url).pathname === '/preview') {
+      return handle(request, {
+        ...opts,
+        ssr: { ...opts?.ssr, streaming: { render: false } },
+      })
+    }
+    return handle(request, opts)
+  },
+})
+```
+
+Setting `ssr.streaming.render` to `true` or `false` for a request skips both the streaming callback and bot detection. The default server entry's `handler.fetch(request, options)` accepts the same option.
+
+Without a request override, the callback runs once per document, after loaders and redirects but before route `head`. It receives the request and the read-only matches up to the render boundary, including loader data. It can return a promise. Returning `undefined` keeps bot detection; a thrown error or rejected promise goes through normal server error handling. Redirects, server functions and routes that return their own responses skip the callback.
+
+`render: false` waits for the framework to render the page. It does not disable SSR, hydration or deferred data serialization, and the HTTP response can still arrive in multiple chunks. A custom renderer can read the effective decision synchronously with `router.serverSsr!.shouldStream('render')` from route `head` onwards.
+
+The streaming handler can send completed HTML before unrelated deferred data settles. A serialization failure after the response starts errors the body; it cannot change an HTTP status that was already sent.
+
 ## Configuring a Custom Server Entry
 
 Start automatically detects `src/server.ts`; if absent it uses the built-in entry. For a custom entry at another path, set `server.entry` in the bundler plugin (resolved relative to `srcDirectory`, default `src`). Works for Vite and Rsbuild:
@@ -121,6 +167,7 @@ After reporting, choose how to finish the catch:
 - Behavior change in 1.169: the handler returned by `createStartHandler(...)` now rethrows the original error; `createServerEntry` converts errors to responses (the built-in entry already uses it). In a custom entry, catch inside the `createServerEntry` callback and `return handleStartError(error)` or rethrow.
 - Register request-context types by augmenting `@tanstack/react-router`'s `Register` interface with `server.requestContext`.
 - Cloudflare Workers deployments can extend `server.ts` for queues, scheduled events, and Durable Objects.
+- Source: https://github.com/TanStack/router/blob/release-2026-12-23-1819/docs/start/framework/react/guide/server-entry-point.md (tag `release-2026-12-23-1819`, `@tanstack/react-start` 1.170.3, fetched 2026-12-26) (section: Choosing when to stream the page)
 
 ## Related
 
