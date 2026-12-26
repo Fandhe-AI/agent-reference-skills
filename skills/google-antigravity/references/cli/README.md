@@ -49,3 +49,4 @@
 | Shared local CLI server | `agy server`, `/detach`, Remote Agents sessions, and related settings | [shared-local-server.md](./shared-local-server.md) |
 | /resume | Browse, search, rename, delete, and resume past conversations, or resume from the shell with `agy -c` | [command-resume.md](./command-resume.md) |
 | /voice | Dictate prompts by voice or start a spoken two-way session, including voice over SSH with `agy mic-serve` | [command-voice.md](./command-voice.md) |
+| Web UI (--hub) | Run `agy --hub` to serve the browser-based Antigravity workspace from a local or remote machine (v1.6.0+) | [hub.md](./hub.md) |

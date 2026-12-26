@@ -36,3 +36,7 @@
 | Changelog: IDE Extensions | Release index for the IDE extensions (VS Code, Visual Studio, JetBrains, Zed, Xcode, Eclipse) | [changelog-ide-extensions.md](./changelog-ide-extensions.md) |
 | Changelog: Antigravity SDK | Release index for the SDK (`google-antigravity`, v0.1.1 to v0.1.24): version, date, and headline | [changelog-sdk.md](./changelog-sdk.md) |
 | Changelog: Antigravity IDE | Release index for the standalone Antigravity IDE (v1.11.2 to v2.10.0): version, date, and headline | [changelog-antigravity-ide.md](./changelog-antigravity-ide.md) |
+| App troubleshooting | Blank window, startup, download, sign-in, proxy, ChromeOS display, and chat errors | [troubleshooting.md](./troubleshooting.md) |
+| Gemini Team plans | Team Standard / Premium seats, quotas, setup, models, and supported clients | [gemini-team-plans.md](./gemini-team-plans.md) |
+| Business and enterprise options | Compare Team, Workspace pay-as-you-go, Enterprise, and Gemini API access | [business-options.md](./business-options.md) |
+| Gemini admin console | Permission presets, browser and MCP policies, remote features, models, and credits | [gemini-admin-console.md](./gemini-admin-console.md) |

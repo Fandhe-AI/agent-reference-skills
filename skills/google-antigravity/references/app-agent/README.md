@@ -35,3 +35,6 @@
 | Remote Control headless daemon | Register an always-on headless CLI instance that starts in the background when the machine boots | [remote-control-daemon.md](./remote-control-daemon.md) |
 | Connect over SSH | Connect the App to a remote Linux machine over SSH, with the remote server set up automatically | [ssh.md](./ssh.md) |
 | Jupyter notebooks | View `.ipynb` notebooks alongside the conversation, comment on cells, and work with the agent on them | [jupyter-notebooks.md](./jupyter-notebooks.md) |
+| Antigravity Mobile overview | Supported devices and plans, Remote Agents and Remote Control from mobile | [mobile-overview.md](./mobile-overview.md) |
+| Get started with Antigravity Mobile | Install the Android or iOS app, start runs, pair a computer, notifications | [mobile-getting-started.md](./mobile-getting-started.md) |
+| Mobile workflows and UI | Core mobile workflows, approvals, diffs, plugins, and troubleshooting | [mobile-workflows.md](./mobile-workflows.md) |
