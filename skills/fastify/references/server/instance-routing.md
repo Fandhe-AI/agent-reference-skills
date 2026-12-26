@@ -38,7 +38,7 @@ fastify.ready(() => {
 - v4 → v5: `hasRoute()` now matches `find-my-way`'s own matching behavior — the route definition passed must match how the route was originally registered (e.g. a regex parameter pattern), not an arbitrary concrete path.
 - v4 → v5: `getDefaultRoute` and `setDefaultRoute` instance methods were removed (deprecated as `FSTDEP014` in v4). Use the `routerOptions.defaultRoute` factory/router option instead.
 - `printRoutes({ method })` reflects the true internal router structure and is safe for debugging; the default merged-tree output across all methods is not.
-- Migration (v5 → v6): `addHttpMethod` for an existing method without `overrideExisting: true` throws `FST_ERR_ROUTE_METHOD_ALREADY_SUPPORTED`. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Server.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): `addHttpMethod` for an existing method without `overrideExisting: true` throws `FST_ERR_ROUTE_METHOD_ALREADY_SUPPORTED`. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/Server.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

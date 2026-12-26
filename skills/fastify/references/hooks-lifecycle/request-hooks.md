@@ -262,7 +262,7 @@ fastify.addHook('onRequest', (request, reply, done) => {
 - Before v5.12.9, a client disconnect during an `async` hook could let the lifecycle continue past a rejecting hook (authentication bypass, [GHSA-xf8g-mcp2-r5vm](https://github.com/fastify/fastify/security/advisories/GHSA-xf8g-mcp2-r5vm)). Since v5.12.9 `Reply.prototype.then` resolves only when the response was actually sent.
 - All ten hooks (except `onClose`, which is an application hook) are encapsulated — see `hook-scope.md`.
 - Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Hooks.md (tag v5.12.10, fetched 2026-12-23)
-- Migration (v5 → v6): the top-level `disableRequestLogging` option mentioned under `onResponse` no longer exists; request logging is controlled through `logController`. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Hooks.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): the top-level `disableRequestLogging` option mentioned under `onResponse` no longer exists; request logging is controlled through `logController`. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/Hooks.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

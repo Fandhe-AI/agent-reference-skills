@@ -29,7 +29,7 @@ fastify.routing(req, res)
 - `initialConfig` exposes: `connectionTimeout`, `keepAliveTimeout`, `handlerTimeout`, `bodyLimit`, `caseSensitive`, `http2`, `https` (boolean or `{ allowHTTP1 }`), `disableRequestLogging`, `onProtoPoisoning`, `onConstructorPoisoning`, `pluginTimeout`, `requestIdHeader`, `requestIdLogLabel`, `http2SessionTimeout`, and a nested `routerOptions` object (`allowUnsafeRegex`, `buildPrettyMeta`, `caseSensitive`, `compile`, `constraints`, `defaultRoute`, `ignoreDuplicateSlashes`, `ignoreTrailingSlash`, `maxParamLength`, `onBadUrl`, `querystringParser`, `useSemicolonDelimiter`).
 - When `routerOptions` is passed, `initialConfig.routerOptions` reports the value the router uses for each of these options, including a deprecated top-level router option that `routerOptions` does not set.
 - Source: https://raw.githubusercontent.com/fastify/fastify/v5.12.10/docs/Reference/Server.md (tag v5.12.10, fetched 2026-12-23)
-- Migration (v5 → v6): `initialConfig` no longer exposes `disableRequestLogging` or `requestIdLogLabel`. (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Server.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): `initialConfig` no longer exposes `disableRequestLogging` or `requestIdLogLabel`. (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/Server.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 

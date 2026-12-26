@@ -1,7 +1,7 @@
 ---
 name: fastify
 description: >
-  Fastify (Node.js 高速 HTTP サーバーフレームワーク, v5 / v6 alpha) の API リファレンス。
+  Fastify (Node.js 高速 HTTP サーバーフレームワーク, v5 / v6 rc) の API リファレンス。
   `fastify.register`, encapsulation, `fastify-plugin`, `decorateRequest` / `decorateReply`,
   `onRequest` / `preHandler` / `onSend` フック, JSON Schema + Ajv, Type Providers (TypeBox / Zod),
   `fastify.inject`, `FST_ERR_*`, find-my-way ルーティング, fastify-cli, v4→v5 / v5→v6 移行。
@@ -19,7 +19,7 @@ validation/serialization を中核とする API 設計・実装時に参照す�
 `logger` / `loggerInstance` 接続 API のみ）、`zod` はスキーマライブラリ本体（Fastify では Type Provider 経由で接続）
 であり、それぞれの API 自体は各スキルを参照する。
 
-本文は v5（npm `latest`）の記述。v6 はプレリリース（6.0.0-alpha.7、`fastify@next` で導入、変更の可能性あり）で、
+本文は v5（npm `latest`）の記述。v6 はプレリリース（6.0.0-rc.0、`fastify@next` で導入、変更の可能性あり）で、
 差分は `references/guides/migration-v6.md` と影響ページの `## Notes` の `Migration (v5 → v6)` に記す。
 
 v4→v5 の破壊的変更は `references/guides/migration-v5.md` に一覧があり、影響を受ける個別ページには

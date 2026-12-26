@@ -86,7 +86,7 @@ const fastify = require('fastify')({
 - When type coercion is enabled, using `anyOf` with nullable primitive types can produce unexpected results (e.g. `0` or `false` coerced to `null`, because Ajv evaluates `anyOf` branches in order). Prefer `{ type: 'number', nullable: true }` over `anyOf: [{ type: 'null' }, { type: 'number' }]`.
 - When using a custom validator instance, add schemas to that instance rather than to Fastify — `fastify.addSchema` will not be recognized by a custom validator.
 - Ajv plugins must be compatible with the Ajv version bundled in Fastify; see [`ajv-compiler`](https://github.com/fastify/ajv-compiler?tab=readme-ov-file#ajv-configuration).
-- Migration (v5 → v6): the `ajv` factory option shown on this page is removed (`FST_ERR_AJV_OPT_REMOVED`); use `schemaController.validatorOptions` (`customOptions`, `plugins`, `onCreate`). (v6 is a prerelease: 6.0.0-alpha.7, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-alpha.7/docs/Reference/Server.md (fetched 2026-12-23). See [migration-v6](../guides/migration-v6.md).
+- Migration (v5 → v6): the `ajv` factory option shown on this page is removed (`FST_ERR_AJV_OPT_REMOVED`); use `schemaController.validatorOptions` (`customOptions`, `plugins`, `onCreate`). (v6 is a prerelease: 6.0.0-rc.0, installed with `fastify@next`; it may change). Source: https://github.com/fastify/fastify/blob/v6.0.0-rc.0/docs/Reference/Server.md (fetched 2026-12-26). See [migration-v6](../guides/migration-v6.md).
 
 ## Related
 
