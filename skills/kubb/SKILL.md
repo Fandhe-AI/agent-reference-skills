@@ -28,7 +28,7 @@ Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメ�
 **未追従 / 未収録**:
 
 - 本文が旧 pin（kubb 5.20.0）のままのページ: `kit/generators.md`（公式は Templates へ移行済みのため `kit/templates.md` を優先）。
-- 公式から削除されたため収録を終えたページ: Claude Code プラグイン / Claude Desktop / 同梱 MCP サーバー / `kubb mcp` / `@kubb/mcp`（5.32.0 で削除）、拡張レジストリの仕様ページ、extension model の概要、troubleshooting。
+- 収録を終えたページ: 公式が機能ごと削除した Claude Code プラグイン / 同梱 MCP サーバー / `kubb mcp` / `@kubb/mcp`（5.32.0、移行先は CLI と `ai/studio.md` のホスト型コネクタ）、削除された拡張レジストリの仕様ページと troubleshooting。Claude Desktop の手順は `plugin-guides/mcp-server.md`、extension model の概要は `guides/architecture.md` へ移設。
 - `samples/`（`programmatic-build.md` の出典は kubb@5.20.0）と `scripts/install.md`（kubb 5.20.0 基準、plugin-swr 5.9.1 を含む）は旧 pin のまま。
 - `@kubb/plugin-solid-query` / `@kubb/plugin-svelte-query` は v4 系（最終 4.39.3）のみで v5 リリースなし（`examples/solid-query.md` / `examples/svelte-query.md` は v4 専用）。
 - `@kubb/plugin-ky`（0.7.4）と `@kubb/plugin-valibot`（0.4.13）は kubb-labs/plugins に存在するが専用ページは無い（`plugin-client` / `plugin-react-query` 等の `client: 'ky'` / `validator: 'valibot'` の記述内でのみ言及）。

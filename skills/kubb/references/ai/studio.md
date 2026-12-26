@@ -132,6 +132,7 @@ Studio does not store your spec or the content of your generated files, though a
 
 - Migration (5.40 → 5.42): `kubb_pair_runner` was folded into `kubb_start_runner` (5.41.6, #5013). `kubb search` / `kubb list` were removed from the CLI, while the MCP tools `kubb_search_extensions` and `kubb_list_extensions` stay (5.41.7, #5030).
 - Migration (5.20 → 5.40): new page (5.32.0 removed `kubb mcp` / `@kubb/mcp` / the Claude Code plugin, and pointed clients without a shell to this connector instead, #4895).
+- The former https://kubb.dev/docs/5.x/ai/mcp URL redirects to this connector page. The connector is a hosted server, not the local `kubb mcp` command: 5.32.0 removed `kubb mcp`, `@kubb/mcp` and the Kubb Claude Code plugin (#4895). An agent with a shell runs the `kubb` CLI directly, and a client without one uses this connector. To migrate, run `/plugin uninstall kubb`, remove the `kubb` entry from your MCP client config, and uninstall `@kubb/mcp`.
 - Source: https://kubb.studio/docs/integrations/mcp (retrieved 2026-12-23; converted from the rendered page, which has no version pin). The former https://kubb.dev/docs/5.x/ai/studio answers with a 301 redirect to it.
 
 ### Before you connect
