@@ -35,8 +35,8 @@ Source: https://knip.dev/reference/issue-types
 - Legend: auto-fix is available for types marked "Yes"; `nsExports`, `nsTypes` and `cycles` are not included by default (include them with filters).
 - When an issue type has zero issues, it is not shown.
 - Including or excluding `dependencies` (via CLI or configuration) automatically includes or excludes `devDependencies` and `optionalPeerDependencies`. In rules, each key can be set individually.
-- In strict production mode, `devDependencies` are not included.
+- Production and strict modes omit unused `devDependencies`.
 - The `types` issue type includes `enum`, `interface` and `type` exports.
 - Unused subpaths: keys of the `imports` field are always reported; the `exports` field only with `includeSubpathExports` / `--include-subpath-exports`. They are not reported in production mode.
 - `cycles` defaults to the `warn` rule (reported, but not counted as an error). Set `rules.cycles` to `error` to fail on circular dependencies.
-- Source: https://knip.dev/reference/issue-types (knip@6.45.1 docs, retrieved 2026-11-14)
+- Source: https://knip.dev/reference/issue-types (knip@6.58.0 docs, retrieved 2026-12-26)

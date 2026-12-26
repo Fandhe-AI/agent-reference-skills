@@ -77,7 +77,17 @@ Verbose multi-line tree view of circular dependencies; each edge shows import ki
 knip --cycles --reporter cycles
 ```
 
-- Reports representative cycle paths, not an exhaustive list of every simple cycle.
+```text
+Circular dependencies (1)
+
+src/core/i18n/handler.ts:5:10
+└── import ../../i18n → src/i18n/index.ts:1:28
+    └── import ./middleware → src/i18n/middleware.ts:3:15
+        └── re-export ../core/i18n/handler → src/core/i18n/handler.ts:5:10 ↩
+```
+
+- Knip reports the shortest cycle path through each import that is part of a cycle. This is not an exhaustive list of every possible simple cycle in a cyclic subgraph, because that can produce a noisy and very large report.
+- If the same file participates in multiple distinct reported paths, each path is shown separately. A path starts at the file that sorts first by file path, skipping ignored files.
 - `cycles.allow` accepts known cycle paths; `cycles.dynamicImports` includes dynamic imports (ignored by default).
 - Cycles are warnings by default; set `"rules": { "cycles": "error" }` for a non-zero exit code.
 - For one line per path, use `knip --cycles` with the default reporter.
@@ -175,4 +185,4 @@ Supports local files and npm packages. Can be repeated. Can also be set in the K
 ## Notes
 
 - Actions are pinned to full commit SHAs here; the upstream docs reference mutable tags (`@v4`)
-- Source: https://knip.dev/features/reporters (knip@6.55.0 docs, retrieved 2026-12-10)
+- Source: https://knip.dev/features/reporters (knip@6.58.0 docs, retrieved 2026-12-26)

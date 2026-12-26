@@ -10,7 +10,7 @@ Formula: `unused files = project files - (entry files + resolved files)`
 
 ### Missing Generated Files
 
-Compile/generate files before running Knip so imports resolve properly.
+Compile/generate files before running Knip so imports resolve properly. Likewise, a dependency that only generated code imports, such as `@prisma/client` with Prisma's `prisma-client` generator, is reported as unused until that code exists.
 
 ### Dynamic Import Specifiers
 
@@ -95,11 +95,26 @@ Modern packages include type definitions. Remove separate `@types/...` packages.
 
 #### Production Types
 
-In strict mode, a dependency used only in type-only source imports can live in `devDependencies`. If it is exposed through the package's built declaration files, it is production usage and must be listed in `dependencies` or required `peerDependencies`. Knip follows existing declaration files exposed through `main`, `types`, `typings`, `exports` and `typesVersions` (pnpm `publishConfig` overrides use their published values). Private workspaces and packages using `publishConfig.directory` are not analyzed.
+Both `--production` and [`--strict`](../features/production-mode.md) report unlisted dependencies and unresolved paths in type-only imports.
+
+Suppose `packages/app` uses `import type { Document } from 'yaml'` and nothing else in the project uses `yaml`.
+
+| Where you list `yaml`  | `--production`      | `--strict`          |
+| ---------------------- | ------------------- | ------------------- |
+| Nowhere                | Unlisted dependency | Unlisted dependency |
+| Root `devDependencies` | No issue            | Unlisted dependency |
+| App `devDependencies`  | No issue            | No issue            |
+| App `dependencies`     | No issue            | Unused dependency   |
+
+Knip treats all imports in declaration files as type-only. If your published declarations reference a package, list it in `dependencies` or required `peerDependencies`.
+
+Knip finds this public type graph by following existing declaration files exposed through `main`, `types`, `typings`, `exports`, and `typesVersions`. If pnpm `publishConfig` overrides those manifest fields, Knip uses their published values.
+
+Build your declarations before running Knip. Knip skips the declaration check for private workspaces and packages using `publishConfig.directory`.
 
 ### Unlisted Dependencies
 
-Transitive dependencies imported directly → install explicitly.
+Transitive dependencies imported directly → install explicitly. For modules declared locally with `declare module`, see [ambient modules](../reference/known-issues.md#4-ambient-modules).
 
 ### Unlisted Binaries
 
@@ -206,4 +221,4 @@ Reported by default. Disable: `--exclude enumMembers` or JSDoc tags.
 
 ## Notes
 
-- Source: https://knip.dev/guides/handling-issues (knip@6.55.0 docs, retrieved 2026-12-10)
+- Source: https://knip.dev/guides/handling-issues (knip@6.58.0 docs, retrieved 2026-12-26)

@@ -36,11 +36,11 @@ These are added even when `entry` is customized. The targets of a key in the `im
 
 Files listed in `.gitignore` are not added as entry files by default, with two exceptions: files that match a pattern in the top-level `entry` option, and files that a plugin's `entry` option names by their literal path, such as `generated/main.ts`. Use the `--no-gitignore` flag on the CLI to disable this behavior.
 
-Knip applies the rules in `.gitignore` files and `.git/info/exclude` itself. The global excludes file is not read, and matching is case-sensitive. A tracked file that matches a rule is ignored too, and a dependency used only in ignored files is reported as unused.
+Knip applies the rules in `.gitignore` files and `.git/info/exclude` itself. The global excludes file is not read, and matching is case-sensitive. A tracked file that matches a rule is ignored too. A dependency used only in ignored files is reported as unused, unless one of those files is imported, directly or indirectly, from an entry file.
 
 ## Notes
 
-- Source: https://knip.dev/explanations/entry-files (knip@6.57.0 docs, retrieved 2026-12-23)
+- Source: https://knip.dev/explanations/entry-files (knip@6.58.0 docs, retrieved 2026-12-26)
 
 ## Related
 

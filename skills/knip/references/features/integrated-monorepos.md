@@ -26,7 +26,7 @@ Configure plugins with appropriate globs for distributed config files:
 ```json
 {
   "eslint": {
-    "config": ["{apps,libs}/**/.eslintrc.json"]
+    "config": ["{apps,libs}/**/eslint.config.mjs"]
   },
   "cypress": {
     "entry": ["apps/**/cypress.config.ts", "apps/**/cypress/e2e/*.spec.ts"]
@@ -40,3 +40,7 @@ Two approaches:
 
 1. List all dependencies in each consuming `package.json` for fine-grained reporting
 2. Use `ignoreDependencies: ["@internal/*"]` to suppress internal package warnings
+
+## Notes
+
+- Source: https://knip.dev/features/integrated-monorepos (knip@6.58.0 docs, retrieved 2026-12-26)
