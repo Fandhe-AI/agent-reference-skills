@@ -10,8 +10,6 @@ source: https://antigravity.google/docs/mobile/overview
 
 Unlike chat-only mobile assistants that drop you onto a blank thread, Antigravity Mobile opens directly to your live dashboard grouped by **Status** (**Pinned**, **Unread**, **Running**, **Idle**) or **Project**, with a badged **View options** menu for **Needs you** and **Archived** filters so finished deliverables and pending approvals stay easy to reach.
 
-Narrated walkthrough of Antigravity Mobile across Android (Pixel 11 Pro and Pixel 11 Pro Fold) and iOS and iPadOS (iPhone 18 Pro, unfolded iPhone Duo, and iPad Pro)—covering live cloud runs, the Devices switcher for Remote Control, Review Changes diffs, interactive previews, adaptive split view, and plugins. The video has sound.
-
 Snippet taken from https://antigravity.google/docs/mobile/overview (inline code spans of the page, verbatim; the page itself has no fenced code):
 
 ```text
@@ -73,13 +71,9 @@ Antigravity Mobile scales natively across each platform’s device family—from
 
 Move from compact single-hand workflows on Android phones (and folded cover displays) to a two-pane Material 3 workspace with a draggable divider on unfolded Android foldables (`600dp+`, hinge-aware on devices such as Pixel 11 Pro Fold) and Android tablets, keeping the live thread on the left and interactive artifact previews or **Review Changes** diffs on the right.
 
-Android side by side: Pixel 11 Pro scrolling a Review Changes unified diff next to unfolded Pixel 11 Pro Fold running the live conversation and interactive artifact preview in a two-pane split view.
-
 #### iOS and iPadOS
 
 Start on iPhone (or the outer display of **iPhone Duo**) and expand automatically into a native SwiftUI two-pane split view when you open **iPhone Duo** to its 7.6-inch inner display or launch on **iPad**, keeping live conversations beside interactive previews, **Review Changes** diffs, and plugins.
-
-iOS and iPadOS side by side: iPhone 18 Pro in single-hand artifact preview alongside unfolded iPhone Duo and landscape iPad Pro running native two-pane split-view workspaces.
 
 ### What is on mobile vs. desktop and CLI
 

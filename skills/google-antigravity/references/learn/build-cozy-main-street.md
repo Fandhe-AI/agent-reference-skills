@@ -10,8 +10,6 @@ Available on: Antigravity App, Antigravity Mobile, Antigravity CLI, Web
 
 Build and publish **Cozy Main Street**, a shared virtual neighborhood where you decorate your own hand-painted storefront and share a live link so friends can visit your shop and open one right next door. Using [Remote Agents](https://antigravity.google/docs/remote-agents) on the web, desktop [Antigravity App](https://antigravity.google/docs/getting-started), [Antigravity Mobile](https://antigravity.google/docs/mobile/overview), or [Antigravity CLI](https://antigravity.google/docs/cli/using), one starter prompt unpacks our downloadable [starter asset pack](https://antigravity.google/assets/docs/learn/cozy-main-street-assets.zip) (or generates your own [Nano Banana](https://antigravity.google/blog/nano-banana-3) storybook art) and deploys the finished site to a custom `.cloud.run` web address with **[Antigravity Apps](https://antigravity.google/docs/apps)**, with no credit card required for eligible Starter Tier accounts.
 
-Build a virtual street with your friends: connect Google Cloud: Antigravity Apps in Remote Agents, run one starter prompt using the downloadable asset pack (or custom Nano Banana art), deploy to Google Cloud Starter Tier on a live .cloud.run link, ring the shop bell, leave a doorstep treat, download a postcard, open a shop next door with Google Sign-In, and switch across Snowy Holiday, Rainy Dusk, Golden Autumn, and Blossom Spring. The video has sound.
-
 Picture a cozy virtual town square that grows with your friends. You start by designing your own storybook shop: pick a shop type, give it a playful name, and choose an illustrated animal shopkeeper to greet visitors out front. Then share your live web link in a group chat to invite friends over:
 
 - **Invite friends to visit your place:** Anyone who opens your link can stroll down the twilight sidewalk, step into your shop to ring the bell, leave a doorstep treat (such as Hot Cocoa or a Cinnamon Roll), and download a keepsake postcard of your storefront.
@@ -207,6 +205,7 @@ Add a fifth atmosphere mode called "Lantern Night Market" with a new hand-painte
 
 ## Notes
 
+- Skill note (not from the source page): the source suggests **Turbo** as the simplest option. Turbo runs commands and network access without approval prompts, so switch to it only when the user asks; otherwise keep **Request Review** and add the hosts listed above to **Read URLs**.
 - Images, videos and navigation link lists of the source page are not included.
 - Source: https://antigravity.google/docs/learn/build-cozy-main-street (`.md` twin, retrieved 2026-12-26)
 

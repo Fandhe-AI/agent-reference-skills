@@ -31,13 +31,11 @@ agy -p
 - **Large org, resold/invoiced billing, pooled quotas, or HIPAA, DRZ, VPC-SC, and BYOID**: Choose **[Gemini Enterprise plans](https://antigravity.google/docs/enterprise)** (seat licenses or $0-seat pay-as-you-go; see [Plans and pricing](https://antigravity.google/pricing?tab=business)).
 - **Developers, CI/CD pipelines, or direct per-token billing without organization seats**: Choose **[Pay as you go (Gemini API)](https://antigravity.google/docs/gemini-api)** ($0 seat fees via Google Cloud or Google AI Studio; see [API pricing](https://antigravity.google/pricing?tab=api)).
 
-[Gemini Team plans](https://antigravity.google/docs/teams)Per-seat quotas (Team Standard or Team Premium, up to 200 seats) in the Gemini Admin Console with zero Google Cloud setup.
+- [Gemini Team plans](https://antigravity.google/docs/teams): Per-seat quotas (Team Standard or Team Premium, up to 200 seats) in the Gemini Admin Console with zero Google Cloud setup.
+- [Google Workspace accounts](https://antigravity.google/docs/workspace): Workspace pay-as-you-go prepaid credits ($0 seat fee, no seat caps, no Google Cloud project) and Workspace compatibility.
 
-[Google Workspace accounts](https://antigravity.google/docs/workspace)Workspace pay-as-you-go prepaid credits ($0 seat fee, no seat caps, no Google Cloud project) and Workspace compatibility.
-
-[Gemini Enterprise plans](https://antigravity.google/docs/enterprise)Unlimited seats, pooled 7-day quotas or pay-as-you-go, and full Google Cloud security and compliance governance.
-
-[Pay as you go (Gemini API)](https://antigravity.google/docs/gemini-api)Per-token billing with $0 seat fees through the Gemini Platform API (Google Cloud) or a Gemini API key (Google AI Studio).
+- [Gemini Enterprise plans](https://antigravity.google/docs/enterprise): Unlimited seats, pooled 7-day quotas or pay-as-you-go, and full Google Cloud security and compliance governance.
+- [Pay as you go (Gemini API)](https://antigravity.google/docs/gemini-api): Per-token billing with $0 seat fees through the Gemini Platform API (Google Cloud) or a Gemini API key (Google AI Studio).
 
 ### Compare business access options
 
@@ -49,7 +47,7 @@ agy -p
 | **Models** | Gemini Neon, Carbon, Helium, Hydrogen, and [Orchestrator](https://antigravity.google/docs/models#orchestrator); Claude Sonnet 5.5 and Opus 5.5 via prepaid credits ([FAQ](https://antigravity.google/docs/faq#how-can-i-access-third-party-models-with-a-work-account)) | Gemini Neon, Carbon, Helium, Hydrogen, and [Orchestrator](https://antigravity.google/docs/models#orchestrator); Claude Sonnet 5.5 and Opus 5.5 via **Allowed models** | Gemini Neon, Carbon, Helium, Hydrogen, [Orchestrator](https://antigravity.google/docs/models#orchestrator), plus **Gemini Argon** and **Gemini 3.8 Flash** _(Cloud console; not on Team or Workspace)_; Claude 5.5 via [opt-in](https://antigravity.google/docs/business/models) | **Google Cloud:** Gemini _(including Gemini Argon)_, Orchestrator, and Model Garden Claude <br>**AI Studio key:** Gemini models only |
 | **Terms and data use** | [Antigravity Terms](https://antigravity.google/terms) _(company data not used for training by default)_ | [Antigravity Terms](https://antigravity.google/terms) _(company data not used for training by default)_ | [Google Cloud Terms](https://cloud.google.com/terms) _(not used for training)_ | **Google Cloud:** [Google Cloud Terms](https://cloud.google.com/terms) _(not used for training)_ <br>**AI Studio:** [Gemini API Additional Terms](https://ai.google.dev/gemini-api/terms) |
 
-No Google Cloud project required for most teams
+**No Google Cloud project required for most teams**
 
 **[Gemini Team plans](https://antigravity.google/docs/teams)** and **[Google Workspace pay-as-you-go](https://antigravity.google/docs/workspace#set-up-pay-as-you-go)** run in the Gemini Admin Console under the [Antigravity Terms of Service](https://antigravity.google/terms) with no Google Cloud setup (see [Plans and pricing](https://antigravity.google/pricing?tab=business)). **Gemini Enterprise** and **Google Cloud projects** add Google Cloud billing, identity, data residency, and governance under the [Google Cloud Terms of Service](https://cloud.google.com/terms). Workspace prepaid credits don’t cover Google AI Studio.
 
@@ -66,17 +64,14 @@ Business and enterprise accounts use the same core workflows documented across t
 
 Manage **Gemini Team plans**, **Workspace pay-as-you-go**, and certain **Gemini Enterprise** plans not managed in the Google Cloud console in the **[Gemini Admin Console](https://antigravity.google/docs/business/gemini-admin-console)**. For **Google Cloud–managed** deployments, use the reference guides below:
 
-[Gemini Admin Console](https://antigravity.google/docs/business/gemini-admin-console)Configure permission presets, browser and MCP controls, Remote Control, Hosted remote agents, allowed models, and prepaid credits.
+- [Gemini Admin Console](https://antigravity.google/docs/business/gemini-admin-console): Configure permission presets, browser and MCP controls, Remote Control, Hosted remote agents, allowed models, and prepaid credits.
+- [Authentication](https://antigravity.google/docs/business/authentication): Sign in developers with Google Cloud SSO, Workforce Identity Federation (BYOID), headless ADC, or API keys.
 
-[Authentication](https://antigravity.google/docs/business/authentication)Sign in developers with Google Cloud SSO, Workforce Identity Federation (BYOID), headless ADC, or API keys.
+- [Google Cloud console](https://antigravity.google/docs/business/security): Configure sandbox, file, browser, MCP, and multi-agent controls, prompt audit logging, and VPC Service Controls.
+- [Models and hybrid execution](https://antigravity.google/docs/business/models): Review included Gemini models, enable Anthropic Claude partner models, and configure reasoning effort.
 
-[Google Cloud console](https://antigravity.google/docs/business/security)Configure sandbox, file, browser, MCP, and multi-agent controls, prompt audit logging, and VPC Service Controls.
-
-[Models and hybrid execution](https://antigravity.google/docs/business/models)Review included Gemini models, enable Anthropic Claude partner models, and configure reasoning effort.
-
-[Networking and endpoints](https://antigravity.google/docs/business/networking)Configure global, us, and eu regional endpoints, firewall/mTLS allowlists, and Private Service Connect.
-
-[Troubleshooting](https://antigravity.google/docs/business/troubleshooting)Fix missing licenses, service agent errors, regional PSC certificate mismatches, and collect support logs.
+- [Networking and endpoints](https://antigravity.google/docs/business/networking): Configure global, us, and eu regional endpoints, firewall/mTLS allowlists, and Private Service Connect.
+- [Troubleshooting](https://antigravity.google/docs/business/troubleshooting): Fix missing licenses, service agent errors, regional PSC certificate mismatches, and collect support logs.
 
 ## Notes
 

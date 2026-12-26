@@ -16,8 +16,6 @@ Note
 
 `--hub` and `--hub-port` require Antigravity CLI `v1.6.0` or later. Use `v1.6.2` or later for improved idle and SSH WebSocket reconnection and browser sign-in reliability. Run `agy update` to upgrade.
 
-Launch Antigravity CLI with agy --hub in checkout-api, open the printed http://localhost:4400 URL in Chrome, add Idempotency-Key support with unit tests, and inspect the multi-file diff in the Review panel.
-
 ## Options / Props
 
 ### When to use `agy --hub`
