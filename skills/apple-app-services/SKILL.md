@@ -48,6 +48,7 @@ skills/apple-app-services/
       regulatory-features.md
       swiftui-actions.md
       setup-and-testing.md
+      significant-change-flow.md
     permissionkit/
       README.md
       askcenter.md
