@@ -2,9 +2,9 @@
 source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade
 ---
 
-# Install the hybrid 1.17.8 runtime (upgrade)
+# Install the hybrid 1.17.9 runtime (upgrade)
 
-This page applies to Apigee hybrid v1.17 (Helm-managed). It covers the Helm upgrade of each hybrid chart to 1.17.8, after the preparation steps in [upgrade.md](./upgrade.md). Run the commands from your `APIGEE_HELM_CHARTS_HOME` directory (the new directory with the 1.17.8 charts and your carried-over files, set in upgrade.md). The upgrade assumes the same namespace and service accounts; reflect any configuration changes in your overrides file before installing the charts.
+This page applies to Apigee hybrid v1.17 (Helm-managed). It covers the Helm upgrade of each hybrid chart to 1.17.9, after the preparation steps in [upgrade.md](./upgrade.md). Run the commands from your `APIGEE_HELM_CHARTS_HOME` directory (the new directory with the 1.17.9 charts and your carried-over files, set in upgrade.md). The upgrade assumes the same namespace and service accounts; reflect any configuration changes in your overrides file before installing the charts.
 
 ## Signature / Usage
 
@@ -138,7 +138,7 @@ kubectl -n APIGEE_NAMESPACE get ar
 
 | Placeholder | Description |
 |-------------|-------------|
-| `OVERRIDES_FILE` | Your new overrides file for v1.17.8. |
+| `OVERRIDES_FILE` | Your new overrides file for v1.17.9. |
 | `ENV_RELEASE_NAME` | Helm release name that tracks installs and upgrades of the `apigee-env` chart; unique among the Helm release names. Usually the same as `ENV_NAME`; if an environment and an environment group share a name, use different names such as `dev-env-release` and `dev-envgroup-release`. |
 | `ENV_NAME` | Name of the environment you are upgrading. |
 | `ENV_GROUP_RELEASE_NAME` | Name with which you previously installed the `apigee-virtualhost` chart, usually `ENV_GROUP_NAME`; must be unique within the `apigee` namespace (for example `prod-envgroup` when an environment is also named `prod`). |
@@ -147,7 +147,7 @@ kubectl -n APIGEE_NAMESPACE get ar
 ## Notes
 
 - Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 - Caution from the source: "Do not create new environments during the upgrade process."
 - Before executing any Helm upgrade or install command, use the Helm dry-run feature by adding `--dry-run` at the end of the command (with `helm upgrade`, add `--hide-secret` as well, as in the operator example above). The source shows a `--dry-run=server` variant of every command above; only the operator variant is reproduced here. Verification commands with sample output for the datastore, telemetry, redis, valkey, ingress manager, organization and environment steps are in the source.
 - The operator upgrade step requires elevated cluster permissions.

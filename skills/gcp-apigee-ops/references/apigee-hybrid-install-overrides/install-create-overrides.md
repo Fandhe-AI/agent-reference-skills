@@ -125,7 +125,7 @@ watcher:
 runtime:
   image:
     url: "gcr.io/apigee-release/hybrid/apigee-runtime"
-    tag: "1.17.8" # Must be 1.15.1 or higher.
+    tag: "1.17.9" # Must be 1.15.1 or higher.
 
 mintTaskScheduler: # Required for Monetization for Apigee hybrid
   serviceAccountRef: MINT_TASK_SCHEDULER_SERVICE_ACCOUNT_SECRET
@@ -367,10 +367,10 @@ For Non-prod the single file `PROJECT_ID-apigee-non-prod.json` is used in `apige
 
 ## Notes
 
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 - Applicability: Apigee hybrid v1.17 installation with Helm charts (Step 7 of 11). Apigee Edge is documented separately.
 - Source inconsistency: every template and example in the source has two top-level `runtime:` keys in one block (the Monetization image and the large-payload settings). A YAML parser would keep only one of them, so the page shows the large-payload part as a second fence; merge the two `runtime` mappings yourself if you need both.
-- Monetization for Apigee hybrid needs `runtime.image.tag` of 1.15.1 or higher (v1.15.1 and later); the template shows `"1.17.8"`. `mintTaskScheduler` is required for Monetization.
+- Monetization for Apigee hybrid needs `runtime.image.tag` of 1.15.1 or higher (v1.15.1 and later); the template shows `"1.17.9"`. `mintTaskScheduler` is required for Monetization.
 - Message payloads larger than 10MB: the source sets `cwcAppend.bin_setenv_max_mem: 4096m` (heap increased to 4 gigs) and runtime memory requests 4Gi, limits 6Gi (see "configure large message payload support").
 - `cassandra.hostNetwork`: `false` for single-region installations and multi-region installations with connectivity between pods in different clusters (like GKE); `true` for multi-region installations with no communication between pods in different clusters (Google Distributed Cloud on VMware or bare metal, AKS, EKS, OpenShift). `replicaCount` is 1 for non-prod and multiples of 3 for production; the production template minimums are `storageSize: 500Gi`, cpu 7, memory 15Gi, `maxHeapSize: 8192M`, `heapNewSize: 1200M`.
 - Known issue #260772383 applies to `svcAnnotations` on AKS; Known issue #341099433: `apigee-logger` does not support Workload Identity Federation (on other platforms), so `logger.enabled` is `false` unless you supply a key (secret, file or Vault entry as shown).

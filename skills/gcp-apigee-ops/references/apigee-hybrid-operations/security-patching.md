@@ -10,7 +10,7 @@ This page describes how Google manages security vulnerabilities and patches for 
 
 ### Apply a patch release
 
-Patching a vulnerability involves upgrading to a new Apigee hybrid version (a minor or a patch version upgrade, depending on the vulnerability). The patch upgrade uses the same procedure as the version upgrade; the chart pull step for the 1.17.8 patch release looks like this. Pull into a new, empty directory (`NEW_CHARTS_DIR`, a path outside the directory with your current charts), not into the directory with your current charts, and carry over your overrides, TLS and service account files as described in upgrade.md:
+Patching a vulnerability involves upgrading to a new Apigee hybrid version (a minor or a patch version upgrade, depending on the vulnerability). The patch upgrade uses the same procedure as the version upgrade; the chart pull step for the 1.17.9 patch release looks like this. Pull into a new, empty directory (`NEW_CHARTS_DIR`, a path outside the directory with your current charts), not into the directory with your current charts, and carry over your overrides, TLS and service account files as described in upgrade.md:
 
 Adapted (not in the official docs): the pulls run in a new, empty directory (`mkdir` and `cd`, as in the rollback step of the upgrade page) instead of the directory with the current charts. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -18,7 +18,7 @@ Adapted (not in the official docs): the pulls run in a new, empty directory (`mk
 mkdir NEW_CHARTS_DIR
 cd NEW_CHARTS_DIR
 export CHART_REPO=oci://us-docker.pkg.dev/apigee-release/apigee-hybrid-helm-charts
-export CHART_VERSION=1.17.8
+export CHART_VERSION=1.17.9
 helm pull "${CHART_REPO}/apigee-operator" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-datastore" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-env" --version "${CHART_VERSION}" --untar
@@ -51,8 +51,8 @@ helm pull "${CHART_REPO}/apigee-virtualhost" --version "${CHART_VERSION}" --unta
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/security-patching (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
-- Snippet taken from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade (the page has no code of its own; the block is the chart pull step of the Apigee hybrid 1.17.8 upgrade).
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/security-patching (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
+- Snippet taken from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade (the page has no code of its own; the block is the chart pull step of the Apigee hybrid 1.17.9 upgrade).
 - Adapted from the official docs: the upgrade page's pull step does not say where to run the pulls; the directory with the current charts already holds chart directories with the names that `helm pull --untar` unpacks into, so the snippet pulls into a new, empty directory, as the upgrade page's rollback step does ("In a new directory, pull the version 1.17.3 charts"). See upgrade.md for the files to carry over.
 - For Apigee hybrid, patch releases are made available on a regular basis for vulnerabilities in the container images (mostly monthly patch releases; Apigee X receives them in the regular software updates to the managed fleet). Security patches are communicated through release notes for both Apigee X and Apigee hybrid. Google recommends applying the latest patch release for any given minor version of Apigee hybrid.
 - Some vulnerabilities need only a control plane upgrade, performed automatically by Google; others need new binaries rolled out to the data plane. Customers running Apigee hybrid must apply the patch release to their clusters to roll out the updated binaries. Google patches all clusters for Apigee X before the public release of a vulnerability when possible.
@@ -61,7 +61,7 @@ helm pull "${CHART_REPO}/apigee-virtualhost" --version "${CHART_VERSION}" --unta
 - Apigee is included within Google Cloud's FedRAMP provisional ATO, which requires remediation within specific timeframes by severity. The provisional ATO does not include Apigee hybrid data plane components (customer-managed), but Google aims for the same remediation timeframes on those products.
 - Customer-reported items should include the CVE identifier, library or package name and container image name; without a CVE, Google may be unable to respond to the specific item. For critical or high items reported to support, customers get a response through the support ticketing system.
 - If you operate Apigee hybrid on Anthos, see Security Patching for Anthos and the shared responsibilities of the corresponding Anthos platform; Google recommends upgrading Anthos components at least monthly.
-- Before you choose a patch release, read the upgrade notes in [upgrade.md](./upgrade.md): 1.17.7 has a `JavaCallout` known issue that 1.17.8 fixes, and 1.17.6 changes JWKS certificate verification.
+- Before you choose a patch release, read the upgrade notes in [upgrade.md](./upgrade.md): 1.17.7 has a `JavaCallout` known issue that 1.17.8 fixes, 1.17.6 changes JWKS certificate verification, and 1.17.9 changes target health checks and outbound TLS defaults.
 - Distance: the Apigee hybrid shared responsibility model is a separate page (https://docs.cloud.google.com/apigee/docs/hybrid/shared-responsibility-model); `gcp-security` covers Google Cloud security services in general.
 
 ## Related

@@ -16,7 +16,7 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 
 ```bash
 export CHART_REPO=oci://us-docker.pkg.dev/apigee-release/apigee-hybrid-helm-charts
-export CHART_VERSION=1.17.8
+export CHART_VERSION=1.17.9
 helm pull "${CHART_REPO}/apigee-operator" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-datastore" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-env" --version "${CHART_VERSION}" --untar
@@ -81,7 +81,7 @@ The table is arranged in the order you typically install the charts in a fresh i
 - Corrected from the official docs: "Apigee hybrid supports Helm v3.14.2+." The Apigee hybrid supported platforms page lists Helm "3.14.2 through 3.x.x" for 1.15 and "3.17.0 through 3.x.x" for 1.16 and 1.17 (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-12-23; see supported-platforms.md in the `apigee-hybrid-overview-install` category).
 - Corrected from the official docs: the chart table, which the source says is "arranged in the order you will typically install them in during a fresh installation", lists `apigee-redis` before `apigee-telemetry`; the Helm chart installation page says "The sequence in which you install the components matters" and installs Apigee telemetry (3) before Apigee Redis (4) (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), as does the recommended upgrade order below. The two rows are swapped.
 - Corrected from the official docs: the service accounts table row for `apigee-env` lists "No role required Apigee Synchronizer Manager, Storage Object Admin". The roles table in "About service accounts" gives `apigee-synchronizer` only `roles/apigee.synchronizerManager` and `apigee-runtime` no role, and Storage Object Admin to `apigee-cassandra` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-about, retrieved 2026-11-30); the `create-service-account` tool assigns `apigee-synchronizer` only `roles/apigee.synchronizerManager` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account). Storage Object Admin is removed from the `apigee-env` row.
-- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/helm-reference (retrieved 2026-12-23; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/helm-reference (retrieved 2026-12-26; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
