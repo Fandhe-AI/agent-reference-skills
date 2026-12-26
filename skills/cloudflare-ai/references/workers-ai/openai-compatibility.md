@@ -8,8 +8,6 @@ Call Workers AI through the standard OpenAI SDK by swapping `baseURL`: Chat Comp
 
 ## Signature / Usage
 
-`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```js
 import OpenAI from "openai";
 
@@ -20,7 +18,7 @@ const openai = new OpenAI({
 
 const chatCompletion = await openai.chat.completions.create({
 	messages: [{ role: "user", content: "Make some robot noises" }],
-	model: "@cf/meta/llama-3.1-8b-instruct",
+	model: "@cf/google/gemma-4-26b-a4b-it",
 });
 
 const embeddings = await openai.embeddings.create({
@@ -29,8 +27,6 @@ const embeddings = await openai.embeddings.create({
 });
 ```
 
-`@cf/meta/llama-3.1-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```bash
 curl --request POST \
   --url https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions \
@@ -38,7 +34,7 @@ curl --request POST \
   --header "Content-Type: application/json" \
   --data '
     {
-      "model": "@cf/meta/llama-3.1-8b-instruct",
+      "model": "@cf/google/gemma-4-26b-a4b-it",
       "messages": [
         {
           "role": "user",
@@ -77,13 +73,13 @@ const response = await openai.responses.create({
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Most Workers AI text generation models support Chat Completions; embedding models support the Embeddings API.
 - The Responses API works only with `@cf/openai/gpt-oss-120b` and `@cf/openai/gpt-oss-20b`, non-streaming.
 - OpenAI clients that remove unknown fields do not send `options.rejectIfBusy`, so requests proceed normally.
 - These endpoints are also compatible with AI Gateway (see the AI Gateway category of this skill; see [integrations-workers-ai-binding.md](../ai-gateway/integrations-workers-ai-binding.md)).
 - The `openai` SDK itself (client API, models, Responses semantics on OpenAI) is covered by openai-api-core; this page covers only the Workers AI base URL and supported endpoints. Anthropic and Gemini SDKs: anthropic-api-core, google-gemini-api.
 - Keep the token in a Worker secret (`env.CLOUDFLARE_API_KEY` here), never in client-side code.
-- `@cf/meta/llama-3.1-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
 
 ## Related
 

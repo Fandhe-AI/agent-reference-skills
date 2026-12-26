@@ -144,7 +144,7 @@ export class AISearchConnector extends CodemodeConnector<Env> {
 
 `src/server.ts`:
 
-Adapted (not in the official docs): `ensureInstance()` no longer swallows every error (it only continues when the instance is readable), and the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject every caller the `authenticate()` placeholder cannot verify (fail closed: it returns `null` until you implement it). Without a check, anyone who can reach the Worker could chat with the agent and call `approveExecution`, defeating the human gate. The retired `@cf/zai-org/glm-5.2` (HTTP `410` / error `5028` since 2026-11-20) is replaced with `@cf/zai-org/glm-5.3`. See Notes.
+Adapted (not in the official docs): `ensureInstance()` no longer swallows every error (it only continues when the instance is readable), and the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject every caller the `authenticate()` placeholder cannot verify (fail closed: it returns `null` until you implement it). Without a check, anyone who can reach the Worker could chat with the agent and call `approveExecution`, defeating the human gate. See Notes.
 
 ```ts
 import { AIChatAgent } from "@cloudflare/ai-chat";
@@ -215,7 +215,7 @@ export class Chat extends AIChatAgent<Env> {
 		const workersai = createWorkersAI({ binding: this.env.AI });
 
 		const result = streamText({
-			model: workersai("@cf/zai-org/glm-5.3"),
+			model: workersai("@cf/zai-org/glm-4.7-flash"),
 			system:
 				"You help maintain a knowledge base. Use codemode to search existing " +
 				"content and to save new documents. Search before you answer.",
@@ -305,8 +305,7 @@ npx wrangler deploy
 - `AIChatAgent` persists to SQLite, so `Chat` must be in `new_sqlite_classes`. The guide states that the `remote: true` AI Search binding always talks to the remote service and therefore exercises this agent by deploying it rather than with `wrangler dev`.
 - Code Mode is experimental and may introduce breaking changes. Agents SDK details are covered by the cloudflare-agents skill (agents-sdk; https://developers.cloudflare.com/agents/); the AI SDK by vercel-ai-sdk.
 - The retrieved/saved content is model-visible; do not put secrets in the knowledge base.
-- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` (a namespace binding, because the code calls `env.AI_SEARCH.get(...)`; an instance binding `bindings.aiSearch({ name })` does not provide `get()`), `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
-- Adapted from the official docs: the retired `@cf/zai-org/glm-5.2` was replaced with `@cf/zai-org/glm-5.3`, a recommended replacement in https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23). `@cf/zai-org/glm-5.3` requires the Workers Paid plan or prepaid AI Gateway credits.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearchNamespace({ namespace: "default", dev: { remote: true } })` (a namespace binding, because the code calls `env.AI_SEARCH.get(...)`; an instance binding `bindings.aiSearch({ name })` does not provide `get()`), `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/human-in-the-loop-knowledge-base/ (cloudflare-docs production e254aca, retrieved 2026-12-10); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 
 ## Related
 

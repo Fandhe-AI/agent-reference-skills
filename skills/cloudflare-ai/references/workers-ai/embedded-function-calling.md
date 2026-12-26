@@ -12,8 +12,6 @@ Run tool functions alongside inference with `runWithTools` from the `@cloudflare
 npm i @cloudflare/ai-utils
 ```
 
-`@hf/nousresearch/hermes-2-pro-mistral-7b` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```ts
 import { runWithTools } from "@cloudflare/ai-utils";
 
@@ -32,7 +30,7 @@ export default {
 		const response = await runWithTools(
 			env.AI,
 			// Model with function calling support
-			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+			"@cf/ibm-granite/granite-4.0-h-micro",
 			{
 				// Messages
 				messages: [
@@ -65,7 +63,7 @@ export default {
 } satisfies ExportedHandler<Env>;
 ```
 
-Adapted (not in the official docs): the official troubleshooting snippets use `...` placeholders that are not valid code; this complete handler combines the documented `verbose` and `streamFinalResponse` config options with the `sum` tool above. `@hf/nousresearch/hermes-2-pro-mistral-7b` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+Adapted (not in the official docs): the official troubleshooting snippets use `...` placeholders that are not valid code; this complete handler combines the documented `verbose` and `streamFinalResponse` config options with the `sum` tool above.
 
 ```ts
 import { runWithTools } from "@cloudflare/ai-utils";
@@ -85,7 +83,7 @@ export default {
 
 		const response = (await runWithTools(
 			env.AI,
-			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+			"@cf/ibm-granite/granite-4.0-h-micro",
 			{
 				messages: [
 					{ role: "user", content: "What the result of 123123123 + 10343030?" },
@@ -131,7 +129,7 @@ export default {
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | AI Binding | Ai | — | The AI binding, such as `env.AI`. |
-| model | BaseAiTextGenerationModels | — | ID of a model that supports function calling, for example `@cf/zai-org/glm-4.7-flash`. |
+| model | BaseAiTextGenerationModels | — | ID of a model that supports function calling and returns the top-level `tool_calls` output shape (required by `@cloudflare/ai-utils`), for example `@cf/ibm-granite/granite-4.0-h-micro`. |
 | input.messages | RoleScopedChatInput[] | — | Messages. |
 | input.tools | AiTextGenerationToolInputWithFunction[] | — | Tool definitions plus the `function` to run. |
 | config.streamFinalResponse | boolean | — | Optional. Stream the final response. |
@@ -152,6 +150,7 @@ export default {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/, https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/get-started/, https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/api-reference/, https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/troubleshooting/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Only supported via Cloudflare Workers, not the REST API.
 - `runWithTools` steps: send messages, function-calling prompt and tools to Workers AI; the model selects tools and arguments; the Worker executes the function; the result is sent back; Workers AI returns the final response.
 - Charges: standard inference (for example tokens) plus Worker resources consumed (CPU time) while the embedded functions run.
@@ -161,8 +160,6 @@ export default {
 - Package source: https://github.com/cloudflare/ai-utils
 - Corrected from the official docs: the API reference lists `trimFunction` as `boolean` but tells you to pass the `autoTrimTools` helper, so it is documented here as a callback function; the exact parameter and return types are not stated on the page. https://developers.cloudflare.com/workers-ai/features/function-calling/embedded/api-reference/
 - Corrected from the official docs: the troubleshooting page showed `...` placeholders that are not valid TypeScript; the second snippet is a complete composition of its documented options.
-- `@hf/nousresearch/hermes-2-pro-mistral-7b` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Both have the function calling property. Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
-- Adapted from the official docs: the example ID in the options table is the listed `@cf/zai-org/glm-4.7-flash`; the official docs still name `@hf/nousresearch/hermes-2-pro-mistral-7b` there.
 
 ## Related
 

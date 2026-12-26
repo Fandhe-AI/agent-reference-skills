@@ -67,7 +67,7 @@ npx wrangler types
 
 `src/server.ts`:
 
-Adapted (not in the official docs): the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject unauthenticated callers (fail closed: the `authenticate()` placeholder returns `null` until you implement it) and only let each user reach the agent instance named after their verified user ID, following the Agents SDK authentication guide. An open voice endpoint lets anyone consume Workers AI and query the knowledge base, and a shared instance would share conversation history between users. The retired `@cf/zai-org/glm-5.2` (HTTP `410` / error `5028` since 2026-11-20) is replaced with `@cf/zai-org/glm-5.3`. See Notes.
+Adapted (not in the official docs): the Worker entry passes `onBeforeConnect` / `onBeforeRequest` hooks to `routeAgentRequest()` that reject unauthenticated callers (fail closed: the `authenticate()` placeholder returns `null` until you implement it) and only let each user reach the agent instance named after their verified user ID, following the Agents SDK authentication guide. An open voice endpoint lets anyone consume Workers AI and query the knowledge base, and a shared instance would share conversation history between users. See Notes.
 
 ```ts
 import { Agent, routeAgentRequest } from "agents";
@@ -96,7 +96,7 @@ export class TalkToDocs extends VoiceAgent<Env> {
 
 		const result = await generateText({
 			// Use a Workers AI model that supports function calling.
-			model: ai("@cf/zai-org/glm-5.3"),
+			model: ai("@cf/zai-org/glm-4.7-flash"),
 			system:
 				"You are a helpful voice assistant that answers from a Cloudflare AI Search knowledge base. " +
 				"For questions about the product, call the searchKnowledgeBase tool first and answer using the results. " +
@@ -242,12 +242,11 @@ export default App;
 
 - Adapted from the official docs: the official entry routes every request to a single shared `default` instance. Here `routeAgentRequest()` gets `onBeforeConnect` / `onBeforeRequest` hooks (the pattern from https://developers.cloudflare.com/agents/runtime/routing/authentication/) that reject callers `authenticate()` cannot verify and requests for any instance other than the user's own, and the client passes the user's ID as `name`. `authenticate()` is a fail-closed placeholder: until you implement it (for example by verifying a signed session cookie), every request is rejected with 401. This sample relies on a session cookie that the browser sends with the same-origin WebSocket upgrade.
 - Run locally with `npm run dev` and deploy with `npx wrangler deploy`, as in the starter template.
-- The model needs function calling; the page uses the retired `@cf/zai-org/glm-5.2`, replaced here with `@cf/zai-org/glm-5.3`.
+- The model needs function calling.
 - `onTurn()` returns the text that the pipeline speaks; `context.messages` carries conversation history for follow-ups.
 - The page's multi-person variant uses RealtimeKit for the audio layer and keeps this agent as the answer engine (https://developers.cloudflare.com/realtime/realtimekit/).
 - Voice and the Agents SDK are covered by the cloudflare-agents skill (voice; https://developers.cloudflare.com/agents/); the AI SDK `generateText` by vercel-ai-sdk.
-- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearch({ name: "<instance>", dev: { remote: true } })` (an instance binding, because the code calls `search()` directly on the binding; a namespace binding `bindings.aiSearchNamespace(...)` requires `get(name)` first), `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
-- Adapted from the official docs: the retired `@cf/zai-org/glm-5.2` was replaced with `@cf/zai-org/glm-5.3`, a recommended replacement in https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23). `@cf/zai-org/glm-5.3` requires the Workers Paid plan or prepaid AI Gateway credits.
+- `cf` CLI variant (official page updated 2026-12): the Worker config can be `cloudflare.config.ts` (`bindings.aiSearch({ name: "<instance>", dev: { remote: true } })` (an instance binding, because the code calls `search()` directly on the binding; a namespace binding `bindings.aiSearchNamespace(...)` requires `get(name)` first), `compatibilityDate` set) instead of the Wrangler file; create the project with `cf init <name>`, run `cf dev` (local URL usually `http://localhost:5173` instead of `http://localhost:8787`), `cf auth login`, and `cf deploy`; the Worker code is unchanged. Source: https://developers.cloudflare.com/ai-search/how-to/talk-to-your-knowledge-base/ (cloudflare-docs production e254aca, retrieved 2026-12-10); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 
 ## Related
 
