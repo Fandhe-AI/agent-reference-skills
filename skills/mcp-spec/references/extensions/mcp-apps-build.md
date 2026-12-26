@@ -73,11 +73,14 @@ function createServer() {
 }
 ```
 
-Expose it over HTTP (the tutorial's full server also imports `cors` and `express`). `createMcpHandler` calls `createServer` once per request, and `originValidation` rejects browser requests from other sites.
+Expose it over HTTP. `createMcpHandler` calls `createServer` once per request, and `originValidation` rejects browser requests from other sites.
 
 Adapted (not in the official docs): the server binds to `127.0.0.1` only.
 
 ```typescript
+import cors from "cors";
+import express from "express";
+
 // Expose the MCP server over HTTP
 const expressApp = express();
 expressApp.use(cors());
@@ -146,9 +149,10 @@ getTimeBtn.addEventListener("click", async () => {
 - Runtime caveat: the upstream snippet uses `import.meta.dirname`, which is only available from Node.js 20.11 / 21.2; on earlier 20.x releases use `path.dirname(fileURLToPath(import.meta.url))` (from `node:url`) instead.
 - As published, `cors()` allows any origin; the rejection of browser requests from other sites comes from `originValidation`, so do not remove that middleware.
 - In `@modelcontextprotocol/express` 2.0.3, `originValidation` compares only the hostname of the `Origin` header (not the scheme or port, so any `localhost` port passes) and lets a request without an `Origin` header through (checked in the published package, https://registry.npmjs.org/@modelcontextprotocol/express/2.0.3, and `validateOriginHeader` of `@modelcontextprotocol/server` 2.6.0, retrieved 2026-12-26). It is not authentication.
+- Beyond local testing, do not rely on `originValidation` alone: pass `cors()` an explicit list of the full origins (scheme, host and port) of the browser hosts that call the server, reject any other full origin when ports must be separated, and add authentication.
 - In the sample, `app.callServerTool()` is called from a user interaction (click) after `app.connect()`; `app.ontoolresult` is registered before the host pushes the initial tool result.
 - The `App` class additionally provides methods for logging, opening URLs, and updating the model's context with structured data.
-- Testing requires a host that supports MCP Apps (e.g., Claude via a custom connector, or the ext-apps `basic-host` example). For a custom connector through a tunnel, append `/mcp` to the tunnel URL; custom connectors are available on all Claude plans, and the Free plan allows one.
+- Testing requires a host that supports MCP Apps (e.g., Claude via a custom connector, or the ext-apps `basic-host` example). For a custom connector through a tunnel, append `/mcp` to the tunnel URL.
 - Distance from OpenAI Apps SDK: this is the MCP Apps extension (`ui://` resources, `registerAppTool` from `@modelcontextprotocol/ext-apps`), not the OpenAI Apps SDK (`window.openai`, ChatGPT-specific `_meta`); see the openai-apps-sdk skill.
 - The quickstart also describes a `create-mcp-app` agent skill for coding agents; that is coding-assistant guidance, not a protocol feature (see anthropic-claude-code-extend for the SKILL.md format).
 
