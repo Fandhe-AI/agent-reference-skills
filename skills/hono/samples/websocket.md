@@ -76,6 +76,7 @@ serve({
 
 ## Notes
 
+- The Node.js example echoes only string messages (the official type guard on `event.data`); other message types are ignored, so handle them explicitly if clients send binary frames. Source: https://hono.dev/docs/getting-started/nodejs (honojs/website@fd04aed, retrieved 2026-12-26)
 - Each runtime adapter is a separate package (`@hono/cloudflare-workers`, `@hono/deno`, `@hono/bun`); the old `hono/cloudflare-workers`-style imports are replaced by these
 - Available events: `onOpen` (not supported on Cloudflare Workers), `onMessage`, `onClose`, `onError`
 - On Node.js, install `ws` (and `@types/ws` for TypeScript) and pass a `WebSocketServer` created with `{ noServer: true }` via the `websocket` option of `serve()`; `@hono/node-ws` is deprecated
