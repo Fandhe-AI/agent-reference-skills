@@ -45,6 +45,7 @@ agy -p "prompt"
 | Command | Description |
 | --- | --- |
 | `agy` | Launches the interactive TUI in the current directory. |
+| `agy --hub` | Serves the Antigravity Web UI on `http://localhost:4400` (`v1.6.0+`; override with `--hub-port`). |
 | `agy -i "prompt"` | Launches an interactive session with an initial prompt. |
 | `agy -p "prompt"` | Runs a single prompt non-interactively and prints the response. |
 | `/agents` | Switches between active background subagents. |
@@ -78,6 +79,7 @@ agy -p "prompt"
 - The Quickstart's "Additional resources" cards link to: Learn with Antigravity, Features guide, Permissions, Choose a model (App); Best practices, CLI troubleshooting, CLI reference (CLI); IDE extensions overview, Visual Studio Code, IntelliJ-based IDEs, Enterprise governance (IDEs); SDK quickstart, Authentication, Models and configuration, API reference (SDK).
 - The Mobile, Web, and SDK tables of the Quickstart aren't covered here; the per-editor table is in install-ide-extensions.md.
 - Source: https://antigravity.google/docs/getting-started (retrieved 2026-12-23)
+- Tables with added or changed rows re-synced with https://antigravity.google/docs/getting-started (retrieved 2026-12-26).
 
 ## Related
 

@@ -166,6 +166,7 @@ If your organization falls outside these requirements, deploy Gemini Enterprise 
 | --- | --- |
 | **Verified work accounts** | Domain- or email-verified `@yourcompany.com` accounts. `@gmail.com` accounts (including personal and Google Workspace Individual) use individual plans. |
 | **Supported clients** | **Antigravity App**, **Antigravity CLI (`agy`)**, and **IDE extensions** (VS Code, Visual Studio, Eclipse, JetBrains IDEs, Android Studio, Zed, Xcode). |
+| **Built-in browser** | **Workspace pay-as-you-go** and **Gemini Team plans** include the built-in browser and browser agent in the Antigravity App, enabled by default unless turned off in the Gemini Admin Console. Free-tier or unmanaged Google Workspace accounts (without Workspace pay-as-you-go, Gemini Team, Gemini Enterprise, or a connected Google Cloud project) don’t include the built-in browser and use `/browser` with local Google Chrome (`v144+`). |
 | **Remote features** | **Remote Control** and **Remote Agents** (`antigravity.google.com/remote` and Antigravity Mobile on Android, iOS, iPadOS) are available on pay-as-you-go or eligible Gemini Team plans once enabled by an admin (off by default; see remote feature requirements). |
 | **Not supported** | Standalone **Antigravity IDE** is personal Google Accounts only; **Antigravity Web** and **Antigravity Mobile** aren’t supported for **Gemini Enterprise** accounts. |
 
@@ -176,6 +177,7 @@ Workspace prepaid credits don’t cover **Google AI Studio** (which requires a G
 ## Notes
 
 - Source: https://antigravity.google/docs/workspace (retrieved 2026-12-23). Images and on-page navigation links are not reproduced.
+- Tables with added or changed rows re-synced with https://antigravity.google/docs/workspace (retrieved 2026-12-26).
 
 ## Related
 

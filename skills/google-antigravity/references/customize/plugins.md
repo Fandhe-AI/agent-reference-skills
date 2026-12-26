@@ -39,6 +39,7 @@ agy --agent <agent-name>
 | **Custom agents & subagents** | Specialized agents with dedicated system prompts, model tiers, and tool allowlists that can run as background subagents or as your primary session agent. |
 | **Rules** | Persistent coding conventions, architectural constraints, or file-glob-scoped instructions. |
 | **Lifecycle hooks** | Synchronous shell commands or prompt evaluations that inspect, block, or augment agent lifecycle events and tool calls. |
+| **Sidecars** | Background processes and scheduled automations (Antigravity App only; global plugins only) that run alongside Antigravity and can start agent conversations using `agentapi`. |
 
 | Goal | Guide |
 | --- | --- |
@@ -57,6 +58,7 @@ agy --agent <agent-name>
 - Remote Agents offer supported Marketplace plugins (including GitHub, Google Workspace apps, and partner integrations); newly added plugins take effect in new conversations; local-only plugins (such as local stdio servers or interactive-browser-login plugins) aren't carried over to remote sessions.
 - Antigravity plugins are distinct from Claude Code plugins (anthropic-claude-code-extend), OpenAI Codex plugins (openai-codex), OpenCode plugins (opencode-usage), and Gemini CLI extensions (google-gemini-cli); `agy plugin import` can migrate extensions from some of them (see plugin-cli.md).
 - Source: https://antigravity.google/docs/plugins (retrieved 2026-12-23)
+- Tables with added or changed rows re-synced with https://antigravity.google/docs/plugins (retrieved 2026-12-26).
 
 ## Related
 

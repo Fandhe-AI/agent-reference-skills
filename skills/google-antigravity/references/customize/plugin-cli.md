@@ -125,6 +125,7 @@ Sample `agy plugin list --json` output:
 - Installed plugin assets are staged in `~/.gemini/config/plugins/<plugin_name>/`.
 - `agy plugin import claude` and `agy plugin import gemini` convert from Claude Code (anthropic-claude-code-extend) and Gemini CLI (google-gemini-cli) formats; the plugin systems themselves are separate products.
 - Source: https://antigravity.google/docs/plugins (retrieved 2026-12-07)
+- CLI 1.6.4: the `/plugin` hooks review step requires pressing `y` (or `Y`) to confirm installing or enabling a plugin; `Enter` and submit shortcuts no longer confirm it. Source: https://github.com/google-antigravity/antigravity-cli/releases/tag/1.6.4 (retrieved 2026-12-26).
 
 ## Related
 

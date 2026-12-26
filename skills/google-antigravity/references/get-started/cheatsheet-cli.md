@@ -32,6 +32,8 @@ To change a shortcut, run `/keybindings` to open `~/.gemini/antigravity-cli/keyb
 | Command | What it does |
 | --- | --- |
 | `agy` | Start an interactive CLI session in the current directory. |
+| `agy --hub` | Serve the Browser web UI (`--hub`) on `http://localhost:4400` (`v1.6.0+`). |
+| `agy agentview` | Open Agent View to monitor, search, and triage parallel CLI conversations (`v1.6.0+`). |
 | `agy -i "fix the failing test"` | Run an initial prompt interactively and keep the session open. |
 | `agy -p "summarize git diff"` | Run a single prompt in headless mode and print the response (`--output-format json` for JSON). |
 | `agy -c` | Continue the most recent conversation (`--continue`). |
@@ -72,9 +74,9 @@ With Alt + M, a message sent while the agent is working is queued if your **Queu
 | --- | --- |
 | Enter | Send your prompt. |
 | Shift + Enter / Ctrl + J | Insert a new line (also Alt + Enter). |
-| Up / Down | Browse your prompt history. |
+| ↑ / ↓ | Browse your prompt history. |
 | Ctrl + A / Ctrl + E | Move the cursor to the start or end of the line. |
-| Esc twice | Clear a non-empty prompt. On an empty idle prompt, open transcript mode (full-screen) or the chat-only rewind picker (inline mode, `v1.5.19+`). |
+| Esc twice | Clear a non-empty prompt. On an empty idle prompt, open transcript mode (full-screen) or the chat-only rewind picker (inline mode). |
 | Ctrl + G | Edit your prompt in your external editor (`$EDITOR`). |
 | Ctrl + V / Alt + V | Paste an image or video from the clipboard. |
 | Ctrl + \_ / Ctrl + Shift + \- | Undo your last edit. |
@@ -85,14 +87,15 @@ With Alt + M, a message sent while the agent is working is queued if your **Queu
 
 | Key | Action |
 | --- | --- |
-| Esc twice | On an empty idle prompt, open transcript mode (full-screen) or chat-only rewind picker (inline mode, `v1.5.19+`; workspace files stay untouched). |
-| Ctrl + C | Interrupt the agent. When it's idle, press twice to exit. |
+| Esc twice | On an empty idle prompt, open transcript mode (full-screen) or chat-only rewind picker (inline mode; workspace files stay untouched). |
+| Ctrl + C | Interrupt the agent. When it’s idle, press twice to exit. |
 | Ctrl + D | In an empty prompt box, exit the CLI. On non-empty text, forward delete. |
 | Shift + Tab | Cycle through execution modes. |
-| Ctrl + O | Expand or collapse details of the agent's steps. |
+| Ctrl + O | Expand or collapse details of the agent’s steps. |
 | Ctrl + R | Open or close artifact review. |
+| Alt + \[ / Alt + \] | Open Agent View or step between list-only, split, and single-conversation layouts (`v1.6.0+`). |
 | Alt + S | Open the live swarm board full screen. |
-| Alt + X | Dismiss a finished swarm's status row. |
+| Alt + X | Dismiss a finished swarm’s status row. |
 | F5 | Start or stop voice dictation. |
 | F6 / Shift + F6 | Start or mute a live voice call (Shift + F6 toggles mute only). |
 | F7 | End a live voice call. |
@@ -103,11 +106,11 @@ With Alt + M, a message sent while the agent is working is queued if your **Queu
 
 | Key | Action |
 | --- | --- |
-| Up / Down | Move the selection up or down. |
-| Left / Right | Switch tabs or pages. |
+| ↑ / ↓ | Move the selection up or down. |
+| ← / → | Switch tabs or pages. |
 | Tab | Complete the highlighted suggestion, or switch to the next tab. |
 | PgUp / PgDn | Scroll one page up or down. |
-| Shift + Up / Shift + Down | Scroll up or down half a page. |
+| Shift + ↑ / Shift + ↓ | Scroll up or down half a page. |
 | Ctrl + Home / Ctrl + End | Jump to the top or bottom. |
 | F2 | Rename the selected conversation in `/resume`. |
 | F4 | Delete the selected conversation in `/resume`. |
@@ -138,6 +141,8 @@ Available in the CLI (not the App); **Available on** notes when a command also w
 - `/codesearch` is no longer listed here: it was removed from Antigravity CLI. Ask the agent to search your workspace instead.
 - Antigravity CLI (`agy`) is a separate product from Gemini CLI (`gemini`, google-gemini-cli skill), Claude Code, OpenAI Codex (openai-codex) and OpenCode (opencode-usage); its slash commands, modes and permissions are Antigravity's own.
 - Source: https://antigravity.google/docs/cheatsheet (retrieved 2026-12-23)
+- Tables with added or changed rows re-synced with https://antigravity.google/docs/cheatsheet (retrieved 2026-12-26).
+- The chat-only rewind picker in inline mode (`Esc` twice) was added in `v1.5.19+`; the official table no longer carries that annotation.
 
 ## Related
 
