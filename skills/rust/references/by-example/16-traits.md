@@ -56,7 +56,7 @@ impl Add for Vec2 {
 }
 ```
 
-## impl Trait — Return Trait Objects
+## impl Trait — Return an Unnamed Concrete Type
 
 ```rust
 fn make_adder(x: i32) -> impl Fn(i32) -> i32 {
@@ -101,6 +101,8 @@ fn main() {
 - The `Iterator` trait (`next() -> Option<Self::Item>`) powers Rust's iterator combinators.
 - `Drop` trait: implement `drop(&mut self)` for custom cleanup when a value goes out of scope.
 - `Clone` requires explicit `.clone()` call; `Copy` enables implicit bitwise copy for small types.
+- Source: https://doc.rust-lang.org/rust-by-example/trait.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/trait.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

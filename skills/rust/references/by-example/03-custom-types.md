@@ -52,11 +52,13 @@ fn main() {
 
 ## Notes
 
-- `struct` update syntax (`..other_struct`) copies remaining fields from another instance.
+- `struct` update syntax (`..other_struct`) copies or moves the remaining fields from another instance.
 - `enum` variants can be unit-like, tuple-like, or struct-like.
 - `const`: compile-time constant, no fixed memory address.
 - `static`: single memory location for program lifetime; `static mut` is unsafe.
 - Use `#[derive(Debug)]` to enable `{:?}` printing.
+- Source: https://doc.rust-lang.org/rust-by-example/custom_types.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/custom_types.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

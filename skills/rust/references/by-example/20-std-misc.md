@@ -123,6 +123,8 @@ fn main() -> std::io::Result<()> {
 - `mpsc::sync_channel(n)` creates a bounded channel with capacity `n`; send blocks when full.
 - Use `std::process::exit(code)` to terminate the process immediately.
 - `Command::new("prog").stdin(Stdio::piped())` enables piping data into child stdin.
+- Source: https://doc.rust-lang.org/rust-by-example/std_misc.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/std_misc.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

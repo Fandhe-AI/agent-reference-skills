@@ -21,10 +21,19 @@ mod tests {
         assert_ne!(add(-1, 1), 99);
     }
 
+    fn divide_non_zero_result(a: u32, b: u32) -> u32 {
+        if b == 0 {
+            panic!("Divide-by-zero error");
+        } else if a < b {
+            panic!("Divide result is zero");
+        }
+        a / b
+    }
+
     #[test]
-    #[should_panic(expected = "divide by zero")]
-    fn test_panic() {
-        let _ = 1 / 0;
+    #[should_panic(expected = "Divide result is zero")]
+    fn test_specific_panic() {
+        divide_non_zero_result(1, 10);
     }
 
     #[test]
@@ -99,6 +108,8 @@ pretty_assertions = "1"
 - Run a specific test by name: `cargo test test_add`.
 - Run tests in parallel by default; use `-- --test-threads=1` for sequential execution.
 - `cargo test -- --nocapture` shows `println!` output from passing tests.
+- Source: https://doc.rust-lang.org/rust-by-example/testing.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/testing.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

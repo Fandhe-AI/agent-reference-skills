@@ -51,6 +51,8 @@ fn main() {
 - Alias names should be `UpperCamelCase` (primitives like `usize` are excepted).
 - The primary use of aliases is to reduce boilerplate (e.g., `io::Result<T>` = `Result<T, io::Error>`).
 - Literals can specify their type via suffix: `42u8`, `3.14f32`.
+- Source: https://doc.rust-lang.org/rust-by-example/types.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/types.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

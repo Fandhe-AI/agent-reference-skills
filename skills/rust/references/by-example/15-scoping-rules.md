@@ -92,6 +92,8 @@ fn main() {
 - A dangling reference is a compile error — the borrow checker rejects code where a reference outlives its referent.
 - `'static` lifetime means a reference is valid for the entire program duration (e.g., string literals).
 - Lifetime elision rules: most `&self`/`&mut self` methods have lifetimes inferred automatically.
+- Source: https://doc.rust-lang.org/rust-by-example/scope.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/scope.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

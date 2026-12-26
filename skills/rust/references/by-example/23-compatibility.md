@@ -4,14 +4,14 @@ Rust evolves rapidly while striving for backward compatibility. Editions and raw
 
 ## Editions
 
-Rust releases a new **edition** every three years (`2015`, `2018`, `2021`). An edition may introduce syntax-breaking changes, but Rust guarantees inter-edition compatibility within a project.
+Rust releases a new **edition** every three years (`2015`, `2018`, `2021`, `2024`). An edition may introduce syntax-breaking changes, but Rust guarantees inter-edition compatibility within a project.
 
 Set the edition in `Cargo.toml`:
 
 ```toml
 [package]
 name    = "my_crate"
-edition = "2021"
+edition = "2024"
 ```
 
 ## Raw Identifiers
@@ -51,6 +51,8 @@ The tool applies mechanical fixes; manual review is still recommended afterward.
 - All crates in a workspace can use different editions independently.
 - Keywords introduced in newer editions (e.g., `async`, `await` in 2018) become reserved; use raw identifiers to reference old code that used them as names.
 - Rust maintains a **stability guarantee**: code that compiled on stable Rust will continue to compile on future stable versions.
+- Source: https://doc.rust-lang.org/rust-by-example/compatibility.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/compatibility.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -62,6 +62,10 @@ fn main() {
         println!("{}", n);
     }
 
+    for n in (1..10).rev() { // count down
+        println!("{}", n);
+    }
+
     let names = vec!["Alice", "Bob"];
     for name in names.iter() {
         println!("{}", name);
@@ -108,9 +112,12 @@ fn main() {
 
 ## Notes
 
+- A range whose start is greater than its end (`10..1`) compiles but never executes; use `.rev()` to count down.
 - `match` must be exhaustive — all cases must be covered.
 - Labeled loops (`'outer: loop`) allow `break 'outer` to exit nested loops.
 - `for` loop: `iter()` borrows, `into_iter()` consumes, `iter_mut()` mutably borrows.
+- Source: https://doc.rust-lang.org/rust-by-example/flow_control.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/flow_control.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

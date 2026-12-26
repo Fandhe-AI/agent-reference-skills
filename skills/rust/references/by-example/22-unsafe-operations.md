@@ -8,6 +8,7 @@ The `unsafe` keyword lets you bypass Rust's safety guarantees for operations the
 2. Calling unsafe functions or methods
 3. Accessing or modifying mutable static variables
 4. Implementing unsafe traits
+5. Accessing elements of a `union`
 
 ## Raw Pointers
 
@@ -53,14 +54,17 @@ fn increment() {
 
 fn main() {
     increment();
-    unsafe { println!("{}", COUNTER); }
+    unsafe {
+        let value = COUNTER; // copy out: don't take a reference to a `static mut`
+        println!("{}", value);
+    }
 }
 ```
 
 ## FFI — Calling C Functions
 
 ```rust
-extern "C" {
+unsafe extern "C" {
     fn abs(input: i32) -> i32;
 }
 
@@ -74,7 +78,7 @@ fn main() {
 Expose Rust functions to C:
 
 ```rust
-#[no_mangle]
+#[unsafe(no_mangle)]
 pub extern "C" fn my_rust_fn(x: i32) -> i32 { x * 2 }
 ```
 
@@ -92,12 +96,38 @@ unsafe impl MyUnsafeTrait for Foo {
 }
 ```
 
+## Union Elements
+
+```rust
+union MyFirstUnion {
+    float: f32,
+    integer: u32
+}
+
+fn main() {
+    // Creating an object of a union type doesn't require Unsafe Rust.
+    let mut u = MyFirstUnion { float: 123.45 };
+
+    // Reading and changing u.float or u.integer is only allowed in Unsafe Rust.
+    unsafe {
+        assert_eq!(u.float, 123.45);
+        println!("u.float = 123.45, but u.integer = {}", u.integer);
+
+        u.integer = 42;
+        assert_eq!(u.integer, 42);
+        println!("u.integer = 42, but u.float = {}", u.float);
+    }
+}
+```
+
 ## Notes
 
 - Prefer safe abstractions: wrap `unsafe` blocks in safe public APIs.
 - Undefined behavior in `unsafe` blocks is still undefined — the compiler can miscompile it.
 - Use tools like `Miri` (UB detector) and `sanitizers` to verify unsafe code.
 - Common safe wrappers: `std::slice::from_raw_parts` → use `&v[..]`; raw pointer arithmetic → use iterators.
+- Source: https://doc.rust-lang.org/rust-by-example/unsafe.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/unsafe.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

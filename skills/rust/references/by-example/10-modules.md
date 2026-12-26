@@ -51,6 +51,26 @@ fn main() {
 use std::fmt::Result as FmtResult;
 ```
 
+## Re-exporting with pub use
+
+```rust
+mod deeply {
+    pub mod nested {
+        pub fn function() {
+            println!("called `deeply::nested::function()`");
+        }
+    }
+}
+
+mod cool {
+    pub use crate::deeply::nested::function;
+}
+
+fn main() {
+    cool::function();
+}
+```
+
 ## File Hierarchy
 
 Split modules across files:
@@ -76,6 +96,8 @@ src/
 - `self` refers to the current module; `super` refers to the parent module.
 - `use` can glob-import with `use my_mod::*;` (use sparingly).
 - Struct fields follow their own visibility rules independently of the struct itself.
+- Source: https://doc.rust-lang.org/rust-by-example/mod.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/mod.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -126,6 +126,8 @@ fn main() {
 - `unwrap()` and `expect()` panic on `Err`/`None` — acceptable in tests and prototypes.
 - Use the `thiserror` crate to derive `Error` implementations ergonomically.
 - Use the `anyhow` crate for easy `Box<dyn Error>` equivalents in application code.
+- Source: https://doc.rust-lang.org/rust-by-example/error.html (pinned: https://github.com/rust-lang/rust-by-example/blob/dcc14f912bf8790792a2df082eddc82ab2539229/src/error.md and its subsections, rust-by-example@dcc14f9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 
