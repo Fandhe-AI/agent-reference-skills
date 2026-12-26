@@ -297,6 +297,7 @@ Two-way (mutual) TLS:
 - Omitted: the Round robin, LeastConnections, Path template and strict-SSL API blocks, the second create curl, API responses, Console steps and videos.
 - Distance: `gcp-load-balancing` covers Cloud Load Balancing, a different feature. Creating and attaching environments and instances is in `gcp-apigee-ops`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/deploy/load-balancing-across-backend-servers (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Apigee hybrid 1.17.9 (stated in the release notes; this page does not state it): HTTP and HTTPS health checks for load-balanced targets use the runtime HTTP client instead of OkHttp, so they apply the same DNS resolution, address filtering, TLS and proxy handling as runtime traffic. Health checks no longer follow redirects: unless `SuccessResponse` explicitly lists `301` or `302`, Apigee evaluates a `301` or `302` response as `200`. They send `Apigee-HealthCheck/1.0` as the default `User-Agent` header when none is configured, and check HTTP/2 targets over HTTP/2. To revert to the previous client, set `conf_message-processor-communication_HealthMonitor.useRuntimeHttpClient` to `false` under `runtime.cwcAppend` in `overrides.yaml` and upgrade the `apigee-env` chart, which restarts the runtime pods. Source: https://docs.cloud.google.com/apigee/docs/hybrid/release-notes (2026-12-23, v1.17.9; retrieved 2026-12-26; CC BY 4.0).
 
 ## Related
 
