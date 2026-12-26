@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
 ---
 
 # Amazon Cognito Identity Provider data types (cognito-identity-provider) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cognito-identity-provider`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json#L18081-L18091 (shape `ResourceServerManagedByType`, lines 18081-18091 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json#L18821-L18831 (shape `ResourceServerManagedByType`, lines 18821-18831 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cognitoidentityprovider#ResourceServerManagedByType": {
@@ -25,6 +25,41 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ```
 
 ## Options / Props
+
+### AdminResetUserPasswordMessageActionType
+
+- Kind: enum
+
+| Value | Description |
+|---|---|
+| `SEND` |  |
+| `SUPPRESS` |  |
+
+### ManagedLoginBrandingAssociationType
+
+- Kind: structure
+- The assignment between a managed login branding style and a user pool app client. The app client displays the style that it's assigned.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `UserPoolId` | string | yes | length 1..55; pattern `^[\w-]+_[0-9a-zA-Z]+$` | The ID of the user pool that contains the branding style and the app client. |
+| `ManagedLoginBrandingId` | string | yes | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$` | The ID of the branding style that the app client displays. |
+| `ClientId` | string | yes | length 1..128; pattern `^[\w+]+$`; sensitive | The ID of the app client that displays the branding style. |
+| `CreationDate` | timestamp | yes |  | The date and time when the app client was assigned the branding style. When you move an app client from one style to another, this is the date and time of the move. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601. |
+
+### ManagedLoginBrandingsDescriptionType
+
+- Kind: structure
+- A summary of a managed login branding style. Doesn't include the style's settings and assets.
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `ManagedLoginBrandingId` | string | no | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$` | The ID of the branding style. |
+| `ManagedLoginBrandingName` | string | no | length 1..128; pattern `^[\w\s+=,.@-]+$` | The friendly name of the branding style. |
+| `UserPoolId` | string | no | length 1..55; pattern `^[\w-]+_[0-9a-zA-Z]+$` | The ID of the user pool that contains the branding style. |
+| `UseCognitoProvidedValues` | boolean | no | model default `false` | Specifies whether the style applies the default branding style options that are managed by Amazon Cognito. |
+| `CreationDate` | timestamp | no |  | The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
+| `LastModifiedDate` | timestamp | no |  | The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
 
 ### PreTokenGenerationVersionConfigType
 
@@ -469,6 +504,18 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `MinLength` | string | no | length 0..131072 | The minimum length of a string attribute value. |
 | `MaxLength` | string | no | length 0..131072 | The maximum length of a string attribute value. Must be a number less than or equal to `2^1023`, represented as a string with a length of 131072 characters or fewer. |
 
+### TermsAssociationType
+
+- Kind: structure
+- The assignment between a set of terms documents and a user pool app client. The sign-up page of managed login for the app client displays links to the documents that it's assigned. For more information, see [Terms documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+
+| Name | Type | Required | Constraints | Description |
+|---|---|---|---|---|
+| `UserPoolId` | string | yes | length 1..55; pattern `^[\w-]+_[0-9a-zA-Z]+$` | The ID of the user pool that contains the terms documents and the app client. |
+| `TermsId` | string | yes | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$` | The ID of the terms documents that the app client displays. |
+| `ClientId` | string | yes | length 1..128; pattern `^[\w+]+$`; sensitive | The ID of the app client that displays the terms documents. |
+| `CreationDate` | timestamp | yes |  | The date and time when the app client was assigned the terms documents. When you move an app client from one set of terms documents to another with the same `TermsName`, this is the date and time of the move. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601. |
+
 ### TermsDescriptionType
 
 - Kind: structure
@@ -516,7 +563,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 |---|---|---|---|---|
 | `TermsId` | string | yes | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$` | The ID of the terms documents. |
 | `UserPoolId` | string | yes | length 1..55; pattern `^[\w-]+_[0-9a-zA-Z]+$` | The ID of the user pool that contains the terms documents. |
-| `ClientId` | string | yes | length 1..128; pattern `^[\w+]+$`; sensitive | The ID of the app client that the terms documents are assigned to. |
+| `ClientId` | string | no | length 0..128; pattern `^[\w+-]*$`; model default `""` | The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an empty string. |
 | `TermsName` | string | yes | pattern `^(terms-of-use\|privacy-policy)$` | The type and friendly name of the terms documents. |
 | `TermsSource` | [TermsSourceType](shapes-2.md#termssourcetype) | yes |  | This parameter is reserved for future use and currently accepts one value. |
 | `Enforcement` | [TermsEnforcementType](shapes-2.md#termsenforcementtype) | yes |  | This parameter is reserved for future use and currently accepts one value. |
@@ -793,7 +840,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `UserPoolId` | string | no | length 1..55; pattern `^[\w-]+_[0-9a-zA-Z]+$` | The ID of the user pool associated with the app client. |
 | `ClientName` | string | no | length 1..128; pattern `^[\w\s+=,.@-]+$` | The name of the app client. |
 | `ClientId` | string | no | length 1..128; pattern `^[\w+]+$`; sensitive | The ID of the app client. |
-| `ClientSecret` | string | no | length 24..64; pattern `^[\w+]+$`; sensitive | The app client secret. |
+| `ClientSecret` | string | no | length 24..64; pattern `^[\w+]+$`; sensitive | The app client secret. Amazon Cognito returns this value only for the secret that it generated when you created the app client, and only until you delete that secret. Amazon Cognito doesn't return this value in the following cases:<br>- You provided a custom `ClientSecret` when you created the app client.<br>- You deleted the app client's original secret with `DeleteUserPoolClientSecret`.<br>- Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito returns `ClientSecretArn` instead.<br>Amazon Cognito never returns a secret that you added with `AddUserPoolClientSecret` in this field. When an app client has two active secrets, this field contains the original secret. |
 | `ClientSecretArn` | string | no | length 20..2048; pattern `^arn\:(aws\|aws-us-gov\|aws-eusc)\:secretsmanager\:([\d\w\-]+):(\d{12})\:secret\/[\w+=\/,.@\-]+$` | The Amazon Resource Name (ARN) of the [Amazon Web Services Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) secret that stores this app client's secret, when Amazon Cognito manages the secret in Secrets Manager. Retrieve the secret from Secrets Manager by this ARN. The `SecretString` value is a JSON object with `userPoolId`, `userPoolClientId`, and `clientSecretValue` fields. Use `clientSecretValue` as the app client secret. Amazon Cognito returns this ARN instead of `ClientSecret` for app clients whose secret it manages in Secrets Manager. |
 | `LastModifiedDate` | timestamp | no |  | The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
 | `CreationDate` | timestamp | no |  | The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
@@ -802,7 +849,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `IdTokenValidity` | integer | no | range 1..86400 | The ID token time limit. After this limit expires, your user can't use their ID token. To specify the time unit for `IdTokenValidity` as `seconds`, `minutes`, `hours`, or `days`, set a `TokenValidityUnits` value in your API request.<br>For example, when you set `IdTokenValidity` as `10` and `TokenValidityUnits` as `hours`, your user can authenticate their session with their ID token for 10 hours.<br>The default time unit for `IdTokenValidity` in an API request is hours. Valid range is displayed below in seconds.<br>If you don't specify otherwise in the configuration of your app client, your ID tokens are valid for one hour. |
 | `TokenValidityUnits` | [TokenValidityUnitsType](shapes-2.md#tokenvalidityunitstype) | no |  | The time units that, with `IdTokenValidity`, `AccessTokenValidity`, and `RefreshTokenValidity`, set and display the duration of ID, access, and refresh tokens for an app client. You can assign a separate token validity unit to each type of token. |
 | `ReadAttributes` | list<string> | no |  | The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list.<br>When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified`, `phone_number_verified`, and the standard attributes of your user pool. When your user pool app client has read access to these default attributes, `ReadAttributes` doesn't return any information. Amazon Cognito only populates `ReadAttributes` in the API response if you have specified your own custom set of read attributes. |
-| `WriteAttributes` | list<string> | no |  | The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.<br>When you don't specify the `WriteAttributes` for your app client, your app can write the values of the Standard attributes of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.<br>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see [Specifying IdP Attribute Mappings for Your user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html). |
+| `WriteAttributes` | list<string> | no |  | The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their access token authorizes them to set or modify their own attribute value for any attribute in this list.<br>When you don't specify the `WriteAttributes` for your app client, your app can write the values of all standard and custom attributes of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.<br>User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an identity pool, remove that attribute from the `WriteAttributes` of every app client in your user pool. For more information, see [Using attributes for access control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html).<br>If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not have write access to a mapped attribute, Amazon Cognito throws an error when it tries to update the attribute. For more information, see [Specifying IdP Attribute Mappings for Your user pool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-specifying-attribute-mapping.html). |
 | `ExplicitAuthFlows` | list<[ExplicitAuthFlowsType](shapes-1.md#explicitauthflowstype)> | no |  | The [authentication flows](https://docs.aws.amazon.com/cognito/latest/developerguide/amazon-cognito-user-pools-authentication-flow-methods.html) that you want your user pool client to support. For each app client in your user pool, you can sign in your users with any combination of one or more flows, including with a user name and Secure Remote Password (SRP), a user name and password, or a custom authentication process that you define with Lambda functions.<br>Note:<br>If you don't specify a value for `ExplicitAuthFlows`, your app client supports `ALLOW_REFRESH_TOKEN_AUTH`, `ALLOW_USER_SRP_AUTH`, and `ALLOW_CUSTOM_AUTH`.<br>The values for authentication flow options include the following.<br>- `ALLOW_USER_AUTH`: Enable selection-based sign-in with `USER_AUTH`. This setting covers username-password, secure remote password (SRP), passwordless, and passkey authentication. This authentiation flow can do username-password and SRP authentication without other `ExplicitAuthFlows` permitting them. For example users can complete an SRP challenge through `USER_AUTH` without the flow `USER_SRP_AUTH` being active for the app client. This flow doesn't include `CUSTOM_AUTH`.<br>To activate this setting, your user pool must be in the [Essentials tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html) or higher.<br>- `ALLOW_ADMIN_USER_PASSWORD_AUTH`: Enable admin based user password authentication flow `ADMIN_USER_PASSWORD_AUTH`. This setting replaces the `ADMIN_NO_SRP_AUTH` setting. With this authentication flow, your app passes a user name and password to Amazon Cognito in the request, instead of using the Secure Remote Password (SRP) protocol to securely transmit the password.<br>- `ALLOW_CUSTOM_AUTH`: Enable Lambda trigger based authentication.<br>- `ALLOW_USER_PASSWORD_AUTH`: Enable user password-based authentication. In this flow, Amazon Cognito receives the password in the request instead of using the SRP protocol to verify passwords.<br>- `ALLOW_USER_SRP_AUTH`: Enable SRP-based authentication.<br>- `ALLOW_REFRESH_TOKEN_AUTH`: Enable authflow to refresh tokens.<br>- `ALLOW_TOKEN_EXCHANGE_IMPERSONATION` – Use this flow to request `GetDerivedToken` token exchanges without an `ActorToken`. The issued token represents the subject user directly.<br>- `ALLOW_TOKEN_EXCHANGE_DELEGATION` – Use this flow to request `GetDerivedToken` token exchanges that include an `ActorToken`. The issued token carries an `act` claim that identifies the intermediary acting on the behalf of the subject.<br>In some environments, you will see the values `ADMIN_NO_SRP_AUTH`, `CUSTOM_AUTH_FLOW_ONLY`, or `USER_PASSWORD_AUTH`. You can't assign these legacy `ExplicitAuthFlows` values to user pool clients at the same time as values that begin with `ALLOW_`, like `ALLOW_USER_SRP_AUTH`. |
 | `SupportedIdentityProviders` | list<string> | no |  | A list of provider names for the identity providers (IdPs) that are supported on this client. The following are supported: `COGNITO`, `Facebook`, `Google`, `SignInWithApple`, and `LoginWithAmazon`. You can also specify the names that you configured for the SAML and OIDC IdPs in your user pool, for example `MySAMLIdP` or `MyOIDCIdP`.<br>This parameter sets the IdPs that [managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html) will display on the login page for your app client. The removal of `COGNITO` from this list doesn't prevent authentication operations for local users with the user pools API in an Amazon Web Services SDK. The only way to prevent SDK-based authentication is to block access with a [WAF rule](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html). |
 | `CallbackURLs` | list<string> | no | length 0..100 | A list of allowed redirect (callback) URLs for the IdPs.<br>A redirect URI must:<br>- Be an absolute URI.<br>- Be registered with the authorization server.<br>- Not include a fragment component.<br>See [OAuth 2.0 - Redirection Endpoint](https://tools.ietf.org/html/rfc6749#section-3.1.2).<br>Amazon Cognito requires HTTPS over HTTP for callback URLs to `http://localhost`, `http://127.0.0.1` and `http://[::1]`. These callback URLs are for testing purposes only. You can specify custom TCP ports for your callback URLs.<br>App callback URLs such as myapp://example are also supported. |
@@ -1156,7 +1203,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Deprecated: members of the data type `UserPoolDescriptionType`: `Status` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is no longer available.").
 - Deprecated: members of the data type `UserPoolType`: `Status` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This property is no longer available."); the model description of `EmailConfigurationFailure` says "Deprecated. Review error codes from API requests with EventSource:cognito-idp.amazonaws.com in CloudTrail for information about problems with user pool email configuration.".
 

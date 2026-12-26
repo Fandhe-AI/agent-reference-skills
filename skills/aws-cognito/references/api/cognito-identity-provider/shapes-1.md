@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
 ---
 
 # Amazon Cognito Identity Provider data types (cognito-identity-provider) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `cognito-identity-provider`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json#L9403-L9413 (shape `CustomEmailSenderLambdaVersionType`, lines 9403-9413 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json#L9613-L9623 (shape `CustomEmailSenderLambdaVersionType`, lines 9613-9623 of the model file, verbatim):
 
 ```json
     "com.amazonaws.cognitoidentityprovider#CustomEmailSenderLambdaVersionType": {
@@ -319,14 +319,14 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CIMDPolicyId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The ID of the CIMD policy. |
 | `ClientId` | string | no | length 1..128; pattern `^[\w+]+$`; sensitive | The ID of the app client that the CIMD policy is associated with. Amazon Cognito omits this value when the app client no longer exists. |
 | `PolicyName` | string | yes | length 1..32; pattern `^[\p{L}\p{M}\p{S}\p{N}\p{P}\p{Z}]+$` | The friendly name of the CIMD policy. |
-| `CacheDuration` | integer | no | range 86400..31556952 | The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. |
-| `CreationDate` | timestamp | no |  | The date and time when the CIMD policy was created. |
-| `LastModifiedDate` | timestamp | no |  | The date and time when the CIMD policy was last modified. |
+| `CacheDuration` | integer | no | range 86400..31556952 | The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header doesn't set a `max-age` between one day and one year. When the header sets a `max-age` in that range, Amazon Cognito uses the header value instead. |
+| `CreationDate` | timestamp | no |  | The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
+| `LastModifiedDate` | timestamp | no |  | The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
 
 ### CIMDPolicyType
 
 - Kind: structure
-- The configuration of a Client ID Metadata Document (CIMD) policy.
+- The configuration of a Client ID Metadata Document (CIMD) policy, including its app client, name, cache duration, and URL patterns.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
@@ -334,10 +334,10 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | `CIMDPolicyId` | string | yes | length 1..64; pattern `^[a-z0-9]+$` | The ID of the CIMD policy. |
 | `ClientId` | string | no | length 1..128; pattern `^[\w+]+$`; sensitive | The ID of the app client that the CIMD policy is associated with. Amazon Cognito omits this value when the app client no longer exists. |
 | `PolicyName` | string | yes | length 1..32; pattern `^[\p{L}\p{M}\p{S}\p{N}\p{P}\p{Z}]+$` | The friendly name of the CIMD policy. |
-| `CacheDuration` | integer | no | range 86400..31556952 | The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the policy. |
-| `URLPatterns` | list<string> | no | length 1..5 | The HTTPS URL patterns that a client ID metadata document URL must match. |
-| `CreationDate` | timestamp | no |  | The date and time when the CIMD policy was created. |
-| `LastModifiedDate` | timestamp | no |  | The date and time when the CIMD policy was last modified. |
+| `CacheDuration` | integer | no | range 86400..31556952 | The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header doesn't set a `max-age` between one day and one year. When the header sets a `max-age` in that range, Amazon Cognito uses the header value instead. |
+| `URLPatterns` | list<string> | no | length 1..5 | The HTTPS URL patterns that a client ID metadata document URL must match. Each pattern contains at most one `*` wildcard. |
+| `CreationDate` | timestamp | no |  | The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
+| `LastModifiedDate` | timestamp | no |  | The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
 
 ### CachedCIMDURLDoesNotExistException
 
@@ -418,8 +418,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `URL` | string | yes | length 12..256; pattern `^https://[^\s]+$` | The client metadata document URL. |
-| `CachedDate` | timestamp | no |  | The date and time when Amazon Cognito cached the client metadata document from this URL. |
-| `ExpirationDate` | timestamp | no |  | The date and time when the cached client metadata document expires. |
+| `CachedDate` | timestamp | no |  | The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
+| `ExpirationDate` | timestamp | no |  | The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object. |
 
 ### ClientSSOSessionConfigType
 
@@ -1206,7 +1206,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `LimitClass` | [LimitClass](shapes-1.md#limitclass) | yes |  | The class of the limit. For API rate limits, this is `API_CATEGORY`. |
-| `Attributes` | map<string, string> | yes |  | The attributes that identify the specific limit. For API rate limits, specify the `Category` key with a value like `UserAuthentication` or `UserCreation`. |
+| `Attributes` | map<string, string> | yes |  | The attributes that identify the specific limit. For API rate limits, specify the `Category` key with a value like `UserAuthentication`, `UserFederation`, or `UserCreation`. |
 
 ### LimitExceededException
 
@@ -1291,11 +1291,12 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 ### ManagedLoginBrandingType
 
 - Kind: structure
-- A managed login branding style that's assigned to a user pool app client.
+- A managed login branding style in a user pool. You can assign a style to multiple app clients, and a style can have no app clients.
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `ManagedLoginBrandingId` | string | no | pattern `^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$` | The ID of the managed login branding style. |
+| `ManagedLoginBrandingName` | string | no | length 1..128; pattern `^[\w\s+=,.@-]+$` | The friendly name of the branding style. Amazon Cognito returns this name in responses and displays it in the branding editor. |
 | `UserPoolId` | string | no | length 1..55; pattern `^[\w-]+_[0-9a-zA-Z]+$` | The user pool where the branding style is assigned. |
 | `UseCognitoProvidedValues` | boolean | no | model default `false` | When true, applies the default branding style options. This option reverts to default style options that are managed by Amazon Cognito. You can modify them later in the branding editor.<br>When you specify `true` for this option, you must also omit values for `Settings` and `Assets` in the request. |
 | `Settings` | document | no |  | A JSON file, encoded as a `Document` type, with the the settings that you want to apply to your style.<br>The following components are not currently implemented and reserved for future use:<br>- `signUp`<br>- `instructions`<br>- `sessionTimerDisplay`<br>- `languageSelector` (for localization, see [Managed login localization)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization) |
@@ -1461,7 +1462,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Deprecated: the model description of the data type `MFAOptionType` says "This data type is no longer supported. Applies only to SMS multi-factor authentication (MFA) configurations. Does not apply to time-based one-time password (TOTP) software token MFA configurations.".
 
 ## Related

@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json
 ---
 
 # Amazon Cognito Identity Provider operations (cognito-identity-provider) (part 3/4)
@@ -54,7 +54,7 @@ Response (`GetProvisionedLimitResponse`):
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetProvisionedLimit`, lines 13183-13206 of the model file, verbatim): Example get a provisioned limit
+Example from the model (`smithy.api#examples` of `GetProvisionedLimit`, lines 13535-13558 of the model file, verbatim): Example get a provisioned limit
 
 ```json
           {
@@ -255,7 +255,7 @@ Response (`GetUserPoolClientSessionConfigurationResponse`):
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetUserPoolClientSessionConfiguration`, lines 13753-13767 of the model file, verbatim): Example get the session configuration of an app client
+Example from the model (`smithy.api#examples` of `GetUserPoolClientSessionConfiguration`, lines 14105-14119 of the model file, verbatim): Example get the session configuration of an app client
 
 ```json
           {
@@ -326,7 +326,7 @@ Response (`GetUserPoolSessionConfigurationResponse`):
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `GetUserPoolSessionConfiguration`, lines 13933-13946 of the model file, verbatim): Example get the session configuration of a user pool
+Example from the model (`smithy.api#examples` of `GetUserPoolSessionConfiguration`, lines 14285-14298 of the model file, verbatim): Example get the session configuration of a user pool
 
 ```json
           {
@@ -749,7 +749,7 @@ Response (`ListUserPoolReplicasResponse`):
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListUserPoolReplicas`, lines 16200-16222 of the model file, verbatim): Example list the replicas of a user pool
+Example from the model (`smithy.api#examples` of `ListUserPoolReplicas`, lines 16815-16837 of the model file, verbatim): Example list the replicas of a user pool
 
 ```json
           {
@@ -827,7 +827,7 @@ Response (`ListUserSessionsResponse`):
 
 Errors: [`ForbiddenException`](shapes-1.md#forbiddenexception), [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`PasswordResetRequiredException`](shapes-1.md#passwordresetrequiredexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception), [`UserNotConfirmedException`](shapes-2.md#usernotconfirmedexception), [`UserNotFoundException`](shapes-2.md#usernotfoundexception)
 
-Example from the model (`smithy.api#examples` of `ListUserSessions`, lines 16401-16439 of the model file, verbatim): Example list a user's own active sessions
+Example from the model (`smithy.api#examples` of `ListUserSessions`, lines 17016-17054 of the model file, verbatim): Example list a user's own active sessions
 
 ```json
           {
@@ -899,7 +899,7 @@ Response (`ListUsersResponse`):
 
 Errors: [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `ListUsers`, lines 16517-16586 of the model file, verbatim): A ListUsers request for the next 3 users whose email address starts with "testuser."
+Example from the model (`smithy.api#examples` of `ListUsers`, lines 17132-17201 of the model file, verbatim): A ListUsers request for the next 3 users whose email address starts with "testuser."
 
 ```json
           {
@@ -1130,7 +1130,7 @@ Response (`RevokeUserSessionResponse`):
 
 Errors: [`ForbiddenException`](shapes-1.md#forbiddenexception), [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`PasswordResetRequiredException`](shapes-1.md#passwordresetrequiredexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception), [`UserNotConfirmedException`](shapes-2.md#usernotconfirmedexception), [`UserNotFoundException`](shapes-2.md#usernotfoundexception)
 
-Example from the model (`smithy.api#examples` of `RevokeUserSession`, lines 18713-18722 of the model file, verbatim): Example revoke one of a user's own sessions
+Example from the model (`smithy.api#examples` of `RevokeUserSession`, lines 19453-19462 of the model file, verbatim): Example revoke one of a user's own sessions
 
 ```json
           {
@@ -1269,7 +1269,7 @@ Response (`SetUserPoolClientSessionConfigurationResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`FeatureUnavailableInTierException`](shapes-1.md#featureunavailableintierexception), [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `SetUserPoolClientSessionConfiguration`, lines 19679-19696 of the model file, verbatim): Example set the SSO session validity for an app client
+Example from the model (`smithy.api#examples` of `SetUserPoolClientSessionConfiguration`, lines 20419-20436 of the model file, verbatim): Example set the SSO session validity for an app client
 
 ```json
           {
@@ -1349,7 +1349,7 @@ Response (`SetUserPoolSessionConfigurationResponse`):
 
 Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationexception), [`FeatureUnavailableInTierException`](shapes-1.md#featureunavailableintierexception), [`InternalErrorException`](shapes-1.md#internalerrorexception), [`InvalidParameterException`](shapes-1.md#invalidparameterexception), [`NotAuthorizedException`](shapes-1.md#notauthorizedexception), [`OperationNotEnabledException`](shapes-1.md#operationnotenabledexception), [`ResourceNotFoundException`](shapes-2.md#resourcenotfoundexception), [`TooManyRequestsException`](shapes-2.md#toomanyrequestsexception)
 
-Example from the model (`smithy.api#examples` of `SetUserPoolSessionConfiguration`, lines 19919-19936 of the model file, verbatim): Example enable session tracking for a user pool
+Example from the model (`smithy.api#examples` of `SetUserPoolSessionConfiguration`, lines 20659-20676 of the model file, verbatim): Example enable session tracking for a user pool
 
 ```json
           {
@@ -1451,13 +1451,13 @@ Errors: [`ConcurrentModificationException`](shapes-1.md#concurrentmodificationex
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/cognito-identity-provider/service/2016-04-18/cognito-identity-provider-2016-04-18.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the model description of the operation `SetUserSettings` says "This action is no longer supported. You can use it to configure only SMS MFA. You can't use it to configure time-based one-time password (TOTP) software token or email MFA.".
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/cognito-idp/2016-04-18/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-idp.html (Service Authorization Reference, retrieved 2026-12-26 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/93adfcc4416bbc214dd719b54710844bd8b16394/botocore/data/cognito-idp/2016-04-18/service-2.json (botocore 1.45.8: tag object `8b3527426eb0010989a84c5932a38b68700aa79c`, commit `93adfcc4416bbc214dd719b54710844bd8b16394`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - 1 official example(s) of the operations on this page are not shown: the secret-pattern gate matched a value that is neither one of the documented AWS example credentials on its allowlist nor a value containing the uppercase placeholder marker `EXAMPLE`.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/cognito-idp/index.html (AWS CLI v2 command reference 2.44.8, retrieved 2026-12-26). CLI commands are shown only when the reference lists them.
 
 ## Related
 
