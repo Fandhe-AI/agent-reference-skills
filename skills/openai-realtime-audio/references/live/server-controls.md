@@ -4,7 +4,7 @@ Attach your application server to an existing GPT-Live WebRTC or SIP session ove
 
 ## Signature / Usage
 
-Attach URL (authenticate with `Authorization: Bearer $OPENAI_API_KEY`, include the same connection headers used to create the session; do not send `session.start` unless the sideband is starting an Instant Connect session prepared without `session` again, except when starting an Instant Connect session prepared without `session`, below):
+Attach URL (authenticate with `Authorization: Bearer $OPENAI_API_KEY`, include the same connection headers used to create the session; do not send `session.start` again, except when starting an Instant Connect session prepared without `session`, below):
 
 ```text
 wss://api.openai.com/v1/live/sessions/{session_id}/attach
