@@ -119,7 +119,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 | `BatchGetOnPremisesInstances` | not listed | `codedeploy:BatchGetOnPremisesInstances` |
 | `ContinueDeployment` | not listed | `codedeploy:ContinueDeployment` |
 | `CreateApplication` | not listed | `codedeploy:CreateApplication`, `codedeploy:TagResource` |
-| `CreateDeployment` | not listed | `codedeploy:CreateDeployment`, `codedeploy:GetApplicationRevision`, `codedeploy:GetDeploymentConfig`, `codedeploy:RegisterApplicationRevision`, `codedeploy:UpdateDeploymentGroup` |
+| `CreateDeployment` | not listed | `codedeploy:CreateDeployment`, `codedeploy:GetApplicationRevision`, `codedeploy:GetDeploymentConfig`, `codedeploy:RegisterApplicationRevision`, `codedeploy:StopDeployment`, `codedeploy:UpdateDeploymentGroup` |
 | `CreateDeploymentConfig` | not listed | `codedeploy:CreateDeploymentConfig` |
 | `CreateDeploymentGroup` | not listed | `codedeploy:CreateDeploymentGroup`, `codedeploy:TagResource`, `iam:PassRole` |
 | `DeleteApplication` | not listed | `codedeploy:DeleteApplication` |
@@ -159,7 +159,7 @@ Snippet taken from https://docs.aws.amazon.com/IAM/latest/UserGuide/access_polic
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html (Service Authorization Reference, retrieved 2026-12-26 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_policy-summary-examples.md). The policy example in Signature / Usage is copied from this page of the IAM User Guide (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

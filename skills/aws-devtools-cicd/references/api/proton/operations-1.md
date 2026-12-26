@@ -1466,6 +1466,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 
 ## Notes
 
+- Removed upstream: `aws/api-models-aws` deleted the model of this service on 2026-12-23 (commit `f15c238ed6eb401c94110604ea97db8587cd4489`, https://github.com/aws/api-models-aws/commit/f15c238ed6eb401c94110604ea97db8587cd4489). This page is kept as generated from commit `b62fee37db08daa9e8155b8217b59c755bf40ea0` and is not regenerated from later commits.
 - Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/proton/service/2020-07-20/proton-2020-07-20.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `AcceptEnvironmentAccountConnection` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").
 - Deprecated: the operation `CancelComponentDeployment` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "AWS Proton is not accepting new customers.", since "10/07/2025").

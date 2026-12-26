@@ -101,7 +101,7 @@ Snippet taken from https://docs.aws.amazon.com/codepipeline/latest/userguide/sec
 | `AcknowledgeJob` | not listed | `codepipeline:AcknowledgeJob` |
 | `AcknowledgeThirdPartyJob` | not listed | `codepipeline:AcknowledgeThirdPartyJob` |
 | `CreateCustomActionType` | not listed | `codepipeline:CreateCustomActionType`, `codepipeline:TagResource` |
-| `CreatePipeline` | not listed | `codepipeline:CreatePipeline`, `codepipeline:TagResource`, `codestar-connections:PassConnection`, `iam:PassRole` |
+| `CreatePipeline` | not listed | `codepipeline:CreatePipeline`, `codepipeline:TagResource`, `codeconnections:PassConnection`, `codestar-connections:PassConnection`, `iam:PassRole` |
 | `DeleteCustomActionType` | not listed | `codepipeline:DeleteCustomActionType` |
 | `DeletePipeline` | not listed | `codepipeline:DeletePipeline` |
 | `DeleteWebhook` | not listed | `codepipeline:DeleteWebhook` |
@@ -141,11 +141,11 @@ Snippet taken from https://docs.aws.amazon.com/codepipeline/latest/userguide/sec
 | `TagResource` | not listed | `codepipeline:TagResource` |
 | `UntagResource` | not listed | `codepipeline:UntagResource` |
 | `UpdateActionType` | not listed | `codepipeline:UpdateActionType` |
-| `UpdatePipeline` | not listed | `codepipeline:UpdatePipeline`, `codestar-connections:PassConnection`, `iam:PassRole` |
+| `UpdatePipeline` | not listed | `codepipeline:UpdatePipeline`, `codeconnections:PassConnection`, `codestar-connections:PassConnection`, `iam:PassRole` |
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html (Service Authorization Reference, retrieved 2026-12-26 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). All names, descriptions, access levels, ARN formats, condition-key types and the operation-to-action mapping are as written there. "not listed" means the documentation has no value.
 - Source: https://docs.aws.amazon.com/codepipeline/latest/userguide/security_iam_id-based-policy-examples.html (retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/codepipeline/latest/userguide/security_iam_id-based-policy-examples.md). The policy example in Signature / Usage is copied from this page of the service's own documentation (code in the AWS documentation: MIT-0).
 - Not published: none. The Service Authorization Reference JSON (used only for a local cross-check, not published) lists nothing for this prefix that the documentation page lacks.
 

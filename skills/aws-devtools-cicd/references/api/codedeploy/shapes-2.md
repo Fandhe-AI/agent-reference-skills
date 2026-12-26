@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
 ---
 
 # AWS CodeDeploy data types (codedeploy) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `codedeploy`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json#L4276-L4289 (shape `DeploymentQueue`, lines 4276-4289 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json#L4276-L4289 (shape `DeploymentQueue`, lines 4276-4289 of the model file, verbatim):
 
 ```json
     "com.amazonaws.codedeploy#DeploymentQueue": {
@@ -756,7 +756,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 - Deprecated: the data type `RawString` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "RawString and String revision type are deprecated, use AppSpecContent type instead.").
 
 ## Related

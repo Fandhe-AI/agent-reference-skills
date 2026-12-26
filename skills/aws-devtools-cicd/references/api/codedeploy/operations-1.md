@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json
 ---
 
 # AWS CodeDeploy operations (codedeploy)
@@ -112,7 +112,7 @@ Errors: [`ApplicationDoesNotExistException`](shapes-1.md#applicationdoesnotexist
 - Deprecated: This operation is deprecated, use BatchGetDeploymentTargets instead.
 - Note:<br>This method works, but is deprecated. Use `BatchGetDeploymentTargets` instead.<br>Returns an array of one or more instances associated with a deployment. This method works with EC2/On-premises and Lambda compute platforms. The newer `BatchGetDeploymentTargets` works with all compute platforms. The maximum number of instances that can be returned is 25.
 - HTTP: `POST /` with `X-Amz-Target: CodeDeploy_20141006.BatchGetDeploymentInstances`
-- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.8)
 - boto3: `batch_get_deployment_instances` (client `codedeploy`)
 - IAM actions: `codedeploy:BatchGetDeploymentInstances`
 
@@ -248,7 +248,7 @@ Errors: [`ApplicationAlreadyExistsException`](shapes-1.md#applicationalreadyexis
 - HTTP: `POST /` with `X-Amz-Target: CodeDeploy_20141006.CreateDeployment`
 - CLI: `aws deploy create-deployment`
 - boto3: `create_deployment` (client `codedeploy`)
-- IAM actions: `codedeploy:CreateDeployment`, `codedeploy:GetApplicationRevision`, `codedeploy:GetDeploymentConfig`, `codedeploy:RegisterApplicationRevision`, `codedeploy:UpdateDeploymentGroup`
+- IAM actions: `codedeploy:CreateDeployment`, `codedeploy:GetApplicationRevision`, `codedeploy:GetDeploymentConfig`, `codedeploy:RegisterApplicationRevision`, `codedeploy:StopDeployment`, `codedeploy:UpdateDeploymentGroup`
 
 Request (`CreateDeploymentInput`):
 
@@ -581,7 +581,7 @@ Errors: [`ApplicationDoesNotExistException`](shapes-1.md#applicationdoesnotexist
 - Deprecated: This operation is deprecated, use GetDeploymentTarget instead.
 - Gets information about an instance as part of a deployment.
 - HTTP: `POST /` with `X-Amz-Target: CodeDeploy_20141006.GetDeploymentInstance`
-- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.8)
 - boto3: `get_deployment_instance` (client `codedeploy`)
 - IAM actions: `codedeploy:GetDeploymentInstance`
 
@@ -754,7 +754,7 @@ Errors: [`ApplicationDoesNotExistException`](shapes-1.md#applicationdoesnotexist
 - Deprecated: This operation is deprecated, use ListDeploymentTargets instead.
 - Note:<br>The newer `BatchGetDeploymentTargets` should be used instead because it works with all compute types. `ListDeploymentInstances` throws an exception if it is used with a compute platform other than EC2/On-premises or Lambda.<br>Lists the instance for a deployment associated with the user or Amazon Web Services account.
 - HTTP: `POST /` with `X-Amz-Target: CodeDeploy_20141006.ListDeploymentInstances`
-- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.8)
 - boto3: `list_deployment_instances` (client `codedeploy`)
 - IAM actions: `codedeploy:ListDeploymentInstances`
 - Paginated: inputToken `nextToken`, outputToken `nextToken`, items `instancesList`
@@ -991,7 +991,7 @@ Errors: [`InstanceLimitExceededException`](shapes-1.md#instancelimitexceededexce
 - Deprecated: This operation is deprecated, use ContinueDeployment with DeploymentWaitType instead.
 - In a blue/green deployment, overrides any specified wait time and starts terminating instances immediately after the traffic routing is complete.
 - HTTP: `POST /` with `X-Amz-Target: CodeDeploy_20141006.SkipWaitTimeForInstanceTermination`
-- CLI: not listed in the AWS CLI v2 command reference (2.44.7)
+- CLI: not listed in the AWS CLI v2 command reference (2.44.8)
 - boto3: `skip_wait_time_for_instance_termination` (client `codedeploy`)
 - IAM actions: `codedeploy:SkipWaitTimeForInstanceTermination`
 
@@ -1134,16 +1134,16 @@ Errors: [`AlarmsLimitExceededException`](shapes-1.md#alarmslimitexceededexceptio
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codedeploy/service/2014-10-06/codedeploy-2014-10-06.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
 - Deprecated: the operation `BatchGetDeploymentInstances` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This operation is deprecated, use BatchGetDeploymentTargets instead.").
 - Deprecated: the operation `GetDeploymentInstance` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This operation is deprecated, use GetDeploymentTarget instead.").
 - Deprecated: the operation `ListDeploymentInstances` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This operation is deprecated, use ListDeploymentTargets instead.").
 - Deprecated: the operation `SkipWaitTimeForInstanceTermination` is marked deprecated in the Smithy model (`smithy.api#deprecated`, message "This operation is deprecated, use ContinueDeployment with DeploymentWaitType instead.").
 - Mentions deprecation: the model description of the operation `BatchGetDeploymentTargets` says "Returns an array of one or more targets associated with a deployment. This method works with all compute types and should be used instead of the deprecated BatchGetDeploymentInstances. The maximum number of targets that can be returned is 25." (no `smithy.api#deprecated` trait; the text may refer to another item or to a status value, so read it for what is deprecated).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html (Service Authorization Reference, retrieved 2026-12-23 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
-- Source: https://github.com/boto/botocore/blob/a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd/botocore/data/codedeploy/2014-10-06/service-2.json (botocore 1.45.7: tag object `e15e6d897a32b07eaad1bc46ad59e1cc2ede079a`, commit `a2a57e6d3e9d0e176424a80cb34ec8d8eb2239bd`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html (Service Authorization Reference, retrieved 2026-12-26 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://github.com/boto/botocore/blob/93adfcc4416bbc214dd719b54710844bd8b16394/botocore/data/codedeploy/2014-10-06/service-2.json (botocore 1.45.8: tag object `8b3527426eb0010989a84c5932a38b68700aa79c`, commit `93adfcc4416bbc214dd719b54710844bd8b16394`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
-- Source: https://docs.aws.amazon.com/cli/latest/reference/deploy/index.html (AWS CLI v2 command reference 2.44.7, retrieved 2026-12-23). CLI commands are shown only when the reference lists them.
+- Source: https://docs.aws.amazon.com/cli/latest/reference/deploy/index.html (AWS CLI v2 command reference 2.44.8, retrieved 2026-12-26). CLI commands are shown only when the reference lists them.
 
 ## Related
 

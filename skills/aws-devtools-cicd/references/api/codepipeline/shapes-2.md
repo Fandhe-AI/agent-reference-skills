@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json
 ---
 
 # AWS CodePipeline data types (codepipeline) (part 2/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783e
 
 Structures, unions, enums and errors referenced by the operations of `codepipeline`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json#L10627-L10634 (shape `WebhookNotFoundException`, lines 10627-10634 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json#L10627-L10634 (shape `WebhookNotFoundException`, lines 10627-10634 of the model file, verbatim):
 
 ```json
     "com.amazonaws.codepipeline#WebhookNotFoundException": {
@@ -632,7 +632,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/5f67801665323ce243
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/codepipeline/service/2015-07-09/codepipeline-2015-07-09.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 
 ## Related
 
