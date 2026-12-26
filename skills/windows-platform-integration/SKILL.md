@@ -2,7 +2,7 @@
 name: windows-platform-integration
 description: >
   Windows アプリ開発 (Windows App SDK / WinRT) の OS 統合 API リファレンス。
-  DeviceInformation, Windows People, センサー (Accelerometer, Gyrometer, Pedometer), Bluetooth LE, USB, Serial, HID,
+  MXC サンドボックス, DeviceInformation, Windows People, センサー (Accelerometer, Gyrometer, Pedometer), Bluetooth LE, USB, Serial, HID,
   HttpClient, StreamSocket, WebSocket, BackgroundDownloader, PointerInput, KeyboardInput,
   ResourceLoader, PasswordVault, OAuth2Manager, WAM / MSAL, WebAuthenticationBroker,
   Clipboard, Launcher, JumpList, StartupTask。
@@ -13,7 +13,8 @@ user-invocable: false
 
 Windows App SDK / WinRT が提供する OS 統合 API 群の公式ドキュメントを蒸留したリファレンス。
 デバイス・センサー、ネットワーク通信、入力処理、地域化・多言語対応、セキュリティ・ID 管理、
-シェル連携（クリップボード・共有・タスクバー・タイル等）を扱う。
+シェル連携（クリップボード・共有・タスクバー・タイル等）、エージェントなどのワークロードを権限を絞って実行する
+Microsoft Execution Containers (MXC) を扱う。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
 ## ディレクトリ構成
@@ -184,6 +185,15 @@ skills/windows-platform-integration/
       widget-providers.md
       feed-providers.md
       microsoft-copilot-key-provider.md
+    mxc/
+      README.md
+      overview.md
+      architecture.md
+      platform-support.md
+      quickstart.md
+      policy.md
+      examples.md
+      learning-mode.md
 ```
 
 ## 探索手順
@@ -228,14 +238,17 @@ skills/windows-platform-integration/
 | Connected Experiences (People / Resume / Share) 全体像を把握したい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
 | Smart App Control に対応した署名・動作確認をしたい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
 | Phone Link 通知からデスクトップアプリを起動・インストールさせたい | windows-integration | [references/windows-integration/README.md](references/windows-integration/README.md) |
+| エージェントやスクリプトをファイル・ネットワーク・UI の権限を絞って実行したい (Microsoft Execution Containers / MXC) | mxc | [references/mxc/README.md](references/mxc/README.md) |
+| MXC のポリシー作成・Learning Mode・対応プラットフォームを確認したい | mxc | [references/mxc/README.md](references/mxc/README.md) |
 
-このスキルは Windows App SDK / WinRT の OS 統合 API（デバイス・ネットワーク・入力・地域化・セキュリティ・シェル連携）のみを扱う。
+このスキルは Windows App SDK / WinRT の OS 統合 API（デバイス・ネットワーク・入力・地域化・セキュリティ・シェル連携）と、公式が Windows の Security and identity に置く MXC（Windows / Linux / macOS 対応の SDK。Windows App SDK / WinRT の API ではない）を扱う。
 コントロール・レイアウト・XAML UI は windows-winui-controls / windows-winui-ui / windows-design、グラフィックス・メディア描画は windows-graphics-media、パッケージング・配布は windows-packaging-publish が担当する。
 Smart App Control の署名手順も windows-packaging-publish が担当し、本スキルは動作・挙動の確認のみを扱う。
 リファレンス本文は learn.microsoft.com en-us を 2026-10-16 に取得した内容に準拠する。
-次のページ群は、後から再取得して追従した（取得日は各ページの Notes）。
+次のページ群は、後から取得または再取得した（取得日は各ページの Notes）。
 
 - 2026-11-14: `windows-integration/widget-providers.md`・`windows-integration/connected-experiences-overview.md`
 - 2026-12-23: networking のうち `networking-basics`・`which-networking-technology`・`background-network-communications`・`background-downloader`・`background-uploader`・`download-operation`・`syndication`・`network-capabilities`・`windows-vs-dotnet-http`・`http-client`・`dnssd`、Windows People の各ページと `share-sheet-contacts`・`cross-device-resume-overview`、`security-identity/` の `age-signals`・`password-vault`・`appcontainer`・`key-credential`、`devices-sensors/lamp-array.md`（一部の節だけを再取得したページを含む）
+- 2026-12-26: `mxc/` の全ページ（Learn の MXC 8 ページ。概要と releases は `overview.md` にまとめた）。Learn の本文は MXC 1.0 V1 SDK が基準で、取得時点の最新リリースは v1.3.0。後続リリースとの差は各ページの Notes
 
 Windows App SDK の版は各ページの記述に従い、スキル全体では特定の版に pin していない。
