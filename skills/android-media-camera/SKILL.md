@@ -16,10 +16,10 @@ Android の Media3 (再生・セッション) と CameraX (撮影) の公式ド�
 
 ## 対象バージョン
 
-取得日 2026-11-14（CameraX 1.7.0 / MediaRouter 1.9.0 の追従分は 2026-12-10）。2026-12-23 の再取得: `android-tv.md` / `troubleshooting.md` / `surface-types.md` / `camera1-to-camerax.md` は各ガイドと照合、`compose-ui.md` は compose-material3 ガイドによる操作部表示の追記のみ、`dash.md` / `hls.md` / `rtsp.md` / `smoothstreaming.md` は依存関係の版のみ、`media-router.md` はリリースノートの 1.9.1 分のみ。出典は developer.android.com のガイドページと androidx リリースノート。
+取得日 2026-11-14（CameraX 1.7.0 / MediaRouter 1.9.0 の追従分は 2026-12-10）。2026-12-23 の再取得: `android-tv.md` / `troubleshooting.md` / `surface-types.md` / `camera1-to-camerax.md` は各ガイドと照合、`compose-ui.md` は compose-material3 ガイドによる操作部表示の追記のみ、`dash.md` / `hls.md` / `rtsp.md` / `smoothstreaming.md` は依存関係の版のみ、`media-router.md` はリリースノートの 1.9.1 分のみ。2026-12-26: `camerax-architecture.md` をガイドと照合。出典は developer.android.com のガイドページと androidx リリースノート。
 
 - Media3: 1.11.2（stable、2026-12-21）。1.12.0-rc02 は pre-release のため本文未追従（`C.DEFAULT_BUFFER_SEGMENT_SIZE` 変更・`Timeline.getPeriodPosition` 削除・`Flags` / Canary mode・`minSdk` 24・`Player` のスロット型変更等）
-- CameraX: 1.7.0（stable、2026-11-18）。1.8.0-alpha01 は pre-release のため未追従。`camerax-architecture.md` は公式ガイドの記載に追従（minSdk 24・Java 11 target）。Camera2 Interop V2 の stable 化は `camera2-interop.md` の Notes。CameraX の他ページの本文は `camera1-to-camerax.md`（2026-12-23 再取得）を除き 2026-11-14 取得のままで、1.7.0 の追加分は該当ページの Notes のみ（未追従: Kotlin DSL ビルダー、`camera-common`、ImageAnalysis の capabilities 等の詳細）。`camera-state.md` / `camera1-to-camerax.md` の API 21 の記述は公式原文のまま（minSdk 24 との食い違いは Notes に記載）
+- CameraX: 1.7.0（stable、2026-11-18）。1.8.0-alpha01 は pre-release のため未追従。`camerax-architecture.md` は公式ガイドの記載に追従（minSdk 24・Java 11 target。ガイドの依存例は 1.8.0-alpha01 だが stable 1.7.0 を維持）。Camera2 Interop V2 の stable 化は `camera2-interop.md` の Notes。CameraX の他ページの本文は `camera1-to-camerax.md`（2026-12-23 再取得）を除き 2026-11-14 取得のままで、1.7.0 の追加分は該当ページの Notes のみ（未追従: Kotlin DSL ビルダー、`camera-common`、ImageAnalysis の capabilities 等の詳細）。`camera-state.md` / `camera1-to-camerax.md` の API 21 の記述は公式原文のまま（minSdk 24 との食い違いは Notes に記載）
 - MediaRouter: 1.9.1（stable、2026-12-16）。1.9.0 / 1.9.1 の追加分は `media-router.md` の Notes のみ。他ページの版数は未記載
 - `developer.android.com/reference/**` は取得不可のため、シグネチャはガイドページ・リリースノートと Google Maven の sources.jar に基づく
 - 追跡トリガー: Media3 1.12.0 stable、CameraX 1.7.x 以降の stable、MediaRouter 1.9.2 以降の stable の公開時に `/update-skill android-media-camera check`
