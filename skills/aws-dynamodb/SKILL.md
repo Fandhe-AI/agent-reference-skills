@@ -103,7 +103,7 @@ skills/aws-dynamodb/
 
 - API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0、2026-11-30）。DynamoDB Streams は `models/dynamodb-streams/service/2012-08-10/dynamodb-streams-2012-08-10.json`、DAX は `models/dax/service/2017-04-19/dax-2017-04-19.json`、DynamoDB 本体は `models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json`
 - IAM アクション・リソース型・condition key・operation と IAM アクションの対応: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`）の Markdown twin `full.md`、取得 2026-12-01 または 2026-12-23（ページごと）（CC BY-SA 4.0）。DAX operation と DynamoDB 本体 operation の `IAM actions` 行は `list_dynamodb.html` と `list_dax.html`（取得 2026-12-01）、`iam-actions/dax.md` は `list_dax.html`（取得 2026-12-23）。ポリシー例は、`dynamodb.md` が IAM ユーザーガイドの該当ページ（取得 2026-12-01）、`dax.md` が DynamoDB 開発者ガイドの `DAX.cross-account-access`（取得 2026-12-24）（コードは MIT-0）
-- 手書きガイド: Amazon DynamoDB Developer Guide（`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/`）の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
+- 手書きガイド: Amazon DynamoDB Developer Guide（`https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/`）の Markdown twin、取得 2026-12-02（一部のページは 2026-12-24 または 2026-12-26、各ページの Source 行を参照。CC BY-SA 4.0、コードは MIT-0）
 - boto3 メソッド名: `boto/botocore` 1.44.15（commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`、Apache-2.0）の `dynamodb/2012-08-10/service-2.json`・`dynamodbstreams/2012-08-10/service-2.json`・`dax/2017-04-19/service-2.json` から、botocore の `xform_name` で導出
 - AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `dynamodb`・`dynamodbstreams`・`dax` ページに載るコマンドのみ
 
