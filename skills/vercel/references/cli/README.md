@@ -6,7 +6,7 @@
 | vercel agent-runs | Read Agent Runs data from the terminal: find projects with activity, list runs, inspect run metadata, and read conversation traces. | [agent-runs.md](./agent-runs.md) |
 | vercel agent | Generate or update a section about Vercel deployment best practices in the project's agent guidance file (`AGENTS.md` or `CLAUDE.md`). | [agent.md](./agent.md) |
 | vercel ai-gateway | Manage AI Gateway resources from the Vercel CLI: API keys, budgets, routing rules, virtual models, models, leaderboards, and coding agent setup. | [ai-gateway.md](./ai-gateway.md) |
-| vercel alerts | List recent alerts for a linked project, a specific project, or an entire team. Supports AI investigation summaries and alert rule management. | [alerts.md](./alerts.md) |
+| vercel alerts | List recent alerts for a linked project, a specific project, or an entire team. Supports AI investigation summaries, acknowledge / mute, and audit log export. | [alerts.md](./alerts.md) |
 | vercel alias | Apply custom domain aliases to Vercel deployments. | [alias.md](./alias.md) |
 | vercel api | Make authenticated HTTP requests to the Vercel API from the terminal. Beta command. | [api.md](./api.md) |
 | vercel billing | Group of commands for your team's billing: plan and balance due, usage, Spend Management budgets, and invoices. | [billing.md](./billing.md) |
@@ -25,7 +25,7 @@
 | vercel billing contract | Removed in vercel@66.6.0 (no replacement command); kept for reference. | [contract.md](./contract.md) |
 | vercel crons | Manage Cron Jobs from the Vercel CLI: add cron entries to `vercel.json`, list them, and trigger them on demand. Beta command. | [crons.md](./crons.md) |
 | vercel curl | Make HTTP requests to Vercel deployments with automatic deployment protection bypass. | [curl.md](./curl.md) |
-| vercel daemons | Manage Daemons for a project: list and inspect production daemons, override regional instance counts, and inspect or restart individual instances. | [daemons.md](./daemons.md) |
+| vercel daemons | Manage Daemons for a project: list and inspect daemons in production and custom environments, override regional instance counts, and inspect or restart individual instances. | [daemons.md](./daemons.md) |
 | vercel deploy-hooks | Manage Deploy Hooks: list, create, and delete deploy hook URLs that trigger new deployments when called. | [deploy-hooks.md](./deploy-hooks.md) |
 | vercel deploy | Deploy a Vercel project. Default command when no subcommand is specified. | [deploy.md](./deploy.md) |
 | vercel dev | Replicate the Vercel deployment environment locally to test Functions and Middleware without deploying. | [dev.md](./dev.md) |

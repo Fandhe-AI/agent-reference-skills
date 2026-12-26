@@ -46,7 +46,14 @@ vercel blob put report.csv --access private --ttl-days 7
 | `--force` | Overwrite an existing blob on `put` / `put-image` (default: false) |
 | `--no-multipart` | `put` uploads in multiple chunks by default (no `--multipart` flag needed); pass this to upload in a single request |
 | `--output` | Save `get` content to file instead of stdout |
-| `--if-match` | ETag conditional for `put`, `delete`, `copy`; with `put` the upload replaces the blob only if its ETag matches |
+| `--if-match` | ETag conditional for `put`, `delete`, `copy`, `presign` (`put` / `delete`); with `put` the upload replaces the blob only if its ETag matches |
+| `--no-projects` | `list-stores`: omit the projects connected to each store |
+| `--operation` | `signed-token`: repeat to permit `get`, `head`, `put`, `delete`. `presign`: one operation, default `get` |
+| `--valid-for <DURATION>` / `--valid-until <TIMESTAMP>` | `signed-token` / `presign`: lifetime as `15m`, `1h`, `7d`, or a Unix timestamp in ms (use one) |
+| `--allowed-content-type <TYPE>` | `signed-token` / `presign`: restrict uploads to a type or pattern (repeatable) |
+| `--maximum-size-in-bytes <NUMBER>` | `signed-token` / `presign`: upload size limit, up to 5 TB |
+| `--delegation-token` / `--client-signing-token` | `presign`: both, to use credentials from `signed-token` |
+| `--allow-overwrite` | `presign --operation put`: allow replacing an existing blob (also `--add-random-suffix`, `--cache-control-max-age`, `--ttl-days`) |
 | `--if-none-match` | ETag conditional for `get`; returns 304 if unchanged |
 | `--region` | Storage region for `create-store` (default: `iad1`) |
 | `--confirm-name <NAME>` | Approve `delete` (repeat once for each blob, matching the URL or pathname arguments) or `empty-store` (the store ID) without a prompt |
@@ -64,11 +71,11 @@ vercel blob put report.csv --access private --ttl-days 7
 - `delete`, `delete-store` and `empty-store` are permanent. `delete` asks to confirm in a terminal; non-agent scripts without a terminal currently delete without confirmation and print a warning, and a future major version will require `--confirm-name` for each blob. `delete-store` always asks for confirmation, so it must run in an interactive terminal. `empty-store` empties the store your Blob credentials point to and accepts no store ID argument; pass the store ID to `--confirm-name` to skip its prompt once a person approves
 - `put-image` also needs `--pathname`, and `--content-type` is unavailable because the stored content type comes from the optimizer; if `--format` is set but the image is not converted a warning is printed
 - `list-stores` in a linked project directory shows only stores connected to that project; `--all` lists all team stores
-
+- `signed-token --pathname` sets the path or pattern scope (default `*` matches every path); protect the returned tokens like credentials. Example: `vercel blob signed-token --pathname 'uploads/*' --operation put --valid-for 15m --allowed-content-type 'image/*' --maximum-size-in-bytes 10485760 --json`
 - `set-ttl [url-or-pathname...]` sets or clears the TTL of existing blobs. A TTL counts from the original upload date, so blobs already older than the TTL are deleted within a day. In a terminal it lists the blobs and asks you to confirm; `--yes` skips the prompt and is needed in scripts, CI, and with `--json`. Clearing a TTL asks for no confirmation
 - `--ttl-days` adds one Advanced Operation per started 60 days of TTL on top of the write (see the Vercel Blob usage and pricing page)
 - `--json` also applies to `set-ttl`, which prints `{ results, summary }` with one entry per blob and requires `--yes`
-- Source: https://vercel.com/docs/cli/blob (fetched 2026-12-10; `delete`, `empty-store`, and their approval options re-checked 2026-12-24, `--access` re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/blob (fetched 2026-12-26)
 
 ## Related
 

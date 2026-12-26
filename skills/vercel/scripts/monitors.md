@@ -29,7 +29,7 @@ vercel monitors ls --project my-app --type custom
 Output as JSON (`{ "monitors": [...] }`).
 
 ```sh
-vercel monitors ls --all --format json
+vercel monitors ls --all --json
 ```
 
 ### Inspecting the schema
@@ -42,7 +42,7 @@ vercel monitors schema
 
 ```sh
 vercel monitors schema --type built-in
-vercel monitors schema --type custom --format json
+vercel monitors schema --type custom --json
 ```
 
 Before writing a custom monitor body, check the metric names, aggregations, and dimensions.
@@ -75,7 +75,7 @@ Example body for a built-in error anomaly detection monitor (`monitor.json`).
 ```
 
 ```sh
-vercel monitors add --project my-app --body ./monitor.json
+vercel monitors add --project my-app --file ./monitor.json
 ```
 
 Example body for a custom threshold monitor (`monitor.json`).
@@ -108,17 +108,17 @@ Example body for a custom threshold monitor (`monitor.json`).
 ```
 
 ```sh
-vercel monitors add --project my-app --body ./monitor.json
+vercel monitors add --project my-app --file ./monitor.json
 ```
 
 ### Inspecting, updating, and deleting monitors
 
 ```sh
 vercel monitors inspect ar_abc123
-vercel monitors inspect ar_abc123 --format json
+vercel monitors inspect ar_abc123 --json
 ```
 
-Update fields with a partial body (`patch.json`) (one of `--body` / `--project` / `--all` is required).
+Update fields with a partial body (`patch.json`) (one of `--file` / `--data` / `--project` / `--all` is required).
 
 ```json
 {
@@ -128,7 +128,7 @@ Update fields with a partial body (`patch.json`) (one of `--body` / `--project` 
 ```
 
 ```sh
-vercel monitors update ar_abc123 --body ./patch.json
+vercel monitors update ar_abc123 --file ./patch.json
 ```
 
 Change only the project scope.
@@ -140,7 +140,7 @@ vercel monitors update ar_abc123 --project my-app
 > **Warning**: Deletion cannot be undone. The team's default monitors cannot be deleted.
 
 ```sh
-vercel monitors rm ar_abc123
+vercel monitors remove ar_abc123
 ```
 
 Approve without a prompt by naming the monitor ID.
@@ -149,7 +149,7 @@ Approve without a prompt by naming the monitor ID.
 vercel monitors remove ar_abc123 --confirm-name ar_abc123
 ```
 
-Release notes (vercel@68.7.0): `--yes` on monitor removal is deprecated in favor of `--confirm-name <ID>`; it still works for people and scripts with a warning until the next major, and agents cannot approve with it (`confirmation_required`, exit 2, preview in `data.effects`). `monitors add` / `monitors update` also accept `--file <PATH>` and inline `--data <JSON>` (vercel@68.1.0); `--body` is a hidden deprecated alias.
+Release notes (vercel@68.7.0): `--yes` on monitor removal is deprecated in favor of `--confirm-name <ID>`; it still works for people and scripts with a warning until the next major, and agents cannot approve with it (`confirmation_required`, exit 2, preview in `data.effects`). Aliases `rm` (of `remove`) still works; `delete`, `get`, and `patch` are deprecated.
 
 ### Managing notification destinations (Slack / webhook)
 
@@ -191,5 +191,5 @@ vercel monitors notifications unlink ar_example --webhook wh_example
 
 ## Notes
 
-- Source: https://vercel.com/docs/cli/monitors (fetched 2026-12-10; removal and metric names last verified 2026-12-24)
+- Source: https://vercel.com/docs/cli/monitors (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)

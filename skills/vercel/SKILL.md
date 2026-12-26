@@ -12,7 +12,7 @@ user-invocable: false
 
 対象バージョン: vercel.com/docs Markdown twins (各ページの取得日は Notes の Source。取得日の記載がない限り 2026-11-14、`references/cli/` は 2026-12-10、差分反映箇所は 2026-12-24 と 2026-12-26) / Vercel CLI 69.10.0 / @vercel/blob 3.0.1 / @vercel/global-config 1.5.1 / @vercel/functions 4.0.8
 
-2026-12-24 の追従範囲は CLI のリリースノート差分と一部の CLI ページ（各ページの Source に記載）・Schedules 移行告知・SDK / ランタイム版のみ。2026-12-26 の追従で `references/functions/`・`deployment/`・`storage/` は、取得日より後に更新された公式ページを本文まで照合して反映（`storage/marketplace/` の `neon.md`・`upstash.md`・`supabase.md` は出典 URL が無く未照合）。CLI は `logs` / `daemons` / `alerts` / `logout` / `signup` の 69.x 追加分と、69.7.0 の `ai-gateway access-policies`（非公開コマンド）、69.8.0・69.9.0 の `ai` 系（`ai traces` / `ai setup` / `ai gateway`、alpha）も未反映。69.10.0 の `vercel reviews` は公式ページが無く、`overview.md` にリリースノートの 1 行だけを収録。
+2026-12-24 の追従範囲は CLI のリリースノート差分と一部の CLI ページ（各ページの Source に記載）・Schedules 移行告知・SDK / ランタイム版のみ。2026-12-26 の追従で `references/functions/`・`deployment/`・`storage/`・`cli/` と `scripts/` は、取得日より後に更新された公式ページを本文まで照合して反映（`storage/marketplace/` の `neon.md`・`upstash.md`・`supabase.md` は出典 URL が無く未照合）。CLI のリリースノートのうち公式ページに載っていない `logs` / `logout` / `signup` の 69.x 追加分と、69.7.0 の `ai-gateway access-policies`（非公開コマンド）、69.8.0・69.9.0 の `ai` 系（`ai traces` / `ai setup` / `ai gateway`、alpha）も未反映。69.10.0 の `vercel reviews` は公式ページが無く、`overview.md` にリリースノートの 1 行だけを収録。
 
 ## ディレクトリ構成
 

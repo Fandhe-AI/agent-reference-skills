@@ -2,7 +2,7 @@
 
 Enable and disable Vercel CI (beta), and list, inspect, view logs of, search, and rerun runs
 
-Select the team that ran CI, or pass `--scope <team>`. Vercel CI is in beta, so features and settings may change. All subcommands support machine-readable output via `--format json` (`-F json`) or `--json`.
+Select the team that ran CI, or pass `--scope <team>`. Vercel CI is in beta, so features and settings may change. All subcommands support machine-readable output via `--json` (`--format json` / `-F json` is deprecated and not accepted by `env`).
 
 ## Signature / Usage
 
@@ -32,12 +32,12 @@ vercel ci disable --remote upstream --scope your-team --non-interactive
 
 ### Listing runs
 
-Shows runs for the current branch (alias `list`). `--status` is one of `queued` / `running` / `succeeded` / `failed` / `skipped`; `--limit` defaults to 20 (max 100).
+Shows runs for the current branch (alias `list`). `--status` is one of `queued` / `running` / `succeeded` / `failed` / `canceled` / `skipped`; `-n, --limit` defaults to 20 (max 100).
 
 ```sh
-vercel ci ls --branch main
+vercel ci ls --git-branch main
 vercel ci ls --all-branches --status failed
-vercel ci ls --format json
+vercel ci ls --json
 ```
 
 ### Run details
@@ -86,7 +86,18 @@ vercel ci inspect --json
 vercel ci logs your_run_id_here --task 'web#build' --follow --json
 ```
 
+### Environment variables for CI runs
+
+Vercel CLI 68.3.0 or later. Values are never printed; declare a variable in `turbo.json` so a task can read it.
+
+```sh
+vercel ci env list
+vercel ci env add API_TOKEN
+vercel ci env add API_URL --type config --value https://api.example.com
+vercel ci env update API_TOKEN
+vercel ci env remove your_variable_name_here
+```
+
 ## Notes
 
-- `vercel@68.3.0`: `vercel ci env` lists, adds, updates, and removes the environment variables Vercel CI runs use for the current repository (values from `--value`, stdin via `--value -`, or a masked prompt; never printed). `ci env remove` is approved without a terminal with `--confirm-name <name>`, not `--yes` (release notes https://vercel.com/docs/cli/release-notes, fetched 2026-12-10; not on the official ci page)
-- Source: https://vercel.com/docs/cli/ci (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/ci (fetched 2026-12-26)

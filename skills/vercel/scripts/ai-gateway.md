@@ -28,6 +28,8 @@ Team の Token Pass クレジットだけを使うキー（作成後に変更不
 vercel ai-gateway api-keys create --name token-pass --token-pass
 ```
 
+`--bypass-all-settings` はチームの制限（プロバイダー・モデル・データ保持・HIPAA・プロンプト学習）を受けないキーを作る（オーナーのみ。`--token-pass` と併用不可）。
+
 ## API キーの一覧・詳細・失効
 
 ```sh
@@ -86,7 +88,7 @@ vercel ai-gateway budgets inspect project my-project --json
 vercel ai-gateway budgets remove project my-project --confirm-name my-project
 ```
 
-## ルーティングルールの管理（beta）
+## ルーティングルールの管理
 
 モデルを別モデルへリライト。
 
@@ -236,4 +238,4 @@ vercel ai-gateway setup --reconfigure --yes
 
 - `vercel@68.3.0` 以降、`api-keys revoke` / `rules remove` / `budgets remove`（と隠しコマンドの `budgets defaults remove`）は `--yes` に代えて承認 `--confirm-name <NAME>` を取る（キー ID / ルール ID / 予算の対象名、`--default` ではスコープ）。`--yes` は人とスクリプトでは非推奨警告付きで次のメジャーまで動く。エージェントは `--yes` で実行できない。上の削除例は公式ページの `--confirm-name` 形式（last verified 2026-12-24）
 - `vercel@67.0.0`: `budgets set` は `--increase <USD>` で現在の予算に加算できる（`--amount` とは併用不可）。`vercel@65.17.0`: `budgets remove` の確認を拒否した場合の終了コードは 130
-- Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-10); リリースノート https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-26); リリースノート https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)

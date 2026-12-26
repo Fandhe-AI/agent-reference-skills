@@ -111,8 +111,11 @@ Passing an option that belongs to another app (such as `--access` for a Vercel C
 - After a successful `create` the CLI prints the new policy ID to stdout. Its confirmation leaves out the claims (which can name private repositories), so it is safe in CI logs.
 - `inspect` shows app, issuer, claims, projects, and Permissions. For a Vercel CLI policy these are derived by the API from the commands and can allow more than the commands selected. Text output shows the first five permissions; use `--json` for all.
 - `update` replaces only the parts you pass. You cannot change a policy's app or issuer; create a new policy instead.
+- The CLI omits this command from `vercel --help`; run `vercel oidc-policies --help` for its options
+- When stdout isn't a terminal, `list` writes tab-separated rows with a header row
+- The command doesn't set a policy's token lifetime (set it in the dashboard policy form); updating a policy keeps the lifetime
 - After deleting a policy, workloads that matched it can no longer exchange their OIDC tokens. In a terminal the CLI asks to confirm; in a script pass the policy ID again with `--confirm-name`.
-- Source: https://vercel.com/docs/cli/oidc-policies (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/oidc-policies (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related

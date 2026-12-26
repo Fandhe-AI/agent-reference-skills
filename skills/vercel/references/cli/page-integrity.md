@@ -117,7 +117,9 @@ Every subcommand accepts `-p, --project` (project other than the linked one) and
 - `approve` covers all environments for a script or connection that is not approved yet. If you narrow an approval from all environments to non-production only while blocking is on for all environments, the script or connection is blocked in Production (the CLI warns). `reject` applies to every environment. Rejecting a script listed by its path does not stop it from loading (CSP allows scripts from your own domain)
 - Headers: you can omit `--hash` only when you also omit `--message` in a terminal and one value needs review; otherwise the command fails without changing anything and exits with status 2, so a script cannot approve a value nobody has looked at
 - Release notes (vercel@69.0.0): added `vercel page-integrity <scripts|headers|connections> approve` and `reject`.
-- Source: https://vercel.com/docs/cli/page-integrity (fetched 2026-12-10; `list`, `approve`, and `reject` sections re-checked 2026-12-24, Priority upgrade and environment narrowing re-checked 2026-12-24)
+- Notifications can be configured for new scripts and third-party connections only; changes to approved script content or monitored headers appear in the inventory without a notification
+- The CLI omits this command from `vercel --help`; run `vercel page-integrity --help` for its options
+- Source: https://vercel.com/docs/cli/page-integrity (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related

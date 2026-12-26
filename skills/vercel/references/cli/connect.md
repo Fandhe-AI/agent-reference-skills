@@ -22,6 +22,12 @@ vercel connect create resend --connection-method api-key --name resend \
 vercel connect revoke-tokens scl_abc123 --my-tokens --confirm-name scl_abc123
 vercel connect contacts add linq/support --phone-number +12025550123
 vercel connect open scl_abc123
+vercel connect requests list --status pending
+vercel connect requests inspect cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718
+vercel connect requests create --name support-bot --data @manifest.json --no-project --reason "Support triage"
+vercel connect requests approve cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718 --revision sha256:9b1e4f07
+vercel connect requests reject cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718 --reason "Use the shared Linear connector"
+vercel connect requests withdraw cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718
 ```
 
 ## Options / Props
@@ -40,6 +46,26 @@ vercel connect open scl_abc123
 | `revoke-tokens <connector> --my-tokens / --all-tokens / --confirm-name <NAME> / --effects-digest <DIGEST> / --json` | Revoke tokens a connector issued; `--confirm-name` takes the connector ID; agents need the digest for `--all-tokens` |
 | `contacts add <connector> --phone-number <PHONE> / --json` | Add a phone contact (E.164, e.g. `+12025550123`, required) that a connector may message |
 | `open <connector> --json` | Open a connector in the Vercel dashboard (`--json` prints the URL) |
+| `requests <list\|inspect\|create\|approve\|reject\|withdraw>` | Connector requests: connectors a teammate submits for someone who can create them to approve. See below |
+
+### connect requests
+
+Connect readers see the whole team's queue; others see only their own requests. Approving does not create the connector; create it from the request in the dashboard. `reject` also revokes an approval before the connector is created. Use `--scope <team-slug>` to select the team.
+
+| Option | Subcommands | Description |
+|--------|-------------|-------------|
+| `--status <STATUS>` | `list` | `pending`, `approved`, `rejected`, `withdrawn`, `provisioning`, `provisioned`, or `provisioning-unknown` |
+| `--mine` | `list` | Only your own requests |
+| `--project <NAME_OR_ID>` | `list`, `create` | Filter by project, or request for it (`create` defaults to the linked project) |
+| `--next <CURSOR>` | `list` | Next page |
+| `--name <NAME>` | `create` | Required. Connector name |
+| `--data <JSON>` | `create` | Required. Connect manifest; `@<path>` or `@-` for stdin keeps secrets out of shell history. Put secrets only in the connector type's encrypted fields in the `create.body` of a `create-request/v1` manifest (stored write-only) |
+| `--reason <TEXT>` | `create`, `approve`, `reject` | Note for reviewers or requester (`approve` / `reject`: up to 100 characters) |
+| `--no-project` | `create` | Team-level connector; can't be combined with `--project` |
+| `-e, --environment <ENV>` | `create` | Environment(s), repeatable; needs a project; default production, preview, development |
+| `--git-branch <BRANCH>` | `create` | Limit a preview request to one branch (implies `--environment preview`); reviewers can't create a connector from such a request |
+| `--revision <REVISION>` | `approve`, `reject`, `withdraw` | Act only on this revision (`sha256:…`, at least 6 characters, from `inspect`); fails if the request changed |
+| `--json` | all | JSON output |
 
 ## Notes
 
@@ -58,9 +84,9 @@ vercel connect open scl_abc123
 - Trigger input is a JSON object with `verification` (values Vercel needs to verify incoming webhooks) and `registration` (values to register the webhook with the service; include it, even as `{}`, to request automatic registration where supported). Omitting `registration` when it is optional selects manual setup. Run `vercel connect create <service> --help` (or `--help --json`) for fields and an example. Manual webhook setup needs an interactive terminal (no `--json` / `--format=json`, files instead of piped stdin), and `--yes` neither chooses automatic registration nor confirms manual setup
 - Release notes (vercel@68.7.0): `vercel connect delete`, `vercel connect detach`, and `vercel connect revoke-tokens` take an approval in place of `--yes`: `--confirm-name <ID>` with the connector ID for `delete` and `revoke-tokens`, and `--confirm-name <NAME>` with the project for `detach`. Before they ask, they show what goes (the connector and how many projects it disconnects, the project and its environments, or whose tokens are revoked). Agents can no longer run them with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2) with the preview in `data.effects` and the command to run once the user approves, which names the connector by its ID even when it was chosen by UID. `connect delete --disconnect-all` (with projects connected) and `connect revoke-tokens --all-tokens` also take `--effects-digest <DIGEST>` from the preview, and agents must pass it: if the projects or the connector changed since, nothing is changed and the run fails with `effects_changed` (exit 1). The `--disconnect-all` preview and digest cover every connected project across all pages, and a project list that can't be read in full stops before anyone is asked. People and scripts keep the exit codes they had without a terminal (1, or 2 with `--json`) and when they answer no (0), and `--yes` still works for them with a deprecation warning until the next major. With `--json`, the receipt adds a `warnings` entry when `--yes` is passed; `--json` without an approval no longer fails up front with `--json requires --yes` (the command looks up the connector first, so a missing one gets its not-found error, then stops without prompting); the error without a terminal names the `--confirm-name` command to run. The official page (re-checked 2026-12-24) now shows `--confirm-name` and marks `--yes` deprecated
 - Release notes (vercel@68.7.0): the CLI requests user authorization when a connector requires consent to register triggers during creation or update
-- Release notes (vercel@68.3.0): added `vercel connect requests` to work with Vercel Connect connector requests: `list` (team queue, with `--status`, `--mine`, and `--project` filters), `inspect`, `create` (from a manifest file or stdin, for a project or the team), `approve`, `reject`, and `withdraw`. Every subcommand supports `--json`. The official page does not document these subcommands (2026-12-10); exact arguments are not stated in the release notes
+- `vercel connect requests` was added in vercel@68.3.0 (release notes)
 - Release notes (vercel@69.2.0): `connect delete`, `detach`, and `revoke-tokens` with `--json` and without `--yes` fail with exit `2` before making any request, as before 68.7.0 (this corrects the 68.7.0 statement above that `--json` no longer fails up front). The release note names only `--yes`; the current official page approves `--json` runs with `--confirm-name` (for example `vercel connect detach scl_abc123 --project my-app --confirm-name my-app --json`), so read the up-front failure as the case with no approval.
-- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-10; `detach`, `delete`, and `revoke-tokens` sections re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
