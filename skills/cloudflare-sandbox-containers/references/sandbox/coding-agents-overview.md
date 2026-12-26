@@ -75,7 +75,7 @@ curl "https://api.openai.com/v1/agents" \
 	--header "Authorization: Bearer $OPENAI_API_KEY" \
 	--json '{
 		"name": "sandbox-demo",
-		"model": "gpt-5.6-sol"
+		"model": "gpt-6.2-sol"
 	}'
 ```
 
