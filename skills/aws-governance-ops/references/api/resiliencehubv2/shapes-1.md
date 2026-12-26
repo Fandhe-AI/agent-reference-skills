@@ -1,5 +1,5 @@
 ---
-source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
+source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json
 ---
 
 # AWS Resilience Hub V2 data types (resiliencehubv2) (part 1/2)
@@ -8,7 +8,7 @@ source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59
 
 Structures, unions, enums and errors referenced by the operations of `resiliencehubv2`.
 
-Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L12576-L12582 (shape `ServiceCreatedMetadata`, lines 12576-12582 of the model file, verbatim):
+Snippet taken from https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json#L12641-L12647 (shape `ServiceCreatedMetadata`, lines 12641-12647 of the model file, verbatim):
 
 ```json
     "com.amazonaws.resiliencehubv2#ServiceCreatedMetadata": {
@@ -243,7 +243,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `target` | double | no | range 0..100 | The target availability percentage, expressed as a value between 0 and 100. |
+| `target` | double | no | range 0..100 | The target availability percentage. Choose the value that matches how much downtime your service can tolerate. There's no default value. Valid values:<br>- 99.9 - Allows about 8.8 hours of downtime per year.<br>- 99.95 - Allows about 4.4 hours of downtime per year.<br>- 99.99 - Allows about 53 minutes of downtime per year. |
 
 ### ConflictException
 
@@ -279,7 +279,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `timeBetweenBackupsInMinutes` | integer | no | range 0.. | The target time between backups, in minutes. |
+| `timeBetweenBackupsInMinutes` | integer | no | range 0..129600 | Specifies the target time between backups, in minutes. This is the longest interval between backups that your workload can tolerate. Valid values are 0–129,600 (90 days). |
 
 ### DependencyCriticality
 
@@ -372,6 +372,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 | `queryRange` | [QueryRange](shapes-1.md#queryrange) | yes |  | The query range data for the dependency. |
 | `criticality` | [DependencyCriticality](shapes-1.md#dependencycriticality) | yes |  | The criticality level of the dependency. |
 | `comment` | string | no |  | A user-provided comment about the dependency. |
+| `topAttributedResources` | list<[AttributedResource](shapes-2.md#attributedresource)> | no | length 0..3 | The resources with the most DNS queries for the dependency over the query range, up to three, in descending order of query count. |
+| `attributedResourceCount` | integer | no |  | The number of distinct resources that the dependency's DNS queries are attributed to over the query range. If more than 25 resources queried the dependency in any hour of the range, this is a lower bound. |
 
 ### DevOpsAgentConfidence
 
@@ -689,8 +691,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `rtoInMinutes` | integer | no | range 0.. | The recovery time objective (RTO) target for multi-AZ, in minutes. |
-| `rpoInMinutes` | integer | no | range 0.. | The recovery point objective (RPO) target for multi-AZ, in minutes. |
+| `rtoInMinutes` | integer | no | range 0..129600 | Specifies the recovery time objective (RTO) target for multiple Availability Zones (multi-AZ), in minutes. This is the longest time that your workload can take to recover if an Availability Zone fails. Valid values are 0–129,600 (90 days). |
+| `rpoInMinutes` | integer | no | range 0..129600 | Specifies the recovery point objective (RPO) target for multiple Availability Zones (multi-AZ), in minutes. This is the most data loss, measured in time, that your workload can tolerate if an Availability Zone fails. Valid values are 0–129,600 (90 days). |
 | `disasterRecoveryApproach` | [MultiAzDisasterRecoveryApproach](shapes-1.md#multiazdisasterrecoveryapproach) | no |  | The disaster recovery approach for multi-AZ. |
 
 ### MultiRegionDisasterRecoveryApproach
@@ -712,8 +714,8 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
-| `rtoInMinutes` | integer | no | range 0.. | The recovery time objective (RTO) target for multi-Region, in minutes. |
-| `rpoInMinutes` | integer | no | range 0.. | The recovery point objective (RPO) target for multi-Region, in minutes. |
+| `rtoInMinutes` | integer | no | range 0..129600 | Specifies the recovery time objective (RTO) target for multi-Region, in minutes. This is the longest time that your workload can take to recover if a Region fails. Valid values are 0–129,600 (90 days). |
+| `rpoInMinutes` | integer | no | range 0..129600 | Specifies the recovery point objective (RPO) target for multi-Region, in minutes. This is the most data loss, measured in time, that your workload can tolerate if a Region fails. Valid values are 0–129,600 (90 days). |
 | `disasterRecoveryApproach` | [MultiRegionDisasterRecoveryApproach](shapes-1.md#multiregiondisasterrecoveryapproach) | no |  | The disaster recovery approach for multi-Region. |
 
 ### ObservabilityAlarmInput
@@ -766,7 +768,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 | Name | Type | Required | Constraints | Description |
 |---|---|---|---|---|
 | `invokerRoleName` | string | yes | length 1..576; pattern `^([A-Za-z0-9_+=,.@\-]+/)*[A-Za-z0-9_+=,.@\-]+$` |  |
-| `crossAccountRoles` | list<[CrossAccountRole](shapes-1.md#crossaccountrole)> | no | length ..5 | The list of cross-account IAM role ARNs. |
+| `crossAccountRoles` | list<[CrossAccountRole](shapes-1.md#crossaccountrole)> | no | length ..10 | The list of cross-account IAM role ARNs. |
 
 ### Policy
 
@@ -934,6 +936,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 |---|---|---|---|---|
 | `timestamp` | timestamp | yes |  | The timestamp of the data point. |
 | `queryCount` | long | yes |  | The number of queries at this data point. |
+| `attributedResourceCount` | integer | no |  | The number of distinct resources that the dependency's DNS queries are attributed to in the data point's period. For an hourly data point, the count is exact. For a daily data point, a count above 25 can be a lower bound. |
 
 ### QueryGranularity
 
@@ -1442,7 +1445,7 @@ Snippet taken from https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8
 
 ## Notes
 
-- Source: https://github.com/aws/api-models-aws/blob/b62fee37db08daa9e8155b8217b59c755bf40ea0/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `b62fee37db08daa9e8155b8217b59c755bf40ea0`, 2026-12-22).
+- Source: https://github.com/aws/api-models-aws/blob/2db75858fb106a3570a7f936172e785c7b2f12c1/models/resiliencehubv2/service/2026-02-17/resiliencehubv2-2026-02-17.json (api-models-aws commit `2db75858fb106a3570a7f936172e785c7b2f12c1`, 2026-12-23).
 
 ## Related
 
