@@ -27,7 +27,7 @@ const batchResult = await env.DB.batch([
 | Maximum storage per account | 1 TB (Workers Paid) <sup>1</sup> / 5 GB (Free) |
 | Time Travel duration (point-in-time recovery) | 30 days (Workers Paid) / 7 days (Free) |
 | Maximum Time Travel restore operations | 10 restores per 10 minutes (per database) |
-| Queries per Worker invocation (subrequest limits) | 1000 (Workers Paid) / 50 (Free) |
+| Queries per Worker invocation (subrequest limits) | 10,000 by default, configurable up to 10 million (Workers Paid) / 1,000 (Free) |
 | Maximum number of columns per table | 100 |
 | Maximum number of columns in a query result | 100 |
 | Maximum number of rows per table | Unlimited (excluding per-database storage limits) |
@@ -52,8 +52,8 @@ Footnotes:
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/d1/platform/limits/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
-- Batch limits: per-query limits apply to each statement inside `db.batch()` (e.g. 100 KB statement length per statement). A `db.batch()` call counts as a single query against the queries-per-invocation limit; 2,000 individual queries in one invocation fail with `Too many API requests by single Worker invocation`.
+- Source: https://developers.cloudflare.com/d1/platform/limits/ (cloudflare-docs production `f49b5fc508f04a2397764b2a5e27b3d723f01464`, retrieved 2026-12-26).
+- Batch limits: per-query limits apply to each statement inside `db.batch()` (e.g. 100 KB statement length per statement). A `db.batch()` call counts as a single query against the queries-per-invocation limit; 2,000 individual queries in one invocation on the Free plan fail with `Too many API requests by single Worker invocation`.
 - The 10 GB per-database limit cannot be increased. D1 is designed for horizontal scale-out across many smaller (10 GB) databases (per-user, per-tenant, per-entity).
 - Each database is single-threaded and processes queries one at a time: at 1 ms per query at most 1,000 queries/sec; at 100 ms at most 10/sec. There is also per-request overhead not included in reported timings. To raise throughput, reduce the number of requests (use `batch()`). When the queue is full the database returns an "overloaded" error.
 - Each database is backed by a single Durable Object; with read replication each replica is a separate Durable Object and the guidelines apply independently.
