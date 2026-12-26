@@ -19,12 +19,6 @@
 > [!IMPORTANT]
 > Kubb does not run in the Vite, Nuxt, or Astro dev server. Run `kubb generate` before starting one.
 
-### The `config` option
-
-**`config`** — Type: `UserConfig`
-
-One config object, not an array or a function. Without it, the plugin loads `kubb.config.ts` like the CLI and builds each config that has an `input`.
-
 ### How the build runs Kubb
 
 - It applies the `defineConfig` [defaults](../reference/configuration.md#defaults) and runs `output.format`, `lint`, and `postGenerate`.
@@ -267,6 +261,14 @@ export default defineConfig({
 #### Run the build
 
 Run `astro build`.
+
+## Options / Props
+
+### The `config` option
+
+**`config`** — Type: `UserConfig`
+
+One config object, not an array or a function. Without it, the plugin loads `kubb.config.ts` like the CLI and builds each config that has an `input`.
 
 ## Notes
 

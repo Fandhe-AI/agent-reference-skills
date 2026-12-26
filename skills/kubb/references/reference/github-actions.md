@@ -65,7 +65,7 @@ The action installs dependencies when `node_modules` is missing and `kubb` or an
 - Yarn 2 and later need `nodeLinker: node-modules`, because Kubb does not load plugins through Plug'n'Play.
 - A failed install shows in the pull request comment. Without a lockfile, the step fails and asks you to commit one or install in an earlier step.
 
-Install scripts run as the same user as the action. The action strips `INPUT_*` variables, such as `token` and `github-token`, and the `ACTIONS_*` token and URL variables, but the rest of the step's environment, such as a `GITHUB_TOKEN` in `env:`, still reaches them. Keep secrets out of the job's `env:`, or install in an earlier step when the scripts are not trusted. With `id-token: write`, any step of the job can request an ID token, so run untrusted install scripts through the action, or in a job without `id-token: write`.
+Install scripts run as the same user as the action. The action strips `INPUT_*` variables, such as `token` and `github-token`, and the `ACTIONS_*` token and URL variables, but the rest of the step's environment, such as a `GITHUB_TOKEN` in `env:`, still reaches them. Keep secrets out of the job's `env:`. With `id-token: write`, any step of the job can request an ID token, so run install scripts you do not trust through the action, or in a job without `id-token: write`.
 
 #### Pull request comment
 
@@ -143,7 +143,7 @@ jobs:
 - The official page moved from kubb.dev to kubb.studio (#5040). This page follows the kubb.studio page, which has no version pin.
 - Migration (5.20 → 5.40): `snapshot` was renamed to `build` (`kubb studio build`, output `snapshot-id` → `build-id`, `agent-url` → `runner-url`, comment `Changes since the previous snapshot` → `Changes since the previous build`, the Studio terminology change in 5.34.0). `token` became optional and can be exchanged for a 1-hour key by OIDC (`id-token: write`). The `install` and `bump` inputs, `package-version` being an exact version that is "new and higher than the last release", the Dependency install table, the removal of `INPUT_*` / `ACTIONS_*`, and the automatic setting of `KUBB_BUILD_PATH` come from the docs diff 5.20 → 5.40 (no individual changelog entry). The `package-name` input is not in the 5.40.0 inputs table (whether it was removed is unconfirmed in the official docs)
 - Adapted (not in the official docs): Actions are pinned to the commit SHA of the tag shown in the trailing comment (resolved 2026-12-10) instead of a mutable tag.
-- Adapted (not in the official docs): the sentence about `id-token: write` after the `env:` advice comes from the official "Publish Kubb builds with GitHub Actions" page.
+- Adapted (not in the official docs): the advice about untrusted install scripts follows the official "Publish Kubb builds with GitHub Actions" page instead of "install in an earlier step", which leaves the ID token of the job reachable.
 - Source: https://kubb.studio/docs/builds/github-action-reference (unversioned product docs, retrieved 2026-12-26)
 
 ## Related
