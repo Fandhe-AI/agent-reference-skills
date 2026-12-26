@@ -15,7 +15,9 @@ user-invocable: false
 TanStack Query (`@tanstack/react-query`) v5 の公式ドキュメントを蒸留したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 @tanstack/react-query 5.108.9（TanStack/query release-2026-12-18-1846 で docs を pin、取得日 2026-12-23）。
+対象 @tanstack/react-query 5.108.10（TanStack/query release-2026-12-25-1857、確認日 2026-12-26）。
+
+5.108.9 → 5.108.10 は `QueriesObserver` の不具合修正 2 件で、`useQueries` / `QueriesObserver` のページの Notes に反映した。React 向け docs の差分は `QueriesObserver` 自動生成リファレンスの行番号だけのため、各ページの Source の pin は変えていない。
 
 未追従: 2026-12-23 の更新（5.108.7 からの差分）で再取得したのは `useInfiniteQuery` / `useSuspenseInfiniteQuery` / `infiniteQueryOptions` / TypeScript / prefetching / devtools のページ。他のページの Source は `release-2026-11-06-2304`（5.107.1、取得 2026-11-14）または `release-2026-12-08-0832`（5.108.7、取得 2026-12-10）のまま据え置く（公式の差分が無いか、import 順・リンク・誤字などでスキルの記述に影響しないため）。
 
