@@ -17,14 +17,14 @@ Both designs mark the saved values as the new baseline, so `formState.isDirty` t
 
 `subscribe` runs a callback when values change, without re-rendering the form. The hook below waits until the user pauses, saves, and handles a change made while a save is still in progress:
 
-Adapted (not in the official docs): a `disposed` flag stops a queued save from starting after the effect is cleaned up.
+Adapted (not in the official docs): `delay` is kept in a ref so that changing it does not restart the effect while a request is in flight, a `disposed` flag stops a queued save from starting after unmount, and an `unsaved` status covers edits the server does not have yet.
 
 ```tsx
 // use-autosave.ts
 import { useEffect, useRef, useState } from "react"
 import type { FieldValues, UseFormReturn } from "react-hook-form"
 
-type AutosaveStatus = "idle" | "saving" | "saved" | "error"
+type AutosaveStatus = "idle" | "unsaved" | "saving" | "saved" | "error"
 
 export function useAutosave<T extends FieldValues>(
   form: UseFormReturn<T>,
@@ -34,10 +34,12 @@ export function useAutosave<T extends FieldValues>(
   const { subscribe, getValues, resetDefaultValues } = form
   const [status, setStatus] = useState<AutosaveStatus>("idle")
 
-  // Always call the latest save function without restarting the subscription.
+  // Use the latest save function and delay without restarting the subscription.
   const saveRef = useRef(save)
+  const delayRef = useRef(delay)
   useEffect(() => {
     saveRef.current = save
+    delayRef.current = delay
   })
 
   useEffect(() => {
@@ -63,7 +65,8 @@ export function useAutosave<T extends FieldValues>(
         // The sent values become the new defaults. Values typed during the
         // save differ from them, so they stay dirty and are saved next.
         resetDefaultValues(sent)
-        setStatus("saved")
+        const current = JSON.stringify(getValues())
+        setStatus(current === JSON.stringify(sent) ? "saved" : "unsaved")
       } catch {
         // The form stays dirty, so the next change tries again.
         setStatus("error")
@@ -82,7 +85,13 @@ export function useAutosave<T extends FieldValues>(
         clearTimeout(timer)
         // Updating the defaults after a save also runs this callback. Skip it
         // when nothing is left to save.
-        if (isDirty) timer = setTimeout(run, delay)
+        if (isDirty) {
+          setStatus("unsaved")
+          timer = setTimeout(run, delayRef.current)
+        } else if (!saving) {
+          // The user changed the values back before they were sent.
+          setStatus((status) => (status === "unsaved" ? "saved" : status))
+        }
       },
     })
 
@@ -91,7 +100,7 @@ export function useAutosave<T extends FieldValues>(
       clearTimeout(timer)
       unsubscribe()
     }
-  }, [subscribe, getValues, resetDefaultValues, delay])
+  }, [subscribe, getValues, resetDefaultValues])
 
   return status
 }
@@ -127,6 +136,7 @@ export function SettingsForm({ settings }: { settings: Settings }) {
       <textarea id="bio" {...form.register("bio")} />
 
       <p aria-live="polite">
+        {status === "unsaved" && "Unsaved changes."}
         {status === "saving" && "Saving…"}
         {status === "saved" && "All changes saved."}
         {status === "error" && "We couldn't save your changes."}
@@ -279,7 +289,7 @@ const onSubmit = async (values: Application) => {
 ## Notes
 
 - Source: https://react-hook-form.com/advanced-usage/autosave (documentation master 13edd13, fetched 2026-12-26)
-- Adapted from the official examples: `useAutosave` does not start a queued save after cleanup, and the per-field example queues saves for each field and builds the new defaults from a ref. The browser draft example does not write back values that are already submitted.
+- Adapted from the official examples: `useAutosave` does not start a queued save after cleanup, and the per-field example queues saves for each field and builds the new defaults from a ref. The hook also reads `delay` from a ref and reports an `unsaved` status. The browser draft example does not write back values that are already submitted.
 
 ## Related
 
