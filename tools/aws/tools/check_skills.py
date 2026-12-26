@@ -728,7 +728,7 @@ def license_problems(d, name):
     if draft is None:
         out.append(f'LICENSE.md と botocore {ver} の草案との全文一致は未検査（{flag} が無い）')
     elif t != draft.replace('{{SKILL}}', name):
-        out.append('LICENSE.md が LICENSE.draft.md（{{SKILL}} を置換）と一致しない')
+        out.append(f'LICENSE.md が botocore {ver} の草案（{flag}。{{{{SKILL}}}} を置換）と一致しない')
     sp = os.path.join(d, 'SKILL.md')
     if os.path.exists(sp):
         st = open(sp, encoding='utf-8').read()
