@@ -299,7 +299,7 @@ Omit this procedure if you want to use the default Amazon Cognito email configur
 
 ## Notes
 
-- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.md; retrieved 2026-12-24; guide Document history latest entry 2026-12-14)
+- Source: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html (Markdown twin https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.md; retrieved 2026-12-26; guide Document history latest entry 2026-12-14)
 - Mechanical change: heading levels are shifted under the template sections; callouts are written as GitHub alerts; tab titles are written as italic labels; list markers `+` are written as `-`; links to anchors within the page are written with the page URL; the wording is unchanged.
 - Distinction: this page describes the email settings of Amazon Cognito user pools. The custom email sender Lambda trigger is on the Custom email sender page of this category, and AWS Lambda itself is covered by the `aws-lambda` skill.
 - Distinction: IAM policies, including the Amazon SES sending authorization policy, are covered by the `aws-iam` skill; this page covers only the Amazon Cognito side.
