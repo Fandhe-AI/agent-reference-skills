@@ -56,6 +56,7 @@ const response = await env.AI.run(
 
 ## Notes
 
+- `@cf/deepseek-ai/deepseek-v4.1-flash-1214` requires the Workers Paid plan or prepaid AI Gateway credits (https://developers.cloudflare.com/workers-ai/platform/pricing/, cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 - Source: https://developers.cloudflare.com/workers-ai/features/prompt-caching/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Enabled by default for select models; compatibility and pricing are on each model page. Cached input tokens are billed at a discounted rate (see Pricing).
 - Prefix caching matches the exact token sequence from the start; a single token difference invalidates the cache from that point.
