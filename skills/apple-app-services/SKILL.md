@@ -1,11 +1,7 @@
 ---
 name: apple-app-services
 description: >
-  Apple アプリサービス。StoreKit 2/CloudKit/WidgetKit/ActivityKit/User Notifications/
-  Core Location/MapKit/HealthKit/Sign in with Apple/Declared Age Range/PermissionKit。
-  Product,Transaction,RequestReviewAction,CKRecord,CKUserIdentity,
-  Widget,TimelineProvider,UNUserNotificationCenter,CLLocationManager,CLServiceSession,Map,
-  MKGeocodingRequest,HKHealthStore,ASAuthorizationController,AuthorizationController。
+  Apple アプリサービス。StoreKit 2/CloudKit/WidgetKit/ActivityKit/User Notifications/Core Location/MapKit/HealthKit/Sign in with Apple/Declared Age Range/PermissionKit(年齢確認)。Product,Transaction,RequestReviewAction,CKRecord,CKUserIdentity,Widget,TimelineProvider,UNUserNotificationCenter,CLLocationManager,CLServiceSession,Map,MKGeocodingRequest,HKHealthStore,ASAuthorizationController,AuthorizationController。
 user-invocable: false
 ---
 
