@@ -10,7 +10,7 @@ With `embedded-hal` traits: M platform implementations + N driver implementation
 
 ## embedded-hal Traits
 
-Standard interfaces defined in the `embedded-hal` crate:
+Standard interfaces defined in the `embedded-hal` crate (paths below are the 0.2 series):
 
 | Trait | Interface |
 |-------|-----------|
@@ -71,8 +71,10 @@ led.on().unwrap();
 
 - `embedded-hal` supports three HAL implementation sources: real hardware, Linux sysfs, and mock/test adapters
 - Embedded systems have no OS and no user-installable software; firmware is compiled as a whole, so only the application layer needs to change per platform
-- The `embedded-hal` v1.0 API differs from older v0.2 in error handling (associated `Error` types are now required)
+- The examples use `embedded-hal` 0.2 paths (`digital::v2`). 1.0 organizes traits per peripheral (e.g. `embedded_hal::digital`) and removed `adc::OneShot` and `timer::CountDown`; see https://github.com/rust-embedded/embedded-hal/blob/master/docs/migrating-from-0.2-to-1.0.md
 - Check crates.io for `embedded-hal-impl` crates for your specific MCU family
+- Source: https://doc.rust-lang.org/embedded-book/portability/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/portability, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

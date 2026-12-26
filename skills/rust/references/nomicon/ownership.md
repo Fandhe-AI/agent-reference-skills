@@ -52,8 +52,10 @@ fn longest<'a>(x: &'a str, y: &'a str) -> &'a str {
 
 - **Subtyping and variance**: `&'long T` is a subtype of `&'short T` (longer lifetimes are subtypes of shorter ones). `&mut T` is **invariant** over `T` to prevent use-after-free via aliased mutable references. `&T` is **covariant** over `T`.
 - **Destructor extends lifetime**: if a struct holds a reference and implements `Drop`, the borrow lasts until after `drop` is called, which can prevent otherwise-valid operations.
-- **Borrow checker limitations**: some logically correct programs are rejected (e.g., `HashMap::get_default` patterns) because the checker extends borrows conservatively. Using raw pointers or restructuring code is sometimes necessary.
+- **Borrow checker limitations**: some logically correct programs are rejected because the lifetime system is too coarse-grained for them. Using raw pointers or restructuring code is sometimes necessary.
 - **Non-lexical lifetimes (NLL)**: the borrow checker tracks lifetimes to the last use, not end of scope — `data.push(4)` is allowed after `println!("{x}")` if `x` is no longer used.
+- Source: https://doc.rust-lang.org/nomicon/ownership.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/ownership.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

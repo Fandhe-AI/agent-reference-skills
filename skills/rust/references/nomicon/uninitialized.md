@@ -49,6 +49,8 @@ let arr: [Box<u32>; N] = {
 - **Drop on uninitialized data is UB**: every control path (including panics) through a variable with a destructor must initialize it before going out of scope. `MaybeUninit` itself has no drop glue, so partial initialization during loops is safe if the initialized portion is tracked manually.
 - **Transmute constraint**: `[MaybeUninit<T>; N]` has the same layout as `[T; N]`, making transmutation safe for arrays. `Option<MaybeUninit<T>>` does **not** have the same layout as `Option<T>`.
 - Safe Rust prevents reading uninitialized stack variables at compile time via branch analysis. The borrow checker does not evaluate actual values, only control flow.
+- Source: https://doc.rust-lang.org/nomicon/uninitialized.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/uninitialized.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -126,6 +126,8 @@ fn set_bit(reg: &mut u32, bit: u32) {
 - `build.rs` runs on the host machine so it can use any host Rust crate
 - `repr(packed)` fields may be unaligned; reading them requires `core::ptr::read_unaligned` in some cases
 - Rust's borrow checker eliminates the category of bugs caused by pointer aliasing in C
+- Source: https://doc.rust-lang.org/embedded-book/c-tips/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/c-tips, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -56,6 +56,8 @@ $ cargo build --release
 - Distribute binaries as archive files (`.tar.gz`, `.zip`) attached to GitHub Releases.
 - Recommended progression: start with `cargo publish`, then add binary releases, then OS package managers.
 - ripgrep is the canonical example of a well-distributed Rust CLI tool.
+- Source: https://rust-cli.github.io/book/tutorial/packaging.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/tutorial/packaging.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

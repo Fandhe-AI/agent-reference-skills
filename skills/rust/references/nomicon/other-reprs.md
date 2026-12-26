@@ -57,6 +57,8 @@ struct WireFormat { tag: u8, value: u32 }
 - **`repr(C)` for enums**: guarantees the discriminant type follows C rules. ZSTs remain zero-sized (unlike C++).
 - **`repr(C)` for FFI**: required for structs and enums passed across `extern "C"` boundaries. Use `rust-bindgen` / `cbindgen` to auto-generate layouts.
 - **`repr(align(n))`** use cases: padding array elements to cache-line boundaries to prevent false sharing in concurrent code; meeting hardware alignment requirements.
+- Source: https://doc.rust-lang.org/nomicon/other-reprs.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/other-reprs.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

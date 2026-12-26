@@ -65,6 +65,11 @@ Reference material, glossary, and links to further resources for embedded Rust d
 - [probe-rs](https://probe.rs) — modern Rust debugging toolchain
 - [Embedded Rust FAQ](https://docs.rust-embedded.org/faq.html)
 
+## Notes
+
+- Source: https://doc.rust-lang.org/embedded-book/appendix/glossary.html (pinned: https://github.com/rust-embedded/book/blob/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/appendix/glossary.md, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
+
 ## Related
 
 - [intro.md](./intro.md)

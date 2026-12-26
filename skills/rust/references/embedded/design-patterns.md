@@ -14,6 +14,7 @@ This chapter collects patterns recommended for embedded Rust, with a focus on HA
 
 ### Predictability
 - **C-CTOR**: Peripheral initialization uses constructor methods (not extension traits) for clarity
+- **C-INLINE**: Methods are decorated with `#[inline]` where appropriate
 
 ### GPIO Interfaces
 - **C-ZST-PIN**: Pin types are zero-sized by default (no runtime storage)
@@ -79,6 +80,8 @@ Allows returning peripherals to the PAC layer for reconfiguration.
 - Prefer constructor methods over extension traits; constructors appear in rustdoc naturally grouped with the type
 - Zero-sized pin types are important for performance: arrays of pins in tight loops should compile to pure register writes
 - The full HAL design guide is at: https://doc.rust-lang.org/embedded-book/design-patterns/hal/
+- Source: https://doc.rust-lang.org/embedded-book/design-patterns/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/design-patterns, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

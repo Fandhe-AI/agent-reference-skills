@@ -17,8 +17,8 @@ Rust — システムプログラミング言語。所有権・借用・ライ�
 言語仕様・コード記述・ビルド（Cargo）・Unsafe Rust・組込み・CLI 開発時に参照する。
 対象: Rust 1.101.0 (2026-12-24)。The Reference / Edition Guide / rustc Book / rustdoc Book は rust-lang/rust タグ 1.101.0 の同梱版（reference@3989fe9、edition-guide@ab8544a は 1.100 から変更なし）、Cargo Book は同タグ同梱の cargo@6b5fa47。
 1.101 の主な変更（`#[optimize]` 安定化、Cargo の `trim-paths` 安定化・`build.profile` / `install.profile`・git CLI での取得の既定化、`-Cembed-metadata`、新規安定 API 等）と 1.100 の主な変更（never type `!` 安定化、`extern "custom"`、`[lints.cargo]` 等）は reference / rustc / cargo / edition-guide / rustdoc / stdlib の該当ページに反映済み。
-The Rust Programming Language（references/book/、book@2771df1）と Rust by Example（references/by-example/、rust-by-example@dcc14f9）は 1.101.0 同梱版と照合した要約。
-未追従: Rustonomicon・Embedded Rust Book・rustlings・CLI Book は別リポジトリ由来で、従来の内容のまま（1.101.0 同梱版との差分は未確認）。errors（エラーコード）・samples・scripts の 1.101 対応は未確認。
+別リポジトリ由来の要約: The Rust Programming Language（book@2771df1）・Rust by Example（rust-by-example@dcc14f9）・Rustonomicon（nomicon@b0bb569）・Embedded Rust Book（embedded-book@637b4a0）は 1.101.0 同梱版、CLI Book は book@3b4a5c9、Rustlings は v6.5.0 と照合。
+errors（掲載コード）・samples・scripts は 1.101.0 への影響を確認済み（全エラーコードの網羅ではない）。
 
 ## ディレクトリ構成
 

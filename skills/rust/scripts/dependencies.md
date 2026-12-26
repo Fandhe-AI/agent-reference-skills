@@ -25,7 +25,7 @@ cargo remove serde
 ```sh
 cargo update
 cargo update -p regex
-cargo update --precise regex 1.9.0
+cargo update regex --precise 1.9.0
 cargo update --recursive
 ```
 

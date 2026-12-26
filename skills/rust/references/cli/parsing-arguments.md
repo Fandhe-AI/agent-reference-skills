@@ -42,6 +42,8 @@ fn main() {
 - For short/long flags use `#[arg(short, long)]` on fields; for positional arguments just declare fields without the attribute.
 - `clap` also supports sub-commands, shell completions (`clap_complete`), and custom validation.
 - Low-level alternative: `std::env::args()` returns an iterator of raw `String`s (index 0 is the binary name).
+- Source: https://rust-cli.github.io/book/tutorial/cli-args.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/tutorial/cli-args.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

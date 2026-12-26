@@ -20,6 +20,8 @@ Hello, world!
 - `cargo new <name>` creates a binary project by default; use `--lib` for a library.
 - `Cargo.toml` holds metadata and the dependency list; `src/main.rs` is the entry point.
 - Run with `cargo run` during development; `cargo build --release` for an optimized binary.
+- Source: https://rust-cli.github.io/book/tutorial/setup.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/tutorial/setup.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

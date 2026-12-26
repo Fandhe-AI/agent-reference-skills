@@ -50,6 +50,8 @@ warn!("oops, nothing implemented!");
 - Log levels ordered by severity (highest first): `error` > `warn` > `info` > `debug` > `trace`.
 - Add `#[derive(Debug)]` to custom types to enable `{:?}` formatting.
 - Avoid printing raw ANSI escape codes; use a crate like `ansi_term` or `colored` instead.
+- Source: https://rust-cli.github.io/book/tutorial/output.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/tutorial/output.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

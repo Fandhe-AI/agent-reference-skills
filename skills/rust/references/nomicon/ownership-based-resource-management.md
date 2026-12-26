@@ -15,7 +15,7 @@ impl Drop for FileGuard {
     }
 }
 
-// Drop order: fields drop in declaration order; struct drops after fields
+// Drop order: the struct's own Drop::drop runs first, then fields drop in declaration order
 struct Outer { first: Inner, second: Inner }
 // On drop: Outer::drop → first.drop → second.drop
 
@@ -35,7 +35,7 @@ let val = ManuallyDrop::new(String::from("hello"));
 ### Destructors
 
 - `Drop::drop` is called automatically; Rust then recursively drops all fields.
-- There is **no stable way to suppress recursive field dropping**. If a custom drop needs to deallocate a field's backing memory manually, wrap that field in `Option<T>` and `.take()` it before deallocation, then call `mem::forget` on the taken value to prevent double-free.
+- Recursive field dropping after `Drop::drop` can't be switched off for a plain field (`std::mem::ManuallyDrop<T>` suppresses it). If a custom drop needs to deallocate a field's backing memory manually, wrap that field in `Option<T>` and `.take()` it before deallocation, then call `mem::forget` on the taken value to prevent double-free.
 - You **cannot move out of `self`** in `Drop::drop` (only `&mut self` is available).
 
 ### Leaking
@@ -49,6 +49,8 @@ let val = ManuallyDrop::new(String::from("hello"));
 
 - Rust has no special constructor syntax; use inherent `new()` methods by convention.
 - **Partial construction is dangerous** if a panic occurs mid-way: any fields already initialized will not be dropped unless the struct itself implements `Drop` carefully.
+- Source: https://doc.rust-lang.org/nomicon/obrm.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/obrm.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -16,12 +16,12 @@ match result {
     Err(_) => println!("caught a panic"),
 }
 
-// REQUIRED at FFI boundaries: prevent unwinding into C
+// Catch at the FFI boundary to avoid aborting the process
 extern "C" fn my_callback() {
     let _ = std::panic::catch_unwind(|| {
         rust_code_that_might_panic();
     });
-    // handle or ignore; never let panic cross the boundary
+    // handle or ignore; a panic that reaches the "C" boundary aborts
 }
 
 // "C-unwind" ABI: explicitly allow propagation across FFI
@@ -61,10 +61,12 @@ The RAII guard pattern is the idiomatic solution — it is equivalent to a `fina
 ## Notes
 
 - **Cost**: Rust's unwinding is optimized for the non-panicking path (zero cost when no panic occurs). Actual unwinding is *more* expensive than in Java or C++ because it is less common.
-- **FFI boundary rule**: unwinding across an ABI boundary (into C code) without using the `-unwind` ABI suffix is **Undefined Behavior**. Always use `catch_unwind` at the boundary or use `extern "C-unwind"` if C++ exception interop is needed.
+- **FFI boundary rule**: if unwinding reaches an ABI boundary without the `-unwind` suffix, a Rust `panic` safely aborts the process, while a foreign exception entering Rust is **Undefined Behavior**. Use `catch_unwind` to avoid the abort, or `extern "C-unwind"` to let unwinding cross.
 - **`catch_unwind` is not try/catch**: it only catches unwinding panics, not `abort`. Use it sparingly — primarily at FFI boundaries or in thread pools.
 - **Poisoning**: `Mutex` marks itself poisoned when a panic occurs inside a locked section. Future `lock()` calls return `Err`. This is a logic-safety mechanism, not memory safety — the data may be in an inconsistent state after the panic.
 - Programs compiled with `panic = "abort"` never unwind; `catch_unwind` is a no-op.
+- Source: https://doc.rust-lang.org/nomicon/unwinding.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/unwinding.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

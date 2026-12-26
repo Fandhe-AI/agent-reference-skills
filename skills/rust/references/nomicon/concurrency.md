@@ -55,6 +55,8 @@ Common `!Send` / `!Sync` types: `Rc<T>`, `Cell<T>`, `RefCell<T>`, raw pointers, 
 - **Deadlocks** are not prevented; Rust treats them as logic errors.
 - When combining a bounds check with `get_unchecked`, the bounds check and the unsafe access must use the **same** load of the index value. A second atomic load can race with another thread.
 - `Mutex` poisoning: if a thread panics while holding a mutex, the mutex is marked poisoned. Subsequent `lock()` returns `Err(PoisonError)`. The data may be logically inconsistent; callers must decide whether to recover or propagate.
+- Source: https://doc.rust-lang.org/nomicon/concurrency.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/concurrency.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

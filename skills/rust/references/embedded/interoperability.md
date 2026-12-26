@@ -25,7 +25,7 @@ void cool_function(int i, char c, CoolStruct *cs);
 ```
 
 ```rust
-use cty::{c_int, c_char};
+use core::ffi::{c_int, c_char};
 
 #[repr(C)]
 pub struct CoolStruct {
@@ -119,8 +119,11 @@ pub struct Packet { pub id: u16, pub length: u8, pub data: u8 }
 
 - All FFI calls are `unsafe` in Rust; the programmer ensures C contracts are upheld
 - `build.rs` runs on the *host* machine, not the target; use cross-compilation-aware flags when invoking compilers
-- For RTOS integration (FreeRTOS, ChibiOS), pre-built binding crates often exist on crates.io
+- For RTOS integration (FreeRTOS, ChibiOS), pre-built binding crates often exist on crates.io; the [Zephyr Project](https://docs.zephyrproject.org/latest/develop/languages/rust/index.html) publicly supports Rust interoperability
+- The `#[no_mangle]` example above is for editions before 2024; edition 2024 requires `#[unsafe(no_mangle)]`
 - Dynamic libraries (`cdylib`) are rarely used in embedded; prefer `staticlib` for firmware
+- Source: https://doc.rust-lang.org/embedded-book/interoperability/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/interoperability, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

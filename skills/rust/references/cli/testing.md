@@ -31,26 +31,35 @@ fn find_a_match() {
 ```
 
 ```rust
-// Integration test – tests/cli.rs
-use assert_cmd::Command;
-use assert_fs::prelude::*;
-use predicates::prelude::*;
+use assert_cmd::cargo::*; // Import cargo_bin_cmd! macro and methods
+use predicates::prelude::*; // Used for writing assertions
 
 #[test]
-fn file_doesnt_exist() {
-    let mut cmd = Command::cargo_bin("grrs").unwrap();
+fn file_doesnt_exist() -> Result<(), Box<dyn std::error::Error>> {
+    let mut cmd = cargo_bin_cmd!("grrs");
+
     cmd.arg("foobar").arg("test/file/doesnt/exist");
-    cmd.assert().failure().stderr(predicate::str::contains("No such file"));
+    cmd.assert()
+        .failure()
+        .stderr(predicate::str::contains("could not read file"));
+
+    Ok(())
 }
 
-#[test]
-fn find_content_in_file() {
-    let file = assert_fs::NamedTempFile::new("sample.txt").unwrap();
-    file.write_str("A test\nActual content\nMore content\nAnother test").unwrap();
+use assert_fs::prelude::*;
 
-    let mut cmd = Command::cargo_bin("grrs").unwrap();
+#[test]
+fn find_content_in_file() -> Result<(), Box<dyn std::error::Error>> {
+    let file = assert_fs::NamedTempFile::new("sample.txt")?;
+    file.write_str("A test\nActual content\nMore content\nAnother test")?;
+
+    let mut cmd = cargo_bin_cmd!("grrs");
     cmd.arg("test").arg(file.path());
-    cmd.assert().success().stdout(predicate::str::contains("A test"));
+    cmd.assert()
+        .success()
+        .stdout(predicate::str::contains("A test\nAnother test"));
+
+    Ok(())
 }
 ```
 
@@ -58,12 +67,14 @@ fn find_content_in_file() {
 
 - Rust's built-in `#[test]` attribute and `cargo test` require no extra crates for unit tests.
 - **Unit tests**: extract core logic into free functions that accept `impl std::io::Write` instead of printing to stdout directly; pass `Vec<u8>` as the writer in tests.
-- **Integration tests**: place in `tests/cli.rs`; `assert_cmd` compiles the binary via `Command::cargo_bin`.
+- **Integration tests**: place in `tests/cli.rs`; `assert_cmd`'s `cargo_bin_cmd!` macro runs the compiled binary.
 - `assert_fs::NamedTempFile` creates temporary files that are automatically deleted when the variable goes out of scope.
 - `predicates` provides composable assertion helpers (`contains`, `starts_with`, `is_empty`, etc.) with descriptive failure messages.
 - Split `src/main.rs` into `src/lib.rs` (logic, `pub fn`) + `src/main.rs` (thin `fn main`) to make library functions reusable in tests without subprocess overhead.
 - `cargo` looks for integration tests in `tests/`, benchmarks in `benches/`, and examples in `examples/`.
 - Consider [`proptest`](https://docs.rs/proptest) for property-based testing and a [fuzzer](https://rust-fuzz.github.io/book/) for programs that parse arbitrary input.
+- Source: https://rust-cli.github.io/book/tutorial/testing.html (pinned: https://github.com/rust-cli/book/blob/3b4a5c93bffc6217a7fded46a808badb3f0e875d/src/tutorial/testing.md, book@3b4a5c9, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

@@ -117,7 +117,8 @@ fn timer() {
 
 | Approach | Description |
 |----------|-------------|
-| RTIC | Statically-analyzed priorities; no critical-section overhead |
+| RTIC | Statically-analyzed priorities and an asynchronous executor (software tasks are `async` functions); [book](https://rtic.rs/2/book/en) |
+| Embassy | `async` / `await` ecosystem: `embassy-executor`, `embassy-time`, HALs, `embassy-sync`; [book](https://embassy.dev/book/) |
 | FreeRTOS / ChibiOS bindings | Full RTOS with threads and OS mutexes |
 | Atomic instructions | Preferred for multi-core; no interrupt disable needed |
 
@@ -126,6 +127,8 @@ fn timer() {
 - `cortex_m::interrupt::free()` provides a `CriticalSection` token; APIs that require a CS token prove they run inside a critical section
 - `Mutex<RefCell<Option<T>>>` is the standard pattern for peripheral sharing; the `Option` allows late initialization
 - On multi-core systems, critical sections are insufficient; use atomics or hardware synchronization primitives
+- Source: https://doc.rust-lang.org/embedded-book/concurrency/index.html (pinned: https://github.com/rust-embedded/book/tree/637b4a0244e16ec391a60184ae0c86b550ffc24b/src/concurrency, embedded-book@637b4a0, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

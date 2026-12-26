@@ -45,7 +45,7 @@ pub fn validate(src: &[u8]) -> bool {
 ```rust
 extern "C" fn my_callback(value: i32) { println!("{value}"); }
 
-unsafe extern {
+unsafe extern "C" {
     fn register_callback(cb: extern "C" fn(i32)) -> i32;
 }
 unsafe { register_callback(my_callback); }
@@ -76,7 +76,7 @@ type MaybeCallback = Option<extern "C" fn(i32) -> i32>;
 ### Accessing C global variables
 
 ```rust
-unsafe extern {
+unsafe extern "C" {
     static rl_readline_version: libc::c_int;
     static mut rl_prompt: *const libc::c_char;
 }
@@ -132,6 +132,9 @@ extern "C" fn catching_cb() -> i32 {
 - **Thread safety**: C libraries may not be thread-safe. Check documentation and add your own synchronization (`Mutex`, etc.) as needed.
 - **Asynchronous callbacks**: use `mpsc` channels or `Mutex` to forward data from C-spawned threads to Rust threads safely. Unregister callbacks in destructors to prevent use-after-free.
 - Use `rust-bindgen` (C → Rust) or `cbindgen` (Rust → C) to auto-generate binding code and reduce hand-written `unsafe extern` blocks.
+- A Rust `panic` that reaches a non-`-unwind` ABI boundary safely aborts the process; a foreign exception entering Rust through such a boundary is Undefined Behavior.
+- Source: https://doc.rust-lang.org/nomicon/ffi.html (pinned: https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/ffi.md, nomicon@b0bb569, retrieved 2026-12-26)
+- Condensed summary; code examples are abridged or illustrative, not verbatim.
 
 ## Related
 

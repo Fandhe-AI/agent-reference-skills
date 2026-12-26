@@ -4,8 +4,12 @@ Rust および関連ツールチェーンのインストール・管理コマン
 
 ## Rust のインストール（Linux / macOS）
 
+Adapted (not in the official docs): the official one-liner pipes the script into `sh`; here it is downloaded and inspected before running.
+
 ```sh
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o rustup-init.sh
+less rustup-init.sh
+sh rustup-init.sh
 ```
 
 インストーラーの指示に従って進める。インストール後、PATH を反映するためにシェルを再起動する。
