@@ -15,13 +15,14 @@ user-invocable: false
 Kubb（kubb.dev）の `/docs/5.x` と `/extensions/kubb-labs/*` のドキュメントを網羅したスキル。
 ユーザーのタスクに応じて適切な README.md を読み、そこから個別ファイルへ辿ること。
 
-対象 Kubb v5 stable 5.42.0（kubb-labs/kubb タグ `kubb@5.42.0`、commit `b7a3af94a`、npm 公開 2026-12-18、取得日 2026-12-23）。追従は一部のページのみで、残りは 5.40.0（タグ `kubb@5.40.0`、commit `4b5d881`、取得日 2026-12-10）のまま。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（commit `6ad1803`、取得日 2026-12-10）: plugin-ts 6.0.12、plugin-client 6.7.11、plugin-fetch / plugin-axios 6.8.4、plugin-zod 5.14.0、plugin-react-query / plugin-vue-query 5.14.10、plugin-swr 5.12.10、plugin-msw 6.4.4、plugin-faker 5.6.13、plugin-mcp 5.9.11、plugin-cypress 5.5.12、plugin-redoc 5.2.19。examples はタグ `@kubb/plugin-client@6.7.11`（commit `6ad1803`）。
+対象 Kubb v5 stable 5.43.0（kubb-labs/kubb タグ `kubb@5.43.0`、取得日 2026-12-26）。ページごとの追従版は下の「追従状況」を参照（5.43.0 / 5.42.0 / 5.40.0 が混在）。`@kubb/mcp` は 5.31.0 で止まり、`kubb mcp` コマンドと @kubb/mcp パッケージは 5.32.0 で削除（changelog #4895）。プラグインは kubb-labs/plugins からパッケージ単位でタグ pin（commit `6ad1803`、取得日 2026-12-10）: plugin-ts 6.0.12、plugin-client 6.7.11、plugin-fetch / plugin-axios 6.8.4、plugin-zod 5.14.0、plugin-react-query / plugin-vue-query 5.14.10、plugin-swr 5.12.10、plugin-msw 6.4.4、plugin-faker 5.6.13、plugin-mcp 5.9.11、plugin-cypress 5.5.12、plugin-redoc 5.2.19。examples はタグ `@kubb/plugin-client@6.7.11`（commit `6ad1803`）。
 
-追従状況（2026-12-23 時点）:
+追従状況（2026-12-26 時点）:
 
-- **5.42.0 に追従済み**: `commands/` の add / generate / remove / studio / update / validate、`helpers/cli.md`、`ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）、`scripts/` の cli / generate / mcp。
+- **5.43.0 に追従済み**（公式原文から再生成、取得日 2026-12-26）: `commands/` の add / generate / init / remove / studio / update / validate、`helpers/cli.md`。
+- **5.42.0 に追従済み**: `ai/studio.md` と `reference/permissions.md`（出典は版 pin の無い kubb.studio）、`scripts/` の cli / generate / mcp。
 - **一部のみ反映（各ページの Notes の "Partial update" 参照）**: `reference/` の diagnostics / deprecations / configuration、`kit/` の hooks / ast / manifest、`plugins/core.md`、`guides/migration-guide.md`、`ai/overview.md`、`getting-started/` の installation / troubleshooting、`integrations/overview.md`、`helpers/unplugin.md`、`reference/kit-api.md`。`reference/registry.md` は削除コマンドの記述のみ修正。
-- **5.40.0 のまま**: 上記以外の `references/`（`commands/init.md`、`adapters/adapter-oas.md`、`integrations/` の overview 以外、`reference/github-actions.md` を含む）とプラグイン関連ページ。`integrations/` の studio / ci / github-actions と `reference/github-actions.md` の公式ページは kubb.studio へ移転済み。`integrations/studio.md` の「旧 `--allow-*` フラグは引き続き動く」は古い記述（5.41.6 で削除）。
+- **5.40.0 のまま**: 上記以外の `references/`（`adapters/adapter-oas.md`、`integrations/` の overview 以外、`reference/github-actions.md` を含む）とプラグイン関連ページ。`integrations/` の studio / ci / github-actions と `reference/github-actions.md` の公式ページは kubb.studio へ移転済み。`integrations/studio.md` の「旧 `--allow-*` フラグは引き続き動く」は古い記述（5.41.6 で削除）。
 
 **未追従 / 未収録**:
 

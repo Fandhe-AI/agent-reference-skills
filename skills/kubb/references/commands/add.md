@@ -2,7 +2,7 @@
 
 ## Signature / Usage
 
-`kubb add` installs extensions at the version the registry pins and adds each plugin or parser to `kubb.config.ts`. For an adapter, it prints the code to add by hand. See [Extension commands](../helpers/cli.md).
+`kubb add` installs extensions at the version the registry pins and adds each plugin or parser to `kubb.config.ts`. For an adapter, it prints the code to add by hand. See [Extension commands](../helpers/cli.md#extension-commands).
 
 ```shell [Usage]
 kubb add [ids...] [options]
@@ -15,7 +15,7 @@ kubb add plugin-zod plugin-faker     # two official plugins by slug
 kubb add acme/plugin-graphql --yes   # a community plugin, no prompt
 ```
 
-Before it asks, the CLI previews the required plugins, the packages, the missing runtime libraries (not with `--no-install`), and the config lines:
+Before it asks, the CLI previews the required plugins, the packages, the missing [runtime libraries](#runtime-libraries) (not with `--no-install`), and the config lines:
 
 ```text [Output]
 ◇  Plugin plugin-mcp v5.9.5 · Generates a Model Context Protocol server from your OpenAPI spe…
@@ -28,33 +28,6 @@ Before it asks, the CLI previews the required plugins, the packages, the missing
 │    + plugins: [pluginTs(), pluginZod(), pluginMcp()],
 ◆  Add it?
 ```
-
-## Options / Props
-
-### Arguments
-
-| Argument   | What it does                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `[ids...]` | The [registry ids](../helpers/cli.md). Without ids, the CLI asks you to pick extensions. |
-
-Several ids are added in turn, each after the plugins it needs, with its own preview, question, install, and summary. Other ids keep your order. Answering no skips that id. Ctrl+C or Esc stops the run.
-
-### Options
-
-| Flag             | Default | What it does                                             |
-| ---------------- | ------- | -------------------------------------------------------- |
-| `--config`, `-c` |         | Path to the Kubb config to edit.                         |
-| `--yes`, `-y`    | `false` | Skip the confirmation. Needs an id.                      |
-| `--no-install`   |         | Edit the config only. A plugin or parser is still added. |
-| `--dry-run`      | `false` | Show what the command would install or write, then stop. |
-
-## Notes
-
-- Migration (5.40 → 5.42): `kubb add` adds only the ids you pass and warns about a missing required plugin instead of adding it (5.41.6, #5010). Extensions can declare `requires` / `provides` capabilities (5.41.0, #4972). `kubb search` / `kubb list` were removed (5.41.7, #5030).
-- The official `[Output]` sample above still shows `Needs     plugin-zod + adding`, which does not match the current text ("adds only the ids you pass"). It is kept verbatim.
-- Migration (5.20 → 5.40): multiple ids, and a searchable multi-select list when no id is given (5.33.1, #4909). Installation of `runtimeDependencies` (5.33.0, #4902). camelCase flags were removed in 5.34.0 (#4921).
-- Migration (5.11 → 5.20): `kubb add` writes parsers into `kubb.config.ts` (5.13.1 changelog, @kubb/cli, #4431) and gains `--dry-run`; since 5.13.1 it stops before installing a parser when there is no config (#4435). The registry-search prompt now shows the id and filters on id, display name and description.
-- Source: https://kubb.dev/docs/5.x/reference/commands/add (kubb@5.42.0 docs/5.x/reference/commands/add.md, retrieved 2026-12-23)
 
 ### Pick extensions
 
@@ -115,6 +88,33 @@ The summary lists the packages, the added calls, the next step, and the options 
 | `Plugin configured; dependencies missing`                | A required plugin, or a provider of a required capability, is missing.     |
 | `Plugin configured; runtime libraries missing`           | Configured, but the runtime library install failed.                        |
 | `Adapter needs configuration; runtime libraries missing` | The snippet must be added by hand, and the runtime library install failed. |
+
+## Options / Props
+
+### Arguments
+
+| Argument   | What it does                                                                                                           |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `[ids...]` | The [registry ids](../helpers/cli.md#registry-ids). Without ids, the CLI asks you to [pick extensions](#pick-extensions). |
+
+Several ids are added in turn, each after the plugins it needs, with its own preview, question, install, and summary. Other ids keep your order. Answering no skips that id. Ctrl+C or Esc stops the run.
+
+### Options
+
+| Flag             | Default | What it does                                             |
+| ---------------- | ------- | -------------------------------------------------------- |
+| `--config`, `-c` |         | Path to the Kubb config to edit.                         |
+| `--yes`, `-y`    | `false` | Skip the confirmation. Needs an id.                      |
+| `--no-install`   |         | Edit the config only. A plugin or parser is still added. |
+| `--dry-run`      | `false` | Show what the command would install or write, then stop. |
+
+## Notes
+
+- Migration (5.40 → 5.42): `kubb add` adds only the ids you pass and warns about a missing required plugin instead of adding it (5.41.6, #5010). Extensions can declare `requires` / `provides` capabilities (5.41.0, #4972). `kubb search` / `kubb list` were removed (5.41.7, #5030).
+- Migration (5.20 → 5.40): multiple ids, and a searchable multi-select list when no id is given (5.33.1, #4909). Installation of `runtimeDependencies` (5.33.0, #4902). camelCase flags were removed in 5.34.0 (#4921).
+- Migration (5.11 → 5.20): `kubb add` writes parsers into `kubb.config.ts` (5.13.1 changelog, @kubb/cli, #4431) and gains `--dry-run`; since 5.13.1 it stops before installing a parser when there is no config (#4435). The registry-search prompt now shows the id and filters on id, display name and description.
+- The official `[Output]` sample above still shows `Needs     plugin-zod + adding`, which does not match the current text ("adds only the ids you pass"). It is kept verbatim.
+- Source: https://kubb.dev/docs/5.x/reference/commands/add (`docs/5.x/reference/commands/add.md` of `kubb@5.43.0`, retrieved 2026-12-26)
 
 ## Related
 
