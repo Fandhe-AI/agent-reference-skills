@@ -24,7 +24,7 @@ The Client plugin turns each OpenAPI operation into a typed function that calls 
 | `validator`           | Passes Zod or Valibot schemas to your client.                                                           |
 | `throwOnErrorDefault` | The `throwOnError` value each call passes. Defaults to `true`.                                          |
 
-Options lists every option. Next, [write your client](../plugin-guides/client-write-your-client.md).
+[Options](#options--props) lists every option. Next, [write your client](../plugin-guides/client-write-your-client.md).
 
 ### Example
 

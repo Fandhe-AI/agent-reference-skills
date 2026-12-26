@@ -49,6 +49,8 @@ export { petStatusEnum } from './types/Pet'
 export type { Pet, PetStatusEnumKey } from './types/Pet'
 ```
 
+### Barrel rules
+
 Which barrel setting applies to each plugin, when a plugin gets no barrel, and what each `index.ts` re-exports.
 
 ### Which barrel setting applies

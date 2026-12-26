@@ -22,7 +22,7 @@ Kubb copies the runtime into `.kubb/`, so the generated code imports no Kubb pac
 | `returnType`          | `'data'` to resolve to the success body.                                                |
 | `sdk`                 | Classes instead of functions. Leave unset for the query plugins and `@kubb/plugin-mcp`. |
 
-Options lists every option.
+[Options](#options--props) lists every option.
 
 ### Example
 
