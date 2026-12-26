@@ -97,6 +97,14 @@ vercel domains remove [domain]
 vercel domains remove example.com --confirm-name example.com
 ```
 
+リダイレクト付きで追加（`--redirect-status-code` は `301` / `302` / `307` / `308`、デフォルト `307`）。
+
+```sh
+vercel domains add [domain] [project] --redirect [target-domain]
+```
+
+Adapted (not in the official docs): the `--redirect` command line is composed from the option description.
+
 ## ドメインの購入
 
 > **警告**: 購入は課金を伴う。ドメイン登録は原則返金不可。
@@ -125,6 +133,12 @@ vercel domains renew example.com --scope my-team --json
 
 ```sh
 vercel domains renew example.com --scope my-team --amount 20.00 --json
+```
+
+`buy` / `renew` は注文送信から既定で最大 1 分待つ。`--no-wait` は注文 ID を返し、`--timeout 2m` のように単位付きで待ち時間を指定できる（併用不可。注文は取り消されない）。再試行の前に注文を確認する。
+
+```sh
+vercel api /v1/registrar/orders/your_order_id --scope my-team
 ```
 
 ## 自動更新の切り替え
@@ -251,4 +265,4 @@ vercel certs delete [certificate-id]
 
 ## Notes
 
-- Source: https://vercel.com/docs/cli/domains , https://vercel.com/docs/cli/alias , https://vercel.com/docs/cli/dns (approval options last verified 2026-12-24)
+- Source: https://vercel.com/docs/cli/domains , https://vercel.com/docs/cli/alias , https://vercel.com/docs/cli/dns (approval options last verified 2026-12-24; domains page fetched 2026-12-26)

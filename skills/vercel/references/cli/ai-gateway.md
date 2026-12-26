@@ -50,7 +50,8 @@ vercel ai-gateway setup --apply prompt --yes
 | `--expiration <PERIOD>` | `7d`, `30d`, `60d`, `90d`, `1y`, or `none` (default `none`) |
 | `--include-byok` | Include BYOK usage in the key's quota (default off) |
 | `--token-pass` | Scope the key to Token Pass: it spends only your team's Token Pass credit, on Token Pass models only; cannot be changed after creation |
-| `--zdr-exempt` | Exempt the key from the team's zero-data-retention only model restriction; team owners only |
+| `--zdr-exempt` | Exempt the key from the team's zero-data-retention only model restriction; team owners only; not with `--token-pass` |
+| `--bypass-all-settings` | Exempt the key from team restrictions on providers, models, data retention, HIPAA, and prompt training; team owners only; not with `--token-pass` |
 
 `api-keys list`:
 
@@ -60,7 +61,7 @@ vercel ai-gateway setup --apply prompt --yes
 | `--creator <USER>` | Only keys created by one member: email, username, user ID, or `me` |
 | `--state <STATE>` | `active` (default), `expired`, `deleted`, or `any`; expired keys are hidden unless `expired` / `any` |
 | `--sort <FIELD>` | `createdAt`, `lastActiveAt`, `name`, or `expiresAt`, optionally `:asc` / `:desc` (default `lastActiveAt:desc`) |
-| `--limit <NUMBER>` | Keys per page (default 20, max 100) |
+| `-n, --limit <NUMBER>` | Keys per page (default 20, max 100) |
 | `--next <CURSOR>` | Next page, using `pagination.next` from the previous result |
 | `--json` | Full key payload as JSON |
 
@@ -70,8 +71,8 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 
 | Name | Description |
 |------|-------------|
-| `set <scope> [identifier] --amount / --refresh-period / --message / --default / --json` | Create or update a budget; `--amount` in dollars (min 1); `--refresh-period` default `monthly`; `--message <TEXT>` is the optional reason for the change (up to 500 characters), recorded in the team's activity log and shown as `Reason`; identifier is project name or ID, key name or ID (a shared name errors, use the ID), or member email / username / user ID (none for `team` or a default) |
-| `list --scope-type <team\|project\|user\|api-key> / --defaults / --json` | List budgets or the team's default budgets |
+| `set <scope> [identifier] --amount / --increase / --refresh-period / --message / --default / --json` | Create or update a budget; `--amount` in dollars (min 1), or `--increase <USD>` to add to a team, project, or user budget (not with `--amount`); `--refresh-period` default `monthly`; `--message <TEXT>` is the optional reason for the change (up to 500 characters), recorded in the team's activity log and shown as `Reason`; identifier is project name or ID, key name or ID (a shared name errors, use the ID), or member email / username / user ID (none for `team` or a default) |
+| `list --scope-type <team\|project\|user\|api-key> / --defaults / -n, --limit / --next / --json` | List budgets or the team's default budgets; `--next` takes the previous page's cursor |
 | `inspect <scope> [identifier] --default / --json` | Show a budget |
 | `remove <scope> [identifier] --confirm-name <NAME> / --message / --default / --json` | Remove a budget (`--message` is the optional reason, up to 500 characters, recorded in the team's activity log); a project, key, or member covered by a default falls back to it |
 
@@ -80,7 +81,7 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 | Name | Description |
 |------|-------------|
 | `add --type <rewrite\|deny> --source --destination --reason --description --json` | Add a routing rule; `--type` and `--source` required; `rewrite` requires `--destination`, `deny` does not |
-| `list --include-disabled` | List rules (also shows disabled rules) |
+| `list --include-disabled / -n, --limit / --next` | List rules (`--include-disabled` also shows disabled rules) |
 | `update <id>` | Change destination, reason, or description; `--no-enable` turns a rule off, `--enable` turns it back on |
 | `remove <id> --confirm-name <id>` | Remove a rule by its ID; `--confirm-name` approves without a prompt |
 
@@ -89,7 +90,7 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 | Name | Description |
 |------|-------------|
 | `create [slug] --kind <alias\|relay> / --model / --display-name / --description / --provider-order / --provider-only / --config <JSON>` | Create (prompts when run with no arguments); `--kind` default `alias` (a relay needs `baseUrl` in `--config` and an allowlisted team); flags take precedence over `--config`; `--model` required unless `modelSlug` is in `--config` |
-| `list --include-archived` | List; archived hidden by default |
+| `list --include-archived / -n, --limit / --next` | List; archived hidden by default |
 | `inspect <slug>` / `update <slug>` / `delete <slug>` / `restore <slug>` | `update` takes the create flags except `--kind` (at least one required); `delete` has no confirmation prompt and the configuration is kept so `restore` works |
 
 `models`: `list` (`--query <TEXT>` / `-q` matches ID or name case-insensitively, `--virtual`, `--no-virtual`, `--json`), `endpoints <model-id>` (`--json`; includes throughput and tags; an unknown ID fails with not-found and suggests the full ID when the name matches a model).
@@ -116,8 +117,8 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 | `providers delete <slug> [--with-models] [--confirm-name <SLUG>]` (aliases `rm`, `del`) | Shows what it deletes and asks first; without a terminal approve with `--confirm-name <slug>`; `--with-models` deletes the models that use the provider first; `--yes` is deprecated and cannot approve for coding agents |
 | `models list [--provider <PROVIDER>]` (alias `ls`; bare `models` runs it) | List private models sorted by slug; fails when `--provider` names no provider |
 | `models inspect <slug-or-private/slug>` | Show model ID, provider, limits, and status |
-| `models create --provider / --api-model (repeatable) / --type / --name / --description / --context-window / --max-tokens / --label (repeatable, up to 20) / --no-enable` | Create private models from the models a provider serves; `--type` is `language` (default), `embedding`, or `image`; name, description, and token options apply to one model; models are created one at a time and a failure lists what was created, failed, and not attempted (exit `1`) |
-| `models update <slug>` | Only the passed options change (`--provider`, `--api-model`, `--name`, `--type`, `--description`, `--context-window`, `--max-tokens`, `--label`, `--no-label`, `--enable`, `--no-enable`); the `private/<slug>` ID is kept |
+| `models create --provider / --api-model (repeatable) / --type / --name / --description / --context-window / --max-tokens / --label (repeatable, up to 20) / --capability (repeatable, e.g. tool-use, reasoning, vision) / --no-enable` | Create private models from the models a provider serves; `--type` is `language` (default), `embedding`, or `image`; name, description, and token options apply to one model; models are created one at a time and a failure lists what was created, failed, and not attempted (exit `1`) |
+| `models update <slug>` | Only the passed options change (`--provider`, `--api-model`, `--name`, `--type`, `--description`, `--context-window`, `--max-tokens`, `--label`, `--no-label`, `--capability` which replaces the list, `--no-capability`, `--enable`, `--no-enable`); the `private/<slug>` ID is kept |
 | `models delete <slug-or-id> [--confirm-name <SLUG>]` (aliases `rm`, `del`) | Same approval rules as `providers delete`; `--yes` is deprecated |
 
 `requests` (bare `requests` runs `list`; one row per generation, as on the Logs page):
@@ -172,10 +173,11 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 - `setup` never pins a model; it writes the gateway base URL and API key into each agent's config. On macOS the key goes to the login Keychain by default (service "Vercel AI Gateway"; Pi, Cline, ForgeCode, Kimi CLI, OpenHands, and ZCode always keep the key in their own config files). Re-running reuses the existing key; open a new terminal and restart agents afterwards
 - With `--yes`, agents default to those detected (error if none; pass `--agent` or `--all`), a new unlimited non-expiring key is created unless `--key` is given, and `.bak` backups are written. `--non-interactive` (also automatic inside a coding agent without a TTY) prints one JSON object that contains the full API key, so treat it as a secret
 - API keys are shown once in plaintext; store securely. `--zdr-exempt` keys can reach models without zero data retention; pair with `--expiration`
-- Routing rules are in beta and may change before general availability (stated on the 2026-10 docs page)
+- An earlier page revision (2026-10) described routing rules as beta; the current page does not say so
+- `budgets set --increase <USD>` adds to a team, project, or user budget (starting from the default budget for the scope when there is none)
 - Private Inference deletes: the official page uses `--confirm-name`; `--yes` is deprecated there
 - `setup` follows the CLI exit-code contract: `0` success/no-op/help, `1` operational failure, `2` usage error (an invalid option value in human-readable output exits `1`)
-- Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-10; approval examples re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/ai-gateway (fetched 2026-12-26)
 
 ### Setup details (from the official page)
 
@@ -194,11 +196,10 @@ Other `api-keys`: `inspect <id>` (`--json`; shows a `zdr exempt` row for exempt 
 
 ### Release notes (CLI 65.17.0 to 68.9.0)
 
-- Release notes (vercel@68.3.0): `ai-gateway api-keys revoke`, `ai-gateway rules remove`, `ai-gateway budgets remove`, and the hidden `ai-gateway budgets defaults remove` take an approval, `--confirm-name <NAME>`, in place of `--yes`. `api-keys revoke` names the key ID and `rules remove` the rule ID; a budget has no name, so `budgets remove` names what it is on (the team, project, user, or API key, or the scope with `--default`). Agents can no longer use `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2) with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes, and `--yes` is deprecated (works with a warning until the next major; with `--json` the warning goes in the result's `warnings`). `api-keys revoke` now checks that the key exists, and removing a budget default checks that the default exists, before asking. The official docs page still shows `--yes` for these commands
+- Release notes (vercel@68.3.0): `ai-gateway api-keys revoke`, `ai-gateway rules remove`, `ai-gateway budgets remove`, and the hidden `ai-gateway budgets defaults remove` take an approval, `--confirm-name <NAME>`, in place of `--yes`. `api-keys revoke` names the key ID and `rules remove` the rule ID; a budget has no name, so `budgets remove` names what it is on (the team, project, user, or API key, or the scope with `--default`). Agents can no longer use `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2) with the preview in `data.effects` and the command to run once the user approves. People and scripts keep today's exit codes, and `--yes` is deprecated (works with a warning until the next major; with `--json` the warning goes in the result's `warnings`). `api-keys revoke` now checks that the key exists, and removing a budget default checks that the default exists, before asking. The official docs page now shows `--confirm-name`
 - Release notes (vercel@67.0.0): `ai-gateway budgets set` accepts `--increase <USD>` to raise a team, project, or user budget by an amount instead of setting a total; it adds to the current budget (or to the default budget when the scope has none), keeps the current refresh period unless `--refresh-period` is given, and cannot be combined with `--amount`
 - Release notes (vercel@65.17.0): `ai-gateway budgets set` and `budgets remove` accept `--message <TEXT>`; declining the confirmation in `budgets remove` (and `budgets defaults remove`) now exits with code `130` instead of `0`
 - Release notes (vercel@66.1.0): added `ai-gateway requests list` / `requests inspect` and `ai-gateway sessions list` / `sessions inspect` (documented above). The release notes name `--json` shapes and a session lookback of 7 days
-- The official page lists no `--zdr-exempt` option for `api-keys create` (it appeared in the 2026-11-14 revision of this page); it is kept above until confirmed removed
 
 ## Related
 

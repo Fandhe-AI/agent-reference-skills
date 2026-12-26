@@ -130,10 +130,25 @@ vercel connect update scl_abc123 --no-triggers
 vercel connect open scl_abc123
 ```
 
+## コネクタ作成リクエスト
+
+コネクタを作れる人の承認を求めるリクエストを扱う。承認してもコネクタは作られない（ダッシュボードでリクエストから作成する）。
+
+```sh
+vercel connect requests list --status pending
+vercel connect requests inspect cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718
+vercel connect requests create --name linear --data @manifest.json --project my-app --reason "Triage support issues"
+vercel connect requests approve cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718 --revision sha256:9b1e4f07
+vercel connect requests reject cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718 --reason "Use the shared Linear connector"
+vercel connect requests withdraw cdr_3f2a9c1e-8b4d-4e6f-a1b2-c3d4e5f60718
+```
+
+秘密情報は `--data @<path>` / `@-` で渡し、シェル履歴に残さない（`create.body` の暗号化フィールドのみに入れる）。
+
 ## Notes
 
 - `vercel@68.7.0` 以降、`connect delete` / `detach` / `revoke-tokens` の `--yes` は非推奨。承認は `--confirm-name`（`delete` / `revoke-tokens` はコネクタ ID、`detach` はプロジェクト名）で指定し、エージェントは人の承認後にのみ渡す。プレビューに effects digest があれば `--effects-digest` も必要（`delete --disconnect-all` と `revoke-tokens --all-tokens`）
 - Adapted: the `--effects-digest` example extends the official `--disconnect-all` example
 - Source: https://vercel.com/docs/cli/release-notes (vercel@68.7.0, fetched 2026-12-24)
-- `vercel@68.3.0` で `vercel connect requests`（list / inspect / create / approve / reject / withdraw）が追加された。公式ページには未掲載で、引数はリリースノートに記載がないため例は載せない
-- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-10; delete last verified 2026-12-24)
+- `vercel@68.3.0` で `vercel connect requests`（list / inspect / create / approve / reject / withdraw）が追加された。引数と例は公式ページ（https://vercel.com/docs/cli/connect、2026-12-26 取得）に掲載
+- Source: https://vercel.com/docs/cli/connect (fetched 2026-12-26)

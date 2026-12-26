@@ -23,11 +23,11 @@ vercel bisect --run ./test.sh
 
 ## Notes
 
-- Good and bad deployments must be **production** deployments
+- Choose two deployments with the same target, for example two preview deployments
+- A production alias URL may be given for `--good` / `--bad`
 - If an alias URL is used, it resolves to the current alias target at the time of bisect
 - Manual steps: at each deployment prompt, mark it good or bad
-
-- Source: https://vercel.com/docs/cli/bisect (fetched 2026-11-14)
+- Source: https://vercel.com/docs/cli/bisect (fetched 2026-12-26)
 
 ## Related
 

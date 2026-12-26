@@ -80,6 +80,9 @@ vercel flags connections remove storefront --source-project checkout
 | `--state` | | Filter `list` by state: `active` (default) or `archived` |
 | `--limit` | | Page size: `versions` / `versions list` default 20 (1-100); `list` returns all unless set (1-100); `labels ls` default 20 (any positive integer) |
 | `--query` | `-q` | `list`: search flags by slug or description (case-insensitive; 1-256 characters) |
+| `--tag` | | `list`: only flags with all the given tags (repeatable) |
+| `--created-by` | | `list`: filter by the ID of the creating user or team |
+| `--maintainer` | | `list`: filter by maintainer user ID (repeatable; matches any) |
 | `--next` | | Cursor for the next page of `list`, `versions`, `labels ls` (JSON: `pagination.next`) |
 | `--json` | | Machine-readable output for `list`, `datafile`, `versions`, `versions diff`, `evaluations`, `rules list`, `segments list/inspect/create/update`, `entities list/create/update`, `labels` subcommands, `sdk-keys list`, `connections list` |
 | `--project` | | Project name or ID (default: linked project) |
@@ -96,7 +99,9 @@ vercel flags connections remove storefront --source-project checkout
 | `--message` | | Revision message for `update`, `set`, `targeting enable`, `split`, `rollout`, `enable`, `disable`, `archive`, `rules add/update/move/remove`, `targets add/remove` |
 | `--by` | | Bucketing attribute `entity.attribute` (e.g. `user.id`) for `split`, `rollout`, `rules add/update`; timestamp attributes not allowed |
 | `--weight` | | `VARIANT=WEIGHT` for `split`, `rules add/update` (repeatable, one per variant; normalized to percentages; `0` excludes) |
-| `--default-variant` | | Fallback when the bucketing attribute is missing (`split`, `rollout`, rules); with `targeting enable` sets the fallthrough variant |
+| `--default-variant` | | `create`: variant (ID or value) served in every environment. Fallback when the bucketing attribute is missing (`split`, `rollout`, rules); with `targeting enable` sets the fallthrough variant |
+| `--environment-variant` | | `create`: `ENVIRONMENT=VARIANT` override for one environment (repeatable) |
+| `--output` | `-o` | `sdk-keys create`: save the key to a file only its owner can read and write; `prepare`: snapshot directory |
 | `--from-variant` / `--to-variant` | | Rollout start / target variant (boolean flags default `false` to `true`; others must pass them) |
 | `--stage` | | Rollout stage `PERCENTAGE,DURATION` (e.g. `5,6h`), repeatable, for `rollout`, `rules add/update` |
 | `--final-percentage` | | Percentage of the rollout variant served after the last stage (0-100, up to 3 decimals; default 100) |
@@ -149,8 +154,8 @@ vercel flags connections remove storefront --source-project checkout
 - Release notes (vercel@69.1.0): `vercel flags stale` and `vercel flags cleanup` are listed in `--help` as `[beta]`; `flags stale` has `--reason`.
 - Release notes (vercel@69.5.0): fixed `flags entities create` on a project with no flags, and `entities create` / `update` / `delete` no longer send value labels (a label added while the command runs is no longer deleted).
 - Release notes (vercel@69.5.1): `vercel flags datafile` sends the user token as `Authorization: Bearer`; `--help` says to evaluate flags with a Vercel Flags SDK instead of reading the datafile in the app.
-- Release notes (vercel@69.9.0): `vercel flags override --share [url]` shares suggested overrides that recipients can review and apply in Flags Explorer. `--file <path>` reads overrides from a JSON file, and `--file -` reads them from stdin. The docs page does not list these options yet (checked 2026-12-24).
-- Source: https://vercel.com/docs/cli/flags (fetched 2026-12-10; stale, cleanup, update, archive, delete, confirm-name, yes, and SDK key sections re-checked 2026-12-24, `connections`, `override`, and token expiry re-checked 2026-12-24)
+- Release notes (vercel@69.9.0): `vercel flags override --share [url]` shares suggested overrides that recipients can review and apply in Flags Explorer. `--file <path>` reads overrides from a JSON file, and `--file -` reads them from stdin. The docs page does not list these options (checked 2026-12-26).
+- Source: https://vercel.com/docs/cli/flags (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related

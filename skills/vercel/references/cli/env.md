@@ -18,6 +18,7 @@ vercel env set API_URL=https://api.example.com LOG_LEVEL=info --environment prev
 vercel env set --file .env.preview --environment preview --git-branch feature-x
 vercel env pull [file]
 vercel env pull --environment=preview --git-branch=feature-branch
+vercel env pull .env.deployment --deployment dpl_xxx
 vercel env run -- next dev
 vercel env run -e production -- next build
 vercel env run -e preview --git-branch feature-x -- next dev
@@ -35,6 +36,9 @@ vercel env run -e preview --git-branch feature-x -- next dev
 | `--no-sensitive` | Maps to `--type config` (`add` only) |
 | `--visibility` | Deprecated alias of `--type` |
 | `--value` | Value to store (used in the official `add` examples) |
+| `--deployment <ID>` | `pull`: pull the build variables of a specific deployment (`dpl_...`) directly; with `--project`, fails if the deployment does not belong to it. `--id` is a deprecated alias. Write to a separate file: pulling a different deployment drops local-only keys |
+| `--json` | Structured output for `list`, `add`, `remove`, `set`. `list --json` includes readable variable values, so keep it out of public logs |
+| `--guidance` | `add`, `list`: request suggestions for the next command |
 | `--force` | `add`: overwrite existing env var of the same target without prompting |
 | `--yes` | Skip confirmation when `pull` overwrites a file, accept default choices with `add`, or update with `update`. Deprecated for `remove` |
 | `--confirm-name <NAME>` | `remove`: approve the removal by naming the variable; agents must pass it after a person approves |
@@ -68,7 +72,7 @@ vercel env run -e preview --git-branch feature-x -- next dev
 - Release notes (vercel@69.8.0): when `vercel env add` reports a duplicate, the CLI guides you to check the existing Environment Variable scopes before updating a value.
 - Release notes (vercel@69.9.0): `env add` and `env update` read piped stdin to the end, so multiline values such as PEM keys are no longer cut off after the first chunk. Input stops at 1 MiB, and the read fails if stdin stays open with no new input for 5 seconds, so a partial value is never saved. `env update --value` now ignores piped stdin, as `env add` does (before, piped stdin won over `--value`).
 - Release notes (vercel@69.9.0): `env pull` warns when a project pull writes a `VERCEL_OIDC_TOKEN` for an environment other than Development. That token is always a Development token, so it can't reach that environment's resources.
-- Source: https://vercel.com/docs/cli/env (fetched 2026-11-14; `env set`, `remove`, `--yes`, and `env pull` merge sections re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/env (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related

@@ -1,6 +1,6 @@
 # vercel daemons
 
-Manage Daemons for a project: list and inspect production daemons, override regional instance counts, and inspect or restart individual instances.
+Manage Daemons for a project: list and inspect daemons in production and custom environments, override regional instance counts, and inspect or restart individual instances.
 
 ## Signature / Usage
 
@@ -20,17 +20,22 @@ vercel daemons instances list worker --json
 vercel daemons instances inspect <instance-id>
 vercel daemons instances inspect <instance-id> --since 24h --json
 vercel daemons instances restart <instance-id>
+vercel daemons list --environment staging
+vercel daemons scale worker iad1=2 --environment staging
+vercel daemons tui --all --scope my-team
 ```
 
 ## Options / Props
 
-Common options (every command; for instance commands include the subcommand, such as `instances list --json`):
+Common options (every command except `tui`; for instance commands include the subcommand, such as `instances list --json`):
 
 | Name | Description |
 |------|-------------|
 | `-p, --project <name-or-id>` | Select an existing project (default: linked project) |
 | `--json` | Output JSON (`--format=json` is equivalent) |
-| `--environment <slug-or-id>` | Target a custom environment instead of production (release notes, see Notes) |
+| `-e, --environment <environment>` | Target `production` (default) or a custom environment slug or ID. Preview and Development aren't supported |
+
+`tui` opens a terminal UI for live daemon data (linked project by default); it accepts `-p, --project <name-or-id>` or `-a, --all` (all team projects), not `--environment` or `--json`.
 
 `list`:
 
@@ -48,7 +53,7 @@ Common options (every command; for instance commands include the subcommand, suc
 
 ## Notes
 
-- All daemon commands target production and use the linked project by default; use `--scope` to select the team. The CLI does not create or link a project as part of a daemon command. Non-interactive execution also uses JSON output
+- Except for `tui`, daemon commands target production by default (`-e, --environment` for a custom environment) and use the linked project by default; use `--scope` to select the team. The CLI does not create or link a project as part of a daemon command. Non-interactive execution also uses JSON output
 - `ls` is an alias for `list` (also under `instances`)
 - `list`: by default fetches every page; `--limit` or `--next` returns one page. JSON includes `daemons` and `pagination.next` (`null` means no more results)
 - `inspect` output includes image, memory allocation, regional instance counts, and whether scaling overrides differ from the deployed configuration
@@ -56,9 +61,9 @@ Common options (every command; for instance commands include the subcommand, suc
 - `instances inspect` needs a window of at least one second with start before end; if metrics are unavailable it still returns details (JSON has `metrics: null` and a warning). Use the full `dmni_...` instance ID from `instances list`
 - `instances restart` sends `SIGTERM` and schedules a replacement container, **without a confirmation prompt**. Success means the restart was accepted, not that the replacement is ready; check with `instances list`. If the outcome is unknown after an error, inspect the instance before retrying
 - Global options accepted: `--cwd`, `--debug`, `--global-config`, `--help`, `--local-config`, `--no-color`, `--non-interactive`, `--scope`, `--token`, `--version`
-- Release notes (vercel@66.2.0): `vercel daemons` commands accept `--environment` to list, inspect, scale, and restart the daemons of a custom environment, by slug or ID. Production stays the default. The official page (2026-12-10) still states that all daemon commands target production and documents no `--environment` option
+- Release notes (vercel@66.2.0): added `--environment` for custom environments
 - Release notes (vercel@67.0.0): `image` is accepted in `daemons.<name>` (and `services.<name>`) in `vercel.json` to run a prebuilt Vercel Container Registry image instead of building one. An image without a tag or digest runs `:latest`, written explicitly into the Build Output; an image daemon needs no root or entrypoint, can't set build settings or functions, and runs its image even when a Dockerfile is in the same folder. `vercel dev` pulls an image service's image; when the pull fails it runs a local copy with a warning, or fails and asks you to run `vercel vcr login docker` when the pull isn't authorized
-- Source: https://vercel.com/docs/cli/daemons (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/daemons (fetched 2026-12-26)
 
 ## Related
 

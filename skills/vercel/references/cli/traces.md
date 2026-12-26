@@ -66,7 +66,7 @@ vercel traces config ls --json
 | `--project` | Project name or ID, defaulting to the linked project |
 | `--json` | Raw trace as JSON; cannot combine with `--open` |
 | `--open` | Open the trace in the Vercel Dashboard |
-| `--full` | Show every span on its own row, without grouping or the 96-row cap (release notes vercel@67.0.0; not in the docs page) |
+| `--full` | Show every span on its own row, without grouping or the 96-row cap (by default repeated sibling spans are grouped and the tree is limited to 96 rows) |
 | `--view` | Dashboard view (requires `--open`): `timeline` (default), `tree`, `waterfall` |
 
 `create`: `--deployment <id-or-url>`, `--protection-bypass <secret>`, `--json`, `--yes` / `-y`; pass curl flags after `--`.
@@ -89,8 +89,9 @@ vercel traces config ls --json
 - Capture a trace during a request with `vercel curl --trace /api/hello` (equivalent to `vercel traces create`)
 - Time range: `--since` / `--until` accept relative durations (`30m`, `4h`, `7d`), ISO 8601, or `YYYY-MM-DD` (midnight UTC, including for `--until`); the start must be before the end. How far back you can search depends on your plan (trace retention). In `--query`, unquoted numbers compare numerically, unquoted `true` / `false` match booleans, double-quoted values compare as strings, and `:*` checks whether an attribute key exists. The JSON Lines summary's `excludedIntervals` lists time ranges inside the window that the query skipped; an empty result prints only the summary line. Table output of an empty result prints `No spans found for this period.`
 - To find a span's project: a service name starting with `vercel.` is a Vercel-created span (marked with a triangle in the table), and an app can set its own service name, so the service name does not always identify the project; read the project ID from JSON Lines output (`vercel.project_id` / `vercel.projectId` in the resource attributes).
+- Example: `vercel traces inspect e5c0d1efb3904155472b01692c7f2d00 --full`
 - Release notes (vercel@67.0.0): `vercel traces inspect` Markdown summary, `--full`, and error-detail improvements. The Markdown summary now uses aligned tables with capped padding, slowest spans by self time, grouped repeated siblings, millisecond units throughout, a 96-row tree cap, and CommonMark code fencing for all remote text so span names and messages cannot inject active Markdown. `--full` shows every span on its own row without grouping or the 96-row cap. Incomplete traces are flagged on stdout (the stderr warning is kept for `--json` and `--open`). 400 and 404 trace lookup errors include the API validation reason and the current trace retention window (3 days on Hobby, 14 days on Pro and Enterprise).
-- Source: https://vercel.com/docs/cli/traces (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/traces (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related

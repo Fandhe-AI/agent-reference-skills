@@ -52,11 +52,12 @@ vercel firewall publish --confirm-name my-app --effects-digest "$EFFECTS_DIGEST"
 | `--rate-limit-keys` | Count by: `ip` (default), `ja4`, `header:<name>` (repeatable) |
 | `--rate-limit-algo` | Algorithm: `fixed_window` (default), `token_bucket` |
 | `--rate-limit-action` | Action when limit exceeded: `rate_limit` (default), `deny`, `challenge`, `log` |
-| `--rate-limit-response-condition` | Release notes (vercel@67.0.0): a `response_code` or `response_header` condition to count only the responses that match (can also be set from the interactive add and update flows on a Priority project); not in the official page's options list |
+| `--rate-limit-response-condition` | (`add`, `update`) A `response_code` or `response_header` condition JSON to count only matching responses, for all condition groups (repeatable; Priority project; also in the interactive flows). On `update` it replaces the response conditions; `--no-rate-limit-response-condition` clears them |
+| `--team-level` | (`rules add/update/enable/disable/remove/move/inspect`, `ip-blocks`, `diff`, `publish`, `discard`) Use the firewall for every project on the team; omit `--project` |
 | `--redirect-url` | Redirect destination URL or path |
 | `--redirect-permanent` | Use 301 (default: 307) |
 | `--name` | Rename the rule (`update` only) |
-| `--category <CATEGORY>` | Seen only in an official example (`rules update ai-bots --category ai-crawlers --action deny`); not documented in the options list |
+| `--category <id>` | (`update`) Set an AI Bots category with `--action allow`, `log`, or `deny` |
 | `-y, --yes` | Skip confirmation prompt |
 
 ### overview / status / bot-management
@@ -72,11 +73,12 @@ vercel firewall publish --confirm-name my-app --effects-digest "$EFFECTS_DIGEST"
 |------|-------------|
 | `-s, --since <time>` / `-u, --until <time>` | Window start (default 24 hours ago) / end (default now); relative (`1h`, `24h`, `7d`) or ISO 8601 |
 | `--limit <number>` | Rows per top list (`list`, default 5) or in the breakdown (`inspect`, default 10) |
-| `--dimension <dim>` | (`list`) Top list to include; repeatable or comma-separated; default every dimension except `country` and `action` |
+| `--dimension <dim>` | (`list`) Top list to include; repeatable or comma-separated; default every dimension except `unknown-bot`, `country`, and `action` |
 | `--group-by <dim>` | (`inspect`) Dimension to break the traffic down by; any dimension but the one inspected |
 | `--alert <alert-id>` | Scope the window and rule to one alert from `alerts list` |
 | `--query <expr>` | KQL filter expression; repeatable, ANDed |
 | `--ip` / `--ja4` / `--asn` / `--user-agent` / `--path` / `--rule` / `--host` / `--bot` / `--country` / `--action` | Narrow results to requests matching that dimension value |
+| `--unknown-bot <category>` | Filter unknown bot traffic by category |
 | `--json` / `--project` | JSON output / project |
 
 ### alerts list / inspect, persistent-actions list / inspect
@@ -104,7 +106,7 @@ vercel firewall publish --confirm-name my-app --effects-digest "$EFFECTS_DIGEST"
 
 | Name | Description |
 |------|-------------|
-| `<ruleset-id>` | `bot-protection` (`off`, `log`, `challenge`), `ai-bots` (`off`, `log`, `deny`, per category with `--group` if the team has categories), `owasp` or `crs` (OWASP Core Ruleset; per rule group `log`, `deny`, `off`) |
+| `<ruleset-id>` | `bot-protection` (`off`, `log`, `challenge`), `ai-bots` (`off`, `log`, `deny`, per category with `--group` if the team has categories), `traffic-sources` and `vercel-ruleset` (check groups and actions with `managed-rulesets list`), `owasp` or `crs` (OWASP Core Ruleset; per rule group `log`, `deny`, `off`) |
 | `--group <group>` | (`update`) Rule group ID, such as `sqli` or `ai-crawlers`; omit it for a ruleset without groups such as Bot Protection; `managed-rulesets list` shows them |
 | `--action <action>` | (`update`) One of the ruleset's actions |
 | `-y, --yes` | (`enable` / `disable` / `update`) Skip the confirmation prompt |
@@ -150,8 +152,8 @@ vercel firewall publish --confirm-name my-app --effects-digest "$EFFECTS_DIGEST"
 - **Staging**: `rules add/edit/remove` and `ip-blocks block/unblock` are staged; run `vercel firewall publish` to apply
 - **Immediate**: `system-bypass`, `attack-mode`, `system-mitigations` take effect without publishing
 - Read-only reporting subcommands: `overview` (config plus last day of activity; needs no Observability Plus), `status` (config in evaluation order: bypass, system mitigations, attack challenge mode, IP blocks, custom rules, managed rulesets), `traffic` (`list` / `ls`, `inspect`), `alerts` (`list` / `ls`, `inspect`), `persistent-actions` (`list` / `ls`, `inspect <ip>`), `bot-management`. Traffic, alerts and persistent actions need a team scope; traffic windows beyond plan retention (e.g. `--since 7d`) require Observability Plus (extends to 30 days)
-- Traffic dimensions: `ip`, `ja4`, `asn`, `user-agent`, `path`, `rule`, `host`, `bot`, `country`, `action`. `traffic inspect` returns a not-found error when the value has no traffic in the window; use `unknown-bot <category>` for unknown bot traffic
-- `bot-management` lists the managed rules Bot Protection (`bot-protection`: off/log/challenge), AI Bots (`ai-bots`: allow/log/challenge/deny) and BotID (`bot-id`: basic/deep-analysis; deep analysis not on Hobby), project-only, plus the top unknown bot categories over the last 24 hours (team-scoped; needs a Priority project, otherwise only the managed rules print). Change Bot Protection and AI Bots with `managed-rulesets update <ruleset-id> --action ...` and BotID with `rules update bot-id --action ...` (staged, then publish); `rules add|remove|enable|disable|move` refuse these slugs. `rules update` on a managed bot rule accepts `--action` only. `--json` returns `{ managed, unknownBotTraffic }`; `traffic inspect` also accepts the WAF id that traffic reports, such as `managed_bot_protection`. `rules list --team-level` lists custom rules alone
+- Traffic dimensions (11): `ip`, `ja4`, `asn`, `user-agent`, `path`, `rule`, `host`, `bot`, `unknown-bot`, `country`, `action`. `traffic inspect` returns a not-found error when the value has no traffic in the window; use `traffic inspect unknown-bot <category>` for unknown bot traffic
+- `bot-management` lists the managed rules Bot Protection (`bot-protection`: off/log/challenge), AI Bots (`ai-bots`: allow/log/challenge/deny) and BotID (`bot-id`: basic/deep-analysis; deep analysis not on Hobby), project-only, plus the top unknown bot categories over the last 24 hours (team-scoped; needs a Priority project, otherwise only the managed rules print). Change Bot Protection and AI Bots with `managed-rulesets update <ruleset-id> --action ...` and BotID with `rules update bot-id --action ...` (staged, then publish); `rules add|remove|enable|disable|move` refuse these slugs. `rules update` on a managed bot rule changes its action with `--action` (AI Bots can also take `--category`). `--json` returns `{ managed, unknownBotTraffic }`; `traffic inspect` also accepts the WAF id that traffic reports, such as `managed_bot_protection`. `rules list --team-level` lists custom rules alone
 - `system-mitigations pause` pauses automatic DDoS protection for 24 hours (you remain responsible for usage fees from traffic that would have been blocked); `resume` re-enables. `system-bypass` entries take effect immediately; use a custom rule with a bypass action to allow traffic your own custom rules block
 - `vercel firewall diff` reviews staged changes; `vercel firewall discard` cancels them; in a terminal `publish` lists the staged changes and asks to confirm
 - For `publish` and `discard`, run the command without approval options first to get the digest. Before using `--confirm-name`, an agent must show the proposed changes and get a person's approval
@@ -159,17 +161,17 @@ vercel firewall publish --confirm-name my-app --effects-digest "$EFFECTS_DIGEST"
 - Renamed vs the previous fetch: `rules edit` is now `rules update`, `rules reorder` is now `rules move`, `rules add --json` is now `--data`, `--disabled` / `--enabled` are now `--no-enable` / `--enable`, `--filter` is now `--query`, `--top` is now `--limit`; the old names are not confirmed in the current official docs
 - `--ai` and interactive modes need a TTY; in scripts and CI use `--condition` or `--data`. `--condition` sets are ANDed; `--or` starts a new OR group. `header` / `cookie` / `query` conditions need a `key`; `"neg": true` negates a condition; omit `value` for `ex` / `nex`. `rules update --description ""` clears the description
 - `traffic inspect <dimension> <value>` takes a rule id for `rule`; text output of `traffic list` shows rule names while `--json` keeps the id as `value`
-- Condition `type` values: `path`, `raw_path`, `target_path`, `route`, `server_action`, `method`, `host`, `protocol`, `scheme`, `environment`, `region`, `ip_address`, `user_agent`, `geo_country`, `geo_continent`, `geo_country_region`, `geo_city`, `geo_as_number`, `header`, `cookie`, `query`, `ja4_digest`, `ja3_digest` (Enterprise only), `rate_limit_api_id`
+- Condition `type` values: `path`, `raw_path`, `target_path`, `route`, `server_action`, `method`, `host`, `protocol`, `scheme`, `environment`, `region`, `ip_address`, `user_agent`, `geo_country`, `geo_continent`, `geo_country_region`, `geo_city`, `geo_as_number`, `header`, `cookie`, `query`, `ja4_digest`, `ja3_digest` (Enterprise only), `rate_limit_api_id`; Priority projects add `bot_name` and `bot_category`; rate limit response conditions use `response_code` / `response_header`
 - Operator values: `eq`, `neq`, `sub`, `pre`, `suf`, `re`, `ex`, `nex`, `inc`, `ninc`, `gt`, `gte`, `lt`, `lte`
 - Actions: `deny` (403), `challenge`, `log`, `bypass` (skips remaining custom rules, not system-level mitigations), `rate_limit`, `redirect`; `--duration` on a `deny` e.g. `30m` blocks the client for that time after the first match
 - Attack mode lets known legitimate bots through without a challenge
 - Release notes (vercel@68.0.0): `rules remove`, `rules move`, `ip-blocks block`, and `ip-blocks unblock` now take an approval that names what they act on, `--confirm-name <NAME>` (the rule ID, or the IP address or CIDR range), in place of `--yes`. Agents can no longer stage these changes with `--yes`; without `--confirm-name` they get `confirmation_required` (exit 2), with what would be staged in `data.effects` and the command to run once the user approves. People and scripts keep today's prompt, exit codes and JSON, and `--yes` still works for them with a deprecation warning until the next major.
 - Release notes (vercel@68.7.0): `--yes` on `rules enable` and `rules disable` is deprecated; it only skips the offer to publish. It still works with a warning until the next major. When a rule name matches several rules, the commands suggested to agents no longer add `--yes`
-- Release notes (vercel@67.0.0): `rules` supports response conditions on rate limit rules via `--rate-limit-response-condition` (a `response_code` or `response_header` condition counts only matching responses)
+- Response conditions were added in vercel@67.0.0 (release notes), e.g. `{"type":"response_code","op":"eq","value":401}`
 - Release notes (vercel@69.1.0): `firewall discard` and `firewall system-bypass remove` take `--confirm-name` in place of `--yes` (`discard`: the project, or team with `--team-level`; `system-bypass remove`: the IP address or CIDR). Agents without it get `confirmation_required` (exit `2`) and also pass `--effects-digest` for `discard`; `--yes` still works for people and scripts with a deprecation warning.
 - Release notes (vercel@69.6.0): `firewall rules add` / `edit` / `enable` and `publish` say how to clear a rate limit rule the plan cannot carry (`plan_upgrade_required` in non-interactive mode).
 - Release notes (vercel@69.7.0): bot-management queries use `vercel.cdn_request.*` instead of `vercel.request.*`.
-- Source: https://vercel.com/docs/cli/firewall (fetched 2026-12-10; `rules`, `system-bypass`, `publish`, `discard`, and `ip-blocks` sections re-checked 2026-12-24)
+- Source: https://vercel.com/docs/cli/firewall (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related

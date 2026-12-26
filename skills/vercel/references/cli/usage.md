@@ -11,6 +11,7 @@ vercel billing usage --since 7d
 vercel billing usage --breakdown daily
 vercel billing usage --since 2025-01-01 --until 2025-01-31 --breakdown weekly
 vercel billing usage --group-by project
+vercel billing usage --organization my-org --group-by team
 vercel billing usage --json
 ```
 
@@ -22,8 +23,8 @@ vercel billing usage --json
 | `--until` | `-u` | End of the query; same formats. A date-only value includes the full day in Pacific time. Requires `--since` |
 | `--from` / `--to` | | Deprecated aliases of `--since` / `--until`; still work but print a deprecation warning |
 | `--breakdown` | | Show usage grouped by time period: `daily`, `weekly`, or `monthly` |
-| `--group-by` | | Group usage by `project` or `region`. Can't combine with `--breakdown` |
-| `--organization` | | `<slug\|id>`: usage of the whole organization, from any of its teams (release notes vercel@67.0.0; not in the docs page). With `--group-by team` for a per-team breakdown |
+| `--group-by` | | Group usage by `project`, `region`, or `team` (`team` requires `--organization`). Can't combine with `--breakdown` |
+| `--organization` | | `<slug\|id>`: usage of the whole organization, from any of its teams (vercel@67.0.0 or later). With `--group-by team` for a per-team breakdown |
 | `--json` | | Print the usage data as a single JSON object on stdout instead of a table |
 
 ## Notes
@@ -38,7 +39,7 @@ vercel billing usage --json
 - Release notes (vercel@67.0.0): `vercel billing usage` now shows an organization team's own share of the organization's billed usage, and adds `--organization <slug|id>` for the whole organization from any of its teams, with `--group-by team` for a per-team breakdown.
 - Release notes (vercel@68.1.0): `vercel billing usage` now shows Hobby teams their usage against the included amounts, instead of failing.
 - Release notes (vercel@66.6.0): `vercel billing contract` and its deprecated `vercel contract` alias were removed (the `/v1/billing/contract-commitments` API endpoint it read is being removed; there is no replacement command), so the former link to the contract page is dropped from Related.
-- Source: https://vercel.com/docs/cli/usage (fetched 2026-12-10)
+- Source: https://vercel.com/docs/cli/usage (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-10)
 
 ## Related

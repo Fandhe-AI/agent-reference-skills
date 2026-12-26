@@ -118,6 +118,7 @@ Argument: `<integration>` (slug or ID).
 
 | Name | Shorthand | Description |
 |------|-----------|-------------|
+| `--installation` | | Select an installation by ID if the team has more than one |
 | `--confirm-name` | | Confirm removal with the integration slug |
 | `--yes` | `-y` | Deprecated; agents must use `--confirm-name` |
 | `--json` | | Output as JSON |
@@ -209,7 +210,8 @@ Argument: `<resource-name>`. Option: `--json` (output as JSON).
 - Release notes (vercel@69.8.0): `resource token` no longer accepts a name or provider resource ID without a product alias, because they can repeat across products. This supersedes the earlier forms: a bare name or ID (68.7.0, when the command was added) and a bare provider resource ID (69.6.0).
 - Release notes (vercel@69.5.0): `vercel integration` and `vercel integration resource` resolve the linked project's team scope, matching `vercel whoami` and `vercel deploy`.
 - Release notes (vercel@69.9.0): `resource token` takes `--claims KEY=VALUE` to set claims on the token, for example to connect to one branch of a database. The resource's provider decides which claims you can set; if you set one it doesn't allow, the command shows the claims you can set. It works only when you get the token as yourself.
-- Source: https://vercel.com/docs/cli/integration (fetched 2026-12-10; `add` options, `remove`, and `resource` sections re-checked 2026-12-24, `--prefix` re-checked 2026-12-24)
+- Coding-agent walkthrough: install the `vercel-cli` skill (`vercel setup skills`), have the agent wait for approval of the resource and charges before `add` (e.g. `vercel integration add neon --name calendar-db --environment development --no-env-pull --json`), check `"connected": true`, then `vercel env pull` (`env pull --json` is not supported)
+- Source: https://vercel.com/docs/cli/integration (fetched 2026-12-26)
 - Source: https://vercel.com/docs/cli/release-notes (fetched 2026-12-24)
 
 ## Related
