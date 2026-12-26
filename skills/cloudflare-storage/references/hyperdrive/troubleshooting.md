@@ -45,6 +45,7 @@ Certificate errors (a CA or client certificate must be enabled for Hyperdrive af
 | A Hyperdrive configuration cannot use an uploaded certificate. | Uploading a certificate with `cf ssl mtls-certificates create` or `wrangler cert upload` does not enable it for Hyperdrive. Hyperdrive configurations can only reference certificates that are enabled for Hyperdrive. | Enable the certificate with `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled`, then create or update your Hyperdrive configuration. |
 | Enabling a certificate fails with a permissions error. | Enabling a certificate requires access to both Hyperdrive and your account's SSL certificates. | Ensure your API token has the **Hyperdrive Write** and **Account SSL and Certificates Read** permissions. |
 | Disabling a certificate fails. | You cannot disable a certificate while a Hyperdrive configuration references it. | Remove the certificate from every Hyperdrive configuration that references it, or delete those configurations, then run `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled=false`. |
+| Deleting a certificate fails with error `1476` (`Certificate cannot be deleted while in use`). | The certificate is still enabled for Hyperdrive, so it has an active `hyperdrive` association. This is also the case after you delete the Hyperdrive configuration that used it. | Disable the certificate with `cf hyperdrive mtls bind --mtls-certificate-id <CERTIFICATE_ID> --enabled=false`, then delete it. Refer to [Delete a certificate](./tls-ssl-certificates.md#delete-a-certificate). |
 
 Hyperdrive specific runtime errors:
 
@@ -101,7 +102,7 @@ mysql:
 
 ## Notes
 
-- Source: https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/ (cloudflare-docs production `71961e3c3c7862e3c5f3cad99e20e1c41f1a3466`, retrieved 2026-12-24).
+- Source: https://developers.cloudflare.com/hyperdrive/observability/troubleshooting/ (cloudflare-docs production `f49b5fc508f04a2397764b2a5e27b3d723f01464`, retrieved 2026-12-26).
 - Runtime errors arrive as `ErrorResponse` wire protocol messages; Hyperdrive errors without a matching PostgreSQL code use `58000`. Errors sent by your database are passed through unchanged when possible.
 - Stale reads after writes: query caching may serve cached results. Check metrics by `cacheStatus` (`hit`, `miss`, `disabled`, `uncacheable`) and use a cache-disabled configuration for fresh reads (see [query-caching](./query-caching.md)).
 - Uncached queries: (1) `STABLE`/`VOLATILE` functions (`NOW()`, `CURRENT_TIMESTAMP`, `CURRENT_DATE`, `RANDOM()`, `LASTVAL()`); (2) function names inside SQL comments are detected by text matching; (3) Postgres.js with `prepare: false` — use `prepare: true`.
