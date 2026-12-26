@@ -10,7 +10,7 @@ Methods on an instance handle (`env.AI_SEARCH.get(name)`) or directly on an `ai_
 
 ```ts
 const updated = await env.AI_SEARCH.get("my-instance").update({
-	ai_search_model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+	ai_search_model: "@cf/zai-org/glm-4.7-flash",
 	reranking: true,
 });
 
@@ -87,7 +87,7 @@ const logs = await env.AI_SEARCH.get("my-instance")
 - `update()` replaces `indexing_options` as a whole: include the current value of every indexing option (`keyword_tokenizer`, `use_ocr`, `file_summary`); omitted options return to defaults. `indexing_options.file_summary` turns on LLM file summaries (see data-sources.md).
 - `stats()` is the polling endpoint for indexing completion.
 - User-triggered syncs have a 30 second cooldown (error `7020`).
-- Source: https://developers.cloudflare.com/ai-search/api/instances/workers-binding/ and https://developers.cloudflare.com/ai-search/configuration/data-source/d1/ (cloudflare-docs production e254aca, retrieved 2026-12-10)
+- Source: https://developers.cloudflare.com/ai-search/api/instances/workers-binding/ and https://developers.cloudflare.com/ai-search/configuration/data-source/d1/ (cloudflare-docs production e254aca, retrieved 2026-12-10); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26
 - For D1-backed instances, `update()` accepts `source_params.d1` (`query`, `template`); an omitted `query` or `template` keeps its value, but a `source_params` object replaces `include_items` and `exclude_items`, so send them again. A change starts a sync (see data-source-d1.md).
 - The source shows the `index_method` shape escaped as `\{ ... \}`; it is a type shape, not shorthand.
 

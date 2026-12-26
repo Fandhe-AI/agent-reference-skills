@@ -11,7 +11,7 @@ Legacy API: `env.AI.autorag("name")` exposes `aiSearch()` and `search()`. It kee
 ```js
 const answer = await env.AI.autorag("my-autorag").aiSearch({
 	query: "How do I train a llama to deliver coffee?",
-	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+	model: "@cf/zai-org/glm-4.7-flash",
 	rewrite_query: true,
 	max_num_results: 2,
 	ranking_options: {
@@ -61,6 +61,7 @@ Response (non-stream): `object` (`vector_store.search_results.page`), `search_qu
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-search/api/migration/workers-binding-legacy/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - The source's `search()` parameter list shows the new-style `messages` / `ai_search_options` fields (`retrieval.filters`, `retrieval.max_num_results`, `retrieval.retrieval_type`, `retrieval.match_threshold`, `cache.enabled`, `reranking.enabled`) while its example passes `query`; the parameter list looks mis-pasted, so the example above is what is documented for legacy usage.
 - Response shape is `data[]`, not `chunks[]`.
 

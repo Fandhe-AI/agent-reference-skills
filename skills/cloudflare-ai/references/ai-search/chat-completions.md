@@ -16,7 +16,7 @@ const response = await instance.chatCompletions({
 		{ role: "system", content: "You are a helpful documentation assistant." },
 		{ role: "user", content: "What is Cloudflare?" },
 	],
-	model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+	model: "@cf/zai-org/glm-4.7-flash",
 	ai_search_options: {
 		retrieval: {
 			max_num_results: 5,
@@ -71,6 +71,7 @@ Non-streaming response: `id`, `object` (`chat.completion`), `created`, `model`, 
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-search/api/search/workers-binding/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Streaming: the retrieved chunks arrive first as an `event: chunks` event, then `chat.completion.chunk` events with `choices[0].delta.content`, ending with `data: [DONE]`.
 - If no result meets the match threshold, no response is generated.
 - Legacy `env.AI.autorag().aiSearch({ stream: true })` returned only the streamed text, without chunks.

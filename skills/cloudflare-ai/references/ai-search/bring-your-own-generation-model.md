@@ -63,7 +63,7 @@ export default {
 		// Send the query and retrieved content to OpenAI for the answer.
 		const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
 		const generateResult = await generateText({
-			model: openai("gpt-4o-mini"),
+			model: openai("gpt-6-luna"),
 			messages: [
 				{
 					role: "system",
@@ -82,6 +82,7 @@ export default {
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-search/how-to/bring-your-own-generation-model/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - Adapted from the official docs: added the `API_TOKEN` bearer check (set with `npx wrangler secret put API_TOKEN`); the official Worker is unauthenticated.
 - Local development: put `OPENAI_API_KEY` in `.dev.vars` (gitignored), not in source.
 - Retrieved chunk text is untrusted content inserted into the prompt; treat it as data, not instructions, and do not expose this route publicly without authentication since each call spends model tokens.

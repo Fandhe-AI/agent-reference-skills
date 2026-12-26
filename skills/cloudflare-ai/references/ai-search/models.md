@@ -12,7 +12,7 @@ Snippet taken from https://developers.cloudflare.com/ai-search/api/instances/wor
 
 ```ts
 const updated = await env.AI_SEARCH.get("my-instance").update({
-	ai_search_model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+	ai_search_model: "@cf/zai-org/glm-4.7-flash",
 	reranking: true,
 });
 ```
@@ -33,6 +33,7 @@ Workers AI generation models (context tokens): `@cf/meta/llama-3.3-70b-instruct-
 
 ## Notes
 
+- Source: https://developers.cloudflare.com/ai-search/configuration/models/, https://developers.cloudflare.com/ai-search/configuration/models/supported-models/, https://developers.cloudflare.com/ai-search/configuration/models/ai-gateway/; changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 - External providers (OpenAI, Anthropic, ...): add provider keys to AI Gateway (bring your own keys), connect that gateway on creation or under **Settings** > **Resources**. Embedding and reranking models must be in the supported list; generation and rewriting accept any AI Gateway model ID compatible with OpenAI Chat Completions.
 - Retired on 2026-11-20 (requests fail with HTTP `410`, error `5028`), although the lists above still show them as the official page does: `@cf/google/embeddinggemma-300m`, `@cf/meta/llama-3.1-8b-instruct-fp8`, `@cf/deepseek-ai/deepseek-v4-flash-0731`, `@cf/deepseek-ai/deepseek-v4-pro-0813`, `@cf/moonshotai/kimi-k2.7-code`, `@cf/zai-org/glm-5.3-flash`, and `@cf/qwen/qwen3-30b-a3b-fp8`. An embedding model cannot be changed after the instance is created, so do not choose `@cf/google/embeddinggemma-300m` for new instances. Source: https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/ (fetched 2026-12-23).
 - `@cf/meta/llama-3.1-8b-instruct-fast` is also not in the Workers AI model catalog (pin 41582ade), although this page and the official one list it; no retirement date was found, so prefer `@cf/meta/llama-3.3-70b-instruct-fp8-fast` or `@cf/zai-org/glm-4.7-flash`, which are in both lists. `@cf/qwen/qwen3-vl-embedding-2b` is documented for AI Search only and is not in that catalog either.

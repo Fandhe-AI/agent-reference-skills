@@ -76,8 +76,6 @@ export class RAGWorkflow extends WorkflowEntrypoint {
 
 Routes (Hono). Adapted (not in the official docs): a fail-closed bearer-token middleware protects every route (the official tutorial has none); see Notes.
 
-`@cf/meta/llama-3-8b-instruct` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
-
 ```js
 import { Hono } from "hono";
 const app = new Hono();
@@ -136,8 +134,8 @@ app.get("/", async (c) => {
 
 	const systemPrompt = `When answering the question or responding, use the context provided, if it is provided and relevant.`;
 
-	const { response: answer } = await c.env.AI.run(
-		"@cf/meta/llama-3-8b-instruct",
+	const result = await c.env.AI.run(
+		"@cf/google/gemma-4-26b-a4b-it",
 		{
 			messages: [
 				...(notes.length ? [{ role: "system", content: contextMessage }] : []),
@@ -147,7 +145,7 @@ app.get("/", async (c) => {
 		},
 	);
 
-	return c.text(answer);
+	return c.text(result.choices[0].message.content ?? "");
 });
 
 export default app;
@@ -183,13 +181,11 @@ app.delete("/notes/:id", async (c) => {
 - Corrected from the official docs: `return c.status(204)` in the delete route does not return a Response (changed to `c.body(null, 204)`); the `app.onError(... c.text(err))` handler was omitted because `err` is an Error object, not a string.
 - Adapted from the official docs: the tutorial exposes `POST /notes`, `GET /` and `DELETE /notes/:id` publicly, so anyone could create or delete shared notes and spend Workers AI usage. The middleware authenticates all routes with a single shared secret `API_TOKEN` (rejects when unset). It does not provide per-user ownership: for multi-user data add an owner column to `notes`, filter every query by the authenticated user, and verify ownership before deleting.
 - This page keeps the Workers AI steps; the C3 project creation, `wrangler dev`/`deploy`, Hono install, and the optional text-splitting step (`@langchain/textsplitters` `RecursiveCharacterTextSplitter`, then one workflow step per chunk) are in the source.
-- Optional step 8 calls Anthropic through `@anthropic-ai/sdk` with model `claude-3-5-sonnet-latest` (transcribed as written; model IDs are not normalized) when `ANTHROPIC_API_KEY` is set (`npx wrangler secret put ANTHROPIC_API_KEY`), otherwise falls back to `@cf/meta/llama-3.1-8b-instruct`. The Anthropic SDK API belongs to anthropic-api-core.
+- Optional step 8 calls Anthropic through `@anthropic-ai/sdk` with model `claude-sonnet-5-6` (transcribed as written) when `ANTHROPIC_API_KEY` is set (`npx wrangler secret put ANTHROPIC_API_KEY`), otherwise falls back to `@cf/google/gemma-4-26b-a4b-it`. The Anthropic SDK API belongs to anthropic-api-core.
 - D1 and the `wrangler d1` commands are covered by cloudflare-storage (`wrangler d1 execute` is local by default; `--remote` is used here). Vectorize is a sibling category of this skill. Workflows (cloudflare-stateful skill (https://developers.cloudflare.com/durable-objects/)) and AI Search, the managed RAG option ([how-ai-search-works.md](../ai-search/how-ai-search-works.md)), are separate products. Hono API: hono.
 - Source calls `AI` bindings remote; with Wrangler, AI models always run remotely in `wrangler dev` (see cloudflare-wrangler).
 - Finished code: https://github.com/kristianfreeman/cloudflare-retrieval-augmented-generation-example/
-- `cf` variant: `cf init rag-ai-tutorial`, `cf dev` (http://localhost:5173), `cf deploy`; bindings declared in `cloudflare.config.ts` (`AI: bindings.ai({ dev: { remote: true } })`, `VECTOR_INDEX: bindings.vectorize({ name: "vector-index", dev: { remote: true } })`, `DB: bindings.d1({ name: "database" })`, `RAG_WORKFLOW: bindings.workflow(...)`, `ANTHROPIC_API_KEY: bindings.secret()` with a `.dev.vars` file and `cf deploy --secrets-file .dev.vars`); D1 via `cf d1 query <DATABASE_ID> --sql "..."`. Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10).
-- `@cf/meta/llama-3-8b-instruct` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
-- `@cf/meta/llama-3.1-8b-instruct` (the fallback in optional step 8) was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Those two return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also in the catalog, returns a `response` field like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
+- `cf` variant: `cf init rag-ai-tutorial`, `cf dev` (http://localhost:5173), `cf deploy`; bindings declared in `cloudflare.config.ts` (`AI: bindings.ai({ dev: { remote: true } })`, `VECTOR_INDEX: bindings.vectorize({ name: "vector-index", dev: { remote: true } })`, `DB: bindings.d1({ name: "database" })`, `RAG_WORKFLOW: bindings.workflow(...)`, `ANTHROPIC_API_KEY: bindings.secret()` with a `.dev.vars` file and `cf deploy --secrets-file .dev.vars`); D1 via `cf d1 query <DATABASE_ID> --sql "..."`. Source: https://developers.cloudflare.com/workers-ai/guides/tutorials/build-a-retrieval-augmented-generation-ai/ (cloudflare-docs production e254aca, retrieved 2026-12-10); changed passages follow cloudflare-docs production f49b5fc50, fetched 2026-12-26.
 
 ## Related
 

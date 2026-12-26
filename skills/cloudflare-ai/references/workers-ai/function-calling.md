@@ -8,51 +8,53 @@ Define `tools` for a model that supports function calling; the model returns the
 
 ## Signature / Usage
 
-Adapted (not in the official docs): the official handler returns the caught `Error` object (not a `Response`), assumes `tool_calls[0]` exists, and interpolates the model-provided username into the URL unencoded; this version returns Responses, checks for a tool call, and encodes the path segment. The tool definition is declared once instead of twice; see Notes. `@hf/nousresearch/hermes-2-pro-mistral-7b` was deprecated on 2026-05-30 and is not in the model catalog (see Notes).
+Adapted (not in the official docs): the official handler returns the caught `Error` object (not a `Response`) and interpolates the model-provided username into the URL unencoded; this version returns a `Response` and encodes the path segment.
 
 ```js
-const tools = [
-	{
-		name: "getGithubUser",
-		description:
-			"Provides publicly available information about someone with a GitHub account.",
-		parameters: {
-			type: "object",
-			properties: {
-				username: {
-					type: "string",
-					description: "The handle for the GitHub user account.",
-				},
-			},
-			required: ["username"],
-		},
-	},
-];
-
 export default {
 	async fetch(request, env, ctx) {
 		const response = await env.AI.run(
-			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+			"@cf/google/gemma-4-26b-a4b-it",
 			{
 				messages: [{ role: "user", content: "Who is Cloudflare on GitHub?" }],
-				tools,
+				tools: [
+					{
+						type: "function",
+						function: {
+							name: "getGithubUser",
+							description:
+								"Provides publicly available information about someone with a GitHub account.",
+							parameters: {
+								type: "object",
+								properties: {
+									username: {
+										type: "string",
+										description: "The handle for the GitHub user account.",
+									},
+								},
+								required: ["username"],
+							},
+						},
+					},
+				],
 			},
 		);
 
-		const selected_tool = response.tool_calls?.[0];
+		const selected_tool = response.choices[0].message.tool_calls?.[0];
 		if (!selected_tool) {
 			return Response.json(response);
 		}
 		let res;
 
-		if (selected_tool.name == "getGithubUser") {
+		if (selected_tool.function.name === "getGithubUser") {
 			try {
-				const username = encodeURIComponent(selected_tool.arguments.username);
-				const url = `https://api.github.com/users/${username}`;
+				const { username } = JSON.parse(selected_tool.function.arguments);
+				const url = `https://api.github.com/users/${encodeURIComponent(username)}`;
 				res = await fetch(url, {
 					headers: {
-						// Github API requires a User-Agent header
-						"User-Agent": "cf-fn-calling-example-app",
+						// GitHub API requires a User-Agent header
+						"User-Agent":
+							"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/112.0.0.0 Safari/537.36",
 					},
 				}).then((res) => res.json());
 			} catch (error) {
@@ -61,7 +63,7 @@ export default {
 		}
 
 		const finalResponse = await env.AI.run(
-			"@hf/nousresearch/hermes-2-pro-mistral-7b",
+			"@cf/google/gemma-4-26b-a4b-it",
 			{
 				messages: [
 					{
@@ -70,14 +72,34 @@ export default {
 					},
 					{
 						role: "assistant",
-						content: JSON.stringify(selected_tool),
+						tool_calls: [selected_tool],
 					},
 					{
 						role: "tool",
+						tool_call_id: selected_tool.id,
 						content: JSON.stringify(res),
 					},
 				],
-				tools,
+				tools: [
+					{
+						type: "function",
+						function: {
+							name: "getGithubUser",
+							description:
+								"Provides publicly available information about someone with a GitHub account.",
+							parameters: {
+								type: "object",
+								properties: {
+									username: {
+										type: "string",
+										description: "The handle for the GitHub user account.",
+									},
+								},
+								required: ["username"],
+							},
+						},
+					},
+				],
 			},
 		);
 		return new Response(JSON.stringify(finalResponse));
@@ -85,13 +107,17 @@ export default {
 };
 ```
 
-The model then returns the tool name and arguments, for example:
+For a `getWeather` tool, `response.choices[0].message.tool_calls` looks like this (`arguments` is a JSON string):
 
 ```json
 [
 	{
-		"arguments": { "latitude": "51.5074", "longitude": "-0.1278" },
-		"name": "getWeather"
+		"id": "call_abc123",
+		"type": "function",
+		"function": {
+			"name": "getWeather",
+			"arguments": "{\"latitude\":\"51.5074\",\"longitude\":\"-0.1278\"}"
+		}
 	}
 ]
 ```
@@ -102,25 +128,24 @@ Each entry of `tools`:
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| name | string | — | Tool name. |
-| description | string | — | What the tool does. |
-| parameters | object | — | JSON Schema (`type: "object"`, `properties`, `required`) for the arguments. |
+| type | `"function"` | — | Tool type. |
+| function.name | string | — | Tool name. |
+| function.description | string | — | What the tool does. |
+| function.parameters | object | — | JSON Schema (`type: "object"`, `properties`, `required`) for the arguments. |
 
-Response field:
+Response field (`response.choices[0].message`):
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| tool_calls | array | — | Each item has `name` and `arguments`. |
+| tool_calls | array | — | Each item has `id`, `type` and `function` (`name`, `arguments` as a JSON string). Return the result in a `role: "tool"` message with `tool_call_id`. |
 
 ## Notes
 
-- Corrected from the official docs: the original `catch (error) { return error; }` returned a non-Response, tool call presence was assumed, and the username was not URL-encoded. The original also repeated the tools array in both calls and used a browser-style User-Agent string; both were simplified.
 - Treat tool arguments as untrusted model output: validate or encode them before using them in URLs or queries.
-- Look for models with the function calling property in the model catalog, for example `@cf/zai-org/glm-4.7-flash`, `@cf/google/gemma-4-26b-a4b-it` or `@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
+- Look for models with the function calling property in the model catalog, for example `@cf/google/gemma-4-26b-a4b-it`. Embedded function calling with `@cloudflare/ai-utils` needs a model that returns the top-level `tool_calls` output shape, such as `@cf/ibm-granite/granite-4.0-h-micro`.
 - Embedded function calling (execute function code alongside inference) is Workers-only and described separately. A demo app: https://github.com/craigsdennis/lightbulb-moment-tool-calling/blob/main/src/index.ts
 - Vercel AI SDK tool calling API: vercel-ai-sdk; OpenAI / Anthropic function-calling formats: openai-api-core / anthropic-api-tools-mcp.
-- `@hf/nousresearch/hermes-2-pro-mistral-7b` is kept as the official docs publish it, but it was deprecated on 2026-05-30 and is not in the model catalog (pin 41582ade); use a listed model instead. Of the replacements the announcement recommends, `@cf/zai-org/glm-4.7-flash` and `@cf/google/gemma-4-26b-a4b-it` are still listed. Both have the function calling property and return an OpenAI-style `choices` array; `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, also listed with function calling, returns `response` / `tool_calls` like the retired model (response shapes: model schemas in the [catalog](https://developers.cloudflare.com/workers-ai/models/), pin 41582ade). Source: https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/ (fetched 2026-12-24).
-- Adapted from the official docs: the models named above as having the function calling property are from the current catalog; the official page names `@hf/nousresearch/hermes-2-pro-mistral-7b`, a fine-tuned Mistral 7B.
+- Source: https://developers.cloudflare.com/workers-ai/features/function-calling/ and https://developers.cloudflare.com/workers-ai/features/function-calling/traditional/ (cloudflare-docs production f49b5fc50, fetched 2026-12-26).
 
 ## Related
 

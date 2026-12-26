@@ -91,7 +91,7 @@ Columns: Name = model; Type = price in tokens; Description = price in Neurons (a
 | @cf/leonardo/lucid-origin | $0.006996 per 512x512 tile / $0.000132 per step | — | 636.00 neurons per 512x512 tile / 12.00 neurons per step |
 | @cf/leonardo/phoenix-1.0 | $0.005830 per 512x512 tile / $0.000110 per step | — | 530.00 neurons per 512x512 tile / 10.00 neurons per step |
 | @cf/black-forest-labs/flux-2-dev | $0.00021 per input 512x512 tile, per step / $0.00041 per output 512x512 tile, per step | — | 18.75 neurons per input tile, per step / 37.50 neurons per output tile, per step |
-| @cf/black-forest-labs/flux-2-klein-4b | $0.000059 per input 512x512 tile / $0.000287 per output 512x512 tile | — | 5.37 neurons per input tile / 26.05 neurons per output tile |
+| @cf/black-forest-labs/flux-2-klein-4b | $0.001146 per first MP (1024x1024) / $0.001146 per subsequent MP / $0.000236 per input image MP | — | 104.20 neurons per first MP / 104.20 per subsequent MP / 21.48 per input image MP |
 | @cf/black-forest-labs/flux-2-klein-9b | $0.015 per first MP (1024x1024) / $0.002 per subsequent MP / $0.002 per input image MP | — | 1363.64 neurons per first MP / 181.82 per subsequent MP / 181.82 per input image MP |
 
 ### Audio model pricing
@@ -128,6 +128,7 @@ Columns: Name = model; Type = price in tokens; Description = price in Neurons (a
 
 ## Notes
 
+- For `@cf/black-forest-labs/flux-2-klein-4b` and `@cf/black-forest-labs/flux-2-klein-9b`, output images smaller than 1 MP (1024x1024) are billed at the 1 MP minimum. Output above 1 MP and input images are billed proportionally per MP.
 - Billing unit of record: Neurons (the per-model unit pricing is presented in tokens/minutes/images for comparison, while billing stays in Neurons on the back end).
 - Arithmetic check (recomputed): 10,000 free Neurons per day is worth 10,000 x $0.011 / 1,000 = $0.11 per day at the paid rate. Converting listed Neurons at $0.011 / 1,000 reproduces the listed token prices for the rows checked, for example `@cf/google/gemma-4-26b-a4b-it` 9,091 Neurons per M input tokens = $0.100 and 27,273 per M output tokens = $0.300; `@cf/openai/gpt-oss-120b` 31,818 = $0.350 and 68,182 = $0.750.
 - Rows that do not reconcile exactly: `@cf/pipecat-ai/smart-turn-v2` lists $0.00033795 per audio minute, which is about 30.7 Neurons at this rate, but 0.51 Neurons are listed; `@cf/openai/whisper` 41.14 Neurons is about $0.00045 (listed $0.0005, a one-digit rounding). Use the Neuron figure shown on the model page and the dashboard when budgeting.
@@ -137,7 +138,7 @@ Columns: Name = model; Type = price in tokens; Description = price in Neurons (a
 - Also not in the model catalog (pin 41582ade), although the official table still has their rates: `@cf/meta/llama-3.1-8b-instruct`, `@cf/meta/llama-3.1-8b-instruct-awq`, `@cf/meta/llama-3-8b-instruct`, `@cf/meta/llama-3-8b-instruct-awq`, `@cf/meta/llama-2-7b-chat-fp16`, `@cf/mistral/mistral-7b-instruct-v0.1`, `@cf/google/gemma-3-12b-it` and `@cf/moonshotai/kimi-k2.5`, all deprecated on 2026-05-30 (https://developers.cloudflare.com/changelog/post/2026-05-08-planned-model-deprecations/, fetched 2026-12-24); and `@cf/meta/llama-3.1-8b-instruct-fp8-fast` and `@cf/meta/llama-3.1-70b-instruct-fp8-fast`, for which no retirement date was found.
 - Neurons measure the GPU compute needed for a request. Monitor usage in the dashboard https://dash.cloudflare.com/?to=/:account/ai/workers-ai .
 - AI Gateway features are in the AI Gateway category of this skill.
-- Source: https://developers.cloudflare.com/workers-ai/platform/pricing/ (pin 41582ade / fetched 2026-12-23).
+- Source: https://developers.cloudflare.com/workers-ai/platform/pricing/ (pin 41582ade / fetched 2026-12-23; image model pricing follows production f49b5fc50, fetched 2026-12-26).
 
 ## Related
 
