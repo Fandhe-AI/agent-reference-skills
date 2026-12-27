@@ -74,7 +74,10 @@ async function readLog({ path }, cursor, { resolve, mask, caps, tally }) {
 
 async function readCodexLog({ path }, { resolve, mask, createDecompress, caps, tally }) {
   let asked = false
-  const options = { createDecompress, maxLineBytes: caps.lineBytes, maxTotalBytes: caps.zstdBytes }
+  const options = {
+    createDecompress, maxLineBytes: caps.lineBytes, maxTotalBytes: caps.zstdBytes,
+    maxPendingCalls: caps.pendingCalls, maxPendingBytes: caps.pendingBytes,
+  }
   for await (const event of readCodexEvents(path, options)) {
     if (event.type === 'unknown') tally.skip(event.reason)
     if (event.type === 'asked') asked = true

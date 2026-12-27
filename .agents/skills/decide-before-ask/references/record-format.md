@@ -72,6 +72,8 @@
 | 引数・環境変数の誤り | なし | 2 |
 | 記録の破損・読み取り失敗・`records.jsonl` が 64 MiB を超える・該当する記録の決定に秘密情報を検出・想定外の失敗 | なし | 3 |
 
+成功時の JSON には `operation`（`lookup`）と `elapsedMs`（所要時間。ミリ秒の 0 以上の整数）も入る。失敗時は標準エラーの固定の文の次に、`{"operation":"lookup","ok":false,"elapsedMs":15}` の形の JSON 1 行を出す。
+
 呼び出し側の扱い:
 
 - 終了コードが 0 以外、または標準出力が JSON 1 行でないときは、利用者に聞く
@@ -207,7 +209,7 @@ fi
 node "${SCRIPT}" list
 ```
 
-出力は標準出力の JSON 1 行。
+出力は標準出力の JSON 1 行。成功時は `operation`（`confirm.list`・`confirm.apply`・`confirm.reject`・`confirm.revoke`）と `elapsedMs`（所要時間。ミリ秒の 0 以上の整数）も入る。失敗時は標準エラーの固定の文の次に、`{"operation":…,"ok":false,"elapsedMs":…}` の JSON 1 行を出す（副命令が不正なときの `operation` は `confirm`）。
 
 | 状況 | 標準出力 | 終了コード |
 |------|---------|-----------|

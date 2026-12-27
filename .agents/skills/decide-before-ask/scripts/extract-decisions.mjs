@@ -3,7 +3,7 @@
 // - 使い方: extract-decisions.mjs [--root <dir>]... [--codex-root <dir>]... [--opencode-db <file>]...
 //   [--limit-files <N>]
 // - 書くのは置き場の candidates.jsonl と state.json だけ。有効な記録は作らない
-// - 標準出力: 件数だけの JSON 1 行。文・パス・例外文は出さない
+// - 標準出力: 件数と operation・elapsedMs だけの JSON 1 行。文・パス・例外文は出さない
 // - 終了コード: 0 成功 / 2 引数・環境変数の誤り / 3 それ以外の失敗
 // 契約の詳細: ../references/extract-decisions.md
 import { statSync } from 'node:fs'
@@ -15,6 +15,7 @@ import { extract } from './lib/extract.mjs'
 import { defaultRoots } from './lib/log-sources.mjs'
 import { mask } from './lib/mask.mjs'
 import { defaultOpencodeDb } from './lib/opencode-db.mjs'
+import { startOperation } from './lib/report.mjs'
 import { hasGit } from './lib/repo-scope.mjs'
 
 const USAGE =
@@ -83,18 +84,20 @@ function sources({ roots, codexRoots, opencodeDbs }) {
   return { roots: claude, codexRoots: codex, opencodeDbs: opencode }
 }
 
+const operation = startOperation('extract')
+
 try {
   const args = readArgs(process.argv.slice(2))
   if (!hasGit()) {
-    process.stderr.write('エラー: git を実行できない。Git をインストールして PATH を通してから再実行する\n')
+    operation.failure('git を実行できない。Git をインストールして PATH を通してから再実行する')
     process.exitCode = 3
   } else {
     const summary = await extract({ ...args, ...sources(args), home: resolveHome(process.env), mask })
-    process.stdout.write(`${JSON.stringify(summary)}\n`)
+    operation.success(summary)
   }
 } catch (error) {
   // 想定外の例外文はパスやログの断片を含み得るため出さない。
   const known = [UsageError, RecordError, StoreError, SourceError].some((type) => error instanceof type)
-  process.stderr.write(`エラー: ${known ? error.message : '抽出に失敗した'}\n`)
+  operation.failure(known ? error.message : '抽出に失敗した')
   process.exitCode = error instanceof UsageError ? 2 : 3
 }

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Claude Code のセッションログから質問数を集計する読み取り専用の CLI。symlink 経由でも動くよう main 判定を置かない。
 // - 使い方: measure-questions.mjs [--root <dir>]... [--since <日時>] [--until <日時>]
-// - 標準出力: 集計だけの JSON 1 行。質問・回答・本文・パス・例外文は出さない
+// - 標準出力: 集計と operation・elapsedMs だけの JSON 1 行。質問・回答・本文・パス・例外文は出さない
 // - 終了コード: 0 成功 / 2 引数の誤り / 3 root の読み取り失敗・持つ件数の上限超え・想定外の失敗
 // 数え方と出力の詳細: ../references/measure-questions.md
 import { createHash } from 'node:crypto'
@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util'
 import { UsageError, isTime } from './lib/decision-records.mjs'
 import { LIMITS, OversizeError } from './lib/limits.mjs'
 import { defaultRoots, listLogFiles, mapLimit, preferOrigin, readEvents } from './lib/log-sources.mjs'
+import { startOperation } from './lib/report.mjs'
 
 const USAGE = '使い方: measure-questions.mjs [--root <dir>]... [--since <日時>] [--until <日時>]'
 const CONCURRENCY = 4
@@ -155,12 +156,14 @@ async function measure(argv) {
   }
 }
 
+const operation = startOperation('measure')
+
 try {
-  process.stdout.write(`${JSON.stringify(await measure(process.argv.slice(2)))}\n`)
+  operation.success(await measure(process.argv.slice(2)))
 } catch (error) {
   // 例外文はパスやログの断片を含み得るため、固定の文だけを出す。
   const usage = error instanceof UsageError
   const known = usage || error instanceof OversizeError
-  process.stderr.write(`エラー: ${known ? error.message : 'ログを読めないか、想定外の失敗'}\n`)
+  operation.failure(known ? error.message : 'ログを読めないか、想定外の失敗')
   process.exitCode = usage ? 2 : 3
 }
