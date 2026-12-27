@@ -137,7 +137,15 @@ function callEvents(payload, state) {
   if (!questions || typeof payload.call_id !== 'string' || payload.call_id === '') {
     return [{ type: 'asked' }, unknown('question')]
   }
-  state.pending.set(payload.call_id, { questions, cwd: state.cwd })
+  // 同じ呼び出し id の出し直しは置き換えるので、前の分を引いてから、足す前に確かめる。
+  const previous = state.pending.get(payload.call_id)
+  const bytes = Buffer.byteLength(payload.call_id) + Buffer.byteLength(payload.arguments) + state.cwdBytes
+  const total = state.pendingBytes - (previous?.bytes ?? 0) + bytes
+  if (state.pending.size + (previous ? 0 : 1) > state.maxPendingCalls || total > state.maxPendingBytes) {
+    throw new OversizeError('回答を待つ質問が上限を超える')
+  }
+  state.pendingBytes = total
+  state.pending.set(payload.call_id, { questions, cwd: state.cwd, bytes })
   return [{ type: 'asked' }]
 }
 
@@ -145,10 +153,17 @@ function outputEvents(payload, timestamp, state) {
   const asked = state.pending.get(payload.call_id)
   if (!asked) return []
   state.pending.delete(payload.call_id)
+  state.pendingBytes -= asked.bytes
   const answer = toAnswer(asked.questions, payload.output)
   if (!answer) return [unknown('answer')]
   const result = { questions: asked.questions, ...answer, cwd: asked.cwd, sessionId: state.sessionId, timestamp }
   return [{ type: 'answer', id: payload.call_id, result }]
+}
+
+// 作業場所は形を確かめていないので、文字列でなければ、書かれていた行の長さを大きさの上限として使う。
+function setCwd(state, cwd, raw) {
+  state.cwd = cwd
+  state.cwdBytes = Buffer.byteLength(typeof cwd === 'string' ? cwd : cwd == null ? '' : raw)
 }
 
 function lineEvents(raw, state) {
@@ -159,9 +174,10 @@ function lineEvents(raw, state) {
   const { type, payload, timestamp } = line
   // fork したログには親の session_meta が続くため、最初の 1 つだけを使う。
   if (type === 'session_meta' && !state.started) {
-    Object.assign(state, { started: true, sessionId: payload.id, cwd: payload.cwd })
+    Object.assign(state, { started: true, sessionId: payload.id })
+    setCwd(state, payload.cwd, raw)
   }
-  if (type === 'turn_context') state.cwd = payload.cwd
+  if (type === 'turn_context') setCwd(state, payload.cwd, raw)
   if (type !== 'response_item') return []
   if (payload.type === 'function_call') return callEvents(payload, state)
   return payload.type === 'function_call_output' ? outputEvents(payload, timestamp, state) : []
@@ -169,13 +185,18 @@ function lineEvents(raw, state) {
 
 /** 1 ファイルを先頭から読み、asked / answer / unknown のイベントを出す。line は行番号。
  * - 改行で終わった行だけを扱う。回答の行だけでは質問と cwd が分からないため、続きからは読まない
- * - 引数: createDecompress は `.zst` を展開するストリームの生成。`.zst` では必須。maxTotalBytes は `.zst` の展開後だけに掛ける
- * - エラー: 長すぎる行と展開後の超過は OversizeError。作業場所や呼び出しの行が欠けると範囲と対応を誤るので、行だけを飛ばさない
+ * - 引数: createDecompress は `.zst` を展開するストリームの生成。`.zst` では必須。maxTotalBytes は `.zst` の展開後だけに掛ける。
+ *   maxPendingCalls と maxPendingBytes は回答を待つ質問の件数と合計
+ * - エラー: 長すぎる行、展開後の超過、回答を待つ質問の超過は OversizeError。作業場所や呼び出しの行が欠けると範囲と対応を誤るので、行だけを飛ばさない
  * - エラー: 読み取りと展開の失敗、`.zst` の空の展開結果・改行の無い末尾・読み残しは例外（呼び出し側は途中の結果を捨てる） */
 export async function* readCodexEvents(path, {
   createDecompress = zlib.createZstdDecompress, maxLineBytes = LIMITS.lineBytes, maxTotalBytes = LIMITS.zstdBytes,
+  maxPendingCalls = LIMITS.pendingCalls, maxPendingBytes = LIMITS.pendingBytes,
 } = {}) {
-  const state = { started: false, sessionId: null, cwd: null, pending: new Map() }
+  const state = {
+    started: false, sessionId: null, cwd: null, cwdBytes: 0,
+    pending: new Map(), pendingBytes: 0, maxPendingCalls, maxPendingBytes,
+  }
   // pipe() は読み取り側のエラーを伝えないので pipeline を使う。エラーは反復で投げられる。
   const compressed = path.endsWith('.zst')
   const size = compressed ? statSync(path).size : 0

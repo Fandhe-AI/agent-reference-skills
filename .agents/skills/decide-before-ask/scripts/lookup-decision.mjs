@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // 判断記録を 1 件引く読み取り専用の CLI。symlink 経由でも動くよう main 判定を置かない。
 // - 使い方: lookup-decision.mjs --category <類型> --repo <owner/repo>
-// - 標準出力: JSON 1 行（result は found / none / conflict / always-ask）
+// - 標準出力: JSON 1 行（result は found / none / conflict / always-ask。operation と elapsedMs を含む）
 // - 終了コード: 0 成功 / 2 引数・環境変数の誤り / 3 記録の破損・読み取り失敗・秘密情報の検出・想定外の失敗
 // 契約の詳細: ../references/record-format.md
 import { parseArgs } from 'node:util'
@@ -10,6 +10,7 @@ import {
   isRepo, loadRecords, resolveHome, selectDecision,
 } from './lib/decision-records.mjs'
 import { mask } from './lib/mask.mjs'
+import { startOperation } from './lib/report.mjs'
 
 const USAGE = '使い方: lookup-decision.mjs --category <類型> --repo <owner/repo>'
 
@@ -41,11 +42,13 @@ function lookup(argv, env) {
   return { ...found, decision: masked.text }
 }
 
+const operation = startOperation('lookup')
+
 try {
-  process.stdout.write(`${JSON.stringify(lookup(process.argv.slice(2), process.env))}\n`)
+  operation.success(lookup(process.argv.slice(2), process.env))
 } catch (error) {
   // 想定外の例外文はパスや入力の一部を含み得るため出さない。
   const known = error instanceof UsageError || error instanceof RecordError
-  process.stderr.write(`エラー: ${known ? error.message : '想定外の失敗'}\n`)
+  operation.failure(known ? error.message : '想定外の失敗')
   process.exitCode = error instanceof UsageError ? 2 : 3
 }

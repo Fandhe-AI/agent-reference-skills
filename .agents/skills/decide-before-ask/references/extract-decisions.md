@@ -66,10 +66,11 @@ node "${SCRIPT}"
 
 ## 出力と終了コード
 
-標準出力は件数だけの JSON 1 行。文、パス、例外文は出さない。
+標準出力は件数と `operation`・`elapsedMs` だけの JSON 1 行。文、パス、例外文は出さない。失敗時は標準出力が空で、標準エラーに固定の文の行と、続けて `{"operation":"extract","ok":false,"elapsedMs":15}` の形の JSON 1 行を出す。
 
 | キー | 中身 |
 |------|------|
+| `operation` / `elapsedMs` | 操作名（`extract`）と所要時間（ミリ秒。0 以上の整数） |
 | `files` | `read` / `skipped`（前回から変化なし）/ `remaining`（上限で残った）/ `unreadable` |
 | `candidates` | `added` / `duplicate` と、追加分のうち `sessionOnly` / `withheld` / `unknownScope` / `uncategorized` |
 | `unknown` | 解釈できなかった数。`json` / `shape` / `question` / `answer` / `timestamp` / `frontmatter` / `description` / `noQuestion`（質問ツールの呼び出しが無かった Codex のログのファイル数）/ `asyncQuestion`（回答との対応が残らない Codex の非同期の質問の呼び出し数）/ `compressed`（この Node では展開できない `.zst` のファイル数）/ `sqlite`（この Node で `node:sqlite` が使えないか DB を URL で開けない（22.15.0 / 23.10.0 より前）か URL のクエリが SQLite へ渡らず飛ばした OpenCode の DB の数）/ `schema`（必要な表・列が無い OpenCode の DB の数）/ `oversize`（「入力の大きさの上限」を超えた行・ファイル・DB の値の数） |
@@ -91,6 +92,7 @@ node "${SCRIPT}"
 | Claude Code のログの 1 行 | 64 MiB | その行だけを `unknown.oversize` に数え、続きを読む。位置は進む（改行の無い末尾は進めない） |
 | Codex のログの 1 行 | 64 MiB | ファイル全体を読まない（作業場所の行が欠けると、別のリポジトリの範囲が付き得る） |
 | `.zst` の展開後の総量 | 1 GiB | ファイル全体を読まない |
+| Codex のログ 1 ファイルの、回答を待つ質問の呼び出し（回答が来た分は引く） | 10,000 件・内容（呼び出し id・引数・作業場所）の合計 4 MiB | ファイル全体を読まない。1 件で合計を超える呼び出しも同じ |
 | memory 1 件 | 1 MiB | そのファイルを読まない |
 | OpenCode の DB の 1 つの値（`data`・`directory`） | 64 MiB | `data` はその行を `unknown.oversize` に数える。`directory` は範囲を `unknown` にする |
 | OpenCode の DB の、読む対象の行数と値の合計 | 200,000 行・512 MiB | DB 全体を読まない |

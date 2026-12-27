@@ -3,7 +3,7 @@
 // - 使い方: confirm-decisions.mjs list | apply --ids <id,...> [--scope <範囲>] [--expires <日時>] [--decision <判断文>] | reject --ids <id,...> | revoke --ids <id,...>
 // - apply と revoke は records.jsonl だけ、reject は candidates.jsonl だけを書く
 // - 人が返答したかは確かめられない。呼び出しの規則は参照先
-// - 標準出力: JSON 1 行。標準エラーに値・パス・例外文を出さない
+// - 標準出力: JSON 1 行（operation と elapsedMs を含む）。標準エラーに値・パス・例外文を出さない
 // - 終了コード: 0 成功 / 2 引数・環境変数の誤り / 3 それ以外の失敗
 // 契約の詳細: ../references/record-format.md
 import { parseArgs } from 'node:util'
@@ -12,6 +12,7 @@ import { MAX_TEXT, cleanText } from './lib/candidates.mjs'
 import { RejectedError, applyCandidates, listCandidates, rejectCandidates, revokeRecords } from './lib/confirm.mjs'
 import { RecordError, UsageError, isScope, isTime, loadRecords, resolveHome } from './lib/decision-records.mjs'
 import { mask } from './lib/mask.mjs'
+import { startOperation } from './lib/report.mjs'
 
 const USAGE = '使い方: confirm-decisions.mjs list | apply --ids <id,...> [--scope <範囲>] [--expires <UTC の日時>] [--decision <判断文>] | reject --ids <id,...> | revoke --ids <id,...>'
 const OPTIONS = { list: [], apply: ['ids', 'scope', 'expires', 'decision'], reject: ['ids'], revoke: ['ids'] }
@@ -78,11 +79,15 @@ function confirm(argv, env) {
   })
 }
 
+// 未知の副命令は、入力の値を操作名へ写さない。
+const command = process.argv[2] ?? ''
+const operation = startOperation(Object.hasOwn(OPTIONS, command) ? `confirm.${command}` : 'confirm')
+
 try {
-  process.stdout.write(`${JSON.stringify(confirm(process.argv.slice(2), process.env))}\n`)
+  operation.success(confirm(process.argv.slice(2), process.env))
 } catch (error) {
   // 想定外の例外文はパスや入力の一部を含み得るため出さない。
   const known = [UsageError, RecordError, StoreError, RejectedError].some((type) => error instanceof type)
-  process.stderr.write(`エラー: ${known ? error.message : '想定外の失敗'}\n`)
+  operation.failure(known ? error.message : '想定外の失敗')
   process.exitCode = error instanceof UsageError ? 2 : 3
 }

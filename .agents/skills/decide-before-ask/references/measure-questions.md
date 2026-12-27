@@ -59,7 +59,8 @@ node "${SCRIPT}"
   "origin":{"skill":2,"spontaneous":1,"unknown":1},
   "bySkill":{"sample-skill":{"derived":2,"uncertain":1}}},
  "textQuestions":{"approximate":true,"note":"正規表現による概数","count":1},
- "unknownLines":{"json":0,"shape":0,"question":0,"answer":0,"timestamp":0,"oversize":0}}
+ "unknownLines":{"json":0,"shape":0,"question":0,"answer":0,"timestamp":0,"oversize":0},
+ "operation":"measure","elapsedMs":120}
 ```
 
 | キー | 意味 |
@@ -70,6 +71,7 @@ node "${SCRIPT}"
 | `origin` / `bySkill` | 帰属ごと・スキルごとの質問数。`derived` はスキル由来、`uncertain` は不明のうち直前に起動していたのがそのスキルだった数 |
 | `textQuestions` | 本文の末尾が疑問で終わるメッセージの概数 |
 | `unknownLines` | 解釈できなかった行の数（理由ごと） |
+| `operation` / `elapsedMs` | 操作名（`measure`）と所要時間（ミリ秒。0 以上の整数） |
 
 質問や回答の文、本文、ファイルのパスは出力しない。
 
@@ -79,7 +81,7 @@ node "${SCRIPT}"
 | 2 | 引数の誤り（未知の引数、期間の重複、不正な日時、`since` が `until` 以降） |
 | 3 | root を読めない、集計で持つ件数が上限を超えた、または想定外の失敗 |
 
-失敗時は標準出力が空で、標準エラーに固定の文だけを出す。
+失敗時は標準出力が空で、標準エラーに固定の文の行と、続けて `{"operation":"measure","ok":false,"elapsedMs":15}` の形の JSON 1 行を出す。
 
 ## 持つ件数の上限
 

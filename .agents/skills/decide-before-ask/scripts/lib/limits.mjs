@@ -9,6 +9,11 @@ export const LIMITS = Object.freeze({
   lineBytes: 64 * MiB,
   // 圧縮ログ（.zst）の展開後の総量。小さいファイルが際限なく展開されるのを止める。
   zstdBytes: 1024 * MiB,
+  // Codex のログ 1 ファイルで回答を待つ質問の呼び出しの件数と、持つ内容（呼び出し id・引数・作業場所）の合計。
+  // 質問は 1 セッション数百件・1 件数 KB で、待つのは未回答の分だけ。
+  // 解析後のメモリは入力の 30 倍近くになり得る（深い入れ子の配列）ので、合計は 100 MB 台前半で収まる大きさにする。
+  pendingCalls: 10_000,
+  pendingBytes: 4 * MiB,
   // records.jsonl・candidates.jsonl・state.json の各ファイル。候補は 1 件が数 KB で、数万件入る。
   storeBytes: 64 * MiB,
   // memory 1 件。本来は数 KB の覚え書き。
