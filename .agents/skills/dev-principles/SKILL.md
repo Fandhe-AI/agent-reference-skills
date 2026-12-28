@@ -3,7 +3,6 @@ name: dev-principles
 description: "設計・実装・レビューで使う開発原則の索引（pstack 由来・6 ツール中立に書き直し）。場面に合う原則だけを references から読み、判断に反映する。「原則を確認して」「設計の原則」「どの原則が当てはまる」で使用。計画は create-plan、実装は implement-issue、レビューは implement-review を参照。"
 argument-hint: "[場面 | 原則名]"
 user-invocable: true
-model: sonnet
 ---
 
 # dev-principles
