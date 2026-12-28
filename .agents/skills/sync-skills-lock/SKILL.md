@@ -24,7 +24,7 @@ model: sonnet
 - `python3` が利用可能であること（状態署名と復元処理に使用）。無い環境では Step 4 のスクリプトが npx 実行前に fail-closed で停止する
 - `jq` が利用可能であること（Step 4 のスクリプトが `skills-lock.json` の `source` と引数の照合に使用）。`skills-lock.json` があるのに無い環境では npx 実行前に停止する
 - `file` CLI が利用可能であること（未追跡バイナリの種別表示に使用）。無い環境では種別が `file コマンド未検出` と表示され、サイズ・git blob ハッシュだけで判断することになる
-- ルート直下の `skills-lock.json` が存在すること
+- ルート直下の `skills-lock.json` が存在し、`version` が 1 でないこと（1 の lock は固定版の CLI が全体を 2 へ書き換えるため、Step 4 のスクリプトが npx 実行前に停止する）
 - **実行前に `skills-lock.json` に未コミットの変更がないこと**（ステージ済み・未ステージ問わず）。実行中の変更を sync 由来だけにして、`git add skills-lock.json` で無関係な変更が混入しないようにする
 - **対象スキルの `.agents/skills/<name>/` に未コミット変更がないこと**（未追跡の WIP も含め `git status --porcelain` で検出）。`npx skills add` が上書きするため、WIP は復元できず失われる
 - **消費側リポジトリが commit 済み local patch を持つ場合**: checker `scripts/check-skill-local-patches.sh`（無引数 = check / `apply`）と台帳 `.agents/skills/LOCAL-PATCHES.md` があれば、同期の前後（Step 4 の pre-check・Step 5.5 の apply + 最終検証）での checker の成功が必須。非 0、および台帳だけで checker が無い状態は fail-closed で、同期も stage もしない。checker の実行条件と承認は Step 4。書き込み先は当該スキル・`skills-lock.json`・`scripts/local-patches/` に限る契約で、範囲外は各実行直後の digest 比較で検出する（best-effort。限界は `references/step4-commentary-1-preflight.md` の「検出範囲の限界」）
@@ -186,7 +186,9 @@ CHECKER_APPROVED_HASH="${CHECKER_APPROVED_HASH}" bash "${SCRIPT}" "${SKILL_NAME}
 
 Step 4 のスクリプトが npx の成功後に続けて、`git diff -- skills-lock.json ".agents/skills/<name>/"` と、`git ls-files -z --others --exclude-standard` で列挙した未追跡ファイルの内容（`git diff --no-index`。バイナリは種別・サイズ・git blob ハッシュ）を出力する。未追跡ファイルの一覧化（`git ls-files`）に失敗した場合は、内容未確認のまま承認できてしまうため、契約範囲を戻したうえで `git clean -fd` を省いて終了コード 1 で止まる。Step 5〜7 のコードのコメントは `references/step5-7-commentary.md` にある（見出しの Step 名と「直後:」のコード行で、Step 5・5.5 はスクリプト、Step 6・7 は下のフェンスを探す）。
 
-変更点を確認し、更新された `computedHash` の内容と未追跡ファイルの中身を合わせてユーザーに提示する。
+内容が同じでも、lock の `commit`（取得元の HEAD）だけが更新されることがある（これも差分として承認を取る）。
+
+変更点を確認し、更新された `computedHash`・`commit` の内容と未追跡ファイルの中身を合わせてユーザーに提示する。
 
 **checker（`scripts/check-skill-local-patches.sh`）を持つリポジトリの場合**、この時点の diff は **raw な upstream 差分**であり、local patch はまだ再適用されていない(Step 5.5 の再適用後の最終 diff と混同しないこと)。
 
@@ -349,13 +351,7 @@ EOF
 
 **Why**: 未固定の `npx skills add` は、ローカルキャッシュに無いとレジストリの最新版を確認なしで即時実行する。`skills`（vercel-labs/skills）が乗っ取られると任意コード実行の経路になり、しかもこの実行は Step 5 の差分確認・Step 6 の承認より**前**に走るため、source の `Fandhe-AI/<repo>` 完全一致検証では防げない。exact 版（`X.Y.Z`。dist-tag・`^`/`~` レンジは禁止）への固定が信頼アンカーになる。
 
-**固定版の決め方**: `npm view skills version` で latest を確認し、`repository.url` が `vercel-labs/skills` であること・公開日時が不自然でないこと・該当タグ間の差分とリリースノートに問題がないことを確認して採用する（手順は `references/cli-pin-and-failure-paths.md`）。
-**更新手順**:
-1. `scripts/skills-lock-update.sh` の `SKILLS_CLI_VERSION` を更新する（固定版の正はこの 1 か所。本ファイルには値も `npx` の実行行も書かない）
-2. `node --test dev/sync-skills-lock/tests/` で形式と、本ファイルに固定版の値・`npx` の実行行が無いことを検証する
-3. **`universal` が新版でも有効な agent id であることを確認する**。無効値へ変わっていた場合、CLI はエラー表示のうえ `exit 0` の no-op になる（実測: `skills@1.5.22` で確認済み）ため、気付かずに運用すると「同期したつもりで何も更新されていない」状態になる。確認方法: スクラッチリポジトリで 1 スキルを実際に `--agent universal` で実行し、出力に `Invalid agents` が出ないこと、および `.agents/skills/<name>/` が実際に更新されることを確認する
-4. 1 スキルで実際に実行し、差分が正常であること・書き込みが `.agents/skills/<name>/` と `skills-lock.json` のみに限定されていること（`git status --porcelain` に `.claude/` 等の他ツリーが現れないこと）を確認する
-5. `chore(sync-skills-lock): skills CLI を X.Y.Z へ更新` でコミットする
+**固定版の決め方と更新手順**: 固定版の正は `scripts/skills-lock-update.sh` の `SKILLS_CLI_VERSION` の 1 か所（本ファイルには値も `npx` の実行行も書かない）。更新するときは `references/cli-pin-and-failure-paths.md` を読んでから行う。
 
 **fail-closed**: 固定版が解決できなければ `npx` は非ゼロ終了する。最新版へのフォールバックも、dist-tag・レンジへの書き換えも禁止する。成功・失敗のどちらの経路でも事後のスコープ外検査を実行するため、`npx` 行だけ `set +e` / `set -e` で挟んで終了コードを `PIPESTATUS` に保存する。`scripts/skills-lock-update.sh` は直前の errexit 状態（`$-`）を保存し、元々有効だった場合だけ `set -e` へ戻す。Step 4 はスクリプトを別プロセス（`bash "${SCRIPT}"`）で起動するため、呼び出し元シェルの errexit は変わらない（後続の Step 6 の却下コマンドが途中 abort しない）。`npx` の失敗は事後検査のうえ当該スキル分をリバートして終了コード 3 で終わり、ループは `continue` する。スコープ外書き込み・署名不一致の検出は成功・失敗のどちらでも `exit 1` でループ全体を止める（`continue` すると未リバートの差分を「元から存在した dirty 状態」と誤認する）。全文は `references/cli-pin-and-failure-paths.md`。
 
@@ -409,13 +405,13 @@ EOF
 
 ```bash
 # skills-lock.json が更新済みであることを確認
-git show HEAD -- skills-lock.json | grep computedHash
+git show HEAD -- skills-lock.json | grep -E 'computedHash|"commit"'
 
 # 差分なし（sync 完了）を確認
 git status --porcelain skills-lock.json
 ```
 
-- コミットに sync 対象スキルの `computedHash` 更新が含まれること
+- コミットに sync 対象スキルの `computedHash` か `commit` の更新が含まれること
 - ステージ・未ステージに残留変更がないこと
 
 ### 未追跡ファイル可視化の手動回帰確認

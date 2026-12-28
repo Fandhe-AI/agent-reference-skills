@@ -28,7 +28,7 @@ readonly EXIT_CHECKER_APPROVAL=4
 # 更新手順は SKILL.md の「skills CLI のバージョン固定と更新手順」節を参照。
 # 固定版の正はこの 1 か所だけ（SKILL.md は npx を直接実行せずこのスクリプトを呼ぶ）。
 # tests/version-pin.test.mjs が SKILL.md に npx 実行行・固定版の代入が無いことを検証する。
-readonly SKILLS_CLI_VERSION="1.5.22"   # 実装時に latest を再確認して確定（npm view skills version）
+readonly SKILLS_CLI_VERSION="1.12.2"   # 実装時に latest を再確認して確定（npm view skills version）
 
 # dist-tag（latest 等）・レンジ指定（^, ~ 等）の混入をコード上でも防ぐ形式ガード。
 # 不一致時は最新版へ暗黙フォールバックせず fail-closed で停止する。
@@ -898,6 +898,14 @@ verify_lock_file_after_run() {
 echo "==> skills-lock.json を更新中: ${SKILL_NAME} (source: ${SOURCE_REPO})"
 echo ""
 
+# version 1 の lock は更新しない。固定版の add は version 1 を見ると lock 全体を version 2 へ
+# 書き換え、実体が version 1 の hash と合わないスキルの computedHash を空にする。指定スキル
+# 以外まで変わるうえ、2 件目以降は下の stage 済み検査（skills 以外のキー）で止まる
+if [[ -f skills-lock.json && "$(jq -r '.version' skills-lock.json 2>/dev/null)" == "1" ]]; then
+  echo "エラー: skills-lock.json が version 1 です。skills@${SKILLS_CLI_VERSION} で更新すると lock 全体が version 2 へ書き換わるため停止します（npx は未実行）。先に lock 全体を version 2 へ移行してコミットしてから再実行してください（update-external の同期を使うリポジトリでは、その同期 PR のマージで移行される）。" >&2
+  exit 1
+fi
+
 # 更新前の computedHash を表示
 echo "変更前の computedHash:"
 SKILL_NAME_VAR="${SKILL_NAME}" python3 - <<'PYEOF'
@@ -1613,11 +1621,12 @@ if [[ "${SCOPE_PATH_COMPROMISED}" -eq 0 && -d ".agents/skills/${SKILL_NAME}" ]];
   fi
 fi
 
-# CLI がバージョン更新等で --agent universal を認識できなくなった場合、
-# エラー表示のうえ exit 0 の no-op になる（実測: skills@1.5.22 で確認済み）。
-# 検知せず先へ進むと「同期したつもりで何も更新されていない」まま完了扱いに
-# なるため、明示的にエラー化する（NPX_STATUS -eq 0 のときのみ意味を持つ判定。
-# 上の TEE_STATUS チェックで NPX_STATUS が強制失敗化されていればここは通らない）。
+# CLI がバージョン更新等で --agent universal を認識できなくなった場合は
+# 「Invalid agents」を表示して何も実行しない。終了コードは版で異なる（skills@1.12.2 は
+# 非ゼロ、skills@1.5.22 は 0）ため、終了コードに依らず検知する。0 を見逃すと「同期した
+# つもりで何も更新されていない」まま完了扱いになり、非ゼロを汎用の失敗として扱うと
+# 全スキルで同じ失敗を skip し続けるため、どちらもループ全体を止める。tee が失敗した
+# 場合は出力が不完全なので判定しない。
 # この分岐で直接 exit すると実行後スナップショット・シグネチャ比較・スコープ内
 # リバートをすべて迂回する（PR #412 P1 指摘）。「Invalid agents」は CLI の出力文言に
 # 過ぎず、将来版が部分書き込みの後に同じ文言を出しても no-op とは限らないため、
@@ -1625,8 +1634,8 @@ fi
 # 事後検査へ必ず到達」の契約を守る（NPX_NOOP_DETECTED は重複する汎用メッセージの
 # 抑止にのみ使い、検査・リバートの経路は変えない）。
 NPX_NOOP_DETECTED=0
-if [[ "${NPX_STATUS}" -eq 0 && "${SCOPE_PATH_COMPROMISED}" -eq 0 ]] && grep -q "Invalid agents" "${NPX_OUTPUT_FILE}"; then
-  echo "エラー: skills CLI が --agent universal を認識せず、何も実行していません（exit 0 の no-op）。SKILLS_CLI_VERSION 更新時は SKILL.md の「skills CLI のバージョン固定と更新手順」節に従い universal の有効性を再確認してください。" >&2
+if [[ "${TEE_STATUS}" -eq 0 && "${SCOPE_PATH_COMPROMISED}" -eq 0 ]] && grep -q "Invalid agents" "${NPX_OUTPUT_FILE}"; then
+  echo "エラー: skills CLI が --agent universal を認識せず、何も実行していません。SKILLS_CLI_VERSION 更新時は SKILL.md の「skills CLI のバージョン固定と更新手順」節に従い universal の有効性を再確認してください。" >&2
   NPX_NOOP_DETECTED=1
   NPX_STATUS=1
 fi

@@ -21,7 +21,7 @@
   # CHECKER_EXEC（run_checker）
 ```
 
-### Step 4 原文 487-490 行 / 直後: SKILLS_CLI_VERSION="1.5.22"   # scripts/skills-lock-update.sh と同一値。更新手順は下記節を参照
+### Step 4 原文 487-490 行 / 直後: SKILLS_CLI_VERSION="1.12.2"   # scripts/skills-lock-update.sh と同一値。更新手順は下記節を参照
 
 ```text
 # skills CLI (vercel-labs/skills) は固定版でのみ実行する（未固定 npx はレジストリ
