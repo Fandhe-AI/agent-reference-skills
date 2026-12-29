@@ -28,9 +28,9 @@ Merge ループの fix（push する fix）は、修正の前に `scripts/observ
 並列投入と待機条件の概要は `references/skill-details-runtime-notes.md`「並列投入の概要（SKILL.md 冒頭から移動）」にある（要点は Step 1・Step 4）。
 
 ## 前提条件
-- `gh` CLI がインストールされ、認証済みであること（`gh auth status` で確認）
+- `gh` CLI が認証済みであること（`gh auth status` で確認）
 - `jq` CLI（`command -v jq` で確認。1.5 以上）。`scripts/observe-pr.sh` は全モードで外部 `jq` を使い、未導入だと exit 3 で封筒を出さず監視は取得失敗として扱う。残存 check の診断コマンド (B) も外部 `jq` が要り、未導入なら実行も rerun もせず `blocked` として扱う
-- `gh` / `git` の版: base 取り込みは **git 2.20 以上**（無い git では `commitFailed`〔`failed` 終端〕になり push はされない）。**gh の最低版は未確認**（実走確認は gh 2.102.0）。詳細: skill-details.md「前提条件の詳細」
+- `gh` / `git` の版: base 取り込みは **git 2.20 以上**（未対応なら `commitFailed`〔`failed` 終端〕で push しない）。**gh の最低版は未確認**（実走確認は 2.102.0。任意の CI 購読は 2.105.0 以上）。詳細: skill-details.md「前提条件の詳細」
 - `awk` CLI がインストールされていること（`command -v awk` で確認）。同節のエージェント実行可能コマンド (A) は `--jq` がページ単位にしか適用できないため、ページ跨ぎの重複を集約する際にシェル側 `awk` へ依存する。未導入の場合はそのコマンドを実行せず `UNDETERMINED`（判定不能）として扱う
 - git working tree が clean であること（`git status` で確認）
 - 測定スクリプトが使う `bash`・`du`・`df`・`awk` と `sha256sum` または `shasum`。無いと測定が失敗し、残置バイト軸が有効なランは新規着手を止める（fail-closed）

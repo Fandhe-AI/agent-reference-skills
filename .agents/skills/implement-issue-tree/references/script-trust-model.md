@@ -9,7 +9,7 @@
 | 全体像・防ぐこと・防がないこと・lib（`scripts/lib/`）とホスト側の構成の表・関連 | [script-trust-overview.md](script-trust-overview.md) |
 | どのスクリプトが何をするか（構成の表のスクリプト本体の行。lib の行は overview） | [script-trust-scripts.md](script-trust-scripts.md) |
 | `<!-- iit-exec v1 ... -->` の仕様・対象の段・多層防御（Phase P6） | [script-trust-exec-spec.md](script-trust-exec-spec.md) |
-| 観測の限界・測定値の使い方（`optin-record` の例外）・レビュー履歴の取得・`repo-scan.sh`（外部チェック観測・対象外ラベル） | [script-trust-observe.md](script-trust-observe.md) |
+| 観測の限界・イベント購読の副作用と前提・測定値の使い方（`optin-record` の例外）・レビュー履歴の取得・`repo-scan.sh`（外部チェック観測・対象外ラベル） | [script-trust-observe.md](script-trust-observe.md) |
 | 衝突ゲート・opt-in 記録ゲート・方針パス・同じ行への指摘の連鎖・fix の指摘への対応の選び方 | [script-trust-observe-gates.md](script-trust-observe-gates.md) |
 | base 側の失敗のゲート・monitor の CI 完了待ち（第 8 弾） | [script-trust-monitor-checks.md](script-trust-monitor-checks.md) |
 | base 取り込みと push 後確認（第 3 弾・`base-merge.sh`） | [script-trust-base-merge.md](script-trust-base-merge.md) |

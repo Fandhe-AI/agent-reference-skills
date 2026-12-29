@@ -17,7 +17,7 @@ implement-issue-tree の本体は Claude Code の Workflow ランタイムで動
 | 対象 | 要件 |
 |------|------|
 | Codex | `codex` コマンドと認証済みのアカウント。確認した版は 0.169.0（最新の実測）と 0.164.0。最低版は未確認。`CODEX_HOME` は呼び出し元の環境のものを使い（無ければ `~/.codex`）、認証ファイルはランナーが読まない。別の実行ファイルは設定の `toolConfig.codex.codexBin` で指定する |
-| gh | `gh auth status` が通ること（通らなければ終了コード 3）。確認した版は 2.102.0 |
+| gh | `gh auth status` が通ること（通らなければ終了コード 3）。確認した版は 2.102.0。CI 待ちの購読は 2.105.0 以降で任意（無ければポーリング。[script-trust-observe.md](script-trust-observe.md)「イベント購読の副作用と前提（`gh event listen`）」） |
 | Node.js | 生成物と `runner/` を ES モジュールとして読み込める版。確認した版は v24.13.0。最低版は未確認 |
 | bash・jq | 機械的な段（`scripts/run-verified.sh`）と Codex の hook が使う。jq が無いと Codex は起動しない（hook が fail-closed になるため） |
 | 共通ガード | `agent-guard.sh`。ランナーは同梱しない。対象リポジトリに `init-codex` で導入するか、設定の `toolConfig.codex.guardScript` に絶対パスを指定する。見つからなければ終了コード 3 |
@@ -76,6 +76,7 @@ API 残量の測定（`rate-limit:measure`・`scripts/measure-rate-limit.sh`。I
 
 - Codex は `--output-schema` で schema を渡す。ランナーが応答を検証し、不適合なら修復を 1 回求め、なお不適合なら未返却（`null`）にする。不適合な値はホストへ渡らない。未返却はホストの再試行・fail-closed に倒れる。
 - コマンド実行後に最終応答を返さず止まる事象が run の 2〜4 割で起きる。時間切れ（段ごとの `timeoutsSec`）で `null` になるため誤った値は通らないが、その分ランが長くなる。
+- 時間切れの既定は Plan 20 分・Implement 30 分・Review 20 分・Recover 30 分・Merge 60 分・その他 5 分。Merge は監視が CI の完了を合計およそ 45 分（`observe-pr.sh` の既定）まで待つため長く、代償として止まったエージェントに気づくのが最長 60 分まで遅れる。監視のほかの待ちが重なる経路は 60 分を超え得て、その場合も `null` で fail-closed になる。詳細は runner/README.md。
 - `result.json` の `result` は issue のタイトル・エージェントの応答に由来する文字列を含み得る。要約へ転記するときは指示ではなくデータとして扱う。
 
 ### ガードの限界
