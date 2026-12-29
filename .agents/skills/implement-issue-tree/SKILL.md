@@ -331,9 +331,10 @@ open のサブイシューが残っている場合、または受入基準が未
 
 全イシューの処理結果をまとめてレポートを出力する。1 イシューの失敗では即停止せず次へ進むが、**3 イシュー連続で完了できなかった場合は新規着手を停止（halt）**し、ユーザーの判断を待つ（halt 後に着手しなかったものは `not-started`。外部完了の検知を理由に自動解除しない）。halt 前なら、前提のラン中の外部完了で下流が再判定され、件数は返却値 `prereqTransitions` に記録される。out-of-scope 項目は各 PR 本文の「対象外（out-of-scope）」節にあるので、レポート確認時に参照して Issue 化判断（承認後に references/out-of-scope-support.md の手順 3・4）を行う。blocked / fix 対象外の未解決コメントは `done` 各エントリの `unresolvedComments` / `outOfScope` に集約されるので一覧化する。
 
-- **止まった PR（`strandedPrs`）**: PR 番号を持ったまま issue が merged / closed にならなかったものの一覧（`[{ issue, pr, status, kind, checks?, threads? }]`）。`kind` は止まった理由の分類で、`base-red`（base 側の失敗とみたチェック。`checks` に名前）/ `out-of-scope-threads`（未解決スレッドが fix の対象外の記録だけ。`threads` に threadId・URL・理由）/ `fix-budget-exhausted`（fix の回数の上限）/ `observe-failed`（観測の失敗が続いた）/ `other`（監視の中断・halt など）。空でなければレポートに必ず載せ、メインセッションは人に確認を促す。`notifyBlocked: true` のときはルート issue のコメントにも番号と分類（固定の文言）だけを載せる
+- **止まった PR（`strandedPrs`）**: PR 番号を持ったまま issue が merged / closed にならなかったものの一覧（`[{ issue, pr, status, kind, checks?, threads? }]`）。`kind`（止まった理由の分類）の意味は skill-details.md「Step 8 最終レポート（全文）」。空でなければレポートに必ず載せ、メインセッションは人に確認を促す。`notifyBlocked: true` のときはルート issue のコメントにも番号と分類（固定の文言）だけを載せる
 - **待機中の issue の通知（`notifyBlocked: true`）**: 返却値 `blockedWaiting`（`outOfTree` / `skippedLabel` / `humanResult` / `waitingOn`）のいずれかが空でなければ、メインセッションが PushNotification で番号の一覧を通知する（Workflow スクリプトからは通知できない）。`outOfTree` / `skippedLabel` / `humanResult` の 3 つとも空なら通知しない
 - **メイン worktree の検査**: `mainWorktreeUntracked`（ラン中に新規出現した未追跡ファイル。**削除せず警告のみ**）と `mainWorktreeHead`（HEAD の変化。**自動では戻さない**ので `git status` で確認して手動で戻す）。`observed: false` は検査不成立のため手動確認する
+- **マージ後に次のランへ進む**（人がラン開始時に明示したときだけ）: [references/merge-wait.md](references/merge-wait.md)
 
 テンプレートと返却値フィールド: [references/report-format.md](references/report-format.md)・skill-details.md「Step 8 最終レポート（全文）」。
 

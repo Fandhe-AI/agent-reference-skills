@@ -70,3 +70,10 @@
 - `dev/implement-issue-tree/tests/observe-pr-event-wait.test.mjs`: `checks --until settled --wait` を偽 gh で走らせる。イベントでの起床・フォールバック（403・古い gh・github.com 以外・`--repo` なし・途中切断）・起床の上限・取得失敗の間隔・信号の後始末・listen を起動しないモードを固定する。全ケースで listen のプロセスグループと一時ファイルが残らないことを確かめる。
 - 待ちの間隔は偽の `date` / `sleep` の仮想時計で、観測どうしの差分を見る。偽 gh は接続表示を出した後に `event.connected` を作り、仮想時計は接続前に進まない。
 - 変異テスト: `mutations.mjs` の `EW1`〜`EW12`。
+
+## `wait-pr-merge.sh`（Issue #1440）
+
+- `dev/implement-issue-tree/tests/wait-pr-merge.test.mjs`: 偽 gh で bash ごとに走らせる。結果行と終了コード・状態変化の listen が最初の読み取りより前であること・読み直しの間隔（通知あり 600 秒・なし 60 秒・起床後 25 秒を 1 回）・取得失敗 10 回・マージコミットの無い MERGED・base の不一致・gh の時間の上限・使い方の誤り・listen と一時ファイルが残らないことを固定する。
+- 仮想時計は `sleep 1` だけが 5 秒進め、最初の `pr view` までは進めない。イベントは実時間なので、起床までの最初の間隔は照合しない。
+- TERM / INT / HUP は後始末して exit 143・結果行なし（終了コード表の外の値）。
+- 変異テスト: `mutations.mjs` の `WM1`〜`WM18`。busybox と実 GitHub の状態変化イベントでは確かめていない。
