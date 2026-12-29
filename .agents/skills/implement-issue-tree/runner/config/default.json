@@ -13,7 +13,7 @@
       "Implement": 1800,
       "Review": 1200,
       "Recover": 1800,
-      "Merge": 900
+      "Merge": 3600
     },
     "worktree": {
       "fetch": 300,
@@ -43,7 +43,8 @@
     "Codex の effort は agent() の opts.effort があればそれを優先し、無ければこの表の値を使う。",
     "OpenCode は未対応（エージェントの shell を OS の sandbox で囲う設計をしてから戻す）。",
     "timeoutsSec.worktree は隔離 worktree を作る git の上限（fetch は origin との通信を含む。git はそれ以外の 1 回ごと）。超えたらプロセスグループを止めて作成の失敗にする。",
-    "未確定: timeoutsSec は実測の分布（Codex 中央値 12.5 秒、成功時の最大約 125 秒。REVIEW の中央値は Codex 40〜95 秒）から置いた暫定値。",
+    "未確定: timeoutsSec は実測の分布（Codex 中央値 12.5 秒、成功時の最大約 125 秒。REVIEW の中央値は Codex 40〜95 秒）から置いた暫定値。Merge は除く。",
+    "timeoutsSec.byPhase.Merge は、監視が 1 起動の中で待つ CI 完了の合計（observe-pr.sh の既定でおよそ 45 分）に前後の観測の時間を足した値。代償として、応答を返さず止まったエージェントに気づくのが最長 60 分まで遅れる。",
     "sessionModel は Workflow 版の「model 省略 = セッションのモデルを継ぐ」（plan・recover）に当たる段。ランナーにはセッションが無いため明示する。"
   ]
 }

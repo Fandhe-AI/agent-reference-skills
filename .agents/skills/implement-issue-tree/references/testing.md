@@ -10,5 +10,5 @@
 | 読む場面・主題 | ファイル | 節名・項目 |
 |---|---|---|
 | テストの流し方・速いテストの書き方・変異テスト（`mutate.mjs`） | [testing/run-and-mutation.md](testing/run-and-mutation.md) | 「流し方」、「速いテストの書き方（…）」、「変異テスト（…）」 |
-| opt-in テスト記録ゲート・外部チェック観測（`repo-scan.sh`）・`state.sh verify` の観測のテスト | [testing/observation-tests.md](testing/observation-tests.md) | 「opt-in テスト記録ゲートの観測（Issue #603）」、「外部チェック観測と対象外ラベルの取得（…）」、「状態ファイルのハッシュ取得 `state.sh verify`（…）」 |
+| opt-in テスト記録ゲート・外部チェック観測（`repo-scan.sh`）・`state.sh verify` の観測のテスト・偽 gh の `gh event listen`・イベント待ちのライブラリと `observe-pr.sh` のイベント待ち | [testing/observation-tests.md](testing/observation-tests.md) | 「opt-in テスト記録ゲートの観測（Issue #603）」、「外部チェック観測と対象外ラベルの取得（…）」、「状態ファイルのハッシュ取得 `state.sh verify`（…）」、「偽 gh の `gh event listen`（…）」、「イベント待ちのライブラリ `observe-event-lib.sh`（…）」、「`observe-pr.sh` のイベント待ち（Issue #1426）」 |
 | ツリー取得のテスト・止まった PR の停止と分類のテスト | [testing/tree-fetch-and-stranded.md](testing/tree-fetch-and-stranded.md) | 「ツリー取得（Issue #668）」、「PR を取り残さないための停止と分類」 |

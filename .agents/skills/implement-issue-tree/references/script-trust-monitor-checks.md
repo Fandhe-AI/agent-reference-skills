@@ -34,13 +34,17 @@ monitor の CI 完了待ち（旧 `gh pr checks --watch`）を、第 2 弾の `o
 - **重複排除と射影。** REST の `/commits/<sha>/check-runs` は古い check suite の `cancelled` を新しい `success` と並べて返す（実測: ある PR の head で REST 12 件・一意 7 件）。`gh pr checks`（`merge-gate.sh` が使う）は最新だけを見るので、揃えないと failed が誤って増え fix 予算を空費する。分類の前に、同じ `(app.id, name)` の check-run は `id` 最大の 1 件、同じ `context` の commit status も `id` 最大の 1 件に畳む（`checks_latest`。`id`〔数値〕か名前を持たない要素、`app.id` が数値でない〔null・欠落〕check-run は発行元を確かめられないので畳まずそのまま数える）。GraphQL の rollup 由来の commit status は `id` が null なので、同じ `context` は `createdAt`〔ISO 8601 の文字列比較〕が最大の 1 件に畳む（`createdAt` が無い・空・文字列でない要素と同時刻の要素は先後が決まらないので畳まず数える）。名前の形の検査（`CHECKS_SAFE_NAME_RE`）は両端を `\A` / `\z` で固定する（jq の `$` は末尾の改行の前でも一致する）。件数・総数・payload の `checkRuns` / `statuses` も畳んだ後の数。`status` が未完了語彙の check-run は `conclusion` を持っていても未完了に数える。取得時に分類へ必要な `id` / `name` / `status` / `conclusion` / `app.id`（status は `id` / `context` / `state`）だけに射影し、JSON は `jq --argjson`（1 引数）ではなく標準入力で渡す（Linux の 1 引数 128 KiB 上限で、巨大な `output.text` を含む応答が E2BIG になるのを防ぐ）。
 - **met は「未完了が 0 件」**。不合格があっても未完了が 0 なら met で、全チェックの完了を待つ（失敗を見つけても早く返さない）。総数 0 件も未完了 0 なので met（`total: 0`）で、0 件で待ち続けない。0 件の扱い（コンフリクト再判定 #479・3e の有界待機）は monitor の手順 3e が決める。
 
-### 待ち時間の総上限（現行と同じ 40 分）
+### 待ち時間の総上限（およそ 45 分）
 
-待ち時間の総上限は、旧 `gh pr checks --watch`（Bash の timeout 10 分 × 再実行 4 回）と同じおよそ 40 分である。1 回の起動は**壁時計 90 秒 + 数秒以内**（第 2 弾の仕組み: gh 1 回ごとに 25 秒の制限・グループごと kill・残りが 1 観測分に満たなければ始めない）にし、`--attempt` を 1 から増やして再実行させる。既定は**25 秒間隔・1 起動 4 観測・最大 30 回**:
+待ち時間の総上限はおよそ 45 分である（旧 `gh pr checks --watch` は Bash の timeout 10 分 × 再実行 4 回 = およそ 40 分）。1 回の起動は**壁時計 540 秒 + 数秒以内**（第 2 弾の仕組み: gh 1 回ごとに 25 秒の制限・グループごと kill・残りが 1 観測分に満たなければ始めない）にし、`--attempt` を 1 から増やして再実行させる。待ちは check suite の完了イベントで切り上げる。ポーリング時の既定は**25 秒間隔・1 起動 最大 22 観測**で、起動は**最大 5 回**。Bash ツールの既定タイムアウト 120 秒には収まらないため、毎回 Bash の timeout に 600000 を指定して前景で実行する:
 
-- 1 起動の名目の所要 = 3 回の sleep（25 秒 × 3 = 75 秒）+ 4 観測の gh（1 観測あたり gh 3 回で数秒）= およそ 83 秒。壁時計上限 90 秒に収まる。
-- 合計 = 83 秒 × 30 回 = およそ 41.5 分（壁時計いっぱいまで使った場合の上限は 90 秒 × 30 = 45 分）。gh が遅く 1 起動が早く切られるときは待ち時間が短くなる側にずれ、`exhausted` が早く出て `timeout`（次ラウンドの再監視）になる。
-- **回数の上限はスクリプトが強制する**: `--attempt` は 1 以上 30 以下で、範囲外は exit 2（封筒なし）。既定値は `observe-pr.sh` の `env_int "${OBSERVE_PR_MAX_ATTEMPTS:-}" 30 40 1`（環境変数での引き上げは 40 まで）で、ホストの定数 `OBSERVE_CHECKS_SETTLE_MAX_ATTEMPTS`（プロンプトの「最大 30 回」）と一致することをテストが固定する。プロンプトは回数を書くだけで、書き換えても通らない。
+- **イベント経路**: `lib/observe-event-lib.sh` の `gh event listen` に接続してから最初の観測をし、未完了ならイベントか 120 秒の経過まで待って観測し直す。起床後の観測がまだ未完了なら、次の 1 回だけ 25 秒で観測し直す。取得失敗の後はイベントで起こさず 25 秒眠る。イベントは起床の合図だけで、判定は観測したスナップショットで行う。
+- 起床した観測は 22 回に数えない。起床も 22 回までで、超えたら listen を止めて 25 秒間隔へ戻す（1 起動 最大 44 観測）。commit status だけの CI はイベントが無いので、気づくのが最大 120 秒遅れる。
+- **ポーリング**: `--repo` が無い（`args.repo` 未指定のラン）・github.com 以外・古い gh・403・未接続・`listen` の途中終了のときは 25 秒間隔で、結果はイベント経路と同じ。
+- 1 起動の観測回数は、gh の所要しだいで壁時計 540 秒が先に効き、減る。gh は 1 観測あたり通常 GraphQL 1 回（追いページを除く）。
+- 1 起動の中で取得失敗が 4 回続くと、壁時計を使い切らずに `error` で返す（成功すると数え直す。`--until settled` だけ）。
+- 合計の上限は 540 秒 × 5 回 = 45 分。gh が遅く 1 起動が早く切られるときは待ち時間が短くなる側にずれ、`exhausted` が早く出て `timeout`（次ラウンドの再監視）になる。
+- **回数の上限はスクリプトが強制する**: `--attempt` は 1 以上 5 以下で、範囲外は exit 2（封筒なし）。既定値は `observe-pr.sh` の `env_int "${OBSERVE_PR_MAX_ATTEMPTS:-}" 5 5 1`（環境変数では引き上げられない）で、ホストの定数 `OBSERVE_CHECKS_SETTLE_MAX_ATTEMPTS`（プロンプトの「最大 5 回」）と一致することをテストが固定する。プロンプトは回数を書くだけで、書き換えても通らない。
 - **既知の限界（第 2 弾と同じ）**: `--attempt` を進めずに同じコマンドを繰り返すこと、`--attempt 1` から何度でも始め直すことはスクリプトからは止められない（プロンプトの指示だけで強制される）。flaky の rerun（手順 3c の 1 回だけ）の後は `--attempt 1` から再監視する。
 - 通常の `checks --wait`（手順 3e の「総数が 1 件以上になるまで」）の上限は従来どおり 7 回（およそ 10 分）で変えていない。
 - `args.coveredChecks` の宣言があるランでは、手順 3 のコマンドに `--covered '<宣言>'` を足し、成立した gate が代表する check-run（`needs` の外で gate が結果を読む local LLM レビュー等）を合格・未完了・不合格のどれにも数えない。gate が未完了・失敗なら除かない。除外は重複を畳む前のスナップショット全件に当てる。依存ファイルの oid は照合しない（PR が依存ファイルを変えていても除く）。除外は助言的な観測の中だけで、`autoMerge: true` のランのマージ可否は `merge-gate.sh` の G0（`.github` と `pinPaths` の oid の照合を含む）と checks 段が自分で判定し直す。既定のランは merge-gate を通らないため、PR が依存ファイルを変えた場合も monitor の除外のままマージ可能状態で止まり得る（人がマージする前に確かめる。`args-reference/covered-checks.md` の `coveredChecks` 節）。手順 2・3e の `checks`（`applyChecksObservation` が照合する封筒）には渡さない。
@@ -53,4 +57,4 @@ monitor の CI 完了待ち（旧 `gh pr checks --watch`）を、第 2 弾の `o
 
 ### この弾の検証範囲
 
-テストが固定している事実: `checks_classify` の表・偽 `gh` を差し替えたスクリプト全体・ホストの封筒照合・プロンプトの配線、変異（危険側 19 件）。**実 GitHub の PR に対する実ランでは未検証**（`gh api --paginate` の `/commits/<sha>/status` が 100 件超の status を複数ページで返すときの合算、実際の check-run の `conclusion` 語彙、40 分規模の実待機を含む）。
+テストが固定している事実: `checks_classify` の表・偽 `gh` を差し替えたスクリプト全体・ホストの封筒照合・プロンプトの配線、変異（危険側 19 件）。**実 GitHub の PR に対する実ランでは未検証**（`gh api --paginate` の `/commits/<sha>/status` が 100 件超の status を複数ページで返すときの合算、実際の check-run の `conclusion` 語彙、45 分規模の実待機と 1 起動 540 秒の待機、`gh event listen` のイベントでの起床を含む）。

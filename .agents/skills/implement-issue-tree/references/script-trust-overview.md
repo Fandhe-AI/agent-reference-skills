@@ -26,6 +26,7 @@
 | `scripts/lib/merge-gate-lib.sh` | `merge-gate.sh` の判定だけの純関数（`mg_*`。取得済みの JSON を判定語・件数へ畳む。想定外の形は非ゼロ return で返し、呼び出し側が fail-closed に倒す。第 6 弾） |
 | `scripts/lib/worktree-remove-lib.sh` | `worktree-remove.sh` の判断と入力検証の純関数（`wr_*`。削除・強制削除・保持の判断、lock の扱い、status の読み取り。`recover-prep.sh` も source する。第 7 弾） |
 | `scripts/lib/recover-prep-lib.sh` | `recover-prep.sh` の判断だけの純関数（`rp_*`。対象ブランチの解決・WIP コミットの要否と結果の分類・base との差分の三値判定。第 9 弾） |
+| `scripts/lib/observe-event-lib.sh` | PR の check suite の完了か PR の状態変化のイベントを `gh event listen` で待つ部品（`event_start` / `event_wait` / `event_stop`。source 専用。Issue #1425）。種別は固定の 2 語（`checks` / `state`）だけで選ぶ。**`listen` は読み取りではなく、GitHub 側に購読を作る**（24 時間で失効・削除しない。リポジトリ・PR・設定は変えない）。接続先は github.com の PR の URL に固定し（`GH_HOST` が別のホストなら起動しない）、イベントの内容と gh の標準エラーは解釈も表示もしない（見るのは行数と接続表示の 1 行だけ） |
 | 生成物 `implement-issue-tree.js` の `SCRIPT_SHA256` | ビルダーが埋め込む期待ハッシュ。開発ファイルには置換前の目印を書き、`build-workflow.mjs` が置換する |
 | `verifySignedOutput`（ホスト） | 転記された封筒を再計算して照合する |
 
