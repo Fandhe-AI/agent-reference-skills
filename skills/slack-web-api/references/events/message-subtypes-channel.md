@@ -636,5 +636,5 @@ Message posted when a private group is unarchived.
 
 ## Related
 
-- [Other subtypes](https://docs.slack.dev/reference/events/message)
+- [Other subtypes](./message-subtypes-content.md)
 - [Events index](./README.md)

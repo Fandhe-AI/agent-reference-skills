@@ -72,4 +72,57 @@
 | manual_presence_change | Fires on all of a user's connections when that user changes their presence manually. | [manual_presence_change.md](./manual_presence_change.md) |
 | member_joined_channel | Fires when a user joins a public channel, private channel or MPDM; two-person DMs are excluded. | [member_joined_channel.md](./member_joined_channel.md) |
 | member_left_channel | Fires when a user leaves a public or private channel. | [member_left_channel.md](./member_left_channel.md) |
+| message | A message sent to a conversation; also the object returned by `conversations.history`. | [message.md](./message.md) |
 | message-subtypes-channel | Subtypes of the message event: channel_archive, channel_convert_to_private, channel_convert_to_public, channel_join, channel_leave, channel_name, channel_posting_permissions, channel_purpose, channel_topic, channel_unarchive, ekm_access_denied, group_archive, group_join, group_leave, group_name, group_purpose, group_topic, group_unarchive | [message-subtypes-channel.md](./message-subtypes-channel.md) |
+| message-subtypes-content | Subtypes of the message event: assistant_app_thread, bot_message, document_mention, file_mention, file_share, me_message, message_changed, message_deleted, message_replied, pinned_item, reminder_add, reply_broadcast, thread_broadcast, unpinned_item | [message-subtypes-content.md](./message-subtypes-content.md) |
+| message.app_home | Fires when a user messages an app through the DM-like App Home interface. | [message.app_home.md](./message.app_home.md) |
+| message.channels | Fires when a message is posted to a public channel. | [message.channels.md](./message.channels.md) |
+| message.groups | Fires when a message is posted to a private channel. | [message.groups.md](./message.groups.md) |
+| message.im | Fires when a message is posted in a direct message channel. | [message.im.md](./message.im.md) |
+| message.mpim | Fires when a message is posted in a group DM (multiparty direct message). | [message.mpim.md](./message.mpim.md) |
+| message.session | Fires when a message is posted in a code channel; messages from other channels are not delivered by this subscription. | [message.session.md](./message.session.md) |
+| message_metadata_deleted | The metadata attached to a message was deleted. | [message_metadata_deleted.md](./message_metadata_deleted.md) |
+| message_metadata_posted | A message carrying metadata was sent in Slack. | [message_metadata_posted.md](./message_metadata_posted.md) |
+| message_metadata_updated | The metadata on a message was modified. | [message_metadata_updated.md](./message_metadata_updated.md) |
+| pin_added | An item was pinned to a channel. | [pin_added.md](./pin_added.md) |
+| pin_removed | An item was unpinned from a channel. | [pin_removed.md](./pin_removed.md) |
+| pref_change | A user preference of yours was changed. | [pref_change.md](./pref_change.md) |
+| presence_change | A member's presence status changed. | [presence_change.md](./presence_change.md) |
+| presence_query | Asks the message server for the current presence of a list of users. | [presence_query.md](./presence_query.md) |
+| presence_sub | Subscribes your connection to presence events for chosen users. | [presence_sub.md](./presence_sub.md) |
+| reaction_added | A member reacted to an item with an emoji. | [reaction_added.md](./reaction_added.md) |
+| reaction_removed | A member took back an emoji reaction. | [reaction_removed.md](./reaction_removed.md) |
+| reconnect_url | Experimental event that is currently unsupported. | [reconnect_url.md](./reconnect_url.md) |
+| shared_channel_invite_accepted | An invitation to a shared channel was accepted. | [shared_channel_invite_accepted.md](./shared_channel_invite_accepted.md) |
+| shared_channel_invite_approved | An invitation to a shared channel was approved. | [shared_channel_invite_approved.md](./shared_channel_invite_approved.md) |
+| shared_channel_invite_declined | An invitation to a shared channel was declined. | [shared_channel_invite_declined.md](./shared_channel_invite_declined.md) |
+| shared_channel_invite_received | A Slack user was sent an invitation to a shared channel. | [shared_channel_invite_received.md](./shared_channel_invite_received.md) |
+| shared_channel_invite_requested | Someone requested a shared channel invitation. | [shared_channel_invite_requested.md](./shared_channel_invite_requested.md) |
+| star_added | A member starred an item or saved it for later. | [star_added.md](./star_added.md) |
+| star_removed | A member unstarred an item or removed it from saved for later. | [star_removed.md](./star_removed.md) |
+| subteam_created | A new User Group was created in the workspace. | [subteam_created.md](./subteam_created.md) |
+| subteam_members_changed | Users were added to or removed from an existing User Group. | [subteam_members_changed.md](./subteam_members_changed.md) |
+| subteam_self_added | You were added to an existing User Group. | [subteam_self_added.md](./subteam_self_added.md) |
+| subteam_self_removed | You were removed from an existing User Group. | [subteam_self_removed.md](./subteam_self_removed.md) |
+| subteam_updated | An existing User Group's details or membership changed. | [subteam_updated.md](./subteam_updated.md) |
+| team_access_granted | Your org app was given access to a set of workspaces. | [team_access_granted.md](./team_access_granted.md) |
+| team_access_revoked | Your org app lost access to a set of workspaces. | [team_access_revoked.md](./team_access_revoked.md) |
+| team_domain_change | The workspace's domain was changed. | [team_domain_change.md](./team_domain_change.md) |
+| team_join | Someone new joined the workspace. | [team_join.md](./team_join.md) |
+| team_migration_started | The workspace is about to move to a different server. | [team_migration_started.md](./team_migration_started.md) |
+| team_plan_change | The workspace's billing plan changed. | [team_plan_change.md](./team_plan_change.md) |
+| team_pref_change | A workspace preference was changed. | [team_pref_change.md](./team_pref_change.md) |
+| team_profile_change | A Workspace Admin updated the profile field definitions. | [team_profile_change.md](./team_profile_change.md) |
+| team_profile_delete | A Workspace Admin deleted profile field definitions. | [team_profile_delete.md](./team_profile_delete.md) |
+| team_profile_reorder | A Workspace Admin changed the order of the profile field definitions. | [team_profile_reorder.md](./team_profile_reorder.md) |
+| team_rename | An admin changed the workspace name. | [team_rename.md](./team_rename.md) |
+| tokens_revoked | Some of your app's API tokens were revoked. | [tokens_revoked.md](./tokens_revoked.md) |
+| url_verification | Challenge request that verifies ownership of an Events API Request URL. | [url_verification.md](./url_verification.md) |
+| user_change | A member's profile or other data was updated. | [user_change.md](./user_change.md) |
+| user_connection | A user asked to connect or disconnect their account with your app. | [user_connection.md](./user_connection.md) |
+| user_connection_status_requested | Slack asks your app whether a given user is connected to it. | [user_connection_status_requested.md](./user_connection_status_requested.md) |
+| user_guest_status_changed | A user's guest status was changed. | [user_guest_status_changed.md](./user_guest_status_changed.md) |
+| user_huddle_changed | A user's huddle status changed. | [user_huddle_changed.md](./user_huddle_changed.md) |
+| user_profile_changed | A user's profile was updated. | [user_profile_changed.md](./user_profile_changed.md) |
+| user_status_changed | A user's status was updated. | [user_status_changed.md](./user_status_changed.md) |
+| user_typing | Someone in a channel is typing a message. | [user_typing.md](./user_typing.md) |

@@ -33,6 +33,7 @@ Fires when a user presses the native stop button on an agent session.
 - Slack does not change the status itself: move the session out of `processing` with `agents.sessions.setStatus` or `chat.stopStream`.
 - `streaming_message_ts` lists the timestamps of your app's streaming messages that Slack stopped. It is empty if no stream was active; still stop any non-streaming work.
 - `team_id` is on the outer `event_callback` envelope, not inside the event.
+- The example shows only the inner `event` object, without the Events API wrapper.
 
 ## Related
 
