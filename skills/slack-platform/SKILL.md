@@ -15,8 +15,6 @@ Slack アプリの設計と構築のリファレンス。認可、メッセー�
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`legacy-changelog`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
-
 ## ディレクトリ構成
 
 ```text
@@ -87,6 +85,26 @@ skills/slack-platform/
       legal-holds-api.md
       enterprise-search.md
       ...
+    legacy-changelog/          # 4 ページ
+      README.md
+      legacy-features.md
+      changelog-2026.md
+      changelog-2026-tools.md
+      changelog-2025.md
+  samples/
+    README.md
+    app-manifest.md
+    oauth-installation.md
+    request-signature-verification.md
+    modal-input-validation.md
+    approval-message.md
+    app-home-publish.md
+    agent-response-streaming.md
+  scripts/
+    README.md
+    app-setup.md
+    oauth.md
+    messages.md
 ```
 
 ## 探索手順
@@ -95,8 +113,8 @@ skills/slack-platform/
 2. `references/<category>/README.md` の索引で目的のページを特定する
 3. 該当ページを Read する
 4. Block Kit の部品は `references/block-kit/` の `<name>-block.md` / `<name>-element.md` / `<name>-object.md` を開く（`rich-text-*-elements.md` のように複数形のページもある。名前が分からないときは `README.md`）
-5. 実装の形を知りたいときは `samples/README.md`、コマンドは `scripts/README.md` を確認する（`samples`・`scripts` は後続 PR で投入）
-6. 廃止予定・移行期限・最近の変更が関係するときは `references/legacy-changelog/README.md` も確認する（`legacy-changelog` は後続 PR で投入）
+5. 実装の形を知りたいときは `samples/README.md`、コマンドは `scripts/README.md` を確認する
+6. 廃止予定・移行期限・最近の変更が関係するときは `references/legacy-changelog/README.md` も確認する
 
 ## タスク → カテゴリ マッピング
 
@@ -125,6 +143,10 @@ skills/slack-platform/
 | 監査ログ（Audit Logs API）・anomalous event・Legal Holds | admin-enterprise | [references/admin-enterprise/README.md](references/admin-enterprise/README.md) |
 | SCIM でのユーザー・グループのプロビジョニング | admin-enterprise | [references/admin-enterprise/README.md](references/admin-enterprise/README.md) |
 | Enterprise Search アプリを作る | admin-enterprise | [references/admin-enterprise/README.md](references/admin-enterprise/README.md) |
+| legacy 機能の期限と代替・2025 年と 2026 年の変更 | legacy-changelog | [references/legacy-changelog/README.md](references/legacy-changelog/README.md) |
+| manifest・OAuth インストール・署名検証の実例を見たい | samples | [samples/README.md](samples/README.md) |
+| モーダル・承認ボタン・ホームタブ・agent ストリーミングの実例を見たい | samples | [samples/README.md](samples/README.md) |
+| manifest の検証と作成・token 操作・webhook 投稿のコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
 
 ## 他スキルとの使い分け
 

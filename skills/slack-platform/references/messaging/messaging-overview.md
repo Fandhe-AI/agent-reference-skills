@@ -27,7 +27,7 @@ Payload fields:
 | --- | --- | --- | --- |
 | `text` | String | Conditional | Body text when `blocks` is absent; with `blocks`, an optional but recommended notification fallback |
 | `blocks` | Array | No | [Layout blocks](../block-kit/blocks.md) |
-| `attachments` | Array | No | [Legacy attachments](https://docs.slack.dev/legacy); prefer `blocks` |
+| `attachments` | Array | No | [Legacy attachments](../legacy-changelog/legacy-features.md); prefer `blocks` |
 | `thread_ts` | String | No | ID of an unthreaded message to reply to |
 | `mrkdwn` | Boolean | No | Whether `text` is rendered as `mrkdwn`; default `true` |
 
@@ -39,7 +39,7 @@ Ways to publish:
 | [`chat.postEphemeral`](https://docs.slack.dev/reference/methods/chat.postephemeral) | Message visible to one user |
 | [Incoming webhooks](./incoming-webhooks.md) | HTTP POST to a URL bound to one conversation |
 | [`response_url`](../surfaces-interactivity/user-interaction.md) | Reply to a message interaction |
-| [Legacy RTM API](https://docs.slack.dev/legacy) | No layout blocks or attachments; not recommended |
+| [Legacy RTM API](../legacy-changelog/legacy-features.md) | No layout blocks or attachments; not recommended |
 | [Built-in Slack functions](https://docs.slack.dev/tools/deno-slack-sdk/reference/slack-functions) | Slack-hosted Deno SDK apps |
 
 Apps can also broadcast in the Messages tab without listening for user replies.
