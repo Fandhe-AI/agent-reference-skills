@@ -15,8 +15,6 @@ Slack アプリを実装するための SDK とツールのリファレンス。
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
-
 ## ディレクトリ構成
 
 ```text
@@ -97,6 +95,22 @@ skills/slack-bolt/
       send-incoming-webhook.md
       send-workflow-webhook.md
       cli-commands.md
+  samples/
+    README.md
+    socket-mode-app-javascript.md
+    socket-mode-app-python.md
+    slash-command-java.md
+    lazy-listeners-aws-lambda.md
+    assistant-thread-reply.md
+    custom-step-javascript.md
+    deno-workflow.md
+    incoming-webhook-notification.md
+  scripts/
+    README.md
+    install.md
+    cli-project.md
+    cli-triggers-datastore.md
+    cli-ci.md
 ```
 
 ## 探索手順
@@ -110,7 +124,7 @@ skills/slack-bolt/
 3. 下記マッピング表で目的の行を探し、`references/<category>/README.md` の索引でページを特定して Read する
 4. CLI のエラーコードは `references/cli/` の `errors-*.md` を見る。ログイン・承認・team・sandbox 系は `errors-auth-and-access.md`、app・manifest・project・hook・server 系は `errors-apps-and-project.md`、trigger・datastore・channel・upload 系は `errors-triggers-and-platform.md`
 5. `slack run` / `slack deploy` のコマンド仕様は `references/cli/platform.md`、Deno アプリでの開発とデプロイの流れは `references/deno-sdk/` の `local-development.md` / `deployment.md`
-6. 実装の形を知りたいときは `samples/README.md`、コマンドは `scripts/README.md` を確認する（`samples`・`scripts` は後続 PR で投入）
+6. 実装の形を知りたいときは `samples/README.md`、コマンドは `scripts/README.md` を確認する
 
 ## タスク → カテゴリ マッピング
 
@@ -139,6 +153,10 @@ skills/slack-bolt/
 | CLI のエラーコード・CI/CD・Enterprise Grid・hooks | cli | [references/cli/README.md](references/cli/README.md) |
 | GitHub Actions から Web API や webhook で通知する（slack-github-action） | github-action | [references/github-action/README.md](references/github-action/README.md) |
 | GitHub Actions で Slack CLI を実行する・エラー処理や retry を設定する | github-action | [references/github-action/README.md](references/github-action/README.md) |
+| Socket Mode・slash command・lazy listener の実例を見たい | samples | [samples/README.md](samples/README.md) |
+| Assistant・custom step・Deno workflow・incoming webhook の実例を見たい | samples | [samples/README.md](samples/README.md) |
+| SDK のインストールと環境変数の設定コマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
+| CLI の作成・実行・デプロイ・trigger / datastore・CI のコマンドを知りたい | scripts | [scripts/README.md](scripts/README.md) |
 
 ## 他スキルとの使い分け
 
