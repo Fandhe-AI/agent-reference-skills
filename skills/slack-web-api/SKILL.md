@@ -39,7 +39,7 @@ skills/slack-web-api/
       calls-api.md
       postman.md
       slack-status-api.md
-    methods/           # 投入済み 36 ページ（残りは後続 PR）
+    methods/           # 投入済み 87 ページ（残りは後続 PR）
       README.md
       <family>/
         README.md
@@ -67,7 +67,7 @@ skills/slack-web-api/
 
 投入済みの method の family 一覧:
 
-- `admin.*`: `admin.analytics` `admin.apps` `admin.audit` `admin.auth` `admin.barriers`
+- `admin.*`: `admin.analytics` `admin.apps` `admin.audit` `admin.auth` `admin.barriers` `admin.conversations` `admin.emoji` `admin.functions` `admin.inviteRequests` `admin.roles` `admin.slackbot`
 
 ## 探索手順
 
