@@ -30,7 +30,7 @@ POST /api/agents.conversations.setCommands
 }
 ```
 
-Invocation body (`application/x-www-form-urlencoded`, excerpt):
+Invocation body (`application/x-www-form-urlencoded`, excerpt, shown decoded with one field per line):
 
 ```
 channel_id=C9876543210
