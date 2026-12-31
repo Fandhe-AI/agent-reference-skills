@@ -1,0 +1,100 @@
+---
+name: slack-platform
+description: >
+  Slack アプリ開発の設計リファレンス。Block Kit、modal、App Home（ホームタブ）、slash command（スラッシュコマンド）、shortcut、
+  interactivity、OAuth v2 インストール、request signing（署名検証）、incoming webhook、AI agent、Slack MCP server、app manifest。
+  Work Objects、unfurl、Sign in with Slack、token rotation、PKCE、Marketplace、GovSlack、Enterprise org、SCIM、Audit Logs（監査ログ）。
+  メソッド・イベント仕様は slack-web-api、SDK・CLI は slack-bolt。
+user-invocable: false
+---
+
+# slack-platform
+
+Slack アプリの設計と構築のリファレンス。認可、メッセージ設計、Block Kit、UI と interactivity、AI agent、アプリ管理、Enterprise 向け機能を扱う。
+
+収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
+一次情報は各ページの `source`（frontmatter）が指す公式ページ。
+
+投入状況: 分割 PR で順次追加中。`admin-enterprise`・`ai-agents`・`block-kit`・`legacy-changelog`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+
+## ディレクトリ構成
+
+```text
+skills/slack-platform/
+  SKILL.md
+  references/
+    auth/                      # 11 ページ
+      README.md
+      oauth-installation.md
+      verifying-requests.md
+      tokens.md
+      token-rotation.md
+      pkce.md
+      sign-in-with-slack.md
+      security-best-practices.md
+      ...
+    messaging/                 # 19 ページ
+      README.md
+      sending-messages.md
+      formatting-message-text.md
+      interactive-messages.md
+      incoming-webhooks.md
+      unfurling-links.md
+      files.md
+      work-objects-overview.md
+      ...
+    surfaces-interactivity/    # 14 ページ
+      README.md
+      surfaces.md
+      app-home.md
+      modals.md
+      modal-updates.md
+      user-interaction.md
+      shortcuts.md
+      slash-commands.md
+      workflows.md
+      ...
+    app-management/            # 12 ページ
+      README.md
+      quickstart.md
+      app-manifests.md
+      distribution.md
+      marketplace-guidelines.md
+      govslack.md
+      ...
+```
+
+## 探索手順
+
+1. 下記マッピング表で、依頼の内容に合うカテゴリを探す
+2. `references/<category>/README.md` の索引で目的のページを特定する
+3. 該当ページを Read する
+4. Block Kit の部品は `references/block-kit/` の `<name>-block.md` / `<name>-element.md` / `<name>-object.md` を開く（`rich-text-*-elements.md` のように複数形のページもある。名前が分からないときは `README.md`）（`block-kit` は後続 PR で投入）
+5. 実装の形を知りたいときは `samples/README.md`、コマンドは `scripts/README.md` を確認する（`samples`・`scripts` は後続 PR で投入）
+6. 廃止予定・移行期限・最近の変更が関係するときは `references/legacy-changelog/README.md` も確認する（`legacy-changelog` は後続 PR で投入）
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+| --- | --- | --- |
+| Slack アプリを作る・Slack CLI で始める・sandbox やホスティングを選ぶ | app-management | [references/app-management/README.md](references/app-management/README.md) |
+| app manifest を書く・更新する・export する | app-management | [references/app-management/README.md](references/app-management/README.md) |
+| 配布・Marketplace 申請・再インストール条件・Add to Slack・GovSlack | app-management | [references/app-management/README.md](references/app-management/README.md) |
+| OAuth インストール（OAuth v2）・PKCE・token の種類とローテーション | auth | [references/auth/README.md](references/auth/README.md) |
+| 署名検証（request signing）・mutual TLS・セキュリティ対策 | auth | [references/auth/README.md](references/auth/README.md) |
+| Sign in with Slack・外部サービスとのアカウント連携・Connect ボタン | auth | [references/auth/README.md](references/auth/README.md) |
+| メッセージの送信・予約・更新・削除・取得の設計、mrkdwn 書式 | messaging | [references/messaging/README.md](references/messaging/README.md) |
+| ボタン付きメッセージ・incoming webhook・message metadata | messaging | [references/messaging/README.md](references/messaging/README.md) |
+| リンク展開（unfurl）・Work Objects・ファイル・remote files | messaging | [references/messaging/README.md](references/messaging/README.md) |
+| モーダルを開く・更新する・送信を検証する | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
+| ホームタブ（App Home）を公開する | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
+| スラッシュコマンド・shortcut・ack と `response_url` / `trigger_id` の扱い | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
+| Canvas・List・deep link・Workflow Builder の custom step・UI 設計指針 | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
+
+## 他スキルとの使い分け
+
+| スキル | 担当 |
+| --- | --- |
+| `slack-web-api` | メソッド・イベント・scope・エラーの仕様と HTTP の基礎 |
+| `slack-platform`（本スキル） | 認可・メッセージ設計・Block Kit・UI・AI agent・アプリ管理・Enterprise |
+| `slack-bolt` | SDK（Bolt JS / Python / Java、Node / Python / Deno SDK）と Slack CLI・GitHub Action |
