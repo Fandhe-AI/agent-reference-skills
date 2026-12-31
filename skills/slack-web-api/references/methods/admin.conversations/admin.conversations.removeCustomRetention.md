@@ -1,0 +1,72 @@
+---
+source: https://docs.slack.dev/reference/methods/admin.conversations.removeCustomRetention
+---
+
+# admin.conversations.removeCustomRetention
+
+Removes a conversation's retention policy; usable by any admin.
+
+## Signature / Usage
+
+```http
+POST https://slack.com/api/admin.conversations.removeCustomRetention
+```
+
+| Client | Call |
+| --- | --- |
+| Slack CLI | `slack api admin.conversations.removeCustomRetention` |
+| JavaScript (Bolt) | `app.client.admin.conversations.removeCustomRetention` |
+| Python (Bolt) | `app.client.admin_conversations_removeCustomRetention` |
+| Java (Bolt) | `app.client().adminConversationsRemoveCustomRetention` |
+
+Example success response:
+
+```json
+{
+  "ok": true
+}
+```
+
+## Options / Props
+
+### Access
+
+| Item | Value |
+| --- | --- |
+| Bot token scopes | — |
+| User token scopes | `admin.conversations:write` |
+| Plan | Enterprise plan only |
+| Content types | `application/x-www-form-urlencoded`, `application/json` |
+| Rate limit | Tier 2: 20+ per minute |
+
+### Arguments
+
+| Name | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `token` | string | yes | — | Token carrying the required scopes, sent preferably in the `Authorization` HTTP header, or else as a POST parameter. Example: `xxxx-xxxxxxxxx-xxxx`. |
+| `channel_id` | string | yes | — | ID of the conversation whose retention policy is targeted. Example: `C12345678`. |
+
+### Method-specific errors
+
+| Code | Meaning |
+| --- | --- |
+| `channel_not_found` | An invalid value was given for `channel_id`. |
+| `channel_type_not_supported` | `channel_id` pointed to #general. |
+| `could_not_remove_retention` | Removing the retention policy failed. |
+| `default_org_wide_channel` | The given channel is a default org-wide one. |
+| `external_channel_migrating` | This externally shared channel is currently under migration. |
+| `feature_not_enabled` | Admin APIs are not enabled for this team. |
+| `not_an_admin` | The token is not linked to an admin. |
+| `not_supported` | The method does not support this channel type. |
+| `restricted_action` | A team preference blocks the authenticated user from changing this channel's retention policy. |
+| `retention_override_not_allowed` | The current retention policy forbids changing this channel's retention. |
+
+## Notes
+
+- Applies to public and private channels, DMs and MPDMs.
+- Also returns the shared codes in [common errors](../../basics/common-errors.md).
+
+## Related
+
+- [admin.conversations methods](./README.md)
+- [Scopes](../../scopes/README.md)
