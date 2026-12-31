@@ -87,7 +87,7 @@ npx skills add Fandhe-AI/agent-reference-skills --skill react-router -g
 
 詳細なディレクトリ構成（`.claude/` の Agent・Rule・ワークフロースキル、`skills/` のスキル構造）は [CLAUDE.md](CLAUDE.md) の「Repository Structure」を参照。
 
-## スキル一覧（全 237 スキル）
+## スキル一覧（全 240 スキル）
 
 `aws-*` と `gcp-*` は下の表に載せていない。全スキルの名前は [docs/skills-list.md](docs/skills-list.md) を参照。
 
@@ -229,6 +229,14 @@ cloudflare-workers はランタイム API、cloudflare-wrangler は Wrangler CLI
 | [cloudflare-ai](skills/cloudflare-ai/) | Workers AI / AI Gateway / Vectorize / AI Search — env.AI.run, モデルカタログ, caching / fallbacks / BYOK, VectorizeIndex query |
 | [cloudflare-sandbox-containers](skills/cloudflare-sandbox-containers/) | Sandbox SDK 1.0 / Containers — exec / files / preview URLs / code interpreter, ctx.container (旧 Container class), instance types, 0.x → 1.0 移行 |
 | [cloudflare-agents](skills/cloudflare-agents/) | Cloudflare Agents SDK — Agent class, state / setState, @callable RPC, useAgent, AIChatAgent, McpAgent, MCPClientManager |
+
+### Slack プラットフォーム
+
+| スキル | 説明 |
+| -------- | ------ |
+| [slack-web-api](skills/slack-web-api/) | Slack Web API の仕様 — `chat.postMessage` / `conversations.*` / `users.*` / `files.*` / `views.*` / `admin.*`, Events API, Socket Mode, OAuth scope, rate limit, cursor pagination, エラーコード, interaction payload |
+| [slack-platform](skills/slack-platform/) | Slack アプリの設計 — OAuth v2 / 署名検証, メッセージ, Block Kit, modal / App Home / slash command, AI agent / Slack MCP server, app manifest / Marketplace, Enterprise (SCIM / Audit Logs) |
+| [slack-bolt](skills/slack-bolt/) | Slack の SDK とツール — Bolt for JavaScript / Python / Java, Node / Python / Deno Slack SDK, Slack CLI, slack-github-action |
 
 ### AI / LLM 横断
 
