@@ -16,7 +16,7 @@ Slack Web API — メソッド・イベント・OAuth scope・エラーコード
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`events`・`methods`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+投入状況: 分割 PR で順次追加中。`methods`・`samples`・`scripts`・`events` の一部 は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
 
 ## ディレクトリ構成
 
@@ -39,6 +39,10 @@ skills/slack-web-api/
       calls-api.md
       postman.md
       slack-status-api.md
+    events/            # 投入済み 71 ページ（残りは後続 PR）
+      README.md
+      <event>.md
+      message-subtypes-channel.md
     scopes/            # 133 scope を 4 ページに分類
       README.md
       admin.md
@@ -63,7 +67,7 @@ skills/slack-web-api/
    - 大文字小文字は公式名のまま（`slackLists`、`admin.inviteRequests`）
    - 取り違えやすい例: `users.conversations` は `users/`、`agents.conversations.*` は `agents/`、`slackbot/` と `admin.slackbot/` は別
 2. メソッド名が分からないときは `references/methods/README.md` で family を選び、その `README.md` で目的のメソッドを特定する（`methods` は後続 PR で投入）
-3. イベントは `references/events/`。ファイル名はイベント名（`message.channels.md` のようにドットもそのまま）。message の subtype は `message-subtypes-*.md`（`events` は後続 PR で投入）
+3. イベントは `references/events/`。ファイル名はイベント名（`message.channels.md` のようにドットもそのまま）。message の subtype は `message-subtypes-*.md`
 4. scope は `references/scopes/`。1 scope 1 ファイルではないため、[references/scopes/README.md](references/scopes/README.md) で scope 名を探してから該当ページを読む
 5. エラーはメソッドページの「Method-specific errors」（節が無いページもある）を読み、全メソッド共通のエラーは `references/basics/common-errors.md` を読む
 6. それ以外は下記マッピング表でカテゴリを選び、`README.md` で目的のページを特定して Read する
@@ -76,6 +80,8 @@ skills/slack-web-api/
 | cursor pagination・rate limit（HTTP 429 / `Retry-After`）を扱いたい | basics | [references/basics/README.md](references/basics/README.md) |
 | Events API・HTTP request URL・Socket Mode の受信方式を知りたい | basics | [references/basics/README.md](references/basics/README.md) |
 | Slack Connect・Real-time Search API・Calls API・Status API を使いたい | basics | [references/basics/README.md](references/basics/README.md) |
+| `app_mention` / `message.*` などのイベントの payload と必要 scope を知りたい | events | [references/events/README.md](references/events/README.md) |
+| チャンネル・ファイル・ユーザー・アプリ関連のイベントを探したい | events | [references/events/README.md](references/events/README.md) |
 | scope の説明と、その scope で使えるメソッド・イベントを調べたい | scopes | [references/scopes/README.md](references/scopes/README.md) |
 | `chat:write` や `users:read.email` が Bot / User のどちらのトークンで使えるか知りたい | scopes | [references/scopes/README.md](references/scopes/README.md) |
 | conversation / user / file オブジェクトのフィールドを知りたい | objects-types | [references/objects-types/README.md](references/objects-types/README.md) |

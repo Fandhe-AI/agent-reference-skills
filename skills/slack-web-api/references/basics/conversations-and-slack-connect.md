@@ -78,7 +78,7 @@ In event payloads pushed to an app, a file from a Slack Connect channel is only 
 | `shared_channel_invite_approved` | Invite approved |
 | `shared_channel_invite_declined` | Invite declined |
 | `shared_channel_invite_requested` | Invite awaiting approval before sending |
-| `channel_shared`, `channel_unshared` | Sharing started or ended (`channels:read` / `groups:read`; `bot` for the bot's own channels) |
+| `channel_shared`, `channel_unshared` | Sharing started or ended (`channels:read` / `groups:read`) |
 | `channel_id_changed` | `old_channel_id` to `new_channel_id` for a private channel |
 
 ## Notes
@@ -110,6 +110,7 @@ Invitations and known issues:
 - Deno Slack SDK apps cannot subscribe to events; they use event triggers.
 - `member_joined_channel` / `member_left_channel` may report a wrong `channel_type` in MPIMs with external users. Default user, conversation and channel select menus may list unexpected options in shared channels. History access can be unreliable after unsharing.
 - Source issues: the guide writes `conversation.list` for `conversations.list`; it refers to `authorized_users` while the Events API page documents `authorizations`; the reference gives `shared_channel_invite_requested` the same description as `shared_channel_invite_received`.
+- Corrected from the official docs: the guide also lists the `bot` scope for these events, which belongs to classic apps; the `channel_shared` and `channel_unshared` event pages require `channels:read` / `groups:read`.
 
 ## Related
 
