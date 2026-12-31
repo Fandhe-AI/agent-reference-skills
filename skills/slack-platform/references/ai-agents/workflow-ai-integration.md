@@ -38,21 +38,28 @@ functions:
 
 Bolt for JavaScript handler (core path):
 
-Adapted (not in the official docs): `fail()` is awaited.
+Adapted (not in the official docs): the question is fetched with `latest` and its `ts` is checked, and `fail()` is awaited.
+
 ```javascript
 app.function("code_assist", async ({ client, inputs, logger, complete, fail }) => {
   try {
     const { channel_id, message_id } = inputs;
     const result = await client.conversations.history({
       channel: channel_id,
-      oldest: message_id,
+      latest: message_id,
       limit: 1,
       inclusive: true,
     });
 
+    const question = result.messages?.[0];
+    if (question?.ts !== message_id) {
+      await fail({ error: "The question message was not found" });
+      return;
+    }
+
     const messages = [
       { role: "system", content: DEFAULT_SYSTEM_CONTENT },
-      { role: "user", content: result.messages[0].text },
+      { role: "user", content: question.text },
     ];
 
     const modelResponse = await hfClient.chatCompletion({
@@ -89,6 +96,7 @@ app.function("code_assist", async ({ client, inputs, logger, complete, fail }) =
 - The manifest tells Workflow Builder the function's inputs and outputs.
 - `DEFAULT_SYSTEM_CONTENT`, `hfClient` and `convertMarkdownToSlack` come from the full [code assistant tutorial](https://docs.slack.dev/tools/bolt-js/tutorials/code-assistant). The same can be done with Bolt for Python.
 - The source handler also catches `not_in_channel` from `conversations.history`, calls `conversations.join`, then retries.
+- Corrected from the official docs: `conversations.history` returns the newest messages first, so `oldest` with `limit: 1` yields the latest message of the channel; the [method page](https://docs.slack.dev/reference/methods/conversations.history) fetches one message with `latest`, `inclusive` and `limit=1`. If that message is gone, an older one comes back, hence the `ts` check.
 - Corrected from the official docs: the handler calls `fail()` without `await`, although it is asynchronous like `complete()`.
 
 ## Related

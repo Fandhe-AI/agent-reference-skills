@@ -116,6 +116,7 @@ const feedbackBlock = {
 An `app_mention` handler skeleton (status, stream, search, finish):
 
 Adapted (not in the official docs): the channel stream gets the required recipient IDs, and the final text is passed to `chat.stopStream` as a `markdown_text` chunk.
+
 ```javascript
 app.event('app_mention', async ({ event, client, context }) => {
   const channel = event.channel;
