@@ -27,3 +27,9 @@
 | bots | 1 methods: info | [bots/README.md](./bots/README.md) |
 | calls | 6 methods: add, end, info, participants.add, participants.remove, update | [calls/README.md](./calls/README.md) |
 | canvases | 7 methods: access.delete, access.set, create, delete, edit, getContent, sections.lookup | [canvases/README.md](./canvases/README.md) |
+| chat | 13 methods: appendStream, delete, deleteScheduledMessage, getPermalink, meMessage, postEphemeral, postMessage, scheduleMessage, scheduledMessages.list, startStream, stopStream, unfurl, update | [chat/README.md](./chat/README.md) |
+| conversations | 28 methods: acceptSharedInvite, approveSharedInvite, archive, canvases.create, close, create, declineSharedInvite, externalInvitePermissions.set, history, info, invite, inviteShared, join, kick, leave, list, listConnectInvites, mark, members, open, rename, replies, requestSharedInvite.approve, requestSharedInvite.deny, requestSharedInvite.list, setPurpose, setTopic, unarchive | [conversations/README.md](./conversations/README.md) |
+| dialog | 1 methods: open | [dialog/README.md](./dialog/README.md) |
+| dnd | 5 methods: endDnd, endSnooze, info, setSnooze, teamInfo | [dnd/README.md](./dnd/README.md) |
+| emoji | 1 methods: list | [emoji/README.md](./emoji/README.md) |
+| entity | 3 methods: acknowledgeCommentAction, presentComments, presentDetails | [entity/README.md](./entity/README.md) |
