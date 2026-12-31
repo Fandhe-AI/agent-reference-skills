@@ -8,10 +8,13 @@ Catch errors in listeners; `app.error()` receives the rest, and `HTTPReceiver` a
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the bot `token` option is added.
+
 ```javascript
 import { App, HTTPReceiver } from '@slack/bolt';
 
 const app = new App({
+  token: process.env.SLACK_BOT_TOKEN,
   receiver: new HTTPReceiver({
     signingSecret: process.env.SLACK_SIGNING_SECRET,
     // more specific, focussed error handlers
@@ -76,6 +79,7 @@ app.error(async ({ error, logger, context, body }) => {
 
 ## Notes
 
+- Corrected from the official docs: the first sample passes no `token`, `authorize` or OAuth settings, and `App` refuses to initialize without one of them.
 - Custom handlers must answer the request themselves with `response.writeHead()` and `response.end()`.
 - Check that properties exist on `context` and `body`: they vary by event and by how far the request got.
 - Without a global handler, uncaught errors are logged to the console.
