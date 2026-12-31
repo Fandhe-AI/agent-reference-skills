@@ -15,7 +15,7 @@ Slack アプリを実装するための SDK とツールのリファレンス。
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`cli`・`deno-sdk`・`github-action`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+投入状況: 分割 PR で順次追加中。`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
 
 ## ディレクトリ構成
 
@@ -71,19 +71,45 @@ skills/slack-bolt/
       oauth.md
       socket-mode.md
       ...
+    deno-sdk/                  # 25 ページ
+      README.md
+      getting-started.md
+      app-manifest.md
+      functions.md
+      workflows.md
+      triggers.md
+      datastores.md
+      ...
+    cli/                       # 24 ページ
+      README.md
+      overview.md
+      project.md
+      platform.md
+      manifest.md
+      errors-auth-and-access.md
+      errors-apps-and-project.md
+      errors-triggers-and-platform.md
+      ...
+    github-action/             # 5 ページ
+      README.md
+      configuration.md
+      send-api-method.md
+      send-incoming-webhook.md
+      send-workflow-webhook.md
+      cli-commands.md
 ```
 
 ## 探索手順
 
-1. 先に言語・SDK でカテゴリを決める。JavaScript / TypeScript は `bolt-js` か `node-sdk`、Python は `bolt-python` か `python-sdk`、JVM（Java / Kotlin など）は `java`、Slack-hosted の workflow app（TypeScript）は `deno-sdk`。CLI は `cli`、GitHub Actions は `github-action`（`cli`・`deno-sdk`・`github-action` は後続 PR で投入）
+1. 先に言語・SDK でカテゴリを決める。JavaScript / TypeScript は `bolt-js` か `node-sdk`、Python は `bolt-python` か `python-sdk`、JVM（Java / Kotlin など）は `java`、Slack-hosted の workflow app（TypeScript）は `deno-sdk`。CLI は `cli`、GitHub Actions は `github-action`
 2. Bolt と低レベル SDK は用途で選ぶ
    - イベント・slash command・interactivity を listener で受けるアプリは Bolt（`bolt-js` / `bolt-python` / `java` の Bolt 系ページ）
    - Web API の呼び出し、webhook 投稿、OAuth や Socket Mode の client 単体利用は `node-sdk` / `python-sdk` / `java` の client 系ページ。SCIM と Audit Logs の client は `python-sdk` か `java`
    - `java` は Bolt と低レベル client の両方を 1 カテゴリに収録する
    - `node-sdk` の `@slack/events-api` と `@slack/interactive-messages` は EOL。Node での HTTP 受信は `bolt-js` を確認する
 3. 下記マッピング表で目的の行を探し、`references/<category>/README.md` の索引でページを特定して Read する
-4. CLI のエラーコードは `references/cli/` の `errors-*.md` を見る。ログイン・承認・team・sandbox 系は `errors-auth-and-access.md`、app・manifest・project・hook・server 系は `errors-apps-and-project.md`、trigger・datastore・channel・upload 系は `errors-triggers-and-platform.md`（`cli` は後続 PR で投入）
-5. `slack run` / `slack deploy` のコマンド仕様は `references/cli/platform.md`、Deno アプリでの開発とデプロイの流れは `references/deno-sdk/` の `local-development.md` / `deployment.md`（`cli`・`deno-sdk` は後続 PR で投入）
+4. CLI のエラーコードは `references/cli/` の `errors-*.md` を見る。ログイン・承認・team・sandbox 系は `errors-auth-and-access.md`、app・manifest・project・hook・server 系は `errors-apps-and-project.md`、trigger・datastore・channel・upload 系は `errors-triggers-and-platform.md`
+5. `slack run` / `slack deploy` のコマンド仕様は `references/cli/platform.md`、Deno アプリでの開発とデプロイの流れは `references/deno-sdk/` の `local-development.md` / `deployment.md`
 6. 実装の形を知りたいときは `samples/README.md`、コマンドは `scripts/README.md` を確認する（`samples`・`scripts` は後続 PR で投入）
 
 ## タスク → カテゴリ マッピング
@@ -105,6 +131,14 @@ skills/slack-bolt/
 | `slack_sdk` の `WebClient` / `AsyncWebClient`・ストリーミング・ファイル | python-sdk | [references/python-sdk/README.md](references/python-sdk/README.md) |
 | Python の webhook・OAuth・Socket Mode・SCIM・Audit Logs client | python-sdk | [references/python-sdk/README.md](references/python-sdk/README.md) |
 | `slackclient` からの移行 | python-sdk | [references/python-sdk/README.md](references/python-sdk/README.md) |
+| Deno Slack SDK の function・workflow・form・interactivity | deno-sdk | [references/deno-sdk/README.md](references/deno-sdk/README.md) |
+| trigger（link / scheduled / event / webhook）・datastore・外部認証 | deno-sdk | [references/deno-sdk/README.md](references/deno-sdk/README.md) |
+| Slack functions・connector functions・データ型・manifest | deno-sdk | [references/deno-sdk/README.md](references/deno-sdk/README.md) |
+| CLI のインストール・認証・project 作成・`slack run` / `slack deploy` | cli | [references/cli/README.md](references/cli/README.md) |
+| manifest・trigger・datastore・環境変数などの CLI コマンド | cli | [references/cli/README.md](references/cli/README.md) |
+| CLI のエラーコード・CI/CD・Enterprise Grid・hooks | cli | [references/cli/README.md](references/cli/README.md) |
+| GitHub Actions から Web API や webhook で通知する（slack-github-action） | github-action | [references/github-action/README.md](references/github-action/README.md) |
+| GitHub Actions で Slack CLI を実行する・エラー処理や retry を設定する | github-action | [references/github-action/README.md](references/github-action/README.md) |
 
 ## 他スキルとの使い分け
 
