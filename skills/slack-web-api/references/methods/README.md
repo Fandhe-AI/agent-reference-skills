@@ -43,3 +43,10 @@
 | reminders | 5 methods: add, complete, delete, info, list | [reminders/README.md](./reminders/README.md) |
 | rtm | 2 methods: connect, start | [rtm/README.md](./rtm/README.md) |
 | search | 3 methods: all, files, messages | [search/README.md](./search/README.md) |
+| slackLists | 12 methods: access.delete, access.set, create, download.get, download.start, items.create, items.delete, items.deleteMultiple, items.info, items.list, items.update, update | [slackLists/README.md](./slackLists/README.md) |
+| slackbot | 18 methods: feedback.list, skillSets.create, skillSets.delete, skillSets.info, skillSets.items.add, skillSets.items.remove, skillSets.library.add, skillSets.library.remove, skillSets.list, skillSets.update, skills.create, skills.delete, skills.info, skills.library.add, skills.library.remove, skills.list, skills.update, traces.list | [slackbot/README.md](./slackbot/README.md) |
+| stars | 3 methods: add, list, remove | [stars/README.md](./stars/README.md) |
+| team | 9 methods: accessLogs, billableInfo, billing.info, externalTeams.disconnect, externalTeams.list, info, integrationLogs, preferences.list, profile.get | [team/README.md](./team/README.md) |
+| todos | 3 methods: create, list, update | [todos/README.md](./todos/README.md) |
+| tooling | 1 methods: tokens.rotate | [tooling/README.md](./tooling/README.md) |
+| usergroups | 7 methods: create, disable, enable, list, update, users.list, users.update | [usergroups/README.md](./usergroups/README.md) |
