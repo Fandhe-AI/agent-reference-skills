@@ -8,6 +8,8 @@ source: https://docs.slack.dev/tools/node-slack-sdk/web-api
 
 ## Signature / Usage
 
+One file (excerpt: `web` is a `WebClient` created elsewhere, and the call runs where `await` is allowed):
+
 ```javascript
 const result = await web.filesUploadV2({
   channel_id: 'C0123456789',
@@ -19,7 +21,7 @@ const result = await web.filesUploadV2({
 console.log('File uploaded:', result.files);
 ```
 
-Several files in one thread:
+Several files in one thread (excerpt: same `web` client):
 
 ```javascript
 const result = await web.filesUploadV2({
@@ -52,20 +54,23 @@ const result = await web.filesUploadV2({
 | `thread_ts` | Post into a thread |
 | `file_uploads` | Array of files |
 | `alt_txt` | Image description for screen readers |
-| `filetype` | File type identifier |
+| `filetype` | Ignored with a warning; give the type through the `filename` extension |
 | `snippet_type` | Snippet syntax, e.g. `python` |
 | `title` | File title |
 | `icon_emoji`, `icon_url`, `username` | Passed to `files.completeUploadExternal`; need the `chat:write.customize` scope |
 
 ## Notes
 
-- `result.files` holds the shared files; files shared to a channel are marked public.
+- Needs the `files:write` scope; sharing into a channel also requires the app to be a member (`not_in_channel` otherwise).
+- `result.files` is an array of `files.completeUploadExternal` responses; the file objects are in `result.files[i].files`. Files shared to a channel are marked public.
 - `filesUploadV2` arrived in `@slack/web-api` v6.8.0 (the v8 migration guide says v6.7).
 - Manual equivalent: `files.getUploadURLExternal()`, HTTP POST each file to the returned URL, `files.completeUploadExternal()`, then `files.info()` if full metadata is needed.
-- Migrating from `files.upload`: rename the call, replace `channels` with a single `channel_id`, and read `result.files` instead of `result.file`.
+- Migrating from `files.upload`: rename the call, replace `channels` with a single `channel_id`, and read `result.files[i].files` instead of `result.file`.
 - `files.upload` was scheduled for sunset on 2025-11-12, a date now past, and is removed from web-api v8.
 - The source `ReadStream` sample declares `filename` but reads `fileName`; keep the two consistent in your code.
 - The source mentions the parameter `files_uploads` in prose; its code sample uses `file_uploads`.
+- Corrected from the official docs: the source calls `result.files` an array of shared files, but the [SDK source](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/WebClient.ts) returns one completion response per upload group.
+- Corrected from the official docs: the source lists `filetype` as a file attribute; the [SDK source](https://github.com/slackapi/node-slack-sdk/blob/main/packages/web-api/src/file-upload.ts) warns that it is no longer supported.
 
 ## Related
 

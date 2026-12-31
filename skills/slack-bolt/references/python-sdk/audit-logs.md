@@ -22,11 +22,18 @@ api_response = client.actions()
 
 ### asyncio
 
-```python
-from slack_sdk.audit_logs.async_client import AsyncAuditLogsClient
-client = AsyncAuditLogsClient(token=os.environ["SLACK_ORG_ADMIN_USER_TOKEN"])
+Adapted (not in the official docs): the call runs inside `async def main()` with `asyncio.run`, and the imports are added.
 
-api_response = await client.logs(action="user_login", limit=1)
+```python
+import asyncio
+import os
+from slack_sdk.audit_logs.async_client import AsyncAuditLogsClient
+
+async def main():
+    client = AsyncAuditLogsClient(token=os.environ["SLACK_ORG_ADMIN_USER_TOKEN"])
+    api_response = await client.logs(action="user_login", limit=1)
+
+asyncio.run(main())
 ```
 
 ## Options / Props

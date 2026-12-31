@@ -73,7 +73,7 @@ client = WebClient(
 
 - Passing a list to the constructor supplies your own set of handlers.
 - asyncio apps use the `Async`-prefixed counterparts in the corresponding modules.
-- The guide names the methods to implement as `can_retry` / `prepare_for_next_attempt`, while its example overrides `_can_retry`; read the built-in handlers' source before writing your own.
+- For a sync handler, implement `_can_retry` (plus `prepare_for_next_attempt` if the delay logic differs) and leave `can_retry` alone, since it enforces `max_retry_count`; `AsyncRetryHandler` uses `_can_retry_async` and `prepare_for_next_attempt_async` ([handler.py](https://github.com/slackapi/python-slack-sdk/blob/main/slack_sdk/http_retry/handler.py), [async_handler.py](https://github.com/slackapi/python-slack-sdk/blob/main/slack_sdk/http_retry/async_handler.py)).
 - Source of the async handlers: [async_handler.py](https://github.com/slackapi/python-slack-sdk/blob/main/slack_sdk/http_retry/async_handler.py).
 - Module reference: [https://docs.slack.dev/tools/python-slack-sdk/reference/http_retry](https://docs.slack.dev/tools/python-slack-sdk/reference/http_retry).
 

@@ -36,7 +36,7 @@ rtm.start()
 
 | Client | Registration | Connect method |
 | --- | --- | --- |
-| `slack_sdk.rtm_v2.RTMClient` | `@rtm.on("message")` | `rtm.connect`; `rtm.start` unsupported |
+| `slack_sdk.rtm_v2.RTMClient` | `@rtm.on("message")` | Uses the `rtm.connect` API method; the `rtm.start` API method is unsupported (unrelated to `RTMClient.start()`) |
 | `slack_sdk.rtm.RTMClient` (v1, not recommended) | `@RTMClient.run_on(event="message")` | `rtm.connect` by default |
 
 ## Notes

@@ -54,7 +54,7 @@ config.getHttpClientResponseHandlers().add(new ResponsePrettyPrintingListener())
 
 | `SlackConfig` option | Type | Default | Description |
 | --- | --- | --- | --- |
-| `proxyUrl` | `String` | null | Proxy for all outgoing requests, such as `http://localhost:8888` |
+| `proxyUrl` | `String` | from `http.proxyHost`, `HTTPS_PROXY` or `HTTP_PROXY`, else null | Proxy for all outgoing requests, such as `http://localhost:8888` |
 | `prettyResponseLoggingEnabled` | `boolean` | `false` | Log formatted response JSON |
 | `failOnUnknownProperties` | `boolean` | `false` | Throw on unknown response fields |
 | `tokenExistenceVerificationEnabled` | `boolean` | `false` | Throw when a call has no token |
@@ -62,8 +62,8 @@ config.getHttpClientResponseHandlers().add(new ResponsePrettyPrintingListener())
 | `methodsEndpointUrlPrefix` | `String` | `https://slack.com/api/` | Web API prefix |
 | `auditEndpointUrlPrefix` | `String` | `https://api.slack.com/audit/v1/` | Audit Logs prefix |
 | `scimEndpointUrlPrefix` | `String` | `https://api.slack.com/scim/v1/` | SCIM prefix |
-| `statusEndpointUrlPrefix` | `String` | `https://status.slack.com/api/v2.0.0/` | Status API prefix |
-| `legacyStatusEndpointUrlPrefix` | `String` | `https://status.slack.com/api/v1.0.0/` | Legacy Status prefix |
+| `statusEndpointUrlPrefix` | `String` | `https://slack-status.com/api/v2.0.0/` | Status API prefix |
+| `legacyStatusEndpointUrlPrefix` | `String` | `https://slack-status.com/api/v1.0.0/` | Legacy Status prefix |
 
 | Metric key | Meaning (per API method) |
 | --- | --- |
@@ -81,6 +81,7 @@ config.getHttpClientResponseHandlers().add(new ResponsePrettyPrintingListener())
 - Metrics use an in-memory datastore by default, grouped by executor name (default `DEFAULT_SINGLETON_EXECUTOR`) and `team_id`. `MemoryMetricsDatastore(n)` takes the node count (default 1).
 - `rejectRateLimitedCalls` (default `false`) affects only HTTP 429 in `methodsAsync`: the future fails with `CompletionException` → `MethodsCompletionException` → `SlackApiException` (with `future.get()`, the cause of `ExecutionException`). Queueing still applies, and synchronous calls, other errors and SCIM / Audit Logs clients are unaffected. Clients sharing an executor name share this setting.
 - `setStatsEnabled(false)` on `SlackConfig` disables metrics; on `getMethodsConfig()` it disables them for Web API methods only.
+- Corrected from the official docs: the guide gives `status.slack.com` for the two Status API defaults; the SDK uses `slack-status.com` ([StatusClient](https://github.com/slackapi/java-slack-sdk/blob/v1.61.0/slack-api-client/src/main/java/com/slack/api/status/v2/StatusClient.java), [LegacyStatusClient](https://github.com/slackapi/java-slack-sdk/blob/v1.61.0/slack-api-client/src/main/java/com/slack/api/status/v1/LegacyStatusClient.java)).
 - A listener gets a `State` with the config, raw body and HTTP response.
 - Tiers: https://docs.slack.dev/apis/web-api/rate-limits
 

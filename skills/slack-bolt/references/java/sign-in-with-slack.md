@@ -77,6 +77,7 @@ With token rotation, refresh first:
 
 ## Notes
 
+- With the sample's mount path `/slack/` and default path values, the flow starts at `/slack/start` and the callback is `/slack/callback`; `SLACK_REDIRECT_URI` and the registered redirect URL must point to that callback path. Path variables are appended to the mount path, so do not repeat `/slack` in them.
 - The sample decodes the `id_token` with the external `com.auth0:java-jwt` library. It performs none of the validation described in the warning above, so do not use its claims for login as is.
 - Store the `openid.connect.token` response yourself (the source leaves a TODO).
 - With rotation, the source builds a client via `Slack.getInstance().methods(refreshedToken.getAccessToken(), teamId)`; its excerpt never declares `config`.

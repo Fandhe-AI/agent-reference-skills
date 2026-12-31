@@ -66,10 +66,11 @@ const currentTime = new Date().toTimeString();
 
 | Transport | Setup | Trade-off |
 | --- | --- | --- |
-| Socket Mode | App-level token with `connections:write` (**Basic Information** > **App-Level Tokens**) | Recommended to start; not allowed for Slack Marketplace listing; long-lived connection is more exposed to network faults |
+| Socket Mode | Turn on **Enable Socket Mode**; app-level token with `connections:write` (**Basic Information** > **App-Level Tokens**) | Recommended to start; not allowed for Slack Marketplace listing; long-lived connection is more exposed to network faults |
 | HTTP | Public Request URL; locally use a proxy such as `ngrok http 3000` | May be more resilient to network disruption; needs extra setup |
 
 - Put the Request URL on both the **Interactivity and Shortcuts** and **Events Subscriptions** pages. For Events, Slack sends a `challenge` request to verify it.
+- Events arrive only after you subscribe to them; `message.im`, for example, needs `im:history`.
 - Most events need scopes (`reaction_added` needs `reactions:read`). Reinstall the app after adding event types that require new scopes.
 
 ### Node.js and TypeScript versions

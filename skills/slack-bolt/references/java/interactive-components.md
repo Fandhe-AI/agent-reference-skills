@@ -56,6 +56,7 @@ The matching element:
 - `response_url` allows up to 5 uses within 30 minutes. To post through it, call `ctx.ack()` empty and then `ctx.respond()`.
 - `Option` is `com.slack.api.app_backend.interactive_components.response.Option`.
 - App settings: enable **Interactivity & Shortcuts**, set the request URL (not for Socket Mode), save.
+- External selects over HTTP also need **Options Load URL** (under **Select Menus** on the same page), such as `https://{your domain here}/slack/events`; Socket Mode does not.
 
 ## Related
 

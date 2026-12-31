@@ -88,6 +88,7 @@ Manifest entry (trimmed):
 
 - Every execution must end with `complete` or `fail`.
 - The `callback_id` has to match a function declared in the app manifest; `output_parameters` are declared there too.
+- Subscribe to the `function_executed` bot event (**Event Subscriptions**, or `bot_events` in the manifest); without it `app.function` is never called. The sample also needs the `chat:write` bot scope.
 - Corrected from the official docs: the source completes the step without checking `isOk()`, reporting success for a failed post, and its inner `catch` logs `e` rather than `ex`.
 
 ## Related

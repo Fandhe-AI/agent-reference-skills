@@ -8,7 +8,7 @@ Common `WebClient` flows for `views.*`, `oauth.v2.access` and OpenID Connect.
 
 ## Signature / Usage
 
-Open a modal with a `trigger_id` from a slash command, button or other interaction:
+Open a modal with a `trigger_id` from a slash command, button or other interaction (excerpt: `web` and `trigger` are defined elsewhere):
 
 ```javascript
   const result = await web.views.open({
@@ -41,7 +41,7 @@ Open a modal with a `trigger_id` from a slash command, button or other interacti
   });
 ```
 
-Exchange the OAuth `code` for a token (this call needs no token):
+Exchange the OAuth `code` for a token (this call needs no token; excerpt: `clientId`, `clientSecret` and `code` are defined elsewhere):
 
 ```javascript
   const result = await (new WebClient()).oauth.v2.access({

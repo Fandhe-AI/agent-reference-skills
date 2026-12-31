@@ -18,6 +18,9 @@ import html
 from slack_sdk.oauth import AuthorizeUrlGenerator
 from slack_sdk.oauth.installation_store import FileInstallationStore, Installation
 from slack_sdk.oauth.state_store import FileOAuthStateStore
+from flask import Flask, request, make_response
+
+app = Flask(__name__)
 
 state_store = FileOAuthStateStore(expiration_seconds=300, base_dir="./data")
 installation_store = FileInstallationStore(base_dir="./data")
@@ -82,12 +85,18 @@ def oauth_callback():
 
 ### Look up the token per request
 
+(excerpt: the body of a slash command handler, after signature verification; `request` comes from Flask and `installation_store` from the first block)
+
+Adapted (not in the official docs): passes `is_enterprise_install` to `find_bot`.
+
 ```python
 enterprise_id = request.form.get("enterprise_id")
 team_id = request.form["team_id"]
+is_enterprise_install = request.form.get("is_enterprise_install") == "true"
 bot = installation_store.find_bot(
     enterprise_id=enterprise_id,
     team_id=team_id,
+    is_enterprise_install=is_enterprise_install,
 )
 bot_token = bot.bot_token if bot else None
 ```
@@ -118,7 +127,10 @@ bot_token = bot.bot_token if bot else None
 ## Notes
 
 - Corrected from the official docs: the source snippet doubles the quotes of the button's `alt` attribute, which breaks the HTML.
+- Corrected from the official docs: the source stores `is_enterprise_install` but omits it on lookup, so `FileInstallationStore` searches a per-team path and misses an org-wide installation ([file store](https://github.com/slackapi/python-slack-sdk/blob/main/slack_sdk/oauth/installation_store/file/__init__.py)); for such installs `team` is `null` in the OAuth response ([Installing with OAuth](https://docs.slack.dev/authentication/installing-with-oauth)).
+- Bolt for Python treats the body value `"true"` as an org-wide install, and for Events API requests reads `authorizations[0].is_enterprise_install` instead ([internals.py](https://github.com/slackapi/bolt-python/blob/main/slack_bolt/request/internals.py)).
 - A stale or unknown `state` must be rejected; the source answers with status 400, and also handles the `error` query parameter.
+- The sample proves only that your server issued the `state`, not that the same browser started the flow. In production also store it in a `Secure`, `HttpOnly` cookie at `/slack/install` and compare the two in the callback, or let Bolt for Python run the flow.
 - `FileInstallationStore` writes tokens to files under `./data`: add that directory to `.gitignore` and restrict access to it.
 - A missing bot record can mean the app was uninstalled or is used in a shared channel.
 - Verify request signatures with `SignatureVerifier.is_valid(body=..., timestamp=..., signature=...)` before handling events.

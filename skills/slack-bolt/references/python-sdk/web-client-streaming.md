@@ -8,6 +8,8 @@ Stream an app reply chunk by chunk, as AI chatbots do, with the `chat_stream()` 
 
 ## Signature / Usage
 
+(excerpt: `client`, `channel_id`, `team_id`, `user_id` and `thread_ts` come from your handler, `returned_message` from the model provider, `create_feedback_block` is defined under Feedback buttons)
+
 ```python
 streamer = client.chat_stream(
     channel=channel_id,
@@ -30,6 +32,8 @@ streamer.stop(blocks=feedback_block)
 
 ### Low-level calls
 
+(excerpt: `client`, `channel_id`, `team_id`, `user_id` and `thread_ts` come from your handler, `returned_message` from the model provider)
+
 ```python
 stream_response = client.chat_startStream(
     channel=channel_id,
@@ -39,11 +43,13 @@ stream_response = client.chat_startStream(
 )
 stream_ts = stream_response["ts"]
 
-client.chat_appendStream(
-    channel=channel_id, 
-    ts=stream_ts, 
-    markdown_text=f"{event.delta}"
-)
+for event in returned_message:
+    if event.type == "response.output_text.delta":
+        client.chat_appendStream(
+            channel=channel_id,
+            ts=stream_ts,
+            markdown_text=f"{event.delta}"
+        )
 
 client.chat_stopStream(
     channel=channel_id, 
@@ -52,6 +58,8 @@ client.chat_stopStream(
 ```
 
 ### Feedback buttons
+
+(excerpt: import `List` from `typing`, and `Block`, `ContextActionsBlock`, `FeedbackButtonsElement` and `FeedbackButtonObject` from `slack_sdk.models.blocks`)
 
 ```python
 def create_feedback_block() -> List[Block]:
@@ -88,7 +96,6 @@ def create_feedback_block() -> List[Block]:
 
 ## Notes
 
-- The excerpts omit imports (`typing.List` and the `slack_sdk.models.blocks` classes) and the handler that supplies the IDs.
 - Pressing a thumbs up or down button sends an action to the app.
 - The chunk loop depends on the model provider; the OpenAI event shape above is only an example.
 - Source defect: the source's start-stream handler is declared as `handle_message(message, client)` but reads `event.get(...)`, and `event` is not defined there. Take the IDs from your handler's payload.

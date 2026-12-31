@@ -8,8 +8,13 @@ source: https://docs.slack.dev/tools/python-slack-sdk/webhook
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the webhook URL is read from an environment variable.
+
 ```python
+import os
 from slack_sdk.webhook import WebhookClient
+
+url = os.environ["SLACK_WEBHOOK_URL"]
 webhook = WebhookClient(url)
 
 response = webhook.send(text="Hello!")
@@ -19,7 +24,7 @@ assert response.body == "ok"
 
 ### Reply through response_url
 
-Excerpt from inside a Flask request handler:
+(excerpt: the body of a Flask request handler; `signature_verifier` is a `SignatureVerifier`, `request` and `make_response` come from Flask, and `WebhookClient` is imported as above)
 
 ```python
 if not signature_verifier.is_valid(

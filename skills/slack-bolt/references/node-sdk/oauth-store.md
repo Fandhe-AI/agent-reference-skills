@@ -8,7 +8,7 @@ Pluggable persistence for tokens (`installationStore`) and the OAuth `state` val
 
 ## Signature / Usage
 
-An `installationStore` has `storeInstallation`, `fetchInstallation` and `deleteInstallation`, passed to `InstallProvider`:
+An `installationStore` has `storeInstallation`, `fetchInstallation` and `deleteInstallation`, passed to `InstallProvider` (excerpt: one property of that object; `myDB` is your database client, defined elsewhere):
 
 ```javascript
     fetchInstallation: async (installQuery) => {
@@ -25,6 +25,8 @@ An `installationStore` has `storeInstallation`, `fetchInstallation` and `deleteI
     },
 ```
 
+Saving (excerpt: the body of `storeInstallation`; `installation` is its argument):
+
 ```javascript
       if (installation.isEnterpriseInstall) {
         // support for org wide app installation
@@ -35,7 +37,7 @@ An `installationStore` has `storeInstallation`, `fetchInstallation` and `deleteI
       }
 ```
 
-Read back the full stored record:
+Read back the full stored record (excerpt: `installer` is an `InstallProvider` created elsewhere):
 
 ```javascript
 const result = await installer.installationStore.fetchInstallation({teamId:'my-team-ID', enterpriseId:'my-enterprise-ID'});

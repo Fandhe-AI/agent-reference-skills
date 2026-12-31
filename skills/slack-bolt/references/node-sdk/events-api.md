@@ -55,6 +55,7 @@ app.use('/my/path', slackEvents.requestListener());
 - Handle listener errors with `on('error', ...)`, otherwise the process crashes.
 - Debug with `DEBUG=@slack/events-api:*` (development only). The package also ships a `slack-verify` CLI to answer the URL verification challenge.
 - Corrected from the official docs: the source sample writes message text to the log, which exposes user content.
+- Receiving direct messages (`message.im`) requires that event subscription and the `im:history` scope.
 
 ## Related
 

@@ -10,7 +10,13 @@ Upload with `files_upload_v2`, then list, delete or register remote files.
 
 ## Signature / Usage
 
+Adapted (not in the official docs): added the imports and the `client` that every block on this page uses.
+
 ```python
+import os
+from slack_sdk import WebClient
+
+client = WebClient(token=os.environ["SLACK_BOT_TOKEN"])
 response = client.files_upload_v2(
     file="test.pdf",
     title="Test upload",
@@ -34,12 +40,18 @@ upload_and_then_share_file = client.files_upload_v2(
 
 ### List and delete
 
-Adapted (not in the official docs): the loop only lists files; deletion targets the single file uploaded above.
+Adapted (not in the official docs): the loop requests each page by number and only lists files, `bot_user_id` comes from `auth.test`, and deletion targets the single file uploaded above.
 
 ```python
-for page in client.files_list(user=bot_user_id):
-    for file in page.get("files", []):
+bot_user_id = client.auth_test()["user_id"]
+page = 1
+while True:
+    result = client.files_list(user=bot_user_id, page=page)
+    for file in result.get("files", []):
         print(file["id"])
+    if page >= result["paging"]["pages"]:
+        break
+    page += 1
 
 client.files_delete(file=upload_and_then_share_file["file"]["id"])
 ```
@@ -68,14 +80,18 @@ response = client.files_remote_add(
 
 | Scope | Needed for |
 | --- | --- |
-| `files:write` | Uploading |
+| `files:write` | Uploading, `files.delete` |
 | `files:read` | `files.info`, `files.list` |
+| `remote_files:write` | `files.remote.add` (bot token) |
+| `remote_files:share` | `files.remote.share` |
 
 ## Notes
 
 - Pass `channel` to share a file. Without it the file stays private to the bot. The tutorial then posts the `permalink` with `chat.postMessage` as a second step (needs `chat:write`), and calls passing `channel` the more common way.
 - The bot user must be in the target channel, otherwise `not_in_channel` or `channel_not_found`.
 - Corrected from the official docs: the source deletes every file returned for the bot user.
+- Corrected from the official docs: the tutorial says a `for` loop over `files_list` pages automatically, but [`files.list`](https://docs.slack.dev/reference/methods/files.list) returns page numbers in `paging`, while the SDK iterator only follows `next_cursor` ([slack_response.py](https://github.com/slackapi/python-slack-sdk/blob/main/slack_sdk/web/slack_response.py)).
+- Registering a remote file does not post it anywhere; make it visible with [`files.remote.share`](https://docs.slack.dev/reference/methods/files.remote.share).
 - Uploaded files may take a moment to appear in `files.list`.
 - Debug logs show `files_upload_v2` calling `files.getUploadURLExternal`, then `files.completeUploadExternal`.
 - Source defects: the web client guide says to pass `channel_id` for threads while its code uses `channel`, and it links to [`files.upload`](https://docs.slack.dev/reference/methods/files.upload), a method that its own page marks deprecated, with sunset scheduled for November 12, 2025.

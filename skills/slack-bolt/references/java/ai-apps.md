@@ -79,8 +79,9 @@ App app = new App(AppConfig.builder()
 
 ## Notes
 
-- `message.im` events carry no thread context. `DefaultAssistantThreadContextService` (the default) stores it as message metadata on the assistant's first reply, at the cost of extra calls such as `conversations.history`.
-- For another datastore, implement `AssistantThreadContextService` (`get` and `save`) and pass it to `new Assistant(...)`.
+- `message.im` events carry no thread context. `DefaultAssistantThreadContextService` (the default) stores it as message metadata on the assistant's first reply, at the cost of extra calls (`conversations.replies`, plus `chat.update` when saving).
+- For another datastore, implement `AssistantThreadContextService` (`findCurrentContext` and `saveCurrentContext`) and pass it to `new Assistant(...)`.
+- Corrected from the official docs: the guide calls the two methods `get` and `save` and names `conversations.history` as the extra call ([interface](https://github.com/slackapi/java-slack-sdk/blob/v1.61.0/bolt/src/main/java/com/slack/api/bolt/service/AssistantThreadContextService.java), [default implementation](https://github.com/slackapi/java-slack-sdk/blob/v1.61.0/bolt/src/main/java/com/slack/api/bolt/service/builtin/DefaultAssistantThreadContextService.java)).
 - Read context with `ctx.getThreadContext()`; its channel ID is the channel the user was in.
 - Bolt ignores the app's own bot messages by default to avoid loops.
 - This is the Assistant messaging experience: `assistant_view` is deprecated in February 2027. Slack recommends [migrating to Agent messaging](https://docs.slack.dev/ai/migrating-to-agent-messaging).

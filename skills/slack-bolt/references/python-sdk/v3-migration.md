@@ -8,7 +8,11 @@ Move from `slackclient` 2.x (or 1.x) to `slack_sdk` 3.x.
 
 ## Signature / Usage
 
+Adapted (not in the official docs): added `import os`.
+
 ```python
+import os
+
 # Before:
 # from slackclient import SlackClient
 #

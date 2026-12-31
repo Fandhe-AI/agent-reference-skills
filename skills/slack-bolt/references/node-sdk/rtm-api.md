@@ -25,13 +25,16 @@ rtm.on('message', (event) => {
 })();
 ```
 
+Sending (excerpt: `rtm` is the client above; `event` comes from a `member_joined_channel` listener):
+
 ```javascript
     const reply = await rtm.sendMessage(`Welcome to the channel, <@${event.user}>`, event.channel)
 ```
 
-Batched presence:
+Batched presence (excerpt: `rtm` is the client above):
 
 ```javascript
+const trackedUserIds = [];
 async function addPresenceSubscriptions(userIds) {
   await rtm.subscribePresence(trackedUserIds.concat(userIds));
   trackedUserIds.push(...userIds);

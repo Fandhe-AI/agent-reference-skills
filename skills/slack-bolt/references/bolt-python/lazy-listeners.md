@@ -8,6 +8,8 @@ A Bolt for Python only pattern for runtimes that stop once the HTTP response is 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the lazy function stops when the command has no text.
+
 ```python
 from slack_bolt import App
 from slack_bolt.adapter.aws_lambda import SlackRequestHandler
@@ -23,6 +25,8 @@ def respond_to_slack_within_3_seconds(body, ack):
 
 import time
 def run_long_process(respond, body):
+    if not body.get("text"):
+        return
     time.sleep(5)  # longer than 3 seconds
     respond(f"Completed! (task: {body['text']})")
 
@@ -67,6 +71,8 @@ Adapted (not in the official docs): `Resource` is narrowed from `*` to one funct
 
 ## Notes
 
+- Bolt runs the lazy functions whatever `ack` answered, so each one has to check the input itself.
+- Corrected from the official docs: the source has no such check, so a command without text still runs the long task and posts a completion message after the usage hint.
 - With `process_before_response=True`, listener work must still finish within 3 seconds, including event listeners that never call `ack()`.
 - Lazy functions are passed as keyword arguments, not through a decorator.
 - Corrected from the official docs: the sample IAM policy grants invoke and read access on every function (`"Resource": "*"`), more than lazy listeners need for their own function.

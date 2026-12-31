@@ -34,6 +34,7 @@ app.message(":wave:", (payload, ctx) -> {
 ## Notes
 
 - App settings: **Event Subscriptions** → enable events, set the request URL `https://{your app's public URL domain}/slack/events` (not for Socket Mode), add bot events, save.
+- The samples need the `reaction_added` event (`reactions:read` scope) and, for `app.message`, a `message.*` event such as `message.channels` with its history scope (`channels:history`). Both reply with `chat:write`.
 - Respond within 3 seconds with `ack()`, otherwise Slack may retry.
 - Choose the class from `com.slack.api.model.event` that matches `event.type` (and `event.subtype` where relevant).
 - Event payloads have no `response_url` and `ctx.ack()` cannot post a message; reply with `chat.postMessage` using the channel in the event.

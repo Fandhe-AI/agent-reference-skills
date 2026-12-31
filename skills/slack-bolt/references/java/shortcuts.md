@@ -38,6 +38,7 @@ app.messageShortcut("create-task-shortcut-callback-id", (req, ctx) -> {
 
 - Acknowledge within 3 seconds.
 - App settings: **Interactivity & Shortcuts** → turn on, set the request URL (not for Socket Mode), add shortcuts with name, description and Callback ID, save.
+- Shortcuts require the `commands` scope.
 - Message shortcut payloads carry a `response_url`, usable up to 5 times within 30 minutes.
 - Global shortcut payloads have no `response_url`. To reply in a channel, open a modal with `trigger_id`, let the user pick a conversation in an `input` block whose select sets `"response_url_enabled": true`, and read `response_urls` from the `view_submission` payload ([Modals](./modals.md)).
 - Corrected from the official docs: the guide says the global shortcut payload itself may carry `response_urls`; the [modals page](https://docs.slack.dev/surfaces/modals) delivers them with `view_submission`.

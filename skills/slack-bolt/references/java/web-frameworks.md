@@ -84,12 +84,13 @@ Helidon SE:
 | --- | --- | --- |
 | Spring Boot 3 | `bolt-jakarta-servlet` | `server.port` in `application.yml` (default 8080) |
 | Spring Boot 2 | `bolt-servlet`, `okhttp` 4.10.0 | same; use `javax.servlet` imports |
-| Micronaut 3.x | `bolt-micronaut` (not `bolt-jetty`) | `micronaut.server.port` |
+| Micronaut 4.x (Java 17+) | `bolt-micronaut` (not `bolt-jetty`) | `micronaut.server.port` |
 | Quarkus Undertow | `bolt-servlet`, `quarkus-undertow` | `quarkus.http.port` (default 8080) |
 | Helidon SE | `bolt-helidon` plus an SLF4J backend | `server.port`, `bolt.apiPath` |
 
 ## Notes
 
+- Corrected from the official docs: the guide says Micronaut 3.x, while `bolt-micronaut` 1.61.0 is built against Micronaut 4 and Java 17 ([pom.xml](https://github.com/slackapi/java-slack-sdk/blob/v1.61.0/bolt-micronaut/pom.xml)).
 - Spring Boot 2.2 or later works. Extensions such as Spring Security can interfere; consider keeping the Bolt app separate and minimal.
 - If the app has its own `ServletContextListener`, keep the Slack servlet in a dedicated package and pass that package to `@ServletComponentScan`.
 - Quarkus picks up `@WebServlet` classes such as a `SlackAppServlet` subclass; run it with `./mvnw quarkus:dev` or `./gradlew quarkusDev`.

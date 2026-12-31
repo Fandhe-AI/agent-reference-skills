@@ -8,6 +8,8 @@ Open modals with `views_open`, change them with `views_update` or a `response_ac
 
 ## Signature / Usage
 
+(excerpt: `client` is a `WebClient` and `payload` the parsed interaction payload, both set up by your request handler)
+
 ```python
 api_response = client.views_open(
     trigger_id=payload["trigger_id"],
@@ -42,7 +44,17 @@ api_response = client.views_open(
 
 ### Verify the request and read a submission
 
+(excerpt: the global shortcut branch that calls `views_open` is left out)
+
+Adapted (not in the official docs): added the `os` and `json` imports.
+
 ```python
+import os
+import json
+from slack_sdk.signature import SignatureVerifier
+from flask import Flask, request, make_response, jsonify
+
+app = Flask(__name__)
 signature_verifier = SignatureVerifier(os.environ["SLACK_SIGNING_SECRET"])
 
 @app.route("/slack/events", methods=["POST"])
@@ -66,7 +78,7 @@ def slack_app():
 
 ### Update the view on submission
 
-Excerpt from inside a Flask request handler:
+(excerpt: replaces the empty `view_submission` reply in the handler above, where `make_response` and `jsonify` are imported)
 
 ```python
 return make_response(
@@ -106,8 +118,8 @@ return make_response(
 
 - Modals use message blocks plus the `input` block.
 - Use `views.update` when handling `block_actions`; use [`views.push`](https://docs.slack.dev/reference/methods/views.push) to stack a new view.
-- The source example needs Interactivity enabled with a public Request URL and a global shortcut whose callback ID is `open-modal-shortcut`.
-- The source example omits imports it relies on (`os`, `json`, `SlackApiError`); add them.
+- To open the modal from a global shortcut, add a branch for `payload["type"] == "shortcut"` that calls `views_open`; the source uses the callback ID `open-modal-shortcut` and needs Interactivity enabled with a public Request URL. The handler above answers that request with 404.
+- Corrected from the official docs: the request handler example uses `os` and `json` without importing them.
 - Guide: [Modals](https://docs.slack.dev/surfaces/modals).
 - Class reference: [https://docs.slack.dev/tools/python-slack-sdk/reference/web](https://docs.slack.dev/tools/python-slack-sdk/reference/web).
 

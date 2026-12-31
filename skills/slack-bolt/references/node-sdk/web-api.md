@@ -95,7 +95,7 @@ Excerpt from an async function:
 | Logger option | Description |
 | --- | --- |
 | `logLevel` | `LogLevel.DEBUG`, `INFO` (default), `WARN`, `ERROR` |
-| `logger` | Object implementing `setLevel(level)`, `setName(name)`, `debug`, `info`, `warn`, `error` (all return `void`) |
+| `logger` | Object implementing `setLevel(level)`, `getLevel()`, `setName(name)`, `debug`, `info`, `warn`, `error` (`getLevel()` returns a `LogLevel`, the rest `void`) |
 | `allowAbsoluteUrls` | `false` sends every request to the `slackApiUrl` value, even if the method is an absolute URL |
 
 ## Notes
@@ -106,6 +106,7 @@ Excerpt from an async function:
 - Since web-api v8, errors are `Error` subclasses (`instanceof` works); see [Migration](./migration.md).
 - The source page's custom logger sample is not valid JavaScript (`debug(...msgs): {`), so only the interface is listed here.
 - Corrected from the official docs: the source's multi-workspace sample calls `web.auth.test()` without `await`, so `result` would be a pending promise although the same page says methods return promises.
+- Corrected from the official docs: the source's method table omits `getLevel()`, which the [`Logger` interface](https://github.com/slackapi/node-slack-sdk/blob/main/packages/logger/src/index.ts) requires and `InstallProvider` calls.
 
 ## Related
 

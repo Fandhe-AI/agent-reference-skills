@@ -8,7 +8,7 @@ source: https://docs.slack.dev/tools/python-slack-sdk/socket-mode
 
 ## Signature / Usage
 
-(excerpt) Handling events only; the source's branches for shortcuts and modal submissions are left out:
+(excerpt: event handling only; the source's branches for shortcuts and modal submissions are left out)
 
 ```python
 import os
@@ -44,7 +44,7 @@ Event().wait()
 
 ### asyncio
 
-(excerpt) The same, with `await` on every call:
+(excerpt: acknowledgement only, using asyncio; the reaction call is left out)
 
 ```python
 import asyncio
@@ -87,10 +87,11 @@ asyncio.run(main())
 | App-level token (`xapp-`) | Scope `connections:write` |
 | Socket Mode | Enabled |
 | Bot event | `message.im` (needs Event Subscriptions on, plus the App Home Messages Tab enabled for user messages) |
-| Bot scope | `reactions:write` |
+| Bot scopes | `reactions:write` for the reaction, `im:history` to receive `message.im`; reinstall the app after adding scopes |
 
 ## Notes
 
+- Corrected from the official docs: the setup steps name only `reactions:write`, but the [`message.im`](https://docs.slack.dev/reference/events/message.im) event needs `im:history`.
 - The app-level token only opens the connection; Web API calls use the bot token through `web_client`.
 - The excerpts answer only `events_api` requests. Before you enable shortcuts, slash commands or modals, add branches that acknowledge `interactive` and `slash_commands` requests, or those time out.
 - Acknowledge every request by sending a `SocketModeResponse` with its `envelope_id`. `req.type` is for example `events_api` or `interactive`.

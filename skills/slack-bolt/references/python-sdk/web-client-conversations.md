@@ -61,7 +61,8 @@ for page in client.conversations_list(limit=200):
 ## Notes
 
 - Iterating a list response with `for` fetches further pages until `next_cursor` is empty.
-- Joining a channel you are already in returns `already_in_channel` as true with a reduced `channel` object. The source guide says bot users must be invited and cannot join by themselves, but the [`conversations.join`](https://docs.slack.dev/reference/methods/conversations.join) method page lists a bot token scope, `channels:join`; go by the method page.
+- Corrected from the official docs: joining a channel you are already in succeeds with `"warning": "already_in_channel"`, also listed in `response_metadata.warnings`; there is no `already_in_channel` attribute ([`conversations.join`](https://docs.slack.dev/reference/methods/conversations.join)).
+- The source guide says bot users must be invited and cannot join by themselves, but the [`conversations.join`](https://docs.slack.dev/reference/methods/conversations.join) method page lists a bot token scope, `channels:join`; go by the method page.
 - Corrected from the official docs: the accepted `types` values are `public_channel`, `private_channel`, `mpim` and `im`, not `mpdm` and `dm` ([`conversations.list`](https://docs.slack.dev/reference/methods/conversations.list)).
 - Corrected from the official docs: channel names must be lowercase and may be exactly 80 characters ([`conversations.create`](https://docs.slack.dev/reference/methods/conversations.create)).
 - Guide: [Using the Conversations API](https://docs.slack.dev/apis/web-api/using-the-conversations-api).

@@ -17,7 +17,7 @@ Breaking changes per major version; packages are now versioned independently.
 
 ## Signature / Usage
 
-web-api v8, errors as classes:
+web-api v8, errors as classes (excerpt: the `if` chain sits in a `catch` block around a call on a `client` created elsewhere):
 
 ```javascript
 import { WebClient, WebAPIPlatformError, WebAPIRequestError } from '@slack/web-api';
@@ -31,9 +31,10 @@ import { WebClient, WebAPIPlatformError, WebAPIRequestError } from '@slack/web-a
   }
 ```
 
-web-api v8, TLS through `fetch`:
+web-api v8, TLS through `fetch` (excerpt: `token` is defined elsewhere):
 
 ```javascript
+import { WebClient } from '@slack/web-api';
 import { fetch, Agent } from 'undici';
 import fs from 'node:fs';
 
@@ -80,8 +81,8 @@ webhook v8, HTTP error details (excerpt from a `catch` block):
 | socket-mode | Change |
 | --- | --- |
 | v2 to v3 (Node.js 20) | `ws` replaced by undici; `httpAgent` replaced by `dispatcher` or environment proxy; uses `@slack/web-api@^8`, so `clientOptions.agent` / `tls` become `clientOptions.fetch` |
-| v2 to v3 errors | `SMWebsocketError`, `SMPlatformError`, `SMNoReplyReceivedError`, `SMSendWhileDisconnectedError`, `SMSendWhileNotReadyError`; `error.name` matches the class; `ErrorCode` values unchanged |
-| v1 to v2 | Events `authenticated` (use `connected` or `connecting`) and `unable_to_socket_mode_start` (use `reconnecting` or `error`) removed; `connected` / `authenticated` properties replaced by `isActive()` |
+| v2 to v3 errors | `SMWebsocketError`, `SMPlatformError`, `SMNoReplyReceivedError`, `SMSendWhileDisconnectedError`, `SMSendWhileNotReadyError`; `error.name` matches the class; `ErrorCode` values unchanged; the current client throws neither `SMPlatformError` nor `SMNoReplyReceivedError` |
+| v1 to v2 | Events `authenticated` (use `connected` or `connecting`) and `unable_to_socket_mode_start` (use `reconnecting` or `error`) removed; `connected` / `authenticated` properties replaced by `client.websocket?.isActive()` |
 
 | webhook v7 to v8 (Node.js 20) | Change |
 | --- | --- |
@@ -121,6 +122,7 @@ webhook v8, HTTP error details (excerpt from a `catch` block):
 
 - `error.code` checks keep working in web-api v8 and socket-mode v3, though `instanceof` is recommended.
 - Proxy options on new majors: `http.setGlobalProxyFromEnv()`, `NODE_USE_ENV_PROXY=1`, or an undici dispatcher.
+- Corrected from the official docs: the v2 guide names `isActive()` as if it were a client method, and the v3 guide presents all five error classes as thrown; see [Socket Mode](./socket-mode.md) and the [SDK source](https://github.com/slackapi/node-slack-sdk/blob/main/packages/socket-mode/src/SocketModeClient.ts).
 
 ## Related
 
