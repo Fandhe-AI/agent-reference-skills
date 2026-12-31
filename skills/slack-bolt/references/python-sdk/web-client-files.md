@@ -20,18 +20,15 @@ response = client.files_upload_v2(
 )
 ```
 
-### Upload text content without a channel, then share the link
+### Upload text content
 
 ```python
-new_file = client.files_upload_v2(
-    title="My Test Text File",
+upload_and_then_share_file = client.files_upload_v2(
+    channel="C123456789",
+    title="Test text data",
     filename="test.txt",
     content="Hi there! This is a text file!",
-)
-file_url = new_file.get("file").get("permalink")
-new_message = client.chat_postMessage(
-    channel="C123456789",
-    text=f"Here is the file: {file_url}",
+    initial_comment="Here is the file:",
 )
 ```
 
@@ -44,7 +41,7 @@ for page in client.files_list(user=bot_user_id):
     for file in page.get("files", []):
         print(file["id"])
 
-client.files_delete(file=new_file["file"]["id"])
+client.files_delete(file=upload_and_then_share_file["file"]["id"])
 ```
 
 ### Remote file
@@ -73,10 +70,10 @@ response = client.files_remote_add(
 | --- | --- |
 | `files:write` | Uploading |
 | `files:read` | `files.info`, `files.list` |
-| `chat:write` | Posting the link message |
 
 ## Notes
 
+- Pass `channel` to share a file. Without it the file stays private to the bot. The tutorial then posts the `permalink` with `chat.postMessage` as a second step (needs `chat:write`), and calls passing `channel` the more common way.
 - The bot user must be in the target channel, otherwise `not_in_channel` or `channel_not_found`.
 - Corrected from the official docs: the source deletes every file returned for the bot user.
 - Uploaded files may take a moment to appear in `files.list`.
