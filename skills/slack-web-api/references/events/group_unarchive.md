@@ -1,0 +1,49 @@
+---
+source: https://docs.slack.dev/reference/events/group_unarchive
+---
+
+# group_unarchive
+
+Notifies every member connection that a private channel was unarchived.
+
+## Signature / Usage
+
+```json
+{
+    "token": "XXYYZZ",
+    "team_id": "T123ABC456",
+    "api_app_id": "A123ABC456",
+    "event": {
+        "type": "group_unarchive",
+        "channel": "G024BE91L"
+    },
+    "type": "event_callback",
+    "authorizations": [
+        {
+            "team_id": "T123ABC456",
+            "user_id": "U123ABC456",
+            "is_bot": false,
+            "is_enterprise_install": false
+        }
+    ],
+    "event_id": "Ev123ABC456",
+    "event_time": 123456789
+}
+```
+
+## Options / Props
+
+| Item | Value |
+| --- | --- |
+| Required scopes | `groups:read` |
+| Delivered by | Events, RTM |
+
+## Notes
+
+- Clients can use it to refresh their local private channel list.
+- The example is adjusted: trailing commas in the official sample were removed.
+
+## Related
+
+- [Events index](./README.md)
+- [Scopes](../scopes/README.md)

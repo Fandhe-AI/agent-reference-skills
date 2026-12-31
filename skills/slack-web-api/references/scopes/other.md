@@ -148,4 +148,4 @@ POST https://slack.com/api/apps.collaborators.list
 ## Related
 
 - [Methods index](https://docs.slack.dev/reference/methods)
-- [Events index](https://docs.slack.dev/reference/events)
+- [Events index](../events/README.md)

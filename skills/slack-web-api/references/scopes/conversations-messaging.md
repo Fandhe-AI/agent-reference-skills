@@ -76,4 +76,4 @@ GET https://slack.com/api/conversations.history
 ## Related
 
 - [Methods index](https://docs.slack.dev/reference/methods)
-- [Events index](https://docs.slack.dev/reference/events)
+- [Events index](../events/README.md)

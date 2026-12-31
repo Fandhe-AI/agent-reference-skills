@@ -65,7 +65,7 @@ See [check_file_info handling](https://docs.slack.dev/apis/slack-connect#check_f
 | `filetype` | String | Type; not 1-to-1 with `mimetype` |
 | `pretty_type` | String | Readable type |
 | `subtype` | String | Subtype |
-| `mode` | String | `hosted`, `external`, `snippet` or `post` |
+| `mode` | String | `hosted`, `external`, `snippet` or `post` (`file_access` in a Slack Connect stub) |
 | `size` | Integer | Bytes; snippets max 1 megabyte |
 | `user` | String | Creating user ID |
 | `created` | Unix timestamp | Creation time |
