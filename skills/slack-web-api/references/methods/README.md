@@ -33,3 +33,13 @@
 | dnd | 5 methods: endDnd, endSnooze, info, setSnooze, teamInfo | [dnd/README.md](./dnd/README.md) |
 | emoji | 1 methods: list | [emoji/README.md](./emoji/README.md) |
 | entity | 3 methods: acknowledgeCommentAction, presentComments, presentDetails | [entity/README.md](./entity/README.md) |
+| files | 15 methods: comments.delete, completeUploadExternal, delete, getUploadURLExternal, info, list, remote.add, remote.info, remote.list, remote.remove, remote.share, remote.update, revokePublicURL, sharedPublicURL, upload | [files/README.md](./files/README.md) |
+| functions | 8 methods: completeError, completeSuccess, distributions.permissions.add, distributions.permissions.list, distributions.permissions.remove, distributions.permissions.set, workflows.steps.list, workflows.steps.responses.export | [functions/README.md](./functions/README.md) |
+| migration | 1 methods: exchange | [migration/README.md](./migration/README.md) |
+| oauth | 6 methods: access, v2.access, v2.beginShortTokenRotation, v2.completeShortTokenRotation, v2.exchange, v2.user.access | [oauth/README.md](./oauth/README.md) |
+| openid | 2 methods: connect.token, connect.userInfo | [openid/README.md](./openid/README.md) |
+| pins | 3 methods: add, list, remove | [pins/README.md](./pins/README.md) |
+| reactions | 4 methods: add, get, list, remove | [reactions/README.md](./reactions/README.md) |
+| reminders | 5 methods: add, complete, delete, info, list | [reminders/README.md](./reminders/README.md) |
+| rtm | 2 methods: connect, start | [rtm/README.md](./rtm/README.md) |
+| search | 3 methods: all, files, messages | [search/README.md](./search/README.md) |
