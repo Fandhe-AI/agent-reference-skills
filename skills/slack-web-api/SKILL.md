@@ -16,7 +16,7 @@ Slack Web API — メソッド・イベント・OAuth scope・エラーコード
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`methods`・`samples`・`scripts`・`events` の一部 は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+投入状況: 分割 PR で順次追加中。`methods`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
 
 ## ディレクトリ構成
 
@@ -39,10 +39,11 @@ skills/slack-web-api/
       calls-api.md
       postman.md
       slack-status-api.md
-    events/            # 投入済み 71 ページ（残りは後続 PR）
+    events/            # 124 ページ
       README.md
       <event>.md
       message-subtypes-channel.md
+      message-subtypes-content.md
     scopes/            # 133 scope を 4 ページに分類
       README.md
       admin.md
