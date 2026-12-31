@@ -19,3 +19,11 @@
 | admin.workflows | 7 methods: collaborators.add, collaborators.remove, permissions.lookup, search, triggers.types.permissions.lookup, triggers.types.permissions.set, unpublish | [admin.workflows/README.md](./admin.workflows/README.md) |
 | agents | 11 methods: conversations.archive, conversations.create, conversations.getCanvas, conversations.listViews, conversations.removeView, conversations.setCanvasContent, conversations.setCommands, conversations.setProperties, conversations.setView, sessions.rename, sessions.setStatus | [agents/README.md](./agents/README.md) |
 | api | 1 methods: test | [api/README.md](./api/README.md) |
+| apps | 32 methods: activities.list, auth.external.delete, auth.external.get, collaborators.add, collaborators.list, collaborators.remove, connectManager, connections.open, datastore.bulkDelete, datastore.bulkGet, datastore.bulkPut, datastore.count, datastore.delete, datastore.get, datastore.put, datastore.query, datastore.update, disconnectManager, event.authorizations.list, icon.set, managed.permissions.set, managed.teamAccess.revoke, managedInstall, manifest.create, manifest.delete, manifest.export, manifest.update, manifest.validate, uninstall, user.connection.bulkUpdate, user.connection.requestAuth, user.connection.update | [apps/README.md](./apps/README.md) |
+| assistant | 5 methods: search.context, search.info, threads.setStatus, threads.setSuggestedPrompts, threads.setTitle | [assistant/README.md](./assistant/README.md) |
+| auth | 3 methods: revoke, teams.list, test | [auth/README.md](./auth/README.md) |
+| blocks | 1 methods: validate | [blocks/README.md](./blocks/README.md) |
+| bookmarks | 4 methods: add, edit, list, remove | [bookmarks/README.md](./bookmarks/README.md) |
+| bots | 1 methods: info | [bots/README.md](./bots/README.md) |
+| calls | 6 methods: add, end, info, participants.add, participants.remove, update | [calls/README.md](./calls/README.md) |
+| canvases | 7 methods: access.delete, access.set, create, delete, edit, getContent, sections.lookup | [canvases/README.md](./canvases/README.md) |
