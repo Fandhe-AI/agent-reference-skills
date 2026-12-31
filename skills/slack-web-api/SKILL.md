@@ -39,7 +39,7 @@ skills/slack-web-api/
       calls-api.md
       postman.md
       slack-status-api.md
-    methods/           # 投入済み 257 ページ（残りは後続 PR）
+    methods/           # 投入済み 306 ページ（残りは後続 PR）
       README.md
       <family>/
         README.md
@@ -68,7 +68,7 @@ skills/slack-web-api/
 投入済みの method の family 一覧:
 
 - `admin.*`: `admin.analytics` `admin.apps` `admin.audit` `admin.auth` `admin.barriers` `admin.conversations` `admin.emoji` `admin.functions` `admin.inviteRequests` `admin.roles` `admin.slackbot` `admin.teams` `admin.usergroups` `admin.users` `admin.workflows`
-- その他: `agents` `api` `apps` `assistant` `auth` `blocks` `bookmarks` `bots` `calls` `canvases` `chat` `conversations` `dialog` `dnd` `emoji` `entity`
+- その他: `agents` `api` `apps` `assistant` `auth` `blocks` `bookmarks` `bots` `calls` `canvases` `chat` `conversations` `dialog` `dnd` `emoji` `entity` `files` `functions` `migration` `oauth` `openid` `pins` `reactions` `reminders` `rtm` `search`
 
 ## 探索手順
 
@@ -92,7 +92,7 @@ skills/slack-web-api/
 | Events API・HTTP request URL・Socket Mode の受信方式を知りたい | basics | [references/basics/README.md](references/basics/README.md) |
 | Slack Connect・Real-time Search API・Calls API・Status API を使いたい | basics | [references/basics/README.md](references/basics/README.md) |
 | `chat.postMessage` などでメッセージを送信・更新・削除したい | methods | [references/methods/README.md](references/methods/README.md) |
-| `conversations.*` / `users.*` / `files.*` の引数・scope・エラーを知りたい（`files`・`users` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
+| `conversations.*` / `users.*` / `files.*` の引数・scope・エラーを知りたい（`users` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
 | `views.*` でモーダル・App Home を開く・公開するメソッド仕様を知りたい（`views` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
 | `admin.*` で組織・workspace を管理したい | methods | [references/methods/README.md](references/methods/README.md) |
 | `app_mention` / `message.*` などのイベントの payload と必要 scope を知りたい | events | [references/events/README.md](references/events/README.md) |
