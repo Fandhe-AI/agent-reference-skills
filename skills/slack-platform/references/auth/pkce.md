@@ -12,8 +12,10 @@ Optional OAuth extension (RFC 7636) that lets public clients such as desktop and
 2. Derive `code_challenge` as its SHA-256 hash (the only supported method).
 3. Send the authorize URL with `code_challenge` and `code_challenge_method=S256`:
 
+Adapted (not in the official docs): `code_challenge` is replaced with the page's own URL-safe Base64 value.
+
 ```
- https://slack.com/oauth/v2/authorize?client_id=123.456&scope=&user_scope=chat:write&code_challenge=95d30169a59c418b52013315fc81bc99fdf0a7b03a116f346ab628496f349ed5&code_challenge_method=S256&redirect_uri=myURI
+ https://slack.com/oauth/v2/authorize?client_id=123.456&scope=&user_scope=chat:write&code_challenge=ldMBaaWcQYtSATMV_IG8mf3wp7A6EW80arYoSW80ntU&code_challenge_method=S256&redirect_uri=myURI
 ```
 
 4. After consent, Slack redirects with a temporary code.
@@ -58,7 +60,8 @@ settings:
 - Once enabled, PKCE arguments may be used on any OAuth request, and are mandatory for custom schemes.
 - Desktop redirects cannot request bot scopes, and refreshing those tokens needs no `client_secret`. Desktop redirects are custom URI schemes, plus `localhost` redirects for apps that have opted into PKCE (never opted in: treated as server redirects).
 - Where to enable: **OAuth & Permissions** for non-directory apps; **Published App Settings** for directory apps, where the change applies to production immediately with no review.
-- Source inconsistency: the authorize URL example shows a hex-looking `code_challenge`, while the example values describe URL-safe Base64.
+- Corrected from the official docs: the authorize URL example carries the hex digest of `secretpassword`; RFC 7636 and the page's example values require URL-safe Base64.
+- The example URL has no `state`; send one and compare it on return, as in [Installing via OAuth](./oauth-installation.md).
 
 ## Related
 

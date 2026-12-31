@@ -51,18 +51,14 @@ These blocks are the source's pseudocode, not a runnable library API.
 | Signature header | `X-Slack-Signature` (header names are case-insensitive) |
 | Timestamp header | `X-Slack-Request-Timestamp` |
 | Version prefix | `v0` |
-| Signed request types | Events API, interactivity (block actions, view submissions/closures, block suggestions, shortcuts), slash commands, Slackbot MCP Client |
+| Signed request types | Events API; interactive payloads such as block actions, modal submit or close, option suggestions and shortcuts; slash commands; Slackbot MCP Client |
 | Also signed (legacy) | Interactive messages, message buttons, message menus, outgoing webhooks |
 
 ## Notes
 
 - Signing secrets replace the deprecated verification tokens; use only the signing secret.
-- Bolt for JavaScript, Python and Java verify signatures for you. Provide the secret through an environment variable, e.g. `SLACK_SIGNING_SECRET`. The `createMessageAdapter` snippet is the source's Node interactive-messages adapter example, not Bolt code.
-
-```node
-// Create the adapter using the app's signing secret, read from env
-const interactions = createMessageAdapter(process.env.SLACK_SIGNING_SECRET);
-```
+- Bolt for JavaScript, Python and Java verify signatures for you. Provide the secret through an environment variable, e.g. `SLACK_SIGNING_SECRET`.
+- Omitted: the source's `createMessageAdapter` snippet, which uses the `@slack/interactive-messages` adapter; that package is [end of life](https://docs.slack.dev/tools/node-slack-sdk/legacy/interactive-messages).
 
 - Regenerate the signing secret or client secret with **Regenerate** in app settings. After a client secret regeneration the old one stays valid for 24 hours unless revoked; redeploy within that window.
 

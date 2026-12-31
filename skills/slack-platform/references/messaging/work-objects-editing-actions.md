@@ -36,7 +36,7 @@ Server-side field errors returned from `view_submission` `ack`:
 
 Buttons (part of `entity_payload`):
 
-```json
+```jsonc
 {
   "actions": { 
     "primary_actions": [], // up to two actions here

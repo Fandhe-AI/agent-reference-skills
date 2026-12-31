@@ -36,15 +36,30 @@ app.get('/embed/document/:docId', (req, res) => {
 });
 ```
 
-Signed URL:
+(excerpt) Signed URL generation; the `crypto` import is not shown:
 
 ```javascript
+const SECRET = process.env.EMBED_SIGNING_SECRET;
+
+function generateSignedUrl(baseUrl, params) {
+  const url = new URL(baseUrl);
+  const expiresAt = Math.floor(Date.now() / 1000) + (params.expiresIn || 600);
+
+  url.searchParams.set('docId', params.docId);
+  url.searchParams.set('exp', expiresAt.toString());
+
   const dataToSign = `${url.pathname}?${url.searchParams.toString()}`;
   const signature = crypto
     .createHmac('sha256', SECRET)
     .update(dataToSign)
     .digest('hex');
+
+  url.searchParams.set('sig', signature);
+  return url.toString();
+}
 ```
+
+The verification function is not shown here: it must reject expired or tampered signatures.
 
 ## Options / Props
 

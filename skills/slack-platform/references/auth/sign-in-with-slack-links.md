@@ -27,10 +27,12 @@ On click, Slack calls your login initiation endpoint with `iss=https://slack.com
 
 - Slack skips user consent; a `login_hint` that matches no stored link click makes the request fail.
 - Your endpoint receives a POST with `id_token`, `expires_in` (300) and `state`.
-- You MUST check the `nonce` matches, and should verify the JWT against Slack's JWKS and check expiry.
+- Before logging anyone in or redirecting, validate the `id_token` with an OIDC library: signature (against Slack's JWKS), `iss`, `aud`, `exp` and `nonce`. Also check `state`. Reject the request if any check fails.
 - The claim `https://slack.com/target_uri` holds the clicked URL; redirect there.
 
 Report every OIDC identity exchange (link clicks and social login) to `links.accountLinkedResult`:
+
+Adapted (not in the official docs): the trailing comma that made the JSON body invalid is removed.
 
 ```bash
 curl -X POST \
@@ -41,7 +43,7 @@ curl -X POST \
             "team_id":"T123ABC456",
             "user_id":"U123ABC456",
             "result": "NEW_ACCOUNT_CREATED",
-            "source": "IDENTITY_LINKS",
+            "source": "IDENTITY_LINKS"
      }'
 ```
 
@@ -84,7 +86,7 @@ curl -X POST \
 
 - Entry points: clicking a link in Slack (identity arrives in the URL), or pasting your domain's link in the composer and activating the unfurl preview.
 - Declining redirects to the clicked link; after three declines the prompt stops. **Skip** also redirects.
-- A link-flow `login_hint` JWT is signed `RS256`; verify it. Its `sub` can be an email, and the Slack ID is in `https://slack.com/user_id`.
+- A link-flow `login_hint` JWT is signed `RS256`; verify it before reading any claim. Its `sub` can be an email, and the Slack ID is in `https://slack.com/user_id`.
 - Store at least `email`, `sub` or `user_id`, `name` and `access_token`; the token unlocks some pre-install features.
 - If no modal and no error appear, the user may have declined; reset the choice through Slack's connected-account preferences.
 
@@ -92,7 +94,8 @@ curl -X POST \
 
 - The Auth0 guide asks to add `identity.*` scopes although the prerequisites of this feature require migrating away from them.
 - It names `/openid/connect/authorize` but its sample uses `/siws/authorize` with `response_type=id_token`, while the discovery document lists only `code`.
-- The `links.accountLinkedResult` curl body has a trailing comma, so it is not strict JSON.
+- Corrected from the official docs: the source's `links.accountLinkedResult` curl body has a trailing comma, so it is not valid JSON.
+- Corrected from the official docs: the source words signature verification as a recommendation; an unverified token must not be trusted, since it arrives through the user's browser.
 
 ## Related
 

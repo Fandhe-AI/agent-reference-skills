@@ -62,7 +62,7 @@ Errors are reported in a message while still returning HTTP 200:
 | `user_id` | Invoking user; `user_name` is deprecated |
 | `team_id`, `enterprise_id`, `channel_id` | Context; rely on IDs, not `*_name` |
 | `api_app_id` | App ID, useful across apps or environments |
-| `token` | Deprecated verification token; use signed secrets |
+| `token` | Deprecated verification token; use signing secrets |
 
 ## Notes
 

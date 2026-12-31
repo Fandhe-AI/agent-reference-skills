@@ -10,17 +10,21 @@ Register externally hosted files in Slack, then share, unfurl, update or remove 
 
 Add, then share (adding alone leaves the file invisible):
 
+Adapted (not in the official docs): the token is sent in the `Authorization` header from an environment variable, and the URL with `?` is quoted.
+
 ```sh
-curl -F token=<token> \
+curl -H "Authorization: Bearer ${SLACK_BOT_TOKEN}" \
     -F external_id=ABCD1 \
-    -F external_url=https://mydocuments.com/document/d/1TA9fIaph4eSz2fC_1JGMuYaYUc4IvieIop0WqfCXw5Y/edit?usp=sharing \
+    -F "external_url=https://mydocuments.com/document/d/1TA9fIaph4eSz2fC_1JGMuYaYUc4IvieIop0WqfCXw5Y/edit?usp=sharing" \
     -F title=LeadvilleAndBackAgain \
     -F preview_image=@cycling.jpg  \
     https://slack.com/api/files.remote.add
 ```
 
+Adapted (not in the official docs): the token is sent in the `Authorization` header from an environment variable.
+
 ```sh
-curl -F token=<token> \
+curl -H "Authorization: Bearer ${SLACK_BOT_TOKEN}" \
     -F external_id=ABCD1 \
     -F channels=C12345 \
     https://slack.com/api/files.remote.share
@@ -28,16 +32,18 @@ curl -F token=<token> \
 
 Update:
 
+Adapted (not in the official docs): the token is sent in the `Authorization` header, and the argument name `tile` is corrected to `title`.
+
 ```sh
-curl -F token=<token> \
-    -F tile=ACyclistTale \
+curl -H "Authorization: Bearer ${SLACK_BOT_TOKEN}" \
+    -F title=ACyclistTale \
     -F external_id=ABCD1 \
     https://slack.com/api/files.remote.update
 ```
 
-Unfurl with a file block:
+(excerpt) Unfurl with a file block, as the `unfurls` property of the `chat.unfurl` arguments:
 
-```sh
+```js
 unfurls: {
         'https://mydocuments.com/document/d/1TA9fIaph4eSz2fC_1JGMuYaYUc4IvieIop0WqfCXw5Y/edit?usp=sharing': {
           hide_color: true,
@@ -81,7 +87,8 @@ unfurls: {
 - A bot token shares to channels the bot can access; a user token to the user's channels.
 - `url_private` of a remote file is your `external_url`, so clients must not send Slack tokens to it (see [downloading](./files.md)).
 - `hide_color` works only when the unfurl contains a file block alone; other blocks cause an error.
-- Source errors: the update sample uses `tile` (likely meant `title`); the full add sample also passes `indexable_file_contents=search_terms.txt` without a continuation backslash and `@` prefix.
+- Corrected from the official docs: the update sample passes `tile`, but `files.remote.update` takes `title`; the unquoted `?` URL fails in shells such as zsh.
+- Source errors: the full add sample also passes `indexable_file_contents=search_terms.txt` without a continuation backslash and `@` prefix.
 - [Work Objects](./work-objects-overview.md) are another unfurl option. When a file is shared as a link, handle `link_shared` and call `chat.unfurl` with `channel` and `ts`.
 
 ## Related

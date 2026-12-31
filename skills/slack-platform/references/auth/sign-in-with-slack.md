@@ -11,6 +11,8 @@ OpenID Connect login built on OAuth 2.0 that lets users sign into your service w
 1. Configure a **Redirect URL** under **OAuth & Permissions**.
 2. Redirect the user to `https://slack.com/openid/connect/authorize`:
 
+Adapted (not in the official docs): the `Host` header value is a bare host name, without `https://`.
+
 ```
   GET /openid/connect/authorize?
     response_type=code
@@ -20,11 +22,11 @@ OpenID Connect login built on OAuth 2.0 that lets users sign into your service w
     &team=T1234
     &nonce=abcd
     &redirect_uri=https%3A%2F%2Fclient.example.org%2Fcb HTTP/1.1
-  Host: https://slack.com
+  Host: slack.com
 ```
 
 3. Exchange `code` with [`openid.connect.token`](https://docs.slack.dev/reference/methods/openid.connect.token), passing `code`, `client_id`, `client_secret` and `redirect_uri`.
-4. Decode the `id_token` JWT and verify `nonce` equals the one you sent.
+4. Validate the `id_token` JWT with an OIDC library before trusting it: signature (keys at `jwks_uri`), `iss`, `aud` (your `client_id`), `exp`, and `nonce` equal to the one you sent.
 
 ```json
 {
@@ -72,7 +74,7 @@ OpenID Connect login built on OAuth 2.0 that lets users sign into your service w
 - Updated profile and team images come from [`openid.connect.userInfo`](https://docs.slack.dev/reference/methods/openid.connect.userinfo).
 - Token rotation works as usual, except you send `grant_type=refresh_token` and `refresh_token` to `openid.connect.token`.
 - A button generator is at `https://api.slack.com/sign-in-with-slack-button-generator`.
-- The source example shows `Host: https://slack.com`.
+- Corrected from the official docs: the source example shows `Host: https://slack.com`, but an HTTP `Host` header takes no scheme.
 
 ### Migrating from legacy `identity.*`
 

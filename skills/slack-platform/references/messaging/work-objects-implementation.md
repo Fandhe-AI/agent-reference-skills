@@ -27,7 +27,7 @@ Enable **Work Object Previews** in app settings and choose entity types. Unfurl 
 
 Flexpane metadata drops the `entities` array and `app_unfurl_url`:
 
-```json
+```jsonc
 "metadata": {
   "entity_type": "slack#/entities/file", // entity type
   "entity_payload": {}, // entity schema

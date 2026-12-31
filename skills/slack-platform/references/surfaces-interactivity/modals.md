@@ -54,6 +54,8 @@ app.command('/open-modal', async ({ ack, body, client, logger }) => {
 });
 ```
 
+Adapted (not in the official docs): the handler logs the `callback_id` instead of the values the user typed.
+
 ```js
 // Handle the view submission when the user clicks the modal's submit button
 app.view('modal-identifier', async ({ ack, body, view, client, logger }) => {
@@ -62,7 +64,8 @@ app.view('modal-identifier', async ({ ack, body, view, client, logger }) => {
 
   try {
     // The values entered by the user are available in view.state.values
-    logger.info(view.state.values);
+    const values = view.state.values;
+    logger.info(view.callback_id);
   } catch (error) {
     logger.error(error);
   }
@@ -100,6 +103,7 @@ The `view_submission` payload then carries `response_urls`.
 
 ## Notes
 
+- Corrected from the official docs: the source handler logs all of `view.state.values`, which is whatever the user typed.
 - Without an entry point (shortcut, slash command, component) an app cannot open a modal.
 - Keep `view.id` from the `views.open` response for later updates. Give each block a unique `block_id` and each element a unique `action_id`.
 - `submit` is required when the view has an input block. Prefill with `initial_value` / `initial_options`; `default_to_current_conversation` preselects the current conversation.

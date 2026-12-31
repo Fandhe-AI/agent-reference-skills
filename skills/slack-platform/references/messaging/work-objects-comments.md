@@ -10,7 +10,7 @@ Show and manage external resource comments in the flexpane; Slack does not store
 
 Entry point in flexpane metadata (for unfurls, put `entity_comments` inside each `entities[]` item):
 
-```json
+```jsonc
 {
   "metadata": {
     "entity_type": "slack#/entities/file",
@@ -25,7 +25,7 @@ Entry point in flexpane metadata (for unfurls, put `entity_comments` inside each
 
 `entity.presentComments` response body:
 
-```json
+```jsonc
 {
   "comments": [
     {

@@ -50,8 +50,8 @@ Syntax:
 | `<@USER_ID>` | User mention |
 | `<!subteam^ID>` | User group mention |
 | `<!here>` | Active channel members |
-| `@channel` | All channel members |
-| `@everyone` | All non-guest members of the workspace (`#general`) |
+| `<!channel>` | All channel members |
+| `<!everyone>` | All non-guest members of the workspace (`#general`) |
 | `<!date^timestamp^token_string^optional_link\|fallback_text>` | Localized date/time |
 
 Date tokens:
@@ -79,6 +79,7 @@ Parsing and disabling:
 
 ## Notes
 
+- Corrected from the official docs: the guide lists `@channel` and `@everyone` but shows manual syntax only for `<!here>`; the GitHub Action guide and the Python SDK reference use `<!channel>` and `!everyone`.
 - Escape only `&` as `&amp;`, `<` as `&lt;` and `>` as `&gt;`; do not HTML-encode the whole string.
 - URLs containing spaces break.
 - Retrieved messages show auto-linked URLs as `<url>` or `<url|url>`, emoji in colon form, and `<!date>` strings unchanged.

@@ -25,12 +25,14 @@ CI/CD with the Slack CLI: put a deploy hook in `.slack/hooks.json`:
 
 `slack deploy` applies `manifest.json` changes, reinstalls if needed, then runs the hook. In CI (CLI installation steps not shown):
 
+Adapted (not in the official docs): the token variable is quoted.
+
 ```yaml
       - name: Deploy to Slack and Heroku
         env:
           SLACK_SERVICE_TOKEN: ${{ secrets.SLACK_SERVICE_TOKEN }}
           HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
-        run: slack deploy -s --token $SLACK_SERVICE_TOKEN
+        run: slack deploy -s --token "${SLACK_SERVICE_TOKEN}"
 ```
 
 ## Options / Props
@@ -54,6 +56,7 @@ CI/CD with the Slack CLI: put a deploy hook in `.slack/hooks.json`:
 
 ## Notes
 
+- Corrected from the official docs: the source workflow expands the service token unquoted.
 - A single-workspace app gets one token from **Install App to Workspace**. Installing elsewhere, or acting for other users, needs [OAuth 2.0](https://docs.slack.dev/authentication/installing-with-oauth).
 - A distributed app may be installed in an [Enterprise org](https://docs.slack.dev/enterprise/developing-for-enterprise-orgs).
 - Distributed apps need SSL on OAuth redirect URLs, interaction request URLs (components, shortcuts, slash commands), options load URLs and Events API URLs.

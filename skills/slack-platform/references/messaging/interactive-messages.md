@@ -47,7 +47,7 @@ Flow:
 
 - Publishing with blocks needs no OAuth scopes beyond the sending method's own.
 - Blocks can be sent through incoming webhooks, `chat.postMessage`, `chat.postEphemeral`, slash command and message action responses, and app unfurls.
-- Desktop notifications take text from the top-level `text` of `blocks` first and fall back to `message.text`; mobile uses only `message.text`.
+- Desktop notifications take text from `blocks` first and fall back to the top-level `text` when none can be extracted; mobile uses only `message.text` ([changelog](https://docs.slack.dev/changelog/2026/07/13/notification-changes)).
 - Every block has a `type`; stack blocks in an array in display order under `blocks`.
 
 ## Related

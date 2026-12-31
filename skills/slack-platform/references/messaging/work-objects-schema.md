@@ -8,7 +8,7 @@ Structure of `entity_payload`, the supported entity types, and field value types
 
 ## Signature / Usage
 
-```json
+```jsonc
 {
   "entity_payload": {
     "attributes": {},
@@ -19,7 +19,7 @@ Structure of `entity_payload`, the supported entity types, and field value types
 }
 ```
 
-```json
+```jsonc
 {
   "custom_fields": [ 
     {

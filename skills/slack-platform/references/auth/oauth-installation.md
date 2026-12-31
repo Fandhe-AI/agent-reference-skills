@@ -22,6 +22,8 @@ Exchange the code with [`oauth.v2.access`](https://docs.slack.dev/reference/meth
 curl -F code=1234 -F client_id=3336676.569200954261 -F client_secret=ABCDEFGH https://slack.com/api/oauth.v2.access
 ```
 
+The values are samples. Command arguments can appear in process lists and shell history; the method page recommends HTTP Basic authentication for the client credentials.
+
 The response (bot access token omitted here) includes:
 
 ```json

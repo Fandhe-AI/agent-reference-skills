@@ -59,7 +59,7 @@ Delete the source message:
 | Payload `type` | Source |
 | --- | --- |
 | `block_actions` | Block Kit interactive component |
-| `shortcut`, `message_actions` | Global and message shortcuts |
+| `shortcut`, `message_action` | Global and message shortcuts |
 | `view_submission`, `view_closed` | Modal submitted or cancelled |
 
 | Response | Limit |
@@ -71,6 +71,7 @@ Delete the source message:
 
 ## Notes
 
+- Corrected from the official docs: the overview pages write `message_actions`, while the [shortcuts payload reference](https://docs.slack.dev/reference/interaction-payloads/shortcuts-interaction-payload) and its sample give the `type` of a message shortcut as `message_action`.
 - Set up under **Interactivity & Shortcuts**: enable Interactivity and give a **Request URL** (also used for modal submissions). Distributed apps need HTTPS without self-signed certificates; single-workspace apps may use HTTP. **Options Load URL** serves external select menu options. Slash commands have their own Request URLs.
 - Global shortcut payloads have no `response_url`; use a modal with a conversation select to [obtain one](./modals.md).
 - `response_url` bypasses channel posting permissions. Past 30 minutes, post with the normal messaging APIs. GovSlack apps must use the `slack-gov.com` domain.

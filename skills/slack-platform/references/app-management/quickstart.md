@@ -33,6 +33,11 @@ The agent sample has one folder per framework (`claude-agent-sdk/`, `openai-agen
 
 ```sh
 $ cp .env.sample .env
+```
+
+Then set the key in `.env`, and keep that file out of version control:
+
+```text
 ANTHROPIC_API_KEY=...
 ```
 

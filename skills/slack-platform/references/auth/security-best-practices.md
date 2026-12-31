@@ -23,24 +23,21 @@ Create apps from an organization template:
 slack create policy-compliant-app --template=your-gh-org/your-slack-app-template-repo
 ```
 
-Audit collaborators across all apps of a team (needs Slack CLI and `jq`):
+List the collaborators of one app, with `TEAM_ID` and `APP_ID` set beforehand:
+
+Adapted (not in the official docs): the variables are quoted and the loop over `slack app list` is left out.
 
 ```sh
-APP_IDS=$(slack app list --team ${TEAM_ID} --output json | jq -r '.[].app_id')
+slack collaborator list --app "${APP_ID}" --team "${TEAM_ID}"
 ```
 
-```sh
-for APP_ID in $APP_IDS; do
-    echo "App ID: ${APP_ID}"
-    slack collaborator list --app ${APP_ID} --team ${TEAM_ID}
-done
-```
+Audit the bot scopes of an app (needs `jq`):
 
-Audit bot scopes per app:
+Adapted (not in the official docs): the variables are quoted, `--output json` is removed, and the scopes are read from `oauth_config.scopes.bot`.
 
 ```sh
-    MANIFEST_JSON=$(slack manifest info --app "${APP_ID}" --team "${TEAM_ID}" --output json)
-    SCOPES=$(echo "$MANIFEST_JSON" | jq -r '.settings.bot_scopes | if . then join(", ") else "N/A" end')
+MANIFEST_JSON=$(slack manifest info --app "${APP_ID}" --team "${TEAM_ID}")
+SCOPES=$(echo "${MANIFEST_JSON}" | jq -r '.oauth_config.scopes.bot | if . then join(", ") else "N/A" end')
 ```
 
 ## Options / Props
@@ -52,6 +49,8 @@ Audit bot scopes per app:
 | Restricted | `admin` | Forbidden or exceptional only |
 
 ## Notes
+
+- Corrected from the official docs: the source audit script reads `.settings.bot_scopes`, which the [app manifest reference](https://docs.slack.dev/reference/app-manifest) does not define (bot scopes are `oauth_config.scopes.bot`), and passes `--output json`, which the Slack CLI reference lists for neither `slack app list` nor `slack manifest info`.
 
 ### Secrets and tokens
 

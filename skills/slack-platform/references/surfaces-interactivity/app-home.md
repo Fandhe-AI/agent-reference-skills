@@ -36,7 +36,7 @@ def update_home_tab(client, event, logger):
 
 The `app_home_opened` event payload:
 
-```json
+```jsonc
 {
     "type": "app_home_opened",
     "user": "U123ABC456",
