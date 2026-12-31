@@ -13,3 +13,9 @@
 | admin.inviteRequests | 5 methods: approve, approved.list, denied.list, deny, list | [admin.inviteRequests/README.md](./admin.inviteRequests/README.md) |
 | admin.roles | 3 methods: addAssignments, listAssignments, removeAssignments | [admin.roles/README.md](./admin.roles/README.md) |
 | admin.slackbot | 4 methods: skills.list, skills.publish, skills.setAutoEnabled, skills.unpublish | [admin.slackbot/README.md](./admin.slackbot/README.md) |
+| admin.teams | 10 methods: admins.list, create, list, owners.list, settings.info, settings.setDefaultChannels, settings.setDescription, settings.setDiscoverability, settings.setIcon, settings.setName | [admin.teams/README.md](./admin.teams/README.md) |
+| admin.usergroups | 11 methods: addChannels, addTeams, addUsers, create, fetch, listChannels, removeChannels, removeTeams, removeUsers, update, uploadUsers | [admin.usergroups/README.md](./admin.usergroups/README.md) |
+| admin.users | 20 methods: access.pause, access.resume, assign, deactivate, getExpiration, invite, list, remove, session.clearSettings, session.getSettings, session.invalidate, session.list, session.reset, session.resetBulk, session.setSettings, setAdmin, setExpiration, setOwner, setRegular, unsupportedVersions.export | [admin.users/README.md](./admin.users/README.md) |
+| admin.workflows | 7 methods: collaborators.add, collaborators.remove, permissions.lookup, search, triggers.types.permissions.lookup, triggers.types.permissions.set, unpublish | [admin.workflows/README.md](./admin.workflows/README.md) |
+| agents | 11 methods: conversations.archive, conversations.create, conversations.getCanvas, conversations.listViews, conversations.removeView, conversations.setCanvasContent, conversations.setCommands, conversations.setProperties, conversations.setView, sessions.rename, sessions.setStatus | [agents/README.md](./agents/README.md) |
+| api | 1 methods: test | [api/README.md](./api/README.md) |
