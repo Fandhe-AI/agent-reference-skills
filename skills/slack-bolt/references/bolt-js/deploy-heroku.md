@@ -20,13 +20,15 @@ For Socket Mode (no listening port):
 worker: node app.js
 ```
 
-Create, configure and deploy:
+Create, configure and deploy, replacing the `<...>` placeholders with your values:
+
+Adapted (not in the official docs): the placeholder arguments are quoted.
 
 ```shell
 heroku login
 heroku create my-unique-bolt-app-name
-heroku config:set SLACK_SIGNING_SECRET=<your-signing-secret>
-heroku config:set SLACK_BOT_TOKEN=xoxb-<your-bot-token>
+heroku config:set SLACK_SIGNING_SECRET="<your-signing-secret>"
+heroku config:set SLACK_BOT_TOKEN="xoxb-<your-bot-token>"
 git push heroku main
 heroku ps:scale web=1
 heroku info
@@ -34,6 +36,7 @@ heroku info
 
 ## Notes
 
+- Corrected from the official docs: unquoted `<` and `>` are shell redirections, so the `config:set` lines failed as written.
 - Heroku deploys pushes to `master` or `main` only.
 - The Request URL is the web address plus `/slack/events`; set it under **Interactivity & Shortcuts** and **Event Subscriptions**.
 - Sleeping Eco dynos can make URL verification fail; retry immediately.

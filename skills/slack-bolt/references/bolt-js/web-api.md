@@ -8,13 +8,12 @@ Listeners receive a `WebClient` as `client`; `app.client` is available outside t
 
 ## Signature / Usage
 
-Adapted (not in the official docs): `post_at` is one minute from now instead of a fixed 2019 timestamp.
+Adapted (not in the official docs): `post_at` is computed inside the listener, one minute ahead, instead of a fixed 2019 timestamp.
 
 ```javascript
-const oneMinuteFromNow = Math.floor(Date.now() / 1000) + 60;
-
 app.message('wake me up', async ({ message, client, logger }) => {
   try {
+    const oneMinuteFromNow = Math.floor(Date.now() / 1000) + 60;
     // Call chat.scheduleMessage with the built-in client
     const result = await client.chat.scheduleMessage({
       channel: message.channel,

@@ -8,6 +8,8 @@ A conversation store saves state per conversation; the built-in one is in memory
 
 ## Signature / Usage
 
+Adapted (not in the official docs): a failed read rejects the returned promise.
+
 ```javascript
 // A simple implementation of a conversation store with a Firebase-like database
 class simpleConvoStore {
@@ -38,7 +40,8 @@ class simpleConvoStore {
             // Conversation not found
             reject(new Error('Conversation not found'));
           }
-        });
+        })
+        .catch(reject);
     });
   }
 }
@@ -55,6 +58,7 @@ Register it with `convoStore: new simpleConvoStore()` in the `App` options.
 
 ## Notes
 
+- Corrected from the official docs: `get()` had no handler for a rejected database read, so its promise never settled and the caller waited forever.
 - `conversationContext()` is the built-in global middleware; use `context.updateConversation()` and `context.conversation`.
 - `app.convoStore.get()` / `set()` are also available.
 - Memory storage is not shared between instances; use a database then.
