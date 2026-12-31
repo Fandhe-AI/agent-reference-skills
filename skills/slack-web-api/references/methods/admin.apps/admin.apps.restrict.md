@@ -46,8 +46,8 @@ Example success response:
 | `token` | string | yes | — | Token carrying the required scopes, sent preferably in the `Authorization` HTTP header, or else as a POST parameter. Example: `xxxx-xxxxxxxxx-xxxx`. |
 | `app_id` | string | no | — | ID of the app to restrict. Example: `A12345`. |
 | `request_id` | string | no | — | ID of the request to restrict. Example: `Ar12345`. |
-| `team_id` | — | no | — | ID of the workspace on which to approve the app. Example: `T12345`. |
-| `enterprise_id` | — | no | — | ID of the enterprise on which to approve the app. Example: `E12345`. |
+| `team_id` | — | no | — | ID of the workspace on which to restrict the app. Example: `T12345`. |
+| `enterprise_id` | — | no | — | ID of the enterprise on which to restrict the app. Example: `E12345`. |
 
 ### Method-specific errors
 
@@ -74,6 +74,7 @@ Example success response:
 - Needs an `admin.*` scope (see `admin.apps:write`), requested by an Enterprise org admin or owner, with OAuth installation on the whole org, not one workspace.
 - Pass exactly one of `team_id` or `enterprise_id`, plus `app_id` or `request_id` (from the `app_requested` event or `admin.apps.requests.list`).
 - An admin app that approves or restricts installs org-wide disables the UI-based process and solely manages apps.
+- Corrected from the official docs: the description of `team_id`, `enterprise_id` says "approve", copied from the approving method.
 - A `—` in the Type column means the official page lists no type.
 - Also returns the shared codes in [common errors](../../basics/common-errors.md).
 

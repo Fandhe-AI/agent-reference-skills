@@ -90,9 +90,9 @@ skills/slack-web-api/
 | cursor pagination・rate limit（HTTP 429 / `Retry-After`）を扱いたい | basics | [references/basics/README.md](references/basics/README.md) |
 | Events API・HTTP request URL・Socket Mode の受信方式を知りたい | basics | [references/basics/README.md](references/basics/README.md) |
 | Slack Connect・Real-time Search API・Calls API・Status API を使いたい | basics | [references/basics/README.md](references/basics/README.md) |
-| `chat.postMessage` などでメッセージを送信・更新・削除したい | methods | [references/methods/README.md](references/methods/README.md) |
-| `conversations.*` / `users.*` / `files.*` の引数・scope・エラーを知りたい | methods | [references/methods/README.md](references/methods/README.md) |
-| `views.*` でモーダル・App Home を開く・公開するメソッド仕様を知りたい | methods | [references/methods/README.md](references/methods/README.md) |
+| `chat.postMessage` などでメッセージを送信・更新・削除したい（`chat` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
+| `conversations.*` / `users.*` / `files.*` の引数・scope・エラーを知りたい（`conversations`・`files`・`users` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
+| `views.*` でモーダル・App Home を開く・公開するメソッド仕様を知りたい（`views` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
 | `admin.*` で組織・workspace を管理したい | methods | [references/methods/README.md](references/methods/README.md) |
 | `app_mention` / `message.*` などのイベントの payload と必要 scope を知りたい | events | [references/events/README.md](references/events/README.md) |
 | チャンネル・ファイル・ユーザー・アプリ関連のイベントを探したい | events | [references/events/README.md](references/events/README.md) |
