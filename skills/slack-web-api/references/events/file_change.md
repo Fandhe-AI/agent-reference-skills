@@ -44,7 +44,7 @@ Reports that some property of a file changed.
 ## Notes
 
 - Sent to connected clients of every user allowed to see the file.
-- The payload has the file ID both in `file` and as a top-level `file_id`; fetch further details with `files.info`.
+- The event has the file ID both in `file.id` and in `file_id`; fetch further details with `files.info`.
 - The example is adjusted: trailing commas in the official sample were removed.
 
 ## Related

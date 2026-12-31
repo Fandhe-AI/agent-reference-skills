@@ -43,7 +43,6 @@ skills/slack-web-api/
       README.md
       <event>.md
       message-subtypes-channel.md
-      message-subtypes-content.md
     scopes/            # 133 scope を 4 ページに分類
       README.md
       admin.md

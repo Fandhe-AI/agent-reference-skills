@@ -61,7 +61,7 @@ Tells a user's connections that the user joined a private channel.
 
 ## Notes
 
-- `channel` is the private channel's string ID.
+- `channel` is a conversation object; the private channel's ID is in `channel.id`. Corrected from the official docs: the page text calls the value a string identifier, but its example carries an object.
 - Existing members of the channel also receive a `group_join` message event.
 - The official page lists no required scope.
 - The example is adjusted: trailing commas in the official sample were removed.

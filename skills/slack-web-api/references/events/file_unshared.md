@@ -44,7 +44,7 @@ Reports that a file was unshared.
 ## Notes
 
 - Sent to connected clients of every user who had permission to see the file.
-- The payload has the file ID both in `file` and as a top-level `file_id`; fetch further details with `files.info`.
+- The event has the file ID both in `file.id` and in `file_id`; fetch further details with `files.info`.
 - Not raised when the workspace's file retention policy removes the file, only when a user unshares it.
 - The example is adjusted: trailing commas in the official sample were removed.
 

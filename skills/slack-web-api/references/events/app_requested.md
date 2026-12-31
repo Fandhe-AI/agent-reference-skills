@@ -91,9 +91,9 @@ Fires when a user requests to install an app.
 
 ## Notes
 
-- `app` describes the requested app; its `help_url`, `privacy_policy_url`, `app_homepage_url` and `app_directory_url` link to more details. `user` is the requester's ID; `scopes` are what the app asks for.
+- `app` describes the requested app; its `help_url`, `privacy_policy_url`, `app_homepage_url` and `app_directory_url` link to more details. `user` is an object describing the requester (ID in `user.id`); `scopes` are what the app asks for.
 - `previous_resolution` shows an earlier approve or restrict decision in the org; it is absent if the install was never requested before.
-- `team` is the ID of the team the approval would cover, `null` meaning the whole enterprise. A non-null `enterprise` indicates enterprise-wide approval.
+- `team` is an object describing the team the approval would cover (ID in `team.id`), `null` meaning the whole enterprise. A non-null `enterprise` indicates enterprise-wide approval.
 - `message` is an optional message from the app.
 - `manager_app_id` is the manager app's ID when that app provisioned the requested one.
 - The official page lists no required scope.

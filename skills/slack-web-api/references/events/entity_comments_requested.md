@@ -8,7 +8,7 @@ Asks your app for comments when a user opens, refreshes or pages through the com
 
 ## Signature / Usage
 
-```json
+```jsonc
 {
     "token": "XXYYZZ",
     "team_id": "T123ABC456",
@@ -37,7 +37,7 @@ Asks your app for comments when a user opens, refreshes or pages through the com
             "team_id": "T123ABC456",
             "user_id": "U123ABC456",
             "is_bot": false,
-            "is_enterprise_install": false,
+            "is_enterprise_install": false
         }
     ],
     "event_id": "Ev123ABC456",
@@ -58,6 +58,7 @@ Asks your app for comments when a user opens, refreshes or pages through the com
 - With `thread_root_id` present, return that thread's replies; without it, return only top-level comments.
 - `cursor`, when present, is the pagination cursor your app returned earlier; use it to serve the next page.
 - The official page lists no required scope.
+- The example is adjusted: trailing commas in the official sample were removed. It contains a comment, so it is not strict JSON.
 
 ## Related
 

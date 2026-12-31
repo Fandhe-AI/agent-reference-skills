@@ -8,7 +8,7 @@ Tells a user's connections that the user joined a channel.
 
 ## Signature / Usage
 
-```json
+```jsonc
 {
     "token": "XXYYZZ",
     "team_id": "T123ABC456",
@@ -25,7 +25,7 @@ Tells a user's connections that the user joined a channel.
             "team_id": "T123ABC456",
             "user_id": "U123ABC456",
             "is_bot": false,
-            "is_enterprise_install": false,
+            "is_enterprise_install": false
         }
     ],
     "event_id": "Ev123ABC456",
@@ -45,6 +45,7 @@ Tells a user's connections that the user joined a channel.
 - Existing channel members may also receive a `channel_join` message event.
 - `member_joined_channel` is the newer and more dependable alternative.
 - The official page lists no required scope.
+- The example is adjusted: trailing commas in the official sample were removed. It is abridged with `...`, so it is not strict JSON.
 
 ## Related
 
