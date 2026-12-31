@@ -112,7 +112,7 @@ Example success response:
 
 - Unlisted non-Marketplace apps (installed outside their own org) get Tier 1 (1 request per minute) and `limit` max and default 15. Applies to apps created after May 29, 2025 and new installs after that date; earlier installs, internal and Marketplace apps keep Tier 3 and max 1,000.
 - Cursor pagination: set `limit` under `1000` (no more than `200` recommended) and pass `response_metadata.next_cursor` back as `cursor`.
-- Time pagination (usable with cursors): up to 1000 messages between `oldest` and `latest`, oldest first. If `has_more` is `true`, set the final message's `ts` as `latest` and call again.
+- Time pagination (usable with cursors): up to 1000 messages between `oldest` and `latest`, oldest first. If `has_more` is `true`, call again with the final message's `ts` as `oldest`, or use the cursor. Corrected from the official docs: the page says to pass it as `latest`, which would return the range already read, because results start with the earliest message.
 - Messages stamped exactly `oldest` or `latest` are excluded unless `inclusive` is `true`; `inclusive` is ignored if neither is given.
 - `reply_users` may contain bot IDs instead of user IDs; check the prefix or retry when user lookup fails.
 - `channel_join` and `channel_leave` subtype messages cannot be threaded, so `thread_not_found` can apply to them.
