@@ -36,6 +36,7 @@ Example success response:
 | --- | --- |
 | Bot token scopes | — |
 | User token scopes | — |
+| App-level token scopes | `connections:write` |
 | Plan | No plan restriction listed |
 | Content types | `application/x-www-form-urlencoded`, `application/json` |
 | Rate limit | Tier 3: 50+ per minute |
@@ -44,7 +45,7 @@ Example success response:
 
 | Name | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `token` | string | yes | — | Token carrying the required scopes, sent preferably in the `Authorization` HTTP header, or else as a POST parameter. Example: `xxxx-xxxxxxxxx-xxxx`. |
+| `token` | string | yes | — | App-level token with the scope above, sent in the `Authorization` HTTP header. A POST parameter is rejected. Example: `xxxx-xxxxxxxxx-xxxx`. |
 
 ### Method-specific errors
 
@@ -60,6 +61,7 @@ Example success response:
 
 - Uses an app-level token, which must be sent in the `Authorization` HTTP header; sending it as a POST parameter errors.
 - Socket Mode replaces a public HTTP Request URL.
+- Corrected from the official docs: the argument table of the official page also allows a POST parameter for `token`, which its usage text rules out.
 - Also returns the shared codes in [common errors](../../basics/common-errors.md).
 
 ## Related

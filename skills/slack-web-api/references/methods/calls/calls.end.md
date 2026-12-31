@@ -23,8 +23,7 @@ Example success response:
 
 ```json
 {
-	"ok": true,
-	"error": "inactive_call"
+	"ok": true
 }
 ```
 

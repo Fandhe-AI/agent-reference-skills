@@ -46,6 +46,7 @@ Example success response:
 | --- | --- |
 | Bot token scopes | — |
 | User token scopes | `app_configurations:read` |
+| Configuration token scopes | `app_configurations:read` |
 | Plan | No plan restriction listed |
 | Content types | `application/x-www-form-urlencoded` |
 | Rate limit | Tier 2: 20+ per minute |
