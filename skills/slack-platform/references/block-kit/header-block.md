@@ -29,7 +29,7 @@ Large bold plain text that opens a new group of content in a message, modal, or 
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Modals, Messages, Home tabs |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 

@@ -23,7 +23,7 @@ slack://app?team={TEAM_ID}&id={APP_ID}&tab=home
 | Surface | Use it for | Visibility / persistence | Interactivity | Searchable |
 | --- | --- | --- | --- | --- |
 | [App Home](./app-home.md) | Personal workspace, dashboards, onboarding, settings, browsing | Private to one user; stateful | Buttons, menus | No |
-| [Messages](https://docs.slack.dev/messaging) | Notifications, conversation, link records, quick actions | Shared in channel or DM; chronological | Buttons, menus, thread replies | Yes |
+| [Messages](../messaging/messaging-overview.md) | Notifications, conversation, link records, quick actions | Shared in channel or DM; chronological | Buttons, menus, thread replies | Yes |
 | [Modals](./modals.md) | Forms, multi-step focused tasks, confirmations, detail views | Blocking overlay; temporary | Form inputs | No |
 | [Canvases](./canvases.md) | Living documents, rich formatting, co-editing | Shareable; long-lived | Embedded objects, real-time editing | Yes |
 | [Lists](./lists.md) | Structured records with typed fields, filtering, views | Shareable; long-lived | Table edits, real-time editing | Yes |
@@ -33,11 +33,11 @@ slack://app?team={TEAM_ID}&id={APP_ID}&tab=home
 | --- | --- | --- |
 | Plain text or markdown | Simple conversational messages and notifications | Part of the message |
 | Block Kit | No external record behind it, point-in-time alerts, custom layout and interactivity | Only with its original message; not indexed |
-| [Work Objects](https://docs.slack.dev/messaging/work-objects-overview) | Entities from a system of record (tickets, files, CRM records) | Permanent deep link that unfurls anywhere; indexed by Enterprise Search |
+| [Work Objects](../messaging/work-objects-overview.md) | Entities from a system of record (tickets, files, CRM records) | Permanent deep link that unfurls anywhere; indexed by Enterprise Search |
 
 ## Notes
 
-- Most surfaces are built with [Block Kit](https://docs.slack.dev/block-kit); canvases use [markdown](https://docs.slack.dev/messaging/formatting-message-text).
+- Most surfaces are built with [Block Kit](https://docs.slack.dev/block-kit); canvases use [markdown](../messaging/formatting-message-text.md).
 - App Home is not available to apps built with the Deno Slack SDK or to workflows.
 - Do not use messages for multi-field forms, modals for passive reading, App Home for shared team content, or lists for unstructured content. Keep the split view pane focused; move complex flows to modals or App Home.
 - A Slack app can be created with the [Slack CLI](https://docs.slack.dev/tools/slack-cli) or [app settings](https://api.slack.com/apps). Bolt (JavaScript, Python, Java) is the recommended framework. Appending `.md` to a docs URL returns its markdown.

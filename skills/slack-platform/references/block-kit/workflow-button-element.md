@@ -47,7 +47,7 @@ Button that runs a workflow's link trigger from a message.
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `workflow_button` |
 | `text` | `object` | Yes | Max 75 | `plain_text` only; may truncate near 30 characters |
-| `workflow` | `object` | Yes | — | [Workflow object](https://docs.slack.dev/reference/block-kit/composition-objects/workflow-object) to run on click |
+| `workflow` | `object` | Yes | — | [Workflow object](./workflow-object.md) to run on click |
 | `action_id` | `string` | Yes | Max 255 | Identifies the action; unique within the block |
 | `style` | `string` | No | `primary`, `danger` | Green or red; omit for the default look |
 | `accessibility_label` | `string` | No | Max 75 | Screen readers read it instead of `text` |
@@ -56,7 +56,7 @@ Button that runs a workflow's link trigger from a message.
 
 ## Notes
 
-- Blocks: [section](https://docs.slack.dev/reference/block-kit/blocks/section-block), [actions](./actions-block.md).
+- Blocks: [section](./section-block.md), [actions](./actions-block.md).
 - Use `primary` for one button per set, and `danger` (destructive actions) even more sparingly.
 
 ## Related

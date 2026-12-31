@@ -56,13 +56,13 @@ At least one of `hero_image`, `title`, `body` or `actions` is required.
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `card` |
 | `block_id` | `string` | No | Max 255 | Generated when omitted; unique per message and iteration |
-| `hero_image` | `object` | Conditional | `image_url` 3000, `alt_text` 2000 | Large top [image element](https://docs.slack.dev/reference/block-kit/block-elements/image-element) |
+| `hero_image` | `object` | Conditional | `image_url` 3000, `alt_text` 2000 | Large top [image element](./image-element.md) |
 | `icon` | `object` | No | `image_url` 3000, `alt_text` 2000 | Small image element beside title and subtitle |
-| `title` | `object` | Conditional | Max 150 | [Text object](https://docs.slack.dev/reference/block-kit/composition-objects/text-object), `plain_text` or `mrkdwn` |
+| `title` | `object` | Conditional | Max 150 | [Text object](./text-object.md), `plain_text` or `mrkdwn` |
 | `subtitle` | `object` | No | Max 150 | Text object, `plain_text` or `mrkdwn` |
 | `body` | `object` | Conditional | Max 200 | Main content; text object, `plain_text` or `mrkdwn` |
-| `actions` | `object[]` | Conditional | Max 3 items | [Button elements](https://docs.slack.dev/reference/block-kit/block-elements/button-element) at the bottom |
-| `slack_icon` | `object` | No | — | [Slack icon object](https://docs.slack.dev/reference/block-kit/composition-objects/slack-icon-object) in the `icon` position |
+| `actions` | `object[]` | Conditional | Max 3 items | [Button elements](./button-element.md) at the bottom |
+| `slack_icon` | `object` | No | — | [Slack icon object](./slack-icon-object.md) in the `icon` position |
 | `subtext` | `object` | No | Max 200 | Text below the body; `plain_text` or `mrkdwn` |
 
 ## Notes

@@ -44,4 +44,4 @@ Value of a workflow button's `workflow` field, holding the trigger of the workfl
 ## Related
 
 - [Trigger object](./trigger-object.md)
-- [Workflow button element](https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element)
+- [Workflow button element](./workflow-button-element.md)

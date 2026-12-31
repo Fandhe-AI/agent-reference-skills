@@ -33,5 +33,5 @@ Limits the conversations listed by a conversations select or multi-select menu.
 
 ## Related
 
-- [conversations select](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#conversations_select)
-- [Multi-select menu element](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element)
+- [conversations select](./select-menu-element.md)
+- [Multi-select menu element](./multi-select-menu-element.md)

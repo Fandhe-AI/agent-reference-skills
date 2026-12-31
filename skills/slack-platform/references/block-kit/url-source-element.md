@@ -43,7 +43,7 @@ Link citing a web page an app used to produce a response.
 
 ## Notes
 
-- Blocks: only the `sources` array of a [task card](https://docs.slack.dev/reference/block-kit/blocks/task-card-block), or of a task inside a [plan block](https://docs.slack.dev/reference/block-kit/blocks/plan-block).
+- Blocks: only the `sources` array of a [task card](./task-card-block.md), or of a task inside a [plan block](./plan-block.md).
 
 ## Related
 

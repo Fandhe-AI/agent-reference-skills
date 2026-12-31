@@ -105,4 +105,4 @@ Nesting is done with sibling lists: outer list, deeper list with a larger `inden
 ## Related
 
 - [Rich text section element](./rich-text-section-element.md)
-- [Rich text block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+- [Rich text block](./rich-text-block.md)

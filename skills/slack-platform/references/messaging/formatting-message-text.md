@@ -88,7 +88,7 @@ Parsing and disabling:
 - Members without access to a linked private channel see an unclickable `private channel` label.
 - The displayed date follows the device timezone, not the Slack preference. Include a timezone in the fallback text.
 - Prefer ID-based manual syntax: names can change, and auto-parsing user input such as `@everyone` can notify the whole workspace. Auto-parsing of user mentions is [deprecated](https://docs.slack.dev/changelog/2017-09-the-one-about-usernames).
-- `chat.startStream` uses `markdown_text`; for Markdown rich layouts see the [rich text](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block) and [markdown](https://docs.slack.dev/reference/block-kit/blocks/markdown-block) blocks.
+- `chat.startStream` uses `markdown_text`; for Markdown rich layouts see the [rich text](../block-kit/rich-text-block.md) and [markdown](../block-kit/markdown-block.md) blocks.
 - User, channel and group names are resolved with `users.info`, `conversations.info` and `usergroups.list`.
 
 ## Related

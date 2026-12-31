@@ -35,8 +35,8 @@ WYSIWYG composer like Slack's message box, returning a rich text object.
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `rich_text_input` |
 | `action_id` | `string` | Yes | Max 255 | Identifies the value in `view_submission`; unique within the block |
-| `initial_value` | `object` | No | — | Prefill, given as a [rich text block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block) |
-| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object) while typing |
+| `initial_value` | `object` | No | — | Prefill, given as a [rich text block](./rich-text-block.md) |
+| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](./dispatch-action-configuration-object.md) while typing |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
 | `min_lines` | `integer` | No | 1 to 100 | Initial visible height in lines |
@@ -46,7 +46,7 @@ WYSIWYG composer like Slack's message box, returning a rich text object.
 
 ## Notes
 
-- Blocks: [input](https://docs.slack.dev/reference/block-kit/blocks/input-block). The source shows it in modals and on a Home tab.
+- Blocks: [input](./input-block.md). The source shows it in modals and on a Home tab.
 - Unlike most elements, `action_id` is mandatory here.
 - Formatting covers bold, italic, strikethrough, links, lists, quotes and code.
 - Possible source error: the Home tab example promises an action per typed character but omits `dispatch_action` on the input block, which other input element pages require.

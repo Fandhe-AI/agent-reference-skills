@@ -27,7 +27,7 @@ Displays a remote file inside a message.
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Messages |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 
@@ -40,7 +40,7 @@ Displays a remote file inside a message.
 
 ## Notes
 
-- You cannot add this block to a surface directly. It appears when an app shares a remote file, and shows up when [retrieving messages](https://docs.slack.dev/messaging/retrieving-messages).
+- You cannot add this block to a surface directly. It appears when an app shares a remote file, and shows up when [retrieving messages](../messaging/retrieving-messages.md).
 - To attach remote files to messages, see [working with files](https://docs.slack.dev/messaging/working-with-files#remote).
 - Give an updated message a new `block_id`.
 

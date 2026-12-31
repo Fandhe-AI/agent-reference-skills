@@ -40,7 +40,7 @@ Using a file already in Slack instead of `image_url`:
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Modals, Messages, Home tabs |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 
@@ -60,4 +60,4 @@ Using a file already in Slack instead of `image_url`:
 ## Related
 
 - [Slack file object](./slack-file-object.md)
-- [Image element](https://docs.slack.dev/reference/block-kit/block-elements/image-element)
+- [Image element](./image-element.md)

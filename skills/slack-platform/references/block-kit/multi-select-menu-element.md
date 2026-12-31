@@ -96,10 +96,10 @@ Options Load URL response (HTTP 200, `application/json`):
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `multi_static_select` |
 | `action_id` | `string` | No | Max 255 | Identifies the selection; unique within the block |
-| `options` | `object[]` | If no `option_groups` | Max 100; text under 76 characters | [Option objects](https://docs.slack.dev/reference/block-kit/composition-objects/option-object); omit when using groups |
-| `option_groups` | `object[]` | No | Max 100 items | [Option groups](https://docs.slack.dev/reference/block-kit/composition-objects/option-group-object); omit when using `options` |
+| `options` | `object[]` | If no `option_groups` | Max 100; text under 76 characters | [Option objects](./option-object.md); omit when using groups |
+| `option_groups` | `object[]` | No | Max 100 items | [Option groups](./option-group-object.md); omit when using `options` |
 | `initial_options` | `object[]` | No | — | Must match listed options exactly |
-| `confirm` | `object` | No | — | [Confirmation dialog](https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object) before submitting choices |
+| `confirm` | `object` | No | — | [Confirmation dialog](./confirmation-dialog-object.md) before submitting choices |
 | `max_selected_items` | `integer` | No | Min 1 | Selection cap |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
@@ -144,7 +144,7 @@ Options Load URL response (HTTP 200, `application/json`):
 | `default_to_current_conversation` | `boolean` | No | Default: `false` | Preselects the conversation open when the modal launched, if any |
 | `confirm` | `object` | No | — | Confirmation dialog before submitting choices |
 | `max_selected_items` | `integer` | No | Min 1 | Selection cap |
-| `filter` | `object` | No | — | [Conversation filter](https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object) narrowing the list |
+| `filter` | `object` | No | — | [Conversation filter](./conversation-filter-object.md) narrowing the list |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -166,7 +166,7 @@ Options Load URL response (HTTP 200, `application/json`):
 
 ## Notes
 
-- Blocks: [section](https://docs.slack.dev/reference/block-kit/blocks/section-block), [actions](./actions-block.md), [input](https://docs.slack.dev/reference/block-kit/blocks/input-block). The app must [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
+- Blocks: [section](./section-block.md), [actions](./actions-block.md), [input](./input-block.md). The app must [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
 - The list filters as the user types.
 - User and conversation lists only contain what the current user can see in the active workspace. Conversations include DMs, MPIMs, private and public channels.
 - Possible source contradiction: the single `conversations_select` gives `initial_conversation` precedence, the reverse of the multi version.

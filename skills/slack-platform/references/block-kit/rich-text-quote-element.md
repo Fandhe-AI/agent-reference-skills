@@ -62,4 +62,4 @@ source: https://docs.slack.dev/reference/block-kit/block-elements/rich-text-quot
 ## Related
 
 - [Rich text section element](./rich-text-section-element.md)
-- [Rich text block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+- [Rich text block](./rich-text-block.md)

@@ -26,7 +26,7 @@ Renders standard Markdown (not Slack `mrkdwn`), aimed at LLM output from [apps u
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Modals, Messages, Home tabs |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 

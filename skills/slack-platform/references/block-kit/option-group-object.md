@@ -42,4 +42,4 @@ Labeled group of options in a select or multi-select menu.
 ## Related
 
 - [Option object](./option-object.md)
-- [Select menu element](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element)
+- [Select menu element](./select-menu-element.md)

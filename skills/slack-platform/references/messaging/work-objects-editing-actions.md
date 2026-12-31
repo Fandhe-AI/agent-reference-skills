@@ -87,7 +87,7 @@ Buttons (part of `entity_payload`):
 
 - Save sends `view_submission` with `view.type` `entity_detail`; values are in `view.state.values`, keyed by field name. Reply with `entity.presentDetails` using the `trigger_id`.
 - A string with `link` shows a second URL input: `block_id` `<field>.link`, `action_id` `<field>.link.input`. Select fields do not get it; the link stays unchanged.
-- `fetch_options_dynamically` sends a [`block_suggestion`](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element) request (`block_id` is the field name, `action_id` `<field>.input`); respond with `options`.
+- `fetch_options_dynamically` sends a [`block_suggestion`](../block-kit/select-menu-element.md) request (`block_id` is the field name, `action_id` `<field>.input`); respond with `options`.
 - Validation levels: client-side from `edit`; field errors in `ack` within 3 seconds; form errors via `entity.presentDetails` with `error.status` `edit_error` and `custom_message`.
 - Security: `entity_url` and `external_ref` are caller-supplied. Authorize the user against your own system before saving; marking a field editable is not authorization.
 - Buttons: up to two primary and five overflow, on the card and/or flexpane, may differ. Clicks send `block_actions`; `container.type` is `message_attachment` (unfurl) or `entity_detail` (flexpane) with `entity_url`, `external_ref`, `app_unfurl_url`, `message_ts`, `thread_ts`, `channel_id`.

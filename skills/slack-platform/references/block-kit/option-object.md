@@ -51,4 +51,4 @@ Overflow menu option that opens a URL:
 ## Related
 
 - [Option group object](./option-group-object.md)
-- [Overflow menu element](https://docs.slack.dev/reference/block-kit/block-elements/overflow-menu-element)
+- [Overflow menu element](./overflow-menu-element.md)

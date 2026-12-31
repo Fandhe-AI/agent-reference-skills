@@ -52,7 +52,7 @@ Row of small actions under a message, such as rating or deleting an [AI app](htt
 | Field | Type | Required | Limit | Description |
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `context_actions` |
-| `elements` | `object[]` | Yes | Max 5 items | [Feedback buttons](https://docs.slack.dev/reference/block-kit/block-elements/feedback-buttons-element) and [icon button](https://docs.slack.dev/reference/block-kit/block-elements/icon-button-element) elements |
+| `elements` | `object[]` | Yes | Max 5 items | [Feedback buttons](./feedback-buttons-element.md) and [icon button](./icon-button-element.md) elements |
 | `block_id` | `string` | No | Max 255 | Generated when omitted; identifies the source in interaction payloads |
 
 ## Notes

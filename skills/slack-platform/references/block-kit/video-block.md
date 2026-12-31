@@ -40,7 +40,7 @@ Embedded video player for messages, link unfurls, modals and the Home tab; apps 
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Modals, Messages, Home tabs |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 
@@ -56,7 +56,7 @@ Embedded video player for messages, link unfurls, modals and the Home tab; apps 
 | `title` | object | Yes | `plain_text` text object; max 199 |
 | `title_url` | string | Preferred | HTTPS, non-embeddable URL of the video |
 | `thumbnail_url` | string | Yes | Thumbnail image URL |
-| `video_url` | string | Yes | HTTPS embed URL matching one of the app's [unfurl domains](https://docs.slack.dev/messaging/unfurling-links-in-messages#configuring_domains) |
+| `video_url` | string | Yes | HTTPS embed URL matching one of the app's [unfurl domains](../messaging/unfurling-links.md) |
 
 ## Notes
 

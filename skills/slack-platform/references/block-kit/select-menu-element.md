@@ -98,10 +98,10 @@ Options Load URL response (HTTP 200, `application/json`):
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `static_select` |
 | `action_id` | `string` | No | Max 255 | Identifies the selection; unique within the block |
-| `options` | `object[]` | If no `option_groups` | Max 100 items | [Option objects](https://docs.slack.dev/reference/block-kit/composition-objects/option-object); omit when using groups |
-| `option_groups` | `object[]` | No | Max 100 items | [Option groups](https://docs.slack.dev/reference/block-kit/composition-objects/option-group-object); omit when using `options` |
+| `options` | `object[]` | If no `option_groups` | Max 100 items | [Option objects](./option-object.md); omit when using groups |
+| `option_groups` | `object[]` | No | Max 100 items | [Option groups](./option-group-object.md); omit when using `options` |
 | `initial_option` | `object` | No | — | Must match an option exactly |
-| `confirm` | `object` | No | — | [Confirmation dialog](https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object) after selecting |
+| `confirm` | `object` | No | — | [Confirmation dialog](./confirmation-dialog-object.md) after selecting |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -145,7 +145,7 @@ Options Load URL response (HTTP 200, `application/json`):
 | `default_to_current_conversation` | `boolean` | No | Default: `false` | Preselects the conversation open when the modal launched, if any |
 | `confirm` | `object` | No | — | Confirmation dialog after selecting |
 | `response_url_enabled` | `boolean` | No | — | Modal input blocks only; adds a `response_url` on submit |
-| `filter` | `object` | No | — | [Conversation filter](https://docs.slack.dev/reference/block-kit/composition-objects/conversation-filter-object) narrowing the list |
+| `filter` | `object` | No | — | [Conversation filter](./conversation-filter-object.md) narrowing the list |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -167,7 +167,7 @@ Options Load URL response (HTTP 200, `application/json`):
 
 ## Notes
 
-- Blocks: [section](https://docs.slack.dev/reference/block-kit/blocks/section-block), [actions](./actions-block.md), [input](https://docs.slack.dev/reference/block-kit/blocks/input-block). The app must [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
+- Blocks: [section](./section-block.md), [actions](./actions-block.md), [input](./input-block.md). The app must [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
 - Most types filter as the user types.
 - User and conversation lists only contain what the current user can see in the active workspace. Conversations include DMs, MPIMs, private and public channels.
 - With `response_url_enabled`, the selected conversation or channel is the target of [message responses](https://docs.slack.dev/interactivity/handling-user-interaction) through the URL in the [`view_submission` payload](https://docs.slack.dev/reference/interaction-payloads/view-interactions-payload).

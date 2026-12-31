@@ -43,7 +43,7 @@ Dialog shown by an element's `confirm` field; the action reaches the app only af
 ## Notes
 
 - `danger`: red background on desktop, red text on mobile. `primary`: green background on desktop, blue text on mobile. Use `danger` for destructive actions.
-- Works on elements with a `confirm` field, for example a [button](https://docs.slack.dev/reference/block-kit/block-elements/button-element) or [select menu](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element) (the dialog appears after an option is picked).
+- Works on elements with a `confirm` field, for example a [button](./button-element.md) or [select menu](./select-menu-element.md) (the dialog appears after an option is picked).
 
 ## Related
 

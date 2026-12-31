@@ -77,7 +77,7 @@ oauth_config:
 | `features.slash_commands[].should_escape` | boolean, default `false` | |
 | `features.slash_commands[].url` | `https` request URL, max 3000 | |
 | `features.slash_commands[].usage_hint` | max 1000 | |
-| `features.user_connections.is_enabled` | boolean; [standardized auth](https://docs.slack.dev/authentication/standardized-auth) | yes |
+| `features.user_connections.is_enabled` | boolean; [standardized auth](../auth/standardized-auth.md) | yes |
 | `features.user_connections.auth_hosts` | 1 to 25 hosts, each max 255 | yes |
 | `features.unfurl_domains` | max 5 domains, each max 255 | |
 | `features.workflow_steps` | legacy, deprecated; max 10 | |
@@ -104,7 +104,7 @@ oauth_config:
 - `agent_view` powers Agent messaging (conversations in the Messages tab); `assistant_view` is the older Chat/History experience. New apps can only use `agent_view`; existing `assistant_view` use is deprecated in [February 2027](https://docs.slack.dev/changelog/2026/08/20/agent-updates). Switching to `agent_view` is irreversible.
 - The bot username is derived from `display_name`: lowercased, characters outside `a-z 0-9 - _ .` replaced, cut to 21. A reserved result is rejected.
 - With `user_connections`, subscribe `bot_events` to both `user_connection` and `user_connection_status_requested`; modal clicks arrive at the interactivity Request URL or over Socket Mode. Provider `auth_url` and `disconnect_url` must be on an `auth_hosts` host or subdomain; bare TLDs and public suffixes like `co.uk` are rejected.
-- Unfurl domain requirements: [configuring domains](https://docs.slack.dev/messaging/unfurling-links-in-messages#configuring_domains).
+- Unfurl domain requirements: [configuring domains](../messaging/unfurling-links.md).
 
 ## Related
 

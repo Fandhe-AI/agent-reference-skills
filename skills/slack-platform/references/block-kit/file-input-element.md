@@ -50,7 +50,7 @@ Lets users upload files from a modal.
 
 ## Notes
 
-- Blocks: [input](https://docs.slack.dev/reference/block-kit/blocks/input-block).
+- Blocks: [input](./input-block.md).
 - Requires the [`files:read`](https://docs.slack.dev/reference/scopes/files.read) scope.
 - Maximum size is 100 MB per file.
 - `filetypes` is a convenience check only: validate the file type in your own app.

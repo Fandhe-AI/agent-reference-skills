@@ -43,7 +43,7 @@ Compact button showing an icon instead of a text label.
 | `text` | `object` | Yes | — | `plain_text` only |
 | `action_id` | `string` | No | Max 255 | Identifies the action; unique within the block |
 | `value` | `string` | No | Max 2000 | Returned in the interaction payload |
-| `confirm` | `object` | No | — | [Confirmation dialog](https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object) after click |
+| `confirm` | `object` | No | — | [Confirmation dialog](./confirmation-dialog-object.md) after click |
 | `accessibility_label` | `string` | No | Max 75 | Screen readers read it instead of `text` |
 | `visible_to_user_ids` | `string[]` | No | Default: all users | Only these users see the button |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -51,7 +51,7 @@ Compact button showing an icon instead of a text label.
 
 ## Notes
 
-- Blocks: [context actions](https://docs.slack.dev/reference/block-kit/blocks/context-actions-block).
+- Blocks: [context actions](./context-actions-block.md).
 
 ## Related
 

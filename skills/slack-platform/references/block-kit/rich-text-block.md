@@ -93,7 +93,7 @@ Inline elements inside a `rich_text_section`:
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Modals, Messages, Home tabs |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 
@@ -105,7 +105,7 @@ Inline elements inside a `rich_text_section`:
 
 ## Notes
 
-- The Slack composer produces this format, so messages typed by people arrive as `rich_text`. It is also the output of [`rich_text_input`](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element).
+- The Slack composer produces this format, so messages typed by people arrive as `rich_text`. It is also the output of [`rich_text_input`](./rich-text-input-element.md).
 - Text `style` keys in the examples: `bold`, `italic`, `strike`, `code`, `underline`. List examples also use `offset` and `border`.
 
 ## Related

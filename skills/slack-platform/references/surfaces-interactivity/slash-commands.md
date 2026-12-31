@@ -68,7 +68,7 @@ Errors are reported in a message while still returning HTTP 200:
 
 - Acknowledge within 3000 ms or the user gets `operation_timeout`. An empty 200 is valid; `{"response_type": "in_channel"}` echoes the user's command into the channel.
 - `response_type` defaults to `ephemeral`; with `in_channel` both the command and the reply are visible. State it explicitly.
-- Verify every request's signature ([verifying requests](https://docs.slack.dev/authentication/verifying-requests-from-slack)). Distributed apps also receive occasional `ssl_check=1` POSTs; just acknowledge them.
+- Verify every request's signature ([verifying requests](../auth/verifying-requests.md)). Distributed apps also receive occasional `ssl_check=1` POSTs; just acknowledge them.
 - Developer-created commands cannot be run in message threads (only built-in and Giphy commands can), and so not in split view.
 - Names are not namespaced; the most recently installed app wins a clash. Offer a `help` subcommand.
 - On Enterprise Grid with the app installed on several workspaces, users are asked which workspace to use when they run a command from a multi-workspace channel or a DM.

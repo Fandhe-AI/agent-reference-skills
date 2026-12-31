@@ -38,7 +38,7 @@ Single-line field for whole or decimal numbers, negatives included.
 | `initial_value` | `string` | No | — | Prefilled number |
 | `min_value` | `string` | No | ≤ `max_value` | Lower bound |
 | `max_value` | `string` | No | ≥ `min_value` | Upper bound |
-| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object) while typing |
+| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](./dispatch-action-configuration-object.md) while typing |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -46,7 +46,7 @@ Single-line field for whole or decimal numbers, negatives included.
 
 ## Notes
 
-- Blocks: [input](https://docs.slack.dev/reference/block-kit/blocks/input-block).
+- Blocks: [input](./input-block.md).
 - Numeric bounds and the initial value are passed as strings.
 - The app has to [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
 

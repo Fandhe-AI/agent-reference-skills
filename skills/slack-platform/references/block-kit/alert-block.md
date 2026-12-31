@@ -36,7 +36,7 @@ Short highlighted message, such as a warning or confirmation, for modals and Hom
 | Field | Type | Required | Limit / Default | Description |
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `alert` |
-| `text` | `object` | Yes | Max 200 characters | [Text object](https://docs.slack.dev/reference/block-kit/composition-objects/text-object), `plain_text` or `mrkdwn` |
+| `text` | `object` | Yes | Max 200 characters | [Text object](./text-object.md), `plain_text` or `mrkdwn` |
 | `level` | `string` | No | Default `default`; `default`, `info`, `warning`, `error`, `success` | Severity; controls color and icon |
 | `block_id` | `string` | No | — | Generated when omitted |
 

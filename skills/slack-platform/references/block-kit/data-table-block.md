@@ -4,7 +4,7 @@ source: https://docs.slack.dev/reference/block-kit/blocks/data-table-block
 
 # Data table block
 
-Rich table with pagination, sorting, filtering and interactive cells; use it instead of the [table block](https://docs.slack.dev/reference/block-kit/blocks/table-block) when users page through, sort or act on rows.
+Rich table with pagination, sorting, filtering and interactive cells; use it instead of the [table block](./table-block.md) when users page through, sort or act on rows.
 
 ## Signature / Usage
 
@@ -73,7 +73,7 @@ Rich table with pagination, sorting, filtering and interactive cells; use it ins
 | `caption` | `string` | Yes | — | Becomes the HTML `caption` element |
 | `row_header_column_index` | `integer` | No | Default `0` | 0-based column identifying each row for screen readers |
 
-Cell types (a `rich_text` cell takes the same `elements` as a [rich text block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block) and is not allowed in the header):
+Cell types (a `rich_text` cell takes the same `elements` as a [rich text block](./rich-text-block.md) and is not allowed in the header):
 
 | Cell `type` | Field | Type | Required | Description |
 | --- | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ Cell types (a `rich_text` cell takes the same `elements` as a [rich text block](
 | `raw_number` | `value` | number | Yes | Number used for sorting |
 | `raw_number` | `text` | string | Yes | Display string (e.g. formatted currency), at least 1 character |
 | `action_cell` | `type` | string | Yes | Always `action_cell` |
-| `action_cell` | `element` | object | Yes | [Button element](https://docs.slack.dev/reference/block-kit/block-elements/button-element) |
+| `action_cell` | `element` | object | Yes | [Button element](./button-element.md) |
 | `action_cell` | `fallback` | object | No | `raw_text` or `raw_number` cell for clients without action cell support |
 
 ## Notes
@@ -92,7 +92,7 @@ Cell types (a `rich_text` cell takes the same `elements` as a [rich text block](
 - Columns sort alphabetically, or numerically if every cell in the column is `raw_number`.
 - Button clicks send a [`block_actions` payload](https://docs.slack.dev/reference/interaction-payloads/block_actions-payload); encode the row in the button `value`.
 - Action cells are exclusive to data tables. Buttons are disabled in copies shared to another conversation.
-- Cells can also link out, and the table can open a [Work Object flexpane](https://docs.slack.dev/messaging/work-objects-overview#flexpane).
+- Cells can also link out, and the table can open a [Work Object flexpane](../messaging/work-objects-overview.md).
 
 ## Related
 

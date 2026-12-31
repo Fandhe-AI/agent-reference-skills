@@ -10,24 +10,59 @@ Arranges child blocks in a grid: up to 5 rows of 1 to 3 items each.
 
 ```json
 {
-  "type": "layout",
-  "label": "Deal summary for Borant Corp",
-  "rows": ["..."],
-  "fallback": [
-    {
-      "type": "section",
-      "text": {
-        "type": "mrkdwn",
-        "text": "*Deal summary for Borant Corp*\nStage: Negotiation · Amount: $125,000 · Close: 2026-10-15"
-      }
-    }
-  ]
-}
-```
-
-One row with a narrow, end-aligned item:
-
-```json
+    "blocks": [
+        {
+            "type": "layout",
+            "block_id": "deal_summary_layout",
+            "label": "Deal summary for Borant Corp",
+            "is_label_visible": true,
+            "rows": [
+                {
+                    "items": [
+                        {
+                            "block": {
+                                "type": "section",
+                                "text": {
+                                    "type": "mrkdwn",
+                                    "text": "*Stage*\nNegotiation"
+                                }
+                            }
+                        },
+                        {
+                            "block": {
+                                "type": "section",
+                                "text": {
+                                    "type": "mrkdwn",
+                                    "text": "*Amount*\n$125,000"
+                                }
+                            }
+                        },
+                        {
+                            "block": {
+                                "type": "section",
+                                "text": {
+                                    "type": "mrkdwn",
+                                    "text": "*Close*\n2026-08-15"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "items": [
+                        {
+                            "block": {
+                                "type": "section",
+                                "text": {
+                                    "type": "mrkdwn",
+                                    "text": "*Next Steps*\nSchedule sponsor meeting and finalize agreement"
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "items": [
                         {
                             "width": "narrow",
                             "horizontal_alignment": "end",
@@ -41,10 +76,38 @@ One row with a narrow, end-aligned item:
                                             "text": "View in Salesforce"
                                         },
                                         "style": "primary"
+                                    },
+                                    {
+                                        "type": "button",
+                                        "text": {
+                                            "type": "plain_text",
+                                            "text": "Update Stage"
+                                        },
+                                        "style": "danger"
                                     }
                                 ]
                             }
                         }
+                    ]
+                }
+            ]
+        }
+    ]
+}
+```
+
+(excerpt) `fallback`, a property of the layout block, for clients that cannot render layouts:
+
+```jsonc
+"fallback": [
+  {
+    "type": "section",
+    "text": {
+      "type": "mrkdwn",
+      "text": "*Deal summary for Borant Corp*\nStage: Negotiation · Amount: $125,000 · Close: 2026-10-15"
+    }
+  }
+]
 ```
 
 ## Options / Props
@@ -54,7 +117,7 @@ One row with a narrow, end-aligned item:
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Modals, Messages, Home tabs |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 

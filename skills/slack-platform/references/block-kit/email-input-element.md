@@ -43,7 +43,7 @@ Single-line field for an email address.
 | `type` | `string` | Yes | — | Always `email_text_input` |
 | `action_id` | `string` | No | Max 255 | Identifies the value in `view_submission`; unique within the block |
 | `initial_value` | `string` | No | — | Prefilled text |
-| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object) while typing |
+| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](./dispatch-action-configuration-object.md) while typing |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -51,7 +51,7 @@ Single-line field for an email address.
 
 ## Notes
 
-- Blocks: [input](https://docs.slack.dev/reference/block-kit/blocks/input-block).
+- Blocks: [input](./input-block.md).
 - Events during typing need `dispatch_action_config` (element) plus `dispatch_action` (input block).
 
 ## Related

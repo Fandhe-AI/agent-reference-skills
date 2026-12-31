@@ -32,14 +32,14 @@ Picks a date and a time of day together, returned as a UNIX timestamp in seconds
 | `type` | `string` | Yes | — | Always `datetimepicker` |
 | `action_id` | `string` | No | Max 255 | Identifies the value in `view_submission`; unique within the block |
 | `initial_date_time` | `integer` | No | 10 digits | Preselected UNIX timestamp in seconds |
-| `confirm` | `object` | No | — | [Confirmation dialog](https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object) after a time is chosen |
+| `confirm` | `object` | No | — | [Confirmation dialog](./confirmation-dialog-object.md) after a time is chosen |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
 | `disabled_reason` | `object` | No | `text` max 150 | `plain_text` tooltip; needs `disabled: true` |
 
 ## Notes
 
-- Blocks: [actions](./actions-block.md), [input](https://docs.slack.dev/reference/block-kit/blocks/input-block). Section blocks are not listed.
+- Blocks: [actions](./actions-block.md), [input](./input-block.md). Section blocks are not listed.
 - Desktop offers a calendar and a time dropdown, both typeable; mobile uses native pickers.
 - Slack displays the time in the viewer's time zone.
 

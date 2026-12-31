@@ -40,4 +40,4 @@ Link trigger URL (and optional input values) telling a workflow button which wor
 ## Related
 
 - [Workflow object](./workflow-object.md)
-- [Workflow button element](https://docs.slack.dev/reference/block-kit/block-elements/workflow-button-element)
+- [Workflow button element](./workflow-button-element.md)

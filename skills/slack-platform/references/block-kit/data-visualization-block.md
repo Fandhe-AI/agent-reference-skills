@@ -135,7 +135,7 @@ Nested objects:
 
 ## Notes
 
-- Limits per surface: 2 of these blocks in a message, 6 on an [App Home tab](https://docs.slack.dev/surfaces/app-home).
+- Limits per surface: 2 of these blocks in a message, 6 on an [App Home tab](../surfaces-interactivity/app-home.md).
 
 ## Related
 

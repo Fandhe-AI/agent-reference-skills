@@ -42,7 +42,7 @@ Small muted row of secondary information (author, time, location) made of text a
 | Field | Type | Required | Limit | Description |
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `context` |
-| `elements` | `object[]` | Yes | Max 10 items | [Image elements](https://docs.slack.dev/reference/block-kit/block-elements/image-element) and [text objects](https://docs.slack.dev/reference/block-kit/composition-objects/text-object), shown in array order |
+| `elements` | `object[]` | Yes | Max 10 items | [Image elements](./image-element.md) and [text objects](./text-object.md), shown in array order |
 | `block_id` | `string` | No | Max 255 | Generated when omitted; unique per message and iteration |
 
 ## Notes

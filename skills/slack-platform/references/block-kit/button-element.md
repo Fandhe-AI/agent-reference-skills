@@ -55,7 +55,7 @@ Sending a prompt to Slackbot:
 | `url` | `string` | No | Max 3000 | Opened in the user's browser on click |
 | `value` | `string` | No | Max 2000 | Returned in the interaction payload |
 | `style` | `string` | No | `primary`, `danger` | Green or red; omit for the default look |
-| `confirm` | `object` | No | — | [Confirmation dialog](https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object) after click |
+| `confirm` | `object` | No | — | [Confirmation dialog](./confirmation-dialog-object.md) after click |
 | `accessibility_label` | `string` | No | Max 75 | Screen readers read it instead of `text` |
 | `agent_prompt` | `string` | No | Max 4000 | Prompt sent to Slackbot on click |
 | `agent_prompt_display` | `string` | No | Default: `text` | Short form shown instead of `agent_prompt`, which it requires |
@@ -65,7 +65,7 @@ Sending a prompt to Slackbot:
 
 ## Notes
 
-- Blocks: [section](https://docs.slack.dev/reference/block-kit/blocks/section-block), [actions](./actions-block.md), [data table](https://docs.slack.dev/reference/block-kit/blocks/data-table-block).
+- Blocks: [section](./section-block.md), [actions](./actions-block.md), [data table](./data-table-block.md).
 - A `url` button still sends an interaction payload, which the app must acknowledge.
 - Use `primary` for one button per set, and `danger` (destructive actions) even more sparingly.
 - `agent_prompt` works for any app and needs Slackbot AI available to the user. Without it, a click only sends the payload.

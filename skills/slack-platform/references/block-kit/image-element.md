@@ -46,12 +46,12 @@ From a file uploaded to Slack (`url` or `id`):
 | `type` | `string` | Yes | — | Always `image` |
 | `alt_text` | `string` | Yes | — | Plain-text summary without markup |
 | `image_url` | `string` | If no `slack_file` | Max 3000 | Publicly hosted image URL |
-| `slack_file` | `object` | If no `image_url` | — | [Slack file object](https://docs.slack.dev/reference/block-kit/composition-objects/slack-file-object) |
+| `slack_file` | `object` | If no `image_url` | — | [Slack file object](./slack-file-object.md) |
 
 ## Notes
 
-- Blocks: [section](https://docs.slack.dev/reference/block-kit/blocks/section-block), [context](https://docs.slack.dev/reference/block-kit/blocks/context-block).
-- For a large standalone picture, use the [image block](https://docs.slack.dev/reference/block-kit/blocks/image-block).
+- Blocks: [section](./section-block.md), [context](./context-block.md).
+- For a large standalone picture, use the [image block](./image-block.md).
 
 ## Related
 

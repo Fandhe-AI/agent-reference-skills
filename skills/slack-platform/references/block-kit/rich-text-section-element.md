@@ -75,4 +75,4 @@ source: https://docs.slack.dev/reference/block-kit/block-elements/rich-text-sect
 - [Rich text list element](./rich-text-list-element.md)
 - [Rich text quote element](./rich-text-quote-element.md)
 - [Rich text preformatted element](./rich-text-preformatted-element.md)
-- [Rich text block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block)
+- [Rich text block](./rich-text-block.md)

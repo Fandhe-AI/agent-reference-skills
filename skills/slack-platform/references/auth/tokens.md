@@ -28,7 +28,7 @@ xoxp-111-222-333-<32-char secret>
 | Bot | `xoxb-` | The app's bot; not tied to a user, so it survives deactivation of the installer | Issued on install; individual scopes |
 | Workflow ("just in time") | `xwfp-` | Subset of bot tokens; no user-scope actions | Expires 15 minutes after issue, or when the function step succeeds or errors (whichever is first); cannot be refreshed; revoked immediately |
 | User | `xoxp-` | A workspace member; sees what that user sees, writes as that user | Issued to the installer and to users who authenticate the app |
-| Configuration | — | Per user and workspace (not per app); used only with [App Manifest APIs](https://docs.slack.dev/app-manifests) | **Your App Configuration Tokens** > **Generate Token** on the app settings page |
+| Configuration | — | Per user and workspace (not per app); used only with [App Manifest APIs](../app-management/app-manifests.md) | **Your App Configuration Tokens** > **Generate Token** on the app settings page |
 | App-level | `xapp-` (rotating: `xoxe.xapp-`) | The app across the whole organization, e.g. [`apps.event.authorizations.list`](https://docs.slack.dev/reference/methods/apps.event.authorizations.list) | Created with the app, shown under **Basic Information**; no expiry by default |
 | Service | — | Long-lived, non-rotatable user token for Slack CLI actions | Deno Slack SDK apps only; see [obtaining a service token](https://docs.slack.dev/tools/slack-cli/guides/authorizing-the-slack-cli) |
 

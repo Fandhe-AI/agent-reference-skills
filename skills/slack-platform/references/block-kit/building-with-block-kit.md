@@ -105,7 +105,7 @@ Rich text for a heading line plus a list, with a nested list made by a second li
 
 | Topic | Rule |
 | --- | --- |
-| Surfaces | [Messages](https://docs.slack.dev/messaging), [modals](https://docs.slack.dev/surfaces/modals), [Home tabs](https://docs.slack.dev/surfaces/app-home) |
+| Surfaces | [Messages](../messaging/messaging-overview.md), [modals](https://docs.slack.dev/surfaces/modals), [Home tabs](../surfaces-interactivity/app-home.md) |
 | Block limit | 50 per message; 100 per modal or Home tab |
 | Surface support | Some blocks work only on certain surfaces; check each block's page |
 

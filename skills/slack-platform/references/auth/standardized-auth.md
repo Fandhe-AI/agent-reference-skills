@@ -117,5 +117,5 @@ The provider `value` arrives in `actions[0].value`.
 ## Related
 
 - [Enterprise-managed authorization](./enterprise-managed-authorization.md)
-- [Auth provider block](https://docs.slack.dev/reference/block-kit/blocks/auth-provider-block)
+- [Auth provider block](../block-kit/auth-provider-block.md)
 - [App manifest reference](https://docs.slack.dev/reference/app-manifest)

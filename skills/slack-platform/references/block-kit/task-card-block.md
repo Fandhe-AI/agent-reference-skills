@@ -61,7 +61,7 @@ Shows one action of an app or agent (search, tool call) with a status icon, deta
 | `status` | string | Yes | `in_progress`, `complete`, `error` |
 | `details` | object | No | A single [rich text block](./rich-text-block.md) |
 | `output` | object | No | A single rich text block |
-| `sources` | object[] | No | [URL source elements](https://docs.slack.dev/reference/block-kit/block-elements/url-source-element) |
+| `sources` | object[] | No | [URL source elements](./url-source-element.md) |
 | `block_id` | string | No | Generated if omitted; max 255; unique per message and revision |
 | `icon` | object | No | [Slack icon object](./slack-icon-object.md) |
 | `hide_title` | boolean | No | Hide `title` so `details` is on top; `title` stays required |

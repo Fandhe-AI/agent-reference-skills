@@ -41,5 +41,5 @@ By URL:
 ## Related
 
 - [Image block](./image-block.md)
-- [Image element](https://docs.slack.dev/reference/block-kit/block-elements/image-element)
+- [Image element](./image-element.md)
 - [File object](https://docs.slack.dev/reference/objects/file-object)

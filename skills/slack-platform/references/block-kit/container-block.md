@@ -48,13 +48,13 @@ Wrapper that groups up to 10 child blocks under one title, with adjustable width
 | Field | Type | Required | Limit / Default | Description |
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `container` |
-| `title` | `object` | If no `rich_text_title` | Max 150 | `plain_text` [text object](https://docs.slack.dev/reference/block-kit/composition-objects/text-object) |
-| `rich_text_title` | `object` | If no `title` | — | [Rich text block](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block); wins over `title` when both are set |
+| `title` | `object` | If no `rich_text_title` | Max 150 | `plain_text` [text object](./text-object.md) |
+| `rich_text_title` | `object` | If no `title` | — | [Rich text block](./rich-text-block.md); wins over `title` when both are set |
 | `subtitle` | `object` | No | Max 150 | Text object, `plain_text` or `mrkdwn` |
 | `child_blocks` | `object[]` | Yes | Max 10 items | Contained blocks (supported types below) |
 | `block_id` | `string` | No | Max 255 | Generated when omitted; unique per message and iteration |
 | `width` | `string` | No | Default `standard`; `narrow`, `standard`, `wide`, `full` | `full` fills available space; the others are platform-defined widths |
-| `icon` | `object` | No | `image_url` 3000, `alt_text` 2000 | [Image element](https://docs.slack.dev/reference/block-kit/block-elements/image-element) beside the title |
+| `icon` | `object` | No | `image_url` 3000, `alt_text` 2000 | [Image element](./image-element.md) beside the title |
 | `is_collapsible` | `boolean` | No | Default `false` | Lets users collapse to the title only |
 | `default_collapsed` | `boolean` | No | Default `false` | Start collapsed; requires `is_collapsible: true` |
 | `has_header_divider` | `boolean` | No | Default `false` | Border under the header; only for non-collapsible containers |
@@ -71,4 +71,4 @@ Wrapper that groups up to 10 child blocks under one title, with adjustable width
 ## Related
 
 - [Blocks overview](./blocks.md)
-- [Layout block](https://docs.slack.dev/reference/block-kit/blocks/layout-block)
+- [Layout block](./layout-block.md)

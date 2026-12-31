@@ -28,13 +28,13 @@ Text used by blocks and elements, either literal (`plain_text`) or formatted (`m
 | Name | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `type` | string | Yes | — | `plain_text`, `mrkdwn` |
-| `text` | string | Yes | — | Length 1 to 3000; `mrkdwn` accepts the [formatting markup](https://docs.slack.dev/messaging/formatting-message-text) |
+| `text` | string | Yes | — | Length 1 to 3000; `mrkdwn` accepts the [formatting markup](../messaging/formatting-message-text.md) |
 | `emoji` | boolean | No | — | `plain_text` only: whether emojis are escaped into colon format |
 | `verbatim` | boolean | No | `false` | `mrkdwn` only: see below |
 
 ## Notes
 
-- `verbatim: false` auto-links URLs and conversation names and [parses some mentions](https://docs.slack.dev/messaging/formatting-message-text#automatic-parsing). With `true`, markdown and [manual parsing strings](https://docs.slack.dev/messaging/formatting-message-text#advanced) still apply, but plain content is left as is.
+- `verbatim: false` auto-links URLs and conversation names and [parses some mentions](../messaging/formatting-message-text.md). With `true`, markdown and [manual parsing strings](../messaging/formatting-message-text.md) still apply, but plain content is left as is.
 - Some fields accept only `plain_text`; check each field. Individual fields may set a shorter maximum length.
 
 ## Related

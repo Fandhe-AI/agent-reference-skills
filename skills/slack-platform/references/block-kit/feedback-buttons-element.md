@@ -66,7 +66,7 @@ Thumbs-up / thumbs-down pair for rating a reply.
 
 ## Notes
 
-- Blocks: [context actions](https://docs.slack.dev/reference/block-kit/blocks/context-actions-block).
+- Blocks: [context actions](./context-actions-block.md).
 - A click delivers a [`block_actions` payload](https://docs.slack.dev/reference/interaction-payloads/block_actions-payload) carrying the chosen button's `value`.
 
 ## Related

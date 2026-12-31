@@ -33,7 +33,7 @@ Groups up to 50 related tasks under one title to show a multi-step process.
 | Item | Value |
 | --- | --- |
 | Available in surfaces | Messages |
-| Compatible elements |   |
+| Compatible elements | — |
 
 ### Fields
 

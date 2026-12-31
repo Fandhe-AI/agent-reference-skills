@@ -65,7 +65,7 @@ Dispatching on Enter:
 | `multiline` | `boolean` | No | Default: `false` | `true` renders a textarea |
 | `min_length` | `integer` | No | 0 to 3000 | Shorter input is rejected with an error |
 | `max_length` | `integer` | No | 1 to 3000 | Longer input is rejected with an error |
-| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](https://docs.slack.dev/reference/block-kit/composition-objects/dispatch-action-configuration-object) while typing |
+| `dispatch_action_config` | `object` | No | — | [When to emit `block_actions`](./dispatch-action-configuration-object.md) while typing |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `placeholder` | `object` | No | `text` max 150 | `plain_text` hint |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -73,7 +73,7 @@ Dispatching on Enter:
 
 ## Notes
 
-- Blocks: [input](https://docs.slack.dev/reference/block-kit/blocks/input-block).
+- Blocks: [input](./input-block.md).
 - Events during typing need `dispatch_action_config` (element) plus `dispatch_action` (input block).
 
 ## Related

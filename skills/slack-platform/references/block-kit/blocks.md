@@ -60,17 +60,17 @@ Blocks go in a `blocks` array, in display order:
 | [Data visualization](./data-visualization-block.md) | Pie, bar, area and line charts |
 | [Divider](./divider-block.md) | Visual separator |
 | [File](./file-block.md) | Remote file information |
-| [Header](https://docs.slack.dev/reference/block-kit/blocks/header-block) | Larger text |
-| [Image](https://docs.slack.dev/reference/block-kit/blocks/image-block) | Image |
-| [Input](https://docs.slack.dev/reference/block-kit/blocks/input-block) | User input through elements |
-| [Layout](https://docs.slack.dev/reference/block-kit/blocks/layout-block) | Grid of rows and side-by-side items |
-| [Markdown](https://docs.slack.dev/reference/block-kit/blocks/markdown-block) | Formatted markdown |
-| [Plan](https://docs.slack.dev/reference/block-kit/blocks/plan-block) | Set of related tasks |
-| [Rich text](https://docs.slack.dev/reference/block-kit/blocks/rich-text-block) | Structured formatted text |
-| [Section](https://docs.slack.dev/reference/block-kit/blocks/section-block) | Text, optionally with elements |
-| [Table](https://docs.slack.dev/reference/block-kit/blocks/table-block) | Tabular data |
-| [Task card](https://docs.slack.dev/reference/block-kit/blocks/task-card-block) | One task representing one action |
-| [Video](https://docs.slack.dev/reference/block-kit/blocks/video-block) | Embedded video player |
+| [Header](./header-block.md) | Larger text |
+| [Image](./image-block.md) | Image |
+| [Input](./input-block.md) | User input through elements |
+| [Layout](./layout-block.md) | Grid of rows and side-by-side items |
+| [Markdown](./markdown-block.md) | Formatted markdown |
+| [Plan](./plan-block.md) | Set of related tasks |
+| [Rich text](./rich-text-block.md) | Structured formatted text |
+| [Section](./section-block.md) | Text, optionally with elements |
+| [Table](./table-block.md) | Tabular data |
+| [Task card](./task-card-block.md) | One task representing one action |
+| [Video](./video-block.md) | Embedded video player |
 
 ## Related
 

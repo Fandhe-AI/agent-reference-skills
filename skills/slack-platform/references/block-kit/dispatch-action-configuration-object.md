@@ -52,6 +52,6 @@ Chooses when a plain-text or rich text input sends a `block_actions` payload.
 
 ## Related
 
-- [Plain-text input element](https://docs.slack.dev/reference/block-kit/block-elements/plain-text-input-element)
-- [Rich text input element](https://docs.slack.dev/reference/block-kit/block-elements/rich-text-input-element)
+- [Plain-text input element](./plain-text-input-element.md)
+- [Rich text input element](./rich-text-input-element.md)
 - [block_actions payload](https://docs.slack.dev/reference/interaction-payloads/block_actions-payload)

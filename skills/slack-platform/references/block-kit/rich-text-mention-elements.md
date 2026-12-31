@@ -268,5 +268,5 @@ Inline elements that mention or point to users, groups, channels, teams, message
 
 - [Inline elements](./rich-text-inline-elements.md)
 - [Rich text section element](./rich-text-section-element.md)
-- [Work Objects overview](https://docs.slack.dev/messaging/work-objects-overview)
+- [Work Objects overview](../messaging/work-objects-overview.md)
 - [Usergroup object](https://docs.slack.dev/reference/objects/usergroup-object)

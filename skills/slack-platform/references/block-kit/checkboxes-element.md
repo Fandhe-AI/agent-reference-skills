@@ -59,9 +59,9 @@ Lets users tick any number of up to 10 options.
 | --- | --- | --- | --- | --- |
 | `type` | `string` | Yes | — | Always `checkboxes` |
 | `action_id` | `string` | No | Max 255 | Identifies the change; unique within the block |
-| `options` | `object[]` | Yes | Max 10 items | [Option objects](https://docs.slack.dev/reference/block-kit/composition-objects/option-object) |
+| `options` | `object[]` | Yes | Max 10 items | [Option objects](./option-object.md) |
 | `initial_options` | `object[]` | No | — | Pre-checked entries; must match items in `options` exactly |
-| `confirm` | `object` | No | — | [Confirmation dialog](https://docs.slack.dev/reference/block-kit/composition-objects/confirmation-dialog-object) after clicking a box |
+| `confirm` | `object` | No | — | [Confirmation dialog](./confirmation-dialog-object.md) after clicking a box |
 | `focus_on_load` | `boolean` | No | Default: `false` | Auto focus in a view; one element only |
 | `visible_to_user_ids` | `string[]` | No | Default: all users | Only these users see the element |
 | `disabled` | `boolean` | No | Default: `false` | Blocks interaction |
@@ -69,7 +69,7 @@ Lets users tick any number of up to 10 options.
 
 ## Notes
 
-- Blocks: [section](https://docs.slack.dev/reference/block-kit/blocks/section-block), [actions](./actions-block.md), [input](https://docs.slack.dev/reference/block-kit/blocks/input-block).
+- Blocks: [section](./section-block.md), [actions](./actions-block.md), [input](./input-block.md).
 - Outside input blocks, checking or clearing a box sends an interaction payload.
 - Option `text` can be `mrkdwn`, and an option may carry a `description` shown under it.
 
