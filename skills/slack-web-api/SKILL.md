@@ -1,0 +1,90 @@
+---
+name: slack-web-api
+description: >
+  Slack Web API のメソッド・イベント・OAuth scope 仕様リファレンス。chat.postMessage、conversations.*、users.*、
+  files.*、views.*、admin.*、Events API、Socket Mode、rate limit（Tier / Retry-After）、cursor pagination、エラーコード。
+  HTTP 署名検証、url_verification、chat.startStream、オブジェクト型、block_actions / view_submission payload。
+  認可・Block Kit は slack-platform、SDK・CLI は slack-bolt。
+user-invocable: false
+---
+
+# slack-web-api
+
+Slack Web API — メソッド・イベント・OAuth scope・エラーコードの仕様と、HTTP で呼び出す・受け取るための基礎をまとめたリファレンス。
+ページネーション、レート制限、Events API、Socket Mode、オブジェクト型、interaction payload を含む。
+
+収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
+一次情報は各ページの `source`（frontmatter）が指す公式ページ。
+
+投入状況: 分割 PR で順次追加中。`events`・`methods`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+
+## ディレクトリ構成
+
+```text
+skills/slack-web-api/
+  SKILL.md
+  references/
+    basics/            # 13 ページ
+      README.md
+      web-api.md
+      pagination.md
+      rate-limits.md
+      common-errors.md
+      events-api.md
+      http-request-urls.md
+      socket-mode.md
+      conversations-and-slack-connect.md
+      real-time-search-api.md
+      user-presence-and-status.md
+      calls-api.md
+      postman.md
+      slack-status-api.md
+    scopes/            # 133 scope を 4 ページに分類
+      README.md
+      admin.md
+      conversations-messaging.md
+      users-team.md
+      other.md
+    objects-types/     # 19 ページ
+      README.md
+      conversation-object.md
+      user-object.md
+      file-object.md
+      block_actions-payload.md
+      view-interactions-payload.md
+      ...
+```
+
+## 探索手順
+
+1. メソッド名が分かっているときは `references/methods/<family>/<method>.md` を直接開く（`methods` は後続 PR で投入）
+   - `<method>` はメソッド名の全体（`chat/chat.postMessage.md`）
+   - `<family>` は名前の最初の `.` より前（`chat.postMessage` → `chat/`）。`admin.*` だけは 2 番目の `.` より前（`admin.conversations.archive` → `admin.conversations/`）
+   - 大文字小文字は公式名のまま（`slackLists`、`admin.inviteRequests`）
+   - 取り違えやすい例: `users.conversations` は `users/`、`agents.conversations.*` は `agents/`、`slackbot/` と `admin.slackbot/` は別
+2. メソッド名が分からないときは `references/methods/README.md` で family を選び、その `README.md` で目的のメソッドを特定する（`methods` は後続 PR で投入）
+3. イベントは `references/events/`。ファイル名はイベント名（`message.channels.md` のようにドットもそのまま）。message の subtype は `message-subtypes-*.md`（`events` は後続 PR で投入）
+4. scope は `references/scopes/`。1 scope 1 ファイルではないため、[references/scopes/README.md](references/scopes/README.md) で scope 名を探してから該当ページを読む
+5. エラーはメソッドページの「Method-specific errors」（節が無いページもある）を読み、全メソッド共通のエラーは `references/basics/common-errors.md` を読む
+6. それ以外は下記マッピング表でカテゴリを選び、`README.md` で目的のページを特定して Read する
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+| --- | --- | --- |
+| リクエスト形式・認証ヘッダー・レスポンス形式を知りたい | basics | [references/basics/README.md](references/basics/README.md) |
+| cursor pagination・rate limit（HTTP 429 / `Retry-After`）を扱いたい | basics | [references/basics/README.md](references/basics/README.md) |
+| Events API・HTTP request URL・Socket Mode の受信方式を知りたい | basics | [references/basics/README.md](references/basics/README.md) |
+| Slack Connect・Real-time Search API・Calls API・Status API を使いたい | basics | [references/basics/README.md](references/basics/README.md) |
+| scope の説明と、その scope で使えるメソッド・イベントを調べたい | scopes | [references/scopes/README.md](references/scopes/README.md) |
+| `chat:write` や `users:read.email` が Bot / User のどちらのトークンで使えるか知りたい | scopes | [references/scopes/README.md](references/scopes/README.md) |
+| conversation / user / file オブジェクトのフィールドを知りたい | objects-types | [references/objects-types/README.md](references/objects-types/README.md) |
+| `block_actions` / `view_submission` / shortcut の interaction payload を解析したい | objects-types | [references/objects-types/README.md](references/objects-types/README.md) |
+
+## 他スキルとの使い分け
+
+| スキル | 担当 |
+| --- | --- |
+| `slack-web-api`（本スキル） | メソッド・イベント・scope・エラーの仕様と HTTP の基礎 |
+| `slack-platform` | 認可・メッセージ設計・Block Kit・UI・AI agent・アプリ管理・Enterprise |
+| `slack-bolt` | SDK（Bolt JS / Python / Java、Node / Python / Deno SDK）と Slack CLI・GitHub Action |
