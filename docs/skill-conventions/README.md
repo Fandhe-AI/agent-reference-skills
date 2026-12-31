@@ -18,4 +18,5 @@ SKILL.md が 30KB を超えるときの補助ファイル（スキル直下の `
 | [cloudflare-opencode.md](./cloudflare-opencode.md) | `cloudflare-*` / `opencode-*` | ファミリーの分割・波ごとの収録範囲 |
 | [firebase.md](./firebase.md) | `firebase-*` | 4 スキルの担当範囲・pin・原文との照合の手順 |
 | [gcp.md](./gcp.md) | `gcp-*` | 収録範囲・生成器の規則・pin・再生成ラウンドの経緯 |
+| [slack.md](./slack.md) | `slack-*` | 3 スキルの担当範囲・転記の範囲（説明は書き直し）・取得と生成・照合 |
 | [aws.md](./aws.md) | `aws-*` | 収録範囲・`description` の規則・pin |
