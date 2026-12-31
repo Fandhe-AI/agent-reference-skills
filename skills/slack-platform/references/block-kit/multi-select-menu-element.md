@@ -166,7 +166,7 @@ Options Load URL response (HTTP 200, `application/json`):
 
 ## Notes
 
-- Blocks: [section](./section-block.md), [actions](./actions-block.md), [input](./input-block.md). The app must [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
+- Blocks: [section](./section-block.md), [actions](./actions-block.md), [input](./input-block.md). The app must [handle the interaction](../surfaces-interactivity/user-interaction.md).
 - The list filters as the user types.
 - User and conversation lists only contain what the current user can see in the active workspace. Conversations include DMs, MPIMs, private and public channels.
 - Possible source contradiction: the single `conversations_select` gives `initial_conversation` precedence, the reverse of the multi version.

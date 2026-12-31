@@ -77,4 +77,4 @@ Lets users tick any number of up to 10 options.
 
 - [Radio button group](./radio-button-group-element.md)
 - [Multi-select menu](./multi-select-menu-element.md)
-- [Handling user interaction](https://docs.slack.dev/interactivity/handling-user-interaction)
+- [Handling user interaction](../surfaces-interactivity/user-interaction.md)

@@ -56,7 +56,7 @@ Cite sources with link formatting inline and list them in a context block at the
 ## Notes
 
 - Workspace guests cannot access apps that have the Agents feature enabled. Guard against prompt injection ([security](../auth/security-best-practices.md)).
-- Split view messaging is detected like a DM. The legacy flow used `assistant_thread_started`; see [migrating](https://docs.slack.dev/ai/migrating-to-agent-messaging).
+- Split view messaging is detected like a DM. The legacy flow used `assistant_thread_started`; see [migrating](../ai-agents/migrating-to-agent-messaging.md).
 - Slash commands cannot be invoked in message threads, so they are not supported in the split view container (see [slash commands](./slash-commands.md)).
 - Messaging: avoid `@channel`, `@here` and `@everyone` without the installer's permission, do not default to `#general`, offer digests, DM only when the user wrote first, is the sole beneficiary, or the content is confidential.
 - Localize with `conversations.info` or `users.info` and `include_locale: true`, or the `locale` in `user_change` events. Use the conversation locale for channel content. Slash command and message action pre-configured text and the app display name cannot be localized.
@@ -67,4 +67,4 @@ Cite sources with link formatting inline and list them in a context block at the
 
 - [Choosing a surface](./surfaces.md)
 - [Modals](./modals.md)
-- [Developing agents](https://docs.slack.dev/ai/developing-agents)
+- [Developing agents](../ai-agents/developing-agents.md)

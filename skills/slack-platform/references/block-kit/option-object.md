@@ -46,7 +46,7 @@ Overflow menu option that opens a URL:
 
 ## Notes
 
-- With `url`, the app still gets an [interaction payload](https://docs.slack.dev/interactivity/handling-user-interaction#payloads) and must [acknowledge it](https://docs.slack.dev/interactivity/handling-user-interaction#acknowledgment_response).
+- With `url`, the app still gets an [interaction payload](../surfaces-interactivity/user-interaction.md) and must [acknowledge it](../surfaces-interactivity/user-interaction.md).
 
 ## Related
 

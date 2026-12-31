@@ -37,7 +37,7 @@ slack://app?team={TEAM_ID}&id={APP_ID}&tab=home
 
 ## Notes
 
-- Most surfaces are built with [Block Kit](https://docs.slack.dev/block-kit); canvases use [markdown](../messaging/formatting-message-text.md).
+- Most surfaces are built with [Block Kit](../block-kit/building-with-block-kit.md); canvases use [markdown](../messaging/formatting-message-text.md).
 - App Home is not available to apps built with the Deno Slack SDK or to workflows.
 - Do not use messages for multi-field forms, modals for passive reading, App Home for shared team content, or lists for unstructured content. Keep the split view pane focused; move complex flows to modals or App Home.
 - A Slack app can be created with the [Slack CLI](https://docs.slack.dev/tools/slack-cli) or [app settings](https://api.slack.com/apps). Bolt (JavaScript, Python, Java) is the recommended framework. Appending `.md` to a docs URL returns its markdown.

@@ -10,15 +10,19 @@ Read history with `conversations.history` and threads with `conversations.replie
 
 Fetch one message by `ts`:
 
+Adapted (not in the official docs): `latest` replaces `oldest`, and the returned `ts` is checked.
+
 ```py
     result = client.conversations_history(
         channel=conversation_id,
         inclusive=True,
-        oldest="1610144875.000600",
+        latest="1610144875.000600",
         limit=1
     )
 
-    message = result["messages"][0]
+    messages = result["messages"]
+    if messages and messages[0]["ts"] == "1610144875.000600":
+        message = messages[0]
 ```
 
 Trimmed `conversations.replies` response showing a single reply (the full `messages` array starts with the parent, followed by replies):
@@ -59,6 +63,7 @@ Trimmed `conversations.replies` response showing a single reply (the full `messa
 
 ## Notes
 
+- Corrected from the official docs: `conversations.history` returns the newest messages first, so `oldest` with `limit=1` yields the latest message of the channel; the [method page](https://docs.slack.dev/reference/methods/conversations.history) fetches one message with `latest`, `inclusive` and `limit=1`. If that message is gone, an older one comes back, hence the `ts` check.
 - A `ts` looks like a Unix timestamp but is a message ID, unique within its conversation.
 - Retrieved messages add fields such as `user` or `bot_id` to the publishing payload shape.
 - A parent keeps `thread_ts` even after all replies are deleted.

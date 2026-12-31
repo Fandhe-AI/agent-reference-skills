@@ -41,7 +41,7 @@ Adapted (not in the official docs): the token variable is quoted.
 | --- | --- | --- | --- |
 | `conversations.history` / `conversations.replies` | Tier 3 | Tier 1, max 15 messages per request (installs after May 29, 2025) | Tier 3 |
 | [Real-time Search API](https://docs.slack.dev/apis/web-api/real-time-search-api) | Available | Not available | Available |
-| [Slack MCP server](https://docs.slack.dev/ai/slack-mcp-server) | Available | Not available | Available |
+| [Slack MCP server](../ai-agents/mcp-server.md) | Available | Not available | Available |
 
 | Type | Definition |
 | --- | --- |
@@ -57,8 +57,8 @@ Adapted (not in the official docs): the token variable is quoted.
 ## Notes
 
 - Corrected from the official docs: the source workflow expands the service token unquoted.
-- A single-workspace app gets one token from **Install App to Workspace**. Installing elsewhere, or acting for other users, needs [OAuth 2.0](https://docs.slack.dev/authentication/installing-with-oauth).
-- A distributed app may be installed in an [Enterprise org](https://docs.slack.dev/enterprise/developing-for-enterprise-orgs).
+- A single-workspace app gets one token from **Install App to Workspace**. Installing elsewhere, or acting for other users, needs [OAuth 2.0](../auth/oauth-installation.md).
+- A distributed app may be installed in an [Enterprise org](../admin-enterprise/enterprise-orgs.md).
 - Distributed apps need SSL on OAuth redirect URLs, interaction request URLs (components, shortcuts, slash commands), options load URLs and Events API URLs.
 - Workspaces may restrict installs to admins or to Marketplace apps, or require approval; request only necessary permissions.
 - Commercial apps should be submitted to the Marketplace; unlisted distribution suits pilots.

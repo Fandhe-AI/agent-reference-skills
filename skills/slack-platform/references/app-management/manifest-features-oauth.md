@@ -52,7 +52,7 @@ oauth_config:
 | `features.bot_user` | object | |
 | `features.bot_user.display_name` | string, max 80 | yes |
 | `features.bot_user.always_online` | boolean | |
-| `features.code_channels` | [code channels](https://docs.slack.dev/ai/slack-code) object | |
+| `features.code_channels` | [code channels](../ai-agents/slack-code-overview.md) object | |
 | `features.code_channels.enabled` | boolean; enables `app_mention` delivery and `agents.conversations.*` | |
 | `features.code_channels.slash_command_url` | `https` URL for runtime-registered commands, max 3000; unneeded for Socket Mode or hosted apps | |
 | `features.code_channels.suppress_mention_ephemeral` | boolean, default `true`; app receives mentions directly | |

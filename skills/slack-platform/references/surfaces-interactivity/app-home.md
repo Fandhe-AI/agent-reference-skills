@@ -72,7 +72,7 @@ The `app_home_opened` event payload:
 - Interactive components can be published without interactivity enabled, but clicking them only shows an error icon; see [handling interactions](./user-interaction.md).
 - Store each user's ID and customizations so the tab can be updated from external events.
 - Tasks tab: apps using `assistant_view` do not show it. Set it with `features.app_home.agent_tasks_enabled` (omitted means on; removing it turns the tab back on). Slack CLI v4.14.0 or later supports the field. Turning it off pauses all existing tasks for all users; Marketplace apps need review for that change.
-- Newly created AI-enabled apps can only use the Agent messaging experience ([migration](https://docs.slack.dev/ai/migrating-to-agent-messaging)).
+- Newly created AI-enabled apps can only use the Agent messaging experience ([migration](../ai-agents/migrating-to-agent-messaging.md)).
 - The source's `views.publish` walkthrough names the argument `views`; its own examples use `view`. Its permission steps also write `im.history` for the `im:history` scope, and one bullet calls the message response URL `request_url`.
 
 ## Related

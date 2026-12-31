@@ -113,7 +113,7 @@ Tables of typed columns and item rows that apps can create, edit, share and expo
 - A List is a file (ID starts `F`, owned by the token's user); column IDs start `Col`, item IDs `Rec`.
 - Items carry `id`, `list_id`, `date_created`, `fields`, and sometimes `archived`, `parent_record_id`, `saved` / `saved_fields` reminders (`state`: `in_progress`, `completed`, `archived`).
 - `slackLists.items.list` paginates with `response_metadata.next_cursor`; `include_list: true` returns the schema, and a `view_id` from `list_metadata.views` applies that view's order and filters.
-- Agents can also use the [Slack MCP server](https://docs.slack.dev/ai/slack-mcp-server), whose tools address columns by name or key.
+- Agents can also use the [Slack MCP server](../ai-agents/mcp-server.md), whose tools address columns by name or key.
 
 ## Related
 

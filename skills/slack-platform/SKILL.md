@@ -15,7 +15,7 @@ Slack アプリの設計と構築のリファレンス。認可、メッセー�
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`admin-enterprise`・`ai-agents`・`legacy-changelog`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+投入状況: 分割 PR で順次追加中。`legacy-changelog`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
 
 ## ディレクトリ構成
 
@@ -61,6 +61,16 @@ skills/slack-platform/
       slash-commands.md
       workflows.md
       ...
+    ai-agents/                 # 27 ページ
+      README.md
+      agent-overview.md
+      developing-agents.md
+      agent-responses.md
+      agent-sessions.md
+      mcp-server.md
+      mcp-client.md
+      slack-code-overview.md
+      ...
     app-management/            # 12 ページ
       README.md
       quickstart.md
@@ -68,6 +78,14 @@ skills/slack-platform/
       distribution.md
       marketplace-guidelines.md
       govslack.md
+      ...
+    admin-enterprise/          # 20 ページ
+      README.md
+      organization-ready-apps.md
+      audit-logs-api.md
+      scim-api.md
+      legal-holds-api.md
+      enterprise-search.md
       ...
 ```
 
@@ -100,6 +118,13 @@ skills/slack-platform/
 | ホームタブ（App Home）を公開する | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
 | スラッシュコマンド・shortcut・ack と `response_url` / `trigger_id` の扱い | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
 | Canvas・List・deep link・Workflow Builder の custom step・UI 設計指針 | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
+| AI エージェントを作る・応答のストリーミング・session とステータス | ai-agents | [references/ai-agents/README.md](references/ai-agents/README.md) |
+| MCP（Slack MCP server への接続・Slackbot の MCP client・MCP Apps） | ai-agents | [references/ai-agents/README.md](references/ai-agents/README.md) |
+| Slack Code（code channel）・Agentforce や外部 agent 連携・agent の governance | ai-agents | [references/ai-agents/README.md](references/ai-agents/README.md) |
+| Enterprise org 対応アプリ・org 全体インストール・管理者向け API | admin-enterprise | [references/admin-enterprise/README.md](references/admin-enterprise/README.md) |
+| 監査ログ（Audit Logs API）・anomalous event・Legal Holds | admin-enterprise | [references/admin-enterprise/README.md](references/admin-enterprise/README.md) |
+| SCIM でのユーザー・グループのプロビジョニング | admin-enterprise | [references/admin-enterprise/README.md](references/admin-enterprise/README.md) |
+| Enterprise Search アプリを作る | admin-enterprise | [references/admin-enterprise/README.md](references/admin-enterprise/README.md) |
 
 ## 他スキルとの使い分け
 

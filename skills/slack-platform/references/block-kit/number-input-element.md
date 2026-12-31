@@ -48,7 +48,7 @@ Single-line field for whole or decimal numbers, negatives included.
 
 - Blocks: [input](./input-block.md).
 - Numeric bounds and the initial value are passed as strings.
-- The app has to [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
+- The app has to [handle the interaction](../surfaces-interactivity/user-interaction.md).
 
 ## Related
 

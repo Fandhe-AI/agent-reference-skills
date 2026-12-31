@@ -60,7 +60,7 @@ Gathers user input through a single element, with a label above and an optional 
 
 ## Notes
 
-- Mostly used in modals: values arrive with the view submission. See [gathering input](https://docs.slack.dev/surfaces/modals#gathering_input) and the [Home tab](../surfaces-interactivity/app-home.md).
+- Mostly used in modals: values arrive with the view submission. See [gathering input](../surfaces-interactivity/modals.md) and the [Home tab](../surfaces-interactivity/app-home.md).
 - `dispatch_action: true` with a [`file_input`](./file-input-element.md) element raises an unsupported type error.
 
 ## Related

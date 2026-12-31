@@ -4,7 +4,7 @@ source: https://docs.slack.dev/reference/block-kit/blocks/context-actions-block
 
 # Context actions block
 
-Row of small actions under a message, such as rating or deleting an [AI app](https://docs.slack.dev/ai) response.
+Row of small actions under a message, such as rating or deleting an [AI app](../ai-agents/agent-overview.md) response.
 
 ## Signature / Usage
 
@@ -63,4 +63,4 @@ Row of small actions under a message, such as rating or deleting an [AI app](htt
 ## Related
 
 - [Actions block](./actions-block.md)
-- [Handling user interaction](https://docs.slack.dev/interactivity/handling-user-interaction)
+- [Handling user interaction](../surfaces-interactivity/user-interaction.md)

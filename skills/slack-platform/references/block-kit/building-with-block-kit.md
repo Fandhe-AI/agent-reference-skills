@@ -105,7 +105,7 @@ Rich text for a heading line plus a list, with a nested list made by a second li
 
 | Topic | Rule |
 | --- | --- |
-| Surfaces | [Messages](../messaging/messaging-overview.md), [modals](https://docs.slack.dev/surfaces/modals), [Home tabs](../surfaces-interactivity/app-home.md) |
+| Surfaces | [Messages](../messaging/messaging-overview.md), [modals](../surfaces-interactivity/modals.md), [Home tabs](../surfaces-interactivity/app-home.md) |
 | Block limit | 50 per message; 100 per modal or Home tab |
 | Surface support | Some blocks work only on certain surfaces; check each block's page |
 
@@ -144,10 +144,10 @@ Other blocks: [actions](./actions-block.md), [alert](./alert-block.md), [auth pr
 
 ## Notes
 
-- Interactive elements send requests that the app must [handle and respond to](https://docs.slack.dev/interactivity/handling-user-interaction).
+- Interactive elements send requests that the app must [handle and respond to](../surfaces-interactivity/user-interaction.md).
 - Accessibility: screen readers read a message's top-level `text`, not its `blocks`. Either put all needed content in `text`, or omit `text` and let Slack try to build it from supported blocks.
 - A `block_id` is generated when you don't set one; set it on blocks you need to reference later.
-- Agent UIs: use rich text for generated output, container to group, alert for warnings or errors, carousel for multiple results, data visualization for charts, task card for action items, and [streaming messages](https://docs.slack.dev/reference/methods/chat.startstream) for long-running work. See [agent sessions](https://docs.slack.dev/ai/agent-sessions), [code channels](https://docs.slack.dev/ai/slack-code/code-channel-properties) and [developing agents](https://docs.slack.dev/ai/developing-agents).
+- Agent UIs: use rich text for generated output, container to group, alert for warnings or errors, carousel for multiple results, data visualization for charts, task card for action items, and [streaming messages](https://docs.slack.dev/reference/methods/chat.startstream) for long-running work. See [agent sessions](../ai-agents/agent-sessions.md), [code channels](../ai-agents/slack-code-properties.md) and [developing agents](../ai-agents/developing-agents.md).
 - Preview and edit layouts in [Block Kit Builder](https://api.slack.com/tools/block-kit-builder).
 - In a `context` block, text elements can be only `mrkdwn` or `plain_text`, not rich text. A header's text is `plain_text` only.
 - The rich text guide lists `user_group` among section element types, while the rich text block examples use `usergroup`; this is a likely error in the guide.
@@ -155,6 +155,6 @@ Other blocks: [actions](./actions-block.md), [alert](./alert-block.md), [auth pr
 ## Related
 
 - [Rich text block](./rich-text-block.md)
-- [Designing with Block Kit](https://docs.slack.dev/concepts/designing-with-block-kit)
+- [Designing with Block Kit](../surfaces-interactivity/design-guidelines.md)
 - [Block elements](https://docs.slack.dev/reference/block-kit/block-elements)
-- [View objects](https://docs.slack.dev/reference/views)
+- [View objects](../surfaces-interactivity/views.md)
