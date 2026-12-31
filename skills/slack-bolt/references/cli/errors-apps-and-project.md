@@ -106,7 +106,7 @@ slack app link
 | `subdir_not_found` | Subdirectory not in template | — |
 | `template_path_not_found` | No template at path | — |
 | `sample_create_error` | Sample app not created | — |
-| `untrusted_source` | Unknown or untrusted author | `--force`, or `trust_unknown_sources: true` in `config.json` |
+| `untrusted_source` | Unknown or untrusted author | Stop and review the author, the repository and its code, including `.slack/hooks.json`; continue with `--force` only if you trust them |
 | `experiment_required` | Needs an experiment enabled | — |
 | `missing_experiment` | Experiment not toggled on | — |
 | `mismatched_flags` | Flags conflict | — |
@@ -138,6 +138,10 @@ slack app link
 | `invalid_field_name` | Field names: `a-z0-9_`, 1-64 chars | — |
 | `too_many_fields` | Too many feedback fields | Send fewer |
 | `survey_config_not_found` | Survey config missing | — |
+
+## Notes
+
+- `untrusted_source` guards against running someone else's template code and hooks. The official remediation also offers `trust_unknown_sources: true` in `config.json`; that turns the warning off for every later source, so leave it unset.
 
 ## Related
 
