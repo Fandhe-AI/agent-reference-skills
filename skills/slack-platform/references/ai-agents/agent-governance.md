@@ -71,9 +71,9 @@ Human-in-the-loop controls:
 
 ## Notes
 
-- Admins: document models used, data sent and retained; log channels accessed, actions, requester and model; use the [Audit Logs API](https://docs.slack.dev/admins/audit-logs-api) for admin changes; make capabilities modular so they can start narrow.
+- Admins: document models used, data sent and retained; log channels accessed, actions, requester and model; use the [Audit Logs API](../admin-enterprise/audit-logs-api.md) for admin changes; make capabilities modular so they can start narrow.
 - Compliance: define fallbacks, set timeouts and retries, rate-limit and monitor usage, cite sources, test consistency, show business value.
-- Search scopes raise privacy questions. Consider [optional scopes](https://docs.slack.dev/authentication/installing-with-oauth#optional-scopes); for secure workspaces (for example FedRAMP), either install only there or block apps with any `search:read.*` scope.
+- Search scopes raise privacy questions. Consider [optional scopes](../auth/oauth-installation.md); for secure workspaces (for example FedRAMP), either install only there or block apps with any `search:read.*` scope.
 - On validation failure, send a fixed local fallback message, never raw model output.
 - Require approval before the agent creates, sends or deletes anything; offer undo and re-run paths; use least-privilege scopes, widened only by explicit user or admin action.
 - Make clear it is an agent, never pose as a human.

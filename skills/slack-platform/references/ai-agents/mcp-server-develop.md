@@ -84,7 +84,7 @@ npm start
 
 - Each LLM provider formats MCP server entries differently; check its documentation.
 - Corrected from the official docs: the Anthropic snippet is omitted. It names `claude-sonnet-4-20250514`, a retired model, passes no token for the Slack server and calls a beta API without a beta flag.
-- The sample manifest uses `assistant_view` and assistant thread events. For the current agent surface see [agent development](https://docs.slack.dev/ai/developing-agents).
+- The sample manifest uses `assistant_view` and assistant thread events. For the current agent surface see [agent development](./developing-agents.md).
 - The sample's user scopes include `canvases:write` but not `canvases:read`, although the scope table lists both for canvas create/update.
 
 ## Related

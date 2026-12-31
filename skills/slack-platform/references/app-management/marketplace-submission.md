@@ -55,7 +55,7 @@ Update notifications (**Published App Settings** > **Notify Admins of This Relea
 - Publishing never notifies anyone. Requests roll out gradually and admins see only new permissions.
 - Approval does not change the install: someone must reinstall through your direct install URL. The approving admin is messaged, then the installer after a day (immediately if the admin cannot reinstall). No message if only user scopes were added: each user must reauthorize.
 - Keep working with old permissions, check scopes and handle `missing_scope`; make the direct install URL request every bot scope; save tokens and scopes on reinstall.
-- Upgrading a classic app (umbrella `bot` scope) to granular permissions is irreversible; switch to [OAuth v2](https://docs.slack.dev/authentication/installing-with-oauth) and request the minimum scopes; users must reinstall.
+- Upgrading a classic app (umbrella `bot` scope) to granular permissions is irreversible; switch to [OAuth v2](../auth/oauth-installation.md) and request the minimum scopes; users must reinstall.
 - Legacy scopes named by the review guide also include `read`, `post`, `client`.
 
 ## Related

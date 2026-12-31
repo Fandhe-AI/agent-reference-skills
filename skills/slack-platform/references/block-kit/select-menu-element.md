@@ -167,10 +167,10 @@ Options Load URL response (HTTP 200, `application/json`):
 
 ## Notes
 
-- Blocks: [section](./section-block.md), [actions](./actions-block.md), [input](./input-block.md). The app must [handle the interaction](https://docs.slack.dev/interactivity/handling-user-interaction).
+- Blocks: [section](./section-block.md), [actions](./actions-block.md), [input](./input-block.md). The app must [handle the interaction](../surfaces-interactivity/user-interaction.md).
 - Most types filter as the user types.
 - User and conversation lists only contain what the current user can see in the active workspace. Conversations include DMs, MPIMs, private and public channels.
-- With `response_url_enabled`, the selected conversation or channel is the target of [message responses](https://docs.slack.dev/interactivity/handling-user-interaction) through the URL in the [`view_submission` payload](https://docs.slack.dev/reference/interaction-payloads/view-interactions-payload).
+- With `response_url_enabled`, the selected conversation or channel is the target of [message responses](../surfaces-interactivity/user-interaction.md) through the URL in the [`view_submission` payload](https://docs.slack.dev/reference/interaction-payloads/view-interactions-payload).
 - Possible source contradiction: here `initial_conversation` takes precedence, while the multi-select page says `initial_conversations` is ignored when `default_to_current_conversation` is set.
 
 ### Search input default change (`static_select`)

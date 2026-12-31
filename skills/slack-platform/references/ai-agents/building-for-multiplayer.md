@@ -36,7 +36,7 @@ Take the requester from `event.user`, not from `authorizations` or message text:
 | One-to-one DM | Messages tab on, `message.im` with `im:history` |
 | On mention in channel (agent must be a member) | `app_mentions:read`, `app_mention` event |
 | Ambient listening | Bot `message` events for the conversation types supported |
-| Project channel | [Code channels](https://docs.slack.dev/ai/slack-code); close when done |
+| Project channel | [Code channels](./slack-code-overview.md); close when done |
 
 ## Notes
 
@@ -78,4 +78,4 @@ Take the requester from `event.user`, not from `authorizations` or message text:
 
 - [Agent sessions](./agent-sessions.md)
 - [Governance and trust](./agent-governance.md)
-- [Agent design](https://docs.slack.dev/concepts/agent-design)
+- [Agent design](../surfaces-interactivity/design-guidelines.md)

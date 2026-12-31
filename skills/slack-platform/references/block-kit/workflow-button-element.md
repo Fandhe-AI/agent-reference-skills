@@ -62,4 +62,4 @@ Button that runs a workflow's link trigger from a message.
 ## Related
 
 - [Button](./button-element.md)
-- [Workflows](https://docs.slack.dev/workflows)
+- [Workflows](../surfaces-interactivity/workflows.md)

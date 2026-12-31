@@ -41,7 +41,7 @@ Flow:
 1. Compose blocks with interactive elements (an `actions` block, or a `section` `accessory`).
 2. Publish like any other message.
 3. Receive an HTTP POST at the app's Request URL; parse the `payload` parameter as JSON and keep `channel.id` and `response_url`.
-4. Send the required [acknowledgment](https://docs.slack.dev/interactivity/handling-user-interaction) in the same request, then optionally reply with a message, modal or asynchronous response.
+4. Send the required [acknowledgment](../surfaces-interactivity/user-interaction.md) in the same request, then optionally reply with a message, modal or asynchronous response.
 
 ## Notes
 

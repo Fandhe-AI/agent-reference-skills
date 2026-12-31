@@ -76,4 +76,4 @@ Sending a prompt to Slackbot:
 - [Workflow button](./workflow-button-element.md)
 - [Icon button](./icon-button-element.md)
 - [Overflow menu](./overflow-menu-element.md)
-- [Handling user interaction](https://docs.slack.dev/interactivity/handling-user-interaction)
+- [Handling user interaction](../surfaces-interactivity/user-interaction.md)

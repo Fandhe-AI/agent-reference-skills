@@ -65,4 +65,4 @@ Row of interactive elements (buttons, select menus, date pickers and so on) for 
 ## Related
 
 - [Context actions block](./context-actions-block.md)
-- [Handling user interaction](https://docs.slack.dev/interactivity/handling-user-interaction)
+- [Handling user interaction](../surfaces-interactivity/user-interaction.md)

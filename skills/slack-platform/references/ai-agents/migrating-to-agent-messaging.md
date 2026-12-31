@@ -67,4 +67,4 @@ POST /api/agents.sessions.rename
 
 - [Agent sessions](./agent-sessions.md)
 - [Developing an agent](./developing-agents.md)
-- [App manifest reference](https://docs.slack.dev/reference/app-manifest#features)
+- [App manifest reference](../app-management/manifest-features-oauth.md)

@@ -69,7 +69,7 @@ Fields only:
 | --- | --- | --- | --- |
 | `type` | string | Yes | Always `section` |
 | `text` | object | If no `fields` | [Text object](./text-object.md), preferred over `fields`; length 1 to 3000 |
-| `block_id` | string | No | Generated if omitted; max 255. Identifies the source in [interaction payloads](https://docs.slack.dev/interactivity/handling-user-interaction#payloads); unique per message and revision |
+| `block_id` | string | No | Generated if omitted; max 255. Identifies the source in [interaction payloads](../surfaces-interactivity/user-interaction.md); unique per message and revision |
 | `fields` | object[] | If no `text` | Text objects shown compactly in 2 columns; max 10 items, each text up to 2000 |
 | `accessory` | object | No | A compatible [block element](https://docs.slack.dev/reference/block-kit/block-elements) |
 | `expand` | boolean | No | Always show the full text; otherwise it may collapse behind **See more**. Useful for AI apps posting long messages |

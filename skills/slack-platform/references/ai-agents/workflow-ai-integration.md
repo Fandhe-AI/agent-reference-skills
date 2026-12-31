@@ -80,7 +80,7 @@ app.function("code_assist", async ({ client, inputs, logger, complete, fail }) =
 | Step | Action |
 | --- | --- |
 | 1 | Create a Slack app or agent |
-| 2 | Add a [custom function](https://docs.slack.dev/workflows/workflow-steps) with the AI logic (manifest definition plus handler) |
+| 2 | Add a [custom function](../surfaces-interactivity/workflows.md) with the AI logic (manifest definition plus handler) |
 | 3 | Deploy or run the app so the step becomes available |
 | 4 | Users add the step in Workflow Builder by searching for it |
 

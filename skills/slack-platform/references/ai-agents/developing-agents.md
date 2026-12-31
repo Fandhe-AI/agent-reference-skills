@@ -92,7 +92,7 @@ The `context` object carried by context events:
 ## Notes
 
 - Some AI features need a paid plan even though the settings appear on every plan; the Developer Program offers a free sandbox.
-- On first contact, send a welcome with a call to action, using an [interactive element](https://docs.slack.dev/messaging/creating-interactive-messages) or link for sign-in, account connection, terms or code of conduct.
+- On first contact, send a welcome with a call to action, using an [interactive element](../messaging/interactive-messages.md) or link for sign-in, account connection, terms or code of conduct.
 - Reply directly or in thread with `thread_ts`. Setting `processing` on a thread opens it, so only do that if you will reply there. `thread_ts` also identifies stored thread state.
 - `agents.sessions.setStatus` has no custom loading messages. Bolt `setStatus` with `loading_messages` wraps the legacy `assistant.threads.setStatus`, which still works through the [compatibility bridge](./migrating-to-agent-messaging.md).
 - With `app_context_changed` subscribed, `message.im` carries `app_context` and `app_home_opened` carries it as `context`. With no entities, `app_context_changed` sends `"context": {}` and the other two omit it. The `agent_view` manifest feature must be enabled.

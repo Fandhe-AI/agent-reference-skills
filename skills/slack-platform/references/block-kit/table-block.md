@@ -61,7 +61,7 @@ Rows and columns in a message, modal, or Home tab; the first row is the header.
 | Name | Type | Required | Description |
 | --- | --- | --- | --- |
 | `type` | string | Yes | Always `table` |
-| `block_id` | string | No | Generated if omitted; max 255. Identifies the source in [interaction payloads](https://docs.slack.dev/interactivity/handling-user-interaction#payloads); unique per message and revision |
+| `block_id` | string | No | Generated if omitted; max 255. Identifies the source in [interaction payloads](../surfaces-interactivity/user-interaction.md); unique per message and revision |
 | `rows` | object[][] | Yes | Max 100 rows, each up to 20 cells |
 | `column_settings` | object[] | No | One entry per column in order, `{}` keeps defaults; max 20 |
 

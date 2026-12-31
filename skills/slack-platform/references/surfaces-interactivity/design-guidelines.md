@@ -67,4 +67,4 @@ Cite sources with link formatting inline and list them in a context block at the
 
 - [Choosing a surface](./surfaces.md)
 - [Modals](./modals.md)
-- [Developing agents](https://docs.slack.dev/ai/developing-agents)
+- [Developing agents](../ai-agents/developing-agents.md)

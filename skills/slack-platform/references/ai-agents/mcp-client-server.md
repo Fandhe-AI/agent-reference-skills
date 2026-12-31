@@ -43,20 +43,13 @@ Signature check in a Bolt for JavaScript custom route (imports from `@slack/bolt
         await transport.handleRequest(req, res, body);
 ```
 
-Inside the tool handler, then fetch the bot token for the installation:
+Inside the tool handler, read the caller:
 
 ```javascript
       const slack = /** @type {any} */ (_meta?.slack);
 ```
 
-```javascript
-        const installation = await installationStore.fetchInstallation({
-          teamId: slack.team_id,
-          userId: slack.user_id,
-          enterpriseId: slack.enterprise_id || undefined,
-          isEnterpriseInstall: !!slack.enterprise_id,
-        });
-```
+Then load the bot token from your installation store. Look up the workspace installation by `team_id` or the org installation by `enterprise_id`, according to the `is_enterprise_install` value you stored from the OAuth response.
 
 A `tools/call` request from a standalone workspace:
 
@@ -101,6 +94,7 @@ A `tools/call` request from a standalone workspace:
 
 ## Notes
 
+- Omitted: the source's `fetchInstallation` call, which sets `isEnterpriseInstall` whenever `enterprise_id` is present. A workspace inside an Enterprise org also has an `enterprise_id`, so an app installed on that workspace alone would not find its token.
 - Always verify `X-Slack-Signature` before trusting `_meta.slack`; anyone reaching the endpoint can forge it. Slack signs requests for every auth type, including no auth, and attaches `_meta.slack` for all of them, so its presence proves nothing.
 - The doc says to handle a `null` `team_id`, but its sample tool rejects calls without `team_id`, which excludes unresolved org users.
 - Full examples: [JavaScript](https://github.com/slack-samples/bolt-js-examples/tree/main/ai/slackbot-mcp-client) and [Python](https://github.com/slack-samples/bolt-python-examples/tree/main/ai/slackbot-mcp-client). Python uses `SignatureVerifier.is_valid_request` in ASGI middleware around the MCP app.

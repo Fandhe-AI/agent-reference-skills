@@ -29,8 +29,8 @@ https://docs.slack.dev/quickstart → https://docs.slack.dev/quickstart.md
 | --- | --- |
 | Build an agent in Slack | [Developing an agent](./developing-agents.md) |
 | Give Slackbot instructions for a task | Slackbot skills (below) |
-| Give Slackbot tools from your MCP server | [Slackbot MCP Client](https://docs.slack.dev/ai/slackbot-mcp-client) |
-| Let an AI app act on Slack over MCP | [Slack MCP server](https://docs.slack.dev/ai/slack-mcp-server) |
+| Give Slackbot tools from your MCP server | [Slackbot MCP Client](./mcp-client.md) |
+| Let an AI app act on Slack over MCP | [Slack MCP server](./mcp-server.md) |
 | Use AI inside Workflow Builder | [Workflow AI integration](./workflow-ai-integration.md) |
 | Extend Agentforce with Slack actions | [Agentforce Slack actions](./agentforce-slack-actions.md) |
 
@@ -59,13 +59,13 @@ Slackbot skill lifecycle through the Web API (these run in Slackbot and are not 
 - A published skill is not enabled for others until it is in their library, and the canvas must already be shared with them.
 - Skill set members only receive skills they can view, so share both the set and the skill canvases. Sharing a set in a channel also shares the viewable skills, including later additions, except in Slack Connect channels.
 - `admin.slackbot.skills.*` methods need a user token from an org-level install; workspace-level installs cannot get the admin skills scopes.
-- Distribution: keep the app [undistributed](https://docs.slack.dev/app-management/distribution) for company-specific or private-system use; submit to the Slack Marketplace when the problem is general, you can support external customers and meet the [Marketplace requirements](https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements).
+- Distribution: keep the app [undistributed](../app-management/distribution.md) for company-specific or private-system use; submit to the Slack Marketplace when the problem is general, you can support external customers and meet the [Marketplace requirements](../app-management/marketplace-guidelines.md).
 - Bulk docs for retrieval pipelines: `llms-full.txt`, plus `llms-full-platform.txt`, `-js`, `-python`, `-java` and `-deno` variants. The full page index is `https://docs.slack.dev/llms-sitemap.md`.
 - The `slack docs` command of the Slack CLI searches the API docs from a terminal.
 - When prompting an AI tool, name the framework or SDK and the exact API method, share the manifest or scopes, and link the `.md` page.
 
 ## Related
 
-- [Agent design](https://docs.slack.dev/concepts/agent-design)
+- [Agent design](../surfaces-interactivity/design-guidelines.md)
 - [Agent prompt library](./prompt-library.md)
 - [AI-assisted development](https://docs.slack.dev/ai/build-with-ai)

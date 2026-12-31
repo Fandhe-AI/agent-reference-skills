@@ -4,7 +4,7 @@ source: https://docs.slack.dev/reference/block-kit/blocks/markdown-block
 
 # Markdown block
 
-Renders standard Markdown (not Slack `mrkdwn`), aimed at LLM output from [apps using AI features](https://docs.slack.dev/ai).
+Renders standard Markdown (not Slack `mrkdwn`), aimed at LLM output from [apps using AI features](../ai-agents/agent-overview.md).
 
 ## Signature / Usage
 

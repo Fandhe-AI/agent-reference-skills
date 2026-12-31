@@ -82,11 +82,11 @@ Tier values: Tier 2 = 20+ per minute, Tier 3 = 50+ per minute, Tier 4 = 100+ per
 
 - Workspace admins approve and manage MCP client integrations.
 - If the app restricts allowed IP ranges, MCP requests from other addresses are rejected; allowlist the MCP client's addresses.
-- Audit MCP activity through the [audit logs](https://docs.slack.dev/reference/audit-logs-api/methods-actions-reference). Be cautious when combining several MCP servers, since connected clients gain access to Slack data.
+- Audit MCP activity through the [audit logs](../admin-enterprise/audit-actions-integrations.md). Be cautious when combining several MCP servers, since connected clients gain access to Slack data.
 - Salesforce tools require the user to have connected Salesforce to Slack. They act as that user, never edit Salesforce records (creating a record channel does link it), and send returned data to the connected MCP client.
 - Turning Salesforce tools off: disconnecting Salesforce (user or org admin), uninstalling the client's app (removes all MCP access), turning off Salesforce channels for an object type (this only stops channel creation for that type), or restricting the channel scopes under app approval.
 - Slackbot can also act as an MCP client for your own server; see [Slackbot MCP client](./mcp-client.md). MCP splits into host, client (one-to-one with a server) and server.
-- Other AI integration routes: [workflow steps with AI](https://docs.slack.dev/ai/workflow-ai-integration) for Workflow Builder, and Agentforce agents with [custom Slack actions](./agentforce-slack-actions.md).
+- Other AI integration routes: [workflow steps with AI](./workflow-ai-integration.md) for Workflow Builder, and Agentforce agents with [custom Slack actions](./agentforce-slack-actions.md).
 - To query Slack data through an API without an AI client, use the [Real-time Search API](https://docs.slack.dev/apis/web-api/real-time-search-api).
 
 ## Related
