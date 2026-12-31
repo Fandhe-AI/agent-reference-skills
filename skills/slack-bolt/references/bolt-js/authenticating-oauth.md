@@ -108,7 +108,7 @@ App options:
 - Org-wide installs need Bolt 3.0.0+ and **Org Level Apps** enabled. They arrive with `isEnterpriseInstall: true` and `team: undefined`.
 - Installing an org-wide app from admin pages sends no `state`; that case needs `stateVerification: false`. It removes CSRF protection from the install flow and is not recommended otherwise.
 - Custom receivers get no OAuth support; use `@slack/oauth` directly.
-- Extra scopes need a new install URL: instantiate `ExpressReceiver` as `receiver` and call `receiver.installer.generateInstallUrl()`.
+- Extra scopes need a new install URL: instantiate `ExpressReceiver` as `receiver` and call `receiver.installer.generateInstallUrl()`. That call only returns a URL: it does not set the browser cookie that the callback compares with `state` by default ([SDK source](https://github.com/slackapi/node-slack-sdk/blob/main/packages/oauth/src/install-provider.ts)), so set that cookie in your own route or send users through the built-in install path.
 - Sign in with Slack is not built in; use `@slack/web-api` (OpenID Connect).
 - One source example passes `stateVerification: 'true'` as a string although the option is a boolean.
 

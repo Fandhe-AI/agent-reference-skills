@@ -86,7 +86,7 @@ const app = new App({
 ## Notes
 
 - The `chat:write` bot scope is enough to post messages in channels the app belongs to.
-- Message events: `message.channels` (public), `message.groups` (private), `message.im` (DMs), `message.mpim` (group DMs). Reinstall the app after adding them.
+- Message events: `message.channels` (public), `message.groups` (private), `message.im` (DMs), `message.mpim` (group DMs). They need the bot scopes `channels:history`, `groups:history`, `im:history` and `mpim:history`, in that order. Reinstall the app after adding them.
 - Keep tokens and the signing secret in environment variables, never in version control.
 - Local HTTP development needs a tunnel such as ngrok.
 - A button only reaches `app.action()` when its `action_id` matches. The full source sample sends it with `say({ blocks, text })`, where `text` is the notification and accessibility fallback.

@@ -63,7 +63,7 @@ if __name__ == "__main__":
 | --- | --- |
 | Scope to post messages | `chat:write` |
 | HTTP Request URL path | `/slack/events` (events, shortcuts, interactivity) |
-| Message events to subscribe | `message.channels`, `message.groups`, `message.im`, `message.mpim` |
+| Message events to subscribe | `message.channels`, `message.groups`, `message.im`, `message.mpim`; they need `channels:history`, `groups:history`, `im:history` and `mpim:history` respectively, and a reinstall |
 | Interactivity | Enabled by default with Socket Mode; HTTP needs a Request URL under **Interactivity & Shortcuts** |
 
 ## Notes

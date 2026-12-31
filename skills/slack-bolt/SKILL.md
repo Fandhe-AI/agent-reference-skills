@@ -15,7 +15,7 @@ Slack アプリを実装するための SDK とツールのリファレンス。
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`cli`・`deno-sdk`・`github-action`・`java`・`node-sdk`・`python-sdk`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+投入状況: 分割 PR で順次追加中。`cli`・`deno-sdk`・`github-action`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
 
 ## ディレクトリ構成
 
@@ -43,16 +43,44 @@ skills/slack-bolt/
       oauth.md
       agents.md
       ...
+    java/                      # 25 ページ（Bolt for Java と低レベル client）
+      README.md
+      sdk-modules-and-setup.md
+      getting-started.md
+      app-basics.md
+      web-frameworks.md
+      app-distribution.md
+      web-api-basics.md
+      client-configuration.md
+      ...
+    node-sdk/                  # 13 ページ
+      README.md
+      getting-started.md
+      web-api.md
+      web-api-transport.md
+      webhook.md
+      oauth.md
+      socket-mode.md
+      ...
+    python-sdk/                # 17 ページ
+      README.md
+      installation.md
+      web-client-messages.md
+      web-client-async-and-rate-limits.md
+      webhook-client.md
+      oauth.md
+      socket-mode.md
+      ...
 ```
 
 ## 探索手順
 
-1. 先に言語・SDK でカテゴリを決める。JavaScript / TypeScript は `bolt-js` か `node-sdk`、Python は `bolt-python` か `python-sdk`、JVM（Java / Kotlin など）は `java`、Slack-hosted の workflow app（TypeScript）は `deno-sdk`。CLI は `cli`、GitHub Actions は `github-action`（`cli`・`deno-sdk`・`github-action`・`java`・`node-sdk`・`python-sdk` は後続 PR で投入）
+1. 先に言語・SDK でカテゴリを決める。JavaScript / TypeScript は `bolt-js` か `node-sdk`、Python は `bolt-python` か `python-sdk`、JVM（Java / Kotlin など）は `java`、Slack-hosted の workflow app（TypeScript）は `deno-sdk`。CLI は `cli`、GitHub Actions は `github-action`（`cli`・`deno-sdk`・`github-action` は後続 PR で投入）
 2. Bolt と低レベル SDK は用途で選ぶ
-   - イベント・slash command・interactivity を listener で受けるアプリは Bolt（`bolt-js` / `bolt-python` / `java` の Bolt 系ページ）（`java` は後続 PR で投入）
-   - Web API の呼び出し、webhook 投稿、OAuth や Socket Mode の client 単体利用は `node-sdk` / `python-sdk` / `java` の client 系ページ。SCIM と Audit Logs の client は `python-sdk` か `java`（`java`・`node-sdk`・`python-sdk` は後続 PR で投入）
-   - `java` は Bolt と低レベル client の両方を 1 カテゴリに収録する（`java` は後続 PR で投入）
-   - `node-sdk` の `@slack/events-api` と `@slack/interactive-messages` は EOL。Node での HTTP 受信は `bolt-js` を確認する（`node-sdk` は後続 PR で投入）
+   - イベント・slash command・interactivity を listener で受けるアプリは Bolt（`bolt-js` / `bolt-python` / `java` の Bolt 系ページ）
+   - Web API の呼び出し、webhook 投稿、OAuth や Socket Mode の client 単体利用は `node-sdk` / `python-sdk` / `java` の client 系ページ。SCIM と Audit Logs の client は `python-sdk` か `java`
+   - `java` は Bolt と低レベル client の両方を 1 カテゴリに収録する
+   - `node-sdk` の `@slack/events-api` と `@slack/interactive-messages` は EOL。Node での HTTP 受信は `bolt-js` を確認する
 3. 下記マッピング表で目的の行を探し、`references/<category>/README.md` の索引でページを特定して Read する
 4. CLI のエラーコードは `references/cli/` の `errors-*.md` を見る。ログイン・承認・team・sandbox 系は `errors-auth-and-access.md`、app・manifest・project・hook・server 系は `errors-apps-and-project.md`、trigger・datastore・channel・upload 系は `errors-triggers-and-platform.md`（`cli` は後続 PR で投入）
 5. `slack run` / `slack deploy` のコマンド仕様は `references/cli/platform.md`、Deno アプリでの開発とデプロイの流れは `references/deno-sdk/` の `local-development.md` / `deployment.md`（`cli`・`deno-sdk` は後続 PR で投入）
@@ -69,6 +97,14 @@ skills/slack-bolt/
 | Bolt for Python の listener 引数・interactivity・モーダル | bolt-python | [references/bolt-python/README.md](references/bolt-python/README.md) |
 | Bolt for Python の OAuth・Socket Mode・HTTP adapter・async | bolt-python | [references/bolt-python/README.md](references/bolt-python/README.md) |
 | FaaS 向けの lazy listener・custom step・agent 機能（Python） | bolt-python | [references/bolt-python/README.md](references/bolt-python/README.md) |
+| Bolt for Java の listener・middleware・Web フレームワーク統合 | java | [references/java/README.md](references/java/README.md) |
+| Bolt for Java のアプリ配布（OAuth）・custom step・AI apps | java | [references/java/README.md](references/java/README.md) |
+| Java の API client（MethodsClient・rate limit・webhook・SCIM・Audit Logs） | java | [references/java/README.md](references/java/README.md) |
+| `@slack/web-api` の `WebClient`・retry・ファイルアップロード | node-sdk | [references/node-sdk/README.md](references/node-sdk/README.md) |
+| `@slack/webhook`・`@slack/oauth`・`@slack/socket-mode` の単体利用 | node-sdk | [references/node-sdk/README.md](references/node-sdk/README.md) |
+| `slack_sdk` の `WebClient` / `AsyncWebClient`・ストリーミング・ファイル | python-sdk | [references/python-sdk/README.md](references/python-sdk/README.md) |
+| Python の webhook・OAuth・Socket Mode・SCIM・Audit Logs client | python-sdk | [references/python-sdk/README.md](references/python-sdk/README.md) |
+| `slackclient` からの移行 | python-sdk | [references/python-sdk/README.md](references/python-sdk/README.md) |
 
 ## 他スキルとの使い分け
 
