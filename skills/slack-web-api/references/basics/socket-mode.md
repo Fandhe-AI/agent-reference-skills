@@ -135,4 +135,4 @@ Acknowledgement with a response payload (modal update):
 
 - [Events API](./events-api.md)
 - [HTTP request URLs](./http-request-urls.md)
-- [`apps.connections.open`](https://docs.slack.dev/reference/methods/apps.connections.open)
+- [`apps.connections.open`](../methods/apps/apps.connections.open.md)

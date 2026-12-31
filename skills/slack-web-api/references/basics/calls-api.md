@@ -76,4 +76,4 @@ A `users` entry identified by your own ID, for participant methods:
 
 - [Web API basics](./web-api.md)
 - [Events API](./events-api.md)
-- [`calls.add`](https://docs.slack.dev/reference/methods/calls.add)
+- [`calls.add`](../methods/calls/calls.add.md)

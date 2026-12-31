@@ -25,8 +25,8 @@ Search messages, files, channels and users on behalf of a user without copying S
 
 | Method | Purpose |
 | --- | --- |
-| [`assistant.search.context`](https://docs.slack.dev/reference/methods/assistant.search.context) | Run a search |
-| [`assistant.search.info`](https://docs.slack.dev/reference/methods/assistant.search.info) | Search capabilities of a team, including semantic search |
+| [`assistant.search.context`](../methods/assistant/assistant.search.context.md) | Run a search |
+| [`assistant.search.info`](../methods/assistant/assistant.search.info.md) | Search capabilities of a team, including semantic search |
 
 | Scope | Grants | Token types |
 | --- | --- | --- |
@@ -56,9 +56,9 @@ Search messages, files, channels and users on behalf of a user without copying S
 - Called from a public channel: public channel results only. From a private channel or MPDM: that conversation plus public channels of the same workspace. From a Slack Connect channel: only that channel.
 - Changing `sort` to `timestamp` changes which messages match, not just their order.
 - Keyword mode drops weak matches, non-text files, and Google Drive links when the Drive app is missing. Strip formatting from the query.
-- `OR` works in both modes. With semantic search, natural language can express user, channel, date, file type and keyword filters, but explicit [search filters](https://docs.slack.dev/reference/methods/assistant.search.context) are more reliable.
+- `OR` works in both modes. With semantic search, natural language can express user, channel, date, file type and keyword filters, but explicit [search filters](../methods/assistant/assistant.search.context.md) are more reliable.
 - Pass `content_types: ["users", "channels"]` to discover people or channels; confirm with the user before messaging them.
-- Rate limiting is special; see the [method page](https://docs.slack.dev/reference/methods/assistant.search.context).
+- Rate limiting is special; see the [method page](../methods/assistant/assistant.search.context.md).
 - Do not store or copy retrieved data, train models on it, scrape unrelated to user queries, show it to people without access, share one authorization between users, or act for a user without consent.
 - Do not use legacy `search:read`, `search.messages` or `search.all`. If requesting user `*:history` scopes for context calls, do not subscribe to user-level message events.
 - Guidelines also ask for an in-Slack experience, cited sources, helpful errors, and a long description stating the search types (plus the plan requirement for semantic search).
