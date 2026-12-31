@@ -15,7 +15,7 @@ Slack アプリの設計と構築のリファレンス。認可、メッセー�
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`admin-enterprise`・`ai-agents`・`block-kit`・`legacy-changelog`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
+投入状況: 分割 PR で順次追加中。`admin-enterprise`・`ai-agents`・`legacy-changelog`・`samples`・`scripts` は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
 
 ## ディレクトリ構成
 
@@ -43,6 +43,13 @@ skills/slack-platform/
       files.md
       work-objects-overview.md
       ...
+    block-kit/                 # 63 ページ
+      README.md
+      blocks.md
+      <name>-block.md
+      <name>-element.md
+      <name>-object.md
+      ...
     surfaces-interactivity/    # 14 ページ
       README.md
       surfaces.md
@@ -69,7 +76,7 @@ skills/slack-platform/
 1. 下記マッピング表で、依頼の内容に合うカテゴリを探す
 2. `references/<category>/README.md` の索引で目的のページを特定する
 3. 該当ページを Read する
-4. Block Kit の部品は `references/block-kit/` の `<name>-block.md` / `<name>-element.md` / `<name>-object.md` を開く（`rich-text-*-elements.md` のように複数形のページもある。名前が分からないときは `README.md`）（`block-kit` は後続 PR で投入）
+4. Block Kit の部品は `references/block-kit/` の `<name>-block.md` / `<name>-element.md` / `<name>-object.md` を開く（`rich-text-*-elements.md` のように複数形のページもある。名前が分からないときは `README.md`）
 5. 実装の形を知りたいときは `samples/README.md`、コマンドは `scripts/README.md` を確認する（`samples`・`scripts` は後続 PR で投入）
 6. 廃止予定・移行期限・最近の変更が関係するときは `references/legacy-changelog/README.md` も確認する（`legacy-changelog` は後続 PR で投入）
 
@@ -86,6 +93,9 @@ skills/slack-platform/
 | メッセージの送信・予約・更新・削除・取得の設計、mrkdwn 書式 | messaging | [references/messaging/README.md](references/messaging/README.md) |
 | ボタン付きメッセージ・incoming webhook・message metadata | messaging | [references/messaging/README.md](references/messaging/README.md) |
 | リンク展開（unfurl）・Work Objects・ファイル・remote files | messaging | [references/messaging/README.md](references/messaging/README.md) |
+| ブロック・要素の JSON フィールドと上限を知りたい | block-kit | [references/block-kit/README.md](references/block-kit/README.md) |
+| 入力フォーム・セレクトメニュー・日付ピッカーなどを組む | block-kit | [references/block-kit/README.md](references/block-kit/README.md) |
+| rich text・Markdown ブロック・表・グラフ・カード表示 | block-kit | [references/block-kit/README.md](references/block-kit/README.md) |
 | モーダルを開く・更新する・送信を検証する | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
 | ホームタブ（App Home）を公開する | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |
 | スラッシュコマンド・shortcut・ack と `response_url` / `trigger_id` の扱い | surfaces-interactivity | [references/surfaces-interactivity/README.md](references/surfaces-interactivity/README.md) |

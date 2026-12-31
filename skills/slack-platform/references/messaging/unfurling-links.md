@@ -91,7 +91,7 @@ Domain matching:
 - Users on the workspace where the app was created always get authentication requests, even if muted.
 - Slack never unfurls a link whose label is a substring of the URL minus protocol.
 - Source inconsistency: links are said to unfurl by default, yet a later example states a text-only `<https://docs.slack.dev/>` link does not unfurl without `unfurl_links: true`.
-- Consider disabling unfurls for LLM output to limit data exfiltration ([security](https://docs.slack.dev/concepts/security)).
+- Consider disabling unfurls for LLM output to limit data exfiltration ([security](../auth/security-best-practices.md)).
 
 ## Related
 

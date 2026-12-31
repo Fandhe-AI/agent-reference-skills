@@ -40,4 +40,4 @@ sequenceDiagram
 ## Related
 
 - [Verifying requests](./verifying-requests.md)
-- [Slash commands](https://docs.slack.dev/interactivity/implementing-slash-commands)
+- [Slash commands](../surfaces-interactivity/slash-commands.md)

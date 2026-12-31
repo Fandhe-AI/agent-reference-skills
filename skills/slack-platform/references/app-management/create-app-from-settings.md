@@ -49,4 +49,4 @@ Content-type: application/json
 
 - [Quickstart](./quickstart.md)
 - [Distribution](./distribution.md)
-- [Incoming webhooks](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks)
+- [Incoming webhooks](../messaging/incoming-webhooks.md)

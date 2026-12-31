@@ -55,7 +55,7 @@ Cite sources with link formatting inline and list them in a context block at the
 
 ## Notes
 
-- Workspace guests cannot access apps that have the Agents feature enabled. Guard against prompt injection ([security](https://docs.slack.dev/concepts/security)).
+- Workspace guests cannot access apps that have the Agents feature enabled. Guard against prompt injection ([security](../auth/security-best-practices.md)).
 - Split view messaging is detected like a DM. The legacy flow used `assistant_thread_started`; see [migrating](https://docs.slack.dev/ai/migrating-to-agent-messaging).
 - Slash commands cannot be invoked in message threads, so they are not supported in the split view container (see [slash commands](./slash-commands.md)).
 - Messaging: avoid `@channel`, `@here` and `@everyone` without the installer's permission, do not default to `#general`, offer digests, DM only when the user wrote first, is the sole beneficiary, or the content is confidential.
