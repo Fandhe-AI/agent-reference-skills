@@ -50,7 +50,7 @@ In a Slack Connect channel, Events API and legacy RTM payloads carry only a stub
 }
 ```
 
-See [check_file_info handling](https://docs.slack.dev/apis/slack-connect#check_file_info).
+See [check_file_info handling](../basics/conversations-and-slack-connect.md).
 
 ## Options / Props
 
@@ -291,4 +291,4 @@ Images may also carry `image_exif_rotation`, `original_w`, `original_h`.
 ## Related
 
 - [Working with files](https://docs.slack.dev/messaging/working-with-files)
-- [Slack Connect](https://docs.slack.dev/apis/slack-connect)
+- [Slack Connect](../basics/conversations-and-slack-connect.md)

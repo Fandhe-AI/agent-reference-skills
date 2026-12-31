@@ -39,4 +39,4 @@ The common JSON wrapper around every event type delivered by the Events API.
 ## Related
 
 - [Event types](https://docs.slack.dev/reference/events)
-- [Events API](https://docs.slack.dev/apis/events-api)
+- [Events API](../basics/events-api.md)
