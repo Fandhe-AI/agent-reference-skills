@@ -86,7 +86,7 @@ The `context` object carried by context events:
 | `agent_session_stopped` | Needed for the stop button |
 | `agent_session_title_changed` | User renamed a thread |
 | `app_home_opened` with `tab` = `"messages"` | User opened the DM with the app |
-| `message.im` | User sent a message, typed or from a suggested prompt |
+| `message.im` | User sent a message, typed or from a suggested prompt; needs `im:history` |
 | `conversations.replies` | Fetch earlier thread messages for the LLM prompt |
 
 ## Notes
