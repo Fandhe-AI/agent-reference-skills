@@ -16,8 +16,6 @@ Slack Web API — メソッド・イベント・OAuth scope・エラーコード
 収録の基準: 2026-12-31 取得。事実（名前・型・値・コード）は公式の値、説明文は書き直し。
 一次情報は各ページの `source`（frontmatter）が指す公式ページ。
 
-投入状況: 分割 PR で順次追加中。`samples`・`scripts`・`methods` の一部 は後続 PR で投入する。それまでは[公式ドキュメント](https://docs.slack.dev/)を参照する。
-
 ## ディレクトリ構成
 
 ```text
@@ -39,7 +37,7 @@ skills/slack-web-api/
       calls-api.md
       postman.md
       slack-status-api.md
-    methods/           # 投入済み 359 ページ（残りは後続 PR）
+    methods/           # 384 メソッド / 51 family
       README.md
       <family>/
         README.md
@@ -63,12 +61,25 @@ skills/slack-web-api/
       block_actions-payload.md
       view-interactions-payload.md
       ...
+  samples/
+    README.md
+    web-api-call-and-errors.md
+    cursor-pagination.md
+    rate-limit-retry.md
+    file-upload.md
+    events-url-verification.md
+    socket-mode-connection.md
+    chat-streaming.md
+  scripts/
+    README.md
+    curl.md
+    slack-api-cli.md
 ```
 
-投入済みの method の family 一覧:
+method の family 一覧:
 
 - `admin.*`: `admin.analytics` `admin.apps` `admin.audit` `admin.auth` `admin.barriers` `admin.conversations` `admin.emoji` `admin.functions` `admin.inviteRequests` `admin.roles` `admin.slackbot` `admin.teams` `admin.usergroups` `admin.users` `admin.workflows`
-- その他: `agents` `api` `apps` `assistant` `auth` `blocks` `bookmarks` `bots` `calls` `canvases` `chat` `conversations` `dialog` `dnd` `emoji` `entity` `files` `functions` `migration` `oauth` `openid` `pins` `reactions` `reminders` `rtm` `search` `slackLists` `slackbot` `stars` `team` `todos` `tooling` `usergroups`
+- その他: `agents` `api` `apps` `assistant` `auth` `blocks` `bookmarks` `bots` `calls` `canvases` `chat` `conversations` `dialog` `dnd` `emoji` `entity` `files` `functions` `migration` `oauth` `openid` `pins` `reactions` `reminders` `rtm` `search` `slackLists` `slackbot` `stars` `team` `todos` `tooling` `usergroups` `users` `views` `workflows`
 
 ## 探索手順
 
@@ -92,8 +103,8 @@ skills/slack-web-api/
 | Events API・HTTP request URL・Socket Mode の受信方式を知りたい | basics | [references/basics/README.md](references/basics/README.md) |
 | Slack Connect・Real-time Search API・Calls API・Status API を使いたい | basics | [references/basics/README.md](references/basics/README.md) |
 | `chat.postMessage` などでメッセージを送信・更新・削除したい | methods | [references/methods/README.md](references/methods/README.md) |
-| `conversations.*` / `users.*` / `files.*` の引数・scope・エラーを知りたい（`users` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
-| `views.*` でモーダル・App Home を開く・公開するメソッド仕様を知りたい（`views` は後続 PR で投入） | methods | [references/methods/README.md](references/methods/README.md) |
+| `conversations.*` / `users.*` / `files.*` の引数・scope・エラーを知りたい | methods | [references/methods/README.md](references/methods/README.md) |
+| `views.*` でモーダル・App Home を開く・公開するメソッド仕様を知りたい | methods | [references/methods/README.md](references/methods/README.md) |
 | `admin.*` で組織・workspace を管理したい | methods | [references/methods/README.md](references/methods/README.md) |
 | `app_mention` / `message.*` などのイベントの payload と必要 scope を知りたい | events | [references/events/README.md](references/events/README.md) |
 | チャンネル・ファイル・ユーザー・アプリ関連のイベントを探したい | events | [references/events/README.md](references/events/README.md) |
@@ -101,6 +112,9 @@ skills/slack-web-api/
 | `chat:write` や `users:read.email` が Bot / User のどちらのトークンで使えるか知りたい | scopes | [references/scopes/README.md](references/scopes/README.md) |
 | conversation / user / file オブジェクトのフィールドを知りたい | objects-types | [references/objects-types/README.md](references/objects-types/README.md) |
 | `block_actions` / `view_submission` / shortcut の interaction payload を解析したい | objects-types | [references/objects-types/README.md](references/objects-types/README.md) |
+| 呼び出しとエラー処理・ページング・429 再試行・ファイルアップロードの実例を見たい | samples | [samples/README.md](samples/README.md) |
+| 署名検証と `url_verification`・Socket Mode 接続・ストリーミング返信の実例を見たい | samples | [samples/README.md](samples/README.md) |
+| curl や `slack api` コマンドで呼び出したい | scripts | [scripts/README.md](scripts/README.md) |
 
 ## 他スキルとの使い分け
 
