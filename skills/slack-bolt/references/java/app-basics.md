@@ -8,12 +8,14 @@ An `App` registers listeners for actions, commands, options requests and events,
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the command text is read through `getPayload()`.
+
 ```java
 import com.slack.api.bolt.App;
 
 App app = new App();
 app.command("/echo", (req, ctx) -> {
-  return ctx.ack(req.getText());
+  return ctx.ack(req.getPayload().getText());
 });
 ```
 
@@ -82,6 +84,7 @@ Listener registration methods (IDs, names and keywords accept `String` or `Patte
 - `ctx.client()` is a `MethodsClient` already holding the bot token. To act as a user, pass `.token(userToken)`; `ctx.getRequestUserToken()` needs an `InstallationService`.
 - `say()` calls `chat.postMessage` for the current channel and fails where the bot is not a member (such as a user's own DM); `respond()` works in more places.
 - `ctx.logger` is an SLF4J logger.
+- Corrected from the official docs: the source calls `req.getText()`, which [`SlashCommandRequest`](https://github.com/slackapi/java-slack-sdk/blob/main/bolt/src/main/java/com/slack/api/bolt/request/builtin/SlashCommandRequest.java) does not have; the text is on the payload, as in the other samples of the guide.
 
 ## Related
 
