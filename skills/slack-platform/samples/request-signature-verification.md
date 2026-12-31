@@ -76,6 +76,8 @@ const app = new App({
 
 (excerpt) For a custom route, the handler of the [Slackbot MCP client example](../references/ai-agents/mcp-client.md) calls `isValidSlackRequest`, imported from `@slack/bolt`; the app setup and the MCP handling are omitted.
 
+Adapted (not in the official docs): the signing secret is passed as is, not through a template string.
+
 ```javascript
 const chunks = [];
 for await (const chunk of req) {
@@ -85,7 +87,7 @@ const rawBody = Buffer.concat(chunks).toString();
 
 if (
   !isValidSlackRequest({
-    signingSecret: `${process.env.SLACK_SIGNING_SECRET}`,
+    signingSecret: process.env.SLACK_SIGNING_SECRET,
     headers: /** @type {any} */ (req.headers),
     body: rawBody,
   })
@@ -103,5 +105,6 @@ if (
 
 ## Notes
 
+- Corrected from the official docs: the source wraps the secret in a template string, so an unset variable becomes the known text `undefined` and forged signatures would pass. With the plain value, `isValidSlackRequest` returns `false` when the secret is missing.
 - Compute the signature over the raw body, before any form or JSON parsing.
 - The reference page of `isValidSlackRequest` does not describe its replay window or comparison method. The rules to meet are in [verifying requests](../references/auth/verifying-requests.md).

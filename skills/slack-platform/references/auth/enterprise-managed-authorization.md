@@ -76,6 +76,7 @@ grant_type=urn:ietf:params:oauth:grant-type:jwt-bearer
 
 ## Notes
 
+- The form bodies above are wrapped for reading. Send each as one line, with every value URL-encoded.
 - The sample credentials in the token exchange request are replaced with placeholders.
 - Do not modify the ID-JAG; Slack rejects altered ones. The IdP response returns it in `access_token`.
 - The granted scopes may differ from those requested, per IdP policy.

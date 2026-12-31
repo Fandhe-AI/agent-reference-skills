@@ -10,6 +10,8 @@ Verify Slack's request signature on your `/mcp` route and, with Slack identity a
 
 Signature check in a Bolt for JavaScript custom route (imports from `@slack/bolt`):
 
+Adapted (not in the official docs): the signing secret is passed as is, not through a template string.
+
 ```javascript
         const chunks = [];
         for await (const chunk of req) {
@@ -19,7 +21,7 @@ Signature check in a Bolt for JavaScript custom route (imports from `@slack/bolt
 
         if (
           !isValidSlackRequest({
-            signingSecret: `${process.env.SLACK_SIGNING_SECRET}`,
+            signingSecret: process.env.SLACK_SIGNING_SECRET,
             headers: /** @type {any} */ (req.headers),
             body: rawBody,
           })
@@ -94,6 +96,7 @@ A `tools/call` request from a standalone workspace:
 
 ## Notes
 
+- Corrected from the official docs: the source wraps the secret in a template string, so an unset variable becomes the known text `undefined` and forged signatures would pass. With the plain value, `isValidSlackRequest` returns `false` when the secret is missing.
 - Omitted: the source's `fetchInstallation` call, which sets `isEnterpriseInstall` whenever `enterprise_id` is present. A workspace inside an Enterprise org also has an `enterprise_id`, so an app installed on that workspace alone would not find its token.
 - Always verify `X-Slack-Signature` before trusting `_meta.slack`; anyone reaching the endpoint can forge it. Slack signs requests for every auth type, including no auth, and attaches `_meta.slack` for all of them, so its presence proves nothing.
 - The doc says to handle a `null` `team_id`, but its sample tool rejects calls without `team_id`, which excludes unresolved org users.

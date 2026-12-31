@@ -26,16 +26,14 @@ The code expires 10 minutes after the user approves the install. If `redirect_ur
 
 > **Warning**: token rotation may not be turned off once turned on, and the same access token cannot be exchanged more than once. The original token is expired after the first refresh.
 
-Adapted (not in the official docs): the sample credentials and token are replaced with placeholders, and the `Host` header line gets its colon.
+Adapted (not in the official docs): the sample credentials and token are replaced with placeholders, the `Host` header line gets its colon, and the form fields are joined with `&`.
 
 ```http
 POST /api/oauth.v2.exchange
 Host: slack.com
 Content-Type: application/x-www-form-urlencoded
 
-client_id=YOUR_CLIENT_ID
-client_secret=YOUR_CLIENT_SECRET
-token=xoxb-your-token
+client_id=YOUR_CLIENT_ID&client_secret=YOUR_CLIENT_SECRET&token=xoxb-your-token
 ```
 
 The app must have token rotation enabled. Do not call `auth.revoke` on the original token, which would force the user through the installation again.
@@ -70,5 +68,5 @@ No scope is needed. To try it without revoking, pass the `test` argument as `1`.
 
 ## Notes
 
-- Corrected from the official docs: the source request writes the header line as `HOST slack.com`, without a colon.
+- Corrected from the official docs: the source request writes the header line as `HOST slack.com`, without a colon, and puts each form field on its own line. A form body is one string of URL-encoded `name=value` pairs joined with `&`.
 - `--form-string` keeps a callback value that starts with `@` or `<` from being read as a local file, which `-F` would do.
