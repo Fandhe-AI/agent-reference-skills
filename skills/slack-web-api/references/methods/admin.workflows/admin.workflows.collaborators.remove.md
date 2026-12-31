@@ -43,13 +43,14 @@ POST https://slack.com/api/admin.workflows.collaborators.remove
 
 | Code | Meaning |
 | --- | --- |
-| `error_removing_collaborators` | One or more errors occurred while adding workflow collaborators. |
+| `error_removing_collaborators` | One or more errors occurred while removing workflow collaborators. |
 | `not_allowed` | This user may not access the method. |
 
 ## Notes
 
 - Operates on an array of workflow IDs.
 - The usage text speaks of a token with the `admin` scope, while the method's scope listing gives the user scope `admin.workflows:write`.
+- Corrected from the official docs: the text of `error_removing_collaborators` says "adding", copied from the opposite method.
 - Also returns the shared codes in [common errors](../../basics/common-errors.md).
 
 ## Related

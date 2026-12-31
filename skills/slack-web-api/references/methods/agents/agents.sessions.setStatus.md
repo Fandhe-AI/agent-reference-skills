@@ -52,9 +52,9 @@ Example success response:
 | `thread_ts` | string | no | — | Thread root message timestamp (max 32 characters). Required for thread sessions in regular channels and DMs; must be left out for session channels. Example: `1234567890.123456`. |
 | `title` | string | no | — | Session title, up to 200 characters; used only at creation and ignored for existing sessions (rename with `agents.sessions.rename`). |
 | `initiator_user_id` | string | no | — | User who started the session; must be a channel member. Applied only at creation. |
-| `icon_emoji` | string | no | — | Emoji for the agent icon (max 100), winning over `icon_url`. Persists until cleared with `null` or replaced. Needs `chat:write.customize`. |
-| `icon_url` | string | no | — | Image URL for the agent icon (max 2048). Persists until cleared with `null` or replaced. Needs `chat:write.customize`. |
-| `username` | string | no | — | Agent display name override (max 200). Persists until cleared with `null` or replaced. Needs `chat:write.customize`. |
+| `icon_emoji` | string | no | — | Emoji for the agent icon (max 100), winning over `icon_url`. Persists across calls until replaced or cleared (conditions in Notes). Needs `chat:write.customize`. |
+| `icon_url` | string | no | — | Image URL for the agent icon (max 2048). Persists across calls until replaced or cleared (conditions in Notes). Needs `chat:write.customize`. |
+| `username` | string | no | — | Agent display name override (max 200). Persists across calls until replaced or cleared (conditions in Notes). Needs `chat:write.customize`. |
 
 ### Method-specific errors
 
@@ -81,7 +81,7 @@ Example success response:
 - `processing` = working (shows a loading UX, plus a stop button if subscribed to `agent_session_stopped`); `active` = ready for the next prompt; `suspended` = blocked on the user (question, decision, tool approval); `closed` = will not respond again. Waiting for an answer is `suspended`.
 - The response `status` is session-wide across agents, ranked `suspended` > `processing` > `active` > `closed`; `agent_status` is what your call wrote, so they can differ.
 - `title` and `initiator_user_id` apply only on creation.
-- `icon_emoji`, `icon_url` and `username` persist across status changes and are kept if all three are omitted or `null`. Setting any one replaces the set, clearing the ones left out.
+- `icon_emoji`, `icon_url` and `username` are stored as one set. A call that omits all three, or passes `null` for all three, keeps the stored set. A call that sets at least one replaces the whole set, so the ones left out are cleared. The argument descriptions of the official page also say that `null` clears a value, without saying what a `null` does when nothing else is set; to clear one override reliably, set another one in the same call and leave this one out.
 - Also returns the shared codes in [common errors](../../basics/common-errors.md).
 
 ## Related
