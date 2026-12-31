@@ -8,26 +8,12 @@ Fires on all of a user's connections when that user changes their presence manua
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the Events API wrapper around the event is removed.
+
 ```json
 {
-    "token": "XXYYZZ",
-    "team_id": "T123ABC456",
-    "api_app_id": "A123ABC456",
-    "event": {
-        "type": "manual_presence_change",
-        "presence": "away"
-    },
-    "type": "event_callback",
-    "authorizations": [
-        {
-            "team_id": "T123ABC456",
-            "user_id": "U123ABC456",
-            "is_bot": false,
-            "is_enterprise_install": false
-        }
-    ],
-    "event_id": "Ev123ABC456",
-    "event_time": 123456789
+    "type": "manual_presence_change",
+    "presence": "away"
 }
 ```
 
@@ -42,7 +28,7 @@ Fires on all of a user's connections when that user changes their presence manua
 
 - Clients can use it to update local state.
 - The official page lists no required scope.
-- The example is adjusted: trailing commas in the official sample were removed.
+- Corrected from the official docs: the sample wraps the event in an Events API payload, but only RTM delivers it, and [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) sends the bare event object over the WebSocket.
 
 ## Related
 

@@ -49,6 +49,7 @@ Reports a change to the current user's Do Not Disturb settings.
 
 - Bot user subscriptions cannot receive this event.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

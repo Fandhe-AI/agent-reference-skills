@@ -50,6 +50,7 @@ Fires on all of a user's connections when a new DM channel that includes them is
 - Clients should only update their internal list of IM channels and change nothing visible.
 - An `im_open` event usually follows.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

@@ -46,6 +46,7 @@ Reports that some property of a file changed.
 - Sent to connected clients of every user allowed to see the file.
 - The event has the file ID both in `file.id` and in `file_id`; fetch further details with `files.info`.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

@@ -45,6 +45,7 @@ Reports bulk changes to a channel's message history.
 - Sent to all clients in the channel. Those holding cached messages older than `latest` should reload the channel history.
 - Usually caused by a workspace admin importing channel data.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

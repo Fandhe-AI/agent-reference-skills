@@ -47,6 +47,7 @@ Reports that a user uploaded a file to Slack.
 - The event has the file ID both in `file.id` and in `file_id`; fetch further details with `files.info`.
 - Sharing the file with other members, possibly during upload, also emits `file_shared`.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

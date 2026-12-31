@@ -49,6 +49,7 @@ Reports that the workspace's custom emoji were added, removed, renamed or update
 - Subtype `remove`: `names` is always an array of at least one name. Removing an emoji also removes its aliases.
 - Subtype `rename`: carries `old_name` and `new_name`.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

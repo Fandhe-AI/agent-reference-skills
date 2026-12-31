@@ -43,6 +43,7 @@ Reports that the workspace's email domain settings changed.
 
 - Sent to every connection in the workspace; most clients can ignore it.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

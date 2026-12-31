@@ -43,6 +43,7 @@ Fires on all of a user's connections when that user opens a group DM (`mpim`).
 
 - Bot users cannot subscribe to it in the Events API.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

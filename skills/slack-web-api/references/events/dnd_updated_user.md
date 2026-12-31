@@ -47,6 +47,7 @@ Reports a change to a workspace member's Do Not Disturb settings.
 
 - Sent to every connection in the workspace.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

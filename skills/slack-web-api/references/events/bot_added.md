@@ -8,33 +8,19 @@ Reports that an integration bot user was added to the workspace.
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the Events API wrapper around the event is removed.
+
 ```json
 {
-    "token": "XXYYZZ",
-    "team_id": "T123ABC456",
-    "api_app_id": "A123ABC456",
-    "event": {
-        "type": "bot_added",
-        "bot": {
-            "id": "B024BE7LH",
-            "app_id": "A4H1JB4AZ",
-            "name": "hugbot",
-            "icons": {
-                "image_48": "https://slack.com/path/to/hugbot_48.png"
-            }
+    "type": "bot_added",
+    "bot": {
+        "id": "B024BE7LH",
+        "app_id": "A4H1JB4AZ",
+        "name": "hugbot",
+        "icons": {
+            "image_48": "https://slack.com/path/to/hugbot_48.png"
         }
-    },
-    "type": "event_callback",
-    "authorizations": [
-        {
-            "team_id": "T123ABC456",
-            "user_id": "U123ABC456",
-            "is_bot": false,
-            "is_enterprise_install": false
-        }
-    ],
-    "event_id": "Ev123ABC456",
-    "event_time": 123456789
+    }
 }
 ```
 
@@ -50,7 +36,7 @@ Reports that an integration bot user was added to the workspace.
 - Goes to every connection in the workspace so clients can update their bot list.
 - `app_id` is included when the bot belongs to a Slack app, naming that parent app.
 - The official page lists no required scope.
-- The example is adjusted: trailing commas in the official sample were removed.
+- Corrected from the official docs: the sample wraps the event in an Events API payload, but only RTM delivers it, and [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) sends the bare event object over the WebSocket.
 
 ## Related
 

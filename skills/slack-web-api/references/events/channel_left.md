@@ -44,6 +44,7 @@ Tells a user's connections that the user left a channel.
 - Clients should close the channel in response, so leaving in one client closes it in the others.
 - Existing channel members also receive a `channel_leave` message event.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

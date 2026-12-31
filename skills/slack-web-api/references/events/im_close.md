@@ -42,6 +42,7 @@ Fires on all of a user's connections when that user closes a direct message chan
 ## Notes
 
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

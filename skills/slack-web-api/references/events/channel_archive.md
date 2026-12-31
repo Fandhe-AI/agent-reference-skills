@@ -43,6 +43,7 @@ Reports that a channel was archived.
 
 - Sent to every connection in the workspace when a public channel is archived; use it to refresh local channel lists.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

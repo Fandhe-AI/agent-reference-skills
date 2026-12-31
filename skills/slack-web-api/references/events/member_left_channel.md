@@ -47,6 +47,7 @@ Fires when a user leaves a public or private channel.
 - `channel_type` is a single letter for the kind of channel. Private channels predating March 2021 have `G`-prefixed IDs, while newer public and private ones both start with `C`; use `conversations.info` to determine the type.
 - Supports bot user subscriptions, and workspace subscriptions for tokens with at least one of `channels:read` or `groups:read`. Delivery follows those scopes: private channel departures require `groups:read`.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

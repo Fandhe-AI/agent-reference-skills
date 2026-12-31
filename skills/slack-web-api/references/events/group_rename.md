@@ -46,6 +46,7 @@ Notifies every member connection that a private channel was renamed.
 
 - Clients can use it to refresh their local private channel list.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

@@ -44,6 +44,7 @@ Tells a user's connections that the user left a private channel.
 - `channel` is the private channel's string ID.
 - Existing members also receive a `group_leave` message event.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

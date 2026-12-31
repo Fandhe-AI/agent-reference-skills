@@ -51,6 +51,7 @@ Fires when a user joins a public channel, private channel or MPDM; two-person DM
 - `inviter` is blank or absent when the user joined manually, was added by default, or the channel was converted from public to private.
 - `enterprise` is the joiner's org ID, blank if their team is not in an Enterprise organization.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

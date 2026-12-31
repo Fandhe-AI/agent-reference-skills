@@ -42,6 +42,7 @@ Reports that a private channel was deleted.
 
 - Sent to all members of the channel; use it to refresh local private channel lists.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 

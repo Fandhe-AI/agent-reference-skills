@@ -45,6 +45,7 @@ Reports that a file was deleted.
 - Unlike most file events, the event has no `file` object: the ID of the deleted file is in `file_id`.
 - Not raised when the workspace's file retention policy removes the file, only for deletion by a user.
 - The example is adjusted: trailing commas in the official sample were removed.
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
 
 ## Related
 
