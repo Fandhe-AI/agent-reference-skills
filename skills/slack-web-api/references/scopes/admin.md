@@ -73,5 +73,5 @@ GET https://slack.com/api/admin.analytics.channels.activity
 
 ## Related
 
-- [Methods index](https://docs.slack.dev/reference/methods)
+- [Methods index](../methods/README.md)
 - [Events index](../events/README.md)

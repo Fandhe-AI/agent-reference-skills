@@ -61,4 +61,4 @@ Error response shape (sample from `pins.add`):
 
 ## Related
 
-- [Methods index](https://docs.slack.dev/reference/methods)
+- [Methods index](../methods/README.md)

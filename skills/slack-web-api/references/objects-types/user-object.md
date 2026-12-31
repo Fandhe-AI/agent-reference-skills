@@ -163,4 +163,4 @@ Describes a workspace member; which fields appear depends on the API and workspa
 
 - [Usergroup object](./usergroup-object.md)
 - [users.profile.get](https://docs.slack.dev/reference/methods/users.profile.get)
-- [Slack Connect members](https://docs.slack.dev/apis/slack-connect#members)
+- [Slack Connect members](../basics/conversations-and-slack-connect.md)
