@@ -81,7 +81,7 @@ async function addPresenceSubscriptions(userIds) {
 
 - Classic apps are legacy: Slack [paused their discontinuation](https://docs.slack.dev/changelog/2025/12/08/classic-apps-deprecation-paused) in December 2025 but recommends migrating.
 - Not available to granular-permission apps, and new legacy apps cannot be created. Do not change the scopes of an existing RTM app: it becomes granular and stops working with RTM.
-- Use [Bolt for JavaScript](https://docs.slack.dev/tools/bolt-js) instead (`@slack/bolt`).
+- Use [Bolt for JavaScript](../bolt-js/getting-started.md) instead (`@slack/bolt`).
 - Rich messages (blocks, attachments) need [`WebClient`](./web-api.md) `chat.postMessage`.
 - Source issue: the first presence sample uses `await` in a non-`async` function; the batched one is correct. Its batched handler also reads `event.user` inside the `event.users` loop.
 - Corrected from the official docs: the source says `rtm.start` emits a workspace snapshot; the [2021-10 changelog](https://docs.slack.dev/changelog/2021-10-rtm-start-to-stop) replaced that response with the `rtm.connect` one.

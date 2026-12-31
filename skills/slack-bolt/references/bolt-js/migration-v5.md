@@ -102,4 +102,4 @@ app.error(async (error) => {
 
 - [Migrating to v4](./migration-v4.md)
 - [Error types](./api-errors.md)
-- [web-api v7 to v8](https://docs.slack.dev/tools/node-slack-sdk/migration/web-api/migrating-web-api-package-to-v8)
+- [web-api v7 to v8](../node-sdk/migration.md)

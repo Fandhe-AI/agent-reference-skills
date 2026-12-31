@@ -123,7 +123,7 @@ app = App(
 - `AuthorizeResult.from_auth_test_response` derives bot IDs from an `auth.test` result, which the caller passes as `auth_test_response` along with `bot_token`.
 - Token rotation (from v1.7.0) is handled automatically when built-in OAuth is used: access tokens expire and a refresh token renews them.
 - `installations` in the `authorize` example is your own list of per-workspace dicts (`enterprise_id`, `team_id`, `bot_token`, `bot_id`, `bot_user_id`); keep real tokens in a secure database, not in code.
-- Custom adapters can use the [Python Slack SDK OAuth library](https://docs.slack.dev/tools/python-slack-sdk/oauth).
+- Custom adapters can use the [Python Slack SDK OAuth library](../python-sdk/oauth.md).
 
 ## Related
 

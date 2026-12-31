@@ -113,7 +113,9 @@ Adapted (not in the official docs): moved the select from a section accessory in
 ## Notes
 
 - Acknowledge every request within 3 seconds.
-- Only `input` blocks appear in `view.state.values` (keyed by `block_id` then `action_id`); elements in `section` or `actions` blocks arrive as `block_actions`.
+- On submission, `view.state.values` (keyed by `block_id` then `action_id`) holds every stateful element of the view, including selects in `section` or `actions` blocks, not just `input` blocks.
+- Separately, using an element in a `section` or `actions` block sends a `block_actions` request right away; an `input` block does so only with `dispatch_action` set to `true`.
+- Corrected from the official docs: the Java guide limits `view.state.values` to `input` blocks, but the [payload reference](https://docs.slack.dev/reference/interaction-payloads/view-interactions-payload) covers every block with a stateful, interactive component.
 - Call `views.update` / `views.push` while handling `block_actions`, not `view_submission` (use `response_action` there).
 - `view_submission` has no `response_url` by default. An `input` block with `channels_select` or `conversations_select` and `"response_url_enabled": true` yields `response_urls` (`List<ResponseUrl> responseUrls`).
 - `default_to_current_conversation` preselects the conversation the user was viewing.

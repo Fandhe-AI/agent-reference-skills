@@ -60,7 +60,7 @@ const currentTime = new Date().toTimeString();
 
 - Setup: create the app, add **Bot Token Scopes** under **OAuth & Permissions**, install it to the workspace, then copy the **Bot User OAuth Access Token** (`xoxb`). Keep it secret and out of source code.
 - Invite the bot before it posts in a channel (`/invite @YourBotUser`).
-- For the two EOL packages, [Bolt for JavaScript](https://docs.slack.dev/tools/bolt-js) is the recommended replacement (`@slack/bolt`).
+- For the two EOL packages, [Bolt for JavaScript](../bolt-js/getting-started.md) is the recommended replacement (`@slack/bolt`).
 
 ### Local development
 

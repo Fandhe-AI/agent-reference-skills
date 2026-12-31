@@ -72,7 +72,7 @@ NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://corporate.proxy:8080 node app.js
 - Rate limits are handled by waiting and retrying automatically, so the promise resolves only with a real response. Use `WebClientEvent.RATE_LIMITED` to log or tell users.
 - A very low concurrency slows the app; a very high one leaves more unfinished work to lose on a crash.
 - `NODE_USE_ENV_PROXY` needs Node.js v22.21.0, v24.0.0 or later; `http.setGlobalProxyFromEnv()` needs v24.14.0 or later. Match the undici major to your Node.js (e.g. `undici@7` for v24).
-- Source contradiction: this page still describes `tls`, `requestInterceptor` and `adapter` (with axios links), while the [v8 migration guide](https://docs.slack.dev/tools/node-slack-sdk/migration/web-api/migrating-web-api-package-to-v8) says they were removed. On v8 use `fetch`.
+- Source contradiction: this page still describes `tls`, `requestInterceptor` and `adapter` (with axios links), while the [v8 migration guide](./migration.md) says they were removed. On v8 use `fetch`.
 
 ## Related
 

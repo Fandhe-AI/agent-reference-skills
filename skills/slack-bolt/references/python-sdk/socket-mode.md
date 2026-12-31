@@ -8,6 +8,8 @@ source: https://docs.slack.dev/tools/python-slack-sdk/socket-mode
 
 ## Signature / Usage
 
+(excerpt) Handling events only; the source's branches for shortcuts and modal submissions are left out:
+
 ```python
 import os
 from slack_sdk.web import WebClient
@@ -41,6 +43,8 @@ Event().wait()
 ```
 
 ### asyncio
+
+(excerpt) The same, with `await` on every call:
 
 ```python
 import asyncio
@@ -84,11 +88,11 @@ asyncio.run(main())
 | Socket Mode | Enabled |
 | Bot event | `message.im` (needs Event Subscriptions on, plus the App Home Messages Tab enabled for user messages) |
 | Bot scope | `reactions:write` |
-| Global shortcut | Callback ID `hello-shortcut` |
 
 ## Notes
 
 - The app-level token only opens the connection; Web API calls use the bot token through `web_client`.
+- The excerpts answer only `events_api` requests. Before you enable shortcuts, slash commands or modals, add branches that acknowledge `interactive` and `slash_commands` requests, or those time out.
 - Acknowledge every request by sending a `SocketModeResponse` with its `envelope_id`. `req.type` is for example `events_api` or `interactive`.
 - asyncio variants require `AsyncWebClient` and async listeners.
 - Module reference: [https://docs.slack.dev/tools/python-slack-sdk/reference/socket_mode](https://docs.slack.dev/tools/python-slack-sdk/reference/socket_mode).

@@ -55,13 +55,14 @@ try (SocketModeClient client = Slack.getInstance().socketMode(appLevelToken)) {
 
 ## Notes
 
+- Corrected from the official docs: the Socket Mode guide says `InstallationStore`, the Node and Python name; the Java interface is `InstallationService`.
 - Available since version 1.5.
 - App settings: create an app-level token (`xapp-`) with `connections:write`, enable Socket Mode, configure features without request URLs, install for bot (`xoxb-`) and user (`xoxp-`) tokens.
 - The app-level token is different from the bot token.
 - `start()` blocks the current thread; `startAsync()` does not.
 - Jakarta variant imports `com.slack.api.bolt.jakarta_socket_mode.SocketModeApp`.
 - Listeners are registered exactly as in HTTP mode.
-- A distributed app can run `startAsync()` alongside a `SlackAppServer` serving OAuth (no signing secret needed for the Socket Mode app). If split into two processes, both must share the same `InstallationStore`.
+- A distributed app can run `startAsync()` alongside a `SlackAppServer` serving OAuth (no signing secret needed for the Socket Mode app). If split into two processes, both must share the same `InstallationService` storage.
 - Raw client envelopes must be acknowledged within 3 seconds. It also offers `addWebSocketMessageListener`, `addWebSocketErrorListener`, `disconnect()` and `connectToNewEndpoint()`.
 - Corrected from the official docs: the source block goes on to disconnect and then closes the client, so it is not a running app as written.
 

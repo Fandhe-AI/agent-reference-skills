@@ -49,7 +49,7 @@ app.use('/my/path', slackEvents.requestListener());
 
 ## Notes
 
-- Removed from the project; migrate to [Bolt for JavaScript](https://docs.slack.dev/tools/bolt-js) ([samples](https://docs.slack.dev/tools/node-slack-sdk/migration/legacy/migrating-to-v6)).
+- Removed from the project; migrate to [Bolt for JavaScript](../bolt-js/getting-started.md) ([samples](./migration.md)).
 - `createEventAdapter(signingSecret)` requires the signing secret. The built-in server listens on `/slack/events`; `stop()` shuts it down.
 - A body parsed before the adapter causes an error and a `500` response.
 - Handle listener errors with `on('error', ...)`, otherwise the process crashes.
