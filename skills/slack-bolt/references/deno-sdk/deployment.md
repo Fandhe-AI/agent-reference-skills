@@ -66,7 +66,7 @@ SLACK_DEBUG=true
 | --- | --- |
 | `slack deploy` | Deploy or redeploy the app |
 | `--org-workspace-grant` | Grant the app access to an org workspace |
-| `slack function access` | Choose who may use a function (applies on next deploy) |
+| `slack function access` | Choose who may use a function in Workflow Builder (applies on next deploy) |
 | `slack env list` | List variables (values are decrypted) |
 | `slack collaborator add` / `list` / `remove` | Manage collaborators by email or user ID |
 
@@ -81,7 +81,8 @@ SLACK_DEBUG=true
 - A deployed app has a different app ID from the local one and no development server starts. `.env` is not used by deployed functions.
 - Quote values containing non-alphanumeric characters. Restart the local server after editing `.env`. Never commit `.env`.
 - The import map needs a `std/` entry to use `std/dotenv/load.ts`; `deno cache manifest.ts` may be needed afterwards.
-- A trailing `!` on `Deno.env.get()` makes definition building fail when the value is missing.
+- A trailing `!` on `Deno.env.get()` only silences the type checker; nothing is checked at run time. For a required value, test for `undefined` and throw before building the definition.
+- Corrected from the official docs: the guide says `!` throws when the variable is missing, but TypeScript removes the [non-null assertion](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-0.html#non-null-assertion-operator) from the emitted code.
 - `SLACK_WORKSPACE` and `SLACK_ENV` are injected only when generating manifest or triggers; inside functions set them yourself.
 - `npm:` dependencies are in beta for `slack deploy`; test them.
 - Commit `.slack/apps.json` so collaborators update the same app; do not commit `apps.dev.json`.

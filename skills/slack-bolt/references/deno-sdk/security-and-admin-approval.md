@@ -34,7 +34,7 @@ Adapted (not in the official docs): the `domains` value uses double quotes.
 
 | Practice | What to do |
 | --- | --- |
-| Access control | Restrict with `slack function access` and `slack trigger access`; add only trusted collaborators |
+| Access control | Restrict who runs a workflow with `slack trigger access`, and who builds with a function in Workflow Builder with `slack function access`; add only trusted collaborators |
 | Input | Validate function inputs; build datastore queries with `expression_values` and `expression_attributes` |
 | Authorization | Check that the acting user may perform the operation and read the data |
 | Metadata events | Filter on `app_id` to accept only specific apps |

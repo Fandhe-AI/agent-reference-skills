@@ -4,7 +4,7 @@ source: https://docs.slack.dev/tools/deno-slack-sdk/guides/controlling-access-to
 
 # Custom function access
 
-`slack function access` controls who can run workflows that reference a custom function.
+`slack function access` controls who can use a custom function when building workflows in Workflow Builder. It does not restrict who runs a workflow.
 
 ## Signature / Usage
 
@@ -41,6 +41,8 @@ $ slack function access
 ## Notes
 
 - The app must have been deployed at least once first, and must be redeployed after every access change.
+- A trigger can still start a workflow that contains a restricted function. Limit who runs it with [`slack trigger access`](./triggers.md), and check inside the function that the acting user is allowed to perform the operation.
+- Corrected from the official docs: the guide describes the command as access to workflows that reference the function; the [`slack function access` reference](https://docs.slack.dev/tools/slack-cli/reference/commands/slack_function_access) limits it to Workflow Builder.
 - A function using any scope below blocks the workflow for guests and external users, who see an error.
   - History: `channels:history`, `groups:history`, `im:history`, `mpim:history`.
   - Management: `channels:manage`, `groups:write`, `im:write.topic`, `mpim:write.topic`, `usergroups:write`.
