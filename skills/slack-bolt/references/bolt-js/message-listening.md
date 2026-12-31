@@ -8,13 +8,14 @@ source: https://docs.slack.dev/tools/bolt-js/concepts/message-listening
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the `bot_message` branch is removed.
+
 ```javascript
 // This will match any message that contains 👋
 app.message(':wave:', async ({ message, say }) => {
   // Handle only newly posted messages here
   if (
     message.subtype === undefined ||
-    message.subtype === 'bot_message' ||
     message.subtype === 'file_share' ||
     message.subtype === 'thread_broadcast'
   ) {
@@ -25,14 +26,18 @@ app.message(':wave:', async ({ message, say }) => {
 
 Regular expression captures and subtype filtering:
 
+Adapted (not in the official docs): the reply uses capture group 1 instead of the whole match.
+
 ```javascript
 app.message(/^(hi|hello|hey).*/, async ({ context, say }) => {
   // RegExp matches are inside of context.matches
-  const greeting = context.matches[0];
+  const greeting = context.matches[1];
 
   await say(`${greeting}, how are you?`);
 });
 ```
+
+Adapted (not in the official docs): the log records who edited which message, not the old and new text.
 
 ```javascript
 // Import subtype from the package
@@ -43,7 +48,7 @@ app.message(subtype('message_changed'), ({ event, logger }) => {
   // This if statement is required in TypeScript code
   if (event.subtype === 'message_changed' && !event.message.subtype && !event.previous_message.subtype) {
     logger.info(
-      `The user ${event.message.user} changed their message from ${event.previous_message.text} to ${event.message.text}`,
+      `The user ${event.message.user} changed their message ${event.message.ts}`,
     );
   }
 });
@@ -60,6 +65,9 @@ app.message(subtype('message_changed'), ({ event, logger }) => {
 ## Notes
 
 - Edits, deletions and other subtypes also arrive as `message` events, so check `subtype` when only new posts matter.
+- Corrected from the official docs: a `bot_message` event has no `user` (subtype reference), so the greeting would mention nobody.
+- Corrected from the official docs: `matches[0]` is the entire matched message because of the trailing `.*`; the greeting is the first capture group.
+- Corrected from the official docs: the edit sample logged both versions of the message text; message content is kept out of logs.
 
 ## Related
 

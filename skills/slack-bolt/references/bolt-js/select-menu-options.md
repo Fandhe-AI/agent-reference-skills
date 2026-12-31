@@ -45,4 +45,4 @@ app.options('external_action', async ({ options, ack }) => {
 ## Related
 
 - [Actions](./actions.md)
-- [External select element](https://docs.slack.dev/reference/block-kit/block-elements/multi-select-menu-element)
+- [External select element](https://docs.slack.dev/reference/block-kit/block-elements/select-menu-element#external_select)

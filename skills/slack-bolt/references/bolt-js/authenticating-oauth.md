@@ -106,7 +106,7 @@ App options:
 - `installQuery` holds `userId`, `isEnterpriseInstall`, `teamId`, `enterpriseId`, `conversationId`.
 - The `installation` object holds `team`, `enterprise`, `user`, `tokenType`, `isEnterpriseInstall`, `appId`, `authVersion`, `bot`. `tokenType` stays `"bot"` when bot scopes are requested.
 - Org-wide installs need Bolt 3.0.0+ and **Org Level Apps** enabled. They arrive with `isEnterpriseInstall: true` and `team: undefined`.
-- Installing an org-wide app from admin pages sends no `state`; disable `stateVerification` for that case.
+- Installing an org-wide app from admin pages sends no `state`; that case needs `stateVerification: false`. It removes CSRF protection from the install flow and is not recommended otherwise.
 - Custom receivers get no OAuth support; use `@slack/oauth` directly.
 - Extra scopes need a new install URL: instantiate `ExpressReceiver` as `receiver` and call `receiver.installer.generateInstallUrl()`.
 - Sign in with Slack is not built in; use `@slack/web-api` (OpenID Connect).

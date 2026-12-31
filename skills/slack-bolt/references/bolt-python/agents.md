@@ -11,7 +11,7 @@ Status, streaming, suggested prompts and feedback for agent apps; `Assistant` se
 
 ## Signature / Usage
 
-`agent_view` (default): prompts when the Messages tab opens.
+`agent_view` (default): prompts when the Messages tab opens. Excerpt: define `SUGGESTED_PROMPTS` and register the function for `app_home_opened`.
 
 ```python
 def handle_app_home_opened(
@@ -29,7 +29,7 @@ def handle_app_home_opened(
         logger.exception(f"Failed to handle app_home_opened: {e}")
 ```
 
-Status, streamed answer and feedback buttons:
+Status, streamed answer and feedback buttons (excerpt from inside a listener):
 
 ```python
 set_status(
@@ -80,6 +80,8 @@ assistant = Assistant(thread_context_store=FileAssistantThreadContextStore())
 
 Start of a summary step from the chatbot tutorial; the part that generates the summary and calls `complete()` is not shown:
 
+Adapted (not in the official docs): `fail()` receives the exception as a string.
+
 ```python
 def handle_summary_function_callback(
     ack: Ack, inputs: dict, fail: Fail, logger: Logger, client: WebClient, complete: Complete
@@ -91,7 +93,7 @@ def handle_summary_function_callback(
         history = client.conversations_history(channel=channel_id, limit=10)["messages"]
     except Exception as e:
         logger.exception(e)
-        fail(e)
+        fail(str(e))
 ```
 
 ## Options / Props
@@ -121,6 +123,7 @@ def handle_summary_function_callback(
 - To process your own bot posts, set `ignoring_self_assistant_message_events_enabled=False` and add `@assistant.bot_message`; guard against loops.
 - The Support Agent sample can reach the Slack MCP server only when run over HTTP with OAuth.
 - The chatbot tutorial's bot must be a member of the channel it summarizes.
+- Corrected from the official docs: the summary step passes an exception object to `fail()`, whose `error` argument is a `str` ([Fail reference](https://docs.slack.dev/tools/bolt-python/reference/context/fail)).
 - Source issues: the Assistant guide uses JavaScript-style names (`threadContextStore`, `DefaultThreadContextStore`); the tutorial writes the command as `\ask-bolty` and elsewhere as `/ask-bolty`.
 
 ## Related

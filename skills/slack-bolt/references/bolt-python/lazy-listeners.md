@@ -38,6 +38,8 @@ def handler(event, context):
 
 The Lambda example needs these IAM permissions:
 
+Adapted (not in the official docs): `Resource` is narrowed from `*` to one function ARN.
+
 ```json
 {
     "Version": "2012-10-17",
@@ -67,7 +69,7 @@ The Lambda example needs these IAM permissions:
 
 - With `process_before_response=True`, listener work must still finish within 3 seconds, including event listeners that never call `ack()`.
 - Lazy functions are passed as keyword arguments, not through a decorator.
-- The source's sample IAM policy uses `"Resource": "*"`; the example above narrows it to one function.
+- Corrected from the official docs: the sample IAM policy grants invoke and read access on every function (`"Resource": "*"`), more than lazy listeners need for their own function.
 
 ## Related
 

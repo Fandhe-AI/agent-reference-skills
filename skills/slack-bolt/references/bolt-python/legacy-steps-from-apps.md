@@ -1,10 +1,12 @@
 ---
-source: https://docs.slack.dev/tools/bolt-python/legacy/steps-from-apps
+source:
+  - https://docs.slack.dev/tools/bolt-python/legacy/steps-from-apps
+  - https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back
 ---
 
 # Steps from apps (deprecated)
 
-Legacy `WorkflowStep` API, kept for maintaining old apps; use custom steps for new work.
+Legacy `WorkflowStep` API. Steps from apps were retired on September 26, 2024 and no longer run; use custom steps.
 
 ## Signature / Usage
 
@@ -40,6 +42,7 @@ app.step(ws)
 
 ## Notes
 
+- The code is kept only to help read or migrate old apps.
 - Deprecated and not interchangeable with Slack automation workflows.
 - Each callback key accepts one function or a list. `WorkflowStepBuilder` offers a decorator style.
 - The configuration modal cannot have `title`, `submit` or `close`; its `callback_id` defaults to the step's.

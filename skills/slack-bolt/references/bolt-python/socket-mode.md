@@ -29,7 +29,10 @@ if __name__ == "__main__":
 
 Async variant (aiohttp based by default):
 
+Adapted (not in the official docs): `import os` is added.
+
 ```python
+import os
 from slack_bolt.app.async_app import AsyncApp
 from slack_bolt.adapter.socket_mode.async_handler import AsyncSocketModeHandler
 
@@ -70,6 +73,7 @@ if __name__ == "__main__":
 
 ## Notes
 
+- Corrected from the official docs: the async example calls `os.environ` without importing `os`.
 - Introduced in Bolt for Python `1.2.0`; enable Socket Mode in app settings.
 - Other variants differ: `websocket_client` adds `http_proxy_host`, `http_proxy_port`, `http_proxy_auth`, `proxy_type`; `aiohttp` `AsyncSocketModeHandler` takes `proxy`, `ping_interval`, `loop`.
 - `AsyncSocketModeHandler` needs an `AsyncApp` with async middleware and listeners; the `aiohttp` and `websockets` modules also ship a `SocketModeHandler` that accepts a synchronous `App`.

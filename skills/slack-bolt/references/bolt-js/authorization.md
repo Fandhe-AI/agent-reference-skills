@@ -12,9 +12,7 @@ Authorization picks the credentials used for each incoming request: a fixed `tok
 
 ## Signature / Usage
 
-```javascript
-const app = new App({ authorize: authorizeFn, signingSecret: process.env.SLACK_SIGNING_SECRET });
-```
+Adapted (not in the official docs): the two samples are reordered so `authorizeFn` exists before `App` reads it.
 
 ```javascript
 const authorizeFn = async ({ teamId, enterpriseId }) => {
@@ -36,7 +34,13 @@ const authorizeFn = async ({ teamId, enterpriseId }) => {
 };
 ```
 
-Rotating on your own schedule with `@slack/oauth`:
+```javascript
+const app = new App({ authorize: authorizeFn, signingSecret: process.env.SLACK_SIGNING_SECRET });
+```
+
+Rotating on your own schedule with `@slack/oauth` (excerpt: also pass your `installationStore` to `InstallProvider`):
+
+Adapted (not in the official docs): the query forwards `isEnterpriseInstall`.
 
 ```js
 import { InstallProvider } from '@slack/oauth';
@@ -51,6 +55,7 @@ async function rotateTokenBeforeUsing(query) {
   return await installer.authorize({
     enterpriseId: query.enterpriseId,
     teamId: query.teamId,
+    isEnterpriseInstall: query.isEnterpriseInstall,
     // User tokens can also be rotated if needed
     // userId: query.userId,
   });
@@ -80,6 +85,8 @@ async function rotateTokenBeforeUsing(query) {
 - Without a token in the result, helpers such as `say()` cannot work.
 - The authorization page says `teamId` is always available, while the `AuthorizeSourceData` type allows `undefined` for enterprise installs.
 - Token rotation (v3.5.0+): access tokens expire and a long-lived refresh token renews them. Built-in OAuth rotates automatically as events arrive; a manual rotation also needs an installation store.
+- Corrected from the official docs: the rotation sample omitted `isEnterpriseInstall`, which the installation query needs to pick org-wide installs.
+- Corrected from the official docs: `authorizeFn` is declared before the `App` that uses it; the source order throws at runtime.
 
 ## Related
 

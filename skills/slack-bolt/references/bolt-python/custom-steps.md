@@ -47,7 +47,9 @@ def handle_sample_click(ack, body, context, client, complete, fail):
         fail(f"Failed to handle a function request (error: {e})")
 ```
 
-Manifest definition (manifest v2 marks mandatory keys in `required`):
+Manifest definition for a step with callback ID `sample_step`, separate from the listeners above (manifest v2 marks mandatory keys in `required`):
+
+Adapted (not in the official docs): the trailing comma after `output_parameters` is removed.
 
 ```json
 "functions": {
@@ -80,12 +82,14 @@ Manifest definition (manifest v2 marks mandatory keys in `required`):
           "required": [
             "user_id"
           ]
-        },
+        }
     }
 }
 ```
 
 Dynamic options step, handled synchronously (`auto_acknowledge=False`):
+
+Adapted (not in the official docs): the indentation of `finally:` is fixed.
 
 ```py
 @app.function("get-projects", auto_acknowledge=False)
@@ -147,7 +151,10 @@ Point an input at that step:
 - Install at organization level (an Org Admin may be needed), otherwise steps do not show in Workflow Builder.
 - Apps with custom steps cannot be publicly distributed or listed in the Marketplace.
 - A dynamic options step must finish (complete or fail) before it acknowledges.
-- Source issues: the official dynamic-options example has a mis-indented `finally:` (a Python syntax error), corrected above; one manifest snippet lacks a comma before `"selection_type": "key-value"`; the manifest sample shown above keeps a trailing comma that strict JSON rejects.
+- Corrected from the official docs: the dynamic-options example has a mis-indented `finally:`, a Python syntax error.
+- Corrected from the official docs: the official manifest sample has a trailing comma that strict JSON rejects.
+- Source issue: one manifest snippet lacks a comma before `"selection_type": "key-value"`.
+- The listener snippets omit their imports (`Ack`, `Complete`, `Fail`).
 
 ## Related
 

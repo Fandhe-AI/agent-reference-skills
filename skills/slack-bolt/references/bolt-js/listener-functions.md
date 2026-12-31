@@ -57,7 +57,7 @@ Listener arguments:
 - `respond` works for message shortcuts but not global shortcuts. In views it needs `response_url_enabled: true` on a conversations or channels select in a modal input block.
 - Action elements inside an `input` block do not emit events.
 - Listener middleware receives the same arguments plus `next()`, which must be called to continue.
-- With TypeScript or by logging the payload you can inspect its shape.
+- TypeScript types show the payload shape. If you log while debugging, print only field names or IDs: payloads can carry `token`, `response_url` and `trigger_id`.
 
 ## Related
 

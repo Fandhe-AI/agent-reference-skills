@@ -103,6 +103,7 @@ SLACK_REDIRECT_URI=https://YOUR_NGROK_SUBDOMAIN.ngrok-free.app/slack/oauth_redir
 - In message handlers, skip events with a `subtype` and bot messages to avoid loops.
 - Slack MCP Server: needs HTTP with OAuth (`socket_mode_enabled: false`), and **Model Context Protocol** toggled on under **Agents**.
 - The Support Agent sample (Casey) shows these with the Claude Agent SDK and OpenAI Agents SDK: `https://github.com/slack-samples/bolt-js-support-agent`.
+- Keep the `.env` file with these secrets out of version control.
 - Migration details: agent messaging experience changelog, `https://docs.slack.dev/changelog/2026/06/30/agent-messages-tab`.
 
 ## Related

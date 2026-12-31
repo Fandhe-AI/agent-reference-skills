@@ -53,19 +53,22 @@ plugins:
 
 Local run and deploy:
 
+```shell
+npm install --save-dev serverless-offline
+```
+
 ```zsh
 serverless offline --noPrependStageInUrl
 ```
 
 ```shell
-npm install --save-dev serverless-offline
 serverless deploy
 ```
 
 ## Notes
 
 - Remove `socketMode` and `appToken` from a Socket Mode sample first.
-- `AwsLambdaReceiver` lets you omit `processBeforeResponse`. OAuth requires `ExpressReceiver` with `processBeforeResponse: true`.
+- `AwsLambdaReceiver` lets you omit `processBeforeResponse`. To add OAuth on Lambda, use `ExpressReceiver` with `processBeforeResponse: true` instead.
 - Set the deployed endpoint (ending in `/slack/events`) as the Request URL under both **Interactivity & Shortcuts** and **Event Subscriptions**.
 - Local testing tunnels to port 3000, for example with `ngrok http 3000`.
 - Single-function redeploy: `serverless deploy function -f my-function`.

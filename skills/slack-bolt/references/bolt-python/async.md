@@ -49,7 +49,7 @@ uvicorn async_app:api --reload --port 3000 --log-level debug
 
 - Install `aiohttp`; `AsyncApp` uses it for API calls, and `AsyncApp.start()` runs an AIOHTTP server.
 - Socket Mode with async apps uses `AsyncSocketModeHandler` ([Socket Mode](./socket-mode.md)).
-- The saved reference has no `AsyncApp` constructor page; see [App class](./app-class.md) for the synchronous arguments.
+- `AsyncApp` constructor arguments are not covered here; see [App class](./app-class.md) for the synchronous ones.
 
 ## Related
 

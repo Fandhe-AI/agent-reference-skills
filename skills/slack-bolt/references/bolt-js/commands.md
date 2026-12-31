@@ -30,7 +30,7 @@ app.command('/echo', async ({ command, ack, respond }) => {
 
 - Acknowledge every command with `ack()`.
 - With overlapping regular expressions, every matching listener runs.
-- The request URL configured for a command still ends in `/slack/events`.
+- By default the command's request URL also ends in `/slack/events` (see the `endpoints` option).
 
 ## Related
 

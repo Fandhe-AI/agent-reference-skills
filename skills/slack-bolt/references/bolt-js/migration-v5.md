@@ -55,7 +55,7 @@ const app = new App({
 });
 ```
 
-Or let Node handle the proxy:
+Or let Node handle the proxy (needs Node.js v22.21.0, v24.0.0 or later):
 
 ```bash
 NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://corporate.proxy:8080 node app.js
@@ -63,10 +63,12 @@ NODE_USE_ENV_PROXY=1 HTTPS_PROXY=http://corporate.proxy:8080 node app.js
 
 Typed Web API errors:
 
+Adapted (not in the official docs): the global handler takes the error itself rather than `{ error }`.
+
 ```typescript
 import { WebAPIPlatformError, WebAPIRequestError } from '@slack/web-api';
 
-app.error(async ({ error }) => {
+app.error(async (error) => {
   if (error instanceof WebAPIPlatformError) {
     console.log(error.data.error); // e.g. 'channel_not_found'
   } else if (error instanceof WebAPIRequestError) {
@@ -93,6 +95,8 @@ app.error(async ({ error }) => {
 - TypeScript projects targeting below ES2022 without `skipLibCheck` may fail with `TS2304: Cannot find name 'ErrorOptions'`; raise the target to `es2022` or set `skipLibCheck`.
 - If you use no proxy or TLS settings and ignore the `respond()` result, a version bump is usually enough.
 - With `SocketModeReceiver`, pass the dispatcher to both the receiver and `clientOptions.fetch`.
+- Corrected from the official docs: `NODE_USE_ENV_PROXY` is not available on every Node.js 20+ release; the minimum versions come from the Node Slack SDK `web-api` page.
+- Corrected from the official docs: `app.error` receives an object with `error` only when `extendedErrorHandler: true` is set (error handling page), which the sample does not show; the handler now takes the error directly.
 
 ## Related
 

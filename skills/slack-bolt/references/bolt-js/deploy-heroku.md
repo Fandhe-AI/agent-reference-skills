@@ -39,6 +39,8 @@ heroku info
 - Sleeping Eco dynos can make URL verification fail; retry immediately.
 - Dynos incur usage; destroy the app when finished.
 - Existing apps must listen on Heroku's port.
+- Secrets typed into `heroku config:set` can stay in shell history; keep real values out of scripts and shared logs.
+- The commands above scale the HTTP (`web`) process; the Socket Mode `Procfile` declares a `worker` process instead.
 
 ## Related
 

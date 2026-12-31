@@ -68,7 +68,7 @@ if __name__ == "__main__":
 
 ## Notes
 
-- The guide asks for Python 3.7 or later.
+- The guide asks for Python 3.7 or later; 3.7 is end-of-life, so pick a release that still gets security fixes.
 - Keep tokens in environment variables and out of version control.
 - Socket Mode needs no public URL, which suits development or firewalls. HTTP fits hosted deployments, large organizations and Marketplace distribution.
 - When sending `blocks`, also pass `text` as the fallback for notifications and accessibility.

@@ -79,6 +79,7 @@ app.error(async ({ error, logger, context, body }) => {
 - Custom handlers must answer the request themselves with `response.writeHead()` and `response.end()`.
 - Check that properties exist on `context` and `body`: they vary by event and by how far the request got.
 - Without a global handler, uncaught errors are logged to the console.
+- The `200` in the sample `processEventErrorHandler` drops the event even for authorization failures: Slack retries only deliveries that get no HTTP 2xx in time. Reply with an error status if redelivery matters.
 
 ## Related
 

@@ -15,9 +15,9 @@ Interactive requests are matched by `action()`, `command()`, `shortcut()` and `o
 
 ```python
 @app.action("approve_button")
-def approve_request(ack, say):
+def update_message(ack):
     ack()
-    say("Request approved 👍")
+    # Update the message to reflect the action
 ```
 
 Constraint object on both IDs:

@@ -23,10 +23,12 @@ A step input can fetch its choices in Workflow Builder from another custom step 
 
 Handler that completes before acknowledging:
 
+Adapted (not in the official docs): `complete()` is awaited and a failure is reported with `fail()` before the acknowledgement.
+
 ```js
-app.function('get-projects', { autoAcknowledge: false }, async ({ ack, complete }) => {
+app.function('get-projects', { autoAcknowledge: false }, async ({ ack, complete, fail, logger }) => {
   try {
-    complete({
+    await complete({
       outputs: {
         options: [
           {
@@ -39,6 +41,9 @@ app.function('get-projects', { autoAcknowledge: false }, async ({ ack, complete 
         ],
       },
     });
+  } catch (error) {
+    logger.error(error);
+    await fail({ error: `Failed to handle a function request: ${error}` });
   } finally {
     await ack();
   }
@@ -63,7 +68,7 @@ app.function('get-projects', { autoAcknowledge: false }, async ({ ack, complete 
 
 - The `function_executed` event for a provider step must be handled synchronously: finish with `complete` / `fail` first, acknowledge afterwards. Bolt handles these events asynchronously by default.
 - `autoAcknowledge: false` gives manual control of `ack()`.
-- The source handler calls `complete` without `await`, although its text says acknowledgement follows the completion call.
+- Corrected from the official docs: the sample left `complete` un-awaited, so `ack()` could run first, against the ordering the same page requires for these events.
 - A provider step may belong to another app.
 - One source manifest snippet for fields omits a comma before `selection_type: "key-value"`.
 

@@ -27,7 +27,10 @@ Adapters turn a web framework's request into a `BoltRequest`, call the app, and 
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `import os` is added.
+
 ```python
+import os
 from slack_bolt import App
 app = App(
     signing_secret=os.environ.get("SLACK_SIGNING_SECRET"),
@@ -104,6 +107,7 @@ class SlackRequestHandler:
 
 ## Notes
 
+- Corrected from the official docs: the Flask example calls `os.environ` without importing `os`.
 - The default server is Python's built-in `HTTPServer`; fine for local work, not for production.
 - A custom adapter needs a constructor storing the `App` and a handler (usually `handle()`) that builds the request and dispatches it.
 - The Flask-style custom example leaves out OAuth.

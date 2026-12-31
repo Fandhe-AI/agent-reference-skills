@@ -57,7 +57,7 @@ Client errors from `WebClient` (details in `data`):
 
 ## Notes
 
-- `AppInitializationError` is thrown only from the `App` constructor.
+- The configurations page limits `AppInitializationError` to the `App` constructor; with `deferInitialization: true`, initialization errors surface from `init()` or `start()` instead.
 - The configurations page still lists `WorkflowStepInitializationError`, a type removed in v5, and uses pre-v8 client error names. The v5 migration guide uses `WebAPIPlatformError` and `WebAPIRequestError` with `instanceof`.
 
 ## Related

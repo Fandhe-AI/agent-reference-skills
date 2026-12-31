@@ -8,16 +8,17 @@ Listeners receive a `WebClient` as `client`; `app.client` is available outside t
 
 ## Signature / Usage
 
+Adapted (not in the official docs): `post_at` is one minute from now instead of a fixed 2019 timestamp.
+
 ```javascript
-// Unix Epoch time for September 30, 2019 11:59:59 PM
-const whenSeptemberEnds = 1569887999;
+const oneMinuteFromNow = Math.floor(Date.now() / 1000) + 60;
 
 app.message('wake me up', async ({ message, client, logger }) => {
   try {
     // Call chat.scheduleMessage with the built-in client
     const result = await client.chat.scheduleMessage({
       channel: message.channel,
-      post_at: whenSeptemberEnds,
+      post_at: oneMinuteFromNow,
       text: 'Summer has come and passed',
     });
   } catch (error) {
@@ -37,6 +38,7 @@ app.message('wake me up', async ({ message, client, logger }) => {
 
 - Methods return a Promise resolving to Slack's response.
 - For org-wide installs some methods need `team_id`; Bolt tries to infer it from the incoming payload and passes it to `client`.
+- Corrected from the official docs: `chat.scheduleMessage` rejects a past `post_at` with `time_in_past` (method reference), so the fixed timestamp always failed.
 
 ## Related
 

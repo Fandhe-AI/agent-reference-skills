@@ -10,10 +10,12 @@ Listeners and middleware declare only the arguments they want; Bolt injects them
 
 ## Signature / Usage
 
+Adapted (not in the official docs): the log line records the user ID instead of the request body.
+
 ```python
 @app.action("link_button")
 def handle_buttons(ack, respond, logger, context, body, client):
-    logger.info(f"request body: {body}")
+    logger.info(f"user: {context.user_id}")
     ack()
     if context.channel_id is not None:
         respond("Hi!")
@@ -21,10 +23,12 @@ def handle_buttons(ack, respond, logger, context, body, client):
 
 Or take everything as one `args` object:
 
+Adapted (not in the official docs): the log line records the user ID instead of the request body.
+
 ```python
 @app.action("link_button")
 def handle_buttons(args):
-    args.logger.info(f"request body: {args.body}")
+    args.logger.info(f"user: {args.context.user_id}")
     args.ack()
     if args.context.channel_id is not None:
         args.respond("Hi!")
@@ -70,6 +74,7 @@ def handle_buttons(args):
 
 ## Notes
 
+- Corrected from the official docs: the examples log the entire request body, which can include `response_url`, `trigger_id` and a token.
 - An unknown parameter name is injected as `None` with a warning.
 - A leading `self` or `cls` parameter is skipped.
 - Keys you add to `context` can be requested by name.

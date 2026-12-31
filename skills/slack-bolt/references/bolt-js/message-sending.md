@@ -37,9 +37,11 @@ app.event('reaction_added', async ({ event, say }) => {
 
 Streaming with feedback buttons:
 
+Adapted (not in the official docs): `setStatus()` is awaited.
+
 ```js
 app.event('app_mention', async ({ sayStream, setStatus }) => {
-  setStatus({
+  await setStatus({
     status: 'Thinking...',
     loading_messages: ['Waking up...', 'Loading a witty response...'],
   });
@@ -89,6 +91,7 @@ const feedbackBlock = {
 - It wraps `WebClient.chatStream()` from the Node Slack SDK. The agent features guide names it `WebClient.chat.stream`.
 - Outside a listener, or for custom error handling, call `chat.postMessage` through the client.
 - Clicking a feedback button sends a block action to the app.
+- Corrected from the official docs: the sample did not await `setStatus`, leaving a rejected status call unhandled and unordered with the stream (the agent features guide awaits it).
 
 ## Related
 

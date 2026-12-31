@@ -65,12 +65,14 @@ def update_modal(ack, body, client):
 
 Validate a submission:
 
+Adapted (not in the official docs): the input's `value` is read from its state object, and a missing value fails validation.
+
 ```python
 @app.view("view_1")
 def handle_submission(ack, body, client, view, logger):
-    hopes_and_dreams = view["state"]["values"]["input_c"]["dreamy_input"]
+    hopes_and_dreams = view["state"]["values"]["input_c"]["dreamy_input"]["value"]
     errors = {}
-    if hopes_and_dreams is not None and len(hopes_and_dreams) <= 5:
+    if hopes_and_dreams is None or len(hopes_and_dreams) <= 5:
         errors["input_c"] = "The value must be longer than 5 characters"
     if len(errors) > 0:
         ack(response_action="errors", errors=errors)
@@ -78,7 +80,7 @@ def handle_submission(ack, body, client, view, logger):
     ack()
 ```
 
-Carry data between steps with `private_metadata` and read selections from `state`:
+Carry data between steps with `private_metadata` and read selections from `state` (excerpt from a delivery-approval handler):
 
 ```python
 def handle_approve_delivery_view(ack, client, view, logger: Logger):
@@ -108,7 +110,8 @@ def handle_approve_delivery_view(ack, client, view, logger: Logger):
 
 ## Notes
 
-- A view with input blocks only delivers values through `view_submission`.
+- To receive the values of input blocks, handle `view_submission`.
+- Corrected from the official docs: the validation example measures the state object `dreamy_input` instead of its `value` string, so the length check counts dictionary keys.
 - After the root view, at most two more can be pushed.
 - A slash-command modal needs the `commands` scope and interactivity enabled; the tutorial manifest also adds `chat:write` and Socket Mode.
 - In the delivery tutorial, the button message is replaced with `chat_update` so it cannot be pressed twice.

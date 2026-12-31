@@ -31,6 +31,7 @@ app.step(ws);
 
 ## Notes
 
+- Slack announced September 26, 2024 as the date Steps from Apps retire ([changelog](https://docs.slack.dev/changelog/2023-08-workflow-steps-from-apps-step-back)).
 - All three events had to be handled.
 - The configuration modal cannot set `title`, `submit` or `close`.
 - These are not interchangeable with Slack automation workflows.

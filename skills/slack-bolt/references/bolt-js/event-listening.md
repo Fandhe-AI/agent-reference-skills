@@ -29,7 +29,7 @@ app.event('team_join', async ({ event, client, logger }) => {
 ## Notes
 
 - `eventType` is a string.
-- The Event Subscriptions request URL path must be `/slack/events`, for example `https://example.com/slack/events`.
+- Corrected from the official docs: the Event Subscriptions request URL path is `/slack/events` only by default (for example `https://example.com/slack/events`); the `endpoints` option changes it.
 
 ## Related
 

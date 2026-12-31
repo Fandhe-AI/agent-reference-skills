@@ -47,6 +47,7 @@ export AI_GATEWAY_API_KEY="your-key-here"
 
 - The Request URL path is `/api/slack/events`, not the Bolt default. Update slash command, events and interactivity URLs after the first deployment.
 - Redeploy after changing environment variables.
+- The template manifest declares the legacy `assistant_view`; new apps only get `agent_view` (see [Agent features](./adding-agent-features.md)).
 - The sample manifest sets `messages_tab_enabled: false` although the guide expects DMs to work.
 - Template: `https://github.com/vercel-labs/slack-bolt/tree/master/examples/nextjs`.
 
