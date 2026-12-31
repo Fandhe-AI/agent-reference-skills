@@ -141,4 +141,4 @@ Returned by some methods, such as `conversations.join`, when the caller is a mem
 - [IM object](./im-object.md)
 - [MPIM object](./mpim-object.md)
 - [Using the Conversations API](../basics/conversations-and-slack-connect.md)
-- [conversations.history](https://docs.slack.dev/reference/methods/conversations.history)
+- [conversations.history](../methods/conversations/conversations.history.md)

@@ -74,4 +74,4 @@ Member-only state from methods such as `conversations.create`:
 ## Related
 
 - [Conversation object](./conversation-object.md)
-- [conversations.create](https://docs.slack.dev/reference/methods/conversations.create)
+- [conversations.create](../methods/conversations/conversations.create.md)
