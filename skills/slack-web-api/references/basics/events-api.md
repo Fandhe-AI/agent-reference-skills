@@ -108,7 +108,8 @@ app.event('reaction_added', async ({ event, say, client, logger }) => {
 
 ## Notes
 
-- Events are tied to granted OAuth scopes (for example `files:read` allows `file_created` and `file_deleted`). Bot event subscriptions need no scope beyond `bot`; some event types cannot be subscribed as a bot.
+- Events are tied to granted OAuth scopes (for example `files:read` allows `file_created` and `file_deleted`). Some event types cannot be subscribed as a bot.
+- Bot events: an app with granular permissions needs the bot scope that each event page lists, for example `app_mentions:read` for `app_mention`. The guide's statement that nothing beyond `bot` is needed describes the legacy `bot` scope of classic apps.
 - Only events visible to the authorizing users or bot are sent. When several installers in one workspace can see an event, it arrives once.
 - One request carries one event. Expect new or conditional fields in event and object structures.
 - Configure delivery first, then choose Workspace Events or Bot Events under **Event Subscriptions** in [app settings](https://api.slack.com/apps). Subscription changes apply immediately.
