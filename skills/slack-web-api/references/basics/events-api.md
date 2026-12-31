@@ -108,6 +108,7 @@ app.event('reaction_added', async ({ event, say, client, logger }) => {
 
 ## Notes
 
+- The Bolt listener above needs the bot scopes `reactions:read` for `reaction_added`, `chat:write`, and the history scope of the channel type (for example `channels:history`) for `conversations.history`.
 - Events are tied to granted OAuth scopes (for example `files:read` allows `file_created` and `file_deleted`). Some event types cannot be subscribed as a bot.
 - Bot events: an app with granular permissions needs the bot scope that each event page lists, for example `app_mentions:read` for `app_mention`. The guide's statement that nothing beyond `bot` is needed describes the legacy `bot` scope of classic apps.
 - Only events visible to the authorizing users or bot are sent. When several installers in one workspace can see an event, it arrives once.

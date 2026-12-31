@@ -65,7 +65,6 @@ Example success response:
 
 - Use it once the channel's work is finished; the channel and its history stay visible after archiving.
 - `summary_message_ts` (typically your agent's final summary) is saved as the `summary_message` channel property before archiving, so it can still be found later. The official page disagrees with itself about a timestamp that matches no message: its usage text says the archive still succeeds without recording the property, while its error list has `summary_message_not_found`. Handle both outcomes.
-- A timestamp that matches no message in the channel is not recorded, and the archive still succeeds.
 - Also returns the shared codes in [common errors](../../basics/common-errors.md).
 
 ## Related
