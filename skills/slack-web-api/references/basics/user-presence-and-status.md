@@ -58,4 +58,4 @@ Authorization: Bearer xoxp-your-token
 
 - [Events API](./events-api.md)
 - [Rate limits](./rate-limits.md)
-- [`users.profile.set`](https://docs.slack.dev/reference/methods/users.profile.set)
+- [`users.profile.set`](../methods/users/users.profile.set.md)

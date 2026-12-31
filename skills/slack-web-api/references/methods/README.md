@@ -50,3 +50,6 @@
 | todos | 3 methods: create, list, update | [todos/README.md](./todos/README.md) |
 | tooling | 1 methods: tokens.rotate | [tooling/README.md](./tooling/README.md) |
 | usergroups | 7 methods: create, disable, enable, list, update, users.list, users.update | [usergroups/README.md](./usergroups/README.md) |
+| users | 13 methods: conversations, deletePhoto, discoverableContacts.lookup, getPresence, identity, info, list, lookupByEmail, profile.get, profile.set, setActive, setPhoto, setPresence | [users/README.md](./users/README.md) |
+| views | 4 methods: open, publish, push, update | [views/README.md](./views/README.md) |
+| workflows | 8 methods: featured.add, featured.list, featured.remove, featured.set, triggers.permissions.add, triggers.permissions.list, triggers.permissions.remove, triggers.permissions.set | [workflows/README.md](./workflows/README.md) |
