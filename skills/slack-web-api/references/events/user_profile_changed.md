@@ -47,6 +47,10 @@ A user's profile was updated.
 | Required scopes | `users:read` |
 | Delivered by | Events, RTM |
 
+## Notes
+
+- The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.
+
 ## Related
 
 - [Events index](./README.md)

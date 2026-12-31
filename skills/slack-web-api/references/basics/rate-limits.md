@@ -50,4 +50,4 @@ Retry-After: 30
 
 - [Pagination](./pagination.md)
 - [HTTP request URLs](./http-request-urls.md)
-- [`app_rate_limited` event](https://docs.slack.dev/reference/events/app_rate_limited)
+- [`app_rate_limited` event](../events/app_rate_limited.md)

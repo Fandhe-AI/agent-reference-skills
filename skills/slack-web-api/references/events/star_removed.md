@@ -44,7 +44,8 @@ A member unstarred an item or removed it from saved for later.
 
 ## Notes
 
-- Sent to all connected clients of users who can see the unstarred content.
+- Sent to all connected clients of the authenticated user who removed the star.
+- Corrected from the official docs: the page says it goes to users who can see the content, but `stars:read` covers only a user's own stars and `star_added` goes to the starring user alone.
 - See `stars.list` for how `item` is structured.
 - The example is adjusted: trailing commas in the official sample were removed. It is abridged with `...`, so it is not strict JSON.
 - The example is the Events API form. Over [RTM](https://docs.slack.dev/legacy/legacy-rtm-api) only the object under `event` arrives, without the wrapper.

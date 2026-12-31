@@ -116,4 +116,4 @@ Invitations and known issues:
 
 - [Pagination](./pagination.md)
 - [Events API](./events-api.md)
-- [Conversation object](https://docs.slack.dev/reference/objects/conversation-object)
+- [Conversation object](../objects-types/conversation-object.md)

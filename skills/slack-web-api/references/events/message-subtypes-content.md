@@ -27,8 +27,84 @@ Events of type `message` that carry a `subtype` field, one section per subtype.
 
 Subtype of the root message of an assistant thread started by an end user.
 
-```js
-message.message.subtype === 'assistant_app_thread'
+```json
+{
+    "token": "XXYYZZ",
+    "team_id": "T123ABC456",
+    "api_app_id": "A123ABC456",
+    "event": {
+        "type": "message",
+        "subtype": "message_changed",
+        "message": {
+            "text": "Chats from 2024-09-28T00:41:31.923Z",
+            "subtype": "assistant_app_thread",
+            "user": "U123456ABCD",
+            "type": "message",
+            "edited": {
+                "user": "U123456ABCD",
+                "ts": "1727484103.000000"
+            },
+            "team": "T123456ABCD",
+            "thread_ts": "1727484091.821349",
+            "reply_count": 1,
+            "reply_users_count": 1,
+            "latest_reply": "1727484101.719749",
+            "reply_users": [
+                "U123456ABCD"
+            ],
+            "is_locked": false,
+            "blocks": [
+                {}
+            ],
+            "assistant_app_thread": {
+                "title": "Chats from 2024-09-28T00:41:31.923Z",
+                "title_blocks": [],
+                "artifacts": []
+            },
+            "ts": "1727484091.821349"
+        },
+        "previous_message": {
+            "text": "Chats from 2024-09-28T00:41:31.923Z",
+            "subtype": "assistant_app_thread",
+            "user": "U123456ABCD",
+            "type": "message",
+            "ts": "1727484091.821349",
+            "team": "T123456ABCD",
+            "thread_ts": "1727484091.821349",
+            "reply_count": 1,
+            "reply_users_count": 1,
+            "latest_reply": "1727484101.719749",
+            "reply_users": [
+                "U123456ABCD"
+            ],
+            "is_locked": false,
+            "blocks": [
+                {}
+            ],
+            "assistant_app_thread": {
+                "title": "Chats from 2024-09-28T00:41:31.923Z",
+                "title_blocks": [],
+                "artifacts": []
+            }
+        },
+        "channel": "D987654ABCD",
+        "hidden": true,
+        "ts": "1727484103.018100",
+        "event_ts": "1727484103.018100",
+        "channel_type": "im"
+    },
+    "type": "event_callback",
+    "authorizations": [
+        {
+            "team_id": "T123ABC456",
+            "user_id": "U123456ABCD",
+            "is_bot": false,
+            "is_enterprise_install": false
+        }
+    ],
+    "event_id": "Ev123ABC456",
+    "event_time": 123456789
+}
 ```
 
 - Created when a user clicks the assistant entry point (which raises `assistant_thread_started`) or starts a new chat with the app.
